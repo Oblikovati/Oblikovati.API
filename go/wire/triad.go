@@ -61,9 +61,12 @@ type TriadSegmentEvent struct {
 // RadiusPx pixels, typically placed over the add-in's client graphics — the
 // custom-gizmo building block (ManipulatorEvents).
 type ManipulatorHandleSpec struct {
-	ID       string      `json:"id"`
-	Position types.Point `json:"position"`
-	RadiusPx float64     `json:"radiusPx,omitempty"`
+	ID        string                 `json:"id"`
+	Position  types.Point            `json:"position"`
+	Direction *types.UnitVector      `json:"direction,omitempty"`
+	Label     string                 `json:"label,omitempty"`
+	ColorRole types.OverlayColorRole `json:"colorRole,omitempty"`
+	RadiusPx  float64                `json:"radiusPx,omitempty"`
 }
 
 // SetManipulatorsArgs is the request of [MethodManipulatorsSet]: replace one

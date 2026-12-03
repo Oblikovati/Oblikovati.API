@@ -796,6 +796,10 @@ const (
 	MethodGraphicsNodeSetSelectable    = "graphicsNode.setSelectable"
 	MethodClientGraphicsRegisterMapper = "clientGraphics.registerColorMapper"
 	MethodClientGraphicsListMappers    = "clientGraphics.listColorMappers"
+	MethodClientGraphicsSetLegend      = "clientGraphics.setLegend"
+	MethodClientGraphicsDeleteLegend   = "clientGraphics.deleteLegend"
+	MethodClientGraphicsListLegends    = "clientGraphics.listLegends"
+	MethodClientGraphicsUpdateScalars  = "clientGraphics.updateScalars"
 
 	MethodInteractionGraphicsUpdate = "interactionGraphics.update"
 	MethodInteractionGraphicsClear  = "interactionGraphics.clear"
@@ -867,6 +871,8 @@ const (
 	MethodDockableWindowsDelete        = "dockableWindows.delete"
 	MethodDockableWindowsList          = "dockableWindows.list"
 	MethodDockableWindowsSetReferences = "dockableWindows.setReferences"
+	MethodDockableWindowsPatchControls = "dockableWindows.patchControls"
+	MethodDockableWindowsAppendLog     = "dockableWindows.appendLog"
 
 	// UI environments (M05-F03, #247; add-in environments: Oblikovati#667).
 	MethodUIListEnvironments = "ui.listEnvironments"
@@ -912,10 +918,14 @@ const (
 	MethodDialogsShowWebDialog  = "dialogs.showWebDialog"
 	MethodDialogsCloseWebDialog = "dialogs.closeWebDialog"
 	MethodDialogsListWebViews   = "dialogs.listWebViews"
+	MethodDialogsShowModal      = "dialogs.showModal"
+	MethodDialogsUpdateModal    = "dialogs.updateModal"
+	MethodDialogsCloseModal     = "dialogs.closeModal"
 
 	// Modal task panels built from declarative controls (FEM/parametric editing).
-	MethodTaskPanelShow  = "taskPanel.show"
-	MethodTaskPanelClose = "taskPanel.close"
+	MethodTaskPanelShow   = "taskPanel.show"
+	MethodTaskPanelUpdate = "taskPanel.update"
+	MethodTaskPanelClose  = "taskPanel.close"
 
 	// Document windows: frames & tabs (M05-F10, #617).
 	MethodWindowsListFrames  = "windows.listFrames"
@@ -944,9 +954,14 @@ const (
 	MethodUISetContextMenu      = "ui.setContextMenu"
 	MethodUIGetObjectVisibility = "ui.getObjectVisibility"
 	MethodUISetObjectVisibility = "ui.setObjectVisibility"
-	// Add-in UI environments (M05-F16, Oblikovati#667).
-	MethodUIRegisterEnvironment = "ui.registerEnvironment"
-	MethodUIActivateEnvironment = "ui.activateEnvironment"
+	// Add-in UI environments (M05-F16, Oblikovati#667) & workspace layouts.
+	MethodUIRegisterEnvironment         = "ui.registerEnvironment"
+	MethodUIActivateEnvironment         = "ui.activateEnvironment"
+	MethodUIRegisterParallelEnvironment = "ui.registerParallelEnvironment"
+	MethodUIActivateParallelEnvironment = "ui.activateParallelEnvironment"
+	MethodUIExitParallelEnvironment     = "ui.exitParallelEnvironment"
+	MethodUISetWorkspaceLayout          = "ui.setWorkspaceLayout"
+	MethodUIGetWorkspaceLayout          = "ui.getWorkspaceLayout"
 
 	// Application color schemes (M16-F06, Oblikovati#642): the named palettes (background,
 	// highlight, selection colors) the viewport and selection pipeline traffic in.
@@ -1155,6 +1170,14 @@ const (
 	// UI- and add-in-driven edits (emitted at the host model/session seams).
 	EventObjectRenamed   = "object.renamed"
 	EventPropertyChanged = "property.changed"
+
+	// Add-in UI extension events: breadcrumb navigation, task-panel "+" apply, declarative
+	// centered modal completion/actions, and live theme switches (Dark/Light/High-Contrast).
+	EventPanelBreadcrumbClicked = "panel.breadcrumbClicked"
+	EventTaskPanelApplied       = "taskPanel.applied"
+	EventModalDialogClosed      = "modalDialog.closed"
+	EventModalDialogAction      = "modalDialog.action"
+	EventThemeChanged           = "theme.changed"
 )
 
 // OKResult is the trivial success payload for mutating methods with no return value.

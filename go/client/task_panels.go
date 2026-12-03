@@ -21,6 +21,17 @@ func (t TaskPanels) Show(p wire.TaskPanelSpec) (wire.OKResult, error) {
 	return call[wire.OKResult](t.c, wire.MethodTaskPanelShow, wire.ShowTaskPanelArgs{Panel: p})
 }
 
+// Update refreshes an open floating task panel's controls, validation text, or OKDisabled state
+// in place without resetting focus or dismissing the panel.
+//
+//	client.TaskPanels().Update(wire.TaskPanelSpec{ID: "bc.fixed", Title: "Fixed Support", OKDisabled: false})
+//
+// mcp:tool task_panel_update
+// mcp:summary Update an open floating task panel's declarative controls or button enablement in place.
+func (t TaskPanels) Update(p wire.TaskPanelSpec) (wire.OKResult, error) {
+	return call[wire.OKResult](t.c, wire.MethodTaskPanelUpdate, wire.UpdateTaskPanelArgs{Panel: p})
+}
+
 // Close dismisses an open task panel programmatically.
 //
 // mcp:tool task_panel_close

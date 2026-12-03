@@ -3,6 +3,186 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const PANEL_GROUP: crate::types::PanelControlKind = crate::types::PanelControlKind(10);
+
+pub const PANEL_LABEL: crate::types::PanelControlKind = crate::types::PanelControlKind(0);
+
+pub const PANEL_LOG_VIEW: crate::types::PanelControlKind = crate::types::PanelControlKind(21);
+
+pub const PANEL_PLOT: crate::types::PanelControlKind = crate::types::PanelControlKind(19);
+
+pub const PANEL_PROGRESS_BAR: crate::types::PanelControlKind = crate::types::PanelControlKind(22);
+
+pub const PANEL_READOUT: crate::types::PanelControlKind = crate::types::PanelControlKind(18);
+
+pub const PANEL_REFERENCE_LIST: crate::types::PanelControlKind = crate::types::PanelControlKind(12);
+
+pub const PANEL_SEGMENTED: crate::types::PanelControlKind = crate::types::PanelControlKind(16);
+
+pub const PANEL_SEPARATOR: crate::types::PanelControlKind = crate::types::PanelControlKind(2);
+
+pub const PANEL_SLIDER: crate::types::PanelControlKind = crate::types::PanelControlKind(8);
+
+pub const PANEL_TABLE: crate::types::PanelControlKind = crate::types::PanelControlKind(14);
+
+pub const PANEL_TABS: crate::types::PanelControlKind = crate::types::PanelControlKind(11);
+
+pub const PANEL_TEXT_BOX: crate::types::PanelControlKind = crate::types::PanelControlKind(3);
+
+pub const PANEL_TREE: crate::types::PanelControlKind = crate::types::PanelControlKind(13);
+
+pub const PANEL_VALUE_EDITOR: crate::types::PanelControlKind = crate::types::PanelControlKind(4);
+
+pub const PARALLEL_TO_ORIGINAL_PROFILE: crate::types::SweepProfileOrientation =
+    crate::types::SweepProfileOrientation(59650);
+
+generated_dto! {
+#[doc = "```text\nParamAnomaly reports the irregularities of one parameter direction: whether\nthe parameterization wraps (and with what period), hits singular points\n(a sphere pole, a cone apex, a polyline corner), or runs unbounded.\n```"]
+pub struct ParamAnomaly {
+    pub periodic: bool => omitted("periodic", "crate::json::is_zero");
+    pub period: f64 => omitted_finite("period", "crate::json::is_zero");
+    pub singular: bool => omitted("singular", "crate::json::is_zero");
+    pub unbounded: bool => omitted("unbounded", "crate::json::is_zero");
+}
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nParameterDisplayFormat is how a parameter's numeric value is rendered for\ndisplay (parity: ParameterDisplayFormatEnum). It affects presentation only,\nnever the stored or model value. The numeric values are frozen at the\nreference API's ids and must never be renumbered.\n\nThis is the canonical, Apache-2.0 definition; the GPL implementation aliases\nit (ADR-0018).\n```"]
+pub struct ParameterDisplayFormat(pub i32);
+}
+
+generated_scalar! { string,
+#[doc = "```text\nParameterGroupKey is the immutable, locale-stable internal name that\nidentifies a custom parameter group for its whole life (M02-F05,\nOblikovati/Oblikovati#604). The editable, localizable display name lives\nbeside it; persistence, wire methods, and membership all address a group by\nthis key, so renaming the display never breaks references.\n\n\tkey := types.ParameterGroupKey(\"com.example.gears:ratios\")\n```"]
+pub struct ParameterGroupKey(pub std::borrow::Cow<'static, str>);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nParameterKind is a parameter's category, with stable explicit ids.\nModel/User/Table parameters are user-editable; Reference\n(driven by geometry) and Derived (linked from another document) are read-only.\n\nThis is the canonical, Apache-2.0 definition; the GPL implementation aliases it\n(model/param.ParameterKind) so existing call sites are unaffected.\n```"]
+pub struct ParameterKind(pub u8);
+}
+impl From<u8> for ParameterKind {
+    fn from(value: u8) -> Self {
+        Self(value)
+    }
+}
+impl From<ParameterKind> for u8 {
+    fn from(value: ParameterKind) -> Self {
+        value.0
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nPartAnnotationScale is Auto or a positive finite ratio of drawing to model units.\nAuto has numerator and denominator zero; Fixed and Custom require both positive.\nEquivalent ratios retain the mode and values chosen by the caller.\nExample: `scale := types.PartAnnotationScale{Mode: types.PartAnnotationScaleCustom, Numerator: 3, Denominator: 2}`.\n```"]
+pub struct PartAnnotationScale {
+    pub mode: crate::types::PartAnnotationScaleMode => required("mode");
+    pub numerator: u32 => required("numerator");
+    pub denominator: u32 => required("denominator");
+}
+}
+
+pub const PART_ANNOTATION_SCALE_AUTO: crate::types::PartAnnotationScaleMode =
+    crate::types::PartAnnotationScaleMode(std::borrow::Cow::Borrowed("auto"));
+
+pub const PART_ANNOTATION_SCALE_CUSTOM: crate::types::PartAnnotationScaleMode =
+    crate::types::PartAnnotationScaleMode(std::borrow::Cow::Borrowed("custom"));
+
+pub const PART_ANNOTATION_SCALE_FIXED: crate::types::PartAnnotationScaleMode =
+    crate::types::PartAnnotationScaleMode(std::borrow::Cow::Borrowed("fixed"));
+
+generated_scalar! { string,
+#[doc = "```text\nPartAnnotationScaleMode identifies an automatic, fixed-ratio, or custom ratio scale.\nExample: `mode := types.PartAnnotationScaleAuto`.\n```"]
+pub struct PartAnnotationScaleMode(pub std::borrow::Cow<'static, str>);
+}
+
+generated_dto! {
+#[doc = "```text\nPartDesignViewCamera is the complete viewport camera stored by a part view.\nScale is the view height at Target. Near and Far are positive clipping distances.\nEye, Target and Up form a usable finite camera frame. Projection selects the\nprojection mode; a host declines projection modes it cannot represent.\nExample: `camera := types.PartDesignViewCamera{Scale: 20, Near: 1, Far: 100}`.\n```"]
+pub struct PartDesignViewCamera {
+    pub eye: crate::types::Point => raw(rename = "eye");
+    pub target: crate::types::Point => raw(rename = "target");
+    pub up: crate::types::Vector => raw(rename = "up");
+    pub scale: f64 => finite("scale");
+    pub near: f64 => finite("near");
+    pub far: f64 => finite("far");
+    pub projection: crate::types::ProjectionTypeEnum => required("projection");
+}
+}
+
+pub const PART_FILE_EXTENSION: &str = ".opd";
+
+pub const PART_RIBBON: crate::types::RibbonKey =
+    crate::types::RibbonKey(std::borrow::Cow::Borrowed("Part"));
+
+pub const PARTS_LIST_ANNOTATION: crate::types::DrawingAnnotationKind =
+    crate::types::DrawingAnnotationKind(7);
+
+pub const PATH_AND_GUIDE_RAIL_SWEEP_DEF: crate::types::SweepDefinitionType =
+    crate::types::SweepDefinitionType(59138);
+
+pub const PATH_AND_GUIDE_RAIL_SWEEP_TYPE: crate::types::SweepType = crate::types::SweepType(104450);
+
+pub const PATH_AND_GUIDE_SURFACE_SWEEP_DEF: crate::types::SweepDefinitionType =
+    crate::types::SweepDefinitionType(59139);
+
+pub const PATH_AND_GUIDE_SURFACE_SWEEP_TYPE: crate::types::SweepType =
+    crate::types::SweepType(104451);
+
+pub const PATH_AND_SECTION_TWIST_SWEEP_TYPE: crate::types::SweepType =
+    crate::types::SweepType(104452);
+
+pub const PATH_AND_SECTION_TWISTS_SWEEP_DEF: crate::types::SweepDefinitionType =
+    crate::types::SweepDefinitionType(59140);
+
+pub const PATH_SWEEP_DEF: crate::types::SweepDefinitionType =
+    crate::types::SweepDefinitionType(59137);
+
+pub const PATH_SWEEP_TYPE: crate::types::SweepType = crate::types::SweepType(104449);
+
+generated_scalar! { integer,
+#[doc = "```text\nPatternBoundaryInclusion decides whether an occurrence inside/outside a bounding\nprofile is kept, by which point of the occurrence is tested (parity:\nPatternBoundaryInclusionEnum).\n```"]
+pub struct PatternBoundaryInclusion(pub i32);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nPatternComputeType selects how each occurrence's geometry is computed (parity:\nPatternComputeTypeEnum).\n```"]
+pub struct PatternComputeType(pub i32);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nPatternOrientation selects how each occurrence is rotated relative to the seed\n(parity: PatternOrientationEnum).\n```"]
+pub struct PatternOrientation(pub i32);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nPatternPositioningMethod selects how occurrences are positioned along a direction\n(parity: PatternPositioningMethodEnum).\n```"]
+pub struct PatternPositioningMethod(pub i32);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nPatternSpacingType interprets a pattern direction's spacing value (parity:\nPatternSpacingTypeEnum).\n```"]
+pub struct PatternSpacingType(pub i32);
+}
+
+pub const PER_ITEM_COLORS: crate::types::ColorBindingEnum = crate::types::ColorBindingEnum(19459);
+
+pub const PER_ITEM_NORMALS: crate::types::NormalBindingEnum =
+    crate::types::NormalBindingEnum(19715);
+
+pub const PER_STRIP_COLORS: crate::types::ColorBindingEnum = crate::types::ColorBindingEnum(19458);
+
+pub const PER_STRIP_NORMALS: crate::types::NormalBindingEnum =
+    crate::types::NormalBindingEnum(19714);
+
+pub const PER_VERTEX_COLORS: crate::types::ColorBindingEnum = crate::types::ColorBindingEnum(19457);
+
+pub const PER_VERTEX_NORMALS: crate::types::NormalBindingEnum =
+    crate::types::NormalBindingEnum(19713);
+
+pub const PERSPECTIVE_PROJECTION: crate::types::ProjectionTypeEnum =
+    crate::types::ProjectionTypeEnum(86274);
+
+pub const PERSPECTIVE_WITH_ORTHO_FACES_PROJECTION: crate::types::ProjectionTypeEnum =
+    crate::types::ProjectionTypeEnum(86275);
+
 generated_dto! {
 #[doc = "```text\nPhysicalProperties is the computed mass/geometry summary of a body or part given its\nmaterial's density. Volume/area/centroid come from geometry; mass = density × volume.\nLengths are in database units (cm), so volume is cm³, area cm², and — with density in\ng/cm³ — mass is grams.\n```"]
 pub struct PhysicalProperties {
@@ -22,7 +202,47 @@ pub struct PhysicalProperties {
 pub const PIXEL_SCALING_BEHAVIOR: crate::types::DisplayTransformBehaviorEnum =
     crate::types::DisplayTransformBehaviorEnum(26114);
 
+pub const PLACEMENT_HEADLESS: crate::types::CommandPlacement = crate::types::CommandPlacement(3);
+
+pub const PLACEMENT_PANEL_ACTION: crate::types::CommandPlacement =
+    crate::types::CommandPlacement(2);
+
+pub const PLACEMENT_POPUP_ITEM: crate::types::CommandPlacement = crate::types::CommandPlacement(1);
+
+pub const PLACEMENT_RIBBON: crate::types::CommandPlacement = crate::types::CommandPlacement(0);
+
 pub const PLANE_SURFACE: crate::types::SurfaceType = crate::types::SurfaceType(5890);
+
+generated_scalar! { string,
+#[doc = "```text\nPlotAxisScale selects linear or base-10 logarithmic scaling on a PanelPlot axis.\n```"]
+pub struct PlotAxisScale(pub std::borrow::Cow<'static, str>);
+}
+
+pub const PLOT_SCALE_LINEAR: crate::types::PlotAxisScale =
+    crate::types::PlotAxisScale(std::borrow::Cow::Borrowed("linear"));
+
+pub const PLOT_SCALE_LOG10: crate::types::PlotAxisScale =
+    crate::types::PlotAxisScale(std::borrow::Cow::Borrowed("log10"));
+
+pub const PLOT_SERIES_BAR: crate::types::PlotSeriesKind =
+    crate::types::PlotSeriesKind(std::borrow::Cow::Borrowed("bar"));
+
+pub const PLOT_SERIES_ERROR_BAND: crate::types::PlotSeriesKind =
+    crate::types::PlotSeriesKind(std::borrow::Cow::Borrowed("errorBand"));
+
+generated_scalar! { string,
+#[doc = "```text\nPlotSeriesKind selects how one data series renders inside a PanelPlot 2D chart.\n```"]
+pub struct PlotSeriesKind(pub std::borrow::Cow<'static, str>);
+}
+
+pub const PLOT_SERIES_LINE: crate::types::PlotSeriesKind =
+    crate::types::PlotSeriesKind(std::borrow::Cow::Borrowed("line"));
+
+pub const PLOT_SERIES_SCATTER: crate::types::PlotSeriesKind =
+    crate::types::PlotSeriesKind(std::borrow::Cow::Borrowed("scatter"));
+
+pub const PLOT_SERIES_STEP: crate::types::PlotSeriesKind =
+    crate::types::PlotSeriesKind(std::borrow::Cow::Borrowed("step"));
 
 generated_scalar! { string,
 #[doc = "```text\nPointCloudDisplayMode is how an attached point cloud is coloured in the viewport\n(Oblikovati/Oblikovati#645). Unlike the numeric-id enums, this is a lowercase string token so it\nis stable in the on-the-wire JSON and in the persisted `.obk` document without a lookup table:\n\n\tDefault   — the neutral marker colour (the pre-#645 look).\n\tRGB       — per-point colour decoded from the scan (LAS/PLY/E57), falling back to the marker\n\t            colour where a point carries none.\n\tIntensity — per-point greyscale mapped from the scan's intensity channel, normalised over the\n\t            cloud's decoded range, falling back to the marker colour when the cloud has no\n\t            usable intensity.\n\nThis is the canonical Apache-2.0 definition; the GPL implementation aliases it\n(pointcloud.DisplayMode) and maps it onto the renderer.\n```"]
@@ -241,223 +461,3 @@ pub const QUADRANT_NORTH: crate::types::ScreenQuadrant = crate::types::ScreenQua
 pub const QUADRANT_NORTH_EAST: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(1);
 
 pub const QUADRANT_NORTH_WEST: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(7);
-
-pub const QUADRANT_SOUTH: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(4);
-
-pub const QUADRANT_SOUTH_EAST: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(3);
-
-pub const QUADRANT_SOUTH_WEST: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(5);
-
-pub const QUADRANT_WEST: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(6);
-
-pub const QUARTER_SECTION_VIEW: crate::types::SectionViewType = crate::types::SectionViewType(1);
-
-pub const RADIUS_AND_ANGLE_BEND: crate::types::BendPartType = crate::types::BendPartType(83458);
-
-pub const RADIUS_AND_ARC_LENGTH_BEND: crate::types::BendPartType =
-    crate::types::BendPartType(83459);
-
-pub const RADIUS_DIMENSION: crate::types::DrawingDimensionType =
-    crate::types::DrawingDimensionType(3);
-
-generated_scalar! { integer,
-#[doc = "```text\nRayTracingQualityEnum is the quality/speed tier of the ray-traced realistic display, from\ndraft (fastest) to best (slowest). Frozen ids 95745–95750.\n```"]
-pub struct RayTracingQualityEnum(pub i32);
-}
-
-pub const REALISTIC_RENDERING: crate::types::DisplayModeEnum = crate::types::DisplayModeEnum(8709);
-
-pub const REFERENCE_MISSING: crate::types::ReferenceStatus = crate::types::ReferenceStatus(49668);
-
-pub const REFERENCE_OUT_OF_DATE: crate::types::ReferenceStatus =
-    crate::types::ReferenceStatus(49667);
-
-pub const REFERENCE_PARAM: crate::types::ParameterKind = crate::types::ParameterKind(3);
-
-pub const REFERENCE_REPLACED: crate::types::ReferenceStatus = crate::types::ReferenceStatus(49669);
-
-generated_scalar! { integer,
-#[doc = "```text\nReferenceStatus is the resolution state of one file-to-file reference — the\nsingle status vocabulary shared by file descriptors (M03-F07), external-file\nattachments (M03-F08) and, later, drawing/assembly references\n(Oblikovati/Oblikovati#608).\n\nThe values are a frozen block matching the reference API's reference-status\nenum; never renumber them.\n```"]
-pub struct ReferenceStatus(pub i32);
-}
-
-pub const REFERENCE_UNKNOWN: crate::types::ReferenceStatus = crate::types::ReferenceStatus(49665);
-
-pub const REFERENCE_UP_TO_DATE: crate::types::ReferenceStatus =
-    crate::types::ReferenceStatus(49666);
-
-pub const REGULAR_LOFT: crate::types::LoftType =
-    crate::types::LoftType(std::borrow::Cow::Borrowed("regular"));
-
-pub const RELIEF_ROUND: crate::types::ReliefShape = crate::types::ReliefShape(0);
-
-generated_scalar! { integer,
-#[doc = "```text\nReliefShape names the cut placed at the ends of a BEND so the material can fold without\ntearing the adjacent web — the reference CAD API's BendReliefShapeEnum.\n```"]
-pub struct ReliefShape(pub i32);
-}
-
-pub const RELIEF_STRAIGHT: crate::types::ReliefShape = crate::types::ReliefShape(1);
-
-pub const RELIEF_TEAR: crate::types::ReliefShape = crate::types::ReliefShape(2);
-
-pub const REMOVE_INTERNAL_PARTS: crate::types::ShrinkwrapRemoveStyle =
-    crate::types::ShrinkwrapRemoveStyle(2);
-
-pub const REMOVE_NONE: crate::types::ShrinkwrapRemoveStyle = crate::types::ShrinkwrapRemoveStyle(0);
-
-pub const REMOVE_SMALL_PARTS: crate::types::ShrinkwrapRemoveStyle =
-    crate::types::ShrinkwrapRemoveStyle(1);
-
-pub const REPRESENTATION_DESIGN_VIEW: crate::types::RepresentationKind =
-    crate::types::RepresentationKind(1);
-
-generated_scalar! { integer,
-#[doc = "```text\nRepresentationKind discriminates the three representation families.\n```"]
-pub struct RepresentationKind(pub u32);
-}
-
-pub const REPRESENTATION_LEVEL_OF_DETAIL: crate::types::RepresentationKind =
-    crate::types::RepresentationKind(3);
-
-pub const REPRESENTATION_POSITIONAL: crate::types::RepresentationKind =
-    crate::types::RepresentationKind(2);
-
-pub const REPRESENTATION_UNKNOWN: crate::types::RepresentationKind =
-    crate::types::RepresentationKind(0);
-
-pub const RESERVED_SUB_TYPE_PREFIX: &str = "org.oblikovati.";
-
-pub const RESOLUTION_HIGH: crate::types::MeshResolution =
-    crate::types::MeshResolution(std::borrow::Cow::Borrowed("high"));
-
-pub const RESOLUTION_LOW: crate::types::MeshResolution =
-    crate::types::MeshResolution(std::borrow::Cow::Borrowed("low"));
-
-pub const RESOLUTION_MEDIUM: crate::types::MeshResolution =
-    crate::types::MeshResolution(std::borrow::Cow::Borrowed("medium"));
-
-pub const REVISION_CLOUD_ANNOTATION: crate::types::DrawingAnnotationKind =
-    crate::types::DrawingAnnotationKind(1);
-
-pub const REVISION_TABLE_ANNOTATION: crate::types::DrawingAnnotationKind =
-    crate::types::DrawingAnnotationKind(10);
-
-pub const REVISION_TAG_ANNOTATION: crate::types::DrawingAnnotationKind =
-    crate::types::DrawingAnnotationKind(11);
-
-generated_dto! {
-#[doc = "```text\nRgba is a straight-alpha color with each channel in [0,1] — the shape Dear ImGui\n(ImVec4) and the head's draw overlays ([4]float32) both consume, so a theme color\ncrosses to the renderer without conversion. It is plain data; helpers parse/format\nthe \"#RRGGBB[AA]\" hex used in theme files and on the wire.\n\nThis is the canonical, Apache-2.0 definition; the GPL theme package aliases it\n(theme.Rgba = types.Rgba) so the head and renderer share one color type.\n```"]
-pub struct Rgba {
-    pub r: f32 => finite("R");
-    pub g: f32 => finite("G");
-    pub b: f32 => finite("B");
-    pub a: f32 => finite("A");
-}
-}
-
-generated_scalar! { string,
-#[doc = "```text\nRibbonKey is the internal name of one of the host's ribbons. There is one ribbon per\ndocument type plus ZeroDoc (shown when no document is open); the active ribbon is selected\nby the active document. An add-in targets a ribbon by this name when placing a control.\nThe names are stable wire values and must not be renamed.\n\nThis is the canonical, Apache-2.0 definition; the GPL implementation aliases it\n(app.RibbonKey) so existing call sites are unaffected.\n```"]
-pub struct RibbonKey(pub std::borrow::Cow<'static, str>);
-}
-
-pub const RIGHT_VIEW_ORIENTATION: crate::types::ViewOrientationTypeEnum =
-    crate::types::ViewOrientationTypeEnum(10755);
-
-generated_scalar! { integer,
-#[doc = "```text\nRipType names how a rip's cut is defined on its face — the reference CAD API's RipTypeEnum (#1965). Every rip\nacts on a RipFace; the type says what draws the cut across it: two points, one point, or the\nwhole face. The three are not degrees of the same cut — a single-point rip runs the face's full\nruling through the picked point, while a point-to-point rip is bounded by the two points.\n```"]
-pub struct RipType(pub i32);
-}
-
-pub const ROTATE_VIEW_OPERATION: crate::types::ViewOperationTypeEnum =
-    crate::types::ViewOperationTypeEnum(30209);
-
-pub const ROUGH_DISPLAY_QUALITY: crate::types::DisplayQualityEnum =
-    crate::types::DisplayQualityEnum(58883);
-
-pub const ROUNDED_ENDS_INSPECTION_BORDER: crate::types::InspectionShape =
-    crate::types::InspectionShape(2);
-
-pub const SAVED_CAMERA_VIEW_ORIENTATION: crate::types::ViewOrientationTypeEnum =
-    crate::types::ViewOrientationTypeEnum(10766);
-
-pub const SCREEN_DOOR_TRANSPARENCY: crate::types::TransparencyTypeEnum =
-    crate::types::TransparencyTypeEnum(58626);
-
-generated_scalar! { integer,
-#[doc = "```text\nScreenQuadrant is one slot of a radial marking menu — the ScreenQuadrantEnum\nequivalent (M05-F12, #619): eight directions around the cursor, clockwise from\nnorth.\n```"]
-pub struct ScreenQuadrant(pub u8);
-}
-impl From<u8> for ScreenQuadrant {
-    fn from(value: u8) -> Self {
-        Self(value)
-    }
-}
-impl From<ScreenQuadrant> for u8 {
-    fn from(value: ScreenQuadrant) -> Self {
-        value.0
-    }
-}
-
-pub const SCREEN_SPACE: crate::types::LineDefinitionSpaceEnum =
-    crate::types::LineDefinitionSpaceEnum(49921);
-
-generated_dto! {
-#[doc = "```text\nSectionPlane is a clipping plane carried by a design-view representation: a point on the\nplane and a normal. When the representation is active the half-space on the normal side is\nclipped away (Flipped swaps which side is removed), revealing the model's interior.\n```"]
-pub struct SectionPlane {
-    pub origin: crate::types::Point => raw(rename = "origin");
-    pub normal: crate::types::Vector => raw(rename = "normal");
-    pub flipped: bool => omitted("flipped", "crate::json::is_zero");
-}
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nSectionViewType selects how much of the model a section removes, matching the reference CAD API's\nSectionViewTypeEnum. The zero value is NoSectionView (a plain full cut). Quarter/half/\nthree-quarter carve away only part of the near material so the interior shows without hiding\nthe whole front. The through-depth and reverse-direction options are carried separately on the\nrequest (#1982).\n```"]
-pub struct SectionViewType(pub i32);
-}
-
-pub const SELECTION_LIST_BUTTON: crate::types::ButtonStyle = crate::types::ButtonStyle(4);
-
-pub const SEVERITY_ERROR: crate::types::MessageSeverity = crate::types::MessageSeverity(2);
-
-pub const SEVERITY_INFO: crate::types::MessageSeverity = crate::types::MessageSeverity(0);
-
-pub const SEVERITY_WARNING: crate::types::MessageSeverity = crate::types::MessageSeverity(1);
-
-pub const SHADED_HIDDEN_LINE_VIEW_STYLE: crate::types::DrawingViewStyle =
-    crate::types::DrawingViewStyle(5);
-
-pub const SHADED_RENDERING: crate::types::DisplayModeEnum = crate::types::DisplayModeEnum(8708);
-
-pub const SHADED_VIEW_STYLE: crate::types::DrawingViewStyle = crate::types::DrawingViewStyle(2);
-
-pub const SHADED_WITH_EDGES_RENDERING: crate::types::DisplayModeEnum =
-    crate::types::DisplayModeEnum(8710);
-
-pub const SHADED_WITH_HIDDEN_EDGES_RENDERING: crate::types::DisplayModeEnum =
-    crate::types::DisplayModeEnum(8707);
-
-generated_scalar! { integer,
-#[doc = "```text\nShadowDirectionEnum is the light source that casts the scene's shadows: a fixed\n45°/overhead direction, one of the four standard lights, or the environment image.\nThe numeric ids are stable, frozen values (92161–92168).\n\nThis is the canonical Apache-2.0 definition; the GPL implementation aliases it\n(app.ShadowDirectionEnum).\n```"]
-pub struct ShadowDirectionEnum(pub i32);
-}
-
-pub const SHEET_COLOR_SOURCE: crate::types::ColorSourceTypeEnum =
-    crate::types::ColorSourceTypeEnum(79108);
-
-pub const SHEET_LANDSCAPE: crate::types::SheetOrientation = crate::types::SheetOrientation(1);
-
-generated_scalar! { integer,
-#[doc = "```text\nSheetOrientation is how a sheet's standard dimensions are laid out. The zero value\nis SheetPortrait (width ≤ height); SheetLandscape swaps them.\n```"]
-pub struct SheetOrientation(pub i32);
-}
-
-pub const SHEET_PORTRAIT: crate::types::SheetOrientation = crate::types::SheetOrientation(0);
-
-generated_scalar! { integer,
-#[doc = "```text\nSheetSize names a standard drawing sheet size. The zero value is SheetSizeCustom,\nwhose dimensions come from the sheet's explicit width/height rather than the table.\n\nValues are part of the wire contract via [SheetSize.String]; the names — not the\nordinals — are what cross the wire, so reordering is safe but renaming is not.\n```"]
-pub struct SheetSize(pub i32);
-}
-
-pub const SHEET_SIZE_A0: crate::types::SheetSize = crate::types::SheetSize(1);
-
-pub const SHEET_SIZE_A1: crate::types::SheetSize = crate::types::SheetSize(2);

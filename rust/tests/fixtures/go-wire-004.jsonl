@@ -1,3 +1,21 @@
+{"Name":"types.EdgeCollectionKind","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.EdgeCollectionKind","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.EdgeCollectionKind","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.Electrical","Case":"zero","Payload":{"resistivity":0,"relativePermittivity":0},"Canonical":{"resistivity":0,"relativePermittivity":0},"Error":""}
+{"Name":"types.Electrical","Case":"filled","Payload":{"resistivity":1.25,"relativePermittivity":1.25},"Canonical":{"resistivity":1.25,"relativePermittivity":1.25},"Error":""}
+{"Name":"types.Electrical","Case":"empty","Payload":{"resistivity":1.25,"relativePermittivity":1.25},"Canonical":{"resistivity":1.25,"relativePermittivity":1.25},"Error":""}
+{"Name":"types.Environment","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.Environment","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.Environment","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ExchangeFormat","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.ExchangeFormat","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.ExchangeFormat","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.FeatureApproximationType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.FeatureApproximationType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.FeatureApproximationType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.FileLocationType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.FileLocationType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.FileLocationType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.FilletConcaveStrategy","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.FilletConcaveStrategy","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.FilletConcaveStrategy","Case":"empty","Payload":7,"Canonical":7,"Error":""}
@@ -97,6 +115,9 @@
 {"Name":"types.KeyChord","Case":"zero","Payload":{"key":""},"Canonical":{"key":""},"Error":""}
 {"Name":"types.KeyChord","Case":"filled","Payload":{"key":"example \u003c\u0026\u003e 日本語","ctrl":true,"alt":true,"shift":true},"Canonical":{"key":"example \u003c\u0026\u003e 日本語","ctrl":true,"alt":true,"shift":true},"Error":""}
 {"Name":"types.KeyChord","Case":"empty","Payload":{"key":"example \u003c\u0026\u003e 日本語","ctrl":true,"alt":true,"shift":true},"Canonical":{"key":"example \u003c\u0026\u003e 日本語","ctrl":true,"alt":true,"shift":true},"Error":""}
+{"Name":"types.LegendPlacement","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.LegendPlacement","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.LegendPlacement","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.LightDefinitionTypeEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.LightDefinitionTypeEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.LightDefinitionTypeEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
@@ -127,24 +148,3 @@
 {"Name":"types.MagneticClass","Case":"zero","Payload":"","Canonical":"","Error":""}
 {"Name":"types.MagneticClass","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.MagneticClass","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.MassPropertiesAccuracy","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.MassPropertiesAccuracy","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.MassPropertiesAccuracy","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.MateConstraintSolutionType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.MateConstraintSolutionType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.MateConstraintSolutionType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.MaterialRemoval","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.MaterialRemoval","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.MaterialRemoval","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.Matrix","Case":"zero","Payload":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"Canonical":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"Error":""}
-{"Name":"types.Matrix","Case":"filled","Payload":[1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25],"Canonical":[1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25],"Error":""}
-{"Name":"types.Matrix","Case":"empty","Payload":[1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25],"Canonical":[1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25],"Error":""}
-{"Name":"types.Matrix2d","Case":"zero","Payload":[0,0,0,0,0,0,0,0,0],"Canonical":[0,0,0,0,0,0,0,0,0],"Error":""}
-{"Name":"types.Matrix2d","Case":"filled","Payload":[1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25],"Canonical":[1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25],"Error":""}
-{"Name":"types.Matrix2d","Case":"empty","Payload":[1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25],"Canonical":[1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25],"Error":""}
-{"Name":"types.MeasureType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.MeasureType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.MeasureType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.Mechanical","Case":"zero","Payload":{"youngsModulus":0,"poissonsRatio":0,"yieldStrength":0,"ultimateTensileStrength":0},"Canonical":{"youngsModulus":0,"poissonsRatio":0,"yieldStrength":0,"ultimateTensileStrength":0},"Error":""}
-{"Name":"types.Mechanical","Case":"filled","Payload":{"youngsModulus":1.25,"poissonsRatio":1.25,"yieldStrength":1.25,"ultimateTensileStrength":1.25},"Canonical":{"youngsModulus":1.25,"poissonsRatio":1.25,"yieldStrength":1.25,"ultimateTensileStrength":1.25},"Error":""}
-{"Name":"types.Mechanical","Case":"empty","Payload":{"youngsModulus":1.25,"poissonsRatio":1.25,"yieldStrength":1.25,"ultimateTensileStrength":1.25},"Canonical":{"youngsModulus":1.25,"poissonsRatio":1.25,"yieldStrength":1.25,"ultimateTensileStrength":1.25},"Error":""}

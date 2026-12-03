@@ -53,4 +53,6 @@ mod bindings_023;
 pub use bindings_023::*;
 mod bindings_024;
 pub use bindings_024::*;
+mod bindings_025;
+pub use bindings_025::*;
 pub mod featureargs;

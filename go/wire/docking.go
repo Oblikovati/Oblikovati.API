@@ -48,6 +48,21 @@ type PanelControlSpec struct {
 	// data-grid header/body use distinct names).
 	TableColumns []string   `json:"tableColumns,omitempty"` // table: header column names
 	TableRows    []TableRow `json:"tableRows,omitempty"`    // table: data rows
+
+	// Semantic metadata, conditional visibility, validation & analytical widget payloads.
+	Unit            string                `json:"unit,omitempty"`            // physical unit symbol ("mm", "MPa", "W/(m^2*K)")
+	Tooltip         string                `json:"tooltip,omitempty"`         // row hover explanation
+	Placeholder     string                `json:"placeholder,omitempty"`     // muted hint when input/picker is empty
+	Enabled         *bool                 `json:"enabled,omitempty"`         // nil = enabled; false greys out input
+	Visible         *bool                 `json:"visible,omitempty"`         // nil = visible; false hides inactive conditional row
+	Collapsed       bool                  `json:"collapsed,omitempty"`       // accordion: true starts collapsed (default expanded)
+	CalloutSeverity types.CalloutSeverity `json:"calloutSeverity,omitempty"` // callout/validation severity
+	ValidationText  string                `json:"validationText,omitempty"`  // inline field error/warning message
+	Progress        float64               `json:"progress,omitempty"`        // progressBar: 0..1 fraction (<0 indeterminate)
+	Plot            *PanelPlotSpec        `json:"plot,omitempty"`            // plot: 2D scientific chart payload
+	Canvas          *PanelCanvas2DSpec    `json:"canvas,omitempty"`          // canvas2d: 2D scalar raster or SVG schematic
+	LogLines        []LogLineSpec         `json:"logLines,omitempty"`        // logView: initial console lines
+	MaxLogLines     int                   `json:"maxLogLines,omitempty"`     // logView: ring-buffer line cap
 }
 
 // DockableWindowSpec is one add-in dockable window (M05-F03, #247): a titled panel
@@ -55,11 +70,16 @@ type PanelControlSpec struct {
 // renders. Setting it again replaces title/content; Dock is only the initial
 // placement (the user's re-docking wins afterwards).
 type DockableWindowSpec struct {
-	ID       string             `json:"id"`
-	Title    string             `json:"title"`
-	Dock     types.DockingState `json:"dock,omitempty"`
-	Visible  bool               `json:"visible"`
-	Controls []PanelControlSpec `json:"controls,omitempty"`
+	ID               string             `json:"id"`
+	Title            string             `json:"title"`
+	IconSVG          string             `json:"iconSvg,omitempty"`
+	Dock             types.DockingState `json:"dock,omitempty"`
+	Placement        *DockPlacementSpec `json:"placement,omitempty"`
+	Visible          bool               `json:"visible"`
+	Breadcrumbs      []BreadcrumbItem   `json:"breadcrumbs,omitempty"`
+	HeaderCommandIDs []string           `json:"headerCommandIds,omitempty"`
+	Controls         []PanelControlSpec `json:"controls,omitempty"`
+	Footer           *PanelFooterSpec   `json:"footer,omitempty"`
 }
 
 // SetDockableWindowArgs is the request of [MethodDockableWindowsSet]: create the

@@ -25,6 +25,13 @@ pub struct ActivateOrientationArgs {
 }
 
 generated_dto! {
+#[doc = "```text\nActivateParallelEnvironmentArgs is the request of [MethodUIActivateParallelEnvironment]:\nenter the Parallel Environment named by ID (empty exits to the base modeling environment).\n```"]
+pub struct ActivateParallelEnvironmentArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nActivateViewArgs is the request of [MethodViewsActivate]: make the indexed view active.\n```"]
 pub struct ActivateViewArgs {
     pub document: u64 => omitted("document", "crate::json::is_zero");
@@ -450,13 +457,5 @@ generated_dto! {
 #[doc = "```text\nAddEntityIDResult is the trivial response carrying just a created entity's id (used by\n[MethodSketchAddFillRegion] and [MethodSketchAddText]).\n```"]
 pub struct AddEntityIDResult {
     pub entity_id: u64 => required("entityId");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAddErrorMessageArgs is the request of [MethodErrorsAddMessage]: report into the\nmessage center, under the innermost open section (or top-level).\n```"]
-pub struct AddErrorMessageArgs {
-    pub text: String => required("text");
-    pub severity: crate::types::MessageSeverity => omitted("severity", "crate::json::is_zero");
 }
 }

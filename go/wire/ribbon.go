@@ -19,16 +19,19 @@ type RibbonItemInfo struct {
 // so an add-in can mirror or extend the ribbon without guessing. Items holds a
 // split button's variants or a popup control's menu entries.
 type RibbonControlInfo struct {
-	CommandID   string            `json:"commandId"`
-	DisplayName string            `json:"displayName"`
-	Kind        types.ControlKind `json:"kind,omitempty"`
-	ButtonStyle types.ButtonStyle `json:"buttonStyle,omitempty"`
-	Icon        string            `json:"icon,omitempty"`
-	Tooltip     string            `json:"tooltip,omitempty"`
-	Alias       string            `json:"alias,omitempty"`
-	Enabled     bool              `json:"enabled"`
-	Active      bool              `json:"active,omitempty"`
-	Items       []RibbonItemInfo  `json:"items,omitempty"`
+	CommandID    string                 `json:"commandId"`
+	DisplayName  string                 `json:"displayName"`
+	Kind         types.ControlKind      `json:"kind,omitempty"`
+	ButtonStyle  types.ButtonStyle      `json:"buttonStyle,omitempty"`
+	Placement    types.CommandPlacement `json:"placement,omitempty"`
+	Icon         string                 `json:"icon,omitempty"`
+	IconSVG      string                 `json:"iconSvg,omitempty"`
+	IconSmallSVG string                 `json:"iconSmallSvg,omitempty"`
+	Tooltip      string                 `json:"tooltip,omitempty"`
+	Alias        string                 `json:"alias,omitempty"`
+	Enabled      bool                   `json:"enabled"`
+	Active       bool                   `json:"active,omitempty"`
+	Items        []RibbonItemInfo       `json:"items,omitempty"`
 }
 
 // RibbonSelectorInfo is a panel rendered as one drop-down selection box (a panel of
@@ -68,7 +71,11 @@ type ListRibbonResult struct {
 // Oblikovati/Oblikovati#667.
 type EnvironmentInfo struct {
 	Environment types.Environment `json:"environment"`
+	ID          string            `json:"id,omitempty"`
 	Name        string            `json:"name"`
+	ExitLabel   string            `json:"exitLabel,omitempty"`
+	IconSVG     string            `json:"iconSvg,omitempty"`
+	Ribbons     []types.RibbonKey `json:"ribbons,omitempty"`
 	Active      bool              `json:"active"`
 }
 

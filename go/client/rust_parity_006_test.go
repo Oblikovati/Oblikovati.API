@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityDimensionAdd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddDimension})
+	checkGoGroup(t, c, "Dimension", "Add")
+}
+
+func TestRustParityDimensionAddWith(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddDimension})
+	checkGoGroup(t, c, "Dimension", "AddWith")
+}
+
+func TestRustParityDimensionDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchDeleteDimension})
+	checkGoGroup(t, c, "Dimension", "Delete")
+}
+
 func TestRustParityDimensionMove(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchMoveDimension})
 	checkGoGroup(t, c, "Dimension", "Move")
@@ -34,6 +49,11 @@ func TestRustParityDisplaySettings(t *testing.T) {
 	checkGoGroup(t, c, "Display", "Settings")
 }
 
+func TestRustParityDockableWindowsAppendLog(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDockableWindowsAppendLog})
+	checkGoGroup(t, c, "DockableWindows", "AppendLog")
+}
+
 func TestRustParityDockableWindowsDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDockableWindowsDelete})
 	checkGoGroup(t, c, "DockableWindows", "Delete")
@@ -42,6 +62,11 @@ func TestRustParityDockableWindowsDelete(t *testing.T) {
 func TestRustParityDockableWindowsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDockableWindowsList})
 	checkGoGroup(t, c, "DockableWindows", "List")
+}
+
+func TestRustParityDockableWindowsPatchControls(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDockableWindowsPatchControls})
+	checkGoGroup(t, c, "DockableWindows", "PatchControls")
 }
 
 func TestRustParityDockableWindowsSet(t *testing.T) {
@@ -132,29 +157,4 @@ func TestRustParityDocumentsGetSketchSettings(t *testing.T) {
 func TestRustParityDocumentsGetUnits(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsGetUnits})
 	checkGoGroup(t, c, "Documents", "GetUnits")
-}
-
-func TestRustParityDocumentsHasInterest(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsHasInterest})
-	checkGoGroup(t, c, "Documents", "HasInterest")
-}
-
-func TestRustParityDocumentsImport(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsImport})
-	checkGoGroup(t, c, "Documents", "Import")
-}
-
-func TestRustParityDocumentsInterests(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsListInterests})
-	checkGoGroup(t, c, "Documents", "Interests")
-}
-
-func TestRustParityDocumentsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsList})
-	checkGoGroup(t, c, "Documents", "List")
-}
-
-func TestRustParityDocumentsListProperties(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsListProperties})
-	checkGoGroup(t, c, "Documents", "ListProperties")
 }

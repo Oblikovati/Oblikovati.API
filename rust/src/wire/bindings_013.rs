@@ -3,6 +3,155 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+generated_dto! {
+#[doc = "```text\nMeasureArgs is the request of [MethodAnalysisMeasure]: measure an entity (or pair) of the active\npart's body BodyIndex, identified by reference key(s). Type selects the quantity: \"length\"\n(edge KeyA), \"area\" (face KeyA), \"distance\" (straight line between vertices KeyA and KeyB),\n\"minDistance\" (closest approach between the two entities KeyA and KeyB, each a vertex/edge/face),\n\"angle\" (between two entities KeyA and KeyB — an edge's direction or a planar face's normal —\nor, when KeyC is given, the angle at apex vertex KeyB between vertices KeyA and KeyC), or\n\"loopLength\" (the perimeter of face KeyA — its outer boundary loop length).\n```"]
+pub struct MeasureArgs {
+    pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
+    pub type_: String => required("type");
+    pub key_a: String => required("keyA");
+    pub key_b: String => omitted("keyB", "crate::json::is_zero");
+    pub key_c: String => omitted("keyC", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMeasureResult is the response of [MethodAnalysisMeasure]: the measured value and its unit\n(\"mm\" for length/distance/minDistance, \"mm²\" for area, \"deg\" for angle).\n```"]
+pub struct MeasureResult {
+    pub type_: String => required("type");
+    pub value: f64 => finite("value");
+    pub unit: String => required("unit");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMeshColorsResult is the reply of [MethodViewportSetMeshColors]: the resulting state.\n```"]
+pub struct MeshColorsResult {
+    pub on: bool => required("on");
+    pub per_triangle: bool => required("perTriangle");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMessageEntry is one message-center entry.\n```"]
+pub struct MessageEntry {
+    pub text: String => required("text");
+    pub severity: crate::types::MessageSeverity => omitted("severity", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMessageSectionView is one section of [MethodErrorsList]: its own messages plus\nnested sections.\n```"]
+pub struct MessageSectionView {
+    pub title: String => omitted("title", "crate::json::is_zero");
+    pub messages: Option<Vec<crate::wire::MessageEntry>> => omitted("messages", "crate::json::slice_is_empty");
+    pub sections: Option<Vec<crate::wire::MessageSectionView>> => omitted("sections", "crate::json::slice_is_empty");
+}
+}
+
+pub const METHOD_ADD_INS_ACTIVATE: &str = "addins.activate";
+
+pub const METHOD_ADD_INS_CALL_AUTOMATION: &str = "addins.callAutomation";
+
+pub const METHOD_ADD_INS_DEACTIVATE: &str = "addins.deactivate";
+
+pub const METHOD_ADD_INS_GET: &str = "addins.get";
+
+pub const METHOD_ADD_INS_LIST: &str = "addins.list";
+
+pub const METHOD_ADD_INS_SET_LOAD_BEHAVIOR: &str = "addins.setLoadBehavior";
+
+pub const METHOD_ANALYSIS_MASS_PROPERTIES: &str = "analysis.massProperties";
+
+pub const METHOD_ANALYSIS_MEASURE: &str = "analysis.measure";
+
+pub const METHOD_ANALYSIS_MODEL_HEALTH: &str = "analysis.modelHealth";
+
+pub const METHOD_APPEARANCES_CREATE: &str = "appearances.create";
+
+pub const METHOD_APPEARANCES_GET: &str = "appearances.get";
+
+pub const METHOD_APPEARANCES_LIST: &str = "appearances.list";
+
+pub const METHOD_APPEARANCES_UPDATE: &str = "appearances.update";
+
+pub const METHOD_APPLICATION_API_VERSION: &str = "application.apiVersion";
+
+pub const METHOD_APPLICATION_GET_HUD_OPTIONS: &str = "application.getHudOptions";
+
+pub const METHOD_APPLICATION_SET_HUD_OPTIONS: &str = "application.setHudOptions";
+
+pub const METHOD_ASSEMBLY_ADD_VIRTUAL: &str = "assembly.addVirtual";
+
+pub const METHOD_ASSEMBLY_BOM_EXPORT: &str = "assembly.bomExport";
+
+pub const METHOD_ASSEMBLY_BOM_VIEW: &str = "assembly.bomView";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_ANGLE: &str = "assemblyConstraints.addAngle";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_CUSTOM: &str = "assemblyConstraints.addCustom";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_FLUSH: &str = "assemblyConstraints.addFlush";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_INSERT: &str = "assemblyConstraints.addInsert";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_MATE: &str = "assemblyConstraints.addMate";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_ROTATE_ROTATE: &str =
+    "assemblyConstraints.addRotateRotate";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_ROTATE_TRANSLATE: &str =
+    "assemblyConstraints.addRotateTranslate";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_SYMMETRY: &str = "assemblyConstraints.addSymmetry";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_TANGENT: &str = "assemblyConstraints.addTangent";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_TRANSITIONAL: &str =
+    "assemblyConstraints.addTransitional";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_TRANSLATE_TRANSLATE: &str =
+    "assemblyConstraints.addTranslateTranslate";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_DELETE: &str = "assemblyConstraints.delete";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_HEALTH: &str = "assemblyConstraints.health";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_LIST: &str = "assemblyConstraints.list";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_SET_LIMITS: &str = "assemblyConstraints.setLimits";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_SNAP: &str = "assemblyConstraints.snap";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_SOLVE: &str = "assemblyConstraints.solve";
+
+pub const METHOD_ASSEMBLY_COPY: &str = "assembly.copy";
+
+pub const METHOD_ASSEMBLY_DERIVE_BREAK_LINK: &str = "assembly.deriveBreakLink";
+
+pub const METHOD_ASSEMBLY_DERIVE_CREATE: &str = "assembly.deriveCreate";
+
+pub const METHOD_ASSEMBLY_DERIVE_STATUS: &str = "assembly.deriveStatus";
+
+pub const METHOD_ASSEMBLY_DERIVE_UPDATE: &str = "assembly.deriveUpdate";
+
+pub const METHOD_ASSEMBLY_DRIVE_PREVIEW: &str = "assemblyDrive.preview";
+
+pub const METHOD_ASSEMBLY_FEATURES_ADD: &str = "assemblyFeatures.add";
+
+pub const METHOD_ASSEMBLY_FEATURES_ADD_CHAMFER: &str = "assemblyFeatures.addChamfer";
+
+pub const METHOD_ASSEMBLY_FEATURES_ADD_EXTRUDE: &str = "assemblyFeatures.addExtrude";
+
+pub const METHOD_ASSEMBLY_FEATURES_ADD_FILLET: &str = "assemblyFeatures.addFillet";
+
+pub const METHOD_ASSEMBLY_FEATURES_ADD_HOLE: &str = "assemblyFeatures.addHole";
+
+pub const METHOD_ASSEMBLY_FEATURES_ADD_MOVE_FACE: &str = "assemblyFeatures.addMoveFace";
+
+pub const METHOD_ASSEMBLY_FEATURES_ADD_PROXY_CUT: &str = "assemblyFeatures.addProxyCut";
+
+pub const METHOD_ASSEMBLY_FEATURES_ADD_REVOLVE: &str = "assemblyFeatures.addRevolve";
+
 pub const METHOD_ASSEMBLY_FEATURES_ADD_SWEEP: &str = "assemblyFeatures.addSweep";
 
 pub const METHOD_ASSEMBLY_FEATURES_EDIT: &str = "assemblyFeatures.edit";
@@ -200,7 +349,11 @@ pub const METHOD_CLIENT_APPS_UNREGISTER: &str = "clientApps.unregister";
 
 pub const METHOD_CLIENT_GRAPHICS_DELETE: &str = "clientGraphics.delete";
 
+pub const METHOD_CLIENT_GRAPHICS_DELETE_LEGEND: &str = "clientGraphics.deleteLegend";
+
 pub const METHOD_CLIENT_GRAPHICS_LIST: &str = "clientGraphics.list";
+
+pub const METHOD_CLIENT_GRAPHICS_LIST_LEGENDS: &str = "clientGraphics.listLegends";
 
 pub const METHOD_CLIENT_GRAPHICS_LIST_MAPPERS: &str = "clientGraphics.listColorMappers";
 
@@ -208,7 +361,11 @@ pub const METHOD_CLIENT_GRAPHICS_REGISTER_MAPPER: &str = "clientGraphics.registe
 
 pub const METHOD_CLIENT_GRAPHICS_SET: &str = "clientGraphics.set";
 
+pub const METHOD_CLIENT_GRAPHICS_SET_LEGEND: &str = "clientGraphics.setLegend";
+
 pub const METHOD_CLIENT_GRAPHICS_SET_VISIBLE: &str = "clientGraphics.setVisible";
+
+pub const METHOD_CLIENT_GRAPHICS_UPDATE_SCALARS: &str = "clientGraphics.updateScalars";
 
 pub const METHOD_COLOR_SCHEMES_GET_ACTIVE: &str = "colorSchemes.getActive";
 
@@ -262,21 +419,31 @@ pub const METHOD_DESIGN_REPS_SET_APPEARANCE: &str = "designReps.setAppearance";
 
 pub const METHOD_DESIGN_REPS_SET_VISIBILITY: &str = "designReps.setVisibility";
 
+pub const METHOD_DIALOGS_CLOSE_MODAL: &str = "dialogs.closeModal";
+
 pub const METHOD_DIALOGS_CLOSE_WEB_DIALOG: &str = "dialogs.closeWebDialog";
 
 pub const METHOD_DIALOGS_LIST_WEB_VIEWS: &str = "dialogs.listWebViews";
 
 pub const METHOD_DIALOGS_SHOW_FILE_DIALOG: &str = "dialogs.showFileDialog";
 
+pub const METHOD_DIALOGS_SHOW_MODAL: &str = "dialogs.showModal";
+
 pub const METHOD_DIALOGS_SHOW_WEB_DIALOG: &str = "dialogs.showWebDialog";
+
+pub const METHOD_DIALOGS_UPDATE_MODAL: &str = "dialogs.updateModal";
 
 pub const METHOD_DISPLAY_GET_OPTIONS: &str = "display.getOptions";
 
 pub const METHOD_DISPLAY_SET_OPTIONS: &str = "display.setOptions";
 
+pub const METHOD_DOCKABLE_WINDOWS_APPEND_LOG: &str = "dockableWindows.appendLog";
+
 pub const METHOD_DOCKABLE_WINDOWS_DELETE: &str = "dockableWindows.delete";
 
 pub const METHOD_DOCKABLE_WINDOWS_LIST: &str = "dockableWindows.list";
+
+pub const METHOD_DOCKABLE_WINDOWS_PATCH_CONTROLS: &str = "dockableWindows.patchControls";
 
 pub const METHOD_DOCKABLE_WINDOWS_SET: &str = "dockableWindows.set";
 
@@ -295,171 +462,3 @@ pub const METHOD_DOCUMENT_GET_SKETCH_SETTINGS: &str = "document.getSketchSetting
 pub const METHOD_DOCUMENT_SET_DISPLAY_SETTINGS: &str = "document.setDisplaySettings";
 
 pub const METHOD_DOCUMENT_SET_END_OF_PART: &str = "document.setEndOfPart";
-
-pub const METHOD_DOCUMENT_SET_SKETCH_SETTINGS: &str = "document.setSketchSettings";
-
-pub const METHOD_DOCUMENTS_ACTIVATE: &str = "documents.activate";
-
-pub const METHOD_DOCUMENTS_ADD_ATTACHMENT: &str = "documents.addAttachment";
-
-pub const METHOD_DOCUMENTS_ADD_INTEREST: &str = "documents.addInterest";
-
-pub const METHOD_DOCUMENTS_BATCH_SAVE: &str = "documents.batchSave";
-
-pub const METHOD_DOCUMENTS_CLOSE: &str = "documents.close";
-
-pub const METHOD_DOCUMENTS_CLOSE_ALL: &str = "documents.closeAll";
-
-pub const METHOD_DOCUMENTS_CREATE: &str = "documents.create";
-
-pub const METHOD_DOCUMENTS_EXPORT: &str = "documents.export";
-
-pub const METHOD_DOCUMENTS_GET_PROPERTY: &str = "documents.getProperty";
-
-pub const METHOD_DOCUMENTS_GET_UNITS: &str = "documents.getUnits";
-
-pub const METHOD_DOCUMENTS_HAS_INTEREST: &str = "documents.hasInterest";
-
-pub const METHOD_DOCUMENTS_IMPORT: &str = "documents.import";
-
-pub const METHOD_DOCUMENTS_LIST: &str = "documents.list";
-
-pub const METHOD_DOCUMENTS_LIST_ATTACHMENTS: &str = "documents.listAttachments";
-
-pub const METHOD_DOCUMENTS_LIST_FILE_REFERENCES: &str = "documents.listFileReferences";
-
-pub const METHOD_DOCUMENTS_LIST_INTERESTS: &str = "documents.listInterests";
-
-pub const METHOD_DOCUMENTS_LIST_PROPERTIES: &str = "documents.listProperties";
-
-pub const METHOD_DOCUMENTS_LIST_SUB_TYPES: &str = "documents.listSubTypes";
-
-pub const METHOD_DOCUMENTS_LOAD_FULL: &str = "documents.loadFull";
-
-pub const METHOD_DOCUMENTS_OPEN: &str = "documents.open";
-
-pub const METHOD_DOCUMENTS_REBUILD: &str = "documents.rebuild";
-
-pub const METHOD_DOCUMENTS_REGISTER_SUB_TYPE: &str = "documents.registerSubType";
-
-pub const METHOD_DOCUMENTS_REMOVE_ATTACHMENT: &str = "documents.removeAttachment";
-
-pub const METHOD_DOCUMENTS_REMOVE_INTEREST: &str = "documents.removeInterest";
-
-pub const METHOD_DOCUMENTS_REQUIRES_UPDATE: &str = "documents.requiresUpdate";
-
-pub const METHOD_DOCUMENTS_SAVE: &str = "documents.save";
-
-pub const METHOD_DOCUMENTS_SAVE_AS: &str = "documents.saveAs";
-
-pub const METHOD_DOCUMENTS_SAVE_COPY_AS: &str = "documents.saveCopyAs";
-
-pub const METHOD_DOCUMENTS_SET_PROPERTY: &str = "documents.setProperty";
-
-pub const METHOD_DOCUMENTS_SET_UNITS: &str = "documents.setUnits";
-
-pub const METHOD_DOCUMENTS_UPDATE: &str = "documents.update";
-
-pub const METHOD_DRAWING_ADD_DEFAULT_BORDER: &str = "drawing.addDefaultBorder";
-
-pub const METHOD_DRAWING_ADD_SHEET: &str = "drawing.addSheet";
-
-pub const METHOD_DRAWING_ADD_SHEET_USING_FORMAT: &str = "drawing.addSheetUsingFormat";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_BALLOON: &str = "drawingAnnotations.addBalloon";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_BEND_NOTE: &str = "drawingAnnotations.addBendNote";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_CENTER_MARKS: &str = "drawingAnnotations.addCenterMarks";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_CENTERLINES: &str = "drawingAnnotations.addCenterlines";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_CHAMFER_NOTE: &str = "drawingAnnotations.addChamferNote";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_CO_G: &str = "drawingAnnotations.addCoG";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_CUSTOM_TABLE: &str = "drawingAnnotations.addCustomTable";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_DATUM: &str = "drawingAnnotations.addDatumFeature";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_FCF: &str = "drawingAnnotations.addFeatureControlFrame";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_HOLE_NOTES: &str = "drawingAnnotations.addHoleNotes";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_HOLE_TABLE: &str = "drawingAnnotations.addHoleTable";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_NOTE: &str = "drawingAnnotations.addNote";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_PARTS_LIST: &str = "drawingAnnotations.addPartsList";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_REV_TABLE: &str = "drawingAnnotations.addRevisionTable";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_REV_TAG: &str = "drawingAnnotations.addRevisionTag";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_REVISION_CLOUD: &str =
-    "drawingAnnotations.addRevisionCloud";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_SURFACE_TEXT: &str =
-    "drawingAnnotations.addSurfaceTexture";
-
-pub const METHOD_DRAWING_ANNOTATIONS_DELETE: &str = "drawingAnnotations.delete";
-
-pub const METHOD_DRAWING_ANNOTATIONS_LIST: &str = "drawingAnnotations.list";
-
-pub const METHOD_DRAWING_DEFINE_SHEET_FORMAT: &str = "drawing.defineSheetFormat";
-
-pub const METHOD_DRAWING_DIMENSIONS_ADD_ANGULAR: &str = "drawingDimensions.addAngular";
-
-pub const METHOD_DRAWING_DIMENSIONS_ADD_ARC_LENGTH: &str = "drawingDimensions.addArcLength";
-
-pub const METHOD_DRAWING_DIMENSIONS_ADD_BASELINE: &str = "drawingDimensions.addBaseline";
-
-pub const METHOD_DRAWING_DIMENSIONS_ADD_CHAIN: &str = "drawingDimensions.addChain";
-
-pub const METHOD_DRAWING_DIMENSIONS_ADD_LINEAR: &str = "drawingDimensions.addLinear";
-
-pub const METHOD_DRAWING_DIMENSIONS_ADD_ORDINATE: &str = "drawingDimensions.addOrdinate";
-
-pub const METHOD_DRAWING_DIMENSIONS_ADD_RADIAL: &str = "drawingDimensions.addRadial";
-
-pub const METHOD_DRAWING_DIMENSIONS_DELETE: &str = "drawingDimensions.delete";
-
-pub const METHOD_DRAWING_DIMENSIONS_LIST: &str = "drawingDimensions.list";
-
-pub const METHOD_DRAWING_DIMENSIONS_LIST_RETRIEVABLE: &str = "drawingDimensions.listRetrievable";
-
-pub const METHOD_DRAWING_DIMENSIONS_RETRIEVE: &str = "drawingDimensions.retrieve";
-
-pub const METHOD_DRAWING_DIMENSIONS_SET_INSPECTION: &str = "drawingDimensions.setInspection";
-
-pub const METHOD_DRAWING_DIMENSIONS_SET_TEXT_STYLE: &str = "drawingDimensions.setTextStyle";
-
-pub const METHOD_DRAWING_DIMENSIONS_SET_TOLERANCE: &str = "drawingDimensions.setTolerance";
-
-pub const METHOD_DRAWING_EXPORT_DXF: &str = "drawing.exportDXF";
-
-pub const METHOD_DRAWING_LIST_SHEETS: &str = "drawing.listSheets";
-
-pub const METHOD_DRAWING_REMOVE_SHEET: &str = "drawing.removeSheet";
-
-pub const METHOD_DRAWING_SET_ACTIVE_SHEET: &str = "drawing.setActiveSheet";
-
-pub const METHOD_DRAWING_SET_MODEL_REFERENCE: &str = "drawing.setModelReference";
-
-pub const METHOD_DRAWING_SET_SHEET_REVISION: &str = "drawing.setSheetRevision";
-
-pub const METHOD_DRAWING_SET_TITLE_BLOCK: &str = "drawing.setTitleBlock";
-
-pub const METHOD_DRAWING_SKETCHES_ADD: &str = "drawingSketches.add";
-
-pub const METHOD_DRAWING_SKETCHES_ADD_ENTITY: &str = "drawingSketches.addEntity";
-
-pub const METHOD_DRAWING_SKETCHES_ADD_HATCH: &str = "drawingSketches.addHatchRegion";
-
-pub const METHOD_DRAWING_SKETCHES_LIST: &str = "drawingSketches.list";
-
-pub const METHOD_DRAWING_STYLES_GET_ACTIVE_STYLE: &str = "drawingStyles.getActiveStyle";
-
-pub const METHOD_DRAWING_STYLES_LIST_STANDARDS: &str = "drawingStyles.listStandards";
-
-pub const METHOD_DRAWING_STYLES_SET_STANDARD: &str = "drawingStyles.setStandard";

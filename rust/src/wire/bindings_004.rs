@@ -4,6 +4,62 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nBrepBooleanArgs is the request of [MethodBrepBoolean]: the blank (a\ntransient handle — it is modified in place) combined with the tool under\nOperation (a [oblikovati.org/api/types.BooleanType] wire spelling).\n```"]
+pub struct BrepBooleanArgs {
+    pub blank_handle: i64 => required("blankHandle");
+    pub tool: crate::wire::BrepBodyRef => required("tool");
+    pub operation: String => required("operation");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrepCopyArgs is the request of [MethodBrepCopy].\n```"]
+pub struct BrepCopyArgs {
+    pub source: crate::wire::BrepBodyRef => required("source");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrepCreateFromDefinitionArgs is the request of\n[MethodBrepCreateFromDefinition]: the bottom-up definition graph.\n```"]
+pub struct BrepCreateFromDefinitionArgs {
+    pub definition: crate::types::BrepBodyDefinition => required("definition");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrepCreateFromDefinitionResult is the response: a handle on success, the\nper-definition issues otherwise (no body is created when issues exist).\n```"]
+pub struct BrepCreateFromDefinitionResult {
+    pub handle: i64 => omitted("handle", "crate::json::is_zero");
+    pub stats: crate::wire::BrepBodyStats => required("stats");
+    pub issues: Option<Vec<crate::types::BrepDefinitionIssue>> => omitted("issues", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrepDeleteFacesArgs is the request of [MethodBrepDeleteFaces]: faces named\nby reference key are deleted (or with KeepInstead, everything BUT them);\nthe openings stay open (the result may become a surface body).\n```"]
+pub struct BrepDeleteFacesArgs {
+    pub handle: i64 => required("handle");
+    pub face_keys: Option<Vec<String>> => required("faceKeys");
+    pub keep_instead: bool => omitted("keepInstead", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrepHandleArgs addresses one transient body.\n```"]
+pub struct BrepHandleArgs {
+    pub handle: i64 => required("handle");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrepHandleResult is the common \"a transient body came back\" payload.\n```"]
+pub struct BrepHandleResult {
+    pub handle: i64 => required("handle");
+    pub stats: crate::wire::BrepBodyStats => required("stats");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nBrepIdenticalBodiesArgs is the request of [MethodBrepIdenticalBodies].\n```"]
 pub struct BrepIdenticalBodiesArgs {
     pub sources: Option<Vec<crate::wire::BrepBodyRef>> => required("sources");
@@ -145,6 +201,12 @@ pub struct BrowserNodeSpec {
     pub icon: String => omitted("icon", "crate::json::is_zero");
 #[doc = "```text\ninline themed glyph (add-in nodes)\n```"]
     pub icon_svg: String => omitted("iconSVG", "crate::json::is_zero");
+    pub status: crate::types::BrowserNodeStatus => omitted("status", "crate::json::is_zero");
+    pub badge_text: String => omitted("badgeText", "crate::json::is_zero");
+    pub visible: Option<Box<bool>> => omitted("visible", "Option::is_none");
+    pub selected: bool => omitted("selected", "crate::json::is_zero");
+    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
+    pub highlight_refs: Option<Vec<String>> => omitted("highlightRefs", "crate::json::slice_is_empty");
     pub expanded: bool => omitted("expanded", "crate::json::is_zero");
     pub menu: Option<Vec<crate::wire::BrowserMenuItem>> => omitted("menu", "crate::json::slice_is_empty");
     pub children: Option<Vec<crate::wire::BrowserNodeSpec>> => omitted("children", "crate::json::slice_is_empty");
@@ -211,6 +273,14 @@ pub struct CameraView {
     pub fov: f64 => finite("fov");
 #[doc = "```text\nProjection is how the view projects: orthographic (parallel), perspective, or perspective\nwith orthographic view-cube faces. It is a property of the VIEW, not of the look-at frame,\nand was previously reachable only as the global new-window default — so a client could not\ntell whether what it captured was foreshortened.\n```"]
     pub projection: crate::types::ProjectionTypeEnum => omitted("projection", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCanvasCalloutHotspot links an editable panel control (ParameterID) to an SVG element ID\ninside a [types.Canvas2DSchematicSVG] diagram so focusing the input highlights its callout.\n```"]
+pub struct CanvasCalloutHotspot {
+    pub parameter_id: String => required("parameterId");
+    pub element_id: String => required("elementId");
 }
 }
 
@@ -383,82 +453,8 @@ pub struct CloseDocumentsResult {
 }
 
 generated_dto! {
-#[doc = "```text\nCloseTaskPanelArgs is the request of [MethodTaskPanelClose] (programmatic dismissal).\n```"]
-pub struct CloseTaskPanelArgs {
+#[doc = "```text\nCloseModalDialogArgs is the request of [MethodDialogsCloseModal].\n```"]
+pub struct CloseModalDialogArgs {
     pub id: String => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCloseViewArgs is the request of [MethodViewsClose]: remove the indexed view. Closing\nthe last remaining view of a document is refused (a document always has ≥1 view).\n```"]
-pub struct CloseViewArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-    pub index: i64 => required("index");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCloseViewTabArgs is the request of [MethodWindowsCloseTab]; Force discards\nunsaved changes (otherwise the document is saved first).\n```"]
-pub struct CloseViewTabArgs {
-    pub document: u64 => required("document");
-    pub force: bool => omitted("force", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCloseWebDialogArgs is the request of [MethodDialogsCloseWebDialog].\n```"]
-pub struct CloseWebDialogArgs {
-    pub id: String => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nColorMapperInfo is one entry of [ColorMappersResult]: a registered named mapper.\n```"]
-pub struct ColorMapperInfo {
-    pub name: String => required("name");
-    pub stop_count: i64 => required("stopCount");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nColorMappersResult is the response of [MethodClientGraphicsListMappers].\n```"]
-pub struct ColorMappersResult {
-    pub mappers: Option<Vec<crate::wire::ColorMapperInfo>> => required("mappers");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nColorSchemeView is the JSON shape of one color scheme — the element of\n[ColorSchemesResult] and the response of [MethodColorSchemesGetActive] /\n[MethodColorSchemesSetActive]. The background colors honor BackgroundType: ScreenColor for\na solid background, Top/BottomScreenColor for a gradient. Highlight/select colors feed the\nselection pipeline.\n```"]
-pub struct ColorSchemeView {
-    pub name: String => required("name");
-    pub active: bool => required("active");
-    pub background_type: crate::types::BackgroundTypeEnum => required("backgroundType");
-    pub screen_color: crate::types::Color => required("screenColor");
-    pub top_screen: crate::types::Color => required("topScreenColor");
-    pub bottom_screen: crate::types::Color => required("bottomScreenColor");
-    pub highlight: crate::types::Color => required("highlightColor");
-    pub primary_select: crate::types::Color => required("primarySelectColor");
-    pub second_select: crate::types::Color => required("secondarySelectColor");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nColorSchemesResult is the response of [MethodColorSchemesList]: every scheme, with the\nactive one flagged.\n```"]
-pub struct ColorSchemesResult {
-    pub schemes: Option<Vec<crate::wire::ColorSchemeView>> => required("schemes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nColorStyleView is the JSON shape of one color style — the element of [ColorStylesResult] and\nthe response of [MethodStylesGet] / [MethodStylesSet] and the request of the latter. The\ncolor components are full [types.Color] value objects; Shininess/Opacity are in [0,1].\n```"]
-pub struct ColorStyleView {
-    pub name: String => required("name");
-    pub diffuse: crate::types::Color => required("diffuse");
-    pub ambient: crate::types::Color => required("ambient");
-    pub specular: crate::types::Color => required("specular");
-    pub emissive: crate::types::Color => required("emissive");
-    pub shininess: f64 => finite("shininess");
-    pub opacity: f64 => finite("opacity");
-    pub location: crate::types::StyleLocationEnum => required("location");
 }
 }

@@ -77,3 +77,27 @@ func (d DockableWindows) Delete(id string) (wire.OKResult, error) {
 func (d DockableWindows) List() (wire.ListDockableWindowsResult, error) {
 	return call[wire.ListDockableWindowsResult](d.c, wire.MethodDockableWindowsList, nil)
 }
+
+// PatchControls merges updated PanelControlSpec entries into an existing dockable window by
+// Control.ID (including nested accordion/tab children), refreshing values, readouts, plots,
+// validation messages, or visibility without resending the full window spec.
+//
+//	client.DockableWindows().PatchControls("sim.panel", []wire.PanelControlSpec{{ID: "mass", Value: "1.84", Unit: "kg"}})
+//
+// mcp:tool dockable_windows_patch_controls
+// mcp:summary Patch specific controls inside an add-in dockable window by control id without replacing the whole window.
+func (d DockableWindows) PatchControls(windowID string, controls []wire.PanelControlSpec) (wire.OKResult, error) {
+	args := wire.PatchDockableWindowControlsArgs{WindowId: windowID, Controls: controls}
+	return call[wire.OKResult](d.c, wire.MethodDockableWindowsPatchControls, args)
+}
+
+// AppendLog appends structured log lines to a PanelLogView console inside a dockable window
+// (optionally clearing prior lines first) without rebuilding the control tree.
+//
+//	client.DockableWindows().AppendLog(wire.AppendDockableWindowLogArgs{WindowId: "sim.monitor", ControlId: "log", Lines: []wire.LogLineSpec{{Text: "Converged"}}})
+//
+// mcp:tool dockable_windows_append_log
+// mcp:summary Append streaming log lines to a PanelLogView console inside an add-in dockable window.
+func (d DockableWindows) AppendLog(args wire.AppendDockableWindowLogArgs) (wire.OKResult, error) {
+	return call[wire.OKResult](d.c, wire.MethodDockableWindowsAppendLog, args)
+}

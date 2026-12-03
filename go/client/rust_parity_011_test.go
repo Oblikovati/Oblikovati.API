@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityFlatPatternSetBendOrder(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFlatPatternSetBendOrder})
+	checkGoGroup(t, c, "FlatPattern", "SetBendOrder")
+}
+
+func TestRustParityFlatPatternSetSettings(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFlatPatternSetSettings})
+	checkGoGroup(t, c, "FlatPattern", "SetSettings")
+}
+
+func TestRustParityFontsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFontsList})
+	checkGoGroup(t, c, "Fonts", "List")
+}
+
+func TestRustParityFreeformCreaseEdges(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFreeformCreaseEdges})
+	checkGoGroup(t, c, "Freeform", "CreaseEdges")
+}
+
+func TestRustParityFreeformMoveVertices(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFreeformMoveVertices})
+	checkGoGroup(t, c, "Freeform", "MoveVertices")
+}
+
 func TestRustParityFreeformSetLevel(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFreeformSetLevel})
 	checkGoGroup(t, c, "Freeform", "SetLevel")
@@ -24,6 +49,16 @@ func TestRustParityGraphicsDelete(t *testing.T) {
 	checkGoGroup(t, c, "Graphics", "Delete")
 }
 
+func TestRustParityGraphicsDeleteLegend(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsDeleteLegend})
+	checkGoGroup(t, c, "Graphics", "DeleteLegend")
+}
+
+func TestRustParityGraphicsLegends(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsListLegends})
+	checkGoGroup(t, c, "Graphics", "Legends")
+}
+
 func TestRustParityGraphicsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodClientGraphicsList})
 	checkGoGroup(t, c, "Graphics", "List")
@@ -37,6 +72,11 @@ func TestRustParityGraphicsRegisterColorMapper(t *testing.T) {
 func TestRustParityGraphicsSet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodClientGraphicsSet})
 	checkGoGroup(t, c, "Graphics", "Set")
+}
+
+func TestRustParityGraphicsSetLegend(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsSetLegend})
+	checkGoGroup(t, c, "Graphics", "SetLegend")
 }
 
 func TestRustParityGraphicsSetNodeSelectable(t *testing.T) {
@@ -57,6 +97,11 @@ func TestRustParityGraphicsSetNodeVisible(t *testing.T) {
 func TestRustParityGraphicsSetVisible(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodClientGraphicsSetVisible})
 	checkGoGroup(t, c, "Graphics", "SetVisible")
+}
+
+func TestRustParityGraphicsUpdateScalars(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsUpdateScalars})
+	checkGoGroup(t, c, "Graphics", "UpdateScalars")
 }
 
 func TestRustParityHelpDisplay(t *testing.T) {
@@ -112,49 +157,4 @@ func TestRustParityKeymapExport(t *testing.T) {
 func TestRustParityKeymapImport(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodKeymapImport})
 	checkGoGroup(t, c, "Keymap", "Import")
-}
-
-func TestRustParityKeymapList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodKeymapList})
-	checkGoGroup(t, c, "Keymap", "List")
-}
-
-func TestRustParityKeymapReset(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodKeymapReset})
-	checkGoGroup(t, c, "Keymap", "Reset")
-}
-
-func TestRustParityKeymapResetAll(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodKeymapResetAll})
-	checkGoGroup(t, c, "Keymap", "ResetAll")
-}
-
-func TestRustParityKeymapSetAlias(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodKeymapSetAlias})
-	checkGoGroup(t, c, "Keymap", "SetAlias")
-}
-
-func TestRustParityKeymapSetChord(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodKeymapSetChord})
-	checkGoGroup(t, c, "Keymap", "SetChord")
-}
-
-func TestRustParityLODRepsActivate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLODRepsActivate})
-	checkGoGroup(t, c, "LODReps", "Activate")
-}
-
-func TestRustParityLODRepsCapture(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLODRepsCapture})
-	checkGoGroup(t, c, "LODReps", "Capture")
-}
-
-func TestRustParityLODRepsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLODRepsDelete})
-	checkGoGroup(t, c, "LODReps", "Delete")
-}
-
-func TestRustParityLODRepsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLODRepsList})
-	checkGoGroup(t, c, "LODReps", "List")
 }

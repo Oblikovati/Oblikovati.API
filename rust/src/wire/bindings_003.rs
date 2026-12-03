@@ -4,6 +4,52 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nAssemblyJointsResult is the reply of [MethodAssemblyJointsList]: the active assembly's\njoint set in creation order.\n```"]
+pub struct AssemblyJointsResult {
+    pub joints: Option<Vec<crate::wire::JointInfo>> => required("joints");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nAssemblyOptions is the assembly-editing option set.\n```"]
+pub struct AssemblyOptions {
+    pub part_features_initially_adaptive: bool => omitted("partFeaturesInitiallyAdaptive", "crate::json::is_zero");
+    pub defer_update: bool => omitted("deferUpdate", "crate::json::is_zero");
+    pub only_active_component_is_opaque: bool => omitted("onlyActiveComponentIsOpaque", "crate::json::is_zero");
+    pub place_and_ground_first_component_at_origin: bool => required("placeAndGroundFirstComponentAtOrigin");
+    pub enable_constraint_redundancy_analysis: bool => required("enableConstraintRedundancyAnalysis");
+    pub delete_component_pattern_sources: bool => omitted("deleteComponentPatternSources", "crate::json::is_zero");
+    pub section_all_parts: bool => omitted("sectionAllParts", "crate::json::is_zero");
+    pub use_last_occurrence_orientation_for_placement: bool => omitted("useLastOccurrenceOrientationForPlacement", "crate::json::is_zero");
+    pub default_level_of_detail: String => omitted("defaultLevelOfDetail", "crate::json::is_zero");
+    pub default_design_view: String => omitted("defaultDesignView", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nAssemblyOptionsResult is the reply of [MethodAssemblyOptionsGet] and [MethodAssemblyOptionsSet]:\nthe assembly's current editing options.\n```"]
+pub struct AssemblyOptionsResult {
+    pub options: crate::wire::AssemblyOptions => required("options");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nAssetRefArgs identifies an asset by id ([MethodAppearancesGet]/[MethodMaterialsGet]).\n```"]
+pub struct AssetRefArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nAssignAppearanceArgs overrides the appearance at a scope (\"part\", \"body\", or \"face\").\nKey is the hex reference key of the body/face (empty for the part default).\n```"]
+pub struct AssignAppearanceArgs {
+    pub scope: String => required("scope");
+    pub key: String => omitted("key", "crate::json::is_zero");
+    pub appearance_id: String => required("appearanceId");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nAssignMaterialArgs assigns a material to a body, or to the part default when BodyKey is\nempty. BodyKey is the body's hex reference key (stable across recompute).\n```"]
 pub struct AssignMaterialArgs {
     pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
@@ -388,6 +434,14 @@ pub struct BodyWiresResult {
 }
 
 generated_dto! {
+#[doc = "```text\nBreadcrumbItem is one clickable segment in a dockable inspector's 30px header trail\n(e.g. \"Job 1 › Pocket 2 › Tool T4\"), allowing in-place sub-entity navigation inside a\nsingle Right Dock inspector without spawning extra windows.\n```"]
+pub struct BreadcrumbItem {
+    pub id: String => required("id");
+    pub label: String => required("label");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nBrepBodyRef addresses an operation source: exactly one of Handle (transient,\n1-based) or BodyIndex (document body) must be set.\n```"]
 pub struct BrepBodyRef {
     pub handle: i64 => omitted("handle", "crate::json::is_zero");
@@ -405,61 +459,5 @@ pub struct BrepBodyStats {
     pub shells: i64 => required("shells");
     pub wires: i64 => required("wires");
     pub volume: f64 => finite("volume");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBrepBooleanArgs is the request of [MethodBrepBoolean]: the blank (a\ntransient handle — it is modified in place) combined with the tool under\nOperation (a [oblikovati.org/api/types.BooleanType] wire spelling).\n```"]
-pub struct BrepBooleanArgs {
-    pub blank_handle: i64 => required("blankHandle");
-    pub tool: crate::wire::BrepBodyRef => required("tool");
-    pub operation: String => required("operation");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBrepCopyArgs is the request of [MethodBrepCopy].\n```"]
-pub struct BrepCopyArgs {
-    pub source: crate::wire::BrepBodyRef => required("source");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBrepCreateFromDefinitionArgs is the request of\n[MethodBrepCreateFromDefinition]: the bottom-up definition graph.\n```"]
-pub struct BrepCreateFromDefinitionArgs {
-    pub definition: crate::types::BrepBodyDefinition => required("definition");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBrepCreateFromDefinitionResult is the response: a handle on success, the\nper-definition issues otherwise (no body is created when issues exist).\n```"]
-pub struct BrepCreateFromDefinitionResult {
-    pub handle: i64 => omitted("handle", "crate::json::is_zero");
-    pub stats: crate::wire::BrepBodyStats => required("stats");
-    pub issues: Option<Vec<crate::types::BrepDefinitionIssue>> => omitted("issues", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBrepDeleteFacesArgs is the request of [MethodBrepDeleteFaces]: faces named\nby reference key are deleted (or with KeepInstead, everything BUT them);\nthe openings stay open (the result may become a surface body).\n```"]
-pub struct BrepDeleteFacesArgs {
-    pub handle: i64 => required("handle");
-    pub face_keys: Option<Vec<String>> => required("faceKeys");
-    pub keep_instead: bool => omitted("keepInstead", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBrepHandleArgs addresses one transient body.\n```"]
-pub struct BrepHandleArgs {
-    pub handle: i64 => required("handle");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBrepHandleResult is the common \"a transient body came back\" payload.\n```"]
-pub struct BrepHandleResult {
-    pub handle: i64 => required("handle");
-    pub stats: crate::wire::BrepBodyStats => required("stats");
 }
 }

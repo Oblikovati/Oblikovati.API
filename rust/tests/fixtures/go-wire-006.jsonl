@@ -1,3 +1,36 @@
+{"Name":"types.PlotAxisScale","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.PlotAxisScale","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.PlotAxisScale","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.PlotSeriesKind","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.PlotSeriesKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.PlotSeriesKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.Point","Case":"zero","Payload":[0,0,0],"Canonical":[0,0,0],"Error":""}
+{"Name":"types.Point","Case":"filled","Payload":[1.25,1.25,1.25],"Canonical":[1.25,1.25,1.25],"Error":""}
+{"Name":"types.Point","Case":"empty","Payload":[1.25,1.25,1.25],"Canonical":[1.25,1.25,1.25],"Error":""}
+{"Name":"types.Point2d","Case":"zero","Payload":[0,0],"Canonical":[0,0],"Error":""}
+{"Name":"types.Point2d","Case":"filled","Payload":[1.25,1.25],"Canonical":[1.25,1.25],"Error":""}
+{"Name":"types.Point2d","Case":"empty","Payload":[1.25,1.25],"Canonical":[1.25,1.25],"Error":""}
+{"Name":"types.PointCloudDisplayMode","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.PointCloudDisplayMode","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.PointCloudDisplayMode","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.PointInferenceKind","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.PointInferenceKind","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.PointInferenceKind","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.PointRenderStyleEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.PointRenderStyleEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.PointRenderStyleEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ProjectCurveToSurfaceType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.ProjectCurveToSurfaceType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ProjectCurveToSurfaceType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ProjectionDirection","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.ProjectionDirection","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ProjectionDirection","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ProjectionTypeEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.ProjectionTypeEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ProjectionTypeEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.PromptRestriction","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.PromptRestriction","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.PromptRestriction","Case":"empty","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.PunchRepresentationType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.PunchRepresentationType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.PunchRepresentationType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
@@ -115,36 +148,3 @@
 {"Name":"types.StartupActionType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.StartupActionType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.StartupActionType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.StartupSketchPlane","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.StartupSketchPlane","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.StartupSketchPlane","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.StyleLocationEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.StyleLocationEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.StyleLocationEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SurfaceContinuity","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.SurfaceContinuity","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.SurfaceContinuity","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.SurfaceGeometryForm","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.SurfaceGeometryForm","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SurfaceGeometryForm","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SurfaceType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.SurfaceType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SurfaceType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SweepDefinitionType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.SweepDefinitionType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SweepDefinitionType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SweepProfileOrientation","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.SweepProfileOrientation","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SweepProfileOrientation","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SweepProfileScaling","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.SweepProfileScaling","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SweepProfileScaling","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SweepType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.SweepType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SweepType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.TextHorizontalAlign","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.TextHorizontalAlign","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.TextHorizontalAlign","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.TextLineSpacingMode","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.TextLineSpacingMode","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.TextLineSpacingMode","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}

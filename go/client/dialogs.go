@@ -49,3 +49,36 @@ func (d Dialogs) CloseWebDialog(id string) (wire.OKResult, error) {
 func (d Dialogs) ListWebViews() (wire.ListWebViewsResult, error) {
 	return call[wire.ListWebViewsResult](d.c, wire.MethodDialogsListWebViews, nil)
 }
+
+// ShowModal opens a centered, host-rendered declarative modal dialog (single-pane, sidebar
+// categories, top tabs, or multi-step wizard). Returns immediately; completion arrives via
+// [wire.ModalDialogClosedEvent] and [wire.ModalDialogActionEvent].
+//
+//	client.Dialogs().ShowModal(wire.ModalDialogSpec{ID: "sim.settings", Title: "Solver Settings"})
+//
+// mcp:tool dialogs_show_modal
+// mcp:summary Open a centered declarative modal dialog or multi-step wizard (asynchronous; completion arrives via events).
+func (d Dialogs) ShowModal(spec wire.ModalDialogSpec) (wire.OKResult, error) {
+	return call[wire.OKResult](d.c, wire.MethodDialogsShowModal, wire.ShowModalDialogArgs{Dialog: spec})
+}
+
+// UpdateModal updates an open declarative modal dialog's pages, validation errors, or button
+// states in place without closing it.
+//
+//	client.Dialogs().UpdateModal(wire.ModalDialogSpec{ID: "sim.settings", Title: "Solver Settings", OKDisabled: true})
+//
+// mcp:tool dialogs_update_modal
+// mcp:summary Update an open declarative modal dialog's controls, wizard steps, or validation states in place.
+func (d Dialogs) UpdateModal(spec wire.ModalDialogSpec) (wire.OKResult, error) {
+	return call[wire.OKResult](d.c, wire.MethodDialogsUpdateModal, wire.UpdateModalDialogArgs{Dialog: spec})
+}
+
+// CloseModal dismisses an open declarative modal dialog programmatically.
+//
+//	client.Dialogs().CloseModal("sim.settings")
+//
+// mcp:tool dialogs_close_modal
+// mcp:summary Dismiss an open declarative modal dialog by id.
+func (d Dialogs) CloseModal(id string) (wire.OKResult, error) {
+	return call[wire.OKResult](d.c, wire.MethodDialogsCloseModal, wire.CloseModalDialogArgs{ID: id})
+}

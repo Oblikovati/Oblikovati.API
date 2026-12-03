@@ -169,6 +169,20 @@ fn diagnostics_tail() {
 }
 
 #[test]
+fn dialogs_close_modal() {
+    let args: oblikovati_api::wire::CloseModalDialogArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_DIALOGS_CLOSE_MODAL,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.dialogs().close_modal(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
 fn dialogs_close_web_dialog() {
     let args: oblikovati_api::wire::CloseWebDialogArgs = Default::default();
     let fake = super::super::RecordingCaller::new(
@@ -207,6 +221,20 @@ fn dialogs_show_file_dialog() {
 }
 
 #[test]
+fn dialogs_show_modal() {
+    let args: oblikovati_api::wire::ShowModalDialogArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_DIALOGS_SHOW_MODAL,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.dialogs().show_modal(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
 fn dialogs_show_web_dialog() {
     let args: oblikovati_api::wire::ShowWebDialogArgs = Default::default();
     let fake = super::super::RecordingCaller::new(
@@ -221,37 +249,15 @@ fn dialogs_show_web_dialog() {
 }
 
 #[test]
-fn dimension_add() {
-    let args: oblikovati_api::wire::AddDimensionArgs = Default::default();
+fn dialogs_update_modal() {
+    let args: oblikovati_api::wire::UpdateModalDialogArgs = Default::default();
     let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_SKETCH_ADD_DIMENSION,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(client.dimension().add(&args).unwrap_err().0, "recorded");
-}
-
-#[test]
-fn dimension_add_with() {
-    let args: oblikovati_api::wire::AddDimensionArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_SKETCH_ADD_DIMENSION,
+        oblikovati_api::wire::METHOD_DIALOGS_UPDATE_MODAL,
         serde_json::to_vec(&args).unwrap(),
     );
     let client = oblikovati_api::client::Client::new(fake);
     assert_eq!(
-        client.dimension().add_with(&args).unwrap_err().0,
+        client.dialogs().update_modal(&args).unwrap_err().0,
         "recorded"
     );
-}
-
-#[test]
-fn dimension_delete() {
-    let args: oblikovati_api::wire::DeleteSketchDimensionArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_SKETCH_DELETE_DIMENSION,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(client.dimension().delete(&args).unwrap_err().0, "recorded");
 }

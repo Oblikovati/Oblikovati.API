@@ -3,6 +3,213 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const SKETCH_INFERENCE_AT_INTERSECTION: crate::types::SketchPointInferenceKind =
+    crate::types::SketchPointInferenceKind(22273);
+
+pub const SKETCH_INFERENCE_AT_MIDPOINT: crate::types::SketchPointInferenceKind =
+    crate::types::SketchPointInferenceKind(22276);
+
+pub const SKETCH_INFERENCE_ON_CURVE: crate::types::SketchPointInferenceKind =
+    crate::types::SketchPointInferenceKind(22274);
+
+pub const SKETCH_INFERENCE_ON_POINT: crate::types::SketchPointInferenceKind =
+    crate::types::SketchPointInferenceKind(22275);
+
+generated_scalar! { string,
+#[doc = "```text\nSketchInferenceScope identifies the geometry eligible for 2D sketch inference.\nExample: `scope := types.InferenceScopeAllGeometry`.\n```"]
+pub struct SketchInferenceScope(pub std::borrow::Cow<'static, str>);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nSketchInferenceTypes is a bit set of selected inference relation types.\nCombine choices with bitwise OR; for example, SketchInferHorizontal | SketchInferVertical.\n```"]
+pub struct SketchInferenceTypes(pub u32);
+}
+
+pub const SKETCH_LINE_CENTER: crate::types::SketchLineType =
+    crate::types::SketchLineType(std::borrow::Cow::Borrowed("center"));
+
+pub const SKETCH_LINE_CONTINUOUS: crate::types::SketchLineType =
+    crate::types::SketchLineType(std::borrow::Cow::Borrowed("continuous"));
+
+pub const SKETCH_LINE_CUSTOM: crate::types::SketchLineType =
+    crate::types::SketchLineType(std::borrow::Cow::Borrowed("custom"));
+
+pub const SKETCH_LINE_DASHED: crate::types::SketchLineType =
+    crate::types::SketchLineType(std::borrow::Cow::Borrowed("dashed"));
+
+pub const SKETCH_LINE_ENTITY: crate::types::DrawingSketchEntityKind =
+    crate::types::DrawingSketchEntityKind(0);
+
+pub const SKETCH_LINE_HIDDEN: crate::types::SketchLineType =
+    crate::types::SketchLineType(std::borrow::Cow::Borrowed("hidden"));
+
+pub const SKETCH_LINE_PHANTOM: crate::types::SketchLineType =
+    crate::types::SketchLineType(std::borrow::Cow::Borrowed("phantom"));
+
+generated_scalar! { string,
+#[doc = "```text\nSketchLineType is a sketch's line-style override. The empty value means \"inherit the\ndocument default\". String values are frozen.\n```"]
+pub struct SketchLineType(pub std::borrow::Cow<'static, str>);
+}
+
+pub const SKETCH_MOVE_DIMENSION_ALWAYS: crate::types::SketchMoveDimensionPolicy =
+    crate::types::SketchMoveDimensionPolicy(std::borrow::Cow::Borrowed("always"));
+
+pub const SKETCH_MOVE_DIMENSION_IF_NO_EQUATION: crate::types::SketchMoveDimensionPolicy =
+    crate::types::SketchMoveDimensionPolicy(std::borrow::Cow::Borrowed("ifNoEquation"));
+
+pub const SKETCH_MOVE_DIMENSION_NEVER: crate::types::SketchMoveDimensionPolicy =
+    crate::types::SketchMoveDimensionPolicy(std::borrow::Cow::Borrowed("never"));
+
+generated_scalar! { string,
+#[doc = "```text\nSketchMoveDimensionPolicy controls whether a planned move may change dimensions.\nA plan request must choose a supported nonempty value; there is no wire default.\n```"]
+pub struct SketchMoveDimensionPolicy(pub std::borrow::Cow<'static, str>);
+}
+
+pub const SKETCH_MOVE_DIMENSION_PROMPT: crate::types::SketchMoveDimensionPolicy =
+    crate::types::SketchMoveDimensionPolicy(std::borrow::Cow::Borrowed("prompt"));
+
+pub const SKETCH_MOVE_GEOMETRIC_ALWAYS: crate::types::SketchMoveGeometricPolicy =
+    crate::types::SketchMoveGeometricPolicy(std::borrow::Cow::Borrowed("always"));
+
+pub const SKETCH_MOVE_GEOMETRIC_NEVER: crate::types::SketchMoveGeometricPolicy =
+    crate::types::SketchMoveGeometricPolicy(std::borrow::Cow::Borrowed("never"));
+
+generated_scalar! { string,
+#[doc = "```text\nSketchMoveGeometricPolicy controls whether a planned move may remove relations.\nA plan request must choose a supported nonempty value; there is no wire default.\n```"]
+pub struct SketchMoveGeometricPolicy(pub std::borrow::Cow<'static, str>);
+}
+
+pub const SKETCH_MOVE_GEOMETRIC_PROMPT: crate::types::SketchMoveGeometricPolicy =
+    crate::types::SketchMoveGeometricPolicy(std::borrow::Cow::Borrowed("prompt"));
+
+pub const SKETCH_PATTERN_CIRCULAR: crate::types::SketchPatternKind =
+    crate::types::SketchPatternKind(std::borrow::Cow::Borrowed("circular"));
+
+generated_scalar! { string,
+#[doc = "```text\nSketchPatternKind discriminates a sketch pattern. String values are frozen.\n```"]
+pub struct SketchPatternKind(pub std::borrow::Cow<'static, str>);
+}
+
+pub const SKETCH_PATTERN_RECTANGULAR: crate::types::SketchPatternKind =
+    crate::types::SketchPatternKind(std::borrow::Cow::Borrowed("rectangular"));
+
+generated_scalar! { integer,
+#[doc = "```text\nSketchPointInferenceKind describes how a placed sketch point was inferred\nfrom nearby geometry (M06-F10, Oblikovati/Oblikovati#625). This is the\nsketch-domain inference vocabulary; the host-level drag-snap kind stays in\n[PointInferenceKind].\n\nThe values are a frozen block matching the reference API's point-inference\nenum; never renumber them.\n```"]
+pub struct SketchPointInferenceKind(pub i32);
+}
+
+pub const SKETCH_RECTANGLE_ENTITY: crate::types::DrawingSketchEntityKind =
+    crate::types::DrawingSketchEntityKind(2);
+
+pub const SKETCH_RELAX_COINCIDENT: crate::types::SketchRelaxTypes =
+    crate::types::SketchRelaxTypes(1);
+
+pub const SKETCH_RELAX_COLLINEAR: crate::types::SketchRelaxTypes =
+    crate::types::SketchRelaxTypes(16);
+
+pub const SKETCH_RELAX_CONCENTRIC: crate::types::SketchRelaxTypes =
+    crate::types::SketchRelaxTypes(32);
+
+pub const SKETCH_RELAX_EQUAL: crate::types::SketchRelaxTypes = crate::types::SketchRelaxTypes(1024);
+
+pub const SKETCH_RELAX_FIX: crate::types::SketchRelaxTypes = crate::types::SketchRelaxTypes(2048);
+
+pub const SKETCH_RELAX_HORIZONTAL: crate::types::SketchRelaxTypes =
+    crate::types::SketchRelaxTypes(64);
+
+pub const SKETCH_RELAX_PARALLEL: crate::types::SketchRelaxTypes =
+    crate::types::SketchRelaxTypes(256);
+
+pub const SKETCH_RELAX_PERPENDICULAR: crate::types::SketchRelaxTypes =
+    crate::types::SketchRelaxTypes(512);
+
+pub const SKETCH_RELAX_SMOOTH: crate::types::SketchRelaxTypes = crate::types::SketchRelaxTypes(4);
+
+pub const SKETCH_RELAX_SYMMETRIC: crate::types::SketchRelaxTypes =
+    crate::types::SketchRelaxTypes(8);
+
+pub const SKETCH_RELAX_TANGENT: crate::types::SketchRelaxTypes = crate::types::SketchRelaxTypes(2);
+
+generated_scalar! { integer,
+#[doc = "```text\nSketchRelaxTypes is a bit set of selected relaxation relation types.\nCombine choices with bitwise OR; for example, SketchRelaxCoincident | SketchRelaxTangent.\n```"]
+pub struct SketchRelaxTypes(pub u32);
+}
+
+pub const SKETCH_RELAX_VERTICAL: crate::types::SketchRelaxTypes =
+    crate::types::SketchRelaxTypes(128);
+
+generated_dto! {
+#[doc = "```text\nSketchSettings is a part document's persisted sketch-authoring defaults (#147) — the per-document\nsurface of the Document Settings dialog's Sketch tab. It lifts the constraint-inference preferences\nthat were previously session-only into the document (persisted in the .obk), so each part keeps its\nown: whether inference snaps points and auto-applies constraints while sketching, and which\nconstraint family wins when two could apply. (3D-sketch and modeling settings are separate future\nobjects; this starts with the inference toggles the sketch tools already read.)\n```"]
+pub struct SketchSettings {
+#[doc = "```text\nInferConstraints runs point snapping (endpoint → existing point, intersection, midpoint, …)\nwhile sketching, surfacing inferred relations.\n```"]
+    pub infer_constraints: bool => required("inferConstraints");
+#[doc = "```text\nAutoApplyConstraints commits the inferred constraints automatically as geometry is placed\n(off leaves the snap as a hint without persisting the relation).\n```"]
+    pub auto_apply_constraints: bool => required("autoApplyConstraints");
+#[doc = "```text\nConstraintPriority picks the constraint family when the inference engine could apply either.\n```"]
+    pub constraint_priority: crate::types::ConstraintInferencePriority => required("constraintPriority");
+#[doc = "```text\nCustomInferenceTypes selects InferenceTypes; false retains the legacy inference policy.\n```"]
+    pub custom_inference_types: bool => omitted("customInferenceTypes", "crate::json::is_zero");
+    pub inference_types: crate::types::SketchInferenceTypes => omitted("inferenceTypes", "crate::json::is_zero");
+#[doc = "```text\nSnap/grid defaults (the reference CAD API's SketchSettings, #1877). XSnapSpacing/YSnapSpacing are the grid\nsnap increments in cm; SnapsPerMinorGrid subdivides a minor grid cell and\nMinorLinesPerMajorGridLine sets how many minor lines fall between major grid lines.\n```"]
+    pub x_snap_spacing: f64 => finite("xSnapSpacing");
+    pub y_snap_spacing: f64 => finite("ySnapSpacing");
+    pub snaps_per_minor_grid: i64 => required("snapsPerMinorGrid");
+    pub minor_lines_per_major_grid_line: i64 => required("minorLinesPerMajorGridLine");
+#[doc = "```text\nConstraint display / creation behaviour (the reference CAD API's SketchConstraintSettings, #1877).\nPersistInferredConstraints keeps inferred constraints as persistent relations — the reference CAD API's\nEnablePersistConstraints, distinct from AutoApplyConstraints (which governs whether inference\napplies them at all). DisplayConstraintsOnCreation shows constraint glyphs as geometry is\nplaced; EditDimensionsWhenCreated pops the value editor for a new dimension; OverConstrained\nBehavior decides what a redundant dimension does.\n```"]
+    pub persist_inferred_constraints: bool => required("persistInferredConstraints");
+    pub display_constraints_on_creation: bool => required("displayConstraintsOnCreation");
+    pub edit_dimensions_when_created: bool => required("editDimensionsWhenCreated");
+    pub over_constrained_behavior: crate::types::OverConstrainedDimensionBehavior => required("overConstrainedBehavior");
+#[doc = "```text\nCustomRelaxTypes selects RelaxTypes; false retains the legacy removal policy.\nSelective removal was previously unavailable because the solver did not expose it (#1877).\n```"]
+    pub custom_relax_types: bool => omitted("customRelaxTypes", "crate::json::is_zero");
+    pub relax_types: crate::types::SketchRelaxTypes => omitted("relaxTypes", "crate::json::is_zero");
+#[doc = "```text\nEnableRelaxMode and KeepDimensionsWithEquationInRelaxMode control relaxation.\n```"]
+    pub enable_relax_mode: bool => required("enableRelaxMode");
+    pub keep_dimensions_with_equation_in_relax_mode: bool => required("keepDimensionsWithEquationInRelaxMode");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchTextField binds the placeholder at At, a zero-based Unicode scalar offset.\nFor example, At: 1 links the placeholder in \"⌀\\uFFFC\". Formatting runs may style\nthe placeholder and apply to the entire displayed value. Fractions cannot contain\na linked placeholder. Only placeholders named by a field resolve to a value.\n```"]
+pub struct SketchTextField {
+    pub at: u32 => required("at");
+    pub kind: crate::types::SketchTextFieldKind => required("kind");
+#[doc = "```text\nCurrent name from the document parameter API.\n```"]
+    pub parameter: String => omitted("parameter", "crate::json::is_zero");
+#[doc = "```text\nModel parameters default to three decimal places.\n```"]
+    pub precision: Option<Box<u8>> => omitted("precision", "Option::is_none");
+}
+}
+
+pub const SKETCH_TEXT_FIELD_FILE_NAME: crate::types::SketchTextFieldKind =
+    crate::types::SketchTextFieldKind(std::borrow::Cow::Borrowed("fileName"));
+
+generated_scalar! { string,
+#[doc = "```text\nSketchTextFieldKind identifies the source of a live Sketch Text value.\n```"]
+pub struct SketchTextFieldKind(pub std::borrow::Cow<'static, str>);
+}
+
+pub const SKETCH_TEXT_FIELD_MODEL_PARAMETER: crate::types::SketchTextFieldKind =
+    crate::types::SketchTextFieldKind(std::borrow::Cow::Borrowed("modelParameter"));
+
+pub const SKETCH_TEXT_FIELD_PLACEHOLDER: &str = "￼";
+
+generated_dto! {
+#[doc = "```text\nSketchTextFraction stacks a slash-delimited range without altering the source\ntext. Start and End are zero-based Unicode scalar offsets in a half-open\nrange. For example, {Start: 1, End: 4} stacks \"1/2\" in \"⌀1/2\".\n```"]
+pub struct SketchTextFraction {
+    pub start: u32 => required("start");
+    pub end: u32 => required("end");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchTextLineSpacing specifies how successive text baselines are placed.\nSingle, OneAndHalf and Double use the font's normal baseline advance scaled\nby 1, 1.5 and 2. Multiple scales that advance by Value. Exactly uses Value\ncentimetres between baselines. Omitting the spacing uses Single.\n```"]
+pub struct SketchTextLineSpacing {
+    pub mode: crate::types::TextLineSpacingMode => required("mode");
+    pub value: f64 => omitted_finite("value", "crate::json::is_zero");
+}
+}
+
 generated_dto! {
 #[doc = "```text\nSketchTextRun applies one style to a half-open range of zero-based Unicode\nscalar positions in the original content. Combining marks each occupy one\nposition. Omitted settings use the base style and gaps retain plain text.\nFor example, SketchTextRun{Start: 1, End: 2, Bold: true} styles 界 in \"a界🙂\".\nRuns are sorted by Start, do not overlap, and may be adjacent.\n```"]
 pub struct SketchTextRun {
@@ -130,6 +337,12 @@ pub const STARTUP_EMPTY_WORKSPACE: crate::types::StartupActionType =
 
 pub const STARTUP_NEW_PART: crate::types::StartupActionType = crate::types::StartupActionType(0);
 
+pub const STARTUP_ON_DEMAND: crate::types::WindowStartupPolicy =
+    crate::types::WindowStartupPolicy(0);
+
+pub const STARTUP_RESTORE_DOCUMENT: crate::types::WindowStartupPolicy =
+    crate::types::WindowStartupPolicy(2);
+
 pub const STARTUP_SKETCH_NONE: crate::types::StartupSketchPlane =
     crate::types::StartupSketchPlane(std::borrow::Cow::Borrowed("none"));
 
@@ -146,6 +359,9 @@ pub const STARTUP_SKETCH_XZ: crate::types::StartupSketchPlane =
 
 pub const STARTUP_SKETCH_YZ: crate::types::StartupSketchPlane =
     crate::types::StartupSketchPlane(std::borrow::Cow::Borrowed("yz"));
+
+pub const STARTUP_WITH_ENVIRONMENT: crate::types::WindowStartupPolicy =
+    crate::types::WindowStartupPolicy(1);
 
 pub const STRAIGHT_LINE_BEND_TRANSITION: crate::types::BendTransition =
     crate::types::BendTransition(2);
@@ -246,218 +462,3 @@ pub const TEXT_ALIGN_CENTER: crate::types::TextHorizontalAlign =
 
 pub const TEXT_ALIGN_LEFT: crate::types::TextHorizontalAlign =
     crate::types::TextHorizontalAlign(std::borrow::Cow::Borrowed("left"));
-
-pub const TEXT_ALIGN_LOWER: crate::types::TextVerticalAlign =
-    crate::types::TextVerticalAlign(std::borrow::Cow::Borrowed("lower"));
-
-pub const TEXT_ALIGN_MIDDLE: crate::types::TextVerticalAlign =
-    crate::types::TextVerticalAlign(std::borrow::Cow::Borrowed("middle"));
-
-pub const TEXT_ALIGN_RIGHT: crate::types::TextHorizontalAlign =
-    crate::types::TextHorizontalAlign(std::borrow::Cow::Borrowed("right"));
-
-pub const TEXT_ALIGN_UPPER: crate::types::TextVerticalAlign =
-    crate::types::TextVerticalAlign(std::borrow::Cow::Borrowed("upper"));
-
-generated_scalar! { string,
-#[doc = "```text\nTextHorizontalAlign is how sketch text is positioned horizontally about its anchor\npoint (left/center/right, the standard MCAD horizontal text alignments). String values\nare frozen — they appear in the .obk document and on the wire.\n```"]
-pub struct TextHorizontalAlign(pub std::borrow::Cow<'static, str>);
-}
-
-pub const TEXT_LINE_SPACING_DOUBLE: crate::types::TextLineSpacingMode =
-    crate::types::TextLineSpacingMode(std::borrow::Cow::Borrowed("double"));
-
-pub const TEXT_LINE_SPACING_EXACTLY: crate::types::TextLineSpacingMode =
-    crate::types::TextLineSpacingMode(std::borrow::Cow::Borrowed("exactly"));
-
-generated_scalar! { string,
-#[doc = "```text\nTextLineSpacingMode selects the distance between successive Sketch Text baselines.\n```"]
-pub struct TextLineSpacingMode(pub std::borrow::Cow<'static, str>);
-}
-
-pub const TEXT_LINE_SPACING_MULTIPLE: crate::types::TextLineSpacingMode =
-    crate::types::TextLineSpacingMode(std::borrow::Cow::Borrowed("multiple"));
-
-pub const TEXT_LINE_SPACING_ONE_AND_HALF: crate::types::TextLineSpacingMode =
-    crate::types::TextLineSpacingMode(std::borrow::Cow::Borrowed("oneAndHalf"));
-
-pub const TEXT_LINE_SPACING_SINGLE: crate::types::TextLineSpacingMode =
-    crate::types::TextLineSpacingMode(std::borrow::Cow::Borrowed("single"));
-
-pub const TEXT_ONLY_BUTTON: crate::types::ButtonStyle = crate::types::ButtonStyle(0);
-
-generated_scalar! { string,
-#[doc = "```text\nTextVerticalAlign is how sketch text is positioned vertically about its anchor point\n(baseline/lower/middle/upper, the standard MCAD vertical text alignments). Baseline\nkeeps the text's baseline on the anchor; the others measure from the text's cap box.\nString values are frozen.\n```"]
-pub struct TextVerticalAlign(pub std::borrow::Cow<'static, str>);
-}
-
-pub const THEME_CUSTOM: crate::types::ThemeKind =
-    crate::types::ThemeKind(std::borrow::Cow::Borrowed("custom"));
-
-pub const THEME_DARK: crate::types::ThemeKind =
-    crate::types::ThemeKind(std::borrow::Cow::Borrowed("dark"));
-
-generated_scalar! { string,
-#[doc = "```text\nThemeKind classifies a theme as one of the two shipped built-ins or a user copy.\nIt picks the right default seed and tells the editor which themes are read-only\n(built-ins) versus editable (custom).\n```"]
-pub struct ThemeKind(pub std::borrow::Cow<'static, str>);
-}
-
-pub const THEME_LIGHT: crate::types::ThemeKind =
-    crate::types::ThemeKind(std::borrow::Cow::Borrowed("light"));
-
-generated_scalar! { string,
-#[doc = "```text\nThemeToken names one semantic color slot of the UI theme — the curated, stable\nvocabulary the host styles itself from and add-ins read to match the host's look.\nOne token may drive several concrete Dear ImGui colors (e.g. ChromeAccent feeds the\nactive tab, the checkmark, and the slider grab), keeping the user-facing palette\nsmall. The string values are the wire/file keys; treat them as frozen.\n\nTokens cover the application shell only — window, menus, viewport 2D overlays, and\n3D gizmos. They deliberately do NOT cover 3D body appearance, which the material/\nappearance subsystem owns.\n```"]
-pub struct ThemeToken(pub std::borrow::Cow<'static, str>);
-}
-
-generated_dto! {
-#[doc = "```text\nThermal groups a material's heat-related properties.\n```"]
-pub struct Thermal {
-#[doc = "```text\nW/(m·K)\n```"]
-    pub conductivity: f64 => finite("conductivity");
-#[doc = "```text\n1/K (linear)\n```"]
-    pub expansion_coeff: f64 => finite("expansionCoeff");
-#[doc = "```text\nJ/(kg·K)\n```"]
-    pub specific_heat: f64 => finite("specificHeat");
-}
-}
-
-pub const THREAD_DRAWING_EDGE: crate::types::DrawingEdgeType = crate::types::DrawingEdgeType(2);
-
-pub const THREAD_MAJOR_DIAMETER: crate::types::ModelDiameterFromThread =
-    crate::types::ModelDiameterFromThread(21761);
-
-pub const THREAD_MINOR_DIAMETER: crate::types::ModelDiameterFromThread =
-    crate::types::ModelDiameterFromThread(21762);
-
-pub const THREAD_PITCH_DIAMETER: crate::types::ModelDiameterFromThread =
-    crate::types::ModelDiameterFromThread(21763);
-
-pub const THREAD_TAP_DRILL_DIAMETER: crate::types::ModelDiameterFromThread =
-    crate::types::ModelDiameterFromThread(21764);
-
-pub const THREE_QUARTER_SECTION_VIEW: crate::types::SectionViewType =
-    crate::types::SectionViewType(3);
-
-pub const THUMBNAIL_ACTIVE_WINDOW: crate::types::ThumbnailSaveOption =
-    crate::types::ThumbnailSaveOption(79876);
-
-pub const THUMBNAIL_ACTIVE_WINDOW_ON_SAVE: crate::types::ThumbnailSaveOption =
-    crate::types::ThumbnailSaveOption(79875);
-
-pub const THUMBNAIL_IMPORT_FROM_FILE: crate::types::ThumbnailSaveOption =
-    crate::types::ThumbnailSaveOption(79877);
-
-pub const THUMBNAIL_ISO_VIEW_ON_SAVE: crate::types::ThumbnailSaveOption =
-    crate::types::ThumbnailSaveOption(79874);
-
-pub const THUMBNAIL_NONE: crate::types::ThumbnailSaveOption =
-    crate::types::ThumbnailSaveOption(79873);
-
-generated_scalar! { integer,
-#[doc = "```text\nThumbnailSaveOption controls whether and how a preview thumbnail is captured\nwhen a document is saved (M03-F09, Oblikovati/Oblikovati#610). Thumbnails are\ngit-ignored sidecar images, never document content (ADR-0020).\n\nThe values are a frozen block matching the reference API's thumbnail-save\nenum; never renumber them. A host may implement a subset and reject the\nrest when the save options are written.\n```"]
-pub struct ThumbnailSaveOption(pub i32);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nTitleBlockLocation is the sheet corner a title block sits in (the reference CAD API's TitleBlockLocationEnum).\nThe zero value is BottomRightTitleBlock, the drafting default.\n```"]
-pub struct TitleBlockLocation(pub i32);
-}
-
-pub const TOGGLE_CONTROL: crate::types::ControlKind = crate::types::ControlKind(1);
-
-pub const TOKEN_CHROME_ACCENT: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.accent"));
-
-pub const TOKEN_CHROME_BORDER: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.border"));
-
-pub const TOKEN_CHROME_BUTTON: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.button"));
-
-pub const TOKEN_CHROME_BUTTON_ACTIVE: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.button_active"));
-
-pub const TOKEN_CHROME_BUTTON_HOVER: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.button_hover"));
-
-pub const TOKEN_CHROME_CONTROL_ACTIVE: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.control_active"));
-
-pub const TOKEN_CHROME_CONTROL_BG: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.control_bg"));
-
-pub const TOKEN_CHROME_CONTROL_HOVER: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.control_hover"));
-
-pub const TOKEN_CHROME_DANGER: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.danger"));
-
-pub const TOKEN_CHROME_HEADER_BG: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.header_bg"));
-
-pub const TOKEN_CHROME_MENU_BAR_BG: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.menu_bar_bg"));
-
-pub const TOKEN_CHROME_PANEL_BG: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.panel_bg"));
-
-pub const TOKEN_CHROME_POPUP_BG: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.popup_bg"));
-
-pub const TOKEN_CHROME_SCROLLBAR: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.scrollbar"));
-
-pub const TOKEN_CHROME_TEXT: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.text"));
-
-pub const TOKEN_CHROME_TEXT_DISABLED: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.text_disabled"));
-
-pub const TOKEN_CHROME_WINDOW_BG: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.window_bg"));
-
-pub const TOKEN_DIMENSION_DRIVEN: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("viewport.dimension_driven"));
-
-pub const TOKEN_DIMENSION_DRIVING: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("viewport.dimension_driving"));
-
-pub const TOKEN_DIMENSION_SKETCH: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("viewport.dimension_sketch"));
-
-pub const TOKEN_GRID_AXIS: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("viewport.grid_axis"));
-
-pub const TOKEN_GRID_MAJOR: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("viewport.grid_major"));
-
-pub const TOKEN_GRID_MINOR: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("viewport.grid_minor"));
-
-pub const TOKEN_ICON_BACKGROUND: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("icon.background"));
-
-pub const TOKEN_ICON_PRIMARY: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("icon.primary"));
-
-pub const TOKEN_ICON_SECONDARY: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("icon.secondary"));
-
-pub const TOKEN_ICON_TERTIARY: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("icon.tertiary"));
-
-pub const TOKEN_PLANE_FAINT: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("gizmo.plane_faint"));
-
-pub const TOKEN_PLANE_FILL: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("gizmo.plane_fill"));
-
-pub const TOKEN_PLANE_HOVER: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("gizmo.plane_hover"));
-
-pub const TOKEN_PLANE_SELECTED: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("gizmo.plane_selected"));
-
-pub const TOKEN_SELECTION_HIGHLIGHT: crate::types::ThemeToken =
-    crate::types::ThemeToken(std::borrow::Cow::Borrowed("gizmo.selection_highlight"));

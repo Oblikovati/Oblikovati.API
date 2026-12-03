@@ -3,6 +3,119 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const GEO_CONSTRAINT_COLLINEAR: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("collinear"));
+
+pub const GEO_CONSTRAINT_CONCENTRIC: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("concentric"));
+
+pub const GEO_CONSTRAINT_CUSTOM: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("custom"));
+
+pub const GEO_CONSTRAINT_EQUAL_LENGTH: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("equalLength"));
+
+pub const GEO_CONSTRAINT_EQUAL_RADIUS: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("equalRadius"));
+
+pub const GEO_CONSTRAINT_FIX: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("fix"));
+
+pub const GEO_CONSTRAINT_GROUND: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("ground"));
+
+pub const GEO_CONSTRAINT_HORIZONTAL: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("horizontal"));
+
+pub const GEO_CONSTRAINT_HORIZONTAL_ALIGN: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("horizontalAlign"));
+
+pub const GEO_CONSTRAINT_MIDPOINT: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("midpoint"));
+
+pub const GEO_CONSTRAINT_OFFSET: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("offset"));
+
+pub const GEO_CONSTRAINT_PARALLEL: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("parallel"));
+
+pub const GEO_CONSTRAINT_PATTERN: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("patternLink"));
+
+pub const GEO_CONSTRAINT_PERPENDICULAR: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("perpendicular"));
+
+pub const GEO_CONSTRAINT_POINT_ON_CIRCLE: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("pointOnCircle"));
+
+pub const GEO_CONSTRAINT_POINT_ON_LINE: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("pointOnLine"));
+
+pub const GEO_CONSTRAINT_SMOOTH: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("smooth"));
+
+pub const GEO_CONSTRAINT_SYMMETRY: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("symmetry"));
+
+pub const GEO_CONSTRAINT_TANGENT: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("tangent"));
+
+pub const GEO_CONSTRAINT_TEXT_BOX: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("textBox"));
+
+pub const GEO_CONSTRAINT_UNKNOWN: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("unknown"));
+
+pub const GEO_CONSTRAINT_VERTICAL: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("vertical"));
+
+pub const GEO_CONSTRAINT_VERTICAL_ALIGN: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("verticalAlign"));
+
+generated_scalar! { string,
+#[doc = "```text\nGeometric3DConstraintKind discriminates a 3D geometric (non-dimensional) constraint —\nthe value of [oblikovati.org/api/wire.AddSketch3DConstraintArgs.Kind] and of\neach enumerated 3D constraint's Kind. String values are frozen. Members are wired in\nacross M22-F05.\n```"]
+pub struct Geometric3DConstraintKind(pub std::borrow::Cow<'static, str>);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nGeometricCharacteristic is the geometric-tolerance symbol carried by a feature-control\nframe in a model GD&T annotation (parity: GeometricCharacteristicEnum). The values are the\nreference API's frozen bit ids and must never be renumbered.\n\nThis is the canonical, Apache-2.0 definition; the GPL implementation aliases it (ADR-0018).\nUsed by the model-tolerance carrier (a metadata feature; #866).\n```"]
+pub struct GeometricCharacteristic(pub i32);
+}
+
+generated_scalar! { string,
+#[doc = "```text\nGeometricConstraintKind discriminates a sketch geometric (non-dimensional)\nconstraint. Used by [oblikovati.org/api/wire.AddConstraintArgs.Kind] and by\nthe enumerated constraint's Kind. String values are frozen.\n```"]
+pub struct GeometricConstraintKind(pub std::borrow::Cow<'static, str>);
+}
+
+generated_dto! {
+#[doc = "```text\nGeometricEdgeRef names a B-rep edge by WHERE it sits — its midpoint and a sign-agnostic\ndirection — rather than by an Oblikovati lineage key (ADR-0040). It is the external author's\npath to a topology selection: an exporter reading another CAD system knows the edge's geometry,\nnot Oblikovati's internally-minted lineage. The host re-binds it to the running body each\nrecompute by geometric nearness (topo.FindEdgeByGeometry), returning it only when it is\nunambiguous. Coordinates are model space (database units, centimetres).\n\nA work-feature reference string carries this descriptor via [GeometricEdgeRef.Ref]; the same\nstring can equally be a lineage-key edge reference (\"edge/…\") produced by an interactive pick —\nboth resolve through the host's edge resolver. Use it wherever a work-axis/point create takes an\nedge reference (analytic-edge / line-by-entity axis, edge-midpoint point).\n```"]
+pub struct GeometricEdgeRef {
+#[doc = "```text\na point on the edge, model cm\n```"]
+    pub midpoint: [f64; 3] => finite("midpoint");
+#[doc = "```text\nthe edge tangent (orientation only; sign ignored)\n```"]
+    pub direction: [f64; 3] => finite("direction");
+}
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nGeometryMoveableStatus answers \"can this sketch entity be dragged?\" for\ninteractive tools — derived from the solver's per-entity constraint\nanalysis (M06-F11, Oblikovati/Oblikovati#626).\n\nThe values are a frozen block matching the reference API's\ngeometry-moveable-status enum; never renumber them.\n```"]
+pub struct GeometryMoveableStatus(pub i32);
+}
+
+pub const GOOD_RAY_TRACING_QUALITY: crate::types::RayTracingQualityEnum =
+    crate::types::RayTracingQualityEnum(95746);
+
+pub const GRADIENT_BACKGROUND: crate::types::BackgroundTypeEnum =
+    crate::types::BackgroundTypeEnum(52738);
+
+generated_scalar! { string,
+#[doc = "```text\nGraphicsColorBinding says how a primitive's colors map onto its geometry. With\nper-vertex each vertex carries its own color (the heatmap case); overall uses the\nsingle primitive color; per-item colors each line/triangle.\n```"]
+pub struct GraphicsColorBinding(pub std::borrow::Cow<'static, str>);
+}
+
+pub const GRAPHICS_COLOR_OVERALL: crate::types::GraphicsColorBinding =
+    crate::types::GraphicsColorBinding(std::borrow::Cow::Borrowed("overall"));
+
 pub const GRAPHICS_COLOR_PER_ITEM: crate::types::GraphicsColorBinding =
     crate::types::GraphicsColorBinding(std::borrow::Cow::Borrowed("perItem"));
 
@@ -350,116 +463,3 @@ pub const INFERENCE_SCOPE_ALL_GEOMETRY: crate::types::SketchInferenceScope =
 
 pub const INFERENCE_SCOPE_CURRENT_COMMAND: crate::types::SketchInferenceScope =
     crate::types::SketchInferenceScope(std::borrow::Cow::Borrowed("currentCommand"));
-
-pub const INFERENCE_SCOPE_SELECTED_GEOMETRY: crate::types::SketchInferenceScope =
-    crate::types::SketchInferenceScope(std::borrow::Cow::Borrowed("selectedGeometry"));
-
-pub const INFINITELY_MANY_SOLUTIONS: crate::types::SolutionNature = crate::types::SolutionNature(3);
-
-pub const INSIDE_CONTAINMENT: crate::types::Containment = crate::types::Containment(30978);
-
-generated_dto! {
-#[doc = "```text\nInspectionDimension is a dimension's inspection annotation (#1996): the border shape, and the\nQA label and sampling rate shown with it. A NoInspectionBorder shape means the dimension is not\nan inspection dimension (Label and Rate are then ignored).\n```"]
-pub struct InspectionDimension {
-    pub shape: crate::types::InspectionShape => required("shape");
-    pub label: String => omitted("label", "crate::json::is_zero");
-    pub rate: String => omitted("rate", "crate::json::is_zero");
-}
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nInspectionShape selects the border an inspection dimension wraps its text in, matching\nthe reference CAD API's InspectionDimensionShapeEnum. The zero value is NoInspectionBorder — the dimension\nis not an inspection dimension. An inspection dimension additionally carries a label and a\nsampling rate for QA / first-article drawings (#1996).\n```"]
-pub struct InspectionShape(pub i32);
-}
-
-pub const INTEGER_VALUE: crate::types::ValueType = crate::types::ValueType(14593);
-
-pub const INTERACTIVE_RAY_TRACING_QUALITY: crate::types::RayTracingQualityEnum =
-    crate::types::RayTracingQualityEnum(95745);
-
-pub const INTEREST_NONE: crate::types::DocumentInterestType =
-    crate::types::DocumentInterestType(68865);
-
-pub const INTERESTED: crate::types::DocumentInterestType =
-    crate::types::DocumentInterestType(68866);
-
-pub const INTERSECTION_BEND_TRANSITION: crate::types::BendTransition =
-    crate::types::BendTransition(1);
-
-pub const ISO_BOTTOM_LEFT_VIEW_ORIENTATION: crate::types::ViewOrientationTypeEnum =
-    crate::types::ViewOrientationTypeEnum(10762);
-
-pub const ISO_BOTTOM_RIGHT_VIEW_ORIENTATION: crate::types::ViewOrientationTypeEnum =
-    crate::types::ViewOrientationTypeEnum(10761);
-
-pub const ISO_TOP_LEFT_VIEW_ORIENTATION: crate::types::ViewOrientationTypeEnum =
-    crate::types::ViewOrientationTypeEnum(10760);
-
-pub const ISO_TOP_RIGHT_VIEW_ORIENTATION: crate::types::ViewOrientationTypeEnum =
-    crate::types::ViewOrientationTypeEnum(10759);
-
-pub const ISOTROPIC: crate::types::IsotropyClass =
-    crate::types::IsotropyClass(std::borrow::Cow::Borrowed("isotropic"));
-
-generated_scalar! { string,
-#[doc = "```text\nIsotropyClass declares a material's elastic symmetry, telling a structural (FEA) solver\nhow to read its stiffness. An isotropic material is fully described by the scalar\n[Mechanical] group (E, ν); orthotropic and transversely-isotropic materials additionally\ncarry an [AnisotropicElastic] group of direction-dependent constants. The zero value (\"\")\nis treated as Isotropic, so existing materials need no migration.\n```"]
-pub struct IsotropyClass(pub std::borrow::Cow<'static, str>);
-}
-
-pub const JOINT_BALL: crate::types::AssemblyJointType = crate::types::AssemblyJointType(6);
-
-pub const JOINT_CYLINDRICAL: crate::types::AssemblyJointType = crate::types::AssemblyJointType(4);
-
-pub const JOINT_ORIGIN_BETWEEN_TWO_FACES: crate::types::AssemblyJointOriginMode =
-    crate::types::AssemblyJointOriginMode(2);
-
-pub const JOINT_ORIGIN_EDGE: crate::types::AssemblyJointOriginDefinitionType =
-    crate::types::AssemblyJointOriginDefinitionType(2);
-
-pub const JOINT_ORIGIN_INFER: crate::types::AssemblyJointOriginMode =
-    crate::types::AssemblyJointOriginMode(0);
-
-pub const JOINT_ORIGIN_OFFSET: crate::types::AssemblyJointOriginMode =
-    crate::types::AssemblyJointOriginMode(1);
-
-pub const JOINT_ORIGIN_PLANE: crate::types::AssemblyJointOriginDefinitionType =
-    crate::types::AssemblyJointOriginDefinitionType(3);
-
-pub const JOINT_ORIGIN_POINT: crate::types::AssemblyJointOriginDefinitionType =
-    crate::types::AssemblyJointOriginDefinitionType(1);
-
-pub const JOINT_ORIGIN_UNKNOWN: crate::types::AssemblyJointOriginDefinitionType =
-    crate::types::AssemblyJointOriginDefinitionType(0);
-
-pub const JOINT_PLANAR: crate::types::AssemblyJointType = crate::types::AssemblyJointType(5);
-
-pub const JOINT_RIGID: crate::types::AssemblyJointType = crate::types::AssemblyJointType(1);
-
-pub const JOINT_ROTATIONAL: crate::types::AssemblyJointType = crate::types::AssemblyJointType(2);
-
-pub const JOINT_SLIDER: crate::types::AssemblyJointType = crate::types::AssemblyJointType(3);
-
-pub const JOINT_UNKNOWN: crate::types::AssemblyJointType = crate::types::AssemblyJointType(0);
-
-pub const K_FACTOR_UNFOLD: crate::types::UnfoldMethodType = crate::types::UnfoldMethodType(0);
-
-generated_dto! {
-#[doc = "```text\nKeyChord is a keyboard shortcut: a key token plus held modifiers. This is the\ncanonical, Apache-2.0 definition shared by the typed client and the host's binding\nengine; the GPL implementation maps it onto its internal modifier bitmask. The\ncanonical text form ([KeyChord.String]) is \"Ctrl+Alt+Shift+Key\" with the modifiers\nin that fixed order, so two chords are equal iff their String values match — that\nstring is the comparison key the engine uses for conflict detection.\n\nExample: KeyChord{Key: \"E\"}.String() == \"E\"; KeyChord{Key: \"z\", Ctrl: true}.String() == \"Ctrl+Z\".\n```"]
-pub struct KeyChord {
-    pub key: String => required("key");
-    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
-    pub alt: bool => omitted("alt", "crate::json::is_zero");
-    pub shift: bool => omitted("shift", "crate::json::is_zero");
-}
-}
-
-pub const LARGE_ICON_BUTTON: crate::types::ButtonStyle = crate::types::ButtonStyle(2);
-
-pub const LAYER_COLOR_SOURCE: crate::types::ColorSourceTypeEnum =
-    crate::types::ColorSourceTypeEnum(79107);
-
-pub const LAYOUT_FOUR: crate::types::ViewLayout = crate::types::ViewLayout(4);
-
-pub const LAYOUT_SINGLE: crate::types::ViewLayout = crate::types::ViewLayout(0);
-
-pub const LAYOUT_THREE: crate::types::ViewLayout = crate::types::ViewLayout(3);
