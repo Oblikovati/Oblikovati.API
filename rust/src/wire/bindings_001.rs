@@ -4,6 +4,14 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nAddErrorMessageArgs is the request of [MethodErrorsAddMessage]: report into the\nmessage center, under the innermost open section (or top-level).\n```"]
+pub struct AddErrorMessageArgs {
+    pub text: String => required("text");
+    pub severity: crate::types::MessageSeverity => omitted("severity", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nAddFeatureArgs is the request of [MethodFeaturesAdd]: a feature kind and its\noperation-specific arguments (an opaque JSON object validated by the kind's\nschema).\n```"]
 pub struct AddFeatureArgs {
     pub kind: String => required("kind");
@@ -84,6 +92,11 @@ pub struct AddInInfo {
     pub version: String => omitted("version", "crate::json::is_zero");
     pub description: String => omitted("description", "crate::json::is_zero");
     pub kind: crate::types::AddInKind => omitted("kind", "crate::json::is_zero");
+    pub ui_tier: crate::types::AddInUITier => omitted("uiTier", "crate::json::is_zero");
+    pub license: String => omitted("license", "crate::json::is_zero");
+    pub source_repo: String => omitted("sourceRepo", "crate::json::is_zero");
+    pub api_compat: String => omitted("apiCompat", "crate::json::is_zero");
+    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
     pub load_behavior: crate::types::AddInLoadBehavior => omitted("loadBehavior", "crate::json::is_zero");
     pub activated: bool => required("activated");
     pub location: String => omitted("location", "crate::json::is_zero");
@@ -99,6 +112,11 @@ pub struct AddInManifest {
     pub display_name: String => required("displayName");
     pub version: String => required("version");
     pub description: String => omitted("description", "crate::json::is_zero");
+    pub license: String => omitted("license", "crate::json::is_zero");
+    pub source_repo: String => omitted("sourceRepo", "crate::json::is_zero");
+    pub api_compat: String => omitted("apiCompat", "crate::json::is_zero");
+    pub ui_tier: crate::types::AddInUITier => omitted("uiTier", "crate::json::is_zero");
+    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
     pub kind: crate::types::AddInKind => omitted("kind", "crate::json::is_zero");
     pub capabilities: Option<Vec<String>> => omitted("capabilities", "crate::json::slice_is_empty");
 }
@@ -422,40 +440,5 @@ pub struct AddSketch3DEntityResult {
     pub entity_id: u64 => required("entityId");
     pub kind: String => required("kind");
     pub point_i_ds: Option<Vec<u64>> => omitted("pointIds", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAddSketch3DSurfaceCurveArgs is the request of [MethodSketch3DAddSurfaceCurve] — the\ndiscriminated surface-derived curve constructor. Kind is the curve\n([oblikovati.org/api/types.Sketch3DEntityKind]: intersection | silhouette).\nFaceRefs are the reference keys of the referenced part faces (intersection: two faces;\nsilhouette: one face; onFace: one face). ViewDir [x,y,z] is the silhouette view\ndirection. UV is the flat [u0,v0,u1,v1,…] parameter-space polyline for an onFace curve\n(mapped onto the referenced face's surface). The Grid* fields window the base surface's\nparameter domain for the tracer (required for an unbounded base such as a plane); zero\nvalues default to the surface's finite domain.\nSourceEntityID is the in-sketch source curve for a projectToSurface or offset curve\n(resolved to its kernel curve). OffsetDistance + Normal [x,y,z] parameterize an offset\ncurve (offset direction = normal × tangent). For projectToSurface, FaceRefs[0] is the\ntarget surface.\n```"]
-pub struct AddSketch3DSurfaceCurveArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub kind: String => required("kind");
-    pub face_refs: Option<Vec<String>> => required("faceRefs");
-#[doc = "```text\nWorkRefs are work-plane reference keys usable as intersection operands alongside FaceRefs\n(the reference CAD API's IntersectionCurves.Add accepts any two entities; #1854). An intersection takes two\noperands total across FaceRefs+WorkRefs; a work plane contributes its infinite plane surface.\n```"]
-    pub work_refs: Option<Vec<String>> => omitted("workRefs", "crate::json::slice_is_empty");
-    pub view_dir: Option<Vec<f64>> => omitted_finite("viewDir", "crate::json::slice_is_empty");
-    pub uv: Option<Vec<f64>> => omitted_finite("uv", "crate::json::slice_is_empty");
-#[doc = "```text\nProjectionType selects how a projectToSurface curve maps onto the face\n([oblikovati.org/api/types.ProjectCurveToSurfaceType] spelling: closestPoint | alongVector |\nwrap; empty ⇒ closestPoint). ProjectDirection ([x,y,z]) is the ray direction for alongVector.\nWrapPlaneRef is the work-plane reference key supplying the flattening frame for the wrap\nprojection — its origin and in-plane X/Y axes flatten the source curve, which is then wrapped\nonto the face preserving arc length (kWrapToSurfaceType / MapPointCurve; #1841).\n```"]
-    pub projection_type: String => omitted("projectionType", "crate::json::is_zero");
-    pub project_direction: Option<Vec<f64>> => omitted_finite("projectDirection", "crate::json::slice_is_empty");
-    pub wrap_plane_ref: String => omitted("wrapPlaneRef", "crate::json::is_zero");
-    pub source_entity_id: u64 => omitted("sourceEntityId", "crate::json::is_zero");
-    pub offset_distance: f64 => omitted_finite("offsetDistance", "crate::json::is_zero");
-    pub normal: Option<Vec<f64>> => omitted_finite("normal", "crate::json::slice_is_empty");
-    pub grid_u_min: f64 => omitted_finite("gridUMin", "crate::json::is_zero");
-    pub grid_u_max: f64 => omitted_finite("gridUMax", "crate::json::is_zero");
-    pub grid_v_min: f64 => omitted_finite("gridVMin", "crate::json::is_zero");
-    pub grid_v_max: f64 => omitted_finite("gridVMax", "crate::json::is_zero");
-    pub grid_u_steps: i64 => omitted("gridUSteps", "crate::json::is_zero");
-    pub grid_v_steps: i64 => omitted("gridVSteps", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAddSketch3DSurfaceCurveResult is the response of [MethodSketch3DAddSurfaceCurve]: the\ncreated entity's session id, its kind, and whether every face reference resolved.\n```"]
-pub struct AddSketch3DSurfaceCurveResult {
-    pub entity_id: u64 => required("entityId");
-    pub kind: String => required("kind");
-    pub healthy: bool => required("healthy");
 }
 }

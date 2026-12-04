@@ -4,6 +4,9 @@
 {"Name":"types.AddInLoadBehavior","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.AddInLoadBehavior","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.AddInLoadBehavior","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.AddInUITier","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.AddInUITier","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.AddInUITier","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.AlignmentType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.AlignmentType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.AlignmentType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
@@ -112,12 +115,21 @@
 {"Name":"types.BrepWireDef","Case":"zero","Payload":{"edges":null},"Canonical":{"edges":null},"Error":""}
 {"Name":"types.BrepWireDef","Case":"filled","Payload":{"edges":[7]},"Canonical":{"edges":[7]},"Error":""}
 {"Name":"types.BrepWireDef","Case":"empty","Payload":{"edges":[]},"Canonical":{"edges":[]},"Error":""}
+{"Name":"types.BrowserNodeStatus","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.BrowserNodeStatus","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.BrowserNodeStatus","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.ButtonStyle","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.ButtonStyle","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.ButtonStyle","Case":"empty","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.CachedGraphicsStatusEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.CachedGraphicsStatusEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.CachedGraphicsStatusEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.CalloutSeverity","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.CalloutSeverity","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.CalloutSeverity","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.Canvas2DKind","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.Canvas2DKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.Canvas2DKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.ChamferConcaveStrategy","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.ChamferConcaveStrategy","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.ChamferConcaveStrategy","Case":"empty","Payload":7,"Canonical":7,"Error":""}
@@ -136,15 +148,3 @@
 {"Name":"types.ColorBindingEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.ColorBindingEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.ColorBindingEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ColorSourceTypeEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.ColorSourceTypeEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ColorSourceTypeEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ConstraintInferenceKind","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.ConstraintInferenceKind","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ConstraintInferenceKind","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ConstraintInferencePriority","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.ConstraintInferencePriority","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ConstraintInferencePriority","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ConstraintStatus","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.ConstraintStatus","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.ConstraintStatus","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}

@@ -17,13 +17,23 @@ const (
 	DockRight DockingState = 2
 	// DockBottom docks into the bottom band (above the status bar).
 	DockBottom DockingState = 3
+	// DockViewportSplit docks as a secondary analytical pane split beside the 3D viewport.
+	DockViewportSplit DockingState = 4
 )
 
 var dockingStateNames = map[DockingState]string{
-	DockFloating: "floating", DockLeft: "left", DockRight: "right", DockBottom: "bottom",
+	DockFloating: "floating", DockLeft: "left", DockRight: "right",
+	DockBottom: "bottom", DockViewportSplit: "viewportSplit",
 }
 
 // String returns the state's stable name.
+//
+//	name := types.DockRight.String() // "right"
 func (d DockingState) String() string {
 	return enumName(dockingStateNames, d, "dockingState(?)")
 }
+
+// IsValid reports whether d is one of the defined docking states.
+//
+//	ok := types.DockViewportSplit.IsValid() // true
+func (d DockingState) IsValid() bool { return enumValid(dockingStateNames, d) }

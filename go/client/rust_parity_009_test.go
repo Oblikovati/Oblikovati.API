@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingRemoveSheet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingRemoveSheet})
+	checkGoGroup(t, c, "Drawing", "RemoveSheet")
+}
+
+func TestRustParityDrawingSetActiveSheet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSetActiveSheet})
+	checkGoGroup(t, c, "Drawing", "SetActiveSheet")
+}
+
+func TestRustParityDrawingSetModelReference(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSetModelReference})
+	checkGoGroup(t, c, "Drawing", "SetModelReference")
+}
+
+func TestRustParityDrawingSetSheetRevision(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSetSheetRevision})
+	checkGoGroup(t, c, "Drawing", "SetSheetRevision")
+}
+
+func TestRustParityDrawingSetTitleBlock(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSetTitleBlock})
+	checkGoGroup(t, c, "Drawing", "SetTitleBlock")
+}
+
 func TestRustParityDrawingSketchesAdd(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingSketchesAdd})
 	checkGoGroup(t, c, "DrawingSketches", "Add")
@@ -132,29 +157,4 @@ func TestRustParityDrawingViewsRotate(t *testing.T) {
 func TestRustParityDrawingViewsSetDisplay(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingViewsSetDisplay})
 	checkGoGroup(t, c, "DrawingViews", "SetDisplay")
-}
-
-func TestRustParityDrawingViewsSetLabel(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsSetLabel})
-	checkGoGroup(t, c, "DrawingViews", "SetLabel")
-}
-
-func TestRustParityEnvironmentGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodEnvironmentGet})
-	checkGoGroup(t, c, "Environment", "Get")
-}
-
-func TestRustParityEnvironmentListPresets(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodEnvironmentListPresets})
-	checkGoGroup(t, c, "Environment", "ListPresets")
-}
-
-func TestRustParityEnvironmentLoadImage(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodEnvironmentLoadImage})
-	checkGoGroup(t, c, "Environment", "LoadImage")
-}
-
-func TestRustParityEnvironmentSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodEnvironmentSet})
-	checkGoGroup(t, c, "Environment", "Set")
 }

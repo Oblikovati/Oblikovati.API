@@ -76,6 +76,11 @@ impl From<AddInLoadBehavior> for u8 {
     }
 }
 
+generated_scalar! { string,
+#[doc = "```text\nAddInUITier classifies an add-in's UI surface budget in its manifest so the host and\ncatalog can enforce proportional UI footprints across headless bridges, compact utilities,\nsingle-panel inspectors, and full Parallel Environment workbenches.\n```"]
+pub struct AddInUITier(pub std::borrow::Cow<'static, str>);
+}
+
 pub const ALIGN_TO_VECTOR: crate::types::SweepProfileOrientation =
     crate::types::SweepProfileOrientation(59651);
 

@@ -3,6 +3,221 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const TEXT_ALIGN_LOWER: crate::types::TextVerticalAlign =
+    crate::types::TextVerticalAlign(std::borrow::Cow::Borrowed("lower"));
+
+pub const TEXT_ALIGN_MIDDLE: crate::types::TextVerticalAlign =
+    crate::types::TextVerticalAlign(std::borrow::Cow::Borrowed("middle"));
+
+pub const TEXT_ALIGN_RIGHT: crate::types::TextHorizontalAlign =
+    crate::types::TextHorizontalAlign(std::borrow::Cow::Borrowed("right"));
+
+pub const TEXT_ALIGN_UPPER: crate::types::TextVerticalAlign =
+    crate::types::TextVerticalAlign(std::borrow::Cow::Borrowed("upper"));
+
+generated_scalar! { string,
+#[doc = "```text\nTextHorizontalAlign is how sketch text is positioned horizontally about its anchor\npoint (left/center/right, the standard MCAD horizontal text alignments). String values\nare frozen — they appear in the .obk document and on the wire.\n```"]
+pub struct TextHorizontalAlign(pub std::borrow::Cow<'static, str>);
+}
+
+pub const TEXT_LINE_SPACING_DOUBLE: crate::types::TextLineSpacingMode =
+    crate::types::TextLineSpacingMode(std::borrow::Cow::Borrowed("double"));
+
+pub const TEXT_LINE_SPACING_EXACTLY: crate::types::TextLineSpacingMode =
+    crate::types::TextLineSpacingMode(std::borrow::Cow::Borrowed("exactly"));
+
+generated_scalar! { string,
+#[doc = "```text\nTextLineSpacingMode selects the distance between successive Sketch Text baselines.\n```"]
+pub struct TextLineSpacingMode(pub std::borrow::Cow<'static, str>);
+}
+
+pub const TEXT_LINE_SPACING_MULTIPLE: crate::types::TextLineSpacingMode =
+    crate::types::TextLineSpacingMode(std::borrow::Cow::Borrowed("multiple"));
+
+pub const TEXT_LINE_SPACING_ONE_AND_HALF: crate::types::TextLineSpacingMode =
+    crate::types::TextLineSpacingMode(std::borrow::Cow::Borrowed("oneAndHalf"));
+
+pub const TEXT_LINE_SPACING_SINGLE: crate::types::TextLineSpacingMode =
+    crate::types::TextLineSpacingMode(std::borrow::Cow::Borrowed("single"));
+
+pub const TEXT_ONLY_BUTTON: crate::types::ButtonStyle = crate::types::ButtonStyle(0);
+
+generated_scalar! { string,
+#[doc = "```text\nTextVerticalAlign is how sketch text is positioned vertically about its anchor point\n(baseline/lower/middle/upper, the standard MCAD vertical text alignments). Baseline\nkeeps the text's baseline on the anchor; the others measure from the text's cap box.\nString values are frozen.\n```"]
+pub struct TextVerticalAlign(pub std::borrow::Cow<'static, str>);
+}
+
+pub const THEME_CUSTOM: crate::types::ThemeKind =
+    crate::types::ThemeKind(std::borrow::Cow::Borrowed("custom"));
+
+pub const THEME_DARK: crate::types::ThemeKind =
+    crate::types::ThemeKind(std::borrow::Cow::Borrowed("dark"));
+
+generated_scalar! { string,
+#[doc = "```text\nThemeKind classifies a theme as one of the two shipped built-ins or a user copy.\nIt picks the right default seed and tells the editor which themes are read-only\n(built-ins) versus editable (custom).\n```"]
+pub struct ThemeKind(pub std::borrow::Cow<'static, str>);
+}
+
+pub const THEME_LIGHT: crate::types::ThemeKind =
+    crate::types::ThemeKind(std::borrow::Cow::Borrowed("light"));
+
+generated_scalar! { string,
+#[doc = "```text\nThemeToken names one semantic color slot of the UI theme — the curated, stable\nvocabulary the host styles itself from and add-ins read to match the host's look.\nOne token may drive several concrete Dear ImGui colors (e.g. ChromeAccent feeds the\nactive tab, the checkmark, and the slider grab), keeping the user-facing palette\nsmall. The string values are the wire/file keys; treat them as frozen.\n\nTokens cover the application shell only — window, menus, viewport 2D overlays, and\n3D gizmos. They deliberately do NOT cover 3D body appearance, which the material/\nappearance subsystem owns.\n```"]
+pub struct ThemeToken(pub std::borrow::Cow<'static, str>);
+}
+
+generated_dto! {
+#[doc = "```text\nThermal groups a material's heat-related properties.\n```"]
+pub struct Thermal {
+#[doc = "```text\nW/(m·K)\n```"]
+    pub conductivity: f64 => finite("conductivity");
+#[doc = "```text\n1/K (linear)\n```"]
+    pub expansion_coeff: f64 => finite("expansionCoeff");
+#[doc = "```text\nJ/(kg·K)\n```"]
+    pub specific_heat: f64 => finite("specificHeat");
+}
+}
+
+pub const THREAD_DRAWING_EDGE: crate::types::DrawingEdgeType = crate::types::DrawingEdgeType(2);
+
+pub const THREAD_MAJOR_DIAMETER: crate::types::ModelDiameterFromThread =
+    crate::types::ModelDiameterFromThread(21761);
+
+pub const THREAD_MINOR_DIAMETER: crate::types::ModelDiameterFromThread =
+    crate::types::ModelDiameterFromThread(21762);
+
+pub const THREAD_PITCH_DIAMETER: crate::types::ModelDiameterFromThread =
+    crate::types::ModelDiameterFromThread(21763);
+
+pub const THREAD_TAP_DRILL_DIAMETER: crate::types::ModelDiameterFromThread =
+    crate::types::ModelDiameterFromThread(21764);
+
+pub const THREE_QUARTER_SECTION_VIEW: crate::types::SectionViewType =
+    crate::types::SectionViewType(3);
+
+pub const THUMBNAIL_ACTIVE_WINDOW: crate::types::ThumbnailSaveOption =
+    crate::types::ThumbnailSaveOption(79876);
+
+pub const THUMBNAIL_ACTIVE_WINDOW_ON_SAVE: crate::types::ThumbnailSaveOption =
+    crate::types::ThumbnailSaveOption(79875);
+
+pub const THUMBNAIL_IMPORT_FROM_FILE: crate::types::ThumbnailSaveOption =
+    crate::types::ThumbnailSaveOption(79877);
+
+pub const THUMBNAIL_ISO_VIEW_ON_SAVE: crate::types::ThumbnailSaveOption =
+    crate::types::ThumbnailSaveOption(79874);
+
+pub const THUMBNAIL_NONE: crate::types::ThumbnailSaveOption =
+    crate::types::ThumbnailSaveOption(79873);
+
+generated_scalar! { integer,
+#[doc = "```text\nThumbnailSaveOption controls whether and how a preview thumbnail is captured\nwhen a document is saved (M03-F09, Oblikovati/Oblikovati#610). Thumbnails are\ngit-ignored sidecar images, never document content (ADR-0020).\n\nThe values are a frozen block matching the reference API's thumbnail-save\nenum; never renumber them. A host may implement a subset and reject the\nrest when the save options are written.\n```"]
+pub struct ThumbnailSaveOption(pub i32);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nTitleBlockLocation is the sheet corner a title block sits in (the reference CAD API's TitleBlockLocationEnum).\nThe zero value is BottomRightTitleBlock, the drafting default.\n```"]
+pub struct TitleBlockLocation(pub i32);
+}
+
+pub const TOGGLE_CONTROL: crate::types::ControlKind = crate::types::ControlKind(1);
+
+pub const TOKEN_CHROME_ACCENT: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.accent"));
+
+pub const TOKEN_CHROME_BORDER: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.border"));
+
+pub const TOKEN_CHROME_BUTTON: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.button"));
+
+pub const TOKEN_CHROME_BUTTON_ACTIVE: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.button_active"));
+
+pub const TOKEN_CHROME_BUTTON_HOVER: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.button_hover"));
+
+pub const TOKEN_CHROME_CONTROL_ACTIVE: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.control_active"));
+
+pub const TOKEN_CHROME_CONTROL_BG: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.control_bg"));
+
+pub const TOKEN_CHROME_CONTROL_HOVER: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.control_hover"));
+
+pub const TOKEN_CHROME_DANGER: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.danger"));
+
+pub const TOKEN_CHROME_HEADER_BG: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.header_bg"));
+
+pub const TOKEN_CHROME_MENU_BAR_BG: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.menu_bar_bg"));
+
+pub const TOKEN_CHROME_PANEL_BG: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.panel_bg"));
+
+pub const TOKEN_CHROME_POPUP_BG: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.popup_bg"));
+
+pub const TOKEN_CHROME_SCROLLBAR: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.scrollbar"));
+
+pub const TOKEN_CHROME_TEXT: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.text"));
+
+pub const TOKEN_CHROME_TEXT_DISABLED: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.text_disabled"));
+
+pub const TOKEN_CHROME_WINDOW_BG: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("chrome.window_bg"));
+
+pub const TOKEN_DIMENSION_DRIVEN: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("viewport.dimension_driven"));
+
+pub const TOKEN_DIMENSION_DRIVING: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("viewport.dimension_driving"));
+
+pub const TOKEN_DIMENSION_SKETCH: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("viewport.dimension_sketch"));
+
+pub const TOKEN_GRID_AXIS: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("viewport.grid_axis"));
+
+pub const TOKEN_GRID_MAJOR: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("viewport.grid_major"));
+
+pub const TOKEN_GRID_MINOR: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("viewport.grid_minor"));
+
+pub const TOKEN_ICON_BACKGROUND: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("icon.background"));
+
+pub const TOKEN_ICON_PRIMARY: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("icon.primary"));
+
+pub const TOKEN_ICON_SECONDARY: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("icon.secondary"));
+
+pub const TOKEN_ICON_TERTIARY: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("icon.tertiary"));
+
+pub const TOKEN_PLANE_FAINT: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("gizmo.plane_faint"));
+
+pub const TOKEN_PLANE_FILL: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("gizmo.plane_fill"));
+
+pub const TOKEN_PLANE_HOVER: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("gizmo.plane_hover"));
+
+pub const TOKEN_PLANE_SELECTED: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("gizmo.plane_selected"));
+
+pub const TOKEN_SELECTION_HIGHLIGHT: crate::types::ThemeToken =
+    crate::types::ThemeToken(std::borrow::Cow::Borrowed("gizmo.selection_highlight"));
+
 pub const TOKEN_SKETCH_CANDIDATE: crate::types::ThemeToken =
     crate::types::ThemeToken(std::borrow::Cow::Borrowed("viewport.sketch_candidate"));
 
@@ -180,6 +395,21 @@ pub const TRIM_SOLID_SPLIT: crate::types::SplitType = crate::types::SplitType(32
 pub const TRIM_TO_BEND_BEND_TRANSITION: crate::types::BendTransition =
     crate::types::BendTransition(4);
 
+pub const UI_TIER_HEADLESS: crate::types::AddInUITier =
+    crate::types::AddInUITier(std::borrow::Cow::Borrowed("headless"));
+
+pub const UI_TIER_INSPECTOR: crate::types::AddInUITier =
+    crate::types::AddInUITier(std::borrow::Cow::Borrowed("inspector"));
+
+pub const UI_TIER_UNSPECIFIED: crate::types::AddInUITier =
+    crate::types::AddInUITier(std::borrow::Cow::Borrowed(""));
+
+pub const UI_TIER_UTILITY: crate::types::AddInUITier =
+    crate::types::AddInUITier(std::borrow::Cow::Borrowed("utility"));
+
+pub const UI_TIER_WORKBENCH: crate::types::AddInUITier =
+    crate::types::AddInUITier(std::borrow::Cow::Borrowed("workbench"));
+
 pub const UNDEFINED_EDGE_COLLECTION: crate::types::EdgeCollectionKind =
     crate::types::EdgeCollectionKind(27652);
 
@@ -231,229 +461,3 @@ pub const UNKNOWN_VIEW_TILE_TYPE: crate::types::ViewTileTypeEnum =
     crate::types::ViewTileTypeEnum(117761);
 
 pub const UNKNOWN_VIEW_TYPE: crate::types::ViewTypeEnum = crate::types::ViewTypeEnum(9217);
-
-pub const UP_TO_DATE_CACHED_GRAPHICS: crate::types::CachedGraphicsStatusEnum =
-    crate::types::CachedGraphicsStatusEnum(103171);
-
-pub const USER_PARAM: crate::types::ParameterKind = crate::types::ParameterKind(2);
-
-generated_scalar! { integer,
-#[doc = "```text\nValueType is the type tag of a [Variant]. Numeric values are FROZEN to the\nreference ValueTypeEnum — clients and saved automations depend on them.\n```"]
-pub struct ValueType(pub i32);
-}
-
-pub const VERTICAL_ALIGNMENT: crate::types::AlignmentType = crate::types::AlignmentType(1);
-
-pub const VERTICAL_DIMENSION: crate::types::DrawingDimensionType =
-    crate::types::DrawingDimensionType(2);
-
-pub const VERTICAL_VIEW_ALIGNMENT: crate::types::DrawingViewAlignment =
-    crate::types::DrawingViewAlignment(2);
-
-pub const VERTICAL_VIEW_TILE_TYPE: crate::types::ViewTileTypeEnum =
-    crate::types::ViewTileTypeEnum(117764);
-
-generated_scalar! { integer,
-#[doc = "```text\nViewJustification is how a view centres itself on recompute (the reference CAD API's ViewJustificationEnum). The\nzero value is CenteredViewJustification.\n```"]
-pub struct ViewJustification(pub i32);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nViewLayout is how a document's open views are tiled in the viewport — how many views\nare shown at once and in what arrangement. A document always has at least one view;\nthe layout decides how many of them render simultaneously (many MCAD apps show views\nin separate windows; we tile them in one viewport). This is the canonical Apache-2.0\ndefinition; the GPL implementation aliases it and maps it onto the tiled renderer.\n```"]
-pub struct ViewLayout(pub i32);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nViewOperationTypeEnum is an interactive view manipulation: rotate (orbit), pan, or zoom.\nFrozen ids 30209–30211.\n```"]
-pub struct ViewOperationTypeEnum(pub i32);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nViewOrientationTypeEnum names a standard camera orientation — the front/top/iso… presets a\nview cube or the named-view picker restores. The numeric ids are stable, frozen values\n(10753–10773).\n\nThis is the canonical Apache-2.0 definition; the GPL implementation aliases it.\n```"]
-pub struct ViewOrientationTypeEnum(pub i32);
-}
-
-pub const VIEW_SPACE_LIGHT: crate::types::LightTypeEnum = crate::types::LightTypeEnum(52994);
-
-generated_scalar! { integer,
-#[doc = "```text\nViewTileTypeEnum is how a document's views are tiled when more than one is shown: a single\narrange, or a horizontal/vertical split. Frozen ids 117761–117764. (This is the typed\ncounterpart of the numeric [ViewLayout] used by the views collection.)\n```"]
-pub struct ViewTileTypeEnum(pub i32);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nViewTypeEnum is the kind of view in a document's view collection: a graphics (3D) view, the\nmodel-browser pane, or a notebook view. Frozen ids 9217–9220.\n```"]
-pub struct ViewTypeEnum(pub i32);
-}
-
-pub const WATERCOLOR_RENDERING: crate::types::DisplayModeEnum = crate::types::DisplayModeEnum(8714);
-
-pub const WINDOW_MAXIMIZED: crate::types::WindowState = crate::types::WindowState(1);
-
-pub const WINDOW_MINIMIZED: crate::types::WindowState = crate::types::WindowState(2);
-
-pub const WINDOW_NORMAL: crate::types::WindowState = crate::types::WindowState(0);
-
-generated_scalar! { integer,
-#[doc = "```text\nWindowState is a view frame's window state — the WindowsSizeEnum equivalent\n(M05-F10, #617).\n```"]
-pub struct WindowState(pub u8);
-}
-impl From<u8> for WindowState {
-    fn from(value: u8) -> Self {
-        Self(value)
-    }
-}
-impl From<WindowState> for u8 {
-    fn from(value: WindowState) -> Self {
-        value.0
-    }
-}
-
-pub const WIREFRAME_NO_HIDDEN_EDGES: crate::types::DisplayModeEnum =
-    crate::types::DisplayModeEnum(8711);
-
-pub const WIREFRAME_RENDERING: crate::types::DisplayModeEnum = crate::types::DisplayModeEnum(8706);
-
-pub const WIREFRAME_VIEW_STYLE: crate::types::DrawingViewStyle = crate::types::DrawingViewStyle(1);
-
-pub const WIREFRAME_WITH_HIDDEN_EDGES_RENDERING: crate::types::DisplayModeEnum =
-    crate::types::DisplayModeEnum(8712);
-
-pub const WORK_AXIS_ANALYTIC_EDGE: crate::types::WorkAxisKind =
-    crate::types::WorkAxisKind(std::borrow::Cow::Borrowed("analytic-edge"));
-
-generated_scalar! { string,
-#[doc = "```text\nWorkAxisKind names a datum-axis constructor, the discriminator of a work-axis\ncreate request. The string values are the stable wire vocabulary — treat them as\nfrozen.\n\nThis is the canonical, Apache-2.0 definition of the public kind names; the GPL host\nmaps each to its model constructor.\n```"]
-pub struct WorkAxisKind(pub std::borrow::Cow<'static, str>);
-}
-
-pub const WORK_AXIS_LINE: crate::types::WorkAxisKind =
-    crate::types::WorkAxisKind(std::borrow::Cow::Borrowed("line"));
-
-pub const WORK_AXIS_LINE_AND_PLANE: crate::types::WorkAxisKind =
-    crate::types::WorkAxisKind(std::borrow::Cow::Borrowed("line-and-plane"));
-
-pub const WORK_AXIS_LINE_AND_POINT: crate::types::WorkAxisKind =
-    crate::types::WorkAxisKind(std::borrow::Cow::Borrowed("line-and-point"));
-
-pub const WORK_AXIS_LINE_BY_ENTITY: crate::types::WorkAxisKind =
-    crate::types::WorkAxisKind(std::borrow::Cow::Borrowed("line-by-entity"));
-
-pub const WORK_AXIS_PLANE_INTERSECTION: crate::types::WorkAxisKind =
-    crate::types::WorkAxisKind(std::borrow::Cow::Borrowed("plane-intersection"));
-
-pub const WORK_AXIS_POINT_AND_PLANE: crate::types::WorkAxisKind =
-    crate::types::WorkAxisKind(std::borrow::Cow::Borrowed("point-and-plane"));
-
-pub const WORK_AXIS_REVOLVED_FACE: crate::types::WorkAxisKind =
-    crate::types::WorkAxisKind(std::borrow::Cow::Borrowed("revolved-face"));
-
-pub const WORK_AXIS_TWO_POINTS: crate::types::WorkAxisKind =
-    crate::types::WorkAxisKind(std::borrow::Cow::Borrowed("two-points"));
-
-pub const WORK_PLANE_FIXED: crate::types::WorkPlaneKind =
-    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("fixed-frame"));
-
-generated_scalar! { string,
-#[doc = "```text\nWorkPlaneKind names a datum-plane constructor, the discriminator of a work-plane\ncreate request. The string values are the stable\nwire vocabulary — treat them as frozen.\n\nThis is the canonical, Apache-2.0 definition of the public kind names; the GPL host\nmaps each to its model constructor.\n```"]
-pub struct WorkPlaneKind(pub std::borrow::Cow<'static, str>);
-}
-
-pub const WORK_PLANE_LINE_AND_POINT: crate::types::WorkPlaneKind =
-    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("line-point"));
-
-pub const WORK_PLANE_LINE_AND_TANGENT: crate::types::WorkPlaneKind =
-    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("line-tangent"));
-
-pub const WORK_PLANE_LINE_PLANE_ANGLE: crate::types::WorkPlaneKind =
-    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("line-plane-angle"));
-
-pub const WORK_PLANE_NORMAL_TO_CURVE: crate::types::WorkPlaneKind =
-    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("normal-to-curve"));
-
-pub const WORK_PLANE_OFFSET: crate::types::WorkPlaneKind =
-    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("plane-offset"));
-
-pub const WORK_PLANE_PLANE_AND_POINT: crate::types::WorkPlaneKind =
-    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("plane-point"));
-
-pub const WORK_PLANE_PLANE_AND_TANGENT: crate::types::WorkPlaneKind =
-    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("plane-tangent"));
-
-pub const WORK_PLANE_POINT_AND_TANGENT: crate::types::WorkPlaneKind =
-    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("point-tangent"));
-
-pub const WORK_PLANE_THREE_POINTS: crate::types::WorkPlaneKind =
-    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("three-points"));
-
-pub const WORK_PLANE_TORUS_MID_PLANE: crate::types::WorkPlaneKind =
-    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("torus-midplane"));
-
-pub const WORK_PLANE_TWO_LINES: crate::types::WorkPlaneKind =
-    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("two-lines"));
-
-pub const WORK_PLANE_TWO_PLANES: crate::types::WorkPlaneKind =
-    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("two-planes"));
-
-pub const WORK_POINT_CENTROID: crate::types::WorkPointKind =
-    crate::types::WorkPointKind(std::borrow::Cow::Borrowed("centroid"));
-
-pub const WORK_POINT_CLOUD: crate::types::WorkPointKind =
-    crate::types::WorkPointKind(std::borrow::Cow::Borrowed("cloud-point"));
-
-pub const WORK_POINT_CURVE_AND_ENTITY: crate::types::WorkPointKind =
-    crate::types::WorkPointKind(std::borrow::Cow::Borrowed("curve-and-entity"));
-
-pub const WORK_POINT_FACE_CENTER: crate::types::WorkPointKind =
-    crate::types::WorkPointKind(std::borrow::Cow::Borrowed("face-center"));
-
-generated_scalar! { string,
-#[doc = "```text\nWorkPointKind names a datum-point constructor, the discriminator of a work-point\ncreate request. The string values are the stable wire vocabulary — treat them as\nfrozen.\n\nThis is the canonical, Apache-2.0 definition of the public kind names; the GPL host\nmaps each to its model constructor. An empty kind means [WorkPointPosition] so the\noriginal position-only request (just \"at\") keeps working unchanged.\n```"]
-pub struct WorkPointKind(pub std::borrow::Cow<'static, str>);
-}
-
-pub const WORK_POINT_MIDPOINT_OF_EDGE: crate::types::WorkPointKind =
-    crate::types::WorkPointKind(std::borrow::Cow::Borrowed("edge-midpoint"));
-
-pub const WORK_POINT_ON_POINT: crate::types::WorkPointKind =
-    crate::types::WorkPointKind(std::borrow::Cow::Borrowed("point"));
-
-pub const WORK_POINT_PLANE_AXIS_INTERSECTION: crate::types::WorkPointKind =
-    crate::types::WorkPointKind(std::borrow::Cow::Borrowed("plane-axis-intersection"));
-
-pub const WORK_POINT_POSITION: crate::types::WorkPointKind =
-    crate::types::WorkPointKind(std::borrow::Cow::Borrowed("position"));
-
-pub const WORK_POINT_THREE_PLANES: crate::types::WorkPointKind =
-    crate::types::WorkPointKind(std::borrow::Cow::Borrowed("three-planes"));
-
-pub const WORK_POINT_TWO_LINES: crate::types::WorkPointKind =
-    crate::types::WorkPointKind(std::borrow::Cow::Borrowed("two-lines"));
-
-pub const WORK_REF_CENTER: &str = "origin/point/center";
-
-pub const WORK_REF_X_AXIS: &str = "origin/axis/x";
-
-pub const WORK_REF_XY_PLANE: &str = "origin/plane/xy";
-
-pub const WORK_REF_XZ_PLANE: &str = "origin/plane/xz";
-
-pub const WORK_REF_Y_AXIS: &str = "origin/axis/y";
-
-pub const WORK_REF_YZ_PLANE: &str = "origin/plane/yz";
-
-pub const WORK_REF_Z_AXIS: &str = "origin/axis/z";
-
-pub const X_POINT_STYLE: crate::types::PointRenderStyleEnum =
-    crate::types::PointRenderStyleEnum(20225);
-
-pub const X_PROFILE_SCALING: crate::types::SweepProfileScaling =
-    crate::types::SweepProfileScaling(59394);
-
-pub const X_RAY_GROUND_SHADOW: crate::types::GroundShadowEnum =
-    crate::types::GroundShadowEnum(69123);
-
-pub const XY_PROFILE_SCALING: crate::types::SweepProfileScaling =
-    crate::types::SweepProfileScaling(59393);
-
-pub const ZERO_DOC_RIBBON: crate::types::RibbonKey =
-    crate::types::RibbonKey(std::borrow::Cow::Borrowed("ZeroDoc"));

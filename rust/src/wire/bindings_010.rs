@@ -4,6 +4,131 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFlatPatternOrientationInfo is one orientation, as reported by listOrientations and returned\nby addOrientation/activateOrientation. AlignmentRotation is in degrees; Length and Width are\nthe flat's extents under this orientation (database units, cm). AlignmentAxis is a topology\nreference key, empty when the orientation uses the part's natural axes.\n```"]
+pub struct FlatPatternOrientationInfo {
+    pub name: String => required("name");
+    pub alignment_type: String => required("alignmentType");
+    pub alignment_rotation: f64 => finite("alignmentRotation");
+    pub alignment_axis: String => omitted("alignmentAxis", "crate::json::is_zero");
+    pub flip_alignment_axis: bool => omitted("flipAlignmentAxis", "crate::json::is_zero");
+    pub flip_base_face: bool => omitted("flipBaseFace", "crate::json::is_zero");
+    pub active: bool => omitted("active", "crate::json::is_zero");
+    pub length: f64 => finite("length");
+    pub width: f64 => finite("width");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlatPatternSettings is the per-document flat-pattern settings. DeferUpdate suppresses the\nautomatic flat-pattern recompute, so a heavy flat is only developed on demand.\n```"]
+pub struct FlatPatternSettings {
+    pub defer_update: bool => required("deferUpdate");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlatPunchInfo is one punch instance in the developed flat — the data a nest, a DXF punch layer\nor a punch note needs (#1963): which punch it came from, where its outline sits and how it is\nturned in the flat, whether it was punched from the front or the back, and how deep it goes.\n\nDepth is only meaningful when HasDepth is set: a through punch has no depth, and reporting one\nas 0 would read as a zero-deep punch rather than a cut clean through.\n```"]
+pub struct FlatPunchInfo {
+    pub id: String => required("id");
+    pub position: crate::types::Point2d => raw(rename = "position");
+    pub angle: f64 => finite("angle");
+    pub direction_up: bool => required("directionUp");
+    pub has_depth: bool => omitted("hasDepth", "crate::json::is_zero");
+    pub depth: f64 => omitted_finite("depth", "crate::json::is_zero");
+    pub outline: Option<Vec<crate::types::Point2d>> => omitted("outline", "crate::json::slice_is_empty");
+#[doc = "```text\nRepresentationType is the punch's flat/drawing representation (PunchRepresentationType, #1968) —\nwhat a punch note or DXF layer draws for it. Empty ⇒ the document default.\n```"]
+    pub representation_type: String => omitted("representationType", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlipWorkPlaneArgs is the request of [MethodWorkPlanesFlipNormal]: reverse the normal of the user\nwork plane at Index (its position in [MethodWorkPlanesList]). The flip is recorded on the\ndefinition and persists across recompute; the plane does not move, only its normal reverses (an\noffset plane keeps its offset sign relative to the new normal). The reference CAD API's WorkPlane.FlipNormal.\n#1851.\n```"]
+pub struct FlipWorkPlaneArgs {
+    pub index: i64 => required("index");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlipWorkPlaneResult is the response of [MethodWorkPlanesFlipNormal]: the plane's refreshed info\nwith its reversed normal. #1851.\n```"]
+pub struct FlipWorkPlaneResult {
+    pub plane: crate::wire::WorkPlaneInfo => required("plane");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFontFace is one selectable font in the picker: a family + style, its Source (\"embedded\" for\nan application-bundled face, \"system\" for a host-installed one), and — for a system face —\nthe file Path whose bytes are embedded into the document when it is chosen (ADR-0031).\n```"]
+pub struct FontFace {
+    pub family: String => required("family");
+    pub style: String => omitted("style", "crate::json::is_zero");
+#[doc = "```text\n\"embedded\" | \"system\"\n```"]
+    pub source: String => required("source");
+#[doc = "```text\nsystem fonts only: the file to embed on select\n```"]
+    pub path: String => omitted("path", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGeneralOptionsView is the \"general\" group: application-level behavior.\n```"]
+pub struct GeneralOptionsView {
+    pub startup_action: crate::types::StartupActionType => required("startupAction");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetAttributeArgs is the request of [MethodAttributesGet]: address one attribute by its set and\nname on the document, anchored to Target (empty = the document itself).\n```"]
+pub struct GetAttributeArgs {
+    pub document: u64 => required("document");
+    pub set: String => required("set");
+    pub name: String => required("name");
+    pub target: String => omitted("target", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetCameraArgs is the request of [MethodViewGetCamera]: which document's active-view\ncamera to read. Document is optional and defaults to the active document (so a no-arg\ncall reads the active document's active view, as before camera became per-view).\n```"]
+pub struct GetCameraArgs {
+#[doc = "```text\n0 ⇒ active document; reads that document's active view\n```"]
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetDisplaySettingsArgs is the request of [MethodDocumentGetDisplaySettings]: which document's\nsettings to read (empty selects the active document).\n```"]
+pub struct GetDisplaySettingsArgs {
+    pub document: String => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetFileArgs is the request of [MethodFilesGet] and [MethodFilesListReferences]:\nthe full file name of an open file.\n```"]
+pub struct GetFileArgs {
+    pub full_file_name: String => required("fullFileName");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetMarkingMenuArgs is the request of [MethodUIGetMarkingMenu].\n```"]
+pub struct GetMarkingMenuArgs {
+    pub environment: crate::types::Environment => required("environment");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetOptionGroupArgs is the request of [MethodOptionsGetGroup].\n```"]
+pub struct GetOptionGroupArgs {
+    pub group: String => required("group");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetPropertyArgs is the request of [MethodDocumentsGetProperty]: address one property by its\nset and name on the document.\n```"]
+pub struct GetPropertyArgs {
+    pub document: u64 => required("document");
+    pub set: String => required("set");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nGetSketchSettingsArgs is the request of [MethodDocumentGetSketchSettings]: the document whose\nsketch settings to read.\n```"]
 pub struct GetSketchSettingsArgs {
     pub document: u64 => required("document");
@@ -85,6 +210,9 @@ pub struct GraphicsPrimitive {
     pub selectable: Option<Box<bool>> => omitted("selectable", "Option::is_none");
     pub behavior: crate::types::DisplayTransformBehaviorEnum => omitted("behavior", "crate::json::is_zero");
     pub line_space: crate::types::LineDefinitionSpaceEnum => omitted("lineSpace", "crate::json::is_zero");
+    pub color_token: crate::types::ThemeToken => omitted("colorToken", "crate::json::is_zero");
+    pub color_role: crate::types::OverlayColorRole => omitted("colorRole", "crate::json::is_zero");
+    pub label_capsule: bool => omitted("labelCapsule", "crate::json::is_zero");
 }
 }
 
@@ -331,132 +459,5 @@ pub struct InterferenceResultInfo {
     pub occurrence_b: u64 => required("occurrenceB");
     pub volume: f64 => finite("volume");
     pub center: crate::types::Point => raw(rename = "center");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct InterferenceResultsResult {
-    pub results: Option<Vec<crate::wire::InterferenceResultInfo>> => required("results");
-    pub total_volume: f64 => omitted_finite("totalVolume", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nIsPointInsideArgs is the request of [MethodBodyIsPointInside]. ShellIndex\n(when non-nil) classifies against one shell's bounded region instead of the\nwhole body's material.\n```"]
-pub struct IsPointInsideArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub shell_index: Option<Box<i64>> => omitted("shellIndex", "Option::is_none");
-    pub point: Option<Vec<f64>> => finite("point");
-#[doc = "```text\nOnTolerance is the distance treated as ON the boundary (0 → 1e-6 cm).\n```"]
-    pub on_tolerance: f64 => omitted_finite("onTolerance", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nIsPointInsideResult is the response of [MethodBodyIsPointInside].\n```"]
-pub struct IsPointInsideResult {
-    pub containment: String => required("containment");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nJointEventPayload is the body of the assembly joint events ([EventAssemblyJointAdded],\n[EventAssemblyJointDeleted]): which assembly (Document), and the affected joint's id and\nkind.\n```"]
-pub struct JointEventPayload {
-    pub type_: String => required("type");
-    pub document: u64 => required("document");
-    pub joint: u64 => required("joint");
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nJointInfo is one row of the assembly's joint set: its session id, kind, name, the two\njoint-origin geometry inputs, the flip flag, optional limits, the free DOF the joint\nleaves, health, and suppression.\n```"]
-pub struct JointInfo {
-    pub id: u64 => required("id");
-    pub type_: String => required("type");
-    pub name: String => required("name");
-    pub a: crate::wire::ConstraintGeomRef => required("a");
-    pub b: crate::wire::ConstraintGeomRef => required("b");
-    pub flip: bool => omitted("flip", "crate::json::is_zero");
-    pub degrees_of_freedom: i64 => required("degreesOfFreedom");
-    pub limits: Option<Box<crate::wire::JointLimits>> => omitted("limits", "Option::is_none");
-    pub health: String => omitted("health", "crate::json::is_zero");
-    pub suppressed: bool => omitted("suppressed", "crate::json::is_zero");
-#[doc = "```text\nSeating and state (#1970/#1974). Gap is the axial seating between the two origins;\nLinearPosition/AngularPosition are where the joint rests along its free DOF; Locked freezes\nthat DOF (so DegreesOfFreedom reads 0); Protected shields it from other relationships.\n```"]
-    pub gap: f64 => omitted_finite("gap", "crate::json::is_zero");
-    pub linear_position: f64 => omitted_finite("linearPosition", "crate::json::is_zero");
-    pub angular_position: f64 => omitted_finite("angularPosition", "crate::json::is_zero");
-    pub locked: bool => omitted("locked", "crate::json::is_zero");
-    pub protected: bool => omitted("protected", "crate::json::is_zero");
-#[doc = "```text\nOrigin definition (#1973): how each of the two joint origins is positioned\n(types.AssemblyJointOriginMode: \"infer\"/\"offset\"/\"betweenTwoFaces\") and, for an offset origin,\nits X/Y offset in the frame's plane.\n```"]
-    pub origin_one_mode: String => omitted("originOneMode", "crate::json::is_zero");
-    pub origin_two_mode: String => omitted("originTwoMode", "crate::json::is_zero");
-    pub origin_one_x_offset: f64 => omitted_finite("originOneXOffset", "crate::json::is_zero");
-    pub origin_one_y_offset: f64 => omitted_finite("originOneYOffset", "crate::json::is_zero");
-    pub origin_two_x_offset: f64 => omitted_finite("originTwoXOffset", "crate::json::is_zero");
-    pub origin_two_y_offset: f64 => omitted_finite("originTwoYOffset", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nJointLimits bounds a joint's driven values: a linear range (slider/cylindrical\ntranslation, cm) and an angular range (rotational/cylindrical rotation, radians). Each\nbound is independently optional.\n```"]
-pub struct JointLimits {
-    pub has_linear_min: bool => omitted("hasLinearMin", "crate::json::is_zero");
-    pub linear_min: f64 => omitted_finite("linearMin", "crate::json::is_zero");
-    pub has_linear_max: bool => omitted("hasLinearMax", "crate::json::is_zero");
-    pub linear_max: f64 => omitted_finite("linearMax", "crate::json::is_zero");
-    pub has_angular_min: bool => omitted("hasAngularMin", "crate::json::is_zero");
-    pub angular_min: f64 => omitted_finite("angularMin", "crate::json::is_zero");
-    pub has_angular_max: bool => omitted("hasAngularMax", "crate::json::is_zero");
-    pub angular_max: f64 => omitted_finite("angularMax", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nKeyedObjectRef is one string-keyed object reference: the canonical element\nof an ObjectCollectionByVariant over the wire.\n```"]
-pub struct KeyedObjectRef {
-    pub key: String => required("key");
-    pub ref_: crate::types::ObjectRef => required("ref");
-}
-}
-
-#[doc = "```text\nKeyedObjectRefList is the ordered, string-keyed object-reference list.\n```"]
-pub type KeyedObjectRefList = Option<Vec<crate::wire::KeyedObjectRef>>;
-
-generated_dto! {
-#[doc = "```text\nKeymapExport is the response of [MethodKeymapExport] and the request of\n[MethodKeymapImport]: the user's full customization delta, portable across installs.\nKeys are action ids; chord values are canonical chord strings. Importing replaces the\ncurrent customization.\n```"]
-pub struct KeymapExport {
-    pub chords: Option<std::collections::BTreeMap<String, String>> => omitted("chords", "crate::json::map_is_empty");
-    pub aliases: Option<std::collections::BTreeMap<String, String>> => omitted("aliases", "crate::json::map_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLODInfo is one level-of-detail representation: its identity and the count of suppressed\noccurrences.\n```"]
-pub struct LODInfo {
-    pub representation_info: crate::wire::RepresentationInfo => raw(flatten, deserialize_with = "crate::json::null_default");
-    pub suppressed_count: i64 => omitted("suppressedCount", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct LODResult {
-    pub representation: crate::wire::LODInfo => required("representation");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct LODsResult {
-    pub representations: Option<Vec<crate::wire::LODInfo>> => required("representations");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLanguageInfoResult is the response of [MethodLanguageInfo]: the host's locale as\na BCP-47 tag (e.g. \"en-US\"), for add-ins formatting numbers/dates to match.\nTranslated-name catalogs do not exist yet; command display names are canonical\n(the #160 ADR records the declined translation surface).\n```"]
-pub struct LanguageInfoResult {
-    pub locale: String => required("locale");
 }
 }

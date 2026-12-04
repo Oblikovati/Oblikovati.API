@@ -23,3 +23,11 @@ type ThemeSummary struct {
 type ListThemesResult struct {
 	Themes []ThemeSummary `json:"themes"`
 }
+
+// ThemeChangedEvent is the push event (type [EventThemeChanged]) fired when the active UI
+// theme switches (e.g. Dark ↔ Light ↔ High-Contrast) or is edited, carrying the resolved
+// ThemeView so add-ins can re-sync styling without an extra query.
+type ThemeChangedEvent struct {
+	Type  string    `json:"type"` // always EventThemeChanged
+	Theme ThemeView `json:"theme"`
+}

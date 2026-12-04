@@ -82,9 +82,12 @@ type GraphicsPrimitive struct {
 	// Selectable makes this primitive participate in picking (nil = inherit the node default);
 	// Behavior is the view-relative behavior of an image/text billboard (front-facing / pixel
 	// scaling); LineSpace is the coordinate space a line's width/pattern is defined in.
-	Selectable *bool                              `json:"selectable,omitempty"`
-	Behavior   types.DisplayTransformBehaviorEnum `json:"behavior,omitempty"`
-	LineSpace  types.LineDefinitionSpaceEnum      `json:"lineSpace,omitempty"`
+	Selectable   *bool                              `json:"selectable,omitempty"`
+	Behavior     types.DisplayTransformBehaviorEnum `json:"behavior,omitempty"`
+	LineSpace    types.LineDefinitionSpaceEnum      `json:"lineSpace,omitempty"`
+	ColorToken   types.ThemeToken                   `json:"colorToken,omitempty"`
+	ColorRole    types.OverlayColorRole             `json:"colorRole,omitempty"`
+	LabelCapsule bool                               `json:"labelCapsule,omitempty"`
 }
 
 // GraphicsNode groups primitives under one transform and visibility/opacity.

@@ -2,6 +2,8 @@
 
 package wire
 
+import "oblikovati.org/api/types"
+
 // BrowserNodeSpec is one node of an add-in browser pane: a label with an optional
 // icon and children, drawn like a built-in document-tree node. ID must be unique
 // within its pane — it names the node in the [BrowserNodeEvent] the add-in receives
@@ -12,13 +14,19 @@ package wire
 // document node. Menu is the node's right-click context menu; choosing an item
 // reports a [BrowserNodeEvent] with Gesture "menu" and MenuItem set.
 type BrowserNodeSpec struct {
-	ID       string            `json:"id"`
-	Label    string            `json:"label"`
-	Icon     string            `json:"icon,omitempty"`    // built-in icon key (host nodes)
-	IconSVG  string            `json:"iconSVG,omitempty"` // inline themed glyph (add-in nodes)
-	Expanded bool              `json:"expanded,omitempty"`
-	Menu     []BrowserMenuItem `json:"menu,omitempty"`
-	Children []BrowserNodeSpec `json:"children,omitempty"`
+	ID            string                  `json:"id"`
+	Label         string                  `json:"label"`
+	Icon          string                  `json:"icon,omitempty"`    // built-in icon key (host nodes)
+	IconSVG       string                  `json:"iconSVG,omitempty"` // inline themed glyph (add-in nodes)
+	Status        types.BrowserNodeStatus `json:"status,omitempty"`
+	BadgeText     string                  `json:"badgeText,omitempty"`
+	Visible       *bool                   `json:"visible,omitempty"`
+	Selected      bool                    `json:"selected,omitempty"`
+	Tooltip       string                  `json:"tooltip,omitempty"`
+	HighlightRefs []string                `json:"highlightRefs,omitempty"`
+	Expanded      bool                    `json:"expanded,omitempty"`
+	Menu          []BrowserMenuItem       `json:"menu,omitempty"`
+	Children      []BrowserNodeSpec       `json:"children,omitempty"`
 }
 
 // BrowserMenuItem is one entry of a node's right-click context menu. ID names the item

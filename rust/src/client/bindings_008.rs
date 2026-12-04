@@ -3,6 +3,242 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+/// Typed `DrawingStyles` calls over the shared API transport.
+pub struct DrawingStyles<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `DrawingStyles` API. Example: `client.drawing_styles()`.
+    pub fn drawing_styles(&self) -> DrawingStyles<'_, T> {
+        DrawingStyles(self)
+    }
+}
+impl<T: super::Caller> DrawingStyles<'_, T> {
+    /// Call `MethodDrawingStylesGetActiveStyle` with the canonical request and response types.
+    /// Example: `client.drawing_styles().get_active_style(&args)`.
+    pub fn get_active_style(
+        &self,
+        args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::StandardStyleResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_STYLES_GET_ACTIVE_STYLE,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingStylesListStandards` with the canonical request and response types.
+    /// Example: `client.drawing_styles().list_standards(&args)`.
+    pub fn list_standards(
+        &self,
+        args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::ListStandardsResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_STYLES_LIST_STANDARDS,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingStylesSetStandard` with the canonical request and response types.
+    /// Example: `client.drawing_styles().set_standard(&args)`.
+    pub fn set_standard(
+        &self,
+        args: &crate::wire::SetStandardArgs,
+    ) -> Result<crate::wire::StandardStyleResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_STYLES_SET_STANDARD, Some(args))
+    }
+}
+
+/// Typed `DrawingViews` calls over the shared API transport.
+pub struct DrawingViews<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `DrawingViews` API. Example: `client.drawing_views()`.
+    pub fn drawing_views(&self) -> DrawingViews<'_, T> {
+        DrawingViews(self)
+    }
+}
+impl<T: super::Caller> DrawingViews<'_, T> {
+    /// Call `MethodDrawingViewsAddAuxiliary` with the canonical request and response types.
+    /// Example: `client.drawing_views().add_auxiliary(&args)`.
+    pub fn add_auxiliary(
+        &self,
+        args: &crate::wire::AddAuxiliaryViewArgs,
+    ) -> Result<crate::wire::ViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_AUXILIARY, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsAddBase` with the canonical request and response types.
+    /// Example: `client.drawing_views().add_base(&args)`.
+    pub fn add_base(
+        &self,
+        args: &crate::wire::AddBaseViewArgs,
+    ) -> Result<crate::wire::ViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_BASE, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsAddBreak` with the canonical request and response types.
+    /// Example: `client.drawing_views().add_break(&args)`.
+    pub fn add_break(
+        &self,
+        args: &crate::wire::AddBreakViewArgs,
+    ) -> Result<crate::wire::ViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_BREAK, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsAddBreakout` with the canonical request and response types.
+    /// Example: `client.drawing_views().add_breakout(&args)`.
+    pub fn add_breakout(
+        &self,
+        args: &crate::wire::AddBreakoutViewArgs,
+    ) -> Result<crate::wire::ViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_BREAKOUT, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsAddCrop` with the canonical request and response types.
+    /// Example: `client.drawing_views().add_crop(&args)`.
+    pub fn add_crop(
+        &self,
+        args: &crate::wire::AddViewCropArgs,
+    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_CROP, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsAddDetail` with the canonical request and response types.
+    /// Example: `client.drawing_views().add_detail(&args)`.
+    pub fn add_detail(
+        &self,
+        args: &crate::wire::AddDetailViewArgs,
+    ) -> Result<crate::wire::ViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_DETAIL, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsAddDraft` with the canonical request and response types.
+    /// Example: `client.drawing_views().add_draft(&args)`.
+    pub fn add_draft(
+        &self,
+        args: &crate::wire::AddDraftViewArgs,
+    ) -> Result<crate::wire::ViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_DRAFT, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsAddProjected` with the canonical request and response types.
+    /// Example: `client.drawing_views().add_projected(&args)`.
+    pub fn add_projected(
+        &self,
+        args: &crate::wire::AddProjectedViewArgs,
+    ) -> Result<crate::wire::ViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_PROJECTED, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsAddSection` with the canonical request and response types.
+    /// Example: `client.drawing_views().add_section(&args)`.
+    pub fn add_section(
+        &self,
+        args: &crate::wire::AddSectionViewArgs,
+    ) -> Result<crate::wire::ViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_SECTION, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsAddSlice` with the canonical request and response types.
+    /// Example: `client.drawing_views().add_slice(&args)`.
+    pub fn add_slice(
+        &self,
+        args: &crate::wire::AddSliceViewArgs,
+    ) -> Result<crate::wire::ViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_SLICE, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsAlign` with the canonical request and response types.
+    /// Example: `client.drawing_views().align(&args)`.
+    pub fn align(
+        &self,
+        args: &crate::wire::AlignViewArgs,
+    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ALIGN, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsCurves` with the canonical request and response types.
+    /// Example: `client.drawing_views().curves(&args)`.
+    pub fn curves(
+        &self,
+        args: &crate::wire::ViewCurvesArgs,
+    ) -> Result<crate::wire::ViewCurvesResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_CURVES, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsDelete` with the canonical request and response types.
+    /// Example: `client.drawing_views().delete(&args)`.
+    pub fn delete(
+        &self,
+        args: &crate::wire::DeleteViewArgs,
+    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_DELETE, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsList` with the canonical request and response types.
+    /// Example: `client.drawing_views().list(&args)`.
+    pub fn list(
+        &self,
+        args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_LIST, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsRemoveCrop` with the canonical request and response types.
+    /// Example: `client.drawing_views().remove_crop(&args)`.
+    pub fn remove_crop(
+        &self,
+        args: &crate::wire::RemoveViewCropArgs,
+    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_REMOVE_CROP, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsRotate` with the canonical request and response types.
+    /// Example: `client.drawing_views().rotate(&args)`.
+    pub fn rotate(
+        &self,
+        args: &crate::wire::RotateViewArgs,
+    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ROTATE, Some(args))
+    }
+}
+
+impl<T: super::Caller> super::DrawingViews<'_, T> {
+    /// Call `MethodDrawingViewsSetDisplay` with the canonical request and response types.
+    /// Example: `client.drawing_views().set_display(&args)`.
+    pub fn set_display(
+        &self,
+        args: &crate::wire::SetViewDisplayArgs,
+    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_SET_DISPLAY, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsSetLabel` with the canonical request and response types.
+    /// Example: `client.drawing_views().set_label(&args)`.
+    pub fn set_label(
+        &self,
+        args: &crate::wire::SetViewLabelArgs,
+    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_SET_LABEL, Some(args))
+    }
+}
+
 /// Typed `Environment` calls over the shared API transport.
 pub struct Environment<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {
@@ -167,241 +403,5 @@ impl<T: super::Caller> Files<'_, T> {
     ) -> Result<crate::wire::FileReferenceInfo, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_FILES_REPLACE_REFERENCE, Some(args))
-    }
-}
-
-/// Typed `FlatPattern` calls over the shared API transport.
-pub struct FlatPattern<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `FlatPattern` API. Example: `client.flat_pattern()`.
-    pub fn flat_pattern(&self) -> FlatPattern<'_, T> {
-        FlatPattern(self)
-    }
-}
-impl<T: super::Caller> FlatPattern<'_, T> {
-    /// Call `MethodFlatPatternActivateOrientation` with the canonical request and response types.
-    /// Example: `client.flat_pattern().activate_orientation(&args)`.
-    pub fn activate_orientation(
-        &self,
-        args: &crate::wire::ActivateOrientationArgs,
-    ) -> Result<crate::wire::OrientationResult, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_FLAT_PATTERN_ACTIVATE_ORIENTATION,
-            Some(args),
-        )
-    }
-
-    /// Call `MethodFlatPatternAddCenterline` with the canonical request and response types.
-    /// Example: `client.flat_pattern().add_centerline(&args)`.
-    pub fn add_centerline(
-        &self,
-        args: &crate::wire::AddCenterlineArgs,
-    ) -> Result<crate::wire::CenterlinesResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FLAT_PATTERN_ADD_CENTERLINE, Some(args))
-    }
-
-    /// Call `MethodFlatPatternAddOrientation` with the canonical request and response types.
-    /// Example: `client.flat_pattern().add_orientation(&args)`.
-    pub fn add_orientation(
-        &self,
-        args: &crate::wire::AddOrientationArgs,
-    ) -> Result<crate::wire::OrientationResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FLAT_PATTERN_ADD_ORIENTATION, Some(args))
-    }
-
-    /// Call `MethodFlatPatternDeleteCenterline` with the canonical request and response types.
-    /// Example: `client.flat_pattern().delete_centerline(&args)`.
-    pub fn delete_centerline(
-        &self,
-        args: &crate::wire::DeleteCenterlineArgs,
-    ) -> Result<crate::wire::CenterlinesResult, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_FLAT_PATTERN_DELETE_CENTERLINE,
-            Some(args),
-        )
-    }
-
-    /// Call `MethodFlatPatternDeleteOrientation` with the canonical request and response types.
-    /// Example: `client.flat_pattern().delete_orientation(&args)`.
-    pub fn delete_orientation(
-        &self,
-        args: &crate::wire::DeleteOrientationArgs,
-    ) -> Result<crate::wire::OrientationsResult, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_FLAT_PATTERN_DELETE_ORIENTATION,
-            Some(args),
-        )
-    }
-
-    /// Call `MethodFlatPatternEdgesOfType` with the canonical request and response types.
-    /// Example: `client.flat_pattern().edges_of_type(&args)`.
-    pub fn edges_of_type(
-        &self,
-        args: &crate::wire::EdgesOfTypeArgs,
-    ) -> Result<crate::wire::EdgesResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FLAT_PATTERN_EDGES_OF_TYPE, Some(args))
-    }
-
-    /// Call `MethodFlatPatternFaces` with the canonical request and response types.
-    /// Example: `client.flat_pattern().faces(&args)`.
-    pub fn faces(
-        &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::FacesResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FLAT_PATTERN_FACES, Some(args))
-    }
-
-    /// Call `MethodFlatPatternGetSettings` with the canonical request and response types.
-    /// Example: `client.flat_pattern().get_settings(&args)`.
-    pub fn get_settings(
-        &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::SettingsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FLAT_PATTERN_GET_SETTINGS, Some(args))
-    }
-
-    /// Call `MethodFlatPatternListBendOrder` with the canonical request and response types.
-    /// Example: `client.flat_pattern().list_bend_order(&args)`.
-    pub fn list_bend_order(
-        &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::BendOrderResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FLAT_PATTERN_LIST_BEND_ORDER, Some(args))
-    }
-
-    /// Call `MethodFlatPatternListCenterlines` with the canonical request and response types.
-    /// Example: `client.flat_pattern().list_centerlines(&args)`.
-    pub fn list_centerlines(
-        &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::CenterlinesResult, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_FLAT_PATTERN_LIST_CENTERLINES,
-            Some(args),
-        )
-    }
-
-    /// Call `MethodFlatPatternListOrientations` with the canonical request and response types.
-    /// Example: `client.flat_pattern().list_orientations(&args)`.
-    pub fn list_orientations(
-        &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::OrientationsResult, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_FLAT_PATTERN_LIST_ORIENTATIONS,
-            Some(args),
-        )
-    }
-
-    /// Call `MethodFlatPatternListPlates` with the canonical request and response types.
-    /// Example: `client.flat_pattern().list_plates(&args)`.
-    pub fn list_plates(
-        &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::PlatesResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FLAT_PATTERN_LIST_PLATES, Some(args))
-    }
-
-    /// Call `MethodFlatPatternListPunches` with the canonical request and response types.
-    /// Example: `client.flat_pattern().list_punches(&args)`.
-    pub fn list_punches(
-        &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::PunchesResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FLAT_PATTERN_LIST_PUNCHES, Some(args))
-    }
-
-    /// Call `MethodFlatPatternMapEntity` with the canonical request and response types.
-    /// Example: `client.flat_pattern().map_entity(&args)`.
-    pub fn map_entity(
-        &self,
-        args: &crate::wire::MapEntityArgs,
-    ) -> Result<crate::wire::MapEntityResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FLAT_PATTERN_MAP_ENTITY, Some(args))
-    }
-
-    /// Call `MethodFlatPatternSetBendOrder` with the canonical request and response types.
-    /// Example: `client.flat_pattern().set_bend_order(&args)`.
-    pub fn set_bend_order(
-        &self,
-        args: &crate::wire::SetBendOrderArgs,
-    ) -> Result<crate::wire::BendOrderResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FLAT_PATTERN_SET_BEND_ORDER, Some(args))
-    }
-
-    /// Call `MethodFlatPatternSetSettings` with the canonical request and response types.
-    /// Example: `client.flat_pattern().set_settings(&args)`.
-    pub fn set_settings(
-        &self,
-        args: &crate::wire::SetSettingsArgs,
-    ) -> Result<crate::wire::SettingsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FLAT_PATTERN_SET_SETTINGS, Some(args))
-    }
-}
-
-/// Typed `Fonts` calls over the shared API transport.
-pub struct Fonts<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `Fonts` API. Example: `client.fonts()`.
-    pub fn fonts(&self) -> Fonts<'_, T> {
-        Fonts(self)
-    }
-}
-impl<T: super::Caller> Fonts<'_, T> {
-    /// Call `MethodFontsList` with the canonical request and response types.
-    /// Example: `client.fonts().list()`.
-    pub fn list(&self) -> Result<crate::wire::ListFontsResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_FONTS_LIST, None::<&()>)
-    }
-}
-
-/// Typed `Freeform` calls over the shared API transport.
-pub struct Freeform<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `Freeform` API. Example: `client.freeform()`.
-    pub fn freeform(&self) -> Freeform<'_, T> {
-        Freeform(self)
-    }
-}
-impl<T: super::Caller> Freeform<'_, T> {
-    /// Call `MethodFreeformCreaseEdges` with the canonical request and response types.
-    /// Example: `client.freeform().crease_edges(&args)`.
-    pub fn crease_edges(
-        &self,
-        args: &crate::wire::CreaseFreeformEdgesArgs,
-    ) -> Result<crate::wire::FeatureDetailResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FREEFORM_CREASE_EDGES, Some(args))
-    }
-
-    /// Call `MethodFreeformMoveVertices` with the canonical request and response types.
-    /// Example: `client.freeform().move_vertices(&args)`.
-    pub fn move_vertices(
-        &self,
-        args: &crate::wire::MoveFreeformVerticesArgs,
-    ) -> Result<crate::wire::FeatureDetailResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FREEFORM_MOVE_VERTICES, Some(args))
-    }
-
-    /// Call `MethodFreeformSetLevel` with the canonical request and response types.
-    /// Example: `client.freeform().set_level(&args)`.
-    pub fn set_level(
-        &self,
-        args: &crate::wire::SetFreeformLevelArgs,
-    ) -> Result<crate::wire::FeatureDetailResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FREEFORM_SET_LEVEL, Some(args))
     }
 }

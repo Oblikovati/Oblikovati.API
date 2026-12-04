@@ -3,12 +3,136 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const INFERENCE_SCOPE_SELECTED_GEOMETRY: crate::types::SketchInferenceScope =
+    crate::types::SketchInferenceScope(std::borrow::Cow::Borrowed("selectedGeometry"));
+
+pub const INFINITELY_MANY_SOLUTIONS: crate::types::SolutionNature = crate::types::SolutionNature(3);
+
+pub const INSIDE_CONTAINMENT: crate::types::Containment = crate::types::Containment(30978);
+
+generated_dto! {
+#[doc = "```text\nInspectionDimension is a dimension's inspection annotation (#1996): the border shape, and the\nQA label and sampling rate shown with it. A NoInspectionBorder shape means the dimension is not\nan inspection dimension (Label and Rate are then ignored).\n```"]
+pub struct InspectionDimension {
+    pub shape: crate::types::InspectionShape => required("shape");
+    pub label: String => omitted("label", "crate::json::is_zero");
+    pub rate: String => omitted("rate", "crate::json::is_zero");
+}
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nInspectionShape selects the border an inspection dimension wraps its text in, matching\nthe reference CAD API's InspectionDimensionShapeEnum. The zero value is NoInspectionBorder — the dimension\nis not an inspection dimension. An inspection dimension additionally carries a label and a\nsampling rate for QA / first-article drawings (#1996).\n```"]
+pub struct InspectionShape(pub i32);
+}
+
+pub const INTEGER_VALUE: crate::types::ValueType = crate::types::ValueType(14593);
+
+pub const INTERACTIVE_RAY_TRACING_QUALITY: crate::types::RayTracingQualityEnum =
+    crate::types::RayTracingQualityEnum(95745);
+
+pub const INTEREST_NONE: crate::types::DocumentInterestType =
+    crate::types::DocumentInterestType(68865);
+
+pub const INTERESTED: crate::types::DocumentInterestType =
+    crate::types::DocumentInterestType(68866);
+
+pub const INTERSECTION_BEND_TRANSITION: crate::types::BendTransition =
+    crate::types::BendTransition(1);
+
+pub const ISO_BOTTOM_LEFT_VIEW_ORIENTATION: crate::types::ViewOrientationTypeEnum =
+    crate::types::ViewOrientationTypeEnum(10762);
+
+pub const ISO_BOTTOM_RIGHT_VIEW_ORIENTATION: crate::types::ViewOrientationTypeEnum =
+    crate::types::ViewOrientationTypeEnum(10761);
+
+pub const ISO_TOP_LEFT_VIEW_ORIENTATION: crate::types::ViewOrientationTypeEnum =
+    crate::types::ViewOrientationTypeEnum(10760);
+
+pub const ISO_TOP_RIGHT_VIEW_ORIENTATION: crate::types::ViewOrientationTypeEnum =
+    crate::types::ViewOrientationTypeEnum(10759);
+
+pub const ISOTROPIC: crate::types::IsotropyClass =
+    crate::types::IsotropyClass(std::borrow::Cow::Borrowed("isotropic"));
+
+generated_scalar! { string,
+#[doc = "```text\nIsotropyClass declares a material's elastic symmetry, telling a structural (FEA) solver\nhow to read its stiffness. An isotropic material is fully described by the scalar\n[Mechanical] group (E, ν); orthotropic and transversely-isotropic materials additionally\ncarry an [AnisotropicElastic] group of direction-dependent constants. The zero value (\"\")\nis treated as Isotropic, so existing materials need no migration.\n```"]
+pub struct IsotropyClass(pub std::borrow::Cow<'static, str>);
+}
+
+pub const JOINT_BALL: crate::types::AssemblyJointType = crate::types::AssemblyJointType(6);
+
+pub const JOINT_CYLINDRICAL: crate::types::AssemblyJointType = crate::types::AssemblyJointType(4);
+
+pub const JOINT_ORIGIN_BETWEEN_TWO_FACES: crate::types::AssemblyJointOriginMode =
+    crate::types::AssemblyJointOriginMode(2);
+
+pub const JOINT_ORIGIN_EDGE: crate::types::AssemblyJointOriginDefinitionType =
+    crate::types::AssemblyJointOriginDefinitionType(2);
+
+pub const JOINT_ORIGIN_INFER: crate::types::AssemblyJointOriginMode =
+    crate::types::AssemblyJointOriginMode(0);
+
+pub const JOINT_ORIGIN_OFFSET: crate::types::AssemblyJointOriginMode =
+    crate::types::AssemblyJointOriginMode(1);
+
+pub const JOINT_ORIGIN_PLANE: crate::types::AssemblyJointOriginDefinitionType =
+    crate::types::AssemblyJointOriginDefinitionType(3);
+
+pub const JOINT_ORIGIN_POINT: crate::types::AssemblyJointOriginDefinitionType =
+    crate::types::AssemblyJointOriginDefinitionType(1);
+
+pub const JOINT_ORIGIN_UNKNOWN: crate::types::AssemblyJointOriginDefinitionType =
+    crate::types::AssemblyJointOriginDefinitionType(0);
+
+pub const JOINT_PLANAR: crate::types::AssemblyJointType = crate::types::AssemblyJointType(5);
+
+pub const JOINT_RIGID: crate::types::AssemblyJointType = crate::types::AssemblyJointType(1);
+
+pub const JOINT_ROTATIONAL: crate::types::AssemblyJointType = crate::types::AssemblyJointType(2);
+
+pub const JOINT_SLIDER: crate::types::AssemblyJointType = crate::types::AssemblyJointType(3);
+
+pub const JOINT_UNKNOWN: crate::types::AssemblyJointType = crate::types::AssemblyJointType(0);
+
+pub const K_FACTOR_UNFOLD: crate::types::UnfoldMethodType = crate::types::UnfoldMethodType(0);
+
+generated_dto! {
+#[doc = "```text\nKeyChord is a keyboard shortcut: a key token plus held modifiers. This is the\ncanonical, Apache-2.0 definition shared by the typed client and the host's binding\nengine; the GPL implementation maps it onto its internal modifier bitmask. The\ncanonical text form ([KeyChord.String]) is \"Ctrl+Alt+Shift+Key\" with the modifiers\nin that fixed order, so two chords are equal iff their String values match — that\nstring is the comparison key the engine uses for conflict detection.\n\nExample: KeyChord{Key: \"E\"}.String() == \"E\"; KeyChord{Key: \"z\", Ctrl: true}.String() == \"Ctrl+Z\".\n```"]
+pub struct KeyChord {
+    pub key: String => required("key");
+    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
+    pub alt: bool => omitted("alt", "crate::json::is_zero");
+    pub shift: bool => omitted("shift", "crate::json::is_zero");
+}
+}
+
+pub const LARGE_ICON_BUTTON: crate::types::ButtonStyle = crate::types::ButtonStyle(2);
+
+pub const LAYER_COLOR_SOURCE: crate::types::ColorSourceTypeEnum =
+    crate::types::ColorSourceTypeEnum(79107);
+
+pub const LAYOUT_FOUR: crate::types::ViewLayout = crate::types::ViewLayout(4);
+
+pub const LAYOUT_SINGLE: crate::types::ViewLayout = crate::types::ViewLayout(0);
+
+pub const LAYOUT_THREE: crate::types::ViewLayout = crate::types::ViewLayout(3);
+
 pub const LAYOUT_TWO_H: crate::types::ViewLayout = crate::types::ViewLayout(1);
 
 pub const LAYOUT_TWO_V: crate::types::ViewLayout = crate::types::ViewLayout(2);
 
 pub const LEFT_VIEW_ORIENTATION: crate::types::ViewOrientationTypeEnum =
     crate::types::ViewOrientationTypeEnum(10758);
+
+pub const LEGEND_LOWER_RIGHT: crate::types::LegendPlacement =
+    crate::types::LegendPlacement(std::borrow::Cow::Borrowed("lowerRight"));
+
+generated_scalar! { string,
+#[doc = "```text\nLegendPlacement anchors a 2D ViewportLegend HUD card outside ViewCube and XYZ Triad safe zones.\n```"]
+pub struct LegendPlacement(pub std::borrow::Cow<'static, str>);
+}
+
+pub const LEGEND_UPPER_LEFT: crate::types::LegendPlacement =
+    crate::types::LegendPlacement(std::borrow::Cow::Borrowed("upperLeft"));
 
 pub const LIBRARY_STYLE_LOCATION: crate::types::StyleLocationEnum =
     crate::types::StyleLocationEnum(51203);
@@ -304,6 +428,23 @@ pub const MINI_TOOLBAR_TEXT_EDITOR: crate::types::MiniToolbarControlKind =
 pub const MINI_TOOLBAR_VALUE_EDITOR: crate::types::MiniToolbarControlKind =
     crate::types::MiniToolbarControlKind(5);
 
+pub const MODAL_NAV_SIDEBAR: crate::types::ModalNavigationKind =
+    crate::types::ModalNavigationKind(std::borrow::Cow::Borrowed("sidebar"));
+
+pub const MODAL_NAV_SINGLE: crate::types::ModalNavigationKind =
+    crate::types::ModalNavigationKind(std::borrow::Cow::Borrowed(""));
+
+pub const MODAL_NAV_TABS: crate::types::ModalNavigationKind =
+    crate::types::ModalNavigationKind(std::borrow::Cow::Borrowed("tabs"));
+
+pub const MODAL_NAV_WIZARD: crate::types::ModalNavigationKind =
+    crate::types::ModalNavigationKind(std::borrow::Cow::Borrowed("wizard"));
+
+generated_scalar! { string,
+#[doc = "```text\nModalNavigationKind selects the page-switching chrome of a centered declarative modal dialog.\n```"]
+pub struct ModalNavigationKind(pub std::borrow::Cow<'static, str>);
+}
+
 generated_scalar! { integer,
 #[doc = "```text\nModelDiameterFromThread selects which diameter of a thread definition the\nmodeled cylindrical face represents (#325 parity).\n```"]
 pub struct ModelDiameterFromThread(pub i32);
@@ -315,149 +456,3 @@ pub const MODEL_SPACE: crate::types::LineDefinitionSpaceEnum =
     crate::types::LineDefinitionSpaceEnum(49922);
 
 pub const MODEL_SPACE_LIGHT: crate::types::LightTypeEnum = crate::types::LightTypeEnum(52993);
-
-generated_dto! {
-#[doc = "```text\nModelStatePropertyKey names a document property without depending on a display label.\nExample: `types.ModelStatePropertyKey{Set: \"Summary Information\", Name: \"Category\"}`.\n```"]
-pub struct ModelStatePropertyKey {
-    pub set: String => required("set");
-    pub name: String => required("name");
-}
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nModelStateTableColumnKind selects the owner of a model-state table column.\nExample: `types.ModelStateTablePropertyColumn` identifies a property column.\n```"]
-pub struct ModelStateTableColumnKind(pub i32);
-}
-
-pub const MODEL_STATE_TABLE_PARAMETER_COLUMN: crate::types::ModelStateTableColumnKind =
-    crate::types::ModelStateTableColumnKind(3);
-
-pub const MODEL_STATE_TABLE_PROPERTY_COLUMN: crate::types::ModelStateTableColumnKind =
-    crate::types::ModelStateTableColumnKind(1);
-
-pub const MODEL_STATE_TABLE_SUPPRESSION_COLUMN: crate::types::ModelStateTableColumnKind =
-    crate::types::ModelStateTableColumnKind(2);
-
-pub const MODEL_VALUE_LOWER: crate::types::ModelValueType = crate::types::ModelValueType(31490);
-
-pub const MODEL_VALUE_MEDIAN: crate::types::ModelValueType = crate::types::ModelValueType(31492);
-
-pub const MODEL_VALUE_NOMINAL: crate::types::ModelValueType = crate::types::ModelValueType(31489);
-
-generated_scalar! { integer,
-#[doc = "```text\nModelValueType selects which value within a tolerance band the model actually\nconsumes when recomputing (parity: ModelValueTypeEnum). The numeric values\nare frozen at the reference API's ids and must never be renumbered.\n```"]
-pub struct ModelValueType(pub i32);
-}
-
-pub const MODEL_VALUE_UPPER: crate::types::ModelValueType = crate::types::ModelValueType(31491);
-
-pub const MONOCHROME_RENDERING: crate::types::DisplayModeEnum = crate::types::DisplayModeEnum(8713);
-
-pub const MOVE_ALONG_RAY: crate::types::MoveOperationType =
-    crate::types::MoveOperationType(std::borrow::Cow::Borrowed("alongRay"));
-
-pub const MOVE_FREE_DRAG: crate::types::MoveOperationType =
-    crate::types::MoveOperationType(std::borrow::Cow::Borrowed("freeDrag"));
-
-generated_scalar! { string,
-#[doc = "```text\nMoveOperationType discriminates one entry in a Move feature's ordered operation list\n(M20·F20 parity). A move definition composes a sequence of independently parametric\noperations rather than a single baked transform, so \"rotate 30° about this edge then\nslide 5 mm along it\" round-trips as two separately driven operations. The reference\nAPI models these as typed operation objects (free-drag / move-along-ray /\nrotate-about-line) with no numeric enum; the string values are the stable wire\nvocabulary — treat them as frozen.\n\nThis is the canonical, Apache-2.0 definition; the GPL implementation maps each to its\nmodel operation builder.\n```"]
-pub struct MoveOperationType(pub std::borrow::Cow<'static, str>);
-}
-
-pub const MOVE_ROTATE_ABOUT_LINE: crate::types::MoveOperationType =
-    crate::types::MoveOperationType(std::borrow::Cow::Borrowed("rotateAboutLine"));
-
-pub const MOVEABLE_BY_DIMENSION_CHANGE: crate::types::GeometryMoveableStatus =
-    crate::types::GeometryMoveableStatus(53506);
-
-pub const MOVEABLE_FIXED: crate::types::GeometryMoveableStatus =
-    crate::types::GeometryMoveableStatus(53507);
-
-pub const MOVEABLE_FREE: crate::types::GeometryMoveableStatus =
-    crate::types::GeometryMoveableStatus(53505);
-
-pub const MOVEABLE_UNKNOWN: crate::types::GeometryMoveableStatus =
-    crate::types::GeometryMoveableStatus(53508);
-
-pub const NEVER_TOO_THICK_APPROXIMATION: crate::types::FeatureApproximationType =
-    crate::types::FeatureApproximationType(60675);
-
-pub const NEVER_TOO_THIN_APPROXIMATION: crate::types::FeatureApproximationType =
-    crate::types::FeatureApproximationType(60676);
-
-generated_dto! {
-#[doc = "```text\nNewFileMetadata is the typed \"new file\" descriptor consumed by operations\nthat mint a file the user never explicitly created — save-copy-as targets\ntoday; model-state and member exports later (M03-F09,\nOblikovati/Oblikovati#610). Zero-value fields inherit from the source\ndocument of the operation.\n```"]
-pub struct NewFileMetadata {
-#[doc = "```text\nFileName is the target full file name, when the operation does not\nalready carry one.\n```"]
-    pub file_name: String => omitted("fileName", "crate::json::is_zero");
-#[doc = "```text\nDisplayName overrides the new file's display name.\n```"]
-    pub display_name: String => omitted("displayName", "crate::json::is_zero");
-#[doc = "```text\nTemplateFile seeds the new file from a template package.\n```"]
-    pub template_file: String => omitted("templateFile", "crate::json::is_zero");
-#[doc = "```text\nSubType stamps the new file with a flavored document subtype id.\n```"]
-    pub sub_type: String => omitted("subType", "crate::json::is_zero");
-}
-}
-
-pub const NO_APPROXIMATION: crate::types::FeatureApproximationType =
-    crate::types::FeatureApproximationType(60673);
-
-pub const NO_BEND_TRANSITION: crate::types::BendTransition = crate::types::BendTransition(0);
-
-pub const NO_BORDER_LABEL: crate::types::BorderLabelMode = crate::types::BorderLabelMode(2);
-
-pub const NO_CROP_BREAK_MARK: crate::types::CropBreakMarkLineType =
-    crate::types::CropBreakMarkLineType(0);
-
-pub const NO_DEGREE_OF_FREEDOM_STATE: crate::types::OccurrenceDOFState =
-    crate::types::OccurrenceDOFState(0);
-
-pub const NO_GRAPHICS_SELECTABLE: crate::types::GraphicsSelectabilityEnum =
-    crate::types::GraphicsSelectabilityEnum(25345);
-
-pub const NO_GRAPHICS_VISIBLE: crate::types::GraphicsVisibilityEnum =
-    crate::types::GraphicsVisibilityEnum(25089);
-
-pub const NO_GROUND_SHADOW: crate::types::GroundShadowEnum = crate::types::GroundShadowEnum(69121);
-
-pub const NO_INSPECTION_BORDER: crate::types::InspectionShape = crate::types::InspectionShape(0);
-
-pub const NO_PROFILE_SCALING: crate::types::SweepProfileScaling =
-    crate::types::SweepProfileScaling(59395);
-
-pub const NO_SECTION_VIEW: crate::types::SectionViewType = crate::types::SectionViewType(0);
-
-pub const NO_SNAP_POINT_STYLE: crate::types::PointRenderStyleEnum =
-    crate::types::PointRenderStyleEnum(20233);
-
-pub const NO_SOLUTION: crate::types::SolutionNature = crate::types::SolutionNature(4);
-
-pub const NO_TOLERANCE: crate::types::DimensionToleranceType =
-    crate::types::DimensionToleranceType(0);
-
-pub const NO_TRANSFORM_BEHAVIORS: crate::types::DisplayTransformBehaviorEnum =
-    crate::types::DisplayTransformBehaviorEnum(26116);
-
-pub const NON_MAGNETIC: crate::types::MagneticClass =
-    crate::types::MagneticClass(std::borrow::Cow::Borrowed("non-magnetic"));
-
-pub const NONE_CACHED_GRAPHICS: crate::types::CachedGraphicsStatusEnum =
-    crate::types::CachedGraphicsStatusEnum(103169);
-
-pub const NONE_DISPLAY_SEPARATE_COLORS: crate::types::DisplaySeparateColorsTypeEnum =
-    crate::types::DisplaySeparateColorsTypeEnum(127489);
-
-pub const NONE_SUPPRESSED: crate::types::OccurrencePatternSuppression =
-    crate::types::OccurrencePatternSuppression(118530);
-
-generated_scalar! { integer,
-#[doc = "```text\nNormalBindingEnum is how a primitive's normals bind to its geometry: per-vertex (smooth),\nper-strip, per-item, or one overall normal. Frozen ids 19713–19716.\n```"]
-pub struct NormalBindingEnum(pub i32);
-}
-
-pub const NORMAL_TO_PATH: crate::types::SweepProfileOrientation =
-    crate::types::SweepProfileOrientation(59649);
-
-pub const NOTE_BOOK_VIEW_TYPE: crate::types::ViewTypeEnum = crate::types::ViewTypeEnum(9220);
-
-pub const NUMERIC_BORDER_LABEL: crate::types::BorderLabelMode = crate::types::BorderLabelMode(1);

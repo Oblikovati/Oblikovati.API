@@ -3,6 +3,117 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const DOCUMENT_ASSEMBLY: crate::types::DocumentType = crate::types::DocumentType(2);
+
+pub const DOCUMENT_DRAWING: crate::types::DocumentType = crate::types::DocumentType(3);
+
+generated_dto! {
+#[doc = "```text\nDocumentInterestRecord is one entry of a document's add-in data registry:\nclient X has data in / depends on this document. Unlike attribute sets\n(arbitrary payload on arbitrary objects), an interest is a lightweight\ndiscovery contract readable without activating the owning add-in.\n```"]
+pub struct DocumentInterestRecord {
+#[doc = "```text\nClientID uniquely identifies the owning client (an add-in id).\n```"]
+    pub client_id: String => required("clientId");
+#[doc = "```text\nName names this interest, typically the data's sub-type; (ClientID,\nName) is the record's identity.\n```"]
+    pub name: String => required("name");
+#[doc = "```text\nInterestType is the interest's strength.\n```"]
+    pub interest_type: crate::types::DocumentInterestType => required("interestType");
+#[doc = "```text\nDataVersion is the client-managed migration version; 0 declares a\nnon-migrating interest.\n```"]
+    pub data_version: i64 => omitted("dataVersion", "crate::json::is_zero");
+#[doc = "```text\nClientData is an uninterpreted client payload — use with extreme\neconomy (attribute sets are the payload layer).\n```"]
+    pub client_data: String => omitted("clientData", "crate::json::is_zero");
+}
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nDocumentInterestType is the strength of a client's registered interest in a\ndocument (M03-F10, Oblikovati/Oblikovati#611).\n\nThe values are a frozen block matching the reference API's document-interest\nenum; never renumber them.\n```"]
+pub struct DocumentInterestType(pub i32);
+}
+
+pub const DOCUMENT_PART: crate::types::DocumentType = crate::types::DocumentType(1);
+
+pub const DOCUMENT_PRESENTATION: crate::types::DocumentType = crate::types::DocumentType(4);
+
+generated_scalar! { string,
+#[doc = "```text\nDocumentSubTypeID refines a document's base DocumentType with a flavored\nsub-type: a sheet-metal part is a part document carrying the sheet-metal\nsub-type id (M03-F11, Oblikovati/Oblikovati#612). The empty id is a plain\ndocument. Add-ins register their own ids over documents.registerSubType\n(M05-F15); ids under [ReservedSubTypePrefix] are built-in and cannot be\nregistered by clients.\n```"]
+pub struct DocumentSubTypeID(pub std::borrow::Cow<'static, str>);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nDocumentType discriminates the four document kinds plus an unknown sentinel.\n\nValues are STABLE ACROSS SESSIONS and must never be renumbered: they are\npersisted in package manifests and the document reference graph (architecture\ncore/05). This is the canonical, Apache-2.0 definition; the GPL implementation\naliases it (model/doc.DocumentType) so existing call sites are unaffected.\n```"]
+pub struct DocumentType(pub u32);
+}
+
+pub const DOCUMENT_UNKNOWN: crate::types::DocumentType = crate::types::DocumentType(0);
+
+pub const DOUBLE_VALUE: crate::types::ValueType = crate::types::ValueType(14594);
+
+pub const DRAFT_RAY_TRACING_QUALITY: crate::types::RayTracingQualityEnum =
+    crate::types::RayTracingQualityEnum(95749);
+
+pub const DRAFTING_ANSI: crate::types::DraftingStandard = crate::types::DraftingStandard(1);
+
+pub const DRAFTING_ISO: crate::types::DraftingStandard = crate::types::DraftingStandard(0);
+
+generated_scalar! { integer,
+#[doc = "```text\nDraftingStandard names the drawing's drafting convention. The zero value is\nDraftingISO (metric, the default for a new drawing).\n```"]
+pub struct DraftingStandard(pub i32);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nDrawingAnnotationKind classifies a drawing annotation. The zero value is CoGMarkerAnnotation.\n```"]
+pub struct DrawingAnnotationKind(pub i32);
+}
+
+pub const DRAWING_BREAK_CURVE: crate::types::DrawingCurveKind = crate::types::DrawingCurveKind(3);
+
+generated_scalar! { integer,
+#[doc = "```text\nDrawingCurveKind classifies a drawing curve so the head can style it: an edge of the model\n(visible/hidden), a section-cut outline, a hatch line, or a break-line glyph. The zero value\nis DrawingEdgeCurve, so the existing visible/hidden edge curves keep their meaning.\n```"]
+pub struct DrawingCurveKind(pub i32);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nDrawingDimensionType names how a linear dimension is measured between its two attachment\npoints. The zero value is AlignedDimension (the true point-to-point distance).\n```"]
+pub struct DrawingDimensionType(pub i32);
+}
+
+pub const DRAWING_EDGE_CURVE: crate::types::DrawingCurveKind = crate::types::DrawingCurveKind(0);
+
+generated_scalar! { integer,
+#[doc = "```text\nDrawingEdgeType classifies the model-edge role a drawing curve came from, so a view can style or\nfilter it (the reference CAD API's DrawingEdgeTypeEnum). The zero value is UnknownDrawingEdge — an ordinary\nsharp model edge with no special role.\n```"]
+pub struct DrawingEdgeType(pub i32);
+}
+
+pub const DRAWING_FILE_EXTENSION: &str = ".odd";
+
+pub const DRAWING_HATCH_CURVE: crate::types::DrawingCurveKind = crate::types::DrawingCurveKind(2);
+
+pub const DRAWING_NOTE_ANNOTATION: crate::types::DrawingAnnotationKind =
+    crate::types::DrawingAnnotationKind(12);
+
+pub const DRAWING_RIBBON: crate::types::RibbonKey =
+    crate::types::RibbonKey(std::borrow::Cow::Borrowed("Drawing"));
+
+pub const DRAWING_SECTION_CURVE: crate::types::DrawingCurveKind = crate::types::DrawingCurveKind(1);
+
+generated_scalar! { integer,
+#[doc = "```text\nDrawingSketchEntityKind classifies a drawing-sketch entity. The zero value is SketchLineEntity.\n```"]
+pub struct DrawingSketchEntityKind(pub i32);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nDrawingViewAlignment locks a view's position relative to another view (the reference CAD API's\nDrawingViewAlignmentEnum). Horizontal/vertical hold the two views on a shared axis so moving one\ndrags the other; InPosition frees the view (breaks the lock). The zero value is InPositionView.\n```"]
+pub struct DrawingViewAlignment(pub i32);
+}
+
+pub const DRAWING_VIEW_AUXILIARY: crate::types::DrawingViewType = crate::types::DrawingViewType(2);
+
+pub const DRAWING_VIEW_BASE: crate::types::DrawingViewType = crate::types::DrawingViewType(0);
+
+pub const DRAWING_VIEW_BREAK: crate::types::DrawingViewType = crate::types::DrawingViewType(5);
+
+pub const DRAWING_VIEW_BREAKOUT: crate::types::DrawingViewType = crate::types::DrawingViewType(7);
+
+pub const DRAWING_VIEW_DETAIL: crate::types::DrawingViewType = crate::types::DrawingViewType(4);
+
 pub const DRAWING_VIEW_DRAFT: crate::types::DrawingViewType = crate::types::DrawingViewType(8);
 
 pub const DRAWING_VIEW_OVERLAY: crate::types::DrawingViewType = crate::types::DrawingViewType(9);
@@ -350,116 +461,3 @@ pub const GEO3_D_UNKNOWN: crate::types::Geometric3DConstraintKind =
 
 pub const GEO_CONSTRAINT_COINCIDENT: crate::types::GeometricConstraintKind =
     crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("coincident"));
-
-pub const GEO_CONSTRAINT_COLLINEAR: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("collinear"));
-
-pub const GEO_CONSTRAINT_CONCENTRIC: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("concentric"));
-
-pub const GEO_CONSTRAINT_CUSTOM: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("custom"));
-
-pub const GEO_CONSTRAINT_EQUAL_LENGTH: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("equalLength"));
-
-pub const GEO_CONSTRAINT_EQUAL_RADIUS: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("equalRadius"));
-
-pub const GEO_CONSTRAINT_FIX: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("fix"));
-
-pub const GEO_CONSTRAINT_GROUND: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("ground"));
-
-pub const GEO_CONSTRAINT_HORIZONTAL: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("horizontal"));
-
-pub const GEO_CONSTRAINT_HORIZONTAL_ALIGN: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("horizontalAlign"));
-
-pub const GEO_CONSTRAINT_MIDPOINT: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("midpoint"));
-
-pub const GEO_CONSTRAINT_OFFSET: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("offset"));
-
-pub const GEO_CONSTRAINT_PARALLEL: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("parallel"));
-
-pub const GEO_CONSTRAINT_PATTERN: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("patternLink"));
-
-pub const GEO_CONSTRAINT_PERPENDICULAR: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("perpendicular"));
-
-pub const GEO_CONSTRAINT_POINT_ON_CIRCLE: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("pointOnCircle"));
-
-pub const GEO_CONSTRAINT_POINT_ON_LINE: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("pointOnLine"));
-
-pub const GEO_CONSTRAINT_SMOOTH: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("smooth"));
-
-pub const GEO_CONSTRAINT_SYMMETRY: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("symmetry"));
-
-pub const GEO_CONSTRAINT_TANGENT: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("tangent"));
-
-pub const GEO_CONSTRAINT_TEXT_BOX: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("textBox"));
-
-pub const GEO_CONSTRAINT_UNKNOWN: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("unknown"));
-
-pub const GEO_CONSTRAINT_VERTICAL: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("vertical"));
-
-pub const GEO_CONSTRAINT_VERTICAL_ALIGN: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("verticalAlign"));
-
-generated_scalar! { string,
-#[doc = "```text\nGeometric3DConstraintKind discriminates a 3D geometric (non-dimensional) constraint —\nthe value of [oblikovati.org/api/wire.AddSketch3DConstraintArgs.Kind] and of\neach enumerated 3D constraint's Kind. String values are frozen. Members are wired in\nacross M22-F05.\n```"]
-pub struct Geometric3DConstraintKind(pub std::borrow::Cow<'static, str>);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nGeometricCharacteristic is the geometric-tolerance symbol carried by a feature-control\nframe in a model GD&T annotation (parity: GeometricCharacteristicEnum). The values are the\nreference API's frozen bit ids and must never be renumbered.\n\nThis is the canonical, Apache-2.0 definition; the GPL implementation aliases it (ADR-0018).\nUsed by the model-tolerance carrier (a metadata feature; #866).\n```"]
-pub struct GeometricCharacteristic(pub i32);
-}
-
-generated_scalar! { string,
-#[doc = "```text\nGeometricConstraintKind discriminates a sketch geometric (non-dimensional)\nconstraint. Used by [oblikovati.org/api/wire.AddConstraintArgs.Kind] and by\nthe enumerated constraint's Kind. String values are frozen.\n```"]
-pub struct GeometricConstraintKind(pub std::borrow::Cow<'static, str>);
-}
-
-generated_dto! {
-#[doc = "```text\nGeometricEdgeRef names a B-rep edge by WHERE it sits — its midpoint and a sign-agnostic\ndirection — rather than by an Oblikovati lineage key (ADR-0040). It is the external author's\npath to a topology selection: an exporter reading another CAD system knows the edge's geometry,\nnot Oblikovati's internally-minted lineage. The host re-binds it to the running body each\nrecompute by geometric nearness (topo.FindEdgeByGeometry), returning it only when it is\nunambiguous. Coordinates are model space (database units, centimetres).\n\nA work-feature reference string carries this descriptor via [GeometricEdgeRef.Ref]; the same\nstring can equally be a lineage-key edge reference (\"edge/…\") produced by an interactive pick —\nboth resolve through the host's edge resolver. Use it wherever a work-axis/point create takes an\nedge reference (analytic-edge / line-by-entity axis, edge-midpoint point).\n```"]
-pub struct GeometricEdgeRef {
-#[doc = "```text\na point on the edge, model cm\n```"]
-    pub midpoint: [f64; 3] => finite("midpoint");
-#[doc = "```text\nthe edge tangent (orientation only; sign ignored)\n```"]
-    pub direction: [f64; 3] => finite("direction");
-}
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nGeometryMoveableStatus answers \"can this sketch entity be dragged?\" for\ninteractive tools — derived from the solver's per-entity constraint\nanalysis (M06-F11, Oblikovati/Oblikovati#626).\n\nThe values are a frozen block matching the reference API's\ngeometry-moveable-status enum; never renumber them.\n```"]
-pub struct GeometryMoveableStatus(pub i32);
-}
-
-pub const GOOD_RAY_TRACING_QUALITY: crate::types::RayTracingQualityEnum =
-    crate::types::RayTracingQualityEnum(95746);
-
-pub const GRADIENT_BACKGROUND: crate::types::BackgroundTypeEnum =
-    crate::types::BackgroundTypeEnum(52738);
-
-generated_scalar! { string,
-#[doc = "```text\nGraphicsColorBinding says how a primitive's colors map onto its geometry. With\nper-vertex each vertex carries its own color (the heatmap case); overall uses the\nsingle primitive color; per-item colors each line/triangle.\n```"]
-pub struct GraphicsColorBinding(pub std::borrow::Cow<'static, str>);
-}
-
-pub const GRAPHICS_COLOR_OVERALL: crate::types::GraphicsColorBinding =
-    crate::types::GraphicsColorBinding(std::borrow::Cow::Borrowed("overall"));

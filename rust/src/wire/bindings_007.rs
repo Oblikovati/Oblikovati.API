@@ -4,6 +4,98 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDeriveStatusResult reports whether a derived component is out of date relative to its\nsource document — the reference API's drive state. OutOfDate is true when the source's\ncurrent recipe revision (CurrentRevision) differs from the one captured when the derive\nwas last created/updated (SavedRevision); it is the basis for the \"out of date\" badge.\nLinked is false after a break-link (the source is frozen). SourceDocument is the source's\nfull document name. CurrentRevision is empty when the source is not currently resolvable.\n```"]
+pub struct DeriveStatusResult {
+    pub out_of_date: bool => required("outOfDate");
+    pub linked: bool => required("linked");
+    pub source_document: String => required("sourceDocument");
+    pub saved_revision: String => omitted("savedRevision", "crate::json::is_zero");
+    pub current_revision: String => omitted("currentRevision", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDerivedParameterReference is one derived parameter's link back to its source —\nthe JSON projection of the reference API's DerivedParameter.ReferencedEntity\n(#1561): the local derived parameter's name, the document it derives from, and\nthe source parameter's name there.\n```"]
+pub struct DerivedParameterReference {
+    pub parameter: String => required("parameter");
+    pub source_document: String => required("sourceDocument");
+    pub source_parameter: String => required("sourceParameter");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDerivedParameterTableAddArgs is the request of\n[MethodParametersDerivedTablesAdd]: the source document and the source\nparameter names to link. An empty Linked links nothing yet — the table\nstill records the connection and lists candidates.\n```"]
+pub struct DerivedParameterTableAddArgs {
+    pub source_document: String => required("sourceDocument");
+    pub linked: Option<Vec<String>> => omitted("linked", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDerivedParameterTableDeleteArgs is the request of\n[MethodParametersDerivedTablesDelete]. Deleting a table deletes its derived\nparameters; a table owned by a derived component cannot be deleted directly\n(delete the component instead).\n```"]
+pub struct DerivedParameterTableDeleteArgs {
+    pub id: i64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDerivedParameterTableInfo is the JSON shape of one table: its stable id,\nthe source document (full document name), the linked source-parameter\nnames, the source parameters available to link (the candidates), the\ntable's health — \"\" when every link resolves, otherwise a reason (e.g. the\nsource document is missing or a linked parameter was removed at the source) —\nthe per-derived-parameter references back to their source (the reference API's\nDerivedParameter.ReferencedEntity), and the table's provenance.\n```"]
+pub struct DerivedParameterTableInfo {
+    pub id: i64 => required("id");
+    pub source_document: String => required("sourceDocument");
+    pub linked: Option<Vec<String>> => omitted("linked", "crate::json::slice_is_empty");
+    pub available: Option<Vec<String>> => omitted("available", "crate::json::slice_is_empty");
+    pub health: String => omitted("health", "crate::json::is_zero");
+#[doc = "```text\nReferences pairs each produced derived parameter with the source parameter\nit tracks (#1561). One entry per linked-and-produced parameter.\n```"]
+    pub references: Option<Vec<crate::wire::DerivedParameterReference>> => omitted("references", "crate::json::slice_is_empty");
+#[doc = "```text\nHasReferenceComponent reports whether this table was created by a derived\ncomponent (the reference API's DerivedParameterTable.HasReferenceComponent).\nSuch a table dies with its component and cannot be deleted directly.\n```"]
+    pub has_reference_component: bool => omitted("hasReferenceComponent", "crate::json::is_zero");
+#[doc = "```text\nReferenceComponent is the document the owning derived component sources from,\nwhen HasReferenceComponent; \"\" otherwise.\n```"]
+    pub reference_component: String => omitted("referenceComponent", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDerivedParameterTableSetLinkedArgs is the request of\n[MethodParametersDerivedTablesSetLinked]: it replaces the table's linked\nsubset — newly linked names gain derived parameters, unlinked ones lose\ntheirs.\n```"]
+pub struct DerivedParameterTableSetLinkedArgs {
+    pub id: i64 => required("id");
+    pub linked: Option<Vec<String>> => omitted("linked", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeselectArgs is the request of [MethodModelDeselect] (#157): remove the named entities from the\ncurrent selection (references not currently selected are ignored). The reply is the new selection.\n```"]
+pub struct DeselectArgs {
+    pub refs: Option<Vec<String>> => required("refs");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDesignViewInfo is one design-view representation: its identity, the count of hidden\noccurrences and appearance overrides, its section planes, and the captured camera (if any).\n```"]
+pub struct DesignViewInfo {
+    pub representation_info: crate::wire::RepresentationInfo => raw(flatten, deserialize_with = "crate::json::null_default");
+    pub hidden_count: i64 => omitted("hiddenCount", "crate::json::is_zero");
+    pub appearance_count: i64 => omitted("appearanceCount", "crate::json::is_zero");
+    pub section_planes: Option<Vec<crate::types::SectionPlane>> => omitted("sectionPlanes", "crate::json::slice_is_empty");
+    pub camera: Option<Box<crate::wire::CameraView>> => omitted("camera", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nResult envelopes.\n```"]
+pub struct DesignViewResult {
+    pub representation: crate::wire::DesignViewInfo => required("representation");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nResult envelopes.\n```"]
+pub struct DesignViewsResult {
+    pub representations: Option<Vec<crate::wire::DesignViewInfo>> => required("representations");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDimension3DInfo is one enumerated dimensional constraint from\n[MethodSketch3DDimensions]: its index, kind\n([oblikovati.org/api/types.Dimension3DConstraintKind]), backing parameter name\n+ expression, current model value (cm/rad), and whether it is driven (reports) rather\nthan driving (constrains).\n```"]
 pub struct Dimension3DInfo {
     pub index: i64 => required("index");
@@ -138,6 +230,25 @@ pub struct DisplaySettingsView {
 }
 
 generated_dto! {
+#[doc = "```text\nDockPlacementSpec gives an add-in fine-grained, host-clamped control over where a\ndockable window lands, how it tabs or splits relative to existing panels, its preferred\nlogical pixel bounds, and its startup visibility policy.\n```"]
+pub struct DockPlacementSpec {
+    pub slot: crate::types::DockingState => omitted("slot", "crate::json::is_zero");
+    pub merge: crate::types::DockMergeMode => omitted("merge", "crate::json::is_zero");
+    pub tab_group: String => omitted("tabGroup", "crate::json::is_zero");
+    pub anchor_window_id: String => omitted("anchorWindowId", "crate::json::is_zero");
+    pub preferred_width: i64 => omitted("preferredWidth", "crate::json::is_zero");
+    pub preferred_height: i64 => omitted("preferredHeight", "crate::json::is_zero");
+    pub min_width: i64 => omitted("minWidth", "crate::json::is_zero");
+    pub max_width: i64 => omitted("maxWidth", "crate::json::is_zero");
+    pub min_height: i64 => omitted("minHeight", "crate::json::is_zero");
+    pub max_height: i64 => omitted("maxHeight", "crate::json::is_zero");
+    pub split_ratio: f64 => omitted_finite("splitRatio", "crate::json::is_zero");
+    pub startup: crate::types::WindowStartupPolicy => omitted("startup", "crate::json::is_zero");
+    pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDockableWindowChangedEvent is the push event (type [EventDockableWindowChanged])\nfired when a dockable window's visibility changes — whether by the add-in, a\nhost menu toggle, or the user closing the window (the DockableWindowsEvents\nOnShow/OnHide equivalent).\n```"]
 pub struct DockableWindowChangedEvent {
 #[doc = "```text\nalways EventDockableWindowChanged\n```"]
@@ -152,9 +263,14 @@ generated_dto! {
 pub struct DockableWindowSpec {
     pub id: String => required("id");
     pub title: String => required("title");
+    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
     pub dock: crate::types::DockingState => omitted("dock", "crate::json::is_zero");
+    pub placement: Option<Box<crate::wire::DockPlacementSpec>> => omitted("placement", "Option::is_none");
     pub visible: bool => required("visible");
+    pub breadcrumbs: Option<Vec<crate::wire::BreadcrumbItem>> => omitted("breadcrumbs", "crate::json::slice_is_empty");
+    pub header_command_i_ds: Option<Vec<String>> => omitted("headerCommandIds", "crate::json::slice_is_empty");
     pub controls: Option<Vec<crate::wire::PanelControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
+    pub footer: Option<Box<crate::wire::PanelFooterSpec>> => omitted("footer", "Option::is_none");
 }
 }
 
@@ -345,115 +461,5 @@ pub struct DrawingViewInfo {
     pub aligned_to: String => omitted("alignedTo", "crate::json::is_zero");
     pub alignment: String => omitted("alignment", "crate::json::is_zero");
     pub justification: String => omitted("justification", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDriveDimensionArgs is the request of [MethodSketchDriveDimension]: which dimension (by\ncollection index) to edit, an optional new value (a unit-bearing expression; empty\nleaves it), whether to set its driven flag (SetDriven + Driven), and optional limits.\n```"]
-pub struct DriveDimensionArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub dimension_index: i64 => required("dimensionIndex");
-    pub expression: String => omitted("expression", "crate::json::is_zero");
-    pub set_driven: bool => omitted("setDriven", "crate::json::is_zero");
-    pub driven: bool => omitted("driven", "crate::json::is_zero");
-    pub set_limits: bool => omitted("setLimits", "crate::json::is_zero");
-    pub min: f64 => omitted_finite("min", "crate::json::is_zero");
-    pub max: f64 => omitted_finite("max", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDriveFrame is one step of a drive: the driven value and the occurrence placements the\nassembly solved to there. Collided marks the frame at which interference was detected.\n```"]
-pub struct DriveFrame {
-    pub value: f64 => finite("value");
-    pub placements: Option<Vec<crate::wire::DrivePlacement>> => required("placements");
-    pub collided: bool => omitted("collided", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDriveJointArgs is the request of [MethodAssemblyDrivePreview]: sweep the joint with the\ngiven id through Settings and return the resulting frames.\n```"]
-pub struct DriveJointArgs {
-    pub joint: u64 => required("joint");
-    pub settings: crate::wire::DriveSettingsDTO => required("settings");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrivePlacement is one occurrence's resulting transform at a drive frame (row-major, in the\nassembly's space).\n```"]
-pub struct DrivePlacement {
-    pub occurrence: u64 => required("occurrence");
-    pub transform: crate::types::Matrix => raw(rename = "transform");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDriveResult is the response of a drive preview: the frames in play order, and — when\ncollision detection halted the sweep — the flag and the index of the last (collided) frame.\n```"]
-pub struct DriveResult {
-    pub frames: Option<Vec<crate::wire::DriveFrame>> => required("frames");
-    pub stopped_by_collision: bool => omitted("stoppedByCollision", "crate::json::is_zero");
-    pub stopped_at_step: i64 => omitted("stoppedAtStep", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDriveSettingsDTO describes a sweep: which variable, the value range and (positive) step,\nrepetitions, ping-pong, and the collision-stop flag. Units follow the variable — radians\nfor angular, centimetres for linear.\n```"]
-pub struct DriveSettingsDTO {
-#[doc = "```text\nnatural (default) | angular | linear\n```"]
-    pub variable: String => omitted("variable", "crate::json::is_zero");
-    pub start: f64 => finite("start");
-    pub end: f64 => finite("end");
-    pub step: f64 => finite("step");
-    pub repetition_count: i64 => omitted("repetitionCount", "crate::json::is_zero");
-    pub repetition_start_end_start: bool => omitted("repetitionStartEndStart", "crate::json::is_zero");
-    pub collision_detection: bool => omitted("collisionDetection", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDriveSketch3DDimensionArgs is the request of [MethodSketch3DDriveDimension]: which\ndimension to edit, an optional new value expression, and an optional driving/driven\ntoggle (SetDriven gates whether Driven is applied).\n```"]
-pub struct DriveSketch3DDimensionArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub dimension_index: i64 => required("dimensionIndex");
-    pub expression: String => omitted("expression", "crate::json::is_zero");
-    pub set_driven: bool => omitted("setDriven", "crate::json::is_zero");
-    pub driven: bool => omitted("driven", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrivingParametersResult lists the parameter names an expression references\n(response of [MethodUnitsGetDrivingParameters]).\n```"]
-pub struct DrivingParametersResult {
-    pub names: Option<Vec<String>> => required("names");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDuplicateAssetArgs creates a custom asset by copying an existing one under a new name\n([MethodAppearancesCreate]/[MethodMaterialsCreate]).\n```"]
-pub struct DuplicateAssetArgs {
-    pub base_id: String => required("baseId");
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEdgesOfTypeArgs filters the flat's classified edges to a single type (\"bendUp\", \"bendDown\"\nor \"tangent\"); an empty Type returns all classified edges.\n```"]
-pub struct EdgesOfTypeArgs {
-    pub type_: String => omitted("type", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEdgesResult is the reply of edgesOfType: the matching classified edges.\n```"]
-pub struct EdgesResult {
-    pub edges: Option<Vec<crate::wire::FlatEdgeInfo>> => required("edges");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditAssemblyFeatureArgs is the request of [MethodAssemblyFeaturesEdit]: set editable\nscalars of assembly feature ID in place (the assembly-context Edit Feature), mirroring\nthe part [EditFeatureArgs]. Scalar indices come from [AssemblyFeatureInfo.Scalars];\nvalues are unit-bearing expressions (\"5 mm\", \"30 deg\"). Every edit is validated before\nany is applied, then the feature program recomputes once.\n```"]
-pub struct EditAssemblyFeatureArgs {
-    pub id: u64 => required("id");
-    pub scalars: Option<Vec<crate::wire::ScalarEdit>> => required("scalars");
 }
 }

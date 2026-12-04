@@ -4,6 +4,87 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nCloseTaskPanelArgs is the request of [MethodTaskPanelClose] (programmatic dismissal).\n```"]
+pub struct CloseTaskPanelArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCloseViewArgs is the request of [MethodViewsClose]: remove the indexed view. Closing\nthe last remaining view of a document is refused (a document always has ≥1 view).\n```"]
+pub struct CloseViewArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub index: i64 => required("index");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCloseViewTabArgs is the request of [MethodWindowsCloseTab]; Force discards\nunsaved changes (otherwise the document is saved first).\n```"]
+pub struct CloseViewTabArgs {
+    pub document: u64 => required("document");
+    pub force: bool => omitted("force", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCloseWebDialogArgs is the request of [MethodDialogsCloseWebDialog].\n```"]
+pub struct CloseWebDialogArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorMapperInfo is one entry of [ColorMappersResult]: a registered named mapper.\n```"]
+pub struct ColorMapperInfo {
+    pub name: String => required("name");
+    pub stop_count: i64 => required("stopCount");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorMappersResult is the response of [MethodClientGraphicsListMappers].\n```"]
+pub struct ColorMappersResult {
+    pub mappers: Option<Vec<crate::wire::ColorMapperInfo>> => required("mappers");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorSchemeView is the JSON shape of one color scheme — the element of\n[ColorSchemesResult] and the response of [MethodColorSchemesGetActive] /\n[MethodColorSchemesSetActive]. The background colors honor BackgroundType: ScreenColor for\na solid background, Top/BottomScreenColor for a gradient. Highlight/select colors feed the\nselection pipeline.\n```"]
+pub struct ColorSchemeView {
+    pub name: String => required("name");
+    pub active: bool => required("active");
+    pub background_type: crate::types::BackgroundTypeEnum => required("backgroundType");
+    pub screen_color: crate::types::Color => required("screenColor");
+    pub top_screen: crate::types::Color => required("topScreenColor");
+    pub bottom_screen: crate::types::Color => required("bottomScreenColor");
+    pub highlight: crate::types::Color => required("highlightColor");
+    pub primary_select: crate::types::Color => required("primarySelectColor");
+    pub second_select: crate::types::Color => required("secondarySelectColor");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorSchemesResult is the response of [MethodColorSchemesList]: every scheme, with the\nactive one flagged.\n```"]
+pub struct ColorSchemesResult {
+    pub schemes: Option<Vec<crate::wire::ColorSchemeView>> => required("schemes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorStyleView is the JSON shape of one color style — the element of [ColorStylesResult] and\nthe response of [MethodStylesGet] / [MethodStylesSet] and the request of the latter. The\ncolor components are full [types.Color] value objects; Shininess/Opacity are in [0,1].\n```"]
+pub struct ColorStyleView {
+    pub name: String => required("name");
+    pub diffuse: crate::types::Color => required("diffuse");
+    pub ambient: crate::types::Color => required("ambient");
+    pub specular: crate::types::Color => required("specular");
+    pub emissive: crate::types::Color => required("emissive");
+    pub shininess: f64 => finite("shininess");
+    pub opacity: f64 => finite("opacity");
+    pub location: crate::types::StyleLocationEnum => required("location");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nColorStylesResult is the response of [MethodStylesList]: every color style in the document.\n```"]
 pub struct ColorStylesResult {
     pub styles: Option<Vec<crate::wire::ColorStyleView>> => required("styles");
@@ -27,7 +108,11 @@ pub struct CommandInfo {
     pub icon: String => omitted("icon", "crate::json::is_zero");
 #[doc = "```text\nIconSVG is inline SVG markup the add-in supplied for this button (see\n[CreateCommandArgs.IconSVG]); empty when the button uses a host-bundled Icon key.\n```"]
     pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
+    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
     pub button_style: crate::types::ButtonStyle => omitted("buttonStyle", "crate::json::is_zero");
+    pub placement: crate::types::CommandPlacement => omitted("placement", "crate::json::is_zero");
+    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
+    pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
     pub enabled: bool => required("enabled");
 }
 }
@@ -350,9 +435,13 @@ pub struct CreateCommandArgs {
     pub icon: String => omitted("icon", "crate::json::is_zero");
 #[doc = "```text\nIconSVG lets an add-in ship its own button glyph as inline SVG markup instead of\nreferencing a host-bundled Icon key — so an add-in is not limited to the icons the\nhost happens to embed. When set it takes precedence over Icon. The markup should\nfollow the host's glyph conventions: a square (24×24) viewBox and the theme's sentinel\npaints (the outline, a fill role, and an accent role), which the host recolours per\ntheme. Oversized markup is rejected by the host. (Oblikovati#671)\n```"]
     pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
+    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
     pub button_style: crate::types::ButtonStyle => omitted("buttonStyle", "crate::json::is_zero");
     pub kind: crate::types::ControlKind => omitted("kind", "crate::json::is_zero");
     pub items: Option<Vec<String>> => omitted("items", "crate::json::slice_is_empty");
+    pub placement: crate::types::CommandPlacement => omitted("placement", "crate::json::is_zero");
+    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
+    pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
 }
 }
 
@@ -369,92 +458,5 @@ pub struct CreateDocumentArgs {
     pub type_: String => required("type");
     pub name: String => required("name");
     pub sub_type: String => omitted("subType", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateHighlightSetArgs is the request of [MethodModelHighlightSetCreate]: a unique Name and a\n\"#rrggbb\" Color. The set starts empty; add references with [MethodModelHighlightSetAddItems].\n```"]
-pub struct CreateHighlightSetArgs {
-    pub name: String => required("name");
-    pub color: String => required("color");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateModelStateArgs creates an inactive model-state member. Assembly family names select\nthe representation used on later activation; part members leave these family names empty.\n```"]
-pub struct CreateModelStateArgs {
-    pub name: String => required("name");
-    pub design_view: String => omitted("designView", "crate::json::is_zero");
-    pub positional: String => omitted("positional", "crate::json::is_zero");
-    pub level_of_detail: String => omitted("levelOfDetail", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreatePatternArgs is the request of [MethodAssemblyPatternCreate]: replicate the Seed\noccurrence (by session id) across an arrangement, adding one occurrence per generated\nelement beyond the seed. Kind selects the arrangement and the fields it reads:\n  - \"circular\": Origin, Axis, Angle (radians between adjacent elements), Count (total,\n    including the seed);\n  - \"rectangular\": Direction1/Spacing1/Count1 and Direction2/Spacing2/Count2 (a\n    Count1×Count2 grid; the seed is element 0,0).\n```"]
-pub struct CreatePatternArgs {
-    pub seed: u64 => required("seed");
-    pub kind: String => required("kind");
-#[doc = "```text\nCircular arrangement.\n```"]
-    pub origin: [f64; 3] => finite("origin");
-    pub axis: [f64; 3] => finite("axis");
-    pub angle: f64 => omitted_finite("angle", "crate::json::is_zero");
-    pub count: i64 => omitted("count", "crate::json::is_zero");
-#[doc = "```text\nRectangular arrangement.\n```"]
-    pub direction1: [f64; 3] => finite("direction1");
-    pub spacing1: f64 => omitted_finite("spacing1", "crate::json::is_zero");
-    pub count1: i64 => omitted("count1", "crate::json::is_zero");
-    pub direction2: [f64; 3] => finite("direction2");
-    pub spacing2: f64 => omitted_finite("spacing2", "crate::json::is_zero");
-    pub count2: i64 => omitted("count2", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreatePatternResult is the reply of [MethodAssemblyPatternCreate]: the persistent pattern\n(by id, so it can be re-read and edited) and the occurrences it added, in element order.\n```"]
-pub struct CreatePatternResult {
-    pub pattern: crate::wire::PatternInfo => required("pattern");
-    pub created: Option<Vec<crate::wire::OccurrenceInfo>> => required("created");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreatePrimitiveArgs is the request of [MethodBrepCreatePrimitive]. Kind\nselects the shape and which fields apply:\n  - \"block\": Min, Max (opposite box corners);\n  - \"cylinderCone\": Bottom, Top (section centers), BottomRadius, TopRadius\n    (equal = cylinder, one zero = full cone);\n  - \"sphere\": Center, Radius;\n  - \"torus\": Center, Axis, MajorRadius, MinorRadius.\n```"]
-pub struct CreatePrimitiveArgs {
-    pub kind: String => required("kind");
-    pub min: Option<Vec<f64>> => omitted_finite("min", "crate::json::slice_is_empty");
-    pub max: Option<Vec<f64>> => omitted_finite("max", "crate::json::slice_is_empty");
-    pub bottom: Option<Vec<f64>> => omitted_finite("bottom", "crate::json::slice_is_empty");
-    pub top: Option<Vec<f64>> => omitted_finite("top", "crate::json::slice_is_empty");
-    pub bottom_radius: f64 => omitted_finite("bottomRadius", "crate::json::is_zero");
-    pub top_radius: f64 => omitted_finite("topRadius", "crate::json::is_zero");
-    pub center: Option<Vec<f64>> => omitted_finite("center", "crate::json::slice_is_empty");
-    pub axis: Option<Vec<f64>> => omitted_finite("axis", "crate::json::slice_is_empty");
-    pub radius: f64 => omitted_finite("radius", "crate::json::is_zero");
-    pub major_radius: f64 => omitted_finite("majorRadius", "crate::json::is_zero");
-    pub minor_radius: f64 => omitted_finite("minorRadius", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateSketch3DArgs is the request of [MethodSketch3DCreate]: an optional name for the\nnew (empty) 3D sketch. A 3D sketch has no host plane — its geometry lives directly in\nmodel space.\n```"]
-pub struct CreateSketch3DArgs {
-    pub name: String => omitted("name", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateSketch3DResult is the response of [MethodSketch3DCreate]: the new sketch's index.\n```"]
-pub struct CreateSketch3DResult {
-    pub sketch_index: i64 => required("sketchIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateSketchArgs is the request of [MethodSketchCreate]: where to start the new sketch.\nBy default it is an origin plane (Plane: XY | XZ | YZ; empty defaults to XY). Set\nWorkPlaneIndex to sketch on a user work plane instead (its index in list_work_planes) —\nthe way to sketch on a plane built on a feature-created face, so later features reference\nearlier geometry. WorkPlaneIndex, when set, takes precedence over Plane.\n\nOrientation, when set, pins the sketch's in-plane axes deterministically instead of\nletting the host pick them — the reference CAD API's PlanarSketches.AddWithOrientation. Without it a\nsketch on a non-origin plane (e.g. one built through an axis at an angle) gets a\nhost-chosen frame, so an add-in cannot know which sketch direction is \"up\" and cannot\nplace parametric geometry reliably. See [SketchOrientation].\n```"]
-pub struct CreateSketchArgs {
-    pub plane: String => omitted("plane", "crate::json::is_zero");
-    pub work_plane_index: Option<Box<i64>> => omitted("workPlaneIndex", "Option::is_none");
-    pub orientation: Option<Box<crate::wire::SketchOrientation>> => omitted("orientation", "Option::is_none");
 }
 }

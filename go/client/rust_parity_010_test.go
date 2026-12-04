@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingViewsSetLabel(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingViewsSetLabel})
+	checkGoGroup(t, c, "DrawingViews", "SetLabel")
+}
+
+func TestRustParityEnvironmentGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodEnvironmentGet})
+	checkGoGroup(t, c, "Environment", "Get")
+}
+
+func TestRustParityEnvironmentListPresets(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodEnvironmentListPresets})
+	checkGoGroup(t, c, "Environment", "ListPresets")
+}
+
+func TestRustParityEnvironmentLoadImage(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodEnvironmentLoadImage})
+	checkGoGroup(t, c, "Environment", "LoadImage")
+}
+
+func TestRustParityEnvironmentSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodEnvironmentSet})
+	checkGoGroup(t, c, "Environment", "Set")
+}
+
 func TestRustParityFeaturesAdd(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFeaturesAdd})
 	checkGoGroup(t, c, "Features", "Add")
@@ -132,29 +157,4 @@ func TestRustParityFlatPatternListPunches(t *testing.T) {
 func TestRustParityFlatPatternMapEntity(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFlatPatternMapEntity})
 	checkGoGroup(t, c, "FlatPattern", "MapEntity")
-}
-
-func TestRustParityFlatPatternSetBendOrder(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFlatPatternSetBendOrder})
-	checkGoGroup(t, c, "FlatPattern", "SetBendOrder")
-}
-
-func TestRustParityFlatPatternSetSettings(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFlatPatternSetSettings})
-	checkGoGroup(t, c, "FlatPattern", "SetSettings")
-}
-
-func TestRustParityFontsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFontsList})
-	checkGoGroup(t, c, "Fonts", "List")
-}
-
-func TestRustParityFreeformCreaseEdges(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFreeformCreaseEdges})
-	checkGoGroup(t, c, "Freeform", "CreaseEdges")
-}
-
-func TestRustParityFreeformMoveVertices(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFreeformMoveVertices})
-	checkGoGroup(t, c, "Freeform", "MoveVertices")
 }

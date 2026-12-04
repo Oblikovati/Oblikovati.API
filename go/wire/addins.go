@@ -13,12 +13,17 @@ import (
 // The host parses it into the registry entry it serves from addins.list, so the
 // manifest is the single place an add-in declares its identity.
 type AddInManifest struct {
-	ID           string          `json:"id"`
-	DisplayName  string          `json:"displayName"`
-	Version      string          `json:"version"`
-	Description  string          `json:"description,omitempty"`
-	Kind         types.AddInKind `json:"kind,omitempty"`
-	Capabilities []string        `json:"capabilities,omitempty"`
+	ID           string            `json:"id"`
+	DisplayName  string            `json:"displayName"`
+	Version      string            `json:"version"`
+	Description  string            `json:"description,omitempty"`
+	License      string            `json:"license,omitempty"`
+	SourceRepo   string            `json:"sourceRepo,omitempty"`
+	APICompat    string            `json:"apiCompat,omitempty"`
+	UITier       types.AddInUITier `json:"uiTier,omitempty"`
+	IconSVG      string            `json:"iconSvg,omitempty"`
+	Kind         types.AddInKind   `json:"kind,omitempty"`
+	Capabilities []string          `json:"capabilities,omitempty"`
 }
 
 // AddInInfo is one registry entry of [MethodAddInsList] / [MethodAddInsGet]: the
@@ -32,6 +37,11 @@ type AddInInfo struct {
 	Version       string                  `json:"version,omitempty"`
 	Description   string                  `json:"description,omitempty"`
 	Kind          types.AddInKind         `json:"kind,omitempty"`
+	UITier        types.AddInUITier       `json:"uiTier,omitempty"`
+	License       string                  `json:"license,omitempty"`
+	SourceRepo    string                  `json:"sourceRepo,omitempty"`
+	APICompat     string                  `json:"apiCompat,omitempty"`
+	IconSVG       string                  `json:"iconSvg,omitempty"`
 	LoadBehavior  types.AddInLoadBehavior `json:"loadBehavior,omitempty"`
 	Activated     bool                    `json:"activated"`
 	Location      string                  `json:"location,omitempty"`

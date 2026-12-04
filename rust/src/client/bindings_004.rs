@@ -326,6 +326,16 @@ impl<T: super::Caller> super::Client<T> {
     }
 }
 impl<T: super::Caller> Dialogs<'_, T> {
+    /// Call `MethodDialogsCloseModal` with the canonical request and response types.
+    /// Example: `client.dialogs().close_modal(&args)`.
+    pub fn close_modal(
+        &self,
+        args: &crate::wire::CloseModalDialogArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DIALOGS_CLOSE_MODAL, Some(args))
+    }
+
     /// Call `MethodDialogsCloseWebDialog` with the canonical request and response types.
     /// Example: `client.dialogs().close_web_dialog(&args)`.
     pub fn close_web_dialog(
@@ -353,6 +363,16 @@ impl<T: super::Caller> Dialogs<'_, T> {
             .invoke(crate::wire::METHOD_DIALOGS_SHOW_FILE_DIALOG, Some(args))
     }
 
+    /// Call `MethodDialogsShowModal` with the canonical request and response types.
+    /// Example: `client.dialogs().show_modal(&args)`.
+    pub fn show_modal(
+        &self,
+        args: &crate::wire::ShowModalDialogArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DIALOGS_SHOW_MODAL, Some(args))
+    }
+
     /// Call `MethodDialogsShowWebDialog` with the canonical request and response types.
     /// Example: `client.dialogs().show_web_dialog(&args)`.
     pub fn show_web_dialog(
@@ -361,6 +381,16 @@ impl<T: super::Caller> Dialogs<'_, T> {
     ) -> Result<crate::wire::OKResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_DIALOGS_SHOW_WEB_DIALOG, Some(args))
+    }
+
+    /// Call `MethodDialogsUpdateModal` with the canonical request and response types.
+    /// Example: `client.dialogs().update_modal(&args)`.
+    pub fn update_modal(
+        &self,
+        args: &crate::wire::UpdateModalDialogArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DIALOGS_UPDATE_MODAL, Some(args))
     }
 }
 

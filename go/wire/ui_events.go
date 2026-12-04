@@ -108,6 +108,7 @@ type SelectionChangedEvent struct {
 type EnvironmentChangedEvent struct {
 	Type        string            `json:"type"` // always EventEnvironmentChanged
 	Environment types.Environment `json:"environment"`
+	ID          string            `json:"id,omitempty"`
 }
 
 // RegisterEnvironmentArgs is the request of [MethodUIRegisterEnvironment]: an

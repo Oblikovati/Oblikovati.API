@@ -54,6 +54,22 @@ const (
 	// PanelTable is a data grid: a header of column names over selectable rows. Clicking a row
 	// pushes a [PanelValueChangedEvent] with Value = the row's Key. Scrolls in both axes.
 	PanelTable PanelControlKind = 14
+	// PanelAccordion is a collapsible 26px section header (Title) owning nested Children.
+	PanelAccordion PanelControlKind = 15
+	// PanelSegmented is a row of 2–4 equal-width mutually-exclusive choice tiles (Options + Value).
+	PanelSegmented PanelControlKind = 16
+	// PanelCallout is a structured diagnostic banner colored by CalloutSeverity.
+	PanelCallout PanelControlKind = 17
+	// PanelReadout is a read-only 40/60 row displaying a live derived metric and Unit.
+	PanelReadout PanelControlKind = 18
+	// PanelPlot is a host-rendered 2D scientific chart (line/scatter/step/bar/errorBand).
+	PanelPlot PanelControlKind = 19
+	// PanelCanvas2D is a 2D colormapped scalar grid or dual-theme SVG parametric schematic.
+	PanelCanvas2D PanelControlKind = 20
+	// PanelLogView is a virtualized monospace console fed via AppendLog or LogLines.
+	PanelLogView PanelControlKind = 21
+	// PanelProgressBar is an inline progress indicator with optional Stop command trigger.
+	PanelProgressBar PanelControlKind = 22
 )
 
 var panelControlKindNames = map[PanelControlKind]string{
@@ -62,9 +78,19 @@ var panelControlKindNames = map[PanelControlKind]string{
 	PanelDropdown: "dropdown", PanelComboBox: "comboBox", PanelSlider: "slider",
 	PanelGrid: "grid", PanelGroup: "group", PanelTabs: "tabs",
 	PanelReferenceList: "referenceList", PanelTree: "tree", PanelTable: "table",
+	PanelAccordion: "accordion", PanelSegmented: "segmented", PanelCallout: "callout",
+	PanelReadout: "readout", PanelPlot: "plot", PanelCanvas2D: "canvas2d",
+	PanelLogView: "logView", PanelProgressBar: "progressBar",
 }
 
 // String returns the kind's stable name.
+//
+//	name := types.PanelPlot.String() // "plot"
 func (k PanelControlKind) String() string {
 	return enumName(panelControlKindNames, k, "panelControlKind(?)")
 }
+
+// IsValid reports whether k is a defined panel control kind.
+//
+//	ok := types.PanelAccordion.IsValid() // true
+func (k PanelControlKind) IsValid() bool { return enumValid(panelControlKindNames, k) }

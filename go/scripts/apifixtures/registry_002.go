@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup2 = []fixtureType{
+	{"types.CornerSeamDefinitionType", reflect.TypeFor[types.CornerSeamDefinitionType]()},
+	{"types.CornerSeamType", reflect.TypeFor[types.CornerSeamType]()},
+	{"types.CropBreakMarkLineType", reflect.TypeFor[types.CropBreakMarkLineType]()},
+	{"types.Curve2dType", reflect.TypeFor[types.Curve2dType]()},
+	{"types.CurveGeometryForm", reflect.TypeFor[types.CurveGeometryForm]()},
 	{"types.CurveType", reflect.TypeFor[types.CurveType]()},
 	{"types.CustomPropertyPrecision", reflect.TypeFor[types.CustomPropertyPrecision]()},
 	{"types.CustomPropertyType", reflect.TypeFor[types.CustomPropertyType]()},
@@ -28,6 +33,7 @@ var fixtureGroup2 = []fixtureType{
 	{"types.DisplayQualityEnum", reflect.TypeFor[types.DisplayQualityEnum]()},
 	{"types.DisplaySeparateColorsTypeEnum", reflect.TypeFor[types.DisplaySeparateColorsTypeEnum]()},
 	{"types.DisplayTransformBehaviorEnum", reflect.TypeFor[types.DisplayTransformBehaviorEnum]()},
+	{"types.DockMergeMode", reflect.TypeFor[types.DockMergeMode]()},
 	{"types.DockingState", reflect.TypeFor[types.DockingState]()},
 	{"types.DocumentInterestRecord", reflect.TypeFor[types.DocumentInterestRecord]()},
 	{"types.DocumentInterestType", reflect.TypeFor[types.DocumentInterestType]()},
@@ -82,11 +88,5 @@ var fixtureGroup2 = []fixtureType{
 	{"types.InspectionShape", reflect.TypeFor[types.InspectionShape]()},
 	{"types.IsotropyClass", reflect.TypeFor[types.IsotropyClass]()},
 	{"types.KeyChord", reflect.TypeFor[types.KeyChord]()},
-	{"types.LightDefinitionTypeEnum", reflect.TypeFor[types.LightDefinitionTypeEnum]()},
-	{"types.LightTypeEnum", reflect.TypeFor[types.LightTypeEnum]()},
-	{"types.LightingStyleTypeEnum", reflect.TypeFor[types.LightingStyleTypeEnum]()},
-	{"types.LineDefinitionSpaceEnum", reflect.TypeFor[types.LineDefinitionSpaceEnum]()},
-	{"types.LoftAreaStop", reflect.TypeFor[types.LoftAreaStop]()},
-	{"types.LoftCondition", reflect.TypeFor[types.LoftCondition]()},
-	{"types.LoftType", reflect.TypeFor[types.LoftType]()},
+	{"types.LegendPlacement", reflect.TypeFor[types.LegendPlacement]()},
 }

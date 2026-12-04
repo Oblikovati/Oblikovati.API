@@ -4,6 +4,41 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nAddSketch3DSurfaceCurveArgs is the request of [MethodSketch3DAddSurfaceCurve] — the\ndiscriminated surface-derived curve constructor. Kind is the curve\n([oblikovati.org/api/types.Sketch3DEntityKind]: intersection | silhouette).\nFaceRefs are the reference keys of the referenced part faces (intersection: two faces;\nsilhouette: one face; onFace: one face). ViewDir [x,y,z] is the silhouette view\ndirection. UV is the flat [u0,v0,u1,v1,…] parameter-space polyline for an onFace curve\n(mapped onto the referenced face's surface). The Grid* fields window the base surface's\nparameter domain for the tracer (required for an unbounded base such as a plane); zero\nvalues default to the surface's finite domain.\nSourceEntityID is the in-sketch source curve for a projectToSurface or offset curve\n(resolved to its kernel curve). OffsetDistance + Normal [x,y,z] parameterize an offset\ncurve (offset direction = normal × tangent). For projectToSurface, FaceRefs[0] is the\ntarget surface.\n```"]
+pub struct AddSketch3DSurfaceCurveArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub kind: String => required("kind");
+    pub face_refs: Option<Vec<String>> => required("faceRefs");
+#[doc = "```text\nWorkRefs are work-plane reference keys usable as intersection operands alongside FaceRefs\n(the reference CAD API's IntersectionCurves.Add accepts any two entities; #1854). An intersection takes two\noperands total across FaceRefs+WorkRefs; a work plane contributes its infinite plane surface.\n```"]
+    pub work_refs: Option<Vec<String>> => omitted("workRefs", "crate::json::slice_is_empty");
+    pub view_dir: Option<Vec<f64>> => omitted_finite("viewDir", "crate::json::slice_is_empty");
+    pub uv: Option<Vec<f64>> => omitted_finite("uv", "crate::json::slice_is_empty");
+#[doc = "```text\nProjectionType selects how a projectToSurface curve maps onto the face\n([oblikovati.org/api/types.ProjectCurveToSurfaceType] spelling: closestPoint | alongVector |\nwrap; empty ⇒ closestPoint). ProjectDirection ([x,y,z]) is the ray direction for alongVector.\nWrapPlaneRef is the work-plane reference key supplying the flattening frame for the wrap\nprojection — its origin and in-plane X/Y axes flatten the source curve, which is then wrapped\nonto the face preserving arc length (kWrapToSurfaceType / MapPointCurve; #1841).\n```"]
+    pub projection_type: String => omitted("projectionType", "crate::json::is_zero");
+    pub project_direction: Option<Vec<f64>> => omitted_finite("projectDirection", "crate::json::slice_is_empty");
+    pub wrap_plane_ref: String => omitted("wrapPlaneRef", "crate::json::is_zero");
+    pub source_entity_id: u64 => omitted("sourceEntityId", "crate::json::is_zero");
+    pub offset_distance: f64 => omitted_finite("offsetDistance", "crate::json::is_zero");
+    pub normal: Option<Vec<f64>> => omitted_finite("normal", "crate::json::slice_is_empty");
+    pub grid_u_min: f64 => omitted_finite("gridUMin", "crate::json::is_zero");
+    pub grid_u_max: f64 => omitted_finite("gridUMax", "crate::json::is_zero");
+    pub grid_v_min: f64 => omitted_finite("gridVMin", "crate::json::is_zero");
+    pub grid_v_max: f64 => omitted_finite("gridVMax", "crate::json::is_zero");
+    pub grid_u_steps: i64 => omitted("gridUSteps", "crate::json::is_zero");
+    pub grid_v_steps: i64 => omitted("gridVSteps", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nAddSketch3DSurfaceCurveResult is the response of [MethodSketch3DAddSurfaceCurve]: the\ncreated entity's session id, its kind, and whether every face reference resolved.\n```"]
+pub struct AddSketch3DSurfaceCurveResult {
+    pub entity_id: u64 => required("entityId");
+    pub kind: String => required("kind");
+    pub healthy: bool => required("healthy");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nAddSketchBlockArgs is the request of [MethodSketchAddBlockInstance]: place an\ninstance of the named definition in a sketch. Position is the insertion\npoint [x,y] in sketch-plane database units (cm); RotationAngle is a\nunit-bearing angle (\"30 deg\", empty ⇒ 0); Scale is a uniform scale factor\n(0 ⇒ 1).\n```"]
 pub struct AddSketchBlockArgs {
     pub sketch_index: i64 => required("sketchIndex");
@@ -286,6 +321,16 @@ pub struct AppearanceInfo {
 }
 
 generated_dto! {
+#[doc = "```text\nAppendDockableWindowLogArgs is the request of [MethodDockableWindowsAppendLog]: stream\nincremental solver/process log lines into a PanelLogView control without rebuilding the\nwindow's control tree. Set Clear to discard prior lines before appending.\n```"]
+pub struct AppendDockableWindowLogArgs {
+    pub window_id: String => required("windowId");
+    pub control_id: String => required("controlId");
+    pub lines: Option<Vec<crate::wire::LogLineSpec>> => omitted("lines", "crate::json::slice_is_empty");
+    pub clear: bool => omitted("clear", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nApplicationApiVersionResult is the response of [MethodApplicationApiVersion]: the\nsemantic version of the api contract the running host implements. Version is the\nfull \"MAJOR.MINOR.PATCH\" string (== api.Version, no leading \"v\"); Major and Minor\nare broken out so an add-in can gate compatibility without parsing.\n\nThe load-time handshake (ObkAddInApiMajor/ObkAddInApiMinor in\ninclude/oblikovati_addin.h) already guarantees the add-in's major matches and its\nminor is not newer than the host before it is loaded; this runtime query lets a\nloaded add-in additionally adapt to the exact minor/patch within that major.\n```"]
 pub struct ApplicationApiVersionResult {
     pub version: String => required("version");
@@ -410,51 +455,5 @@ generated_dto! {
 #[doc = "```text\nAssemblyJointResult is the reply of the single-joint add/mutate operations: the affected\njoint's info (after the assembly re-solves).\n```"]
 pub struct AssemblyJointResult {
     pub joint: crate::wire::JointInfo => required("joint");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAssemblyJointsResult is the reply of [MethodAssemblyJointsList]: the active assembly's\njoint set in creation order.\n```"]
-pub struct AssemblyJointsResult {
-    pub joints: Option<Vec<crate::wire::JointInfo>> => required("joints");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAssemblyOptions is the assembly-editing option set.\n```"]
-pub struct AssemblyOptions {
-    pub part_features_initially_adaptive: bool => omitted("partFeaturesInitiallyAdaptive", "crate::json::is_zero");
-    pub defer_update: bool => omitted("deferUpdate", "crate::json::is_zero");
-    pub only_active_component_is_opaque: bool => omitted("onlyActiveComponentIsOpaque", "crate::json::is_zero");
-    pub place_and_ground_first_component_at_origin: bool => required("placeAndGroundFirstComponentAtOrigin");
-    pub enable_constraint_redundancy_analysis: bool => required("enableConstraintRedundancyAnalysis");
-    pub delete_component_pattern_sources: bool => omitted("deleteComponentPatternSources", "crate::json::is_zero");
-    pub section_all_parts: bool => omitted("sectionAllParts", "crate::json::is_zero");
-    pub use_last_occurrence_orientation_for_placement: bool => omitted("useLastOccurrenceOrientationForPlacement", "crate::json::is_zero");
-    pub default_level_of_detail: String => omitted("defaultLevelOfDetail", "crate::json::is_zero");
-    pub default_design_view: String => omitted("defaultDesignView", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAssemblyOptionsResult is the reply of [MethodAssemblyOptionsGet] and [MethodAssemblyOptionsSet]:\nthe assembly's current editing options.\n```"]
-pub struct AssemblyOptionsResult {
-    pub options: crate::wire::AssemblyOptions => required("options");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAssetRefArgs identifies an asset by id ([MethodAppearancesGet]/[MethodMaterialsGet]).\n```"]
-pub struct AssetRefArgs {
-    pub id: String => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAssignAppearanceArgs overrides the appearance at a scope (\"part\", \"body\", or \"face\").\nKey is the hex reference key of the body/face (empty for the part default).\n```"]
-pub struct AssignAppearanceArgs {
-    pub scope: String => required("scope");
-    pub key: String => omitted("key", "crate::json::is_zero");
-    pub appearance_id: String => required("appearanceId");
 }
 }

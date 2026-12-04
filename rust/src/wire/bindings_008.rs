@@ -4,6 +4,116 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDriveDimensionArgs is the request of [MethodSketchDriveDimension]: which dimension (by\ncollection index) to edit, an optional new value (a unit-bearing expression; empty\nleaves it), whether to set its driven flag (SetDriven + Driven), and optional limits.\n```"]
+pub struct DriveDimensionArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub dimension_index: i64 => required("dimensionIndex");
+    pub expression: String => omitted("expression", "crate::json::is_zero");
+    pub set_driven: bool => omitted("setDriven", "crate::json::is_zero");
+    pub driven: bool => omitted("driven", "crate::json::is_zero");
+    pub set_limits: bool => omitted("setLimits", "crate::json::is_zero");
+    pub min: f64 => omitted_finite("min", "crate::json::is_zero");
+    pub max: f64 => omitted_finite("max", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDriveFrame is one step of a drive: the driven value and the occurrence placements the\nassembly solved to there. Collided marks the frame at which interference was detected.\n```"]
+pub struct DriveFrame {
+    pub value: f64 => finite("value");
+    pub placements: Option<Vec<crate::wire::DrivePlacement>> => required("placements");
+    pub collided: bool => omitted("collided", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDriveJointArgs is the request of [MethodAssemblyDrivePreview]: sweep the joint with the\ngiven id through Settings and return the resulting frames.\n```"]
+pub struct DriveJointArgs {
+    pub joint: u64 => required("joint");
+    pub settings: crate::wire::DriveSettingsDTO => required("settings");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDrivePlacement is one occurrence's resulting transform at a drive frame (row-major, in the\nassembly's space).\n```"]
+pub struct DrivePlacement {
+    pub occurrence: u64 => required("occurrence");
+    pub transform: crate::types::Matrix => raw(rename = "transform");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDriveResult is the response of a drive preview: the frames in play order, and — when\ncollision detection halted the sweep — the flag and the index of the last (collided) frame.\n```"]
+pub struct DriveResult {
+    pub frames: Option<Vec<crate::wire::DriveFrame>> => required("frames");
+    pub stopped_by_collision: bool => omitted("stoppedByCollision", "crate::json::is_zero");
+    pub stopped_at_step: i64 => omitted("stoppedAtStep", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDriveSettingsDTO describes a sweep: which variable, the value range and (positive) step,\nrepetitions, ping-pong, and the collision-stop flag. Units follow the variable — radians\nfor angular, centimetres for linear.\n```"]
+pub struct DriveSettingsDTO {
+#[doc = "```text\nnatural (default) | angular | linear\n```"]
+    pub variable: String => omitted("variable", "crate::json::is_zero");
+    pub start: f64 => finite("start");
+    pub end: f64 => finite("end");
+    pub step: f64 => finite("step");
+    pub repetition_count: i64 => omitted("repetitionCount", "crate::json::is_zero");
+    pub repetition_start_end_start: bool => omitted("repetitionStartEndStart", "crate::json::is_zero");
+    pub collision_detection: bool => omitted("collisionDetection", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDriveSketch3DDimensionArgs is the request of [MethodSketch3DDriveDimension]: which\ndimension to edit, an optional new value expression, and an optional driving/driven\ntoggle (SetDriven gates whether Driven is applied).\n```"]
+pub struct DriveSketch3DDimensionArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub dimension_index: i64 => required("dimensionIndex");
+    pub expression: String => omitted("expression", "crate::json::is_zero");
+    pub set_driven: bool => omitted("setDriven", "crate::json::is_zero");
+    pub driven: bool => omitted("driven", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDrivingParametersResult lists the parameter names an expression references\n(response of [MethodUnitsGetDrivingParameters]).\n```"]
+pub struct DrivingParametersResult {
+    pub names: Option<Vec<String>> => required("names");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDuplicateAssetArgs creates a custom asset by copying an existing one under a new name\n([MethodAppearancesCreate]/[MethodMaterialsCreate]).\n```"]
+pub struct DuplicateAssetArgs {
+    pub base_id: String => required("baseId");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEdgesOfTypeArgs filters the flat's classified edges to a single type (\"bendUp\", \"bendDown\"\nor \"tangent\"); an empty Type returns all classified edges.\n```"]
+pub struct EdgesOfTypeArgs {
+    pub type_: String => omitted("type", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEdgesResult is the reply of edgesOfType: the matching classified edges.\n```"]
+pub struct EdgesResult {
+    pub edges: Option<Vec<crate::wire::FlatEdgeInfo>> => required("edges");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEditAssemblyFeatureArgs is the request of [MethodAssemblyFeaturesEdit]: set editable\nscalars of assembly feature ID in place (the assembly-context Edit Feature), mirroring\nthe part [EditFeatureArgs]. Scalar indices come from [AssemblyFeatureInfo.Scalars];\nvalues are unit-bearing expressions (\"5 mm\", \"30 deg\"). Every edit is validated before\nany is applied, then the feature program recomputes once.\n```"]
+pub struct EditAssemblyFeatureArgs {
+    pub id: u64 => required("id");
+    pub scalars: Option<Vec<crate::wire::ScalarEdit>> => required("scalars");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nEditCommittedEvent is the JSON shape of an [EventEditCommitted] push event: a model\nmutation that was committed on a document, expressed as the very [wire] request that\nproduced it. The host delivers it to an add-in's Notify entry point (ADR-0016); there\nis no request/response method and no client call — an add-in matches on Type.\n\nIt is the basis for operational replication in a collaboration session\n(oblikovati-meeting ADR-0004): a remote add-in can replay the edit by dispatching\nMethod with Args through its own client, since the payload is the same frozen contract.\n\nMethod is a method-name constant from this package (e.g. [MethodParametersSet]); Args\nis that method's request DTO, left raw so the receiver decodes it with the matching\ntype. Document is the affected document's id.\n\nNOTE (v1 scope): only edits that arrive through the host's method router are emitted.\nEdits performed directly in the host UI are not yet captured — a known gap tracked in\noblikovati-meeting ADR-0004.\n```"]
 pub struct EditCommittedEvent {
 #[doc = "```text\nalways EventEditCommitted\n```"]
@@ -137,6 +247,7 @@ pub struct EnvironmentChangedEvent {
 #[doc = "```text\nalways EventEnvironmentChanged\n```"]
     pub type_: String => required("type");
     pub environment: crate::types::Environment => required("environment");
+    pub id: String => omitted("id", "crate::json::is_zero");
 }
 }
 
@@ -144,7 +255,11 @@ generated_dto! {
 #[doc = "```text\nEnvironmentInfo is one entry of [MethodUIListEnvironments]: a UI environment the\ncommand framework scopes by (base = always shown; others are contextual tab\nsets), flagging the active one. Add-in-created environments are tracked by\nOblikovati/Oblikovati#667.\n```"]
 pub struct EnvironmentInfo {
     pub environment: crate::types::Environment => required("environment");
+    pub id: String => omitted("id", "crate::json::is_zero");
     pub name: String => required("name");
+    pub exit_label: String => omitted("exitLabel", "crate::json::is_zero");
+    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
+    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
     pub active: bool => required("active");
 }
 }
@@ -161,6 +276,21 @@ generated_dto! {
 #[doc = "```text\nEnvironmentPresetListResult is the response of [MethodEnvironmentListPresets].\n```"]
 pub struct EnvironmentPresetListResult {
     pub presets: Option<Vec<crate::wire::EnvironmentPresetInfo>> => required("presets");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEnvironmentSpec registers a string-keyed Tier 4 Parallel Environment (CAM, FEA, CFD,\nElectromagnetics, Imaging). Unlike numeric [types.Environment] values, reverse-DNS IDs\navoid collisions across independent add-ins. Entering the environment from the\nEnvironments gallery activates its contextual ribbon tab(s) (with a 2px Teal top bar and\nrightmost Finish command) and applies Layout; exiting restores the prior workspace layout.\n```"]
+pub struct EnvironmentSpec {
+    pub id: String => required("id");
+    pub display_name: String => required("displayName");
+    pub description: String => omitted("description", "crate::json::is_zero");
+    pub exit_label: String => omitted("exitLabel", "crate::json::is_zero");
+    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
+    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
+    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
+    pub inherit_tabs: Option<Vec<String>> => omitted("inheritTabs", "crate::json::slice_is_empty");
+    pub layout: Option<Box<crate::wire::WorkspaceLayoutSpec>> => omitted("layout", "Option::is_none");
 }
 }
 
@@ -245,6 +375,10 @@ pub const EVENT_MINI_TOOLBAR_CHANGED: &str = "miniToolbar.changed";
 
 pub const EVENT_MINI_TOOLBAR_COMMITTED: &str = "miniToolbar.committed";
 
+pub const EVENT_MODAL_DIALOG_ACTION: &str = "modalDialog.action";
+
+pub const EVENT_MODAL_DIALOG_CLOSED: &str = "modalDialog.closed";
+
 pub const EVENT_MODEL_CHANGED: &str = "model.changed";
 
 pub const EVENT_MODEL_STATE_ACTIVATED: &str = "modelStates.activated";
@@ -260,6 +394,8 @@ pub const EVENT_OCCURRENCE_REPLACED: &str = "occurrence.replaced";
 pub const EVENT_OCCURRENCE_SUPPRESSED: &str = "occurrence.suppressed";
 
 pub const EVENT_OCCURRENCE_TRANSFORMED: &str = "occurrence.transformed";
+
+pub const EVENT_PANEL_BREADCRUMB_CLICKED: &str = "panel.breadcrumbClicked";
 
 pub const EVENT_PANEL_REFERENCES_CHANGED: &str = "panel.referencesChanged";
 
@@ -289,7 +425,11 @@ pub const EVENT_STYLE_CHANGED: &str = "style.changed";
 
 pub const EVENT_STYLE_DELETED: &str = "style.deleted";
 
+pub const EVENT_TASK_PANEL_APPLIED: &str = "taskPanel.applied";
+
 pub const EVENT_TASK_PANEL_CLOSED: &str = "taskPanel.closed";
+
+pub const EVENT_THEME_CHANGED: &str = "theme.changed";
 
 pub const EVENT_TRANSACTION_ABORTED: &str = "transaction.aborted";
 
@@ -319,131 +459,5 @@ generated_dto! {
 pub struct ExplodeSketchBlockArgs {
     pub sketch_index: i64 => required("sketchIndex");
     pub instance_id: u64 => required("instanceId");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExplodeSketchBlockResult identifies the newly independent sketch entities in\ncreation order. The definition and other instances remain. Example:\nExplodeSketchBlockResult{EntityRefs: []uint64{7, 8}}.\n```"]
-pub struct ExplodeSketchBlockResult {
-    pub entity_refs: Option<Vec<u64>> => required("entityRefs");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExportDXFArgs is the request of [MethodExportDXF]: the host-side path to write and the DXF\nversion to target. The active 2D sketch is exported. Version is a types.DXFVersion string\n(\"r2000\" or \"r2018\"); empty defaults to r2000.\n```"]
-pub struct ExportDXFArgs {
-    pub path: String => required("path");
-    pub version: String => omitted("version", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExportDXFResult is the response of [MethodExportDXF]: how many sketch curves were written.\n```"]
-pub struct ExportDXFResult {
-    pub entity_count: i64 => required("entityCount");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExportDrawingDXFArgs is the request of [MethodDrawingExportDXF]: write the active sheet to\nthe DXF file at Path. Version is a types.DXFVersion spelling (\"r2000\"/\"r2018\"; \"\" ⇒ r2000).\n```"]
-pub struct ExportDrawingDXFArgs {
-    pub path: String => required("path");
-    pub version: String => omitted("version", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExportDrawingDXFResult is the response of [MethodDrawingExportDXF]: the file written and the\nnumber of DXF entities (view edges, border and title-block lines/text) in it.\n```"]
-pub struct ExportDrawingDXFResult {
-    pub path: String => required("path");
-    pub entities: i64 => required("entities");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExportRequest is the request of [MethodDocumentsExport]: write the active part's\nbodies to Path in Format at the given tessellation Resolution (an\n[oblikovati.org/api/types.MeshResolution] string; \"\" ⇒ medium).\n```"]
-pub struct ExportRequest {
-    pub path: String => required("path");
-    pub format: String => required("format");
-    pub resolution: String => omitted("resolution", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExportResponse is the reply of [MethodDocumentsExport]: the total triangle count\nwritten and any non-fatal warnings.\n```"]
-pub struct ExportResponse {
-    pub triangle_count: i64 => required("triangleCount");
-    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExpressionArgs is the request of the expression methods that auto-detect the\nunit: [MethodUnitsGetDatabaseUnitsFromExpression],\n[MethodUnitsGetLocaleCorrectedExpression], and\n[MethodUnitsGetDrivingParameters].\n```"]
-pub struct ExpressionArgs {
-    pub expression: String => required("expression");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExpressionListInfo is the JSON shape of a parameter's multi-value choices.\nAn absent/empty Expressions means the parameter is single-valued.\n```"]
-pub struct ExpressionListInfo {
-    pub expressions: Option<Vec<String>> => omitted("expressions", "crate::json::slice_is_empty");
-    pub allow_custom_values: bool => omitted("allowCustomValues", "crate::json::is_zero");
-    pub custom_order: bool => omitted("customOrder", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExpressionValidResult reports whether an expression is valid for the target\ncategory, with the parse/dimension error when not (response of\n[MethodUnitsIsExpressionValid]).\n```"]
-pub struct ExpressionValidResult {
-    pub valid: bool => required("valid");
-    pub error: String => omitted("error", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExpressionWithTypeArgs is the request of the expression methods that need a\ntarget category: [MethodUnitsGetValueFromExpression],\n[MethodUnitsIsExpressionValid], and [MethodUnitsCompatibleUnits]. UnitsType\nis a types.UnitsType spelling.\n```"]
-pub struct ExpressionWithTypeArgs {
-    pub expression: String => required("expression");
-    pub units_type: String => required("unitsType");
-}
-}
-
-pub const FACE_EVAL_CLOSEST_POINT: &str = "closestPoint";
-
-pub const FACE_EVAL_NORMAL_AT_PARAM: &str = "normalAtParam";
-
-pub const FACE_EVAL_POINT_AT_PARAM: &str = "pointAtParam";
-
-pub const FACE_EVAL_TANGENTS: &str = "tangents";
-
-generated_dto! {
-#[doc = "```text\nFaceEvaluateArgs is the request of [MethodBodyFaceEvaluate]: a batched evaluation of one\nface's surface, addressed by reference key. Inputs is a flat array — (u, v) parameter pairs\nfor the parametric modes, or (x, y, z) point triples (database units, cm) for closestPoint.\nBatching matters: callers that sample a surface densely (surface-following toolpaths,\ndrop-cutter projection) issue one request, not one per point.\n```"]
-pub struct FaceEvaluateArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub face_key: String => required("faceKey");
-    pub mode: String => required("mode");
-    pub inputs: Option<Vec<f64>> => omitted_finite("inputs", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFaceEvaluateResult is the response of [MethodBodyFaceEvaluate]. Only the arrays relevant to\nthe requested mode are populated; each is flat and parallel to the inputs (xyz triples for\npoints/normals/tangents, uv pairs for UVs). ParamRange is always returned as\n[uMin, vMin, uMax, vMax] (infinite surface domains are clamped to a finite window). Points\nand tangents are in database units (cm); normals are unit vectors.\n```"]
-pub struct FaceEvaluateResult {
-    pub points: Option<Vec<f64>> => omitted_finite("points", "crate::json::slice_is_empty");
-    pub normals: Option<Vec<f64>> => omitted_finite("normals", "crate::json::slice_is_empty");
-    pub u_tangents: Option<Vec<f64>> => omitted_finite("uTangents", "crate::json::slice_is_empty");
-    pub v_tangents: Option<Vec<f64>> => omitted_finite("vTangents", "crate::json::slice_is_empty");
-    pub u_vs: Option<Vec<f64>> => omitted_finite("uvs", "crate::json::slice_is_empty");
-    pub param_range: Option<Vec<f64>> => finite("paramRange");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFaceFacetsArgs is the request of [MethodFaceCalculateFacets] and\n[MethodFaceCalculateStrokes]: one face addressed by its reference key.\n```"]
-pub struct FaceFacetsArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub face_key: String => required("faceKey");
-    pub tolerance: f64 => finite("tolerance");
 }
 }

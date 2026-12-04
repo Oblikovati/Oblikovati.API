@@ -3,6 +3,93 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const CONTOUR_ROLL_DRAWING_EDGE: crate::types::DrawingEdgeType =
+    crate::types::DrawingEdgeType(7);
+
+generated_scalar! { integer,
+#[doc = "```text\nControlKind is how a command behaves as a ribbon control — the\nCommandControl-type discriminator. The kind decides interaction (one-shot,\non/off, pick-one, numeric, menu), while [ButtonStyle] decides only its look.\n\nThis is the canonical, Apache-2.0 definition; the GPL implementation aliases it\n(app.ControlKind) so existing call sites are unaffected.\n```"]
+pub struct ControlKind(pub u8);
+}
+impl From<u8> for ControlKind {
+    fn from(value: u8) -> Self {
+        Self(value)
+    }
+}
+impl From<ControlKind> for u8 {
+    fn from(value: ControlKind) -> Self {
+        value.0
+    }
+}
+
+pub const COORDINATE_SYSTEM_CARTESIAN: crate::types::CoordinateSystemType =
+    crate::types::CoordinateSystemType(0);
+
+pub const COORDINATE_SYSTEM_CYLINDRICAL: crate::types::CoordinateSystemType =
+    crate::types::CoordinateSystemType(1);
+
+pub const COORDINATE_SYSTEM_SPHERICAL: crate::types::CoordinateSystemType =
+    crate::types::CoordinateSystemType(2);
+
+generated_scalar! { integer,
+#[doc = "```text\nCoordinateSystemType is how a 3D equation curve's three expressions are interpreted (the\nreference CAD API's SketchEquationCurve3D CoordinateSystemTypeEnum, #1846): Cartesian x/y/z, cylindrical radius/\ntheta/z, or spherical radius/theta/phi. The reference enum's numeric ids are not in-repo, so this\nis an Oblikovati-owned frozen block — the wire contract is the string spelling; never renumber the\nids. The zero value is Cartesian, so an omitted selector keeps the pre-#1846 behaviour.\n```"]
+pub struct CoordinateSystemType(pub i32);
+}
+
+pub const CORNER_FULL_ROUND: crate::types::CornerReliefShape = crate::types::CornerReliefShape(4);
+
+pub const CORNER_INTERSECTION: crate::types::CornerReliefShape = crate::types::CornerReliefShape(6);
+
+pub const CORNER_RELIEF_AT_ALONG_BEND: crate::types::CornerReliefPlacement =
+    crate::types::CornerReliefPlacement(2);
+
+pub const CORNER_RELIEF_AT_BEND_INTERSECTION: crate::types::CornerReliefPlacement =
+    crate::types::CornerReliefPlacement(1);
+
+pub const CORNER_RELIEF_AT_BEND_TANGENT: crate::types::CornerReliefPlacement =
+    crate::types::CornerReliefPlacement(0);
+
+generated_scalar! { integer,
+#[doc = "```text\nCornerReliefPlacement says where the corner relief sits relative to the bend tangents\n(the reference CAD API's CornerReliefPlacementEnum, #1960).\n```"]
+pub struct CornerReliefPlacement(pub i32);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nCornerReliefShape names the cut placed where flanges meet at a CORNER — a different set from\nthe bend reliefs, and a separate style property (the reference CAD API's CornerReliefShapeEnum, #1960).\n```"]
+pub struct CornerReliefShape(pub i32);
+}
+
+pub const CORNER_ROUND: crate::types::CornerReliefShape = crate::types::CornerReliefShape(1);
+
+pub const CORNER_ROUND_WITH_RADIUS: crate::types::CornerReliefShape =
+    crate::types::CornerReliefShape(5);
+
+generated_scalar! { integer,
+#[doc = "```text\nCornerSeamDefinitionType says how the seam gap is MEASURED — the reference CAD API's CornerDefinitionTypeEnum\n(#1964). The two give the same corner only on a square miter: max-distance measures the widest\nclear span across the corner, while face-edge measures perpendicular from one wall's face to the\nother's edge, so on an oblique corner they place the relief differently.\n```"]
+pub struct CornerSeamDefinitionType(pub i32);
+}
+
+pub const CORNER_SEAM_FACE_EDGE_DISTANCE: crate::types::CornerSeamDefinitionType =
+    crate::types::CornerSeamDefinitionType(1);
+
+pub const CORNER_SEAM_GAP: crate::types::CornerSeamType = crate::types::CornerSeamType(0);
+
+pub const CORNER_SEAM_MAX_DISTANCE: crate::types::CornerSeamDefinitionType =
+    crate::types::CornerSeamDefinitionType(0);
+
+pub const CORNER_SEAM_NO_OVERLAP: crate::types::CornerSeamType = crate::types::CornerSeamType(3);
+
+pub const CORNER_SEAM_OVERLAP: crate::types::CornerSeamType = crate::types::CornerSeamType(1);
+
+pub const CORNER_SEAM_REVERSE_OVERLAP: crate::types::CornerSeamType =
+    crate::types::CornerSeamType(2);
+
+generated_scalar! { integer,
+#[doc = "```text\nCornerSeamType names how the seam is finished where two flange walls meet at a corner —\nthe reference CAD API's CornerTypeEnum plus the ripped (gap) corner it models with IsRippedCorner (#1964).\nThe four are not interchangeable relief styles: gap LEAVES a controlled gap, no-overlap butts\nthe two walls at a miter, and the two overlaps lap one wall over the other (differing only in\nWHICH wall is on top), so the choice changes the manufactured corner, not merely its size.\n```"]
+pub struct CornerSeamType(pub i32);
+}
+
+pub const CORNER_SQUARE: crate::types::CornerReliefShape = crate::types::CornerReliefShape(2);
+
 pub const CORNER_TEAR: crate::types::CornerReliefShape = crate::types::CornerReliefShape(3);
 
 pub const CORNER_TRIM_TO_BEND: crate::types::CornerReliefShape = crate::types::CornerReliefShape(0);
@@ -336,7 +423,30 @@ pub const DOCK_FLOATING: crate::types::DockingState = crate::types::DockingState
 
 pub const DOCK_LEFT: crate::types::DockingState = crate::types::DockingState(1);
 
+generated_scalar! { integer,
+#[doc = "```text\nDockMergeMode specifies how a dockable window joins an occupied dock slot.\n```"]
+pub struct DockMergeMode(pub u8);
+}
+impl From<u8> for DockMergeMode {
+    fn from(value: u8) -> Self {
+        Self(value)
+    }
+}
+impl From<DockMergeMode> for u8 {
+    fn from(value: DockMergeMode) -> Self {
+        value.0
+    }
+}
+
+pub const DOCK_MERGE_SPLIT_HORIZONTAL: crate::types::DockMergeMode = crate::types::DockMergeMode(1);
+
+pub const DOCK_MERGE_SPLIT_VERTICAL: crate::types::DockMergeMode = crate::types::DockMergeMode(2);
+
+pub const DOCK_MERGE_TABBED: crate::types::DockMergeMode = crate::types::DockMergeMode(0);
+
 pub const DOCK_RIGHT: crate::types::DockingState = crate::types::DockingState(2);
+
+pub const DOCK_VIEWPORT_SPLIT: crate::types::DockingState = crate::types::DockingState(4);
 
 generated_scalar! { integer,
 #[doc = "```text\nDockingState is where a dockable window sits — the DockingStateEnum equivalent,\nnarrowed to the positions the host's dockspace honors (M05-F03, #247). It is the\nwindow's INITIAL placement; the user may re-dock it afterwards and the host's\nlayout persistence keeps their arrangement.\n```"]
@@ -352,114 +462,3 @@ impl From<DockingState> for u8 {
         value.0
     }
 }
-
-pub const DOCUMENT_ASSEMBLY: crate::types::DocumentType = crate::types::DocumentType(2);
-
-pub const DOCUMENT_DRAWING: crate::types::DocumentType = crate::types::DocumentType(3);
-
-generated_dto! {
-#[doc = "```text\nDocumentInterestRecord is one entry of a document's add-in data registry:\nclient X has data in / depends on this document. Unlike attribute sets\n(arbitrary payload on arbitrary objects), an interest is a lightweight\ndiscovery contract readable without activating the owning add-in.\n```"]
-pub struct DocumentInterestRecord {
-#[doc = "```text\nClientID uniquely identifies the owning client (an add-in id).\n```"]
-    pub client_id: String => required("clientId");
-#[doc = "```text\nName names this interest, typically the data's sub-type; (ClientID,\nName) is the record's identity.\n```"]
-    pub name: String => required("name");
-#[doc = "```text\nInterestType is the interest's strength.\n```"]
-    pub interest_type: crate::types::DocumentInterestType => required("interestType");
-#[doc = "```text\nDataVersion is the client-managed migration version; 0 declares a\nnon-migrating interest.\n```"]
-    pub data_version: i64 => omitted("dataVersion", "crate::json::is_zero");
-#[doc = "```text\nClientData is an uninterpreted client payload — use with extreme\neconomy (attribute sets are the payload layer).\n```"]
-    pub client_data: String => omitted("clientData", "crate::json::is_zero");
-}
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nDocumentInterestType is the strength of a client's registered interest in a\ndocument (M03-F10, Oblikovati/Oblikovati#611).\n\nThe values are a frozen block matching the reference API's document-interest\nenum; never renumber them.\n```"]
-pub struct DocumentInterestType(pub i32);
-}
-
-pub const DOCUMENT_PART: crate::types::DocumentType = crate::types::DocumentType(1);
-
-pub const DOCUMENT_PRESENTATION: crate::types::DocumentType = crate::types::DocumentType(4);
-
-generated_scalar! { string,
-#[doc = "```text\nDocumentSubTypeID refines a document's base DocumentType with a flavored\nsub-type: a sheet-metal part is a part document carrying the sheet-metal\nsub-type id (M03-F11, Oblikovati/Oblikovati#612). The empty id is a plain\ndocument. Add-ins register their own ids over documents.registerSubType\n(M05-F15); ids under [ReservedSubTypePrefix] are built-in and cannot be\nregistered by clients.\n```"]
-pub struct DocumentSubTypeID(pub std::borrow::Cow<'static, str>);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nDocumentType discriminates the four document kinds plus an unknown sentinel.\n\nValues are STABLE ACROSS SESSIONS and must never be renumbered: they are\npersisted in package manifests and the document reference graph (architecture\ncore/05). This is the canonical, Apache-2.0 definition; the GPL implementation\naliases it (model/doc.DocumentType) so existing call sites are unaffected.\n```"]
-pub struct DocumentType(pub u32);
-}
-
-pub const DOCUMENT_UNKNOWN: crate::types::DocumentType = crate::types::DocumentType(0);
-
-pub const DOUBLE_VALUE: crate::types::ValueType = crate::types::ValueType(14594);
-
-pub const DRAFT_RAY_TRACING_QUALITY: crate::types::RayTracingQualityEnum =
-    crate::types::RayTracingQualityEnum(95749);
-
-pub const DRAFTING_ANSI: crate::types::DraftingStandard = crate::types::DraftingStandard(1);
-
-pub const DRAFTING_ISO: crate::types::DraftingStandard = crate::types::DraftingStandard(0);
-
-generated_scalar! { integer,
-#[doc = "```text\nDraftingStandard names the drawing's drafting convention. The zero value is\nDraftingISO (metric, the default for a new drawing).\n```"]
-pub struct DraftingStandard(pub i32);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nDrawingAnnotationKind classifies a drawing annotation. The zero value is CoGMarkerAnnotation.\n```"]
-pub struct DrawingAnnotationKind(pub i32);
-}
-
-pub const DRAWING_BREAK_CURVE: crate::types::DrawingCurveKind = crate::types::DrawingCurveKind(3);
-
-generated_scalar! { integer,
-#[doc = "```text\nDrawingCurveKind classifies a drawing curve so the head can style it: an edge of the model\n(visible/hidden), a section-cut outline, a hatch line, or a break-line glyph. The zero value\nis DrawingEdgeCurve, so the existing visible/hidden edge curves keep their meaning.\n```"]
-pub struct DrawingCurveKind(pub i32);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nDrawingDimensionType names how a linear dimension is measured between its two attachment\npoints. The zero value is AlignedDimension (the true point-to-point distance).\n```"]
-pub struct DrawingDimensionType(pub i32);
-}
-
-pub const DRAWING_EDGE_CURVE: crate::types::DrawingCurveKind = crate::types::DrawingCurveKind(0);
-
-generated_scalar! { integer,
-#[doc = "```text\nDrawingEdgeType classifies the model-edge role a drawing curve came from, so a view can style or\nfilter it (the reference CAD API's DrawingEdgeTypeEnum). The zero value is UnknownDrawingEdge — an ordinary\nsharp model edge with no special role.\n```"]
-pub struct DrawingEdgeType(pub i32);
-}
-
-pub const DRAWING_FILE_EXTENSION: &str = ".odd";
-
-pub const DRAWING_HATCH_CURVE: crate::types::DrawingCurveKind = crate::types::DrawingCurveKind(2);
-
-pub const DRAWING_NOTE_ANNOTATION: crate::types::DrawingAnnotationKind =
-    crate::types::DrawingAnnotationKind(12);
-
-pub const DRAWING_RIBBON: crate::types::RibbonKey =
-    crate::types::RibbonKey(std::borrow::Cow::Borrowed("Drawing"));
-
-pub const DRAWING_SECTION_CURVE: crate::types::DrawingCurveKind = crate::types::DrawingCurveKind(1);
-
-generated_scalar! { integer,
-#[doc = "```text\nDrawingSketchEntityKind classifies a drawing-sketch entity. The zero value is SketchLineEntity.\n```"]
-pub struct DrawingSketchEntityKind(pub i32);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nDrawingViewAlignment locks a view's position relative to another view (the reference CAD API's\nDrawingViewAlignmentEnum). Horizontal/vertical hold the two views on a shared axis so moving one\ndrags the other; InPosition frees the view (breaks the lock). The zero value is InPositionView.\n```"]
-pub struct DrawingViewAlignment(pub i32);
-}
-
-pub const DRAWING_VIEW_AUXILIARY: crate::types::DrawingViewType = crate::types::DrawingViewType(2);
-
-pub const DRAWING_VIEW_BASE: crate::types::DrawingViewType = crate::types::DrawingViewType(0);
-
-pub const DRAWING_VIEW_BREAK: crate::types::DrawingViewType = crate::types::DrawingViewType(5);
-
-pub const DRAWING_VIEW_BREAKOUT: crate::types::DrawingViewType = crate::types::DrawingViewType(7);
-
-pub const DRAWING_VIEW_DETAIL: crate::types::DrawingViewType = crate::types::DrawingViewType(4);

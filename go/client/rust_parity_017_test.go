@@ -9,6 +9,51 @@ import (
 	"testing"
 )
 
+func TestRustParitySketch3DExitEdit(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DExitEdit})
+	checkGoGroup(t, c, "Sketch3D", "ExitEdit")
+}
+
+func TestRustParitySketch3DGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DGet})
+	checkGoGroup(t, c, "Sketch3D", "Get")
+}
+
+func TestRustParitySketch3DInclude(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DInclude})
+	checkGoGroup(t, c, "Sketch3D", "Include")
+}
+
+func TestRustParitySketch3DIncludeSketch(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DIncludeSketch})
+	checkGoGroup(t, c, "Sketch3D", "IncludeSketch")
+}
+
+func TestRustParitySketch3DList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DList})
+	checkGoGroup(t, c, "Sketch3D", "List")
+}
+
+func TestRustParitySketch3DPaths(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DPaths})
+	checkGoGroup(t, c, "Sketch3D", "Paths")
+}
+
+func TestRustParitySketch3DProfiles(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DProfiles})
+	checkGoGroup(t, c, "Sketch3D", "Profiles")
+}
+
+func TestRustParitySketch3DReferenceKey(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DReferenceKey})
+	checkGoGroup(t, c, "Sketch3D", "ReferenceKey")
+}
+
+func TestRustParitySketch3DRegionProperties(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DRegionProperties})
+	checkGoGroup(t, c, "Sketch3D", "RegionProperties")
+}
+
 func TestRustParitySketch3DSetProperty(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketch3DSetProperty})
 	checkGoGroup(t, c, "Sketch3D", "SetProperty")
@@ -112,49 +157,4 @@ func TestRustParitySketchCreateBlockDefinition(t *testing.T) {
 func TestRustParitySketchDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchDelete})
 	checkGoGroup(t, c, "Sketch", "Delete")
-}
-
-func TestRustParitySketchDeleteBlockDefinition(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchBlockDefinitionDelete})
-	checkGoGroup(t, c, "Sketch", "DeleteBlockDefinition")
-}
-
-func TestRustParitySketchDependents(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchDependents})
-	checkGoGroup(t, c, "Sketch", "Dependents")
-}
-
-func TestRustParitySketchDimensions(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchDimensions})
-	checkGoGroup(t, c, "Sketch", "Dimensions")
-}
-
-func TestRustParitySketchEdit(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchEdit})
-	checkGoGroup(t, c, "Sketch", "Edit")
-}
-
-func TestRustParitySketchEditText(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchEditText})
-	checkGoGroup(t, c, "Sketch", "EditText")
-}
-
-func TestRustParitySketchEntities(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchEntities})
-	checkGoGroup(t, c, "Sketch", "Entities")
-}
-
-func TestRustParitySketchEntityFormat(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchGetEntityFormat})
-	checkGoGroup(t, c, "Sketch", "EntityFormat")
-}
-
-func TestRustParitySketchExitEdit(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchExitEdit})
-	checkGoGroup(t, c, "Sketch", "ExitEdit")
-}
-
-func TestRustParitySketchExplodeBlockInstance(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchExplodeBlockInstance})
-	checkGoGroup(t, c, "Sketch", "ExplodeBlockInstance")
 }

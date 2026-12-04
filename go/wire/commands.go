@@ -22,9 +22,13 @@ type CommandInfo struct {
 	Icon            string `json:"icon,omitempty"`
 	// IconSVG is inline SVG markup the add-in supplied for this button (see
 	// [CreateCommandArgs.IconSVG]); empty when the button uses a host-bundled Icon key.
-	IconSVG     string            `json:"iconSvg,omitempty"`
-	ButtonStyle types.ButtonStyle `json:"buttonStyle,omitempty"`
-	Enabled     bool              `json:"enabled"`
+	IconSVG       string                 `json:"iconSvg,omitempty"`
+	IconSmallSVG  string                 `json:"iconSmallSvg,omitempty"`
+	ButtonStyle   types.ButtonStyle      `json:"buttonStyle,omitempty"`
+	Placement     types.CommandPlacement `json:"placement,omitempty"`
+	Ribbons       []types.RibbonKey      `json:"ribbons,omitempty"`
+	EnvironmentID string                 `json:"environmentId,omitempty"`
+	Enabled       bool                   `json:"enabled"`
 }
 
 // ListCommandsResult is the response of [MethodCommandsList].
@@ -107,8 +111,12 @@ type CreateCommandArgs struct {
 	// follow the host's glyph conventions: a square (24×24) viewBox and the theme's sentinel
 	// paints (the outline, a fill role, and an accent role), which the host recolours per
 	// theme. Oversized markup is rejected by the host. (Oblikovati#671)
-	IconSVG     string            `json:"iconSvg,omitempty"`
-	ButtonStyle types.ButtonStyle `json:"buttonStyle,omitempty"`
-	Kind        types.ControlKind `json:"kind,omitempty"`
-	Items       []string          `json:"items,omitempty"`
+	IconSVG       string                 `json:"iconSvg,omitempty"`
+	IconSmallSVG  string                 `json:"iconSmallSvg,omitempty"`
+	ButtonStyle   types.ButtonStyle      `json:"buttonStyle,omitempty"`
+	Kind          types.ControlKind      `json:"kind,omitempty"`
+	Items         []string               `json:"items,omitempty"`
+	Placement     types.CommandPlacement `json:"placement,omitempty"`
+	Ribbons       []types.RibbonKey      `json:"ribbons,omitempty"`
+	EnvironmentID string                 `json:"environmentId,omitempty"`
 }

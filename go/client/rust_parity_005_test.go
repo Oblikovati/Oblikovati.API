@@ -124,6 +124,11 @@ func TestRustParityDiagnosticsTail(t *testing.T) {
 	checkGoGroup(t, c, "Diagnostics", "Tail")
 }
 
+func TestRustParityDialogsCloseModal(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDialogsCloseModal})
+	checkGoGroup(t, c, "Dialogs", "CloseModal")
+}
+
 func TestRustParityDialogsCloseWebDialog(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDialogsCloseWebDialog})
 	checkGoGroup(t, c, "Dialogs", "CloseWebDialog")
@@ -139,22 +144,17 @@ func TestRustParityDialogsShowFileDialog(t *testing.T) {
 	checkGoGroup(t, c, "Dialogs", "ShowFileDialog")
 }
 
+func TestRustParityDialogsShowModal(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDialogsShowModal})
+	checkGoGroup(t, c, "Dialogs", "ShowModal")
+}
+
 func TestRustParityDialogsShowWebDialog(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDialogsShowWebDialog})
 	checkGoGroup(t, c, "Dialogs", "ShowWebDialog")
 }
 
-func TestRustParityDimensionAdd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddDimension})
-	checkGoGroup(t, c, "Dimension", "Add")
-}
-
-func TestRustParityDimensionAddWith(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddDimension})
-	checkGoGroup(t, c, "Dimension", "AddWith")
-}
-
-func TestRustParityDimensionDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchDeleteDimension})
-	checkGoGroup(t, c, "Dimension", "Delete")
+func TestRustParityDialogsUpdateModal(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDialogsUpdateModal})
+	checkGoGroup(t, c, "Dialogs", "UpdateModal")
 }

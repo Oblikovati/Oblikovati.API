@@ -3,409 +3,365 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
-/// Typed `TransientBRep` calls over the shared API transport.
-pub struct TransientBRep<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `TransientBRep` API. Example: `client.transient_b_rep()`.
-    pub fn transient_b_rep(&self) -> TransientBRep<'_, T> {
-        TransientBRep(self)
-    }
-}
-impl<T: super::Caller> TransientBRep<'_, T> {
-    /// Call `MethodBrepCopy` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().copy(&args)`.
-    pub fn copy(
+impl<T: super::Caller> super::Sketch3D<'_, T> {
+    /// Call `MethodSketch3DInclude` with the canonical request and response types.
+    /// Example: `client.sketch3_d().include(&args)`.
+    pub fn include(
         &self,
-        args: &crate::wire::BrepCopyArgs,
-    ) -> Result<crate::wire::BrepHandleResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_BREP_COPY, Some(args))
-    }
-
-    /// Call `MethodBrepCreateFromDefinition` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().create_from_definition(&args)`.
-    pub fn create_from_definition(
-        &self,
-        args: &crate::wire::BrepCreateFromDefinitionArgs,
-    ) -> Result<crate::wire::BrepCreateFromDefinitionResult, crate::Error> {
+        args: &crate::wire::IncludeSketch3DArgs,
+    ) -> Result<crate::wire::IncludeSketch3DResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_BREP_CREATE_FROM_DEFINITION, Some(args))
+            .invoke(crate::wire::METHOD_SKETCH3_D_INCLUDE, Some(args))
     }
 
-    /// Call `MethodBrepSectionWithPlane` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().create_intersection_with_plane(&args)`.
-    pub fn create_intersection_with_plane(
+    /// Call `MethodSketch3DIncludeSketch` with the canonical request and response types.
+    /// Example: `client.sketch3_d().include_sketch(&args)`.
+    pub fn include_sketch(
         &self,
-        args: &crate::wire::BrepSectionArgs,
-    ) -> Result<crate::wire::BrepWiresResult, crate::Error> {
+        args: &crate::wire::IncludeSketch2DArgs,
+    ) -> Result<crate::wire::IncludeSketch3DResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_BREP_SECTION_WITH_PLANE, Some(args))
+            .invoke(crate::wire::METHOD_SKETCH3_D_INCLUDE_SKETCH, Some(args))
     }
 
-    /// Call `MethodBrepCreatePrimitive` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().create_primitive(&args)`.
-    pub fn create_primitive(
-        &self,
-        args: &crate::wire::CreatePrimitiveArgs,
-    ) -> Result<crate::wire::BrepHandleResult, crate::Error> {
+    /// Call `MethodSketch3DList` with the canonical request and response types.
+    /// Example: `client.sketch3_d().list()`.
+    pub fn list(&self) -> Result<crate::wire::ListSketches3DResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_BREP_CREATE_PRIMITIVE, Some(args))
+            .invoke(crate::wire::METHOD_SKETCH3_D_LIST, None::<&()>)
     }
 
-    /// Call `MethodBrepRuledSurface` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().create_ruled_surface(&args)`.
-    pub fn create_ruled_surface(
+    /// Call `MethodSketch3DPaths` with the canonical request and response types.
+    /// Example: `client.sketch3_d().paths(&args)`.
+    pub fn paths(
         &self,
-        args: &crate::wire::BrepRuledSurfaceArgs,
-    ) -> Result<crate::wire::BrepHandleResult, crate::Error> {
+        args: &crate::wire::Sketch3DArgs,
+    ) -> Result<crate::wire::ListPaths3DResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_BREP_RULED_SURFACE, Some(args))
+            .invoke(crate::wire::METHOD_SKETCH3_D_PATHS, Some(args))
     }
 
-    /// Call `MethodBrepSilhouette` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().create_silhouette_curve(&args)`.
-    pub fn create_silhouette_curve(
+    /// Call `MethodSketch3DProfiles` with the canonical request and response types.
+    /// Example: `client.sketch3_d().profiles(&args)`.
+    pub fn profiles(
         &self,
-        args: &crate::wire::BrepSilhouetteArgs,
-    ) -> Result<crate::wire::BrepWiresResult, crate::Error> {
+        args: &crate::wire::Sketch3DArgs,
+    ) -> Result<crate::wire::ListProfiles3DResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_BREP_SILHOUETTE, Some(args))
+            .invoke(crate::wire::METHOD_SKETCH3_D_PROFILES, Some(args))
     }
 
-    /// Call `MethodBrepDelete` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().delete(&args)`.
-    pub fn delete(
+    /// Call `MethodSketch3DReferenceKey` with the canonical request and response types.
+    /// Example: `client.sketch3_d().reference_key(&args)`.
+    pub fn reference_key(
         &self,
-        args: &crate::wire::BrepHandleArgs,
-    ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_BREP_DELETE, Some(args))
-    }
-
-    /// Call `MethodBrepDeleteFaces` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().delete_faces(&args)`.
-    pub fn delete_faces(
-        &self,
-        args: &crate::wire::BrepDeleteFacesArgs,
-    ) -> Result<crate::wire::BrepHandleResult, crate::Error> {
+        args: &crate::wire::Sketch3DArgs,
+    ) -> Result<crate::wire::SketchReferenceKeyResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_BREP_DELETE_FACES, Some(args))
+            .invoke(crate::wire::METHOD_SKETCH3_D_REFERENCE_KEY, Some(args))
     }
 
-    /// Call `MethodBrepDescribe` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().describe(&args)`.
-    pub fn describe(
+    /// Call `MethodSketch3DRegionProperties` with the canonical request and response types.
+    /// Example: `client.sketch3_d().region_properties(&args)`.
+    pub fn region_properties(
         &self,
-        args: &crate::wire::BrepHandleArgs,
-    ) -> Result<crate::wire::BrepHandleResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_BREP_DESCRIBE, Some(args))
-    }
-
-    /// Call `MethodBrepBoolean` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().do_boolean(&args)`.
-    pub fn do_boolean(
-        &self,
-        args: &crate::wire::BrepBooleanArgs,
-    ) -> Result<crate::wire::BrepHandleResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_BREP_BOOLEAN, Some(args))
-    }
-
-    /// Call `MethodBrepIdenticalBodies` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().get_identical_bodies(&args)`.
-    pub fn get_identical_bodies(
-        &self,
-        args: &crate::wire::BrepIdenticalBodiesArgs,
-    ) -> Result<crate::wire::BrepIdenticalBodiesResult, crate::Error> {
+        args: &crate::wire::RegionPropertiesArgs,
+    ) -> Result<crate::wire::RegionPropertiesResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_BREP_IDENTICAL_BODIES, Some(args))
+            .invoke(crate::wire::METHOD_SKETCH3_D_REGION_PROPERTIES, Some(args))
     }
 
-    /// Call `MethodBrepImprint` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().imprint_bodies(&args)`.
-    pub fn imprint_bodies(
+    /// Call `MethodSketch3DSetProperty` with the canonical request and response types.
+    /// Example: `client.sketch3_d().set_property(&args)`.
+    pub fn set_property(
         &self,
-        args: &crate::wire::BrepImprintArgs,
-    ) -> Result<crate::wire::BrepImprintResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_BREP_IMPRINT, Some(args))
-    }
-
-    /// Call `MethodBrepList` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().list(&args)`.
-    pub fn list(
-        &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::BrepListResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_BREP_LIST, Some(args))
-    }
-
-    /// Call `MethodBrepOffsetFaces` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().offset_faces(&args)`.
-    pub fn offset_faces(
-        &self,
-        args: &crate::wire::BrepOffsetFacesArgs,
-    ) -> Result<crate::wire::BrepHandleResult, crate::Error> {
+        args: &crate::wire::SetSketch3DPropertyArgs,
+    ) -> Result<crate::wire::Sketch3DInfo, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_BREP_OFFSET_FACES, Some(args))
+            .invoke(crate::wire::METHOD_SKETCH3_D_SET_PROPERTY, Some(args))
     }
 
-    /// Call `MethodBrepTransform` with the canonical request and response types.
-    /// Example: `client.transient_b_rep().transform(&args)`.
+    /// Call `MethodSketch3DSetSplineHandle` with the canonical request and response types.
+    /// Example: `client.sketch3_d().set_spline_handle(&args)`.
+    pub fn set_spline_handle(
+        &self,
+        args: &crate::wire::SetSplineHandleArgs,
+    ) -> Result<crate::wire::SplineHandleInfo, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_SKETCH3_D_SET_SPLINE_HANDLE, Some(args))
+    }
+
+    /// Call `MethodSketch3DSolve` with the canonical request and response types.
+    /// Example: `client.sketch3_d().solve(&args)`.
+    pub fn solve(
+        &self,
+        args: &crate::wire::Sketch3DArgs,
+    ) -> Result<crate::wire::SolveSketch3DResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_SKETCH3_D_SOLVE, Some(args))
+    }
+
+    /// Call `MethodSketch3DTransform` with the canonical request and response types.
+    /// Example: `client.sketch3_d().transform(&args)`.
     pub fn transform(
         &self,
-        args: &crate::wire::BrepTransformArgs,
-    ) -> Result<crate::wire::BrepHandleResult, crate::Error> {
+        args: &crate::wire::Transform3DArgs,
+    ) -> Result<crate::wire::Transform3DResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_BREP_TRANSFORM, Some(args))
+            .invoke(crate::wire::METHOD_SKETCH3_D_TRANSFORM, Some(args))
     }
 }
 
-/// Typed `Triad` calls over the shared API transport.
-pub struct Triad<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+/// Typed `Status` calls over the shared API transport.
+pub struct Status<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {
-    /// Access the `Triad` API. Example: `client.triad()`.
-    pub fn triad(&self) -> Triad<'_, T> {
-        Triad(self)
+    /// Access the `Status` API. Example: `client.status()`.
+    pub fn status(&self) -> Status<'_, T> {
+        Status(self)
     }
 }
-impl<T: super::Caller> Triad<'_, T> {
-    /// Call `MethodTriadGet` with the canonical request and response types.
-    /// Example: `client.triad().get()`.
-    pub fn get(&self) -> Result<crate::wire::TriadSpec, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_TRIAD_GET, None::<&()>)
+impl<T: super::Caller> Status<'_, T> {
+    /// Call `MethodStatusSetText` with the canonical request and response types.
+    /// Example: `client.status().set_text(&args)`.
+    pub fn set_text(
+        &self,
+        args: &crate::wire::SetStatusTextArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_STATUS_SET_TEXT, Some(args))
     }
 
-    /// Call `MethodTriadHide` with the canonical request and response types.
-    /// Example: `client.triad().hide()`.
-    pub fn hide(&self) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_TRIAD_HIDE, None::<&()>)
+    /// Call `MethodStatusGetText` with the canonical request and response types.
+    /// Example: `client.status().text()`.
+    pub fn text(&self) -> Result<crate::wire::StatusTextResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_STATUS_GET_TEXT, None::<&()>)
+    }
+}
+
+/// Typed `Styles` calls over the shared API transport.
+pub struct Styles<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `Styles` API. Example: `client.styles()`.
+    pub fn styles(&self) -> Styles<'_, T> {
+        Styles(self)
+    }
+}
+impl<T: super::Caller> Styles<'_, T> {
+    /// Call `MethodStylesDelete` with the canonical request and response types.
+    /// Example: `client.styles().delete(&args)`.
+    pub fn delete(
+        &self,
+        args: &crate::wire::GetStyleArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_STYLES_DELETE, Some(args))
     }
 
-    /// Call `MethodTriadShow` with the canonical request and response types.
-    /// Example: `client.triad().show(&args)`.
+    /// Call `MethodStylesGet` with the canonical request and response types.
+    /// Example: `client.styles().get(&args)`.
+    pub fn get(
+        &self,
+        args: &crate::wire::GetStyleArgs,
+    ) -> Result<crate::wire::ColorStyleView, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_STYLES_GET, Some(args))
+    }
+
+    /// Call `MethodStylesImportLibrary` with the canonical request and response types.
+    /// Example: `client.styles().import_library(&args)`.
+    pub fn import_library(
+        &self,
+        args: &crate::wire::ImportStyleLibraryArgs,
+    ) -> Result<crate::wire::StyleLibrariesResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_STYLES_IMPORT_LIBRARY, Some(args))
+    }
+
+    /// Call `MethodStylesListLibraries` with the canonical request and response types.
+    /// Example: `client.styles().libraries()`.
+    pub fn libraries(&self) -> Result<crate::wire::StyleLibrariesResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_STYLES_LIST_LIBRARIES, None::<&()>)
+    }
+
+    /// Call `MethodStylesList` with the canonical request and response types.
+    /// Example: `client.styles().list()`.
+    pub fn list(&self) -> Result<crate::wire::ColorStylesResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_STYLES_LIST, None::<&()>)
+    }
+
+    /// Call `MethodStylesSet` with the canonical request and response types.
+    /// Example: `client.styles().set(&args)`.
+    pub fn set(
+        &self,
+        args: &crate::wire::ColorStyleView,
+    ) -> Result<crate::wire::ColorStyleView, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_STYLES_SET, Some(args))
+    }
+}
+
+/// Typed `TaskPanels` calls over the shared API transport.
+pub struct TaskPanels<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `TaskPanels` API. Example: `client.task_panels()`.
+    pub fn task_panels(&self) -> TaskPanels<'_, T> {
+        TaskPanels(self)
+    }
+}
+impl<T: super::Caller> TaskPanels<'_, T> {
+    /// Call `MethodTaskPanelClose` with the canonical request and response types.
+    /// Example: `client.task_panels().close(&args)`.
+    pub fn close(
+        &self,
+        args: &crate::wire::CloseTaskPanelArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_TASK_PANEL_CLOSE, Some(args))
+    }
+
+    /// Call `MethodTaskPanelShow` with the canonical request and response types.
+    /// Example: `client.task_panels().show(&args)`.
     pub fn show(
         &self,
-        args: &crate::wire::ShowTriadArgs,
+        args: &crate::wire::ShowTaskPanelArgs,
     ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_TRIAD_SHOW, Some(args))
+        self.0
+            .invoke(crate::wire::METHOD_TASK_PANEL_SHOW, Some(args))
     }
 
-    /// Call `MethodTriadUpdate` with the canonical request and response types.
-    /// Example: `client.triad().update(&args)`.
+    /// Call `MethodTaskPanelUpdate` with the canonical request and response types.
+    /// Example: `client.task_panels().update(&args)`.
     pub fn update(
         &self,
-        args: &crate::wire::ShowTriadArgs,
+        args: &crate::wire::UpdateTaskPanelArgs,
     ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_TRIAD_UPDATE, Some(args))
+        self.0
+            .invoke(crate::wire::METHOD_TASK_PANEL_UPDATE, Some(args))
     }
 }
 
-/// Typed `UI` calls over the shared API transport.
-pub struct UI<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+/// Typed `Theme` calls over the shared API transport.
+pub struct Theme<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {
-    /// Access the `UI` API. Example: `client.ui()`.
-    pub fn ui(&self) -> UI<'_, T> {
-        UI(self)
+    /// Access the `Theme` API. Example: `client.theme()`.
+    pub fn theme(&self) -> Theme<'_, T> {
+        Theme(self)
     }
 }
-impl<T: super::Caller> UI<'_, T> {
-    /// Call `MethodUIActivateEnvironment` with the canonical request and response types.
-    /// Example: `client.ui().activate_environment(&args)`.
-    pub fn activate_environment(
-        &self,
-        args: &crate::wire::ActivateEnvironmentArgs,
-    ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_UI_ACTIVATE_ENVIRONMENT, Some(args))
+impl<T: super::Caller> Theme<'_, T> {
+    /// Call `MethodThemeActive` with the canonical request and response types.
+    /// Example: `client.theme().active()`.
+    pub fn active(&self) -> Result<crate::wire::ThemeView, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_THEME_ACTIVE, None::<&()>)
     }
 
-    /// Call `MethodUIGetMarkingMenu` with the canonical request and response types.
-    /// Example: `client.ui().marking_menu(&args)`.
-    pub fn marking_menu(
-        &self,
-        args: &crate::wire::GetMarkingMenuArgs,
-    ) -> Result<crate::wire::MarkingMenuView, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_UI_GET_MARKING_MENU, Some(args))
-    }
-
-    /// Call `MethodUIGetObjectVisibility` with the canonical request and response types.
-    /// Example: `client.ui().object_visibility()`.
-    pub fn object_visibility(&self) -> Result<crate::wire::ObjectVisibilityView, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_UI_GET_OBJECT_VISIBILITY, None::<&()>)
-    }
-
-    /// Call `MethodUIRegisterEnvironment` with the canonical request and response types.
-    /// Example: `client.ui().register_environment(&args)`.
-    pub fn register_environment(
-        &self,
-        args: &crate::wire::RegisterEnvironmentArgs,
-    ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_UI_REGISTER_ENVIRONMENT, Some(args))
-    }
-
-    /// Call `MethodUISearch` with the canonical request and response types.
-    /// Example: `client.ui().search(&args)`.
-    pub fn search(
-        &self,
-        args: &crate::wire::SearchCommandsArgs,
-    ) -> Result<crate::wire::SearchCommandsResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_UI_SEARCH, Some(args))
-    }
-
-    /// Call `MethodUISetContextMenu` with the canonical request and response types.
-    /// Example: `client.ui().set_context_menu(&args)`.
-    pub fn set_context_menu(
-        &self,
-        args: &crate::wire::SetContextMenuArgs,
-    ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_UI_SET_CONTEXT_MENU, Some(args))
-    }
-
-    /// Call `MethodUISetMarkingMenu` with the canonical request and response types.
-    /// Example: `client.ui().set_marking_menu(&args)`.
-    pub fn set_marking_menu(
-        &self,
-        args: &crate::wire::SetMarkingMenuArgs,
-    ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_UI_SET_MARKING_MENU, Some(args))
-    }
-
-    /// Call `MethodUISetObjectVisibility` with the canonical request and response types.
-    /// Example: `client.ui().set_object_visibility(&args)`.
-    pub fn set_object_visibility(
-        &self,
-        args: &crate::wire::SetObjectVisibilityArgs,
-    ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_UI_SET_OBJECT_VISIBILITY, Some(args))
+    /// Call `MethodThemeList` with the canonical request and response types.
+    /// Example: `client.theme().list()`.
+    pub fn list(&self) -> Result<crate::wire::ListThemesResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_THEME_LIST, None::<&()>)
     }
 }
 
-/// Typed `Units` calls over the shared API transport.
-pub struct Units<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+/// Typed `Threads` calls over the shared API transport.
+pub struct Threads<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {
-    /// Access the `Units` API. Example: `client.units()`.
-    pub fn units(&self) -> Units<'_, T> {
-        Units(self)
+    /// Access the `Threads` API. Example: `client.threads()`.
+    pub fn threads(&self) -> Threads<'_, T> {
+        Threads(self)
     }
 }
-impl<T: super::Caller> Units<'_, T> {
-    /// Call `MethodUnitsCompatibleUnits` with the canonical request and response types.
-    /// Example: `client.units().compatible_units(&args)`.
-    pub fn compatible_units(
+impl<T: super::Caller> Threads<'_, T> {
+    /// Call `MethodThreadsResolve` with the canonical request and response types.
+    /// Example: `client.threads().resolve(&args)`.
+    pub fn resolve(
         &self,
-        args: &crate::wire::ExpressionWithTypeArgs,
-    ) -> Result<crate::wire::CompatibleUnitsResult, crate::Error> {
+        args: &crate::wire::ResolveThreadArgs,
+    ) -> Result<crate::wire::ThreadInfoResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_UNITS_COMPATIBLE_UNITS, Some(args))
+            .invoke(crate::wire::METHOD_THREADS_RESOLVE, Some(args))
     }
 
-    /// Call `MethodUnitsConvert` with the canonical request and response types.
-    /// Example: `client.units().convert(&args)`.
-    pub fn convert(
+    /// Call `MethodThreadsTableQuery` with the canonical request and response types.
+    /// Example: `client.threads().table_query(&args)`.
+    pub fn table_query(
         &self,
-        args: &crate::wire::ConvertUnitsArgs,
-    ) -> Result<crate::wire::ConvertUnitsResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_UNITS_CONVERT, Some(args))
-    }
-
-    /// Call `MethodUnitsGetDatabaseUnitsFromExpression` with the canonical request and response types.
-    /// Example: `client.units().get_database_units_from_expression(&args)`.
-    pub fn get_database_units_from_expression(
-        &self,
-        args: &crate::wire::ExpressionArgs,
-    ) -> Result<crate::wire::DatabaseUnitsResult, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_UNITS_GET_DATABASE_UNITS_FROM_EXPRESSION,
-            Some(args),
-        )
-    }
-
-    /// Call `MethodUnitsGetDrivingParameters` with the canonical request and response types.
-    /// Example: `client.units().get_driving_parameters(&args)`.
-    pub fn get_driving_parameters(
-        &self,
-        args: &crate::wire::ExpressionArgs,
-    ) -> Result<crate::wire::DrivingParametersResult, crate::Error> {
+        args: &crate::wire::ThreadTableQueryArgs,
+    ) -> Result<crate::wire::ThreadTableQueryResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_UNITS_GET_DRIVING_PARAMETERS, Some(args))
+            .invoke(crate::wire::METHOD_THREADS_TABLE_QUERY, Some(args))
     }
+}
 
-    /// Call `MethodUnitsGetLocaleCorrectedExpression` with the canonical request and response types.
-    /// Example: `client.units().get_locale_corrected_expression(&args)`.
-    pub fn get_locale_corrected_expression(
-        &self,
-        args: &crate::wire::ExpressionArgs,
-    ) -> Result<crate::wire::StringResult, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_UNITS_GET_LOCALE_CORRECTED_EXPRESSION,
-            Some(args),
-        )
+/// Typed `Transactions` calls over the shared API transport.
+pub struct Transactions<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `Transactions` API. Example: `client.transactions()`.
+    pub fn transactions(&self) -> Transactions<'_, T> {
+        Transactions(self)
     }
-
-    /// Call `MethodUnitsGetPreciseStringFromValue` with the canonical request and response types.
-    /// Example: `client.units().get_precise_string_from_value(&args)`.
-    pub fn get_precise_string_from_value(
-        &self,
-        args: &crate::wire::StringFromValueArgs,
-    ) -> Result<crate::wire::StringResult, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_UNITS_GET_PRECISE_STRING_FROM_VALUE,
-            Some(args),
-        )
-    }
-
-    /// Call `MethodUnitsGetStringFromType` with the canonical request and response types.
-    /// Example: `client.units().get_string_from_type(&args)`.
-    pub fn get_string_from_type(
-        &self,
-        args: &crate::wire::UnitsTypeArgs,
-    ) -> Result<crate::wire::StringResult, crate::Error> {
+}
+impl<T: super::Caller> Transactions<'_, T> {
+    /// Call `MethodTransactionAbort` with the canonical request and response types.
+    /// Example: `client.transactions().abort()`.
+    pub fn abort(&self) -> Result<crate::wire::UndoState, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_UNITS_GET_STRING_FROM_TYPE, Some(args))
+            .invoke(crate::wire::METHOD_TRANSACTION_ABORT, None::<&()>)
     }
 
-    /// Call `MethodUnitsGetStringFromValue` with the canonical request and response types.
-    /// Example: `client.units().get_string_from_value(&args)`.
-    pub fn get_string_from_value(
+    /// Call `MethodTransactionBegin` with the canonical request and response types.
+    /// Example: `client.transactions().begin(&args)`.
+    pub fn begin(
         &self,
-        args: &crate::wire::StringFromValueArgs,
-    ) -> Result<crate::wire::StringResult, crate::Error> {
+        args: &crate::wire::TransactionBeginArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_UNITS_GET_STRING_FROM_VALUE, Some(args))
+            .invoke(crate::wire::METHOD_TRANSACTION_BEGIN, Some(args))
     }
 
-    /// Call `MethodUnitsGetTypeFromString` with the canonical request and response types.
-    /// Example: `client.units().get_type_from_string(&args)`.
-    pub fn get_type_from_string(
-        &self,
-        args: &crate::wire::UnitStringArgs,
-    ) -> Result<crate::wire::UnitsTypeResult, crate::Error> {
+    /// Call `MethodTransactionEnd` with the canonical request and response types.
+    /// Example: `client.transactions().end()`.
+    pub fn end(&self) -> Result<crate::wire::UndoState, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_UNITS_GET_TYPE_FROM_STRING, Some(args))
+            .invoke(crate::wire::METHOD_TRANSACTION_END, None::<&()>)
     }
 
-    /// Call `MethodUnitsGetValueFromExpression` with the canonical request and response types.
-    /// Example: `client.units().get_value_from_expression(&args)`.
-    pub fn get_value_from_expression(
+    /// Call `MethodTransactionHistory` with the canonical request and response types.
+    /// Example: `client.transactions().history(&args)`.
+    pub fn history(
         &self,
-        args: &crate::wire::ExpressionWithTypeArgs,
-    ) -> Result<crate::wire::ValueResult, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_UNITS_GET_VALUE_FROM_EXPRESSION,
-            Some(args),
-        )
-    }
-
-    /// Call `MethodUnitsIsExpressionValid` with the canonical request and response types.
-    /// Example: `client.units().is_expression_valid(&args)`.
-    pub fn is_expression_valid(
-        &self,
-        args: &crate::wire::ExpressionWithTypeArgs,
-    ) -> Result<crate::wire::ExpressionValidResult, crate::Error> {
+        args: &crate::wire::TransactionHistoryArgs,
+    ) -> Result<crate::wire::TransactionHistory, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_UNITS_IS_EXPRESSION_VALID, Some(args))
+            .invoke(crate::wire::METHOD_TRANSACTION_HISTORY, Some(args))
+    }
+
+    /// Call `MethodTransactionJumpTo` with the canonical request and response types.
+    /// Example: `client.transactions().jump_to(&args)`.
+    pub fn jump_to(
+        &self,
+        args: &crate::wire::TransactionJumpToArgs,
+    ) -> Result<crate::wire::TransactionHistory, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_TRANSACTION_JUMP_TO, Some(args))
+    }
+
+    /// Call `MethodTransactionRedo` with the canonical request and response types.
+    /// Example: `client.transactions().redo()`.
+    pub fn redo(&self) -> Result<crate::wire::UndoState, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_TRANSACTION_REDO, None::<&()>)
+    }
+
+    /// Call `MethodTransactionState` with the canonical request and response types.
+    /// Example: `client.transactions().state()`.
+    pub fn state(&self) -> Result<crate::wire::UndoState, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_TRANSACTION_STATE, None::<&()>)
+    }
+
+    /// Call `MethodTransactionUndo` with the canonical request and response types.
+    /// Example: `client.transactions().undo()`.
+    pub fn undo(&self) -> Result<crate::wire::UndoState, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_TRANSACTION_UNDO, None::<&()>)
     }
 }

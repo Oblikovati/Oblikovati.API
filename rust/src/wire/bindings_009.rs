@@ -4,6 +4,132 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nExplodeSketchBlockResult identifies the newly independent sketch entities in\ncreation order. The definition and other instances remain. Example:\nExplodeSketchBlockResult{EntityRefs: []uint64{7, 8}}.\n```"]
+pub struct ExplodeSketchBlockResult {
+    pub entity_refs: Option<Vec<u64>> => required("entityRefs");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExportDXFArgs is the request of [MethodExportDXF]: the host-side path to write and the DXF\nversion to target. The active 2D sketch is exported. Version is a types.DXFVersion string\n(\"r2000\" or \"r2018\"); empty defaults to r2000.\n```"]
+pub struct ExportDXFArgs {
+    pub path: String => required("path");
+    pub version: String => omitted("version", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExportDXFResult is the response of [MethodExportDXF]: how many sketch curves were written.\n```"]
+pub struct ExportDXFResult {
+    pub entity_count: i64 => required("entityCount");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExportDrawingDXFArgs is the request of [MethodDrawingExportDXF]: write the active sheet to\nthe DXF file at Path. Version is a types.DXFVersion spelling (\"r2000\"/\"r2018\"; \"\" ⇒ r2000).\n```"]
+pub struct ExportDrawingDXFArgs {
+    pub path: String => required("path");
+    pub version: String => omitted("version", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExportDrawingDXFResult is the response of [MethodDrawingExportDXF]: the file written and the\nnumber of DXF entities (view edges, border and title-block lines/text) in it.\n```"]
+pub struct ExportDrawingDXFResult {
+    pub path: String => required("path");
+    pub entities: i64 => required("entities");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExportRequest is the request of [MethodDocumentsExport]: write the active part's\nbodies to Path in Format at the given tessellation Resolution (an\n[oblikovati.org/api/types.MeshResolution] string; \"\" ⇒ medium).\n```"]
+pub struct ExportRequest {
+    pub path: String => required("path");
+    pub format: String => required("format");
+    pub resolution: String => omitted("resolution", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExportResponse is the reply of [MethodDocumentsExport]: the total triangle count\nwritten and any non-fatal warnings.\n```"]
+pub struct ExportResponse {
+    pub triangle_count: i64 => required("triangleCount");
+    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExpressionArgs is the request of the expression methods that auto-detect the\nunit: [MethodUnitsGetDatabaseUnitsFromExpression],\n[MethodUnitsGetLocaleCorrectedExpression], and\n[MethodUnitsGetDrivingParameters].\n```"]
+pub struct ExpressionArgs {
+    pub expression: String => required("expression");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExpressionListInfo is the JSON shape of a parameter's multi-value choices.\nAn absent/empty Expressions means the parameter is single-valued.\n```"]
+pub struct ExpressionListInfo {
+    pub expressions: Option<Vec<String>> => omitted("expressions", "crate::json::slice_is_empty");
+    pub allow_custom_values: bool => omitted("allowCustomValues", "crate::json::is_zero");
+    pub custom_order: bool => omitted("customOrder", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExpressionValidResult reports whether an expression is valid for the target\ncategory, with the parse/dimension error when not (response of\n[MethodUnitsIsExpressionValid]).\n```"]
+pub struct ExpressionValidResult {
+    pub valid: bool => required("valid");
+    pub error: String => omitted("error", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExpressionWithTypeArgs is the request of the expression methods that need a\ntarget category: [MethodUnitsGetValueFromExpression],\n[MethodUnitsIsExpressionValid], and [MethodUnitsCompatibleUnits]. UnitsType\nis a types.UnitsType spelling.\n```"]
+pub struct ExpressionWithTypeArgs {
+    pub expression: String => required("expression");
+    pub units_type: String => required("unitsType");
+}
+}
+
+pub const FACE_EVAL_CLOSEST_POINT: &str = "closestPoint";
+
+pub const FACE_EVAL_NORMAL_AT_PARAM: &str = "normalAtParam";
+
+pub const FACE_EVAL_POINT_AT_PARAM: &str = "pointAtParam";
+
+pub const FACE_EVAL_TANGENTS: &str = "tangents";
+
+generated_dto! {
+#[doc = "```text\nFaceEvaluateArgs is the request of [MethodBodyFaceEvaluate]: a batched evaluation of one\nface's surface, addressed by reference key. Inputs is a flat array — (u, v) parameter pairs\nfor the parametric modes, or (x, y, z) point triples (database units, cm) for closestPoint.\nBatching matters: callers that sample a surface densely (surface-following toolpaths,\ndrop-cutter projection) issue one request, not one per point.\n```"]
+pub struct FaceEvaluateArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub face_key: String => required("faceKey");
+    pub mode: String => required("mode");
+    pub inputs: Option<Vec<f64>> => omitted_finite("inputs", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFaceEvaluateResult is the response of [MethodBodyFaceEvaluate]. Only the arrays relevant to\nthe requested mode are populated; each is flat and parallel to the inputs (xyz triples for\npoints/normals/tangents, uv pairs for UVs). ParamRange is always returned as\n[uMin, vMin, uMax, vMax] (infinite surface domains are clamped to a finite window). Points\nand tangents are in database units (cm); normals are unit vectors.\n```"]
+pub struct FaceEvaluateResult {
+    pub points: Option<Vec<f64>> => omitted_finite("points", "crate::json::slice_is_empty");
+    pub normals: Option<Vec<f64>> => omitted_finite("normals", "crate::json::slice_is_empty");
+    pub u_tangents: Option<Vec<f64>> => omitted_finite("uTangents", "crate::json::slice_is_empty");
+    pub v_tangents: Option<Vec<f64>> => omitted_finite("vTangents", "crate::json::slice_is_empty");
+    pub u_vs: Option<Vec<f64>> => omitted_finite("uvs", "crate::json::slice_is_empty");
+    pub param_range: Option<Vec<f64>> => finite("paramRange");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFaceFacetsArgs is the request of [MethodFaceCalculateFacets] and\n[MethodFaceCalculateStrokes]: one face addressed by its reference key.\n```"]
+pub struct FaceFacetsArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub face_key: String => required("faceKey");
+    pub tolerance: f64 => finite("tolerance");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nFaceShellInfo is one shell in [MethodBodyShells]'s result.\n```"]
 pub struct FaceShellInfo {
     pub index: i64 => required("index");
@@ -334,130 +460,5 @@ pub struct FlatPatternInfo {
     pub bends: Option<Vec<crate::wire::FlatBendLineInfo>> => required("bends");
 #[doc = "```text\nPunches are the punch instances developed into this flat (#1963), the same list\nflatPattern.listPunches reports.\n```"]
     pub punches: Option<Vec<crate::wire::FlatPunchInfo>> => omitted("punches", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatPatternOrientationInfo is one orientation, as reported by listOrientations and returned\nby addOrientation/activateOrientation. AlignmentRotation is in degrees; Length and Width are\nthe flat's extents under this orientation (database units, cm). AlignmentAxis is a topology\nreference key, empty when the orientation uses the part's natural axes.\n```"]
-pub struct FlatPatternOrientationInfo {
-    pub name: String => required("name");
-    pub alignment_type: String => required("alignmentType");
-    pub alignment_rotation: f64 => finite("alignmentRotation");
-    pub alignment_axis: String => omitted("alignmentAxis", "crate::json::is_zero");
-    pub flip_alignment_axis: bool => omitted("flipAlignmentAxis", "crate::json::is_zero");
-    pub flip_base_face: bool => omitted("flipBaseFace", "crate::json::is_zero");
-    pub active: bool => omitted("active", "crate::json::is_zero");
-    pub length: f64 => finite("length");
-    pub width: f64 => finite("width");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatPatternSettings is the per-document flat-pattern settings. DeferUpdate suppresses the\nautomatic flat-pattern recompute, so a heavy flat is only developed on demand.\n```"]
-pub struct FlatPatternSettings {
-    pub defer_update: bool => required("deferUpdate");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatPunchInfo is one punch instance in the developed flat — the data a nest, a DXF punch layer\nor a punch note needs (#1963): which punch it came from, where its outline sits and how it is\nturned in the flat, whether it was punched from the front or the back, and how deep it goes.\n\nDepth is only meaningful when HasDepth is set: a through punch has no depth, and reporting one\nas 0 would read as a zero-deep punch rather than a cut clean through.\n```"]
-pub struct FlatPunchInfo {
-    pub id: String => required("id");
-    pub position: crate::types::Point2d => raw(rename = "position");
-    pub angle: f64 => finite("angle");
-    pub direction_up: bool => required("directionUp");
-    pub has_depth: bool => omitted("hasDepth", "crate::json::is_zero");
-    pub depth: f64 => omitted_finite("depth", "crate::json::is_zero");
-    pub outline: Option<Vec<crate::types::Point2d>> => omitted("outline", "crate::json::slice_is_empty");
-#[doc = "```text\nRepresentationType is the punch's flat/drawing representation (PunchRepresentationType, #1968) —\nwhat a punch note or DXF layer draws for it. Empty ⇒ the document default.\n```"]
-    pub representation_type: String => omitted("representationType", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlipWorkPlaneArgs is the request of [MethodWorkPlanesFlipNormal]: reverse the normal of the user\nwork plane at Index (its position in [MethodWorkPlanesList]). The flip is recorded on the\ndefinition and persists across recompute; the plane does not move, only its normal reverses (an\noffset plane keeps its offset sign relative to the new normal). The reference CAD API's WorkPlane.FlipNormal.\n#1851.\n```"]
-pub struct FlipWorkPlaneArgs {
-    pub index: i64 => required("index");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlipWorkPlaneResult is the response of [MethodWorkPlanesFlipNormal]: the plane's refreshed info\nwith its reversed normal. #1851.\n```"]
-pub struct FlipWorkPlaneResult {
-    pub plane: crate::wire::WorkPlaneInfo => required("plane");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFontFace is one selectable font in the picker: a family + style, its Source (\"embedded\" for\nan application-bundled face, \"system\" for a host-installed one), and — for a system face —\nthe file Path whose bytes are embedded into the document when it is chosen (ADR-0031).\n```"]
-pub struct FontFace {
-    pub family: String => required("family");
-    pub style: String => omitted("style", "crate::json::is_zero");
-#[doc = "```text\n\"embedded\" | \"system\"\n```"]
-    pub source: String => required("source");
-#[doc = "```text\nsystem fonts only: the file to embed on select\n```"]
-    pub path: String => omitted("path", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGeneralOptionsView is the \"general\" group: application-level behavior.\n```"]
-pub struct GeneralOptionsView {
-    pub startup_action: crate::types::StartupActionType => required("startupAction");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGetAttributeArgs is the request of [MethodAttributesGet]: address one attribute by its set and\nname on the document, anchored to Target (empty = the document itself).\n```"]
-pub struct GetAttributeArgs {
-    pub document: u64 => required("document");
-    pub set: String => required("set");
-    pub name: String => required("name");
-    pub target: String => omitted("target", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGetCameraArgs is the request of [MethodViewGetCamera]: which document's active-view\ncamera to read. Document is optional and defaults to the active document (so a no-arg\ncall reads the active document's active view, as before camera became per-view).\n```"]
-pub struct GetCameraArgs {
-#[doc = "```text\n0 ⇒ active document; reads that document's active view\n```"]
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGetDisplaySettingsArgs is the request of [MethodDocumentGetDisplaySettings]: which document's\nsettings to read (empty selects the active document).\n```"]
-pub struct GetDisplaySettingsArgs {
-    pub document: String => omitted("document", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGetFileArgs is the request of [MethodFilesGet] and [MethodFilesListReferences]:\nthe full file name of an open file.\n```"]
-pub struct GetFileArgs {
-    pub full_file_name: String => required("fullFileName");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGetMarkingMenuArgs is the request of [MethodUIGetMarkingMenu].\n```"]
-pub struct GetMarkingMenuArgs {
-    pub environment: crate::types::Environment => required("environment");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGetOptionGroupArgs is the request of [MethodOptionsGetGroup].\n```"]
-pub struct GetOptionGroupArgs {
-    pub group: String => required("group");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGetPropertyArgs is the request of [MethodDocumentsGetProperty]: address one property by its\nset and name on the document.\n```"]
-pub struct GetPropertyArgs {
-    pub document: u64 => required("document");
-    pub set: String => required("set");
-    pub name: String => required("name");
 }
 }

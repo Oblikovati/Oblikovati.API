@@ -41,6 +41,8 @@ mod bindings_017;
 pub use bindings_017::*;
 mod bindings_018;
 pub use bindings_018::*;
+mod bindings_019;
+pub use bindings_019::*;
 mod transport;
 pub use transport::*;
 mod host;

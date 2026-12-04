@@ -97,6 +97,32 @@ pub struct BrepWireDef {
 }
 }
 
+generated_scalar! { string,
+#[doc = "```text\nBrowserNodeStatus decorates an add-in BrowserNodeSpec with a standardized health/state badge.\n```"]
+pub struct BrowserNodeStatus(pub std::borrow::Cow<'static, str>);
+}
+
+pub const BROWSER_STATUS_ACTIVE: crate::types::BrowserNodeStatus =
+    crate::types::BrowserNodeStatus(std::borrow::Cow::Borrowed("active"));
+
+pub const BROWSER_STATUS_ERROR: crate::types::BrowserNodeStatus =
+    crate::types::BrowserNodeStatus(std::borrow::Cow::Borrowed("error"));
+
+pub const BROWSER_STATUS_NONE: crate::types::BrowserNodeStatus =
+    crate::types::BrowserNodeStatus(std::borrow::Cow::Borrowed(""));
+
+pub const BROWSER_STATUS_STALE: crate::types::BrowserNodeStatus =
+    crate::types::BrowserNodeStatus(std::borrow::Cow::Borrowed("stale"));
+
+pub const BROWSER_STATUS_SUPPRESSED: crate::types::BrowserNodeStatus =
+    crate::types::BrowserNodeStatus(std::borrow::Cow::Borrowed("suppressed"));
+
+pub const BROWSER_STATUS_VALID: crate::types::BrowserNodeStatus =
+    crate::types::BrowserNodeStatus(std::borrow::Cow::Borrowed("valid"));
+
+pub const BROWSER_STATUS_WARNING: crate::types::BrowserNodeStatus =
+    crate::types::BrowserNodeStatus(std::borrow::Cow::Borrowed("warning"));
+
 pub const BROWSER_VIEW_TYPE: crate::types::ViewTypeEnum = crate::types::ViewTypeEnum(9219);
 
 pub const BUTTON_CONTROL: crate::types::ControlKind = crate::types::ControlKind(0);
@@ -123,11 +149,45 @@ generated_scalar! { integer,
 pub struct CachedGraphicsStatusEnum(pub i32);
 }
 
+pub const CALLOUT_ERROR: crate::types::CalloutSeverity = crate::types::CalloutSeverity(3);
+
+pub const CALLOUT_INFO: crate::types::CalloutSeverity = crate::types::CalloutSeverity(0);
+
+generated_scalar! { integer,
+#[doc = "```text\nCalloutSeverity grades an inline PanelCallout banner or field validation state,\nextending MessageSeverity with a positive ready/converged state.\n```"]
+pub struct CalloutSeverity(pub u8);
+}
+impl From<u8> for CalloutSeverity {
+    fn from(value: u8) -> Self {
+        Self(value)
+    }
+}
+impl From<CalloutSeverity> for u8 {
+    fn from(value: CalloutSeverity) -> Self {
+        value.0
+    }
+}
+
+pub const CALLOUT_SUCCESS: crate::types::CalloutSeverity = crate::types::CalloutSeverity(1);
+
+pub const CALLOUT_WARNING: crate::types::CalloutSeverity = crate::types::CalloutSeverity(2);
+
 pub const CAN_IGNORE_DEGREE_OF_FREEDOM: crate::types::OccurrenceDOFState =
     crate::types::OccurrenceDOFState(2);
 
 pub const CAN_RETAIN_DEGREE_OF_FREEDOM: crate::types::OccurrenceDOFState =
     crate::types::OccurrenceDOFState(1);
+
+generated_scalar! { string,
+#[doc = "```text\nCanvas2DKind selects the payload rendered inside a PanelCanvas2D control.\n```"]
+pub struct Canvas2DKind(pub std::borrow::Cow<'static, str>);
+}
+
+pub const CANVAS2_D_SCALAR_GRID: crate::types::Canvas2DKind =
+    crate::types::Canvas2DKind(std::borrow::Cow::Borrowed("scalarGrid"));
+
+pub const CANVAS2_D_SCHEMATIC_SVG: crate::types::Canvas2DKind =
+    crate::types::Canvas2DKind(std::borrow::Cow::Borrowed("schematicSvg"));
 
 pub const CENTER_MARK_ANNOTATION: crate::types::DrawingAnnotationKind =
     crate::types::DrawingAnnotationKind(2);
@@ -278,7 +338,34 @@ generated_scalar! { integer,
 pub struct ColorSourceTypeEnum(pub i32);
 }
 
+pub const COLORMAP_CATEGORICAL: &str = "obk.categorical";
+
+pub const COLORMAP_CIVIDIS: &str = "obk.cividis";
+
+pub const COLORMAP_COOL_WARM: &str = "obk.coolwarm";
+
+pub const COLORMAP_PLASMA: &str = "obk.plasma";
+
+pub const COLORMAP_TURBO: &str = "obk.turbo";
+
+pub const COLORMAP_VIRIDIS: &str = "obk.viridis";
+
 pub const COMBO_CONTROL: crate::types::ControlKind = crate::types::ControlKind(2);
+
+generated_scalar! { integer,
+#[doc = "```text\nCommandPlacement declares where the host surfaces a registered command so flyout items,\npanel/dialog action targets, and headless automation commands never spill onto default\nribbon panels when Tab is omitted.\n```"]
+pub struct CommandPlacement(pub u8);
+}
+impl From<u8> for CommandPlacement {
+    fn from(value: u8) -> Self {
+        Self(value)
+    }
+}
+impl From<CommandPlacement> for u8 {
+    fn from(value: CommandPlacement) -> Self {
+        value.0
+    }
+}
 
 pub const COMPACT_ICON_BUTTON: crate::types::ButtonStyle = crate::types::ButtonStyle(3);
 
@@ -376,90 +463,3 @@ pub const CONTINUITY_INFINITE: i64 = 1073741824;
 
 pub const CONTINUOUS_CROP_BREAK_MARK: crate::types::CropBreakMarkLineType =
     crate::types::CropBreakMarkLineType(1);
-
-pub const CONTOUR_ROLL_DRAWING_EDGE: crate::types::DrawingEdgeType =
-    crate::types::DrawingEdgeType(7);
-
-generated_scalar! { integer,
-#[doc = "```text\nControlKind is how a command behaves as a ribbon control — the\nCommandControl-type discriminator. The kind decides interaction (one-shot,\non/off, pick-one, numeric, menu), while [ButtonStyle] decides only its look.\n\nThis is the canonical, Apache-2.0 definition; the GPL implementation aliases it\n(app.ControlKind) so existing call sites are unaffected.\n```"]
-pub struct ControlKind(pub u8);
-}
-impl From<u8> for ControlKind {
-    fn from(value: u8) -> Self {
-        Self(value)
-    }
-}
-impl From<ControlKind> for u8 {
-    fn from(value: ControlKind) -> Self {
-        value.0
-    }
-}
-
-pub const COORDINATE_SYSTEM_CARTESIAN: crate::types::CoordinateSystemType =
-    crate::types::CoordinateSystemType(0);
-
-pub const COORDINATE_SYSTEM_CYLINDRICAL: crate::types::CoordinateSystemType =
-    crate::types::CoordinateSystemType(1);
-
-pub const COORDINATE_SYSTEM_SPHERICAL: crate::types::CoordinateSystemType =
-    crate::types::CoordinateSystemType(2);
-
-generated_scalar! { integer,
-#[doc = "```text\nCoordinateSystemType is how a 3D equation curve's three expressions are interpreted (the\nreference CAD API's SketchEquationCurve3D CoordinateSystemTypeEnum, #1846): Cartesian x/y/z, cylindrical radius/\ntheta/z, or spherical radius/theta/phi. The reference enum's numeric ids are not in-repo, so this\nis an Oblikovati-owned frozen block — the wire contract is the string spelling; never renumber the\nids. The zero value is Cartesian, so an omitted selector keeps the pre-#1846 behaviour.\n```"]
-pub struct CoordinateSystemType(pub i32);
-}
-
-pub const CORNER_FULL_ROUND: crate::types::CornerReliefShape = crate::types::CornerReliefShape(4);
-
-pub const CORNER_INTERSECTION: crate::types::CornerReliefShape = crate::types::CornerReliefShape(6);
-
-pub const CORNER_RELIEF_AT_ALONG_BEND: crate::types::CornerReliefPlacement =
-    crate::types::CornerReliefPlacement(2);
-
-pub const CORNER_RELIEF_AT_BEND_INTERSECTION: crate::types::CornerReliefPlacement =
-    crate::types::CornerReliefPlacement(1);
-
-pub const CORNER_RELIEF_AT_BEND_TANGENT: crate::types::CornerReliefPlacement =
-    crate::types::CornerReliefPlacement(0);
-
-generated_scalar! { integer,
-#[doc = "```text\nCornerReliefPlacement says where the corner relief sits relative to the bend tangents\n(the reference CAD API's CornerReliefPlacementEnum, #1960).\n```"]
-pub struct CornerReliefPlacement(pub i32);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nCornerReliefShape names the cut placed where flanges meet at a CORNER — a different set from\nthe bend reliefs, and a separate style property (the reference CAD API's CornerReliefShapeEnum, #1960).\n```"]
-pub struct CornerReliefShape(pub i32);
-}
-
-pub const CORNER_ROUND: crate::types::CornerReliefShape = crate::types::CornerReliefShape(1);
-
-pub const CORNER_ROUND_WITH_RADIUS: crate::types::CornerReliefShape =
-    crate::types::CornerReliefShape(5);
-
-generated_scalar! { integer,
-#[doc = "```text\nCornerSeamDefinitionType says how the seam gap is MEASURED — the reference CAD API's CornerDefinitionTypeEnum\n(#1964). The two give the same corner only on a square miter: max-distance measures the widest\nclear span across the corner, while face-edge measures perpendicular from one wall's face to the\nother's edge, so on an oblique corner they place the relief differently.\n```"]
-pub struct CornerSeamDefinitionType(pub i32);
-}
-
-pub const CORNER_SEAM_FACE_EDGE_DISTANCE: crate::types::CornerSeamDefinitionType =
-    crate::types::CornerSeamDefinitionType(1);
-
-pub const CORNER_SEAM_GAP: crate::types::CornerSeamType = crate::types::CornerSeamType(0);
-
-pub const CORNER_SEAM_MAX_DISTANCE: crate::types::CornerSeamDefinitionType =
-    crate::types::CornerSeamDefinitionType(0);
-
-pub const CORNER_SEAM_NO_OVERLAP: crate::types::CornerSeamType = crate::types::CornerSeamType(3);
-
-pub const CORNER_SEAM_OVERLAP: crate::types::CornerSeamType = crate::types::CornerSeamType(1);
-
-pub const CORNER_SEAM_REVERSE_OVERLAP: crate::types::CornerSeamType =
-    crate::types::CornerSeamType(2);
-
-generated_scalar! { integer,
-#[doc = "```text\nCornerSeamType names how the seam is finished where two flange walls meet at a corner —\nthe reference CAD API's CornerTypeEnum plus the ripped (gap) corner it models with IsRippedCorner (#1964).\nThe four are not interchangeable relief styles: gap LEAVES a controlled gap, no-overlap butts\nthe two walls at a miter, and the two overlaps lap one wall over the other (differing only in\nWHICH wall is on top), so the choice changes the manufactured corner, not merely its size.\n```"]
-pub struct CornerSeamType(pub i32);
-}
-
-pub const CORNER_SQUARE: crate::types::CornerReliefShape = crate::types::CornerReliefShape(2);

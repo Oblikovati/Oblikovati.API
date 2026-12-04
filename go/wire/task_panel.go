@@ -9,15 +9,26 @@ package wire
 // PanelReferencesChangedEvent keyed on this panel's ID. Unlike WebDialogSpec it is built from the
 // shared control vocabulary, so a referenceList composes inside it.
 type TaskPanelSpec struct {
-	ID          string             `json:"id"`
-	Title       string             `json:"title"`
-	Controls    []PanelControlSpec `json:"controls,omitempty"`
-	OKLabel     string             `json:"okLabel,omitempty"`     // default "OK"
-	CancelLabel string             `json:"cancelLabel,omitempty"` // default "Cancel"
+	ID               string             `json:"id"`
+	Title            string             `json:"title"`
+	Controls         []PanelControlSpec `json:"controls,omitempty"`
+	OKLabel          string             `json:"okLabel,omitempty"`          // default "OK"
+	CancelLabel      string             `json:"cancelLabel,omitempty"`      // default "Cancel"
+	ApplyNewLabel    string             `json:"applyNewLabel,omitempty"`    // e.g. "+" Apply-and-Create-New
+	OKDisabled       bool               `json:"okDisabled,omitempty"`       // disables OK while inputs are incomplete/invalid
+	HelpContextID    string             `json:"helpContextId,omitempty"`    // optional "?" help button
+	HeaderCommandIDs []string           `json:"headerCommandIds,omitempty"` // icon-only utility buttons in 30px header
+	WidthPx          int                `json:"widthPx,omitempty"`          // clamped to 264..360px (default 280px)
 }
 
 // ShowTaskPanelArgs is the request of [MethodTaskPanelShow].
 type ShowTaskPanelArgs struct {
+	Panel TaskPanelSpec `json:"panel"`
+}
+
+// UpdateTaskPanelArgs is the request of [MethodTaskPanelUpdate]: refresh an open task panel's
+// controls, validation messages, or OKDisabled state in place without losing focus.
+type UpdateTaskPanelArgs struct {
 	Panel TaskPanelSpec `json:"panel"`
 }
 
@@ -33,4 +44,12 @@ type TaskPanelClosedEvent struct {
 	Type     string `json:"type"` // always EventTaskPanelClosed
 	ID       string `json:"id"`
 	Accepted bool   `json:"accepted"`
+}
+
+// TaskPanelAppliedEvent is the push event (type [EventTaskPanelApplied]) fired when the user
+// clicks the "+" (ApplyNewLabel) button to commit the current entity and start the next one
+// without closing the floating task panel.
+type TaskPanelAppliedEvent struct {
+	Type string `json:"type"` // always EventTaskPanelApplied
+	ID   string `json:"id"`
 }

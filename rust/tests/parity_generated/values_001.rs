@@ -236,6 +236,11 @@ fn types_add_in_load_behavior() {
 }
 
 #[test]
+fn types_add_in_ui_tier() {
+    super::check::<oblikovati_api::types::AddInUITier>("types.AddInUITier");
+}
+
+#[test]
 fn types_alignment_type() {
     super::check::<oblikovati_api::types::AlignmentType>("types.AlignmentType");
 }
@@ -322,9 +327,4 @@ fn types_background_type_enum() {
 #[test]
 fn types_base_view_orientation() {
     super::check::<oblikovati_api::types::BaseViewOrientation>("types.BaseViewOrientation");
-}
-
-#[test]
-fn types_bend_part_type() {
-    super::check::<oblikovati_api::types::BendPartType>("types.BendPartType");
 }

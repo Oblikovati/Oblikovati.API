@@ -3,6 +3,236 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+/// Typed `DrawingAnnotations` calls over the shared API transport.
+pub struct DrawingAnnotations<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `DrawingAnnotations` API. Example: `client.drawing_annotations()`.
+    pub fn drawing_annotations(&self) -> DrawingAnnotations<'_, T> {
+        DrawingAnnotations(self)
+    }
+}
+impl<T: super::Caller> DrawingAnnotations<'_, T> {
+    /// Call `MethodDrawingAnnotationsAddBalloon` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_balloon(&args)`.
+    pub fn add_balloon(
+        &self,
+        args: &crate::wire::AddBalloonArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_BALLOON,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingAnnotationsAddBendNote` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_bend_note(&args)`.
+    pub fn add_bend_note(
+        &self,
+        args: &crate::wire::AddBendNoteArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_BEND_NOTE,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingAnnotationsAddCenterMarks` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_center_marks(&args)`.
+    pub fn add_center_marks(
+        &self,
+        args: &crate::wire::AddCenterMarksArgs,
+    ) -> Result<crate::wire::CenterMarksResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_CENTER_MARKS,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingAnnotationsAddCenterlines` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_centerlines(&args)`.
+    pub fn add_centerlines(
+        &self,
+        args: &crate::wire::AddCenterlinesArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_CENTERLINES,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingAnnotationsAddChamferNote` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_chamfer_note(&args)`.
+    pub fn add_chamfer_note(
+        &self,
+        args: &crate::wire::AddChamferNoteArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_CHAMFER_NOTE,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingAnnotationsAddCoG` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_co_g_marker(&args)`.
+    pub fn add_co_g_marker(
+        &self,
+        args: &crate::wire::AddCoGMarkerArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_CO_G, Some(args))
+    }
+
+    /// Call `MethodDrawingAnnotationsAddCustomTable` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_custom_table(&args)`.
+    pub fn add_custom_table(
+        &self,
+        args: &crate::wire::AddCustomTableArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_CUSTOM_TABLE,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingAnnotationsAddDatum` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_datum_feature(&args)`.
+    pub fn add_datum_feature(
+        &self,
+        args: &crate::wire::AddDatumFeatureArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_DATUM,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingAnnotationsAddFCF` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_feature_control_frame(&args)`.
+    pub fn add_feature_control_frame(
+        &self,
+        args: &crate::wire::AddFeatureControlFrameArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_FCF, Some(args))
+    }
+
+    /// Call `MethodDrawingAnnotationsAddHoleNotes` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_hole_notes(&args)`.
+    pub fn add_hole_notes(
+        &self,
+        args: &crate::wire::AddHoleNotesArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_HOLE_NOTES,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingAnnotationsAddHoleTable` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_hole_table(&args)`.
+    pub fn add_hole_table(
+        &self,
+        args: &crate::wire::AddHoleTableArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_HOLE_TABLE,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingAnnotationsAddNote` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_note(&args)`.
+    pub fn add_note(
+        &self,
+        args: &crate::wire::AddDrawingNoteArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_NOTE, Some(args))
+    }
+
+    /// Call `MethodDrawingAnnotationsAddPartsList` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_parts_list(&args)`.
+    pub fn add_parts_list(
+        &self,
+        args: &crate::wire::AddPartsListArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_PARTS_LIST,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingAnnotationsAddRevisionCloud` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_revision_cloud(&args)`.
+    pub fn add_revision_cloud(
+        &self,
+        args: &crate::wire::AddRevisionCloudArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_REVISION_CLOUD,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingAnnotationsAddRevTable` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_revision_table(&args)`.
+    pub fn add_revision_table(
+        &self,
+        args: &crate::wire::AddRevisionTableArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_REV_TABLE,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingAnnotationsAddRevTag` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_revision_tag(&args)`.
+    pub fn add_revision_tag(
+        &self,
+        args: &crate::wire::AddRevisionTagArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_REV_TAG,
+            Some(args),
+        )
+    }
+}
+
+impl<T: super::Caller> super::DrawingAnnotations<'_, T> {
+    /// Call `MethodDrawingAnnotationsAddSurfaceText` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().add_surface_texture(&args)`.
+    pub fn add_surface_texture(
+        &self,
+        args: &crate::wire::AddSurfaceTextureArgs,
+    ) -> Result<crate::wire::AnnotationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DRAWING_ANNOTATIONS_ADD_SURFACE_TEXT,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodDrawingAnnotationsDelete` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().delete(&args)`.
+    pub fn delete(
+        &self,
+        args: &crate::wire::DeleteAnnotationArgs,
+    ) -> Result<crate::wire::ListDrawingAnnotationsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_ANNOTATIONS_DELETE, Some(args))
+    }
+
+    /// Call `MethodDrawingAnnotationsList` with the canonical request and response types.
+    /// Example: `client.drawing_annotations().list(&args)`.
+    pub fn list(
+        &self,
+        args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::ListDrawingAnnotationsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_ANNOTATIONS_LIST, Some(args))
+    }
+}
+
 /// Typed `DrawingDimensions` calls over the shared API transport.
 pub struct DrawingDimensions<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {
@@ -220,241 +450,5 @@ impl<T: super::Caller> DrawingSketches<'_, T> {
     ) -> Result<crate::wire::ListDrawingSketchesResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_DRAWING_SKETCHES_LIST, Some(args))
-    }
-}
-
-/// Typed `DrawingStyles` calls over the shared API transport.
-pub struct DrawingStyles<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `DrawingStyles` API. Example: `client.drawing_styles()`.
-    pub fn drawing_styles(&self) -> DrawingStyles<'_, T> {
-        DrawingStyles(self)
-    }
-}
-impl<T: super::Caller> DrawingStyles<'_, T> {
-    /// Call `MethodDrawingStylesGetActiveStyle` with the canonical request and response types.
-    /// Example: `client.drawing_styles().get_active_style(&args)`.
-    pub fn get_active_style(
-        &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::StandardStyleResult, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_DRAWING_STYLES_GET_ACTIVE_STYLE,
-            Some(args),
-        )
-    }
-
-    /// Call `MethodDrawingStylesListStandards` with the canonical request and response types.
-    /// Example: `client.drawing_styles().list_standards(&args)`.
-    pub fn list_standards(
-        &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::ListStandardsResult, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_DRAWING_STYLES_LIST_STANDARDS,
-            Some(args),
-        )
-    }
-
-    /// Call `MethodDrawingStylesSetStandard` with the canonical request and response types.
-    /// Example: `client.drawing_styles().set_standard(&args)`.
-    pub fn set_standard(
-        &self,
-        args: &crate::wire::SetStandardArgs,
-    ) -> Result<crate::wire::StandardStyleResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_STYLES_SET_STANDARD, Some(args))
-    }
-}
-
-/// Typed `DrawingViews` calls over the shared API transport.
-pub struct DrawingViews<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `DrawingViews` API. Example: `client.drawing_views()`.
-    pub fn drawing_views(&self) -> DrawingViews<'_, T> {
-        DrawingViews(self)
-    }
-}
-impl<T: super::Caller> DrawingViews<'_, T> {
-    /// Call `MethodDrawingViewsAddAuxiliary` with the canonical request and response types.
-    /// Example: `client.drawing_views().add_auxiliary(&args)`.
-    pub fn add_auxiliary(
-        &self,
-        args: &crate::wire::AddAuxiliaryViewArgs,
-    ) -> Result<crate::wire::ViewResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_AUXILIARY, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsAddBase` with the canonical request and response types.
-    /// Example: `client.drawing_views().add_base(&args)`.
-    pub fn add_base(
-        &self,
-        args: &crate::wire::AddBaseViewArgs,
-    ) -> Result<crate::wire::ViewResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_BASE, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsAddBreak` with the canonical request and response types.
-    /// Example: `client.drawing_views().add_break(&args)`.
-    pub fn add_break(
-        &self,
-        args: &crate::wire::AddBreakViewArgs,
-    ) -> Result<crate::wire::ViewResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_BREAK, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsAddBreakout` with the canonical request and response types.
-    /// Example: `client.drawing_views().add_breakout(&args)`.
-    pub fn add_breakout(
-        &self,
-        args: &crate::wire::AddBreakoutViewArgs,
-    ) -> Result<crate::wire::ViewResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_BREAKOUT, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsAddCrop` with the canonical request and response types.
-    /// Example: `client.drawing_views().add_crop(&args)`.
-    pub fn add_crop(
-        &self,
-        args: &crate::wire::AddViewCropArgs,
-    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_CROP, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsAddDetail` with the canonical request and response types.
-    /// Example: `client.drawing_views().add_detail(&args)`.
-    pub fn add_detail(
-        &self,
-        args: &crate::wire::AddDetailViewArgs,
-    ) -> Result<crate::wire::ViewResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_DETAIL, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsAddDraft` with the canonical request and response types.
-    /// Example: `client.drawing_views().add_draft(&args)`.
-    pub fn add_draft(
-        &self,
-        args: &crate::wire::AddDraftViewArgs,
-    ) -> Result<crate::wire::ViewResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_DRAFT, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsAddProjected` with the canonical request and response types.
-    /// Example: `client.drawing_views().add_projected(&args)`.
-    pub fn add_projected(
-        &self,
-        args: &crate::wire::AddProjectedViewArgs,
-    ) -> Result<crate::wire::ViewResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_PROJECTED, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsAddSection` with the canonical request and response types.
-    /// Example: `client.drawing_views().add_section(&args)`.
-    pub fn add_section(
-        &self,
-        args: &crate::wire::AddSectionViewArgs,
-    ) -> Result<crate::wire::ViewResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_SECTION, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsAddSlice` with the canonical request and response types.
-    /// Example: `client.drawing_views().add_slice(&args)`.
-    pub fn add_slice(
-        &self,
-        args: &crate::wire::AddSliceViewArgs,
-    ) -> Result<crate::wire::ViewResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ADD_SLICE, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsAlign` with the canonical request and response types.
-    /// Example: `client.drawing_views().align(&args)`.
-    pub fn align(
-        &self,
-        args: &crate::wire::AlignViewArgs,
-    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ALIGN, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsCurves` with the canonical request and response types.
-    /// Example: `client.drawing_views().curves(&args)`.
-    pub fn curves(
-        &self,
-        args: &crate::wire::ViewCurvesArgs,
-    ) -> Result<crate::wire::ViewCurvesResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_CURVES, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsDelete` with the canonical request and response types.
-    /// Example: `client.drawing_views().delete(&args)`.
-    pub fn delete(
-        &self,
-        args: &crate::wire::DeleteViewArgs,
-    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_DELETE, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsList` with the canonical request and response types.
-    /// Example: `client.drawing_views().list(&args)`.
-    pub fn list(
-        &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_LIST, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsRemoveCrop` with the canonical request and response types.
-    /// Example: `client.drawing_views().remove_crop(&args)`.
-    pub fn remove_crop(
-        &self,
-        args: &crate::wire::RemoveViewCropArgs,
-    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_REMOVE_CROP, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsRotate` with the canonical request and response types.
-    /// Example: `client.drawing_views().rotate(&args)`.
-    pub fn rotate(
-        &self,
-        args: &crate::wire::RotateViewArgs,
-    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ROTATE, Some(args))
-    }
-}
-
-impl<T: super::Caller> super::DrawingViews<'_, T> {
-    /// Call `MethodDrawingViewsSetDisplay` with the canonical request and response types.
-    /// Example: `client.drawing_views().set_display(&args)`.
-    pub fn set_display(
-        &self,
-        args: &crate::wire::SetViewDisplayArgs,
-    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_SET_DISPLAY, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsSetLabel` with the canonical request and response types.
-    /// Example: `client.drawing_views().set_label(&args)`.
-    pub fn set_label(
-        &self,
-        args: &crate::wire::SetViewLabelArgs,
-    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_SET_LABEL, Some(args))
     }
 }
