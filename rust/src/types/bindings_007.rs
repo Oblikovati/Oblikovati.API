@@ -3,6 +3,40 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const PAN_VIEW_OPERATION: crate::types::ViewOperationTypeEnum =
+    crate::types::ViewOperationTypeEnum(30210);
+
+pub const PANEL_ACCORDION: crate::types::PanelControlKind = crate::types::PanelControlKind(15);
+
+pub const PANEL_BUTTON: crate::types::PanelControlKind = crate::types::PanelControlKind(1);
+
+pub const PANEL_CALLOUT: crate::types::PanelControlKind = crate::types::PanelControlKind(17);
+
+pub const PANEL_CANVAS2_D: crate::types::PanelControlKind = crate::types::PanelControlKind(20);
+
+pub const PANEL_CHECK_BOX: crate::types::PanelControlKind = crate::types::PanelControlKind(5);
+
+pub const PANEL_COMBO_BOX: crate::types::PanelControlKind = crate::types::PanelControlKind(7);
+
+generated_scalar! { integer,
+#[doc = "```text\nPanelControlKind is the kind of one declarative control inside an add-in panel\nsurface (a dockable window; also mini-toolbars, M05-F07). A panel is declared data the\nhost renders, not a widget toolkit (M05-F03, #247). The editable kinds mirror a\nconventional mini-toolbar control set (check box / combo box / dropdown / value editor /\nslider / text box) so add-ins get a familiar form vocabulary. Each editable control carries an ID;\nwhen the user changes it the host pushes a [PanelValueChangedEvent] to the add-in.\n```"]
+pub struct PanelControlKind(pub u8);
+}
+impl From<u8> for PanelControlKind {
+    fn from(value: u8) -> Self {
+        Self(value)
+    }
+}
+impl From<PanelControlKind> for u8 {
+    fn from(value: PanelControlKind) -> Self {
+        value.0
+    }
+}
+
+pub const PANEL_DROPDOWN: crate::types::PanelControlKind = crate::types::PanelControlKind(6);
+
+pub const PANEL_GRID: crate::types::PanelControlKind = crate::types::PanelControlKind(9);
+
 pub const PANEL_GROUP: crate::types::PanelControlKind = crate::types::PanelControlKind(10);
 
 pub const PANEL_LABEL: crate::types::PanelControlKind = crate::types::PanelControlKind(0);
@@ -426,38 +460,3 @@ generated_scalar! { integer,
 #[doc = "```text\nProjectionTypeEnum is a view's camera projection: orthographic (parallel), perspective, or\nperspective with the faces of the view cube drawn orthographically. The numeric ids are\nstable, frozen values (86273–86275).\n\nFirst consumed by the display-settings new-window default; the views surface reuses it. This\nis the canonical Apache-2.0 definition; the GPL implementation aliases it.\n```"]
 pub struct ProjectionTypeEnum(pub i32);
 }
-
-pub const PROMPT_ALLOW_REMEMBER: crate::types::PromptRestriction =
-    crate::types::PromptRestriction(1);
-
-pub const PROMPT_ALWAYS_ASK: crate::types::PromptRestriction = crate::types::PromptRestriction(0);
-
-generated_scalar! { integer,
-#[doc = "```text\nPromptRestriction is whether the user may suppress a prompt by remembering their\nanswer — the PromptMessageRestrictionsEnum equivalent, narrowed to the two\nbehaviors the host implements (M05-F09, #616).\n```"]
-pub struct PromptRestriction(pub u8);
-}
-impl From<u8> for PromptRestriction {
-    fn from(value: u8) -> Self {
-        Self(value)
-    }
-}
-impl From<PromptRestriction> for u8 {
-    fn from(value: PromptRestriction) -> Self {
-        value.0
-    }
-}
-
-pub const PUNCH_DRAWING_EDGE: crate::types::DrawingEdgeType = crate::types::DrawingEdgeType(6);
-
-generated_scalar! { integer,
-#[doc = "```text\nPunchRepresentationType names how a punch shows in the flat pattern and on a drawing — the reference CAD API's\nPunchRepresentationTypeEnum (#1968). It carries no solid geometry; it drives whether the flat and\ndrawing draw the punch as its formed feature, a 2D sketch outline, a centre mark, or both.\n```"]
-pub struct PunchRepresentationType(pub i32);
-}
-
-pub const QUADRANT_EAST: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(2);
-
-pub const QUADRANT_NORTH: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(0);
-
-pub const QUADRANT_NORTH_EAST: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(1);
-
-pub const QUADRANT_NORTH_WEST: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(7);

@@ -4,6 +4,26 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nBrepCurveDef is one edge's model-space curve in database units (cm), tagged by Kind.\n```"]
+pub struct BrepCurveDef {
+#[doc = "```text\nKind is \"lineSegment\", \"arc\", \"polyline\" or \"bspline\".\n```"]
+    pub kind: String => required("kind");
+#[doc = "```text\nPoints are flattened xyz triplets: the two ends of a lineSegment, the\nvertices of a polyline (unused for an arc).\n```"]
+    pub points: Option<Vec<f64>> => omitted_finite("points", "crate::json::slice_is_empty");
+#[doc = "```text\nArc geometry: center, plane normal, the radius direction at angle 0.\n```"]
+    pub center: Option<Vec<f64>> => omitted_finite("center", "crate::json::slice_is_empty");
+    pub normal: Option<Vec<f64>> => omitted_finite("normal", "crate::json::slice_is_empty");
+    pub ref_dir: Option<Vec<f64>> => omitted_finite("refDir", "crate::json::slice_is_empty");
+    pub radius: f64 => omitted_finite("radius", "crate::json::is_zero");
+#[doc = "```text\nStartAngle/SweepAngle in radians; positive sweep is counterclockwise\nabout Normal.\n```"]
+    pub start_angle: f64 => omitted_finite("startAngle", "crate::json::is_zero");
+    pub sweep_angle: f64 => omitted_finite("sweepAngle", "crate::json::is_zero");
+#[doc = "```text\nBSpline carries explicit 3D NURBS curve geometry (cm) when Kind == \"bspline\"\n(ADR-0044, Oblikovati/Oblikovati#4246).\n```"]
+    pub b_spline: Option<std::boxed::Box<crate::types::BSplineCurveDef>> => omitted("bspline", "Option::is_none");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nBrepDefinitionIssue is one construction problem, addressed by its graph\npath (e.g. \"edges[3]\").\n```"]
 pub struct BrepDefinitionIssue {
     pub path: String => required("path");
@@ -27,16 +47,20 @@ pub struct BrepEdgeUseDef {
     pub edge: i64 => required("edge");
 #[doc = "```text\nOpposed traverses the edge against its natural start→end direction.\n```"]
     pub opposed: bool => omitted("opposed", "crate::json::is_zero");
+#[doc = "```text\nPCurve carries an optional explicit 2D UV parameter-space trim curve\n(curve-on-surface) for this edge use (ADR-0044, Oblikovati/Oblikovati#4246).\n```"]
+    pub p_curve: Option<std::boxed::Box<crate::types::BSplineCurve2dDef>> => omitted("pcurve", "Option::is_none");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nBrepFaceDef is one face: surface, loops, material sense.\n```"]
+#[doc = "```text\nBrepFaceDef is one face: surface, loops, open curves-on-surface, material sense.\n```"]
 pub struct BrepFaceDef {
     pub surface: crate::types::BrepSurfaceDef => required("surface");
 #[doc = "```text\nParamReversed marks the material side opposing the surface normal.\n```"]
     pub param_reversed: bool => omitted("paramReversed", "crate::json::is_zero");
     pub loops: Option<Vec<crate::types::BrepLoopDef>> => omitted("loops", "crate::json::slice_is_empty");
+#[doc = "```text\nCurvesOnSurface carries optional open 2D UV curves lying on this NURBS\nsurface (ADR-0044, Oblikovati/Oblikovati#4246).\n```"]
+    pub curves_on_surface: Option<Vec<crate::types::BSplineCurve2dDef>> => omitted("curvesOnSurface", "crate::json::slice_is_empty");
     pub associative_id: i64 => omitted("associativeId", "crate::json::is_zero");
 }
 }
@@ -64,9 +88,9 @@ pub struct BrepShellDef {
 }
 
 generated_dto! {
-#[doc = "```text\nBrepSurfaceDef is one face's surface, tagged by Kind.\n```"]
+#[doc = "```text\nBrepSurfaceDef is one face's surface in database units (cm), tagged by Kind.\n```"]
 pub struct BrepSurfaceDef {
-#[doc = "```text\nKind is \"plane\", \"cylinder\", \"cone\", \"sphere\" or \"torus\".\n```"]
+#[doc = "```text\nKind is \"plane\", \"cylinder\", \"cone\", \"sphere\", \"torus\" or \"bspline\".\n```"]
     pub kind: String => required("kind");
 #[doc = "```text\nOrigin is the plane origin / cylinder base / cone apex / sphere or\ntorus center.\n```"]
     pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
@@ -78,6 +102,8 @@ pub struct BrepSurfaceDef {
     pub half_angle: f64 => omitted_finite("halfAngle", "crate::json::is_zero");
     pub major_radius: f64 => omitted_finite("majorRadius", "crate::json::is_zero");
     pub minor_radius: f64 => omitted_finite("minorRadius", "crate::json::is_zero");
+#[doc = "```text\nBSpline carries explicit NURBS surface geometry (cm) when Kind == \"bspline\"\n(ADR-0044, Oblikovati/Oblikovati#4246).\n```"]
+    pub b_spline: Option<std::boxed::Box<crate::types::BSplineSurfaceDef>> => omitted("bspline", "Option::is_none");
 }
 }
 
@@ -435,31 +461,3 @@ pub const CONSTRAINT_TRANSLATE_TRANSLATE: crate::types::AssemblyConstraintType =
 
 pub const CONSTRAINT_UNDER: crate::types::ConstraintStatus =
     crate::types::ConstraintStatus(std::borrow::Cow::Borrowed("under"));
-
-pub const CONSTRAINT_UNKNOWN: crate::types::AssemblyConstraintType =
-    crate::types::AssemblyConstraintType(0);
-
-pub const CONSTRAINT_WELL: crate::types::ConstraintStatus =
-    crate::types::ConstraintStatus(std::borrow::Cow::Borrowed("well"));
-
-generated_scalar! { integer,
-#[doc = "```text\nContainment is the result vocabulary for box/region containment queries.\n```"]
-pub struct Containment(pub i32);
-}
-
-pub const CONTINUITY_G0: crate::types::SurfaceContinuity =
-    crate::types::SurfaceContinuity(std::borrow::Cow::Borrowed("g0"));
-
-pub const CONTINUITY_G1: crate::types::SurfaceContinuity =
-    crate::types::SurfaceContinuity(std::borrow::Cow::Borrowed("g1"));
-
-pub const CONTINUITY_G2: crate::types::SurfaceContinuity =
-    crate::types::SurfaceContinuity(std::borrow::Cow::Borrowed("g2"));
-
-pub const CONTINUITY_G3: crate::types::SurfaceContinuity =
-    crate::types::SurfaceContinuity(std::borrow::Cow::Borrowed("g3"));
-
-pub const CONTINUITY_INFINITE: i64 = 1073741824;
-
-pub const CONTINUOUS_CROP_BREAK_MARK: crate::types::CropBreakMarkLineType =
-    crate::types::CropBreakMarkLineType(1);

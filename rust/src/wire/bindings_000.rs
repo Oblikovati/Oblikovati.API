@@ -285,9 +285,9 @@ pub struct AddConstraintArgs {
     pub entities: Option<Vec<u64>> => required("entities");
     pub client_id: String => omitted("clientId", "crate::json::is_zero");
     pub name: String => omitted("name", "crate::json::is_zero");
-    pub use_ellipse_major_axis: Option<Box<bool>> => omitted("useEllipseMajorAxis", "Option::is_none");
-    pub use_ellipse_one_major_axis: Option<Box<bool>> => omitted("useEllipseOneMajorAxis", "Option::is_none");
-    pub use_ellipse_two_major_axis: Option<Box<bool>> => omitted("useEllipseTwoMajorAxis", "Option::is_none");
+    pub use_ellipse_major_axis: Option<std::boxed::Box<bool>> => omitted("useEllipseMajorAxis", "Option::is_none");
+    pub use_ellipse_one_major_axis: Option<std::boxed::Box<bool>> => omitted("useEllipseOneMajorAxis", "Option::is_none");
+    pub use_ellipse_two_major_axis: Option<std::boxed::Box<bool>> => omitted("useEllipseTwoMajorAxis", "Option::is_none");
 }
 }
 

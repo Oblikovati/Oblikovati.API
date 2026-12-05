@@ -25,6 +25,8 @@ const (
 	MethodPartDesignViewsGetCamera = "partDesignViews.getCamera"
 	// MethodPartDesignViewsSetBodyVisibility changes active-view body visibility.
 	MethodPartDesignViewsSetBodyVisibility = "partDesignViews.setBodyVisibility"
+	// MethodPartDesignViewsSetCollectionVisibility changes active-view collection visibility.
+	MethodPartDesignViewsSetCollectionVisibility = "partDesignViews.setCollectionVisibility"
 )
 
 // PartDesignViewInfo describes one persisted part view. IDs are nonzero, unique
@@ -34,11 +36,14 @@ const (
 // Names are nonempty, contain no NUL, and are unique by exact spelling within the part; case differences remain
 // distinct. Camera is absent until one is captured. Body visibility is addressed
 // by sorted, distinct persistent body keys; an empty set is encoded as an empty
-// array. Origin datum visibility is not a body override.
+// array. Origin datum visibility is not a body override. HiddenCollectionIDs
+// lists sorted, distinct Browser Collection IDs hidden in this view and is
+// omitted when empty.
 // StandardOrientation identifies a standard orientation when no camera has been
 // captured; zero means no standard orientation. A captured camera takes precedence.
-// Activating a view applies its stored camera and body visibility together; an
-// unresolved reference is an error and does not change the active view.
+// Activating a view applies its stored camera, body visibility, and collection
+// visibility together; an unresolved reference is an error and does not change
+// the active view.
 // Example: `view := wire.PartDesignViewInfo{ID: 1, Name: "Primary", Primary: true, Active: true}`.
 type PartDesignViewInfo struct {
 	ID                  uint64                        `json:"id"`
@@ -53,6 +58,7 @@ type PartDesignViewInfo struct {
 	StandardOrientation types.ViewOrientationTypeEnum `json:"standardOrientation,omitempty"`
 	Camera              *types.PartDesignViewCamera   `json:"camera,omitempty"`
 	HiddenBodyKeys      []string                      `json:"hiddenBodyKeys"`
+	HiddenCollectionIDs []string                      `json:"hiddenCollectionIds,omitempty"`
 }
 
 // PartDesignViewsResult lists the views in creation order.
@@ -125,4 +131,17 @@ type SetPartDesignViewBodyVisibilityArgs struct {
 	ID       uint64   `json:"id"`
 	BodyKeys []string `json:"bodyKeys"`
 	Visible  bool     `json:"visible"`
+}
+
+// SetPartDesignViewCollectionVisibilityArgs changes Browser Collection/Layer
+// visibility in the active view. CollectionIDs are distinct, nonempty
+// collection IDs (from [MethodCollectionsList]). An empty list means all
+// current collections. Unknown or ambiguous IDs leave state unchanged. If the
+// view is locked, the current display changes transiently but the stored view
+// is not changed; otherwise the stored visibility changes with the display.
+// Example: `args := wire.SetPartDesignViewCollectionVisibilityArgs{ID: 2, CollectionIDs: []string{"c1"}, Visible: false}`.
+type SetPartDesignViewCollectionVisibilityArgs struct {
+	ID            uint64   `json:"id"`
+	CollectionIDs []string `json:"collectionIds"`
+	Visible       bool     `json:"visible"`
 }

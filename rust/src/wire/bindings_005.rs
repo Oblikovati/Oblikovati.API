@@ -4,6 +4,135 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nCaptureWindowResult is the reply of [MethodViewportCaptureWindow]: the PNG path the host will write\nand the window's pixel size. The file appears within a frame of the call (poll Path / its mtime).\n```"]
+pub struct CaptureWindowResult {
+    pub path: String => required("path");
+    pub width: i64 => required("width");
+    pub height: i64 => required("height");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCenterMarksResult is the response of [MethodDrawingAnnotationsAddCenterMarks]: the marks created.\n```"]
+pub struct CenterMarksResult {
+    pub annotations: Option<Vec<crate::wire::DrawingAnnotationInfo>> => required("annotations");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCenterlineInfo is one cosmetic centerline on the flat: its index and the line segment\n(start→end) in flat 2D coordinates (database units, cm).\n```"]
+pub struct CenterlineInfo {
+    pub index: i64 => required("index");
+    pub start: crate::types::Point2d => raw(rename = "start");
+    pub end: crate::types::Point2d => raw(rename = "end");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCenterlinesResult is the reply of addCenterline/listCenterlines/deleteCenterline: the flat's\ncosmetic centerlines.\n```"]
+pub struct CenterlinesResult {
+    pub centerlines: Option<Vec<crate::wire::CenterlineInfo>> => required("centerlines");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCircularPatternFeatureArgs is the args object for a [FeatureKindPatternCircular]\n[MethodFeaturesAdd] call: replicate SourceFeatures (tree names) in a circular array\nabout an axis. Count is the occurrence count; CountExpr is its parameter-expression\nform (\"slots\", \"poles/2\") evaluated through the document's parameter engine and, when\nset, supersedes Count — so the pattern count is parameter-driven (#189). Angle is the\nunit-bearing total sweep (\"360 deg\"). AxisPoint/AxisDir default to the origin and +Z.\n```"]
+pub struct CircularPatternFeatureArgs {
+    pub source_features: Option<Vec<String>> => required("sourceFeatures");
+    pub count: i64 => omitted("count", "crate::json::is_zero");
+    pub count_expr: String => omitted("countExpr", "crate::json::is_zero");
+    pub angle: String => omitted("angle", "crate::json::is_zero");
+    pub axis_point: Option<Vec<f64>> => omitted_finite("axisPoint", "crate::json::slice_is_empty");
+    pub axis_dir: Option<Vec<f64>> => omitted_finite("axisDir", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nClickViewportArgs is the request of [MethodViewportClick]: where to click, and with what.\n\nGive the position EITHER as viewport pixels (X, Y from the top-left of the 3D viewport) or as\nPoint, a model-space position the host projects to pixels for you. Point is usually what a\ncaller wants — it needs no knowledge of the camera — and is required when clicking a spot on a\nsketch plane, where a pixel would have to be derived from the current view.\n```"]
+pub struct ClickViewportArgs {
+    pub x: f64 => omitted_finite("x", "crate::json::is_zero");
+    pub y: f64 => omitted_finite("y", "crate::json::is_zero");
+#[doc = "```text\nPoint is a model-space position to click, projected to the viewport by the host. It takes\nprecedence over X/Y.\n```"]
+    pub point: Option<std::boxed::Box<crate::types::Point>> => omitted("point", "Option::is_none");
+#[doc = "```text\nButton is \"left\" (the default), \"right\", \"middle\", or one of the extended buttons a mouse may\ncarry: \"back\", \"forward\", \"button5\", \"button6\", \"button7\" (#1822). The extended buttons deliver\nbut carry no default binding, so a host tool or add-in reads them without any built-in effect.\n```"]
+    pub button: String => omitted("button", "crate::json::is_zero");
+#[doc = "```text\nHeld modifiers, as the selection and snapping paths read them.\n```"]
+    pub shift: bool => omitted("shift", "crate::json::is_zero");
+    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
+    pub alt: bool => omitted("alt", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nClickViewportResult is the response of [MethodViewportClick]: the pixel actually clicked (useful\nwhen Point was projected), and the command still running afterwards — empty once a command has\nfinished, which is how a caller knows a shape was created rather than another click awaited.\n```"]
+pub struct ClickViewportResult {
+    pub x: f64 => finite("x");
+    pub y: f64 => finite("y");
+    pub active_tool: String => required("activeTool");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nClientApplicationInfo is one entry of [MethodClientAppsList]: an external client\napplication (an out-of-process automation driver, e.g. an MCP client connected\nthrough the bridge) registered for the session — the ClientApplications\nequivalent, distinct from in-process add-ins.\n```"]
+pub struct ClientApplicationInfo {
+    pub id: i64 => required("id");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nClientGraphicsInfo is one row of [MethodClientGraphicsList].\n```"]
+pub struct ClientGraphicsInfo {
+    pub client_id: String => required("clientId");
+    pub lane: String => required("lane");
+    pub visible: bool => required("visible");
+    pub node_count: i64 => required("nodeCount");
+    pub primitive_count: i64 => required("primitiveCount");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nClientOperationEvent is the push event (type [EventClientOperation]) telling a\nsubtype's owner its flavored document needs servicing: Operation is \"created\",\n\"opened\", \"activated\" or \"saved\".\n```"]
+pub struct ClientOperationEvent {
+#[doc = "```text\nalways EventClientOperation\n```"]
+    pub type_: String => required("type");
+    pub document: u64 => required("document");
+    pub sub_type: String => required("subType");
+    pub operation: String => required("operation");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCloseAllDocumentsArgs is the request of [MethodDocumentsCloseAll]: close every\nopen document. Force discards unsaved changes (the usual choice to start a clean\nsession).\n```"]
+pub struct CloseAllDocumentsArgs {
+    pub force: bool => required("force");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCloseDocumentArgs is the request of [MethodDocumentsClose]: the session id of the\ndocument to close. Force discards unsaved changes instead of saving them first.\n```"]
+pub struct CloseDocumentArgs {
+    pub id: u64 => required("id");
+    pub force: bool => required("force");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCloseDocumentsResult is the response of [MethodDocumentsClose] /\n[MethodDocumentsCloseAll]: how many documents were closed and any nonfatal\nwarnings from saving them.\n```"]
+pub struct CloseDocumentsResult {
+    pub closed: i64 => required("closed");
+    pub warnings: Option<Vec<crate::wire::SaveWarning>> => omitted("warnings", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCloseModalDialogArgs is the request of [MethodDialogsCloseModal].\n```"]
+pub struct CloseModalDialogArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nCloseTaskPanelArgs is the request of [MethodTaskPanelClose] (programmatic dismissal).\n```"]
 pub struct CloseTaskPanelArgs {
     pub id: String => required("id");
@@ -30,6 +159,73 @@ generated_dto! {
 #[doc = "```text\nCloseWebDialogArgs is the request of [MethodDialogsCloseWebDialog].\n```"]
 pub struct CloseWebDialogArgs {
     pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionResult is the single-collection response of create/rename/assignBodies/setProperties.\n```"]
+pub struct CollectionResult {
+    pub collection: crate::wire::BodyCollectionInfo => required("collection");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsAssignBodiesArgs is the request of [MethodCollectionsAssignBodies].\nMode is \"replace\" (default), \"add\", or \"remove\".\n```"]
+pub struct CollectionsAssignBodiesArgs {
+    pub id: String => required("id");
+    pub body_keys: Option<Vec<String>> => required("bodyKeys");
+    pub mode: String => omitted("mode", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsCreateArgs is the request of [MethodCollectionsCreate]. Visible\ndefaults to true when nil.\n```"]
+pub struct CollectionsCreateArgs {
+    pub name: String => required("name");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+    pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
+    pub reference_lock: bool => omitted("referenceLock", "crate::json::is_zero");
+    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsDeleteArgs is the request of [MethodCollectionsDelete].\n```"]
+pub struct CollectionsDeleteArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsDeleteResult is the response of [MethodCollectionsDelete].\n```"]
+pub struct CollectionsDeleteResult {
+    pub id: String => required("id");
+    pub deleted: bool => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsListResult is the response of [MethodCollectionsList].\n```"]
+pub struct CollectionsListResult {
+    pub collections: Option<Vec<crate::wire::BodyCollectionInfo>> => omitted("collections", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsRenameArgs is the request of [MethodCollectionsRename].\n```"]
+pub struct CollectionsRenameArgs {
+    pub id: String => required("id");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsSetPropertiesArgs is the request of [MethodCollectionsSetProperties].\nOmitted pointer fields preserve their existing values.\n```"]
+pub struct CollectionsSetPropertiesArgs {
+    pub id: String => required("id");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+    pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
+    pub reference_lock: Option<std::boxed::Box<bool>> => omitted("referenceLock", "Option::is_none");
 }
 }
 
@@ -265,198 +461,5 @@ generated_dto! {
 pub struct ContactMemberArgs {
     pub set: u64 => required("set");
     pub occurrence: u64 => required("occurrence");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nContactSetInfo is one contact set: its id, name, and member occurrence ids.\n```"]
-pub struct ContactSetInfo {
-    pub id: u64 => required("id");
-    pub name: String => required("name");
-    pub members: Option<Vec<u64>> => omitted("members", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nContactSetRef names a contact set by id (the request of delete).\n```"]
-pub struct ContactSetRef {
-    pub id: u64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct ContactSetResult {
-    pub contact_set: crate::wire::ContactSetInfo => required("contactSet");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct ContactSetsResult {
-    pub contact_sets: Option<Vec<crate::wire::ContactSetInfo>> => required("contactSets");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nContactSolverEnableArgs enables or disables the contact solver.\n```"]
-pub struct ContactSolverEnableArgs {
-    pub enabled: bool => required("enabled");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nContactSolverInfo is the contact solver's state: whether it is enabled and how many sets it\ngoverns.\n```"]
-pub struct ContactSolverInfo {
-    pub enabled: bool => required("enabled");
-    pub set_count: i64 => omitted("setCount", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct ContactSolverResult {
-    pub solver: crate::wire::ContactSolverInfo => required("solver");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nContextMenuItemSpec is one injected context-menu entry: the label shown and the\ncommand it runs.\n```"]
-pub struct ContextMenuItemSpec {
-    pub label: String => required("label");
-    pub command_id: String => required("commandId");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConvertUnitsArgs is the request of [MethodUnitsConvert]: a numeric value to\nconvert From one unit name To another (both must name the same category).\n```"]
-pub struct ConvertUnitsArgs {
-    pub value: f64 => finite("value");
-    pub from: String => required("from");
-    pub to: String => required("to");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConvertUnitsResult is the converted value (response of [MethodUnitsConvert]).\n```"]
-pub struct ConvertUnitsResult {
-    pub value: f64 => finite("value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConvexityEdgesArgs is the request of [MethodBodyConvexityEdges]; Collection\nis an [oblikovati.org/api/types.EdgeCollectionKind] wire spelling.\n```"]
-pub struct ConvexityEdgesArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub collection: String => required("collection");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConvexityEdgesResult is the response of [MethodBodyConvexityEdges].\n```"]
-pub struct ConvexityEdgesResult {
-    pub edges: Option<Vec<crate::wire::TopologyRef>> => omitted("edges", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCopyComponentsArgs is the request of [MethodAssemblyCopy]: add an independent copy of\neach Source occurrence (by session id) — same component and placement, a new instance.\n```"]
-pub struct CopyComponentsArgs {
-    pub sources: Option<Vec<u64>> => required("sources");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCopyPartDesignViewArgs copies all authored settings of SourceID into a new,\ninactive view. Empty Name requests a unique generated name; an explicit name\nmust be unique. The operation does not change the active view or viewport.\nExample: `args := wire.CopyPartDesignViewArgs{SourceID: 1, Name: \"Review\"}`.\n```"]
-pub struct CopyPartDesignViewArgs {
-    pub source_id: u64 => required("sourceId");
-    pub name: String => omitted("name", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCopySketchArgs is the request of [MethodSketchCopyTo]. SourceIndex/TargetIndex are the\nsketches' indices. EntityIDs selects the source entities to copy (from sketch.entities);\nempty copies the whole sketch's contents. Position (target-plane [x, y] in cm) offsets the\ncopies; absent (nil) copies in place.\n```"]
-pub struct CopySketchArgs {
-    pub source_index: i64 => required("sourceIndex");
-    pub target_index: i64 => required("targetIndex");
-    pub entity_i_ds: Option<Vec<u64>> => omitted("entityIds", "crate::json::slice_is_empty");
-    pub position: Option<Vec<f64>> => omitted_finite("position", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCopySketchResult is the response of [MethodSketchCopyTo]: the session ids of the entities\ncreated in the target sketch, and their count. The geometric constraints and dimensions\nwhose operands lie entirely within the copied set are carried over too — remapped onto the\nclones — while relations that reference geometry outside the set are dropped\n(Oblikovati/Oblikovati#1083). A copied driving dimension mints a fresh\nparameter in the target.\n```"]
-pub struct CopySketchResult {
-    pub created: Option<Vec<u64>> => required("created");
-    pub count: i64 => required("count");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreaseFreeformEdgesArgs is the request of [MethodFreeformCreaseEdges]: set\nthe crease sharpness on the selected cage edges, each addressed by its two\ncage vertex indices. Sharpness runs 0 (smooth) to 1 (fully sharp).\n```"]
-pub struct CreaseFreeformEdgesArgs {
-    pub id: u64 => required("id");
-    pub edges: Option<Vec<[i64; 2]>> => required("edges");
-    pub sharpness: f64 => finite("sharpness");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateAppearanceArgs creates a custom appearance by copying an existing one under a\nnew name ([MethodAppearancesCreate]), mirroring [DuplicateAssetArgs]'s shape for the\nmaterials.create method.\n```"]
-pub struct CreateAppearanceArgs {
-    pub base_id: String => required("baseId");
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateBlockDefinitionArgs is the request of [MethodSketchBlockDefinitionCreate].\nName must be unique among the part's block definitions. When SourceSketchIndex\nand EntityRefs are set, the definition is created from that selection: the\nreferenced entities (with their defining points) move out of the sketch into\nthe definition and one instance replaces them in place (the interactive\n\"create block from selection\"). Without them, an empty definition is created\nto be populated by later edits.\n```"]
-pub struct CreateBlockDefinitionArgs {
-    pub name: String => required("name");
-    pub source_sketch_index: i64 => omitted("sourceSketchIndex", "crate::json::is_zero");
-    pub entity_refs: Option<Vec<u64>> => omitted("entityRefs", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateCommandArgs is the request of [MethodCommandsCreate]: an add-in registering a\nribbon button. The host creates a command with this metadata that appears in the\nribbon; clicking it runs no host logic but fires a command-ended event the add-in\nreceives via its Notify entry point and acts on. ID and DisplayName are required; the\nrest place and style the button.\n\nRibbon picks which document ribbon the button lands on (empty ⇒ the Part ribbon);\nEnvironment scopes it to a context (empty/base ⇒ always shown; sketch ⇒ the contextual\nSketch tab). Together with Tab/Category this places a button on a named panel of a named\ntab of a chosen ribbon (e.g. the Draw panel of the Sketch tab of the Part ribbon).\nKind picks the control's behavior (default a one-shot button). A PopupControl\nnames other registered commands in Items: the button opens a menu of them and\neach item runs its own command — the CommandBarPopUp equivalent (M05-F03, #247).\n```"]
-pub struct CreateCommandArgs {
-    pub id: String => required("id");
-    pub display_name: String => required("displayName");
-    pub ribbon: crate::types::RibbonKey => omitted("ribbon", "crate::json::is_zero");
-    pub tab: String => omitted("tab", "crate::json::is_zero");
-    pub category: String => omitted("category", "crate::json::is_zero");
-    pub environment: crate::types::Environment => omitted("environment", "crate::json::is_zero");
-    pub alias: String => omitted("alias", "crate::json::is_zero");
-    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
-#[doc = "```text\nThe progressive tooltip (M05-F09): title heads the hover tip; the expanded\ntext appears after a longer hover.\n```"]
-    pub tooltip_title: String => omitted("tooltipTitle", "crate::json::is_zero");
-    pub tooltip_expanded: String => omitted("tooltipExpanded", "crate::json::is_zero");
-    pub icon: String => omitted("icon", "crate::json::is_zero");
-#[doc = "```text\nIconSVG lets an add-in ship its own button glyph as inline SVG markup instead of\nreferencing a host-bundled Icon key — so an add-in is not limited to the icons the\nhost happens to embed. When set it takes precedence over Icon. The markup should\nfollow the host's glyph conventions: a square (24×24) viewBox and the theme's sentinel\npaints (the outline, a fill role, and an accent role), which the host recolours per\ntheme. Oversized markup is rejected by the host. (Oblikovati#671)\n```"]
-    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
-    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
-    pub button_style: crate::types::ButtonStyle => omitted("buttonStyle", "crate::json::is_zero");
-    pub kind: crate::types::ControlKind => omitted("kind", "crate::json::is_zero");
-    pub items: Option<Vec<String>> => omitted("items", "crate::json::slice_is_empty");
-    pub placement: crate::types::CommandPlacement => omitted("placement", "crate::json::is_zero");
-    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
-    pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateContactSetArgs creates a new contact set named Name.\n```"]
-pub struct CreateContactSetArgs {
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateDocumentArgs is the request of [MethodDocumentsCreate]: the kind\n(part|assembly|drawing|presentation) and the document name.\nSubType, when set, stamps the new document with a REGISTERED flavored subtype\n(documents.registerSubType) whose base type must match Type (M05-F15).\n```"]
-pub struct CreateDocumentArgs {
-    pub type_: String => required("type");
-    pub name: String => required("name");
-    pub sub_type: String => omitted("subType", "crate::json::is_zero");
 }
 }

@@ -23,10 +23,12 @@ func (f Features) List() (wire.ListFeatureKindsResult, error) {
 }
 
 // Add applies a feature operation. The result shape is operation-specific (see the
-// kind's schema from List), so it is returned as raw JSON for the caller to decode.
+// kind's schema from List and wire.FeatureAddResult), so it is returned as raw JSON
+// for the caller to decode. Dimensional and angular feature args accept unit-bearing
+// ScalarParameter expressions (e.g. "15 mm", "0.5 * d0", "3 deg"); raw coordinates use cm.
 //
 // mcp:tool add_feature
-// mcp:summary Create a feature on the active part. Get the kind and its args schema from list_feature_kinds.
+// mcp:summary Create a feature on the active part. Get the kind and its args schema from list_feature_kinds. Dimensional/angular args accept ScalarParameter expressions (e.g. "15 mm", "0.5 * d0"); raw point coordinates are in cm.
 // mcp:input addFeatureArg
 func (f Features) Add(args wire.AddFeatureArgs) (json.RawMessage, error) {
 	return call[json.RawMessage](f.c, wire.MethodFeaturesAdd, args)
@@ -41,13 +43,11 @@ func (f Features) Get(id uint64) (wire.FeatureDetailResult, error) {
 	return call[wire.FeatureDetailResult](f.c, wire.MethodFeaturesGet, wire.FeatureRefArgs{ID: id})
 }
 
-// Edit edits a placed feature in place and recomputes: set editable scalars and/or re-pick
-// its geometric references (a fillet's edges, an extrude's profile, a mirror's plane). E.g.
-// Edit(wire.EditFeatureArgs{ID: 7, Scalars: []wire.ScalarEdit{{Index: 0, Value: "5 mm"}}}) or
-// Edit(wire.EditFeatureArgs{ID: 7, Repick: []wire.FeatureRepick{{Slot: 0, Ref: edgeKey}}}).
+// Edit edits a placed feature in place and recomputes: set editable scalars, re-pick
+// its geometric references, and/or merge-patch its effective featureargs via Args.
 //
 // mcp:tool features_edit
-// mcp:summary Edit a placed feature in place — set scalars and/or re-pick its geometric references (edges/faces/profile/plane) — then recompute.
+// mcp:summary Edit a placed feature in place — set ScalarParameter expressions via scalars, re-pick geometry slots via repick, and/or merge-patch effective featureargs via args — then recompute.
 func (f Features) Edit(args wire.EditFeatureArgs) (wire.FeatureDetailResult, error) {
 	return call[wire.FeatureDetailResult](f.c, wire.MethodFeaturesEdit, args)
 }
@@ -84,4 +84,14 @@ func (f Features) SetSuppressed(id uint64, suppressed bool) (wire.FeatureDetailR
 func (f Features) Reorder(id uint64, newIndex int) (wire.FeatureDetailResult, error) {
 	args := wire.ReorderFeatureArgs{ID: id, NewIndex: newIndex}
 	return call[wire.FeatureDetailResult](f.c, wire.MethodFeaturesReorder, args)
+}
+
+// Dependencies returns the typed upstream dependencies (feature, sketch, parameter,
+// and work-plane IDs) and downstream dependents (feature and sketch IDs) of a placed
+// feature.
+//
+// mcp:tool features_dependencies
+// mcp:summary Returns upstream dependencies (featureIds, sketchIds, parameterIds, workPlaneIds) and downstream dependents (dependentFeatureIds, dependentSketchIds) for a feature id.
+func (f Features) Dependencies(args wire.FeatureDependenciesArgs) (wire.FeatureDependenciesResult, error) {
+	return call[wire.FeatureDependenciesResult](f.c, wire.MethodFeaturesDependencies, args)
 }

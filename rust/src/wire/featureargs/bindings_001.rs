@@ -4,6 +4,192 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nExtrude turns a closed sketch profile into a prism (KindExtrude).\n```"]
+pub struct Extrude {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub profile_index: i64 => required("profileIndex");
+#[doc = "```text\ne.g. \"50 mm\", \"5 cm\"\n```"]
+    pub distance: String => required("distance");
+#[doc = "```text\njoin|cut|intersect|new (default new)\n```"]
+    pub operation: String => required("operation");
+#[doc = "```text\ndistance|through-all|to-next|to-face|from-to|distance-from-face (default distance)\n```"]
+    pub extent: String => omitted("extent", "crate::json::is_zero");
+#[doc = "```text\npositive|negative|symmetric (default positive)\n```"]
+    pub direction: String => omitted("direction", "crate::json::is_zero");
+#[doc = "```text\nasymmetric two-direction depth\n```"]
+    pub second_distance: String => omitted("secondDistance", "crate::json::is_zero");
+#[doc = "```text\ndraft angle, e.g. \"3 deg\"\n```"]
+    pub taper: String => omitted("taper", "crate::json::is_zero");
+#[doc = "```text\nto-face / from-to end / distance-from-face target: a planar face key, \"plane/N\", or \"origin/plane/xy\"\n```"]
+    pub to_face: String => omitted("toFace", "crate::json::is_zero");
+#[doc = "```text\nToFaceGeom names the to-face termination target by GEOMETRY (a planar face's centroid +\nnormal) instead of a ToFace key/plane-ref, so an external author (e.g. an exporter) can\nterminate an extrude at a body face it did not mint a key for — the extent counterpart of\n[Hole.PlacementFaceGeom]. The host finds the matching planar face on the current body and\nfreezes its plane as the extent's stop plane. When set it wins over ToFace. See [GeomFaceSel].\n```"]
+    pub to_face_geom: Option<std::boxed::Box<crate::wire::featureargs::GeomFaceSel>> => omitted("toFaceGeom", "Option::is_none");
+#[doc = "```text\nFromFace is the START target of a from-to extent (extent \"from-to\"): a planar face key,\n\"plane/N\", or \"origin/plane/xy\". The prism is bounded below by FromFace and above by ToFace,\nwith the sketch plane supplying only the profile. Unused by the other extents.\n```"]
+    pub from_face: String => omitted("fromFace", "crate::json::is_zero");
+#[doc = "```text\nFromFaceGeom names the from-to START target by GEOMETRY (a planar face's centroid + normal)\ninstead of a FromFace key/plane-ref — the from-to counterpart of [Extrude.ToFaceGeom]. When\nset it wins over FromFace.\n```"]
+    pub from_face_geom: Option<std::boxed::Box<crate::wire::featureargs::GeomFaceSel>> => omitted("fromFaceGeom", "Option::is_none");
+#[doc = "```text\nProfileSeeds selects the extruded region(s) by an interior seed point (sketch 2-D, cm),\none point per region, instead of ProfileIndex. An external author (e.g. an exporter) cannot\npredict the host's DCEL region ordering, so it names regions by containment: the host resolves\neach seed to the region that contains it, ON THE SOLVED SKETCH, every recompute. When present\nit wins over ProfileIndex. This is the extrude counterpart of the geometric selectors.\n```"]
+    pub profile_seeds: Option<Vec<Option<Vec<f64>>>> => omitted_finite("profileSeeds", "crate::json::slice_is_empty");
+}
+}
+impl crate::wire::featureargs::Arg for Extrude {
+    fn kind(&self) -> String {
+        "extrude".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nFaceOffset offsets picked faces by a distance (KindFaceOffset). Approximation is accepted for\n#331 parity; the kernel computes the exact offset.\n```"]
+pub struct FaceOffset {
+    pub face_refs: Option<Vec<String>> => required("faceRefs");
+    pub distance: String => omitted("distance", "crate::json::is_zero");
+    pub approximation: String => omitted("approximation", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for FaceOffset {
+    fn kind(&self) -> String {
+        "faceOffset".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nFacePair is one manual mid-surface face pairing by reference key (#1885).\n```"]
+pub struct FacePair {
+    pub a: String => required("a");
+    pub b: String => required("b");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFairSurface smooths curvature wrinkles out of a target surface face, holding its boundary\ncontinuity (KindFairSurface). TargetFaceKey (with optional TargetFeatureID) addresses the\nsurface face by persistent reference key; SmoothingFactor and EdgeInfluence accept\nScalarParameter expressions (superseding raw Strength when set); LockBoundary pins boundary\nCVs; SmoothU and SmoothV toggle per-direction smoothing (default true when nil).\n```"]
+pub struct FairSurface {
+    pub target_feature_id: u64 => omitted("targetFeatureId", "crate::json::is_zero");
+    pub target_face_key: String => omitted("targetFaceKey", "crate::json::is_zero");
+    pub continuity: String => omitted("continuity", "crate::json::is_zero");
+    pub strength: f64 => omitted_finite("strength", "crate::json::is_zero");
+    pub smoothing_factor: String => omitted("smoothingFactor", "crate::json::is_zero");
+    pub iterations: i64 => omitted("iterations", "crate::json::is_zero");
+    pub lock_boundary: bool => omitted("lockBoundary", "crate::json::is_zero");
+    pub smooth_u: Option<std::boxed::Box<bool>> => omitted("smoothU", "Option::is_none");
+    pub smooth_v: Option<std::boxed::Box<bool>> => omitted("smoothV", "Option::is_none");
+    pub edge_influence: String => omitted("edgeInfluence", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for FairSurface {
+    fn kind(&self) -> String {
+        "fairSurface".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nFillSurface closes an N-sided opening bounded by the last N surface bodies with a single NURBS\n(KindFillSurface). Sides omitted/0 or 4 = four-sided; 3, 5, 6… = N-sided (#1300).\n```"]
+pub struct FillSurface {
+    pub continuity: String => omitted("continuity", "crate::json::is_zero");
+    pub sides: i64 => omitted("sides", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for FillSurface {
+    fn kind(&self) -> String {
+        "fillSurface".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nFillet rounds picked edges of a body (KindFillet). EdgeSets is the edge-set form (#323), taking\nprecedence over the flat EdgeRefs+Radius pair; FaceRefsA/B is the face-fillet form (#694).\n```"]
+pub struct Fillet {
+    pub edge_refs: Option<Vec<String>> => required("edgeRefs");
+    pub radius: String => omitted("radius", "crate::json::is_zero");
+    pub edge_sets: Option<Vec<crate::wire::featureargs::FilletEdgeSet>> => omitted("edgeSets", "crate::json::slice_is_empty");
+    pub face_refs_a: Option<Vec<String>> => omitted("faceRefsA", "crate::json::slice_is_empty");
+    pub face_refs_b: Option<Vec<String>> => omitted("faceRefsB", "crate::json::slice_is_empty");
+#[doc = "```text\nshared-corner treatment (default miter)\n```"]
+    pub corner_type: String => omitted("cornerType", "crate::json::is_zero");
+#[doc = "```text\nblend cross-section (default arc; #1284)\n```"]
+    pub cross_section: String => omitted("crossSection", "crate::json::is_zero");
+#[doc = "```text\nconic fullness (0<ρ<1, 0.5=parabola)\n```"]
+    pub rho: f64 => omitted_finite("rho", "crate::json::is_zero");
+#[doc = "```text\nconcave-edge handling (default outward)\n```"]
+    pub concave_strategy: String => omitted("concaveStrategy", "crate::json::is_zero");
+#[doc = "```text\nEdgesGeom selects the rounded edges by GEOMETRY (midpoint + direction) instead of EdgeRefs\nkeys, so the binding survives recompute — the way an external author references edges it did\nnot mint keys for. When set it supplies the edges; EdgeRefs becomes optional. See [GeomEdgeSel].\n```"]
+    pub edges_geom: Option<Vec<crate::wire::featureargs::GeomEdgeSel>> => omitted("edgesGeom", "crate::json::slice_is_empty");
+#[doc = "```text\nWidth drives a FACE fillet by the chord it spans instead of by the rolling ball's radius —\nthe reference CAD API's chordal alternative on FaceFilletDefinition, and what gets measured on the part\n(#1887). Unit-bearing, e.g. \"4 mm\". When set it wins over Radius; the host resolves it against\nthe angle the two face sets meet at, so they must share an edge and be planar.\n```"]
+    pub width: String => omitted("width", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for Fillet {
+    fn kind(&self) -> String {
+        "fillet".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nFilletEdgeSet is one fillet edge set: constant (Radius) or variable (StartRadius+EndRadius over\nexactly one edge, plus optional intermediate RadiusPoints, #695).\n```"]
+pub struct FilletEdgeSet {
+    pub edge_refs: Option<Vec<String>> => required("edgeRefs");
+    pub radius: String => omitted("radius", "crate::json::is_zero");
+    pub start_radius: String => omitted("startRadius", "crate::json::is_zero");
+    pub end_radius: String => omitted("endRadius", "crate::json::is_zero");
+    pub radius_points: Option<Vec<crate::wire::featureargs::FilletRadiusPoint>> => omitted("radiusPoints", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFilletRadiusPoint is one intermediate radius stop on a variable fillet edge (#695).\n```"]
+pub struct FilletRadiusPoint {
+    pub t: f64 => finite("t");
+    pub radius: String => required("radius");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFitSurface fits a clean Class-A NURBS surface to a named point cloud's cropped region\n(KindFitSurface).\n```"]
+pub struct FitSurface {
+    pub cloud: String => required("cloud");
+    pub degree: i64 => omitted("degree", "crate::json::is_zero");
+    pub nu: i64 => omitted("nu", "crate::json::is_zero");
+    pub nv: i64 => omitted("nv", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for FitSurface {
+    fn kind(&self) -> String {
+        "fitSurface".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nFlangeEdgeSet is one edge group of a multi-edge flange (#2071): the edges to flange, and the width\nextent that bounds their walls (absent ⇒ each wall spans its whole edge).\n```"]
+pub struct FlangeEdgeSet {
+    pub edges: Option<Vec<String>> => required("edges");
+    pub width: Option<std::boxed::Box<crate::wire::featureargs::FlangeWidthExtent>> => omitted("width", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlangeWidthExtent bounds a flange's wall to part of its edge — a bracket tab on a long edge, or\na wall that stops short of the corners so the neighbouring flanges have somewhere to go (#1958).\nType picks which distances apply:\n\n  - \"edge\" (default) spans the whole edge and takes none;\n  - \"centered\" takes Width;\n  - \"offsets\" takes Offset (from the edge's start) and Offset2 (from its end);\n  - \"offsetWidth\" takes Offset and Width.\n\nthe reference CAD API's fifth extent, bounded by two referenced entities rather than by distances, is not\noffered: it needs vertex/plane reference binding the host does not have yet.\n```"]
+pub struct FlangeWidthExtent {
+    pub type_: String => omitted("type", "crate::json::is_zero");
+    pub width: String => omitted("width", "crate::json::is_zero");
+    pub offset: String => omitted("offset", "crate::json::is_zero");
+    pub offset2: String => omitted("offset2", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFreeformBox creates a freeform (T-spline) box primitive (KindFreeformBox).\n```"]
+pub struct FreeformBox {
+    pub size_x: String => omitted("sizeX", "crate::json::is_zero");
+    pub size_y: String => omitted("sizeY", "crate::json::is_zero");
+    pub size_z: String => omitted("sizeZ", "crate::json::is_zero");
+    pub level: i64 => omitted("level", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for FreeformBox {
+    fn kind(&self) -> String {
+        "freeformBox".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nFreeformPlane creates a freeform (T-spline) plane primitive (KindFreeformPlane).\n```"]
 pub struct FreeformPlane {
     pub size_x: String => omitted("sizeX", "crate::json::is_zero");
@@ -93,7 +279,7 @@ pub struct Hole {
 #[doc = "```text\nCenterExpr is the parameter-expression form of Center: each entry is the expression for\none coordinate (x, y, z), overriding the literal Center when present.\n```"]
     pub center_expr: Option<Vec<String>> => omitted("centerExpr", "crate::json::slice_is_empty");
 #[doc = "```text\nPlacementFaceGeom selects the placement face by GEOMETRY (centroid + normal) instead of a\nFaceRef key, so the binding survives the hole's own recompute — the way an external author\n(exporter) must reference a face it did not mint a key for. When set it supplies the face;\nFaceRef becomes optional. See [GeomFaceSel].\n```"]
-    pub placement_face_geom: Option<Box<crate::wire::featureargs::GeomFaceSel>> => omitted("placementFaceGeom", "Option::is_none");
+    pub placement_face_geom: Option<std::boxed::Box<crate::wire::featureargs::GeomFaceSel>> => omitted("placementFaceGeom", "Option::is_none");
 #[doc = "```text\nDrillPoint sets a blind drilled/tapped hole's bottom (the reference CAD API's HoleDrillPointTypeEnum):\n\"flat\" (default) bottoms in a flat disc; \"angled\" bottoms in a cone of included angle\nTipAngle. Ignored for a through-all hole. #1863.\n```"]
     pub drill_point: String => omitted("drillPoint", "crate::json::is_zero");
 #[doc = "```text\nTipAngle is the included angle of an \"angled\" drill point (unit-bearing, e.g. \"118 deg\");\ndefaults to 118 deg (the standard twist-drill point) when DrillPoint is \"angled\" and it is\nomitted. #1863.\n```"]
@@ -105,7 +291,7 @@ pub struct Hole {
 #[doc = "```text\nLeftHanded reverses the tap's thread sense; the default is the ordinary right-hand thread.\n```"]
     pub left_handed: bool => omitted("leftHanded", "crate::json::is_zero");
 #[doc = "```text\nClearance sizes the bore from a fastener table instead of Diameter (#1862), so the FASTENER\nstays the authored thing and the hole follows when it changes.\n```"]
-    pub clearance: Option<Box<crate::wire::featureargs::HoleClearance>> => omitted("clearance", "Option::is_none");
+    pub clearance: Option<std::boxed::Box<crate::wire::featureargs::HoleClearance>> => omitted("clearance", "Option::is_none");
 #[doc = "```text\nPlacement is the rule LOCATING the bores, the reference CAD API's HolePlacementTypeEnum (#1861): \"sketch\"\n(one bore per centre point of PlacementSketchIndex), \"linear\" (offsets from two edges),\n\"concentric\" (on a circular edge's axis) or \"point\" (a work point along a work axis). Absent\n⇒ the single bore on FaceRef at Center, which is the face placement.\n```"]
     pub placement: String => omitted("placement", "crate::json::is_zero");
     pub placement_sketch_index: i64 => omitted("placementSketchIndex", "crate::json::is_zero");
@@ -125,9 +311,9 @@ pub struct Hole {
     pub termination: String => omitted("termination", "crate::json::is_zero");
 #[doc = "```text\nToFace/FromFace and their geometric selectors name the terminators, exactly as an extrude's\nextent does. See [Extrude.ToFace].\n```"]
     pub to_face: String => omitted("toFace", "crate::json::is_zero");
-    pub to_face_geom: Option<Box<crate::wire::featureargs::GeomFaceSel>> => omitted("toFaceGeom", "Option::is_none");
+    pub to_face_geom: Option<std::boxed::Box<crate::wire::featureargs::GeomFaceSel>> => omitted("toFaceGeom", "Option::is_none");
     pub from_face: String => omitted("fromFace", "crate::json::is_zero");
-    pub from_face_geom: Option<Box<crate::wire::featureargs::GeomFaceSel>> => omitted("fromFaceGeom", "Option::is_none");
+    pub from_face_geom: Option<std::boxed::Box<crate::wire::featureargs::GeomFaceSel>> => omitted("fromFaceGeom", "Option::is_none");
 }
 }
 impl crate::wire::featureargs::Arg for Hole {
@@ -160,7 +346,11 @@ impl crate::wire::featureargs::Arg for Hull {
     }
 }
 
+pub const KIND_ALIGN_SURFACE: &str = "alignSurface";
+
 pub const KIND_BEND_PART: &str = "bendPart";
+
+pub const KIND_BLEND_CURVE: &str = "blendCurve";
 
 pub const KIND_BOSS: &str = "boss";
 
@@ -174,13 +364,23 @@ pub const KIND_COIL: &str = "coil";
 
 pub const KIND_COMBINE: &str = "combine";
 
+pub const KIND_CONVERT_TO_BASE_FEATURE: &str = "convertToBaseFeature";
+
 pub const KIND_CORE_CAVITY: &str = "coreCavity";
+
+pub const KIND_CV_CURVE: &str = "cvCurve";
+
+pub const KIND_CV_SCULPT: &str = "cvSculpt";
+
+pub const KIND_DEFORM: &str = "deform";
 
 pub const KIND_DELETE_FACE: &str = "deleteFace";
 
 pub const KIND_DIRECT_EDIT: &str = "directEdit";
 
 pub const KIND_DRAFT: &str = "draft";
+
+pub const KIND_EDIT_POINT_CURVE: &str = "editPointCurve";
 
 pub const KIND_EMBOSS: &str = "emboss";
 
@@ -230,11 +430,15 @@ pub const KIND_MOVE_FACE: &str = "moveFace";
 
 pub const KIND_NETWORK_SURFACE: &str = "networkSurface";
 
+pub const KIND_NON_PARAMETRIC_BASE_FEATURE: &str = "nonParametricBaseFeature";
+
 pub const KIND_PATTERN_CIRCULAR: &str = "patternCircular";
 
 pub const KIND_PATTERN_RECTANGULAR: &str = "patternRectangular";
 
 pub const KIND_PATTERN_SKETCH_DRIVEN: &str = "patternSketchDriven";
+
+pub const KIND_REBUILD_SURFACE: &str = "rebuildSurface";
 
 pub const KIND_REPLACE_FACE: &str = "replaceFace";
 
@@ -259,200 +463,3 @@ pub const KIND_SHEET_METAL_CONTOUR_ROLL: &str = "sheetMetalContourRoll";
 pub const KIND_SHEET_METAL_CORNER: &str = "sheetMetalCorner";
 
 pub const KIND_SHEET_METAL_CORNER_SEAM: &str = "sheetMetalCornerSeam";
-
-pub const KIND_SHEET_METAL_COSMETIC_BEND: &str = "sheetMetalCosmeticBend";
-
-pub const KIND_SHEET_METAL_CUT: &str = "sheetMetalCut";
-
-pub const KIND_SHEET_METAL_FACE: &str = "sheetMetalFace";
-
-pub const KIND_SHEET_METAL_FLANGE: &str = "sheetMetalFlange";
-
-pub const KIND_SHEET_METAL_FOLD: &str = "sheetMetalFold";
-
-pub const KIND_SHEET_METAL_HEM: &str = "sheetMetalHem";
-
-pub const KIND_SHEET_METAL_LIP: &str = "sheetMetalLip";
-
-pub const KIND_SHEET_METAL_LOFTED_FLANGE: &str = "sheetMetalLoftedFlange";
-
-pub const KIND_SHEET_METAL_PUNCH: &str = "sheetMetalPunch";
-
-pub const KIND_SHEET_METAL_REFOLD: &str = "sheetMetalRefold";
-
-pub const KIND_SHEET_METAL_RIP: &str = "sheetMetalRip";
-
-pub const KIND_SHEET_METAL_UNFOLD: &str = "sheetMetalUnfold";
-
-pub const KIND_SHELL: &str = "shell";
-
-pub const KIND_SIMPLIFY: &str = "simplify";
-
-pub const KIND_SNAP_FIT: &str = "snapFit";
-
-pub const KIND_SPLIT: &str = "split";
-
-pub const KIND_SPLIT_SOLID: &str = "splitSolid";
-
-pub const KIND_STITCH: &str = "stitch";
-
-pub const KIND_SURFACE_OFFSET: &str = "surfaceOffset";
-
-pub const KIND_SWEEP: &str = "sweep";
-
-pub const KIND_THICKEN: &str = "thicken";
-
-pub const KIND_THREAD: &str = "thread";
-
-pub const KIND_TRIM: &str = "trim";
-
-pub const KIND_UNWRAP: &str = "unwrap";
-
-generated_dto! {
-#[doc = "```text\nLip runs a raised lip (or recessed groove, Groove=true) bead along picked edges (KindLip).\n```"]
-pub struct Lip {
-    pub edge_refs: Option<Vec<String>> => required("edgeRefs");
-    pub width: String => required("width");
-    pub height: String => required("height");
-    pub groove: bool => omitted("groove", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for Lip {
-    fn kind(&self) -> String {
-        "lip".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nLoft blends two or more cross-sections into a solid, optionally guided by rails, a centerline,\nmap curves, an area graph, and end conditions (KindLoft).\n```"]
-pub struct Loft {
-    pub sections: Option<Vec<crate::wire::featureargs::LoftSection>> => required("sections");
-    pub closed: bool => omitted("closed", "crate::json::is_zero");
-    pub operation: String => omitted("operation", "crate::json::is_zero");
-    pub first: Option<Box<crate::wire::featureargs::LoftEnd>> => omitted("first", "Option::is_none");
-    pub last: Option<Box<crate::wire::featureargs::LoftEnd>> => omitted("last", "Option::is_none");
-    pub rails: Option<Vec<crate::wire::featureargs::LoftRail>> => omitted("rails", "crate::json::slice_is_empty");
-    pub centerline: Option<Box<crate::wire::featureargs::LoftRail>> => omitted("centerline", "Option::is_none");
-    pub area_graph: Option<Vec<crate::wire::featureargs::LoftAreaStop>> => omitted("areaGraph", "crate::json::slice_is_empty");
-    pub map_curves: Option<Vec<crate::wire::featureargs::LoftRail>> => omitted("mapCurves", "crate::json::slice_is_empty");
-}
-}
-impl crate::wire::featureargs::Arg for Loft {
-    fn kind(&self) -> String {
-        "loft".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nLoftAreaStop is one area-graph control point: at fraction t (0..1 along the loft) the\ncross-section area is scaled by Scale.\n```"]
-pub struct LoftAreaStop {
-    pub t: f64 => finite("t");
-    pub scale: f64 => finite("scale");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLoftEnd is a loft end-section condition: how the surface leaves the first (or arrives at the\nlast) section. \"angle\"/\"direction\" tilt the takeoff by Angle, weighted by Impact.\n```"]
-pub struct LoftEnd {
-    pub condition: String => omitted("condition", "crate::json::is_zero");
-    pub angle: String => omitted("angle", "crate::json::is_zero");
-    pub impact: f64 => omitted_finite("impact", "crate::json::is_zero");
-    pub reversed: bool => omitted("reversed", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLoftRail identifies a loft guide polyline (rail, centerline, or map curve): either an open path\nin a sketch, or an explicit model-space [x,y,z] point list (Points overrides the path).\n```"]
-pub struct LoftRail {
-    pub path_sketch_index: i64 => required("pathSketchIndex");
-    pub path_index: i64 => required("pathIndex");
-    pub points: Option<Vec<Option<Vec<f64>>>> => omitted_finite("points", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLoftSection is one cross-section the loft blends through: a sketch profile, an apex point\n([x,y] on the sketch plane), or a body-face section (FaceRef).\n```"]
-pub struct LoftSection {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub profile_index: i64 => required("profileIndex");
-#[doc = "```text\n[x,y] on the sketch plane → an apex (point) section\n```"]
-    pub point: Option<Vec<f64>> => omitted_finite("point", "crate::json::slice_is_empty");
-#[doc = "```text\na body-face reference key → a face section (Tangent/Smooth)\n```"]
-    pub face_ref: String => omitted("faceRef", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMesh places an ASCII STL as mesh reference geometry (KindMesh).\n```"]
-pub struct Mesh {
-    pub path: String => required("path");
-    pub solid: bool => required("solid");
-}
-}
-impl crate::wire::featureargs::Arg for Mesh {
-    fn kind(&self) -> String {
-        "mesh".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nMidSurface builds mid-surfaces between thin-wall face pairs (KindMidSurface). Auto-pairing takes\npairs whose separation is within [MinThickness, MaxThickness] on the selected BodyIndices\n(default the last body); FacePairs instead pairs the named faces explicitly (ribs/bosses where\nauto-pairing fails). Each pair's min/max thickness range is reported on the result (#1885).\n```"]
-pub struct MidSurface {
-    pub max_thickness: String => omitted("maxThickness", "crate::json::is_zero");
-    pub min_thickness: String => omitted("minThickness", "crate::json::is_zero");
-    pub body_indices: Option<Vec<i64>> => omitted("bodyIndices", "crate::json::slice_is_empty");
-    pub face_pairs: Option<Vec<crate::wire::featureargs::FacePair>> => omitted("facePairs", "crate::json::slice_is_empty");
-}
-}
-impl crate::wire::featureargs::Arg for MidSurface {
-    fn kind(&self) -> String {
-        "midSurface".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nMirror mirrors features or whole solid bodies across a plane (KindMirror).\n```"]
-pub struct Mirror {
-    pub source_features: Option<Vec<String>> => required("sourceFeatures");
-    pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
-    pub normal: Option<Vec<f64>> => omitted_finite("normal", "crate::json::slice_is_empty");
-#[doc = "```text\nMode picks what is reflected: \"features\" (default) re-applies the source features'\nown tools on the far side of the plane; \"body\" reflects the whole running solid,\nwhich is how a symmetric part is usually built (#1890). The reference CAD API spells the same\nchoice MirrorFeature.MirrorOfBody.\n```"]
-    pub mode: String => omitted("mode", "crate::json::is_zero");
-#[doc = "```text\nRemoveOriginal keeps only the reflected half, discarding the source — how a handed\nvariant is made. Body mode only, matching the reference CAD API, where RemoveOriginal \"only\napplies if MirrorOfBody is True\".\n```"]
-    pub remove_original: bool => omitted("removeOriginal", "crate::json::is_zero");
-#[doc = "```text\nOperation is how the reflection joins the model: \"newBody\" (default) leaves it a\nseparate solid, \"join\" unions it with the original into one. Body mode only, again\nmatching the reference CAD API's restriction to kNewBodyOperation / kJoinOperation.\n```"]
-    pub operation: String => omitted("operation", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for Mirror {
-    fn kind(&self) -> String {
-        "mirror".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nModelTolerance annotates model geometry with GD&T frames and datums, changing no geometry\n(KindModelTolerance).\n```"]
-pub struct ModelTolerance {
-    pub frames: Option<Vec<crate::wire::featureargs::ToleranceFrame>> => required("frames");
-    pub datums: Option<Vec<crate::wire::featureargs::DatumLabel>> => required("datums");
-}
-}
-impl crate::wire::featureargs::Arg for ModelTolerance {
-    fn kind(&self) -> String {
-        "modelTolerance".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nMoveBody moves a solid body by a translation or an ordered list of parametric operations\n(KindMoveBody). Operations, when given, supersedes Translation.\n```"]
-pub struct MoveBody {
-    pub body_index: i64 => required("bodyIndex");
-    pub translation: Option<Vec<f64>> => omitted_finite("translation", "crate::json::slice_is_empty");
-    pub operations: Option<Vec<crate::wire::featureargs::MoveBodyOp>> => omitted("operations", "crate::json::slice_is_empty");
-}
-}
-impl crate::wire::featureargs::Arg for MoveBody {
-    fn kind(&self) -> String {
-        "moveBody".into()
-    }
-}

@@ -3,6 +3,49 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+generated_dto! {
+#[doc = "```text\nSketchFormatModes is the Format panel's armed creation state: what newly drawn geometry becomes\n(Oblikovati/Oblikovati#2015).\n\nEach mode is what the matching panel button arms when it is pressed with nothing selected. With\ngeometry selected the same button converts the selection instead, which is an action rather\nthan a setting and so is not represented here.\n```"]
+pub struct SketchFormatModes {
+#[doc = "```text\nConstruction makes new geometry construction geometry, excluded from profiles.\n```"]
+    pub construction: bool => required("construction");
+#[doc = "```text\nCenterline makes new lines centerlines — an axis for revolve, mirror and symmetry.\n```"]
+    pub centerline: bool => required("centerline");
+#[doc = "```text\nCenterPoint makes the point tool place hole-centre markers rather than plain points.\n```"]
+    pub center_point: bool => required("centerPoint");
+#[doc = "```text\nDrivenDimension makes new dimensions driven by the geometry rather than driving it.\n```"]
+    pub driven_dimension: bool => required("drivenDimension");
+#[doc = "```text\nSuppressFormatOverrides draws the sketch with DEFAULT attributes, hiding per-entity\nformatting. It is the Show Format button, whose behaviour is the inverse of its label:\non shows the default format, off shows the user's.\n```"]
+    pub suppress_format_overrides: bool => required("suppressFormatOverrides");
+}
+}
+
+pub const SKETCH_INFER_COINCIDENT: crate::types::SketchInferenceTypes =
+    crate::types::SketchInferenceTypes(256);
+
+pub const SKETCH_INFER_HORIZONTAL: crate::types::SketchInferenceTypes =
+    crate::types::SketchInferenceTypes(1);
+
+pub const SKETCH_INFER_INTERSECTION: crate::types::SketchInferenceTypes =
+    crate::types::SketchInferenceTypes(16);
+
+pub const SKETCH_INFER_MIDPOINT: crate::types::SketchInferenceTypes =
+    crate::types::SketchInferenceTypes(32);
+
+pub const SKETCH_INFER_ON_CURVE: crate::types::SketchInferenceTypes =
+    crate::types::SketchInferenceTypes(64);
+
+pub const SKETCH_INFER_PARALLEL: crate::types::SketchInferenceTypes =
+    crate::types::SketchInferenceTypes(4);
+
+pub const SKETCH_INFER_PERPENDICULAR: crate::types::SketchInferenceTypes =
+    crate::types::SketchInferenceTypes(8);
+
+pub const SKETCH_INFER_TANGENT: crate::types::SketchInferenceTypes =
+    crate::types::SketchInferenceTypes(128);
+
+pub const SKETCH_INFER_VERTICAL: crate::types::SketchInferenceTypes =
+    crate::types::SketchInferenceTypes(2);
+
 pub const SKETCH_INFERENCE_AT_INTERSECTION: crate::types::SketchPointInferenceKind =
     crate::types::SketchPointInferenceKind(22273);
 
@@ -177,7 +220,7 @@ pub struct SketchTextField {
 #[doc = "```text\nCurrent name from the document parameter API.\n```"]
     pub parameter: String => omitted("parameter", "crate::json::is_zero");
 #[doc = "```text\nModel parameters default to three decimal places.\n```"]
-    pub precision: Option<Box<u8>> => omitted("precision", "Option::is_none");
+    pub precision: Option<std::boxed::Box<u8>> => omitted("precision", "Option::is_none");
 }
 }
 
@@ -221,9 +264,9 @@ pub struct SketchTextRun {
     pub strike_through: bool => omitted("strikeThrough", "crate::json::is_zero");
     pub underline: bool => omitted("underline", "crate::json::is_zero");
 #[doc = "```text\npositive percent; 100 leaves the width unchanged\n```"]
-    pub width_percent: Option<Box<f64>> => omitted_finite("widthPercent", "Option::is_none");
+    pub width_percent: Option<std::boxed::Box<f64>> => omitted_finite("widthPercent", "Option::is_none");
 #[doc = "```text\nexplicit override with opacity in [0,1]\n```"]
-    pub color: Option<Box<crate::types::Color>> => omitted("color", "Option::is_none");
+    pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
 }
 }
 
@@ -242,7 +285,7 @@ pub struct SketchTextStyle {
     pub h_align: crate::types::TextHorizontalAlign => omitted("hAlign", "crate::json::is_zero");
     pub v_align: crate::types::TextVerticalAlign => omitted("vAlign", "crate::json::is_zero");
     pub formatting_runs: Option<Vec<crate::types::SketchTextRun>> => omitted("formattingRuns", "crate::json::slice_is_empty");
-    pub line_spacing: Option<Box<crate::types::SketchTextLineSpacing>> => omitted("lineSpacing", "Option::is_none");
+    pub line_spacing: Option<std::boxed::Box<crate::types::SketchTextLineSpacing>> => omitted("lineSpacing", "Option::is_none");
     pub stacked_fractions: Option<Vec<crate::types::SketchTextFraction>> => omitted("stackedFractions", "crate::json::slice_is_empty");
     pub linked_fields: Option<Vec<crate::types::SketchTextField>> => omitted("linkedFields", "crate::json::slice_is_empty");
 }
@@ -419,46 +462,3 @@ generated_scalar! { integer,
 #[doc = "```text\nSweepDefinitionType discriminates the sweep definition union.\n```"]
 pub struct SweepDefinitionType(pub i32);
 }
-
-generated_scalar! { integer,
-#[doc = "```text\nSweepProfileOrientation controls how the profile rides the path.\n```"]
-pub struct SweepProfileOrientation(pub i32);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nSweepProfileScaling controls how a guide rail scales the profile.\n```"]
-pub struct SweepProfileScaling(pub i32);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nSweepType is the placed feature's sweep kind (the SweepFeature property\nmirroring its definition type).\n```"]
-pub struct SweepType(pub i32);
-}
-
-pub const SYMMETRIC_DIMENSION: crate::types::DrawingDimensionType =
-    crate::types::DrawingDimensionType(9);
-
-pub const SYMMETRIC_TOLERANCE: crate::types::DimensionToleranceType =
-    crate::types::DimensionToleranceType(1);
-
-pub const TABLE_PARAM: crate::types::ParameterKind = crate::types::ParameterKind(5);
-
-pub const TANGENT_DRAWING_EDGE: crate::types::DrawingEdgeType = crate::types::DrawingEdgeType(1);
-
-pub const TANGENT_FLAT_PATTERN_EDGE: crate::types::FlatPatternEdgeType =
-    crate::types::FlatPatternEdgeType(2);
-
-pub const TANGENTIALLY_CONNECTED_EDGES: crate::types::EdgeCollectionKind =
-    crate::types::EdgeCollectionKind(27649);
-
-pub const TECHNICAL_ILLUSTRATION_RENDERING: crate::types::DisplayModeEnum =
-    crate::types::DisplayModeEnum(8716);
-
-pub const TEXT_ALIGN_BASELINE: crate::types::TextVerticalAlign =
-    crate::types::TextVerticalAlign(std::borrow::Cow::Borrowed("baseline"));
-
-pub const TEXT_ALIGN_CENTER: crate::types::TextHorizontalAlign =
-    crate::types::TextHorizontalAlign(std::borrow::Cow::Borrowed("center"));
-
-pub const TEXT_ALIGN_LEFT: crate::types::TextHorizontalAlign =
-    crate::types::TextHorizontalAlign(std::borrow::Cow::Borrowed("left"));

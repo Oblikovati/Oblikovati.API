@@ -429,8 +429,8 @@ pub struct AddSketch3DEntityArgs {
     pub coordinate_system: String => omitted("coordinateSystem", "crate::json::is_zero");
 #[doc = "```text\nVariable-shape helix fields (kind \"helical\" — M06-F09, #624): a row\ntable varying pitch/diameter per station replaces the constant shape;\nStart/End set the end transition conditions (nil ⇒ natural ends).\n```"]
     pub rows: Option<Vec<crate::wire::HelixShapeRow>> => omitted("rows", "crate::json::slice_is_empty");
-    pub start: Option<Box<crate::wire::HelixEndCondition>> => omitted("start", "Option::is_none");
-    pub end: Option<Box<crate::wire::HelixEndCondition>> => omitted("end", "Option::is_none");
+    pub start: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("start", "Option::is_none");
+    pub end: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("end", "Option::is_none");
 }
 }
 

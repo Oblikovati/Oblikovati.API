@@ -3,6 +3,46 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+generated_scalar! { integer,
+#[doc = "```text\nDockMergeMode specifies how a dockable window joins an occupied dock slot.\n```"]
+pub struct DockMergeMode(pub u8);
+}
+impl From<u8> for DockMergeMode {
+    fn from(value: u8) -> Self {
+        Self(value)
+    }
+}
+impl From<DockMergeMode> for u8 {
+    fn from(value: DockMergeMode) -> Self {
+        value.0
+    }
+}
+
+pub const DOCK_MERGE_SPLIT_HORIZONTAL: crate::types::DockMergeMode = crate::types::DockMergeMode(1);
+
+pub const DOCK_MERGE_SPLIT_VERTICAL: crate::types::DockMergeMode = crate::types::DockMergeMode(2);
+
+pub const DOCK_MERGE_TABBED: crate::types::DockMergeMode = crate::types::DockMergeMode(0);
+
+pub const DOCK_RIGHT: crate::types::DockingState = crate::types::DockingState(2);
+
+pub const DOCK_VIEWPORT_SPLIT: crate::types::DockingState = crate::types::DockingState(4);
+
+generated_scalar! { integer,
+#[doc = "```text\nDockingState is where a dockable window sits — the DockingStateEnum equivalent,\nnarrowed to the positions the host's dockspace honors (M05-F03, #247). It is the\nwindow's INITIAL placement; the user may re-dock it afterwards and the host's\nlayout persistence keeps their arrangement.\n```"]
+pub struct DockingState(pub u8);
+}
+impl From<u8> for DockingState {
+    fn from(value: u8) -> Self {
+        Self(value)
+    }
+}
+impl From<DockingState> for u8 {
+    fn from(value: DockingState) -> Self {
+        value.0
+    }
+}
+
 pub const DOCUMENT_ASSEMBLY: crate::types::DocumentType = crate::types::DocumentType(2);
 
 pub const DOCUMENT_DRAWING: crate::types::DocumentType = crate::types::DocumentType(3);
@@ -422,42 +462,3 @@ pub const GEO3_D_MIDPOINT: crate::types::Geometric3DConstraintKind =
 
 pub const GEO3_D_ON_FACE: crate::types::Geometric3DConstraintKind =
     crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("onFace"));
-
-pub const GEO3_D_PARALLEL: crate::types::Geometric3DConstraintKind =
-    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallel"));
-
-pub const GEO3_D_PARALLEL_TO_X_AXIS: crate::types::Geometric3DConstraintKind =
-    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallelToXAxis"));
-
-pub const GEO3_D_PARALLEL_TO_XY_PLANE: crate::types::Geometric3DConstraintKind =
-    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallelToXYPlane"));
-
-pub const GEO3_D_PARALLEL_TO_XZ_PLANE: crate::types::Geometric3DConstraintKind =
-    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallelToXZPlane"));
-
-pub const GEO3_D_PARALLEL_TO_Y_AXIS: crate::types::Geometric3DConstraintKind =
-    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallelToYAxis"));
-
-pub const GEO3_D_PARALLEL_TO_YZ_PLANE: crate::types::Geometric3DConstraintKind =
-    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallelToYZPlane"));
-
-pub const GEO3_D_PARALLEL_TO_Z_AXIS: crate::types::Geometric3DConstraintKind =
-    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallelToZAxis"));
-
-pub const GEO3_D_PERPENDICULAR: crate::types::Geometric3DConstraintKind =
-    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("perpendicular"));
-
-pub const GEO3_D_SMOOTH: crate::types::Geometric3DConstraintKind =
-    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("smooth"));
-
-pub const GEO3_D_SPLINE_FIT_POINTS: crate::types::Geometric3DConstraintKind =
-    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("splineFitPoints"));
-
-pub const GEO3_D_TANGENT: crate::types::Geometric3DConstraintKind =
-    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("tangent"));
-
-pub const GEO3_D_UNKNOWN: crate::types::Geometric3DConstraintKind =
-    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("unknown"));
-
-pub const GEO_CONSTRAINT_COINCIDENT: crate::types::GeometricConstraintKind =
-    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("coincident"));

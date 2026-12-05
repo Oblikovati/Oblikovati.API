@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityBodyFindUsingRay(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyFindUsingRay})
+	checkGoGroup(t, c, "Body", "FindUsingRay")
+}
+
+func TestRustParityBodyIsPointInside(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyIsPointInside})
+	checkGoGroup(t, c, "Body", "IsPointInside")
+}
+
+func TestRustParityBodyList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyList})
+	checkGoGroup(t, c, "Body", "List")
+}
+
+func TestRustParityBodyLocateUsingPoint(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyLocateUsingPoint})
+	checkGoGroup(t, c, "Body", "LocateUsingPoint")
+}
+
 func TestRustParityBodyMinimumDistance(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBodyMinimumDistance})
 	checkGoGroup(t, c, "Body", "MinimumDistance")
@@ -109,52 +129,32 @@ func TestRustParityClientImportPDF(t *testing.T) {
 	checkGoGroup(t, c, "Client", "ImportPDF")
 }
 
-func TestRustParityColorSchemesActive(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodColorSchemesGetActive})
-	checkGoGroup(t, c, "ColorSchemes", "Active")
+func TestRustParityCollectionsAssignBodies(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionsAssignBodies})
+	checkGoGroup(t, c, "Collections", "AssignBodies")
 }
 
-func TestRustParityColorSchemesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodColorSchemesList})
-	checkGoGroup(t, c, "ColorSchemes", "List")
+func TestRustParityCollectionsCreate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionsCreate})
+	checkGoGroup(t, c, "Collections", "Create")
 }
 
-func TestRustParityColorSchemesSetActive(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodColorSchemesSetActive})
-	checkGoGroup(t, c, "ColorSchemes", "SetActive")
+func TestRustParityCollectionsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionsDelete})
+	checkGoGroup(t, c, "Collections", "Delete")
 }
 
-func TestRustParityCommandsCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodCommandsCreate})
-	checkGoGroup(t, c, "Commands", "Create")
+func TestRustParityCollectionsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionsList})
+	checkGoGroup(t, c, "Collections", "List")
 }
 
-func TestRustParityCommandsExecute(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodCommandsExecute})
-	checkGoGroup(t, c, "Commands", "Execute")
+func TestRustParityCollectionsRename(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionsRename})
+	checkGoGroup(t, c, "Collections", "Rename")
 }
 
-func TestRustParityCommandsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodCommandsList})
-	checkGoGroup(t, c, "Commands", "List")
-}
-
-func TestRustParityCommandsSetState(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodCommandsSetState})
-	checkGoGroup(t, c, "Commands", "SetState")
-}
-
-func TestRustParityCommandsSubmitLine(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodCommandLineSubmit})
-	checkGoGroup(t, c, "Commands", "SubmitLine")
-}
-
-func TestRustParityConstrainAdd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddConstraint})
-	checkGoGroup(t, c, "Constrain", "Add")
-}
-
-func TestRustParityConstrainAddWith(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddConstraint})
-	checkGoGroup(t, c, "Constrain", "AddWith")
+func TestRustParityCollectionsSetProperties(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionsSetProperties})
+	checkGoGroup(t, c, "Collections", "SetProperties")
 }

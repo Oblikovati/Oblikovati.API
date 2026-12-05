@@ -95,3 +95,12 @@ func (p PartDesignViews) Camera(id uint64) (types.PartDesignViewCamera, error) {
 func (p PartDesignViews) SetBodyVisibility(args wire.SetPartDesignViewBodyVisibilityArgs) (wire.PartDesignViewResult, error) {
 	return call[wire.PartDesignViewResult](p.c, wire.MethodPartDesignViewsSetBodyVisibility, args)
 }
+
+// SetCollectionVisibility applies Browser Collection/Layer visibility to the active view.
+// Example: `result, err := client.PartDesignViews().SetCollectionVisibility(args)`.
+//
+// mcp:tool set_part_design_view_collection_visibility
+// mcp:summary Set Browser Collection/Layer visibility in the active part design view.
+func (p PartDesignViews) SetCollectionVisibility(args wire.SetPartDesignViewCollectionVisibilityArgs) (wire.PartDesignViewResult, error) {
+	return call[wire.PartDesignViewResult](p.c, wire.MethodPartDesignViewsSetCollectionVisibility, args)
+}

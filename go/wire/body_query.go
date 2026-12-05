@@ -122,17 +122,21 @@ type ValidateBodyResult struct {
 	Problems []ProblemEntityInfo `json:"problems,omitempty"`
 }
 
-// BodyRangeBoxArgs is the request of [MethodBodyRangeBox]: the topology box
-// by default, the tessellation-tight box with Precise, the minimal oriented
-// box with Oriented.
+// BodyRangeBoxArgs is the request of [MethodBodyRangeBox]: the fast topology
+// box by default (may be loose for curved/NURBS bodies), the curve/surface-tight
+// extrema box with Precise, or the minimal oriented box with Oriented. BodyKey
+// takes precedence over BodyIndex when non-empty. All returned coordinates are
+// in database units (cm).
 type BodyRangeBoxArgs struct {
-	BodyIndex int  `json:"bodyIndex"`
-	Precise   bool `json:"precise,omitempty"`
-	Oriented  bool `json:"oriented,omitempty"`
+	BodyIndex int    `json:"bodyIndex"`
+	BodyKey   string `json:"bodyKey,omitempty"`
+	Precise   bool   `json:"precise,omitempty"`
+	Oriented  bool   `json:"oriented,omitempty"`
 }
 
-// BodyRangeBoxResult is the response of [MethodBodyRangeBox]: Min/Max for the
-// axis-aligned forms; Corner plus the three edge vectors for the oriented one.
+// BodyRangeBoxResult is the response of [MethodBodyRangeBox] in database units (cm):
+// Min/Max for the axis-aligned forms; Corner plus the three edge vectors for the
+// oriented form.
 type BodyRangeBoxResult struct {
 	Min            []float64 `json:"min,omitempty"`
 	Max            []float64 `json:"max,omitempty"`

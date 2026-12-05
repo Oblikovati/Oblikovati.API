@@ -4,6 +4,34 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nAssemblyFeaturesResult is the reply of [MethodAssemblyFeaturesList]: the feature\nprogram in order plus the end-of-features marker state.\n```"]
+pub struct AssemblyFeaturesResult {
+    pub features: Option<Vec<crate::wire::AssemblyFeatureInfo>> => required("features");
+    pub end_of_features: i64 => required("endOfFeatures");
+    pub rolled_back: bool => required("rolledBack");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nAssemblyHealthResult is the reply of [MethodAssemblyConstraintsSolve] and\n[MethodAssemblyConstraintsHealth]: the assembly's overall constraint health\n([types.HealthStatus] string), counts of constraints and redundant (over-constraining)\nones, the total remaining free DOF, and the per-occurrence DOF breakdown.\n```"]
+pub struct AssemblyHealthResult {
+    pub status: String => required("status");
+    pub constraints: i64 => required("constraints");
+    pub redundant: i64 => required("redundant");
+    pub degrees_of_freedom: i64 => required("degreesOfFreedom");
+    pub occurrences: Option<Vec<crate::wire::OccurrenceDOFInfo>> => omitted("occurrences", "crate::json::slice_is_empty");
+    pub converged: bool => required("converged");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nAssemblyJointResult is the reply of the single-joint add/mutate operations: the affected\njoint's info (after the assembly re-solves).\n```"]
+pub struct AssemblyJointResult {
+    pub joint: crate::wire::JointInfo => required("joint");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nAssemblyJointsResult is the reply of [MethodAssemblyJointsList]: the active assembly's\njoint set in creation order.\n```"]
 pub struct AssemblyJointsResult {
     pub joints: Option<Vec<crate::wire::JointInfo>> => required("joints");
@@ -326,6 +354,81 @@ pub struct BindingInfo {
 }
 
 generated_dto! {
+#[doc = "```text\nBodyCollectionInfo describes one Model Browser Collection / Layer.\n```"]
+pub struct BodyCollectionInfo {
+    pub id: String => required("id");
+    pub name: String => required("name");
+    pub visible: bool => required("visible");
+    pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
+    pub reference_lock: bool => required("referenceLock");
+    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyEdgeEvaluateArgs is the request of [MethodBodyEdgeEvaluate]: single or batched\nevaluation of one edge's 3D curve on the body addressed by BodyKey (preferred when\nnon-empty) or BodyIndex. Inputs is a flat list of parameter values [t0, t1, ...]\nfor parametric modes, or flattened [x0, y0, z0, ...] coordinates (database units, cm)\nfor closestPoint.\n```"]
+pub struct BodyEdgeEvaluateArgs {
+    pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
+    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
+    pub edge_key: String => required("edgeKey");
+    pub mode: String => required("mode");
+    pub inputs: Option<Vec<f64>> => omitted_finite("inputs", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyEdgeEvaluateResult is the response of [MethodBodyEdgeEvaluate]. Coordinates\nand derivatives are in database units (cm); Curvatures are in 1/cm; CurvatureNormals\nare flattened unit principal normal triples. ParamRange is [tMin, tMax].\n```"]
+pub struct BodyEdgeEvaluateResult {
+    pub points: Option<Vec<f64>> => omitted_finite("points", "crate::json::slice_is_empty");
+    pub tangents: Option<Vec<f64>> => omitted_finite("tangents", "crate::json::slice_is_empty");
+    pub second_derivatives: Option<Vec<f64>> => omitted_finite("secondDerivatives", "crate::json::slice_is_empty");
+    pub curvatures: Option<Vec<f64>> => omitted_finite("curvatures", "crate::json::slice_is_empty");
+    pub curvature_normals: Option<Vec<f64>> => omitted_finite("curvatureNormals", "crate::json::slice_is_empty");
+    pub params: Option<Vec<f64>> => omitted_finite("params", "crate::json::slice_is_empty");
+    pub param_range: [f64; 2] => finite("paramRange");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyEdgeGeometryArgs is the request of [MethodBodyEdgeGeometry]: read exact\ncurve geometry for EdgeKey on the body addressed by BodyKey (preferred when\nnon-empty) or BodyIndex. When AsNurbs is true, analytic curves (line, arc,\ncircle) are losslessly promoted to rational NURBS (kind \"bspline\").\n```"]
+pub struct BodyEdgeGeometryArgs {
+    pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
+    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
+    pub edge_key: String => required("edgeKey");
+    pub as_nurbs: bool => omitted("asNurbs", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyEdgeGeometryResult is the response of [MethodBodyEdgeGeometry]. Curve\ncoordinates and poles are in database units (cm). Form is \"open\", \"closed\",\nor \"periodic\" when applicable.\n```"]
+pub struct BodyEdgeGeometryResult {
+    pub curve: crate::types::BrepCurveDef => required("curve");
+    pub param_range: [f64; 2] => finite("paramRange");
+    pub reversed: bool => required("reversed");
+    pub form: String => omitted("form", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyFaceGeometryArgs is the request of [MethodBodyFaceGeometry]: read exact\nsurface geometry and optional trim loops for FaceKey on the body addressed by\nBodyKey (preferred when non-empty) or BodyIndex. When AsNurbs is true,\nanalytic surfaces (plane, cylinder, cone, sphere, torus) are losslessly\npromoted to rational NURBS (kind \"bspline\").\n```"]
+pub struct BodyFaceGeometryArgs {
+    pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
+    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
+    pub face_key: String => required("faceKey");
+    pub as_nurbs: bool => omitted("asNurbs", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyFaceGeometryResult is the response of [MethodBodyFaceGeometry]. Surface\ncoordinates and poles are in database units (cm). Trimmed reports whether the\nface is bounded by explicit trim loops rather than its natural UV domain.\n```"]
+pub struct BodyFaceGeometryResult {
+    pub surface: crate::types::BrepSurfaceDef => required("surface");
+    pub trimmed: bool => required("trimmed");
+    pub loops: Option<Vec<crate::types::BrepLoopDef>> => omitted("loops", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nBodyIndexArgs addresses one body of the active part.\n```"]
 pub struct BodyIndexArgs {
     pub body_index: i64 => required("bodyIndex");
@@ -333,7 +436,7 @@ pub struct BodyIndexArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nBodyInfo is one body's summary in [MethodBodyList]'s result. Name is the body's display\nname (\"Solid1\" by default, overridable with [MethodBodyRename]); Visible reports whether it\nis shown, toggled with [MethodBodySetVisible] — the body-level API multi-body workflows\n(Combine, Split, Mold) need to enumerate, rename and show/hide their results. Key is the\nbody's persistent reference key (stable across recompute), the handle used to assign a color\nstyle; Style is the assigned color-style name, empty when the body wears its plain appearance.\nMaterialID is the body's effective assigned material id — its own override if set, else the\npart-default material — and is empty when no material is assigned; resolve it to properties\nwith [MethodMaterialsGet]. It is the read-back counterpart of [MethodModelAssignMaterial]\n(write-only), letting an analysis add-in build a per-body material model.\n```"]
+#[doc = "```text\nBodyInfo is one body's summary in [MethodBodyList]'s result (unified across\nwire, surface, solid, and composite bodies — G7). Name is the body's display\nname (\"Solid1\" / \"Srf1\" by default, overridable with [MethodBodyRename]);\nVisible reports whether it is shown, toggled with [MethodBodySetVisible].\nKey is the body's persistent reference key (stable across recompute).\nFeatureID and FeatureName identify the producer feature; Kind classifies the\nbody as \"wire\", \"surface\", \"solid\", or \"composite\"; FaceKeys and EdgeKeys\ncarry the body's persistent topology keys; CollectionID links to a browser\ncollection/layer when assigned. Coordinates on body queries are in cm.\n```"]
 pub struct BodyInfo {
     pub index: i64 => required("index");
     pub name: String => required("name");
@@ -347,117 +450,11 @@ pub struct BodyInfo {
     pub key: String => omitted("key", "crate::json::is_zero");
     pub style: String => omitted("style", "crate::json::is_zero");
     pub material_id: String => omitted("materialID", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyInfoResult is the response of [MethodBodySetVisible]: the body's refreshed summary.\n```"]
-pub struct BodyInfoResult {
-    pub body: crate::wire::BodyInfo => required("body");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyListResult is the response of [MethodBodyList].\n```"]
-pub struct BodyListResult {
-    pub bodies: Option<Vec<crate::wire::BodyInfo>> => omitted("bodies", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyPhysicalPropertiesArgs is the request of [MethodBodyPhysicalProperties]: the geometry and\nmass properties of one body (the per-body counterpart of [MethodModelPhysicalProperties],\nwhich sums all bodies). DensityGCm3 0 ⇒ the part's assigned material density (1.0 g/cm³ when\nnone); Accuracy is \"low\"/\"medium\"/\"high\" (empty ⇒ medium).\n```"]
-pub struct BodyPhysicalPropertiesArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub density_g_cm3: f64 => omitted_finite("densityGCm3", "crate::json::is_zero");
-    pub accuracy: String => omitted("accuracy", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyRangeBoxArgs is the request of [MethodBodyRangeBox]: the topology box\nby default, the tessellation-tight box with Precise, the minimal oriented\nbox with Oriented.\n```"]
-pub struct BodyRangeBoxArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub precise: bool => omitted("precise", "crate::json::is_zero");
-    pub oriented: bool => omitted("oriented", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyRangeBoxResult is the response of [MethodBodyRangeBox]: Min/Max for the\naxis-aligned forms; Corner plus the three edge vectors for the oriented one.\n```"]
-pub struct BodyRangeBoxResult {
-    pub min: Option<Vec<f64>> => omitted_finite("min", "crate::json::slice_is_empty");
-    pub max: Option<Vec<f64>> => omitted_finite("max", "crate::json::slice_is_empty");
-    pub corner: Option<Vec<f64>> => omitted_finite("corner", "crate::json::slice_is_empty");
-    pub direction_one: Option<Vec<f64>> => omitted_finite("directionOne", "crate::json::slice_is_empty");
-    pub direction_two: Option<Vec<f64>> => omitted_finite("directionTwo", "crate::json::slice_is_empty");
-    pub direction_three: Option<Vec<f64>> => omitted_finite("directionThree", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyRenameArgs is the request of [MethodBodyRename]: set the display name of the body at\nBodyIndex (from [MethodBodyList]). The name is stored per body (keyed by its reference key),\nsurvives recompute, and round-trips in the .obk; an empty name reverts to the index-derived\ndefault (\"Solid{N}\").\n```"]
-pub struct BodyRenameArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodySetVisibleArgs is the request of [MethodBodySetVisible]: show or hide the body at\nBodyIndex (from [MethodBodyList]). Visible is set, not toggled, so the call is idempotent.\n```"]
-pub struct BodySetVisibleArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub visible: bool => required("visible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyShellsResult is the response of [MethodBodyShells].\n```"]
-pub struct BodyShellsResult {
-    pub shells: Option<Vec<crate::wire::FaceShellInfo>> => omitted("shells", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyTopology groups one body's faces/edges/vertices by reference key.\n```"]
-pub struct BodyTopology {
-    pub faces: Option<Vec<crate::wire::TopologyRef>> => required("faces");
-    pub edges: Option<Vec<crate::wire::TopologyRef>> => required("edges");
-    pub vertices: Option<Vec<crate::wire::TopologyRef>> => required("vertices");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyWiresResult is the response of [MethodBodyWires].\n```"]
-pub struct BodyWiresResult {
-    pub wires: Option<Vec<crate::wire::WireInfo>> => omitted("wires", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBreadcrumbItem is one clickable segment in a dockable inspector's 30px header trail\n(e.g. \"Job 1 › Pocket 2 › Tool T4\"), allowing in-place sub-entity navigation inside a\nsingle Right Dock inspector without spawning extra windows.\n```"]
-pub struct BreadcrumbItem {
-    pub id: String => required("id");
-    pub label: String => required("label");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBrepBodyRef addresses an operation source: exactly one of Handle (transient,\n1-based) or BodyIndex (document body) must be set.\n```"]
-pub struct BrepBodyRef {
-    pub handle: i64 => omitted("handle", "crate::json::is_zero");
-    pub body_index: Option<Box<i64>> => omitted("bodyIndex", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBrepBodyStats summarizes a transient body after an operation.\n```"]
-pub struct BrepBodyStats {
-    pub solid: bool => required("solid");
-    pub faces: i64 => required("faces");
-    pub edges: i64 => required("edges");
-    pub vertices: i64 => required("vertices");
-    pub shells: i64 => required("shells");
-    pub wires: i64 => required("wires");
-    pub volume: f64 => finite("volume");
+    pub feature_id: u64 => omitted("featureId", "crate::json::is_zero");
+    pub feature_name: String => omitted("featureName", "crate::json::is_zero");
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+    pub face_keys: Option<Vec<String>> => omitted("faceKeys", "crate::json::slice_is_empty");
+    pub edge_keys: Option<Vec<String>> => omitted("edgeKeys", "crate::json::slice_is_empty");
+    pub collection_id: String => omitted("collectionId", "crate::json::is_zero");
 }
 }

@@ -4,6 +4,119 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nBodyInfoResult is the response of [MethodBodySetVisible]: the body's refreshed summary.\n```"]
+pub struct BodyInfoResult {
+    pub body: crate::wire::BodyInfo => required("body");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyListResult is the response of [MethodBodyList].\n```"]
+pub struct BodyListResult {
+    pub bodies: Option<Vec<crate::wire::BodyInfo>> => omitted("bodies", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyPhysicalPropertiesArgs is the request of [MethodBodyPhysicalProperties]: the geometry and\nmass properties of one body (the per-body counterpart of [MethodModelPhysicalProperties],\nwhich sums all bodies). DensityGCm3 0 ⇒ the part's assigned material density (1.0 g/cm³ when\nnone); Accuracy is \"low\"/\"medium\"/\"high\" (empty ⇒ medium).\n```"]
+pub struct BodyPhysicalPropertiesArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub density_g_cm3: f64 => omitted_finite("densityGCm3", "crate::json::is_zero");
+    pub accuracy: String => omitted("accuracy", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyRangeBoxArgs is the request of [MethodBodyRangeBox]: the fast topology\nbox by default (may be loose for curved/NURBS bodies), the curve/surface-tight\nextrema box with Precise, or the minimal oriented box with Oriented. BodyKey\ntakes precedence over BodyIndex when non-empty. All returned coordinates are\nin database units (cm).\n```"]
+pub struct BodyRangeBoxArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
+    pub precise: bool => omitted("precise", "crate::json::is_zero");
+    pub oriented: bool => omitted("oriented", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyRangeBoxResult is the response of [MethodBodyRangeBox] in database units (cm):\nMin/Max for the axis-aligned forms; Corner plus the three edge vectors for the\noriented form.\n```"]
+pub struct BodyRangeBoxResult {
+    pub min: Option<Vec<f64>> => omitted_finite("min", "crate::json::slice_is_empty");
+    pub max: Option<Vec<f64>> => omitted_finite("max", "crate::json::slice_is_empty");
+    pub corner: Option<Vec<f64>> => omitted_finite("corner", "crate::json::slice_is_empty");
+    pub direction_one: Option<Vec<f64>> => omitted_finite("directionOne", "crate::json::slice_is_empty");
+    pub direction_two: Option<Vec<f64>> => omitted_finite("directionTwo", "crate::json::slice_is_empty");
+    pub direction_three: Option<Vec<f64>> => omitted_finite("directionThree", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyRenameArgs is the request of [MethodBodyRename]: set the display name of the body at\nBodyIndex (from [MethodBodyList]). The name is stored per body (keyed by its reference key),\nsurvives recompute, and round-trips in the .obk; an empty name reverts to the index-derived\ndefault (\"Solid{N}\").\n```"]
+pub struct BodyRenameArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodySetVisibleArgs is the request of [MethodBodySetVisible]: show or hide the body at\nBodyIndex (from [MethodBodyList]). Visible is set, not toggled, so the call is idempotent.\n```"]
+pub struct BodySetVisibleArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyShellsResult is the response of [MethodBodyShells].\n```"]
+pub struct BodyShellsResult {
+    pub shells: Option<Vec<crate::wire::FaceShellInfo>> => omitted("shells", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyTopology groups one body's faces/edges/vertices by reference key.\n```"]
+pub struct BodyTopology {
+    pub faces: Option<Vec<crate::wire::TopologyRef>> => required("faces");
+    pub edges: Option<Vec<crate::wire::TopologyRef>> => required("edges");
+    pub vertices: Option<Vec<crate::wire::TopologyRef>> => required("vertices");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyWiresResult is the response of [MethodBodyWires].\n```"]
+pub struct BodyWiresResult {
+    pub wires: Option<Vec<crate::wire::WireInfo>> => omitted("wires", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBreadcrumbItem is one clickable segment in a dockable inspector's 30px header trail\n(e.g. \"Job 1 › Pocket 2 › Tool T4\"), allowing in-place sub-entity navigation inside a\nsingle Right Dock inspector without spawning extra windows.\n```"]
+pub struct BreadcrumbItem {
+    pub id: String => required("id");
+    pub label: String => required("label");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrepBodyRef addresses an operation source: exactly one of Handle (transient,\n1-based) or BodyIndex (document body) must be set.\n```"]
+pub struct BrepBodyRef {
+    pub handle: i64 => omitted("handle", "crate::json::is_zero");
+    pub body_index: Option<std::boxed::Box<i64>> => omitted("bodyIndex", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrepBodyStats summarizes a transient body after an operation.\n```"]
+pub struct BrepBodyStats {
+    pub solid: bool => required("solid");
+    pub faces: i64 => required("faces");
+    pub edges: i64 => required("edges");
+    pub vertices: i64 => required("vertices");
+    pub shells: i64 => required("shells");
+    pub wires: i64 => required("wires");
+    pub volume: f64 => finite("volume");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nBrepBooleanArgs is the request of [MethodBrepBoolean]: the blank (a\ntransient handle — it is modified in place) combined with the tool under\nOperation (a [oblikovati.org/api/types.BooleanType] wire spelling).\n```"]
 pub struct BrepBooleanArgs {
     pub blank_handle: i64 => required("blankHandle");
@@ -67,7 +180,7 @@ pub struct BrepIdenticalBodiesArgs {
     pub tolerance: f64 => omitted_finite("tolerance", "crate::json::is_zero");
     pub match_topology: bool => omitted("matchTopology", "crate::json::is_zero");
 #[doc = "```text\nMatchReflection defaults TRUE (mirrored bodies match) per the\nreference; the pointer distinguishes \"unset\" from explicit false.\n```"]
-    pub match_reflection: Option<Box<bool>> => omitted("matchReflection", "Option::is_none");
+    pub match_reflection: Option<std::boxed::Box<bool>> => omitted("matchReflection", "Option::is_none");
 }
 }
 
@@ -147,6 +260,22 @@ pub struct BrepSilhouetteArgs {
 }
 
 generated_dto! {
+#[doc = "```text\nBrepToDefinitionArgs is the request of [MethodBrepToDefinition]: export the\nbody addressed by BodyKey (preferred when non-empty) or BodyIndex into a\nround-trippable [types.BrepBodyDefinition] (coordinates in cm). When AsNurbs\nis true, analytic faces and edges are promoted to exact rational NURBS.\n```"]
+pub struct BrepToDefinitionArgs {
+    pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
+    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
+    pub as_nurbs: bool => omitted("asNurbs", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrepToDefinitionResult is the response of [MethodBrepToDefinition]. All\ncoordinates and control points in Definition are in database units (cm).\n```"]
+pub struct BrepToDefinitionResult {
+    pub definition: crate::types::BrepBodyDefinition => required("definition");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nBrepTransformArgs is the request of [MethodBrepTransform]: a 4×4 row-major\nmatrix restricted to rotation/translation/reflection/uniform scale.\n```"]
 pub struct BrepTransformArgs {
     pub handle: i64 => required("handle");
@@ -203,7 +332,7 @@ pub struct BrowserNodeSpec {
     pub icon_svg: String => omitted("iconSVG", "crate::json::is_zero");
     pub status: crate::types::BrowserNodeStatus => omitted("status", "crate::json::is_zero");
     pub badge_text: String => omitted("badgeText", "crate::json::is_zero");
-    pub visible: Option<Box<bool>> => omitted("visible", "Option::is_none");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
     pub selected: bool => omitted("selected", "crate::json::is_zero");
     pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
     pub highlight_refs: Option<Vec<String>> => omitted("highlightRefs", "crate::json::slice_is_empty");
@@ -327,134 +456,5 @@ generated_dto! {
 #[doc = "```text\nCaptureWindowArgs is the request of [MethodViewportCaptureWindow]: write the WHOLE application\nwindow — the ImGui chrome (ribbon, browser, dialogs) composited with the 3D viewport, i.e.\neverything the user sees — to a PNG at Path (empty ⇒ a default temp location). Unlike\n[CaptureViewportArgs], which captures only the 3D framebuffer, this captures the full swapchain\nimage, so it shows open dialogs and UI state. The host writes the file asynchronously (within a\nframe); the caller reads it once written.\n```"]
 pub struct CaptureWindowArgs {
     pub path: String => omitted("path", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCaptureWindowResult is the reply of [MethodViewportCaptureWindow]: the PNG path the host will write\nand the window's pixel size. The file appears within a frame of the call (poll Path / its mtime).\n```"]
-pub struct CaptureWindowResult {
-    pub path: String => required("path");
-    pub width: i64 => required("width");
-    pub height: i64 => required("height");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCenterMarksResult is the response of [MethodDrawingAnnotationsAddCenterMarks]: the marks created.\n```"]
-pub struct CenterMarksResult {
-    pub annotations: Option<Vec<crate::wire::DrawingAnnotationInfo>> => required("annotations");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCenterlineInfo is one cosmetic centerline on the flat: its index and the line segment\n(start→end) in flat 2D coordinates (database units, cm).\n```"]
-pub struct CenterlineInfo {
-    pub index: i64 => required("index");
-    pub start: crate::types::Point2d => raw(rename = "start");
-    pub end: crate::types::Point2d => raw(rename = "end");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCenterlinesResult is the reply of addCenterline/listCenterlines/deleteCenterline: the flat's\ncosmetic centerlines.\n```"]
-pub struct CenterlinesResult {
-    pub centerlines: Option<Vec<crate::wire::CenterlineInfo>> => required("centerlines");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCircularPatternFeatureArgs is the args object for a [FeatureKindPatternCircular]\n[MethodFeaturesAdd] call: replicate SourceFeatures (tree names) in a circular array\nabout an axis. Count is the occurrence count; CountExpr is its parameter-expression\nform (\"slots\", \"poles/2\") evaluated through the document's parameter engine and, when\nset, supersedes Count — so the pattern count is parameter-driven (#189). Angle is the\nunit-bearing total sweep (\"360 deg\"). AxisPoint/AxisDir default to the origin and +Z.\n```"]
-pub struct CircularPatternFeatureArgs {
-    pub source_features: Option<Vec<String>> => required("sourceFeatures");
-    pub count: i64 => omitted("count", "crate::json::is_zero");
-    pub count_expr: String => omitted("countExpr", "crate::json::is_zero");
-    pub angle: String => omitted("angle", "crate::json::is_zero");
-    pub axis_point: Option<Vec<f64>> => omitted_finite("axisPoint", "crate::json::slice_is_empty");
-    pub axis_dir: Option<Vec<f64>> => omitted_finite("axisDir", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nClickViewportArgs is the request of [MethodViewportClick]: where to click, and with what.\n\nGive the position EITHER as viewport pixels (X, Y from the top-left of the 3D viewport) or as\nPoint, a model-space position the host projects to pixels for you. Point is usually what a\ncaller wants — it needs no knowledge of the camera — and is required when clicking a spot on a\nsketch plane, where a pixel would have to be derived from the current view.\n```"]
-pub struct ClickViewportArgs {
-    pub x: f64 => omitted_finite("x", "crate::json::is_zero");
-    pub y: f64 => omitted_finite("y", "crate::json::is_zero");
-#[doc = "```text\nPoint is a model-space position to click, projected to the viewport by the host. It takes\nprecedence over X/Y.\n```"]
-    pub point: Option<Box<crate::types::Point>> => omitted("point", "Option::is_none");
-#[doc = "```text\nButton is \"left\" (the default), \"right\", \"middle\", or one of the extended buttons a mouse may\ncarry: \"back\", \"forward\", \"button5\", \"button6\", \"button7\" (#1822). The extended buttons deliver\nbut carry no default binding, so a host tool or add-in reads them without any built-in effect.\n```"]
-    pub button: String => omitted("button", "crate::json::is_zero");
-#[doc = "```text\nHeld modifiers, as the selection and snapping paths read them.\n```"]
-    pub shift: bool => omitted("shift", "crate::json::is_zero");
-    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
-    pub alt: bool => omitted("alt", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nClickViewportResult is the response of [MethodViewportClick]: the pixel actually clicked (useful\nwhen Point was projected), and the command still running afterwards — empty once a command has\nfinished, which is how a caller knows a shape was created rather than another click awaited.\n```"]
-pub struct ClickViewportResult {
-    pub x: f64 => finite("x");
-    pub y: f64 => finite("y");
-    pub active_tool: String => required("activeTool");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nClientApplicationInfo is one entry of [MethodClientAppsList]: an external client\napplication (an out-of-process automation driver, e.g. an MCP client connected\nthrough the bridge) registered for the session — the ClientApplications\nequivalent, distinct from in-process add-ins.\n```"]
-pub struct ClientApplicationInfo {
-    pub id: i64 => required("id");
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nClientGraphicsInfo is one row of [MethodClientGraphicsList].\n```"]
-pub struct ClientGraphicsInfo {
-    pub client_id: String => required("clientId");
-    pub lane: String => required("lane");
-    pub visible: bool => required("visible");
-    pub node_count: i64 => required("nodeCount");
-    pub primitive_count: i64 => required("primitiveCount");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nClientOperationEvent is the push event (type [EventClientOperation]) telling a\nsubtype's owner its flavored document needs servicing: Operation is \"created\",\n\"opened\", \"activated\" or \"saved\".\n```"]
-pub struct ClientOperationEvent {
-#[doc = "```text\nalways EventClientOperation\n```"]
-    pub type_: String => required("type");
-    pub document: u64 => required("document");
-    pub sub_type: String => required("subType");
-    pub operation: String => required("operation");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCloseAllDocumentsArgs is the request of [MethodDocumentsCloseAll]: close every\nopen document. Force discards unsaved changes (the usual choice to start a clean\nsession).\n```"]
-pub struct CloseAllDocumentsArgs {
-    pub force: bool => required("force");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCloseDocumentArgs is the request of [MethodDocumentsClose]: the session id of the\ndocument to close. Force discards unsaved changes instead of saving them first.\n```"]
-pub struct CloseDocumentArgs {
-    pub id: u64 => required("id");
-    pub force: bool => required("force");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCloseDocumentsResult is the response of [MethodDocumentsClose] /\n[MethodDocumentsCloseAll]: how many documents were closed and any nonfatal\nwarnings from saving them.\n```"]
-pub struct CloseDocumentsResult {
-    pub closed: i64 => required("closed");
-    pub warnings: Option<Vec<crate::wire::SaveWarning>> => omitted("warnings", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCloseModalDialogArgs is the request of [MethodDialogsCloseModal].\n```"]
-pub struct CloseModalDialogArgs {
-    pub id: String => required("id");
 }
 }

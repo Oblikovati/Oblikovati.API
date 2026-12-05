@@ -34,7 +34,17 @@ func (a Analysis) ModelHealth(args wire.ModelHealthArgs) (wire.ModelHealthResult
 // Measure reports a geometric quantity of one or two of the active part's entities.
 //
 // mcp:tool analysis_measure
-// mcp:summary Measure an entity of the active part's body (bodyIndex) by reference key: type "length" (edge keyA), "area" (face keyA), "distance" (between vertices keyA and keyB), "minDistance" (closest approach between two entities keyA and keyB, each a vertex/edge/face), "angle" (between two entities keyA and keyB, an edge direction or planar-face normal; or with keyC, the angle at apex vertex keyB between vertices keyA and keyC), or "loopLength" (the perimeter of face keyA). Returns the value with its unit (mm, mm² or deg).
+// mcp:summary Measure an entity of the active part's body (bodyIndex) by reference key: type "length" (edge keyA), "area" (face keyA), "distance" (between vertices keyA and keyB), "minDistance" (closest approach between two entities keyA and keyB, each a vertex/edge/face), "angle" (between two entities keyA and keyB, an edge direction or planar-face normal; or with keyC, the angle at apex vertex keyB between vertices keyA and keyC), or "loopLength" (the perimeter of face keyA). Returns the value with its explicit unit ("mm", "mm²", or "deg"; note low-level geometry tools use cm).
 func (a Analysis) Measure(args wire.MeasureArgs) (wire.MeasureResult, error) {
 	return call[wire.MeasureResult](a.c, wire.MethodAnalysisMeasure, args)
+}
+
+// Continuity evaluates G0/G1/G2/G3 geometric continuity between two surface edges
+// or two curve endpoints on any analytic or NURBS B-Rep body. Position gaps and
+// coordinates are in database units (cm); angles are in degrees.
+//
+// mcp:tool analysis_continuity
+// mcp:summary Evaluate G0/G1/G2/G3 continuity between surface-edge pairs or curve-curve endpoints (by bodyKey/bodyIndex + edgeKey/faceKey + optional endpoint). Position gaps and points are in cm; supports explicit curvatureNormalization ("max"|"sum"|"relative") and tolerances.
+func (a Analysis) Continuity(args wire.AnalysisContinuityArgs) (wire.AnalysisContinuityResult, error) {
+	return call[wire.AnalysisContinuityResult](a.c, wire.MethodAnalysisContinuity, args)
 }

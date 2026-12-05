@@ -3,6 +3,41 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const PROMPT_ALLOW_REMEMBER: crate::types::PromptRestriction =
+    crate::types::PromptRestriction(1);
+
+pub const PROMPT_ALWAYS_ASK: crate::types::PromptRestriction = crate::types::PromptRestriction(0);
+
+generated_scalar! { integer,
+#[doc = "```text\nPromptRestriction is whether the user may suppress a prompt by remembering their\nanswer — the PromptMessageRestrictionsEnum equivalent, narrowed to the two\nbehaviors the host implements (M05-F09, #616).\n```"]
+pub struct PromptRestriction(pub u8);
+}
+impl From<u8> for PromptRestriction {
+    fn from(value: u8) -> Self {
+        Self(value)
+    }
+}
+impl From<PromptRestriction> for u8 {
+    fn from(value: PromptRestriction) -> Self {
+        value.0
+    }
+}
+
+pub const PUNCH_DRAWING_EDGE: crate::types::DrawingEdgeType = crate::types::DrawingEdgeType(6);
+
+generated_scalar! { integer,
+#[doc = "```text\nPunchRepresentationType names how a punch shows in the flat pattern and on a drawing — the reference CAD API's\nPunchRepresentationTypeEnum (#1968). It carries no solid geometry; it drives whether the flat and\ndrawing draw the punch as its formed feature, a 2D sketch outline, a centre mark, or both.\n```"]
+pub struct PunchRepresentationType(pub i32);
+}
+
+pub const QUADRANT_EAST: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(2);
+
+pub const QUADRANT_NORTH: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(0);
+
+pub const QUADRANT_NORTH_EAST: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(1);
+
+pub const QUADRANT_NORTH_WEST: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(7);
+
 pub const QUADRANT_SOUTH: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(4);
 
 pub const QUADRANT_SOUTH_EAST: crate::types::ScreenQuadrant = crate::types::ScreenQuadrant(3);
@@ -419,46 +454,3 @@ pub const SKETCH_ENTITY_UNKNOWN: crate::types::SketchEntityKind =
     crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("unknown"));
 
 pub const SKETCH_ENVIRONMENT: crate::types::Environment = crate::types::Environment(1);
-
-generated_dto! {
-#[doc = "```text\nSketchFormatModes is the Format panel's armed creation state: what newly drawn geometry becomes\n(Oblikovati/Oblikovati#2015).\n\nEach mode is what the matching panel button arms when it is pressed with nothing selected. With\ngeometry selected the same button converts the selection instead, which is an action rather\nthan a setting and so is not represented here.\n```"]
-pub struct SketchFormatModes {
-#[doc = "```text\nConstruction makes new geometry construction geometry, excluded from profiles.\n```"]
-    pub construction: bool => required("construction");
-#[doc = "```text\nCenterline makes new lines centerlines — an axis for revolve, mirror and symmetry.\n```"]
-    pub centerline: bool => required("centerline");
-#[doc = "```text\nCenterPoint makes the point tool place hole-centre markers rather than plain points.\n```"]
-    pub center_point: bool => required("centerPoint");
-#[doc = "```text\nDrivenDimension makes new dimensions driven by the geometry rather than driving it.\n```"]
-    pub driven_dimension: bool => required("drivenDimension");
-#[doc = "```text\nSuppressFormatOverrides draws the sketch with DEFAULT attributes, hiding per-entity\nformatting. It is the Show Format button, whose behaviour is the inverse of its label:\non shows the default format, off shows the user's.\n```"]
-    pub suppress_format_overrides: bool => required("suppressFormatOverrides");
-}
-}
-
-pub const SKETCH_INFER_COINCIDENT: crate::types::SketchInferenceTypes =
-    crate::types::SketchInferenceTypes(256);
-
-pub const SKETCH_INFER_HORIZONTAL: crate::types::SketchInferenceTypes =
-    crate::types::SketchInferenceTypes(1);
-
-pub const SKETCH_INFER_INTERSECTION: crate::types::SketchInferenceTypes =
-    crate::types::SketchInferenceTypes(16);
-
-pub const SKETCH_INFER_MIDPOINT: crate::types::SketchInferenceTypes =
-    crate::types::SketchInferenceTypes(32);
-
-pub const SKETCH_INFER_ON_CURVE: crate::types::SketchInferenceTypes =
-    crate::types::SketchInferenceTypes(64);
-
-pub const SKETCH_INFER_PARALLEL: crate::types::SketchInferenceTypes =
-    crate::types::SketchInferenceTypes(4);
-
-pub const SKETCH_INFER_PERPENDICULAR: crate::types::SketchInferenceTypes =
-    crate::types::SketchInferenceTypes(8);
-
-pub const SKETCH_INFER_TANGENT: crate::types::SketchInferenceTypes =
-    crate::types::SketchInferenceTypes(128);
-
-pub const SKETCH_INFER_VERTICAL: crate::types::SketchInferenceTypes =
-    crate::types::SketchInferenceTypes(2);

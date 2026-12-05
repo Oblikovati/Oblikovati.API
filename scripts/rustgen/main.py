@@ -51,9 +51,18 @@ def write_chunk(directory: Path, index: int, content: str) -> str:
     return name
 
 
+def has_public_items(path: Path) -> bool:
+    return any(line.startswith("pub ") for line in path.read_text().splitlines())
+
+
 def write_module(directory: Path, chunks: list[str], additions: str = "") -> None:
     modules = write_chunks(directory, chunks)
-    exports = "".join(f"mod {name};\npub use {name}::*;\n" for name in modules)
+    exports = "".join(
+        f"mod {name};\npub use {name}::*;\n"
+        if has_public_items(directory / f"{name}.rs")
+        else f"mod {name};\n"
+        for name in modules
+    )
     (directory / "mod.rs").write_text(HEADER + exports + additions)
 
 

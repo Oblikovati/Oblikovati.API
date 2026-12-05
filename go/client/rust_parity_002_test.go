@@ -9,6 +9,11 @@ import (
 	"testing"
 )
 
+func TestRustParityAssemblyGround(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyGround})
+	checkGoGroup(t, c, "Assembly", "Ground")
+}
+
 func TestRustParityAssemblyJointsAddBall(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyJointsAddBall})
 	checkGoGroup(t, c, "AssemblyJoints", "AddBall")
@@ -152,9 +157,4 @@ func TestRustParityAssemblySetBOMStructure(t *testing.T) {
 func TestRustParityAssemblySetFlexible(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblySetFlexible})
 	checkGoGroup(t, c, "Assembly", "SetFlexible")
-}
-
-func TestRustParityAssemblySetFlexibleChild(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblySetFlexibleChild})
-	checkGoGroup(t, c, "Assembly", "SetFlexibleChild")
 }

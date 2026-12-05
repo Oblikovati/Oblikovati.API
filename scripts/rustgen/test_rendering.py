@@ -52,7 +52,7 @@ class TypeMappingTests(unittest.TestCase):
             (integer, "u64"),
             (Shape("empty"), "()"),
             (Shape("parameter", "T"), "T"),
-            (Shape("pointer", element=integer), "Option<Box<u64>>"),
+            (Shape("pointer", element=integer), "Option<std::boxed::Box<u64>>"),
             (Shape("slice", element=integer), "Option<Vec<u64>>"),
             (Shape("slice", element=Shape("basic", "byte")), "crate::json::Bytes"),
             (Shape("array", length=3, element=integer), "[u64; 3]"),

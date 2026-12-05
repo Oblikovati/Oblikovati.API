@@ -9,6 +9,81 @@ import (
 	"testing"
 )
 
+func TestRustParityGraphicsSetVisible(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsSetVisible})
+	checkGoGroup(t, c, "Graphics", "SetVisible")
+}
+
+func TestRustParityGraphicsUpdateScalars(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsUpdateScalars})
+	checkGoGroup(t, c, "Graphics", "UpdateScalars")
+}
+
+func TestRustParityHelpDisplay(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodHelpDisplay})
+	checkGoGroup(t, c, "Help", "Display")
+}
+
+func TestRustParityHelpLanguageInfo(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLanguageInfo})
+	checkGoGroup(t, c, "Help", "LanguageInfo")
+}
+
+func TestRustParityHelpPath(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodHelpPath})
+	checkGoGroup(t, c, "Help", "Path")
+}
+
+func TestRustParityHelpRegisterContext(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodHelpRegisterContext})
+	checkGoGroup(t, c, "Help", "RegisterContext")
+}
+
+func TestRustParityInspectDeviationMap(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInspectDeviationMap})
+	checkGoGroup(t, c, "Inspect", "DeviationMap")
+}
+
+func TestRustParityInspectSetDiagnosticShading(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInspectSetDiagnosticShading})
+	checkGoGroup(t, c, "Inspect", "SetDiagnosticShading")
+}
+
+func TestRustParityInteractionGraphicsClear(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInteractionGraphicsClear})
+	checkGoGroup(t, c, "InteractionGraphics", "Clear")
+}
+
+func TestRustParityInteractionGraphicsUpdate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInteractionGraphicsUpdate})
+	checkGoGroup(t, c, "InteractionGraphics", "Update")
+}
+
+func TestRustParityInteractionSetNotice(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInteractionSetNotice})
+	checkGoGroup(t, c, "Interaction", "SetNotice")
+}
+
+func TestRustParityInteractionState(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInteractionState})
+	checkGoGroup(t, c, "Interaction", "State")
+}
+
+func TestRustParityInterferenceAnalyze(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInterferenceAnalyze})
+	checkGoGroup(t, c, "Interference", "Analyze")
+}
+
+func TestRustParityKeymapExport(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodKeymapExport})
+	checkGoGroup(t, c, "Keymap", "Export")
+}
+
+func TestRustParityKeymapImport(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodKeymapImport})
+	checkGoGroup(t, c, "Keymap", "Import")
+}
+
 func TestRustParityKeymapList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodKeymapList})
 	checkGoGroup(t, c, "Keymap", "List")
@@ -82,79 +157,4 @@ func TestRustParityLightingSetLight(t *testing.T) {
 func TestRustParityLightingSetStyle(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodLightingSetStyle})
 	checkGoGroup(t, c, "Lighting", "SetStyle")
-}
-
-func TestRustParityLightingStyle(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLightingGetStyle})
-	checkGoGroup(t, c, "Lighting", "Style")
-}
-
-func TestRustParityManipulatorsRemove(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodManipulatorsRemove})
-	checkGoGroup(t, c, "Manipulators", "Remove")
-}
-
-func TestRustParityManipulatorsSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodManipulatorsSet})
-	checkGoGroup(t, c, "Manipulators", "Set")
-}
-
-func TestRustParityMaterialsAssign(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelAssignMaterial})
-	checkGoGroup(t, c, "Materials", "Assign")
-}
-
-func TestRustParityMaterialsCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodMaterialsCreate})
-	checkGoGroup(t, c, "Materials", "Create")
-}
-
-func TestRustParityMaterialsGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodMaterialsGet})
-	checkGoGroup(t, c, "Materials", "Get")
-}
-
-func TestRustParityMaterialsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodMaterialsList})
-	checkGoGroup(t, c, "Materials", "List")
-}
-
-func TestRustParityMaterialsPhysicalProperties(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelPhysicalProperties})
-	checkGoGroup(t, c, "Materials", "PhysicalProperties")
-}
-
-func TestRustParityMaterialsUpdate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodMaterialsUpdate})
-	checkGoGroup(t, c, "Materials", "Update")
-}
-
-func TestRustParityMessagesAddMessage(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodErrorsAddMessage})
-	checkGoGroup(t, c, "Messages", "AddMessage")
-}
-
-func TestRustParityMessagesBeginSection(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodErrorsBeginSection})
-	checkGoGroup(t, c, "Messages", "BeginSection")
-}
-
-func TestRustParityMessagesClear(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodErrorsClear})
-	checkGoGroup(t, c, "Messages", "Clear")
-}
-
-func TestRustParityMessagesEndSection(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodErrorsEndSection})
-	checkGoGroup(t, c, "Messages", "EndSection")
-}
-
-func TestRustParityMessagesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodErrorsList})
-	checkGoGroup(t, c, "Messages", "List")
-}
-
-func TestRustParityMessagesRegisterBalloonTip(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBalloonTipRegister})
-	checkGoGroup(t, c, "Messages", "RegisterBalloonTip")
 }

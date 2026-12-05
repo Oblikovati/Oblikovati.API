@@ -50,6 +50,8 @@ func All() []Arg {
 	args = append(args, plasticArgs...)
 	args = append(args, hullArgs...)
 	args = append(args, sheetMetalArgs...)
+	args = append(args, nonParametricBaseArgs...)
+	args = append(args, unifiedSurfacingArgs...)
 	return args
 }
 

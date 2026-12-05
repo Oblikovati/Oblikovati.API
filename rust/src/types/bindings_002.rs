@@ -3,6 +3,34 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const CONSTRAINT_UNKNOWN: crate::types::AssemblyConstraintType =
+    crate::types::AssemblyConstraintType(0);
+
+pub const CONSTRAINT_WELL: crate::types::ConstraintStatus =
+    crate::types::ConstraintStatus(std::borrow::Cow::Borrowed("well"));
+
+generated_scalar! { integer,
+#[doc = "```text\nContainment is the result vocabulary for box/region containment queries.\n```"]
+pub struct Containment(pub i32);
+}
+
+pub const CONTINUITY_G0: crate::types::SurfaceContinuity =
+    crate::types::SurfaceContinuity(std::borrow::Cow::Borrowed("g0"));
+
+pub const CONTINUITY_G1: crate::types::SurfaceContinuity =
+    crate::types::SurfaceContinuity(std::borrow::Cow::Borrowed("g1"));
+
+pub const CONTINUITY_G2: crate::types::SurfaceContinuity =
+    crate::types::SurfaceContinuity(std::borrow::Cow::Borrowed("g2"));
+
+pub const CONTINUITY_G3: crate::types::SurfaceContinuity =
+    crate::types::SurfaceContinuity(std::borrow::Cow::Borrowed("g3"));
+
+pub const CONTINUITY_INFINITE: i64 = 1073741824;
+
+pub const CONTINUOUS_CROP_BREAK_MARK: crate::types::CropBreakMarkLineType =
+    crate::types::CropBreakMarkLineType(1);
+
 pub const CONTOUR_ROLL_DRAWING_EDGE: crate::types::DrawingEdgeType =
     crate::types::DrawingEdgeType(7);
 
@@ -422,43 +450,3 @@ pub const DOCK_BOTTOM: crate::types::DockingState = crate::types::DockingState(3
 pub const DOCK_FLOATING: crate::types::DockingState = crate::types::DockingState(0);
 
 pub const DOCK_LEFT: crate::types::DockingState = crate::types::DockingState(1);
-
-generated_scalar! { integer,
-#[doc = "```text\nDockMergeMode specifies how a dockable window joins an occupied dock slot.\n```"]
-pub struct DockMergeMode(pub u8);
-}
-impl From<u8> for DockMergeMode {
-    fn from(value: u8) -> Self {
-        Self(value)
-    }
-}
-impl From<DockMergeMode> for u8 {
-    fn from(value: DockMergeMode) -> Self {
-        value.0
-    }
-}
-
-pub const DOCK_MERGE_SPLIT_HORIZONTAL: crate::types::DockMergeMode = crate::types::DockMergeMode(1);
-
-pub const DOCK_MERGE_SPLIT_VERTICAL: crate::types::DockMergeMode = crate::types::DockMergeMode(2);
-
-pub const DOCK_MERGE_TABBED: crate::types::DockMergeMode = crate::types::DockMergeMode(0);
-
-pub const DOCK_RIGHT: crate::types::DockingState = crate::types::DockingState(2);
-
-pub const DOCK_VIEWPORT_SPLIT: crate::types::DockingState = crate::types::DockingState(4);
-
-generated_scalar! { integer,
-#[doc = "```text\nDockingState is where a dockable window sits — the DockingStateEnum equivalent,\nnarrowed to the positions the host's dockspace honors (M05-F03, #247). It is the\nwindow's INITIAL placement; the user may re-dock it afterwards and the host's\nlayout persistence keeps their arrangement.\n```"]
-pub struct DockingState(pub u8);
-}
-impl From<u8> for DockingState {
-    fn from(value: u8) -> Self {
-        Self(value)
-    }
-}
-impl From<DockingState> for u8 {
-    fn from(value: DockingState) -> Self {
-        value.0
-    }
-}

@@ -44,6 +44,13 @@ type Sweep struct {
 	// PathPoints is an explicit 3D polyline path in cm (each entry an [x,y,z] point), mirroring
 	// how LoftRail.Points overrides its sketch path; nil ⇒ use the PathSketchIndex/PathIndex arg.
 	PathPoints [][]float64 `json:"pathPoints,omitempty"`
+	// Rail2 is an optional second guide rail for bi-rail Class-A surface sweeps.
+	Rail2 *LoftRail `json:"rail2,omitempty"`
+	// BoundaryContinuity holds continuity to adjacent faces along rail boundaries
+	// ("g0" | "g1" | "g2" | "g3" | "implied").
+	BoundaryContinuity string `json:"boundaryContinuity,omitempty"`
+	// Parallel keeps the swept section parallel to its initial orientation along the rail.
+	Parallel bool `json:"parallel,omitempty"`
 }
 
 // Kind reports the feature kind Sweep creates.

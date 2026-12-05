@@ -61,8 +61,11 @@ pub trait SketchBlock {
 
 #[doc = "```text\nSketchBlockColor provides a placed instance's optional color override.\nFor example, SetColor(nil) restores inheritance from its definition.\n```"]
 pub trait SketchBlockColor {
-    fn color(&self) -> Option<Box<crate::types::Color>>;
-    fn set_color(&self, color: Option<Box<crate::types::Color>>) -> Result<(), crate::Error>;
+    fn color(&self) -> Option<std::boxed::Box<crate::types::Color>>;
+    fn set_color(
+        &self,
+        color: Option<std::boxed::Box<crate::types::Color>>,
+    ) -> Result<(), crate::Error>;
 }
 
 #[doc = "```text\nSketchBlockDefinition is the scalar view of a reusable sketch entity group\nowned by a part's component definition (M06-F07,\nOblikovati/Oblikovati#622). The host's model/sketch.BlockDefinition\nsatisfies this via a compile-time assertion.\n```"]
@@ -77,8 +80,11 @@ pub trait SketchBlockDefinition {
 
 #[doc = "```text\nSketchBlockDefinitionColor provides a definition's optional color override.\nFor example, SetColor(nil) restores the owning sketch's default color.\n```"]
 pub trait SketchBlockDefinitionColor {
-    fn color(&self) -> Option<Box<crate::types::Color>>;
-    fn set_color(&self, color: Option<Box<crate::types::Color>>) -> Result<(), crate::Error>;
+    fn color(&self) -> Option<std::boxed::Box<crate::types::Color>>;
+    fn set_color(
+        &self,
+        color: Option<std::boxed::Box<crate::types::Color>>,
+    ) -> Result<(), crate::Error>;
 }
 
 #[doc = "```text\nSketchBlockExploder separates one instance into independent sketch entities.\nFor example, ids, err := block.Explode() returns the new entity identities.\n```"]
@@ -449,12 +455,4 @@ pub trait TransientCurves3d {
         &self,
         points: Option<Vec<crate::types::Point>>,
     ) -> Result<std::sync::Arc<dyn crate::contract::Polyline3d>, crate::Error>;
-}
-
-#[doc = "```text\nTransientGeometry is the single discoverable construction point for the\ntransient-geometry vocabulary (M01-F05, #602) — the reference factory of the\nsame name. Value types (points, vectors, matrices, boxes) are pure data with\ntheir math implemented in [oblikovati.org/api/types]; this factory exists for\nthe curve/surface objects, whose construction validates inputs and whose\nevaluation runs against the host kernel. Constructors error on degenerate\ninput (zero directions, non-positive radii, malformed knot vectors) — they\nnever return a half-valid curve.\n\nExample:\n\n\tcircle, err := tg.CreateCircle(types.NewPoint(0, 0, 0), zAxis, 2.5)\n\tp := circle.Evaluate(0.25) // a quarter of the way around\n\nThe vocabulary is segregated into three embedded capability families\n([TransientCurves3d], [TransientCurves2d], [TransientSurfaces]) so a consumer or\nfake that needs only one axis depends only on that family (Interface Segregation,\naudit I9). TransientGeometry stays their union, so every existing implementer and\ncaller is unaffected — new host code and add-in helpers should accept the narrowest\nfamily they use, not the whole union.\n```"]
-pub trait TransientGeometry:
-    crate::contract::TransientCurves3d
-    + crate::contract::TransientCurves2d
-    + crate::contract::TransientSurfaces
-{
 }

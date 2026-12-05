@@ -211,7 +211,7 @@ pub struct AddTextArgs {
 #[doc = "```text\nunit-bearing; \"\" ⇒ track Height\n```"]
     pub font_size: String => omitted("fontSize", "crate::json::is_zero");
     pub formatting_runs: Option<Vec<crate::types::SketchTextRun>> => omitted("formattingRuns", "crate::json::slice_is_empty");
-    pub line_spacing: Option<Box<crate::types::SketchTextLineSpacing>> => omitted("lineSpacing", "Option::is_none");
+    pub line_spacing: Option<std::boxed::Box<crate::types::SketchTextLineSpacing>> => omitted("lineSpacing", "Option::is_none");
     pub stacked_fractions: Option<Vec<crate::types::SketchTextFraction>> => omitted("stackedFractions", "crate::json::slice_is_empty");
     pub linked_fields: Option<Vec<crate::types::SketchTextField>> => omitted("linkedFields", "crate::json::slice_is_empty");
 }
@@ -285,6 +285,35 @@ generated_dto! {
 pub struct AllConstraintGlyphsVisibilityArgs {
     pub sketch_index: i64 => required("sketchIndex");
     pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nAnalysisContinuityArgs is the request of [MethodAnalysisContinuity]: evaluate\nG0/G1/G2/G3 geometric continuity between two surface edges or two curve endpoints.\nPosition gaps and sample points are in database units (cm).\n```"]
+pub struct AnalysisContinuityArgs {
+    pub a: crate::wire::ContinuityEntityRef => required("a");
+    pub b: crate::wire::ContinuityEntityRef => required("b");
+    pub samples: i64 => omitted("samples", "crate::json::is_zero");
+    pub tolerances: Option<std::boxed::Box<crate::wire::ContinuityTolerances>> => omitted("tolerances", "Option::is_none");
+    pub curvature_normalization: String => omitted("curvatureNormalization", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nAnalysisContinuityResult is the response of [MethodAnalysisContinuity]: worst-case\nand per-sample G0/G1/G2/G3 deviations plus pass flags. MaxG0Gap and sample points\nare in database units (cm).\n```"]
+pub struct AnalysisContinuityResult {
+    pub mode: String => required("mode");
+    pub curvature_normalization: String => required("curvatureNormalization");
+    pub max_g0_gap: f64 => finite("maxG0Gap");
+    pub max_g1_angle_deg: f64 => finite("maxG1AngleDeg");
+    pub max_g2_curv_diff: f64 => finite("maxG2CurvDiff");
+    pub max_g3_rate_diff: f64 => omitted_finite("maxG3RateDiff", "crate::json::is_zero");
+    pub pass_g0: bool => required("passG0");
+    pub pass_g1: bool => required("passG1");
+    pub pass_g2: bool => required("passG2");
+    pub pass_g3: bool => omitted("passG3", "crate::json::is_zero");
+    pub achieved: String => required("achieved");
+    pub samples: Option<Vec<crate::wire::ContinuitySample>> => omitted("samples", "crate::json::slice_is_empty");
 }
 }
 
@@ -367,7 +396,7 @@ pub struct AssemblyConstraintInfo {
     pub b: crate::wire::ConstraintGeomRef => required("b");
     pub value: f64 => omitted_finite("value", "crate::json::is_zero");
     pub solution: String => omitted("solution", "crate::json::is_zero");
-    pub limits: Option<Box<crate::wire::ConstraintLimits>> => omitted("limits", "Option::is_none");
+    pub limits: Option<std::boxed::Box<crate::wire::ConstraintLimits>> => omitted("limits", "Option::is_none");
     pub health: String => omitted("health", "crate::json::is_zero");
     pub suppressed: bool => omitted("suppressed", "crate::json::is_zero");
 }
@@ -427,33 +456,5 @@ pub struct AssemblyFeaturesChangedEvent {
     pub type_: String => required("type");
     pub document: u64 => required("document");
     pub features: Option<Vec<crate::wire::AssemblyFeatureHealth>> => omitted("features", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAssemblyFeaturesResult is the reply of [MethodAssemblyFeaturesList]: the feature\nprogram in order plus the end-of-features marker state.\n```"]
-pub struct AssemblyFeaturesResult {
-    pub features: Option<Vec<crate::wire::AssemblyFeatureInfo>> => required("features");
-    pub end_of_features: i64 => required("endOfFeatures");
-    pub rolled_back: bool => required("rolledBack");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAssemblyHealthResult is the reply of [MethodAssemblyConstraintsSolve] and\n[MethodAssemblyConstraintsHealth]: the assembly's overall constraint health\n([types.HealthStatus] string), counts of constraints and redundant (over-constraining)\nones, the total remaining free DOF, and the per-occurrence DOF breakdown.\n```"]
-pub struct AssemblyHealthResult {
-    pub status: String => required("status");
-    pub constraints: i64 => required("constraints");
-    pub redundant: i64 => required("redundant");
-    pub degrees_of_freedom: i64 => required("degreesOfFreedom");
-    pub occurrences: Option<Vec<crate::wire::OccurrenceDOFInfo>> => omitted("occurrences", "crate::json::slice_is_empty");
-    pub converged: bool => required("converged");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAssemblyJointResult is the reply of the single-joint add/mutate operations: the affected\njoint's info (after the assembly re-solves).\n```"]
-pub struct AssemblyJointResult {
-    pub joint: crate::wire::JointInfo => required("joint");
 }
 }

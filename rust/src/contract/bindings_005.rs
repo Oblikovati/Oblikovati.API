@@ -3,6 +3,14 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+#[doc = "```text\nTransientGeometry is the single discoverable construction point for the\ntransient-geometry vocabulary (M01-F05, #602) — the reference factory of the\nsame name. Value types (points, vectors, matrices, boxes) are pure data with\ntheir math implemented in [oblikovati.org/api/types]; this factory exists for\nthe curve/surface objects, whose construction validates inputs and whose\nevaluation runs against the host kernel. Constructors error on degenerate\ninput (zero directions, non-positive radii, malformed knot vectors) — they\nnever return a half-valid curve.\n\nExample:\n\n\tcircle, err := tg.CreateCircle(types.NewPoint(0, 0, 0), zAxis, 2.5)\n\tp := circle.Evaluate(0.25) // a quarter of the way around\n\nThe vocabulary is segregated into three embedded capability families\n([TransientCurves3d], [TransientCurves2d], [TransientSurfaces]) so a consumer or\nfake that needs only one axis depends only on that family (Interface Segregation,\naudit I9). TransientGeometry stays their union, so every existing implementer and\ncaller is unaffected — new host code and add-in helpers should accept the narrowest\nfamily they use, not the whole union.\n```"]
+pub trait TransientGeometry:
+    crate::contract::TransientCurves3d
+    + crate::contract::TransientCurves2d
+    + crate::contract::TransientSurfaces
+{
+}
+
 #[doc = "```text\nTransientObjects is the discoverable construction point for the utility\ncollections, mirroring the reference factory so add-in code ports naturally\n(geometry construction is [TransientGeometry]).\n```"]
 pub trait TransientObjects {
     #[doc = "```text\nCreateNameValueMap returns an empty ordered options bag.\n```"]

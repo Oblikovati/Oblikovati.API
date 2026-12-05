@@ -34,3 +34,57 @@ type CreaseFreeformEdgesArgs struct {
 	Edges     [][2]int `json:"edges"`
 	Sharpness float64  `json:"sharpness"`
 }
+
+const (
+	// MethodFreeformConvertToNurbs converts a placed Freeform (SubD) cage feature
+	// into exact NURBS SurfaceBody patches ready for Trim, Surface Fillet, Align,
+	// and Project Cut Edges (Unified UX Freeform ↔ NURBS bridge).
+	MethodFreeformConvertToNurbs = "freeform.convertToNurbs"
+	// MethodFreeformGetCage reads back the persistent control cage (vertices in cm,
+	// faces, creased edges, and subdivision level) of a placed Freeform feature.
+	MethodFreeformGetCage = "freeform.getCage"
+)
+
+// FreeformConvertToNurbsArgs is the request of [MethodFreeformConvertToNurbs].
+// ID names the placed Freeform feature; Replace (default false) suppresses the
+// source cage body in favor of the NURBS patches; Name optionally names the
+// resulting feature.
+type FreeformConvertToNurbsArgs struct {
+	ID      uint64 `json:"id"`
+	Replace bool   `json:"replace,omitempty"`
+	Name    string `json:"name,omitempty"`
+}
+
+// FreeformConvertToNurbsResult is the response of [MethodFreeformConvertToNurbs].
+type FreeformConvertToNurbsResult struct {
+	Feature FeatureDetail  `json:"feature"`
+	Outputs FeatureOutputs `json:"outputs"`
+}
+
+// FreeformGetCageArgs is the request of [MethodFreeformGetCage].
+type FreeformGetCageArgs struct {
+	ID uint64 `json:"id"`
+}
+
+// FreeformCageEdge describes one creased edge of a Freeform control cage.
+type FreeformCageEdge struct {
+	A         int     `json:"a"`
+	B         int     `json:"b"`
+	Sharpness float64 `json:"sharpness"`
+}
+
+// FreeformCageFace describes one polygonal face of a Freeform control cage by
+// ordered vertex indices.
+type FreeformCageFace struct {
+	Vertices []int `json:"vertices"`
+}
+
+// FreeformGetCageResult is the response of [MethodFreeformGetCage]. Vertex
+// coordinates are [x, y, z] in database units (cm).
+type FreeformGetCageResult struct {
+	ID           uint64             `json:"id"`
+	Level        int                `json:"level"`
+	Vertices     [][3]float64       `json:"vertices"`
+	Faces        []FreeformCageFace `json:"faces"`
+	CreasedEdges []FreeformCageEdge `json:"creasedEdges,omitempty"`
+}

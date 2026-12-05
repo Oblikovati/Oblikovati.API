@@ -11,29 +11,34 @@ type BodyIndexArgs struct {
 	BodyIndex int `json:"bodyIndex"`
 }
 
-// BodyInfo is one body's summary in [MethodBodyList]'s result. Name is the body's display
-// name ("Solid1" by default, overridable with [MethodBodyRename]); Visible reports whether it
-// is shown, toggled with [MethodBodySetVisible] — the body-level API multi-body workflows
-// (Combine, Split, Mold) need to enumerate, rename and show/hide their results. Key is the
-// body's persistent reference key (stable across recompute), the handle used to assign a color
-// style; Style is the assigned color-style name, empty when the body wears its plain appearance.
-// MaterialID is the body's effective assigned material id — its own override if set, else the
-// part-default material — and is empty when no material is assigned; resolve it to properties
-// with [MethodMaterialsGet]. It is the read-back counterpart of [MethodModelAssignMaterial]
-// (write-only), letting an analysis add-in build a per-body material model.
+// BodyInfo is one body's summary in [MethodBodyList]'s result (unified across
+// wire, surface, solid, and composite bodies — G7). Name is the body's display
+// name ("Solid1" / "Srf1" by default, overridable with [MethodBodyRename]);
+// Visible reports whether it is shown, toggled with [MethodBodySetVisible].
+// Key is the body's persistent reference key (stable across recompute).
+// FeatureID and FeatureName identify the producer feature; Kind classifies the
+// body as "wire", "surface", "solid", or "composite"; FaceKeys and EdgeKeys
+// carry the body's persistent topology keys; CollectionID links to a browser
+// collection/layer when assigned. Coordinates on body queries are in cm.
 type BodyInfo struct {
-	Index      int    `json:"index"`
-	Name       string `json:"name"`
-	Solid      bool   `json:"solid"`
-	Visible    bool   `json:"visible"`
-	Faces      int    `json:"faces"`
-	Edges      int    `json:"edges"`
-	Vertices   int    `json:"vertices"`
-	Shells     int    `json:"shells"`
-	Wires      int    `json:"wires"`
-	Key        string `json:"key,omitempty"`
-	Style      string `json:"style,omitempty"`
-	MaterialID string `json:"materialID,omitempty"`
+	Index        int      `json:"index"`
+	Name         string   `json:"name"`
+	Solid        bool     `json:"solid"`
+	Visible      bool     `json:"visible"`
+	Faces        int      `json:"faces"`
+	Edges        int      `json:"edges"`
+	Vertices     int      `json:"vertices"`
+	Shells       int      `json:"shells"`
+	Wires        int      `json:"wires"`
+	Key          string   `json:"key,omitempty"`
+	Style        string   `json:"style,omitempty"`
+	MaterialID   string   `json:"materialID,omitempty"`
+	FeatureID    uint64   `json:"featureId,omitempty"`
+	FeatureName  string   `json:"featureName,omitempty"`
+	Kind         string   `json:"kind,omitempty"`
+	FaceKeys     []string `json:"faceKeys,omitempty"`
+	EdgeKeys     []string `json:"edgeKeys,omitempty"`
+	CollectionID string   `json:"collectionId,omitempty"`
 }
 
 // BodyRenameArgs is the request of [MethodBodyRename]: set the display name of the body at

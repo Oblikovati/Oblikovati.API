@@ -4,459 +4,456 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
-#[doc = "```text\nListFontsResult is the response of [MethodFontsList]: every face the picker can offer — the\napplication's bundled faces plus the fonts installed on the host.\n```"]
-pub struct ListFontsResult {
-    pub faces: Option<Vec<crate::wire::FontFace>> => required("faces");
+#[doc = "```text\nIsPointInsideArgs is the request of [MethodBodyIsPointInside]. ShellIndex\n(when non-nil) classifies against one shell's bounded region instead of the\nwhole body's material.\n```"]
+pub struct IsPointInsideArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub shell_index: Option<std::boxed::Box<i64>> => omitted("shellIndex", "Option::is_none");
+    pub point: Option<Vec<f64>> => finite("point");
+#[doc = "```text\nOnTolerance is the distance treated as ON the boundary (0 → 1e-6 cm).\n```"]
+    pub on_tolerance: f64 => omitted_finite("onTolerance", "crate::json::is_zero");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nListHighlightSetsResult is the response of [MethodModelHighlightSetList].\n```"]
-pub struct ListHighlightSetsResult {
-    pub sets: Option<Vec<crate::wire::HighlightSetInfo>> => required("sets");
+#[doc = "```text\nIsPointInsideResult is the response of [MethodBodyIsPointInside].\n```"]
+pub struct IsPointInsideResult {
+    pub containment: String => required("containment");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nListMaterialsResult is the list response.\n```"]
-pub struct ListMaterialsResult {
-    pub materials: Option<Vec<crate::wire::MaterialInfo>> => required("materials");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListMiniToolbarsResult is the response of [MethodMiniToolbarList], in creation\norder.\n```"]
-pub struct ListMiniToolbarsResult {
-    pub toolbars: Option<Vec<crate::wire::MiniToolbarSpec>> => required("toolbars");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListOptionGroupsResult is the response of [MethodOptionsListGroups].\n```"]
-pub struct ListOptionGroupsResult {
-    pub groups: Option<Vec<String>> => required("groups");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListParameterGroupsResult is the response of [MethodParametersGroupsList].\n```"]
-pub struct ListParameterGroupsResult {
-    pub groups: Option<Vec<crate::wire::ParameterGroupInfo>> => omitted("groups", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListParametersResult is the response of [MethodParametersList].\n```"]
-pub struct ListParametersResult {
-    pub parameters: Option<Vec<crate::wire::ParameterInfo>> => required("parameters");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListPaths3DResult is the response of [MethodSketch3DPaths].\n```"]
-pub struct ListPaths3DResult {
-    pub paths: Option<Vec<crate::wire::Path3DInfo>> => required("paths");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListPointCloudCropsArgs is the request of [MethodPointCloudsListCrops]: the owning cloud's name.\n```"]
-pub struct ListPointCloudCropsArgs {
-    pub cloud: String => required("cloud");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListPointCloudCropsResult is the response of [MethodPointCloudsListCrops].\n```"]
-pub struct ListPointCloudCropsResult {
-    pub crops: Option<Vec<crate::wire::PointCloudCropInfo>> => required("crops");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListPointCloudsResult is the response of [MethodPointCloudsList].\n```"]
-pub struct ListPointCloudsResult {
-    pub point_clouds: Option<Vec<crate::wire::PointCloudInfo>> => required("pointClouds");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListProfiles3DResult is the response of [MethodSketch3DProfiles].\n```"]
-pub struct ListProfiles3DResult {
-    pub profiles: Option<Vec<crate::wire::Profile3DInfo>> => required("profiles");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListProfilesResult is the response of [MethodSketchProfiles].\n```"]
-pub struct ListProfilesResult {
-    pub profiles: Option<Vec<crate::wire::ProfileInfo>> => required("profiles");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListPropertiesArgs is the request of [MethodDocumentsListProperties]: the document whose\nproperties to enumerate (by session id from documents.list).\n```"]
-pub struct ListPropertiesArgs {
+#[doc = "```text\nJointEventPayload is the body of the assembly joint events ([EventAssemblyJointAdded],\n[EventAssemblyJointDeleted]): which assembly (Document), and the affected joint's id and\nkind.\n```"]
+pub struct JointEventPayload {
+    pub type_: String => required("type");
     pub document: u64 => required("document");
+    pub joint: u64 => required("joint");
+    pub kind: String => omitted("kind", "crate::json::is_zero");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nListPropertiesResult is the response of [MethodDocumentsListProperties]: every property of\nthe document, across all its sets, in set then insertion order.\n```"]
-pub struct ListPropertiesResult {
-    pub properties: Option<Vec<crate::wire::PropertyInfo>> => required("properties");
+#[doc = "```text\nJointInfo is one row of the assembly's joint set: its session id, kind, name, the two\njoint-origin geometry inputs, the flip flag, optional limits, the free DOF the joint\nleaves, health, and suppression.\n```"]
+pub struct JointInfo {
+    pub id: u64 => required("id");
+    pub type_: String => required("type");
+    pub name: String => required("name");
+    pub a: crate::wire::ConstraintGeomRef => required("a");
+    pub b: crate::wire::ConstraintGeomRef => required("b");
+    pub flip: bool => omitted("flip", "crate::json::is_zero");
+    pub degrees_of_freedom: i64 => required("degreesOfFreedom");
+    pub limits: Option<std::boxed::Box<crate::wire::JointLimits>> => omitted("limits", "Option::is_none");
+    pub health: String => omitted("health", "crate::json::is_zero");
+    pub suppressed: bool => omitted("suppressed", "crate::json::is_zero");
+#[doc = "```text\nSeating and state (#1970/#1974). Gap is the axial seating between the two origins;\nLinearPosition/AngularPosition are where the joint rests along its free DOF; Locked freezes\nthat DOF (so DegreesOfFreedom reads 0); Protected shields it from other relationships.\n```"]
+    pub gap: f64 => omitted_finite("gap", "crate::json::is_zero");
+    pub linear_position: f64 => omitted_finite("linearPosition", "crate::json::is_zero");
+    pub angular_position: f64 => omitted_finite("angularPosition", "crate::json::is_zero");
+    pub locked: bool => omitted("locked", "crate::json::is_zero");
+    pub protected: bool => omitted("protected", "crate::json::is_zero");
+#[doc = "```text\nOrigin definition (#1973): how each of the two joint origins is positioned\n(types.AssemblyJointOriginMode: \"infer\"/\"offset\"/\"betweenTwoFaces\") and, for an offset origin,\nits X/Y offset in the frame's plane.\n```"]
+    pub origin_one_mode: String => omitted("originOneMode", "crate::json::is_zero");
+    pub origin_two_mode: String => omitted("originTwoMode", "crate::json::is_zero");
+    pub origin_one_x_offset: f64 => omitted_finite("originOneXOffset", "crate::json::is_zero");
+    pub origin_one_y_offset: f64 => omitted_finite("originOneYOffset", "crate::json::is_zero");
+    pub origin_two_x_offset: f64 => omitted_finite("originTwoXOffset", "crate::json::is_zero");
+    pub origin_two_y_offset: f64 => omitted_finite("originTwoYOffset", "crate::json::is_zero");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nListRetrievableDimensionsArgs is the request of [MethodDrawingDimensionsListRetrievable]: the base\nview whose referenced model's parametric dimensions to list (#1991).\n```"]
-pub struct ListRetrievableDimensionsArgs {
-    pub view_name: String => required("viewName");
+#[doc = "```text\nJointLimits bounds a joint's driven values: a linear range (slider/cylindrical\ntranslation, cm) and an angular range (rotational/cylindrical rotation, radians). Each\nbound is independently optional.\n```"]
+pub struct JointLimits {
+    pub has_linear_min: bool => omitted("hasLinearMin", "crate::json::is_zero");
+    pub linear_min: f64 => omitted_finite("linearMin", "crate::json::is_zero");
+    pub has_linear_max: bool => omitted("hasLinearMax", "crate::json::is_zero");
+    pub linear_max: f64 => omitted_finite("linearMax", "crate::json::is_zero");
+    pub has_angular_min: bool => omitted("hasAngularMin", "crate::json::is_zero");
+    pub angular_min: f64 => omitted_finite("angularMin", "crate::json::is_zero");
+    pub has_angular_max: bool => omitted("hasAngularMax", "crate::json::is_zero");
+    pub angular_max: f64 => omitted_finite("angularMax", "crate::json::is_zero");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nListRibbonResult is the response of [MethodRibbonList]: the ribbon currently shown for the\nactive document (Key is ZeroDoc when none is open), with its tabs/panels/controls. It is\nthe discovery surface an add-in reads to find the internal names to insert into (it lists\nthe contents of the ribbon). Contextual tabs (e.g. Sketch) appear only when their\nenvironment is active.\n```"]
-pub struct ListRibbonResult {
-    pub key: crate::types::RibbonKey => required("key");
-    pub tabs: Option<Vec<crate::wire::RibbonTabInfo>> => omitted("tabs", "crate::json::slice_is_empty");
+#[doc = "```text\nKeyedObjectRef is one string-keyed object reference: the canonical element\nof an ObjectCollectionByVariant over the wire.\n```"]
+pub struct KeyedObjectRef {
+    pub key: String => required("key");
+    pub ref_: crate::types::ObjectRef => required("ref");
+}
+}
+
+#[doc = "```text\nKeyedObjectRefList is the ordered, string-keyed object-reference list.\n```"]
+pub type KeyedObjectRefList = Option<Vec<crate::wire::KeyedObjectRef>>;
+
+generated_dto! {
+#[doc = "```text\nKeymapExport is the response of [MethodKeymapExport] and the request of\n[MethodKeymapImport]: the user's full customization delta, portable across installs.\nKeys are action ids; chord values are canonical chord strings. Importing replaces the\ncurrent customization.\n```"]
+pub struct KeymapExport {
+    pub chords: Option<std::collections::BTreeMap<String, String>> => omitted("chords", "crate::json::map_is_empty");
+    pub aliases: Option<std::collections::BTreeMap<String, String>> => omitted("aliases", "crate::json::map_is_empty");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nListSheetsResult is the response of [MethodDrawingListSheets]: every sheet (the\nactive one flagged) and the drawing's primary referenced model, if set.\n```"]
-pub struct ListSheetsResult {
-    pub sheets: Option<Vec<crate::wire::SheetInfo>> => required("sheets");
-    pub model_reference: String => omitted("modelReference", "crate::json::is_zero");
+#[doc = "```text\nLODInfo is one level-of-detail representation: its identity and the count of suppressed\noccurrences.\n```"]
+pub struct LODInfo {
+    pub representation_info: crate::wire::RepresentationInfo => raw(flatten, deserialize_with = "crate::json::null_default");
+    pub suppressed_count: i64 => omitted("suppressedCount", "crate::json::is_zero");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nListSketches3DResult is the response of [MethodSketch3DList].\n```"]
-pub struct ListSketches3DResult {
-    pub sketches: Option<Vec<crate::wire::Sketch3DInfo>> => required("sketches");
+#[doc = "```text\nResult envelopes.\n```"]
+pub struct LODResult {
+    pub representation: crate::wire::LODInfo => required("representation");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nListSketchesResult is the response of [MethodSketchList].\n```"]
-pub struct ListSketchesResult {
-    pub sketches: Option<Vec<crate::wire::SketchInfo>> => required("sketches");
+#[doc = "```text\nResult envelopes.\n```"]
+pub struct LODsResult {
+    pub representations: Option<Vec<crate::wire::LODInfo>> => required("representations");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nListStandardsResult is the response of [MethodDrawingStylesListStandards]: the available\ndrafting standards and the active one.\n```"]
-pub struct ListStandardsResult {
-    pub standards: Option<Vec<String>> => required("standards");
-    pub active: String => required("active");
+#[doc = "```text\nLanguageInfoResult is the response of [MethodLanguageInfo]: the host's locale as\na BCP-47 tag (e.g. \"en-US\"), for add-ins formatting numbers/dates to match.\nTranslated-name catalogs do not exist yet; command display names are canonical\n(the #160 ADR records the declined translation surface).\n```"]
+pub struct LanguageInfoResult {
+    pub locale: String => required("locale");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nListThemesResult is the response of [MethodThemeList].\n```"]
-pub struct ListThemesResult {
-    pub themes: Option<Vec<crate::wire::ThemeSummary>> => required("themes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListViewFramesResult is the response of [MethodWindowsListFrames].\n```"]
-pub struct ListViewFramesResult {
-    pub frames: Option<Vec<crate::wire::ViewFrameInfo>> => required("frames");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListViewTabsResult is the response of [MethodWindowsListTabs], in strip order.\n```"]
-pub struct ListViewTabsResult {
-    pub tabs: Option<Vec<crate::wire::ViewTabInfo>> => required("tabs");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListViewportLegendsResult is the response of [MethodClientGraphicsListLegends].\n```"]
-pub struct ListViewportLegendsResult {
-    pub legends: Option<Vec<crate::wire::ViewportLegendSpec>> => required("legends");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListViewsArgs is the request of [MethodViewsList]: which document to enumerate.\n```"]
-pub struct ListViewsArgs {
-#[doc = "```text\n0 ⇒ active document\n```"]
+#[doc = "```text\nLayoutResult is the response of [MethodViewsGetLayout] / [MethodViewsSetLayout]: the\ndocument's current tiling layout.\n```"]
+pub struct LayoutResult {
     pub document: u64 => omitted("document", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListViewsResult is the response of [MethodViewsList]: every view of a document, which\none is active, and the current tiling layout.\n```"]
-pub struct ListViewsResult {
-    pub views: Option<Vec<crate::wire::ViewInfo>> => required("views");
-    pub active_index: i64 => required("activeIndex");
     pub layout: crate::types::ViewLayout => required("layout");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nListWebViewsResult is the response of [MethodDialogsListWebViews], in creation\norder — the WebView(s) enumeration.\n```"]
-pub struct ListWebViewsResult {
-    pub views: Option<Vec<crate::wire::WebDialogSpec>> => required("views");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWorkAxesArgs is the (optional) request of [MethodWorkAxesList]. An empty request lists the\nactive part/assembly's own datum axes, hiding construction axes. Occurrence, when set, is an\nassembly occurrence path (instance names, top-down) whose component's datum axes are listed\ninstead, each returned as an occurrence-qualified ref (\"occ/<path>/axis/N\") resolved through\nthat occurrence's context transform (#1857). IncludeConstruction, when true, also lists\nconstruction (hidden, consumer-tied) axes (#1849).\n```"]
-pub struct ListWorkAxesArgs {
-    pub occurrence: Option<Vec<String>> => omitted("occurrence", "crate::json::slice_is_empty");
-    pub include_construction: bool => omitted("includeConstruction", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWorkAxesResult is the response of [MethodWorkAxesList].\n```"]
-pub struct ListWorkAxesResult {
-    pub axes: Option<Vec<crate::wire::WorkAxisInfo>> => required("axes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWorkPlanesArgs is the (optional) request of [MethodWorkPlanesList]. An empty request lists\nthe active part/assembly's own datum planes, hiding construction planes. Occurrence, when set,\nis an assembly occurrence path (instance names, top-down) whose component's datum planes are\nlisted instead, each returned as an occurrence-qualified ref (\"occ/<path>/plane/N\") resolved\nthrough that occurrence's context transform (#1857). IncludeConstruction, when true, also lists\nconstruction (hidden, consumer-tied) planes (#1849).\n```"]
-pub struct ListWorkPlanesArgs {
-    pub occurrence: Option<Vec<String>> => omitted("occurrence", "crate::json::slice_is_empty");
-    pub include_construction: bool => omitted("includeConstruction", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWorkPlanesResult is the response of [MethodWorkPlanesList].\n```"]
-pub struct ListWorkPlanesResult {
-    pub planes: Option<Vec<crate::wire::WorkPlaneInfo>> => required("planes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWorkPointsArgs is the (optional) request of [MethodWorkPointsList]. An empty request lists\nthe active part/assembly's own datum points, hiding construction points. Occurrence, when set,\nis an assembly occurrence path (instance names, top-down) whose component's datum points are\nlisted instead, each returned as an occurrence-qualified ref (\"occ/<path>/point/N\") resolved\nthrough that occurrence's context transform (#1857). IncludeConstruction, when true, also lists\nconstruction (hidden, consumer-tied) points (#1849).\n```"]
-pub struct ListWorkPointsArgs {
-    pub occurrence: Option<Vec<String>> => omitted("occurrence", "crate::json::slice_is_empty");
-    pub include_construction: bool => omitted("includeConstruction", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWorkPointsResult is the response of [MethodWorkPointsList].\n```"]
-pub struct ListWorkPointsResult {
-    pub points: Option<Vec<crate::wire::WorkPointInfo>> => required("points");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWorkSurfacesResult is the response of [MethodWorkSurfacesList].\n```"]
-pub struct ListWorkSurfacesResult {
-    pub surfaces: Option<Vec<crate::wire::WorkSurfaceInfo>> => required("surfaces");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLoadEnvironmentImageArgs is the request of [MethodEnvironmentLoadImage]: the path to an\nequirectangular HDR file (.hdr) to use as the environment.\n```"]
-pub struct LoadEnvironmentImageArgs {
-    pub file_path: String => required("filePath");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLoadFullDocumentArgs identifies an express assembly to load with its components.\n```"]
-pub struct LoadFullDocumentArgs {
-    pub id: u64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocateUsingPointArgs is the request of [MethodBodyLocateUsingPoint].\n```"]
-pub struct LocateUsingPointArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub point: Option<Vec<f64>> => finite("point");
-#[doc = "```text\nEntityKind filters the search (\"vertex\"/\"edge\"/\"face\"; empty = any).\n```"]
-    pub entity_kind: String => omitted("entityKind", "crate::json::is_zero");
-#[doc = "```text\nProximityTolerance bounds the accepted distance (cm).\n```"]
-    pub proximity_tolerance: f64 => finite("proximityTolerance");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocateUsingPointResult is the response of [MethodBodyLocateUsingPoint].\n```"]
-pub struct LocateUsingPointResult {
-    pub found: bool => required("found");
-    pub entity: crate::wire::LocatedEntityInfo => required("entity");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocatedEntityInfo describes one located/hit entity.\n```"]
-pub struct LocatedEntityInfo {
-    pub kind: String => required("kind");
-#[doc = "```text\nKey is the persistent reference key; TransientKey the session id.\n```"]
-    pub key: String => required("key");
-    pub transient_key: u64 => required("transientKey");
-#[doc = "```text\nPoint is the closest/hit point on the entity; Distance from the query\npoint (or along the ray for [MethodBodyFindUsingRay]).\n```"]
-    pub point: Option<Vec<f64>> => omitted_finite("point", "crate::json::slice_is_empty");
-    pub distance: f64 => finite("distance");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogLineSpec is one structured entry in a PanelLogView streaming solver console.\n```"]
-pub struct LogLineSpec {
-    pub text: String => required("text");
-    pub severity: crate::types::MessageSeverity => omitted("severity", "crate::json::is_zero");
-    pub timestamp: String => omitted("timestamp", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogRecord is one entry of the host operation trace. A record is either an operation entry\n(Method set — a router call, with DurationMicros and OK/Error/Panic) or a structured log\nentry (Method empty — a captured slog record with Message). Panic carries the recovered\nvalue and Stack the goroutine stack when a handler panicked (the kernel-bug signal).\n```"]
-pub struct LogRecord {
-    pub seq: u64 => required("seq");
-#[doc = "```text\nUnix ms when the record was created\n```"]
-    pub time_millis: i64 => required("timeMillis");
-#[doc = "```text\ndebug|info|warn|error\n```"]
-    pub level: String => required("level");
-    pub method: String => omitted("method", "crate::json::is_zero");
-    pub duration_micros: i64 => omitted("durationMicros", "crate::json::is_zero");
-    pub ok: bool => omitted("ok", "crate::json::is_zero");
-    pub message: String => omitted("message", "crate::json::is_zero");
-    pub error: String => omitted("error", "crate::json::is_zero");
-    pub panic: String => omitted("panic", "crate::json::is_zero");
-    pub stack: String => omitted("stack", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogsResult is the response of [MethodLogsTail]: the matching records oldest-first, the\nnext cursor to poll with (the highest Seq seen, or SinceSeq when none matched), and\nDropped — how many records aged out of the ring buffer before this poll (a hint that the\ncaller polled too slowly to see everything).\n```"]
-pub struct LogsResult {
-    pub records: Option<Vec<crate::wire::LogRecord>> => required("records");
-    pub next_seq: u64 => required("nextSeq");
-    pub dropped: u64 => omitted("dropped", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogsTailArgs is the request of [MethodLogsTail]. SinceSeq returns only records with a\nsequence strictly greater than it (0 ⇒ from the oldest retained record); Level filters to\nrecords at or above a minimum severity (\"debug\"|\"info\"|\"warn\"|\"error\", empty ⇒ all); Max\ncaps how many records are returned (0 ⇒ a server default).\n```"]
-pub struct LogsTailArgs {
-    pub since_seq: u64 => omitted("sinceSeq", "crate::json::is_zero");
-    pub level: String => omitted("level", "crate::json::is_zero");
-    pub max: i64 => omitted("max", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nManipulatorDragEvent is the push event (type [EventManipulatorDrag]) streaming a\nhandle gesture: Phase is \"start\", \"move\" or \"end\"; Position is the handle's\ndragged world position (on the view plane through its start, snapped per the\ncontext's inference).\n```"]
-pub struct ManipulatorDragEvent {
-#[doc = "```text\nalways EventManipulatorDrag\n```"]
-    pub type_: String => required("type");
-    pub gizmo: String => required("gizmo");
-    pub handle: String => required("handle");
-    pub phase: String => required("phase");
+#[doc = "```text\nLightInfo is the JSON shape of one scene light — the element of [LightListResult] and the\npayload of [MethodLightingAddLight] / [MethodLightingSetLight]. Direction/Position are\nworld-space (cm); Color is the light color and Intensity scales it.\n```"]
+pub struct LightInfo {
+    pub index: i64 => required("index");
+    pub light_type: crate::types::LightTypeEnum => required("lightType");
+    pub light_definition_type: crate::types::LightDefinitionTypeEnum => required("definitionType");
+    pub on: bool => required("on");
+    pub color: crate::types::Rgba => required("color");
+    pub intensity: f64 => finite("intensity");
+    pub direction: crate::types::Vector => raw(rename = "direction");
     pub position: crate::types::Point => raw(rename = "position");
-    pub context: crate::wire::DragContext => required("context");
+    pub spot_inner_angle: f64 => finite("spotInnerAngle");
+    pub spot_outer_angle: f64 => finite("spotOuterAngle");
+    pub attenuation: [f64; 3] => finite("attenuation");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nManipulatorHandleSpec is one add-in drag handle: a world-space hotspot of\nRadiusPx pixels, typically placed over the add-in's client graphics — the\ncustom-gizmo building block (ManipulatorEvents).\n```"]
-pub struct ManipulatorHandleSpec {
-    pub id: String => required("id");
-    pub position: crate::types::Point => raw(rename = "position");
-    pub direction: Option<Box<crate::types::UnitVector>> => omitted("direction", "Option::is_none");
-    pub label: String => omitted("label", "crate::json::is_zero");
-    pub color_role: crate::types::OverlayColorRole => omitted("colorRole", "crate::json::is_zero");
-    pub radius_px: f64 => omitted_finite("radiusPx", "crate::json::is_zero");
+#[doc = "```text\nLightListResult is the response of [MethodLightingListLights].\n```"]
+pub struct LightListResult {
+    pub lights: Option<Vec<crate::wire::LightInfo>> => required("lights");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nMapEntityArgs maps one topology entity between the folded model and the developed flat by\nreference key. Key is a topology reference key as model.referenceKeys reports it (so a key\ncan be fed straight back in); ToFlat maps folded→flat (false maps flat→folded). The mapping\nis face-level: a folded top/bottom face maps to the flat front/back face and back.\n```"]
-pub struct MapEntityArgs {
-    pub key: String => required("key");
-    pub to_flat: bool => omitted("toFlat", "crate::json::is_zero");
+#[doc = "```text\nLightingStyleInfo is one entry of [LightingStyleListResult]: a selectable style and whether\nit is the active one.\n```"]
+pub struct LightingStyleInfo {
+    pub name: String => required("name");
+    pub active: bool => required("active");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nMapEntityResult is the reply of mapEntity: the corresponding entity's reference key, its\nkind (\"face\"), and whether a counterpart was found.\n```"]
-pub struct MapEntityResult {
-    pub key: String => omitted("key", "crate::json::is_zero");
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-    pub found: bool => required("found");
+#[doc = "```text\nLightingStyleListResult is the response of [MethodLightingListStyles].\n```"]
+pub struct LightingStyleListResult {
+    pub styles: Option<Vec<crate::wire::LightingStyleInfo>> => required("styles");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nMarkingMenuItem is one radial slot: the command it runs, placed at a quadrant.\n```"]
-pub struct MarkingMenuItem {
-    pub quadrant: crate::types::ScreenQuadrant => required("quadrant");
-    pub command_id: String => required("commandId");
+#[doc = "```text\nLightingStyleView is the JSON shape of the active lighting style — the response of\n[MethodLightingGetStyle] and [MethodLightingSetStyle].\n```"]
+pub struct LightingStyleView {
+    pub name: String => required("name");
+    pub style_type: crate::types::LightingStyleTypeEnum => required("styleType");
+    pub ambience: f64 => finite("ambience");
+    pub brightness: f64 => finite("brightness");
+    pub exposure: f64 => finite("exposure");
+    pub ibl_brightness: f64 => finite("iblBrightness");
+    pub ibl_rotation: f64 => finite("iblRotation");
+    pub shadow_density: f64 => finite("shadowDensity");
+    pub shadow_softness: f64 => finite("shadowSoftness");
+    pub shadow_dir: crate::types::ShadowDirectionEnum => required("shadowDirection");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nMarkingMenuView is one environment's radial marking menu: up to eight quadrant\nslots plus the linear overflow items below them.\n```"]
-pub struct MarkingMenuView {
-    pub environment: crate::types::Environment => required("environment");
-    pub quadrants: Option<Vec<crate::wire::MarkingMenuItem>> => omitted("quadrants", "crate::json::slice_is_empty");
-    pub overflow: Option<Vec<String>> => omitted("overflow", "crate::json::slice_is_empty");
+#[doc = "```text\nLineStyleInfo is the JSON shape of a drawing line style.\n```"]
+pub struct LineStyleInfo {
+    pub name: String => required("name");
+    pub weight_mm: f64 => finite("weightMm");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nMassPropertiesArgs is the request of [MethodAnalysisMassProperties]: compute the active part's\nmass properties. DensityGCm3 is the material density in g/cm³ used for the mass (0 ⇒ 1.0, so the\nmass equals the volume in cm³).\n```"]
-pub struct MassPropertiesArgs {
-#[doc = "```text\nDensityGCm3 overrides the material density (g/cm³). 0 ⇒ the part's assigned material density,\nfalling back to 1.0 when no material is assigned.\n```"]
-    pub density_g_cm3: f64 => omitted_finite("densityGCm3", "crate::json::is_zero");
-#[doc = "```text\nAccuracy is the tessellation fidelity (\"low\"/\"medium\"/\"high\"; empty ⇒ medium).\n```"]
-    pub accuracy: String => omitted("accuracy", "crate::json::is_zero");
+#[doc = "```text\nListAddInsResult is the response of [MethodAddInsList], in registration order.\n```"]
+pub struct ListAddInsResult {
+    pub add_ins: Option<Vec<crate::wire::AddInInfo>> => required("addIns");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nMassPropertiesResult is the response of [MethodAnalysisMassProperties]: the part's combined\ngeometry properties (over all its solid bodies), mass, and mass moment of inertia about the\ncentroid. Lengths are millimetres; inertia is g·mm².\n```"]
-pub struct MassPropertiesResult {
-    pub volume_mm3: f64 => finite("volumeMm3");
-    pub surface_area_mm2: f64 => finite("surfaceAreaMm2");
-    pub mass_g: f64 => finite("massG");
-    pub density_g_cm3: f64 => finite("densityGCm3");
-    pub centroid_x_mm: f64 => finite("centroidXMm");
-    pub centroid_y_mm: f64 => finite("centroidYMm");
-    pub centroid_z_mm: f64 => finite("centroidZMm");
-#[doc = "```text\nMass moment of inertia about the centroid (g·mm²); Ixy/Iyz/Izx are products of inertia.\n```"]
-    pub inertia_xx_gmm2: f64 => finite("inertiaXxGmm2");
-    pub inertia_yy_gmm2: f64 => finite("inertiaYyGmm2");
-    pub inertia_zz_gmm2: f64 => finite("inertiaZzGmm2");
-    pub inertia_xy_gmm2: f64 => finite("inertiaXyGmm2");
-    pub inertia_yz_gmm2: f64 => finite("inertiaYzGmm2");
-    pub inertia_zx_gmm2: f64 => finite("inertiaZxGmm2");
-#[doc = "```text\nPrincipal moments of inertia (g·mm²) and their axes (unit vectors, rows aligned to the\nmoments) about the centroid.\n```"]
-    pub principal_moments_gmm2: [f64; 3] => finite("principalMomentsGmm2");
-    pub principal_axes: [[f64; 3]; 3] => finite("principalAxes");
+#[doc = "```text\nListAppearancesResult is the [MethodAppearancesList] response.\n```"]
+pub struct ListAppearancesResult {
+    pub appearances: Option<Vec<crate::wire::AppearanceInfo>> => required("appearances");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nMaterialInfo is the JSON shape of a material: identity, density, the property groups,\nand the id of the appearance it renders with.\n```"]
-pub struct MaterialInfo {
-    pub id: String => required("id");
-    pub display_name: String => required("displayName");
-    pub source: String => required("source");
-    pub density: f64 => finite("density");
-    pub mechanical: crate::types::Mechanical => required("mechanical");
-    pub thermal: crate::types::Thermal => required("thermal");
-    pub electrical: crate::types::Electrical => required("electrical");
-#[doc = "```text\nMagnetic carries the magnetostatics constitutive data (μr, Br, Hc, Bsat) for\nsoft-magnetic cores and permanent magnets; the zero value is a non-magnetic material.\n```"]
-    pub magnetic: crate::types::Magnetic => required("magnetic");
-#[doc = "```text\nIsotropyClass is \"isotropic\" (or empty), \"orthotropic\", or \"transversely-isotropic\".\n```"]
-    pub isotropy_class: String => omitted("isotropyClass", "crate::json::is_zero");
-#[doc = "```text\nAnisotropic carries the direction-dependent elastic constants when IsotropyClass is\nnot isotropic; zero-valued otherwise.\n```"]
-    pub anisotropic: crate::types::AnisotropicElastic => required("anisotropic");
-    pub appearance_id: String => required("appearanceId");
+#[doc = "```text\nListAttachmentsArgs is the request of [MethodDocumentsListAttachments].\n```"]
+pub struct ListAttachmentsArgs {
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListAttachmentsResult is the response of [MethodDocumentsListAttachments].\n```"]
+pub struct ListAttachmentsResult {
+    pub attachments: Option<Vec<crate::wire::AttachmentInfo>> => required("attachments");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListAttributeSetsArgs is the request of [MethodAttributesListSets]: the document whose attribute\nset names to enumerate.\n```"]
+pub struct ListAttributeSetsArgs {
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListAttributeSetsResult is the response of [MethodAttributesListSets]: the set names, sorted.\n```"]
+pub struct ListAttributeSetsResult {
+    pub sets: Option<Vec<String>> => required("sets");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListAttributesArgs is the request of [MethodAttributesList]: every attribute on the document, or\nonly those in Set when it is non-empty. By default it lists the document-scoped attributes;\nset Target to list a specific entity's attributes, or set AllTargets to list every attribute on\nevery target (each carrying its Target in the result).\n```"]
+pub struct ListAttributesArgs {
+    pub document: u64 => required("document");
+    pub set: String => omitted("set", "crate::json::is_zero");
+    pub target: String => omitted("target", "crate::json::is_zero");
+    pub all_targets: bool => omitted("allTargets", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListAttributesResult is the response of [MethodAttributesList]: the matching attributes in set\nthen insertion order.\n```"]
+pub struct ListAttributesResult {
+    pub attributes: Option<Vec<crate::wire::AttributeInfo>> => required("attributes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListBindingsResult is the response of [MethodKeymapList]: the full catalog, in a\nstable display order (commands first in registration order, then built-ins).\n```"]
+pub struct ListBindingsResult {
+    pub bindings: Option<Vec<crate::wire::BindingInfo>> => required("bindings");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListBlockDefinitionsResult is the response of [MethodSketchBlockDefinitionList]:\nevery block definition of the active part's component definition.\n```"]
+pub struct ListBlockDefinitionsResult {
+    pub definitions: Option<Vec<crate::wire::SketchBlockDefinitionInfo>> => required("definitions");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListBlockInstancesResult is the response of [MethodSketchListBlockInstances].\n```"]
+pub struct ListBlockInstancesResult {
+    pub instances: Option<Vec<crate::wire::SketchBlockInfo>> => required("instances");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListBrowserPanesResult is the response of [MethodBrowserListPanes]: every add-in\npane in creation order (the built-in Model pane is not listed — it is the\ndocument tree, served by model.tree).\n```"]
+pub struct ListBrowserPanesResult {
+    pub panes: Option<Vec<crate::wire::BrowserPaneSpec>> => required("panes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListClientApplicationsResult is the response of [MethodClientAppsList], in\nregistration order.\n```"]
+pub struct ListClientApplicationsResult {
+    pub clients: Option<Vec<crate::wire::ClientApplicationInfo>> => required("clients");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListClientGraphicsResult is the response of [MethodClientGraphicsList].\n```"]
+pub struct ListClientGraphicsResult {
+    pub groups: Option<Vec<crate::wire::ClientGraphicsInfo>> => required("groups");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListCommandsResult is the response of [MethodCommandsList].\n```"]
+pub struct ListCommandsResult {
+    pub commands: Option<Vec<crate::wire::CommandInfo>> => required("commands");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListConstraints3DResult is the response of [MethodSketch3DConstraints].\n```"]
+pub struct ListConstraints3DResult {
+    pub constraints: Option<Vec<crate::wire::Constraint3DInfo>> => required("constraints");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListConstraintsResult is the response of [MethodSketchConstraints].\n```"]
+pub struct ListConstraintsResult {
+    pub constraints: Option<Vec<crate::wire::ConstraintInfo>> => required("constraints");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDerivedParameterTablesResult is the response of\n[MethodParametersDerivedTablesList].\n```"]
+pub struct ListDerivedParameterTablesResult {
+    pub tables: Option<Vec<crate::wire::DerivedParameterTableInfo>> => omitted("tables", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDimensions3DResult is the response of [MethodSketch3DDimensions].\n```"]
+pub struct ListDimensions3DResult {
+    pub dimensions: Option<Vec<crate::wire::Dimension3DInfo>> => required("dimensions");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDimensionsResult is the response of [MethodSketchDimensions].\n```"]
+pub struct ListDimensionsResult {
+    pub dimensions: Option<Vec<crate::wire::DimensionInfo>> => required("dimensions");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDisplayModesResult is the response of [MethodViewListDisplayModes].\n```"]
+pub struct ListDisplayModesResult {
+    pub modes: Option<Vec<crate::wire::DisplayModeInfo>> => required("modes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDockableWindowsResult is the response of [MethodDockableWindowsList], in\ncreation order.\n```"]
+pub struct ListDockableWindowsResult {
+    pub windows: Option<Vec<crate::wire::DockableWindowSpec>> => required("windows");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentFileReferencesArgs is the request of\n[MethodDocumentsListFileReferences]: the session id of the document whose\nfile references to enumerate.\n```"]
+pub struct ListDocumentFileReferencesArgs {
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentFileReferencesResult is the response of\n[MethodDocumentsListFileReferences].\n```"]
+pub struct ListDocumentFileReferencesResult {
+    pub references: Option<Vec<crate::wire::DocumentFileReferenceInfo>> => required("references");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentInterestsArgs is the request of [MethodDocumentsListInterests].\n```"]
+pub struct ListDocumentInterestsArgs {
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentInterestsResult is the response of [MethodDocumentsListInterests].\n```"]
+pub struct ListDocumentInterestsResult {
+    pub interests: Option<Vec<crate::types::DocumentInterestRecord>> => required("interests");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentSubTypesResult is the response of [MethodDocumentsListSubTypes].\n```"]
+pub struct ListDocumentSubTypesResult {
+    pub sub_types: Option<Vec<crate::wire::DocumentSubTypeInfo>> => required("subTypes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentsResult is the response of [MethodDocumentsList]: every open document\nand (via each DocumentInfo.Active flag) which one is active.\n```"]
+pub struct ListDocumentsResult {
+    pub documents: Option<Vec<crate::wire::DocumentInfo>> => required("documents");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDrawingAnnotationsResult is the response of [MethodDrawingAnnotationsList].\n```"]
+pub struct ListDrawingAnnotationsResult {
+    pub annotations: Option<Vec<crate::wire::DrawingAnnotationInfo>> => required("annotations");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDrawingDimensionsResult is the response of [MethodDrawingDimensionsList].\n```"]
+pub struct ListDrawingDimensionsResult {
+    pub dimensions: Option<Vec<crate::wire::DrawingDimensionInfo>> => required("dimensions");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDrawingSketchesResult is the response of [MethodDrawingSketchesList].\n```"]
+pub struct ListDrawingSketchesResult {
+    pub sketches: Option<Vec<crate::wire::DrawingSketchInfo>> => required("sketches");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDrawingViewsResult is the response of [MethodDrawingViewsList]: the active sheet's views.\n```"]
+pub struct ListDrawingViewsResult {
+    pub views: Option<Vec<crate::wire::DrawingViewInfo>> => required("views");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListEnvironmentsResult is the response of [MethodUIListEnvironments].\n```"]
+pub struct ListEnvironmentsResult {
+    pub environments: Option<Vec<crate::wire::EnvironmentInfo>> => required("environments");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListErrorsResult is the response of [MethodErrorsList]: the message tree and the\naggregate flags (the ErrorManager HasErrors/HasWarnings equivalents).\n```"]
+pub struct ListErrorsResult {
+    pub root: crate::wire::MessageSectionView => required("root");
+    pub has_errors: bool => required("hasErrors");
+    pub has_warnings: bool => required("hasWarnings");
+    pub last_message: String => omitted("lastMessage", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListFeatureKindsResult is the response of [MethodFeaturesList].\n```"]
+pub struct ListFeatureKindsResult {
+    pub kinds: Option<Vec<crate::wire::FeatureKindInfo>> => required("kinds");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListFileReferencesResult is the response of [MethodFilesListReferences].\n```"]
+pub struct ListFileReferencesResult {
+    pub references: Option<Vec<crate::wire::FileReferenceInfo>> => required("references");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListFontsResult is the response of [MethodFontsList]: every face the picker can offer — the\napplication's bundled faces plus the fonts installed on the host.\n```"]
+pub struct ListFontsResult {
+    pub faces: Option<Vec<crate::wire::FontFace>> => required("faces");
 }
 }

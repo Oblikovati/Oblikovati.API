@@ -9,6 +9,56 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingDimensionsAddRadial(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsAddRadial})
+	checkGoGroup(t, c, "DrawingDimensions", "AddRadial")
+}
+
+func TestRustParityDrawingDimensionsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsDelete})
+	checkGoGroup(t, c, "DrawingDimensions", "Delete")
+}
+
+func TestRustParityDrawingDimensionsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsList})
+	checkGoGroup(t, c, "DrawingDimensions", "List")
+}
+
+func TestRustParityDrawingDimensionsListRetrievable(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsListRetrievable})
+	checkGoGroup(t, c, "DrawingDimensions", "ListRetrievable")
+}
+
+func TestRustParityDrawingDimensionsRetrieve(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsRetrieve})
+	checkGoGroup(t, c, "DrawingDimensions", "Retrieve")
+}
+
+func TestRustParityDrawingDimensionsSetInspection(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsSetInspection})
+	checkGoGroup(t, c, "DrawingDimensions", "SetInspection")
+}
+
+func TestRustParityDrawingDimensionsSetTextStyle(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsSetTextStyle})
+	checkGoGroup(t, c, "DrawingDimensions", "SetTextStyle")
+}
+
+func TestRustParityDrawingDimensionsSetTolerance(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsSetTolerance})
+	checkGoGroup(t, c, "DrawingDimensions", "SetTolerance")
+}
+
+func TestRustParityDrawingExportDXF(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingExportDXF})
+	checkGoGroup(t, c, "Drawing", "ExportDXF")
+}
+
+func TestRustParityDrawingListSheets(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingListSheets})
+	checkGoGroup(t, c, "Drawing", "ListSheets")
+}
+
 func TestRustParityDrawingRemoveSheet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingRemoveSheet})
 	checkGoGroup(t, c, "Drawing", "RemoveSheet")
@@ -107,54 +157,4 @@ func TestRustParityDrawingViewsAddDetail(t *testing.T) {
 func TestRustParityDrawingViewsAddDraft(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingViewsAddDraft})
 	checkGoGroup(t, c, "DrawingViews", "AddDraft")
-}
-
-func TestRustParityDrawingViewsAddProjected(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsAddProjected})
-	checkGoGroup(t, c, "DrawingViews", "AddProjected")
-}
-
-func TestRustParityDrawingViewsAddSection(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsAddSection})
-	checkGoGroup(t, c, "DrawingViews", "AddSection")
-}
-
-func TestRustParityDrawingViewsAddSlice(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsAddSlice})
-	checkGoGroup(t, c, "DrawingViews", "AddSlice")
-}
-
-func TestRustParityDrawingViewsAlign(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsAlign})
-	checkGoGroup(t, c, "DrawingViews", "Align")
-}
-
-func TestRustParityDrawingViewsCurves(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsCurves})
-	checkGoGroup(t, c, "DrawingViews", "Curves")
-}
-
-func TestRustParityDrawingViewsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsDelete})
-	checkGoGroup(t, c, "DrawingViews", "Delete")
-}
-
-func TestRustParityDrawingViewsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsList})
-	checkGoGroup(t, c, "DrawingViews", "List")
-}
-
-func TestRustParityDrawingViewsRemoveCrop(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsRemoveCrop})
-	checkGoGroup(t, c, "DrawingViews", "RemoveCrop")
-}
-
-func TestRustParityDrawingViewsRotate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsRotate})
-	checkGoGroup(t, c, "DrawingViews", "Rotate")
-}
-
-func TestRustParityDrawingViewsSetDisplay(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsSetDisplay})
-	checkGoGroup(t, c, "DrawingViews", "SetDisplay")
 }

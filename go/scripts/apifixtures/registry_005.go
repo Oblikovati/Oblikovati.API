@@ -4,11 +4,26 @@
 package main
 
 import (
+	"oblikovati.org/api/types"
 	"oblikovati.org/api/wire"
 	"reflect"
 )
 
 var fixtureGroup5 = []fixtureType{
+	{"types.ViewTypeEnum", reflect.TypeFor[types.ViewTypeEnum]()},
+	{"types.WindowStartupPolicy", reflect.TypeFor[types.WindowStartupPolicy]()},
+	{"types.WindowState", reflect.TypeFor[types.WindowState]()},
+	{"types.WorkAxisKind", reflect.TypeFor[types.WorkAxisKind]()},
+	{"types.WorkPlaneKind", reflect.TypeFor[types.WorkPlaneKind]()},
+	{"types.WorkPointKind", reflect.TypeFor[types.WorkPointKind]()},
+	{"wire.ActivateDocumentArgs", reflect.TypeFor[wire.ActivateDocumentArgs]()},
+	{"wire.ActivateEnvironmentArgs", reflect.TypeFor[wire.ActivateEnvironmentArgs]()},
+	{"wire.ActivateOrientationArgs", reflect.TypeFor[wire.ActivateOrientationArgs]()},
+	{"wire.ActivateParallelEnvironmentArgs", reflect.TypeFor[wire.ActivateParallelEnvironmentArgs]()},
+	{"wire.ActivateViewArgs", reflect.TypeFor[wire.ActivateViewArgs]()},
+	{"wire.ActivateViewTabArgs", reflect.TypeFor[wire.ActivateViewTabArgs]()},
+	{"wire.AddAngleArgs", reflect.TypeFor[wire.AddAngleArgs]()},
+	{"wire.AddAngularDimensionArgs", reflect.TypeFor[wire.AddAngularDimensionArgs]()},
 	{"wire.AddArcLengthDimensionArgs", reflect.TypeFor[wire.AddArcLengthDimensionArgs]()},
 	{"wire.AddAssemblyChamferArgs", reflect.TypeFor[wire.AddAssemblyChamferArgs]()},
 	{"wire.AddAssemblyExtrudeArgs", reflect.TypeFor[wire.AddAssemblyExtrudeArgs]()},
@@ -75,18 +90,4 @@ var fixtureGroup5 = []fixtureType{
 	{"wire.AddRevisionTagArgs", reflect.TypeFor[wire.AddRevisionTagArgs]()},
 	{"wire.AddRotateRotateArgs", reflect.TypeFor[wire.AddRotateRotateArgs]()},
 	{"wire.AddRotateTranslateArgs", reflect.TypeFor[wire.AddRotateTranslateArgs]()},
-	{"wire.AddSectionArgs", reflect.TypeFor[wire.AddSectionArgs]()},
-	{"wire.AddSectionViewArgs", reflect.TypeFor[wire.AddSectionViewArgs]()},
-	{"wire.AddSheetArgs", reflect.TypeFor[wire.AddSheetArgs]()},
-	{"wire.AddSheetUsingFormatArgs", reflect.TypeFor[wire.AddSheetUsingFormatArgs]()},
-	{"wire.AddSketch3DConstraintArgs", reflect.TypeFor[wire.AddSketch3DConstraintArgs]()},
-	{"wire.AddSketch3DConstraintResult", reflect.TypeFor[wire.AddSketch3DConstraintResult]()},
-	{"wire.AddSketch3DDimensionArgs", reflect.TypeFor[wire.AddSketch3DDimensionArgs]()},
-	{"wire.AddSketch3DDimensionResult", reflect.TypeFor[wire.AddSketch3DDimensionResult]()},
-	{"wire.AddSketch3DEntityArgs", reflect.TypeFor[wire.AddSketch3DEntityArgs]()},
-	{"wire.AddSketch3DEntityResult", reflect.TypeFor[wire.AddSketch3DEntityResult]()},
-	{"wire.AddSketch3DSurfaceCurveArgs", reflect.TypeFor[wire.AddSketch3DSurfaceCurveArgs]()},
-	{"wire.AddSketch3DSurfaceCurveResult", reflect.TypeFor[wire.AddSketch3DSurfaceCurveResult]()},
-	{"wire.AddSketchBlockArgs", reflect.TypeFor[wire.AddSketchBlockArgs]()},
-	{"wire.AddSketchBlockResult", reflect.TypeFor[wire.AddSketchBlockResult]()},
 }

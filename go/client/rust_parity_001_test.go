@@ -9,6 +9,11 @@ import (
 	"testing"
 )
 
+func TestRustParityAssemblyConstraintsAddTransitional(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddTransitional})
+	checkGoGroup(t, c, "AssemblyConstraints", "AddTransitional")
+}
+
 func TestRustParityAssemblyConstraintsAddTranslateTranslate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddTranslateTranslate})
 	checkGoGroup(t, c, "AssemblyConstraints", "AddTranslateTranslate")
@@ -152,9 +157,4 @@ func TestRustParityAssemblyFeaturesSetParticipants(t *testing.T) {
 func TestRustParityAssemblyFeaturesSetSuppressed(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesSetSuppressed})
 	checkGoGroup(t, c, "AssemblyFeatures", "SetSuppressed")
-}
-
-func TestRustParityAssemblyGround(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyGround})
-	checkGoGroup(t, c, "Assembly", "Ground")
 }
