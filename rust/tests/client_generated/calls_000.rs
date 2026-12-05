@@ -74,6 +74,20 @@ fn add_ins_set_load_behavior() {
 }
 
 #[test]
+fn analysis_continuity() {
+    let args: oblikovati_api::wire::AnalysisContinuityArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_ANALYSIS_CONTINUITY,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.analysis().continuity(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
 fn analysis_mass_properties() {
     let args: oblikovati_api::wire::MassPropertiesArgs = Default::default();
     let fake = super::super::RecordingCaller::new(
@@ -241,15 +255,4 @@ fn assembly_bom_export() {
         client.assembly().bom_export(&args).unwrap_err().0,
         "recorded"
     );
-}
-
-#[test]
-fn assembly_bom_view() {
-    let args: oblikovati_api::wire::BOMViewArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_ASSEMBLY_BOM_VIEW,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(client.assembly().bom_view(&args).unwrap_err().0, "recorded");
 }

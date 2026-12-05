@@ -118,11 +118,22 @@ func (t TransientBRep) GetIdenticalBodies(args wire.BrepIdenticalBodiesArgs) (wi
 
 // CreateFromDefinition compiles a bottom-up definition graph into a body,
 // returning per-definition issues instead when the graph is unsound.
+// Coordinates and NURBS poles are in database units (cm).
 //
 // mcp:tool brep_create_from_definition
-// mcp:summary Compiles a bottom-up definition graph into a body, returning per-definition issues instead when the graph is unsound.
+// mcp:summary Compiles a bottom-up ADR-0044 BrepBodyDefinition (analytic or NURBS, coordinates in cm) into a transient body, returning per-definition issues when unsound.
 func (t TransientBRep) CreateFromDefinition(def types.BrepBodyDefinition) (wire.BrepCreateFromDefinitionResult, error) {
 	return call[wire.BrepCreateFromDefinitionResult](t.c, wire.MethodBrepCreateFromDefinition, wire.BrepCreateFromDefinitionArgs{Definition: def})
+}
+
+// ToDefinition exports a body (by bodyKey or bodyIndex) into a round-trippable
+// types.BrepBodyDefinition (coordinates in cm), the inverse of CreateFromDefinition.
+// Set AsNurbs:true to promote analytic faces and edges to exact rational NURBS.
+//
+// mcp:tool brep_to_definition
+// mcp:summary Exports a body (by bodyKey or bodyIndex) as a round-trippable ADR-0044 BrepBodyDefinition (coordinates in cm). Set asNurbs:true to promote analytic geometry to rational NURBS.
+func (t TransientBRep) ToDefinition(args wire.BrepToDefinitionArgs) (wire.BrepToDefinitionResult, error) {
+	return call[wire.BrepToDefinitionResult](t.c, wire.MethodBrepToDefinition, args)
 }
 
 // Describe returns a transient body's current stats.

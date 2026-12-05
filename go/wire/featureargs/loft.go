@@ -8,12 +8,15 @@ package featureargs
 const KindLoft = "loft"
 
 // LoftSection is one cross-section the loft blends through: a sketch profile, an apex point
-// ([x,y] on the sketch plane), or a body-face section (FaceRef).
+// ([x,y] on the sketch plane), a body-face section (FaceRef), or an open curve/edge addressed
+// by (FeatureID, EdgeRef).
 type LoftSection struct {
 	SketchIndex  int       `json:"sketchIndex"`
 	ProfileIndex int       `json:"profileIndex"`
-	Point        []float64 `json:"point,omitempty"`   // [x,y] on the sketch plane → an apex (point) section
-	FaceRef      string    `json:"faceRef,omitempty"` // a body-face reference key → a face section (Tangent/Smooth)
+	Point        []float64 `json:"point,omitempty"`     // [x,y] on the sketch plane → an apex (point) section
+	FaceRef      string    `json:"faceRef,omitempty"`   // a body-face reference key → a face section (Tangent/Smooth)
+	FeatureID    uint64    `json:"featureId,omitempty"` // optional producer feature id for open curve/edge sections
+	EdgeRef      string    `json:"edgeRef,omitempty"`   // optional B-Rep edge or 3D curve reference key
 }
 
 // LoftEnd is a loft end-section condition: how the surface leaves the first (or arrives at the
@@ -40,18 +43,33 @@ type LoftAreaStop struct {
 	Scale float64 `json:"scale"`
 }
 
-// Loft blends two or more cross-sections into a solid, optionally guided by rails, a centerline,
-// map curves, an area graph, and end conditions (KindLoft).
+// Loft blends two or more cross-sections into a solid or Class-A surface, optionally guided
+// by rails, a centerline, map curves, an area graph, end conditions, and Class-A crown/flow/
+// structure controls (KindLoft). Dimensional and scalar fields accept ScalarParameter expressions.
 type Loft struct {
-	Sections   []LoftSection  `json:"sections"`
-	Closed     bool           `json:"closed,omitempty"`
-	Operation  string         `json:"operation,omitempty"`
-	First      *LoftEnd       `json:"first,omitempty"`
-	Last       *LoftEnd       `json:"last,omitempty"`
-	Rails      []LoftRail     `json:"rails,omitempty"`
-	Centerline *LoftRail      `json:"centerline,omitempty"`
-	AreaGraph  []LoftAreaStop `json:"areaGraph,omitempty"`
-	MapCurves  []LoftRail     `json:"mapCurves,omitempty"`
+	Sections        []LoftSection  `json:"sections"`
+	Closed          bool           `json:"closed,omitempty"`
+	Operation       string         `json:"operation,omitempty"`
+	First           *LoftEnd       `json:"first,omitempty"`
+	Last            *LoftEnd       `json:"last,omitempty"`
+	Rails           []LoftRail     `json:"rails,omitempty"`
+	Centerline      *LoftRail      `json:"centerline,omitempty"`
+	AreaGraph       []LoftAreaStop `json:"areaGraph,omitempty"`
+	MapCurves       []LoftRail     `json:"mapCurves,omitempty"`
+	CrownMode       string         `json:"crownMode,omitempty"`       // "none" | "proportional" | "constant" | "tangent"
+	CrownValue      string         `json:"crownValue,omitempty"`      // ScalarParameter expression (e.g. "5 mm", "0.1 * d0")
+	CrownShape      string         `json:"crownShape,omitempty"`      // "smooth" | "linear" | "peak"
+	CrownPosition   string         `json:"crownPosition,omitempty"`   // ScalarParameter expression in [0, 1]
+	CrownFlip       bool           `json:"crownFlip,omitempty"`       // flip crown normal direction
+	FlowStart       string         `json:"flowStart,omitempty"`       // "default" | "extend" | "connectEnds"
+	FlowEnd         string         `json:"flowEnd,omitempty"`         // "default" | "extend" | "connectEnds"
+	ExplicitControl bool           `json:"explicitControl,omitempty"` // enable explicit NURBS degree/span controls
+	DegreeU         int            `json:"degreeU,omitempty"`         // explicit U degree (1..7)
+	DegreeV         int            `json:"degreeV,omitempty"`         // explicit V degree (1..7)
+	Rebuild         bool           `json:"rebuild,omitempty"`         // rebuild sections uniformly before lofting
+	RebuildSpans    int            `json:"rebuildSpans,omitempty"`    // target span count when Rebuild is true
+	Topology        string         `json:"topology,omitempty"`        // "single" | "bezierPatches"
+	MinSpanLength   string         `json:"minSpanLength,omitempty"`   // ScalarParameter expression (minimum span length)
 }
 
 // Kind reports the feature kind Loft creates.

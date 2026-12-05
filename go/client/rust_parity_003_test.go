@@ -9,6 +9,11 @@ import (
 	"testing"
 )
 
+func TestRustParityAssemblySetFlexibleChild(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblySetFlexibleChild})
+	checkGoGroup(t, c, "Assembly", "SetFlexibleChild")
+}
+
 func TestRustParityAssemblySetOccurrenceState(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblySetOccurrenceState})
 	checkGoGroup(t, c, "Assembly", "SetOccurrenceState")
@@ -109,6 +114,16 @@ func TestRustParityBodyDelete(t *testing.T) {
 	checkGoGroup(t, c, "Body", "Delete")
 }
 
+func TestRustParityBodyEdgeEvaluate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyEdgeEvaluate})
+	checkGoGroup(t, c, "Body", "EdgeEvaluate")
+}
+
+func TestRustParityBodyEdgeGeometry(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyEdgeGeometry})
+	checkGoGroup(t, c, "Body", "EdgeGeometry")
+}
+
 func TestRustParityBodyExistingFacets(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBodyExistingFacets})
 	checkGoGroup(t, c, "Body", "ExistingFacets")
@@ -134,27 +149,12 @@ func TestRustParityBodyFaceEvaluate(t *testing.T) {
 	checkGoGroup(t, c, "Body", "FaceEvaluate")
 }
 
+func TestRustParityBodyFaceGeometry(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyFaceGeometry})
+	checkGoGroup(t, c, "Body", "FaceGeometry")
+}
+
 func TestRustParityBodyFacetTolerances(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBodyFacetTolerances})
 	checkGoGroup(t, c, "Body", "FacetTolerances")
-}
-
-func TestRustParityBodyFindUsingRay(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyFindUsingRay})
-	checkGoGroup(t, c, "Body", "FindUsingRay")
-}
-
-func TestRustParityBodyIsPointInside(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyIsPointInside})
-	checkGoGroup(t, c, "Body", "IsPointInside")
-}
-
-func TestRustParityBodyList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyList})
-	checkGoGroup(t, c, "Body", "List")
-}
-
-func TestRustParityBodyLocateUsingPoint(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyLocateUsingPoint})
-	checkGoGroup(t, c, "Body", "LocateUsingPoint")
 }

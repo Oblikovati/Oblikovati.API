@@ -9,6 +9,81 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchList})
+	checkGoGroup(t, c, "Sketch", "List")
+}
+
+func TestRustParitySketchOffset(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchOffset})
+	checkGoGroup(t, c, "Sketch", "Offset")
+}
+
+func TestRustParitySketchOffsetChain(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchOffset})
+	checkGoGroup(t, c, "Sketch", "OffsetChain")
+}
+
+func TestRustParitySketchPlanMove(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchPlanMove})
+	checkGoGroup(t, c, "Sketch", "PlanMove")
+}
+
+func TestRustParitySketchProfiles(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchProfiles})
+	checkGoGroup(t, c, "Sketch", "Profiles")
+}
+
+func TestRustParitySketchProject(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchProject})
+	checkGoGroup(t, c, "Sketch", "Project")
+}
+
+func TestRustParitySketchProjectCutEdges(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchProjectCutEdges})
+	checkGoGroup(t, c, "Sketch", "ProjectCutEdges")
+}
+
+func TestRustParitySketchProjectSilhouette(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchProjectSilhouette})
+	checkGoGroup(t, c, "Sketch", "ProjectSilhouette")
+}
+
+func TestRustParitySketchRectangle(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchRectangle})
+	checkGoGroup(t, c, "Sketch", "Rectangle")
+}
+
+func TestRustParitySketchReferenceKey(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchReferenceKey})
+	checkGoGroup(t, c, "Sketch", "ReferenceKey")
+}
+
+func TestRustParitySketchRegionProperties(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchRegionProperties})
+	checkGoGroup(t, c, "Sketch", "RegionProperties")
+}
+
+func TestRustParitySketchResolveReference(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchResolveReference})
+	checkGoGroup(t, c, "Sketch", "ResolveReference")
+}
+
+func TestRustParitySketchSetBlockDefinitionColor(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetBlockDefinitionColor})
+	checkGoGroup(t, c, "Sketch", "SetBlockDefinitionColor")
+}
+
+func TestRustParitySketchSetBlockInstanceColor(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetBlockInstanceColor})
+	checkGoGroup(t, c, "Sketch", "SetBlockInstanceColor")
+}
+
+func TestRustParitySketchSetCustomLineType(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetCustomLineType})
+	checkGoGroup(t, c, "Sketch", "SetCustomLineType")
+}
+
 func TestRustParitySketchSetEntityFormat(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchSetEntityFormat})
 	checkGoGroup(t, c, "Sketch", "SetEntityFormat")
@@ -82,79 +157,4 @@ func TestRustParityStylesLibraries(t *testing.T) {
 func TestRustParityStylesList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodStylesList})
 	checkGoGroup(t, c, "Styles", "List")
-}
-
-func TestRustParityStylesSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodStylesSet})
-	checkGoGroup(t, c, "Styles", "Set")
-}
-
-func TestRustParityTaskPanelsClose(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTaskPanelClose})
-	checkGoGroup(t, c, "TaskPanels", "Close")
-}
-
-func TestRustParityTaskPanelsShow(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTaskPanelShow})
-	checkGoGroup(t, c, "TaskPanels", "Show")
-}
-
-func TestRustParityTaskPanelsUpdate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTaskPanelUpdate})
-	checkGoGroup(t, c, "TaskPanels", "Update")
-}
-
-func TestRustParityThemeActive(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodThemeActive})
-	checkGoGroup(t, c, "Theme", "Active")
-}
-
-func TestRustParityThemeList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodThemeList})
-	checkGoGroup(t, c, "Theme", "List")
-}
-
-func TestRustParityThreadsResolve(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodThreadsResolve})
-	checkGoGroup(t, c, "Threads", "Resolve")
-}
-
-func TestRustParityThreadsTableQuery(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodThreadsTableQuery})
-	checkGoGroup(t, c, "Threads", "TableQuery")
-}
-
-func TestRustParityTransactionsAbort(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionAbort})
-	checkGoGroup(t, c, "Transactions", "Abort")
-}
-
-func TestRustParityTransactionsBegin(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionBegin})
-	checkGoGroup(t, c, "Transactions", "Begin")
-}
-
-func TestRustParityTransactionsEnd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionEnd})
-	checkGoGroup(t, c, "Transactions", "End")
-}
-
-func TestRustParityTransactionsHistory(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionHistory})
-	checkGoGroup(t, c, "Transactions", "History")
-}
-
-func TestRustParityTransactionsJumpTo(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionJumpTo})
-	checkGoGroup(t, c, "Transactions", "JumpTo")
-}
-
-func TestRustParityTransactionsRedo(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionRedo})
-	checkGoGroup(t, c, "Transactions", "Redo")
-}
-
-func TestRustParityTransactionsState(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionState})
-	checkGoGroup(t, c, "Transactions", "State")
 }

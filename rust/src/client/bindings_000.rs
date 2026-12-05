@@ -77,6 +77,16 @@ impl<T: super::Caller> super::Client<T> {
     }
 }
 impl<T: super::Caller> Analysis<'_, T> {
+    /// Call `MethodAnalysisContinuity` with the canonical request and response types.
+    /// Example: `client.analysis().continuity(&args)`.
+    pub fn continuity(
+        &self,
+        args: &crate::wire::AnalysisContinuityArgs,
+    ) -> Result<crate::wire::AnalysisContinuityResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_ANALYSIS_CONTINUITY, Some(args))
+    }
+
     /// Call `MethodAnalysisMassProperties` with the canonical request and response types.
     /// Example: `client.analysis().mass_properties(&args)`.
     pub fn mass_properties(

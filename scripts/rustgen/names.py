@@ -97,7 +97,7 @@ def rust_type(shape: Shape, interfaces: set[tuple[str, str]]) -> str:
     if shape.kind == "named":
         return named_type(shape, interfaces)
     if shape.kind == "pointer":
-        return f"Option<Box<{rust_type(child(shape), interfaces)}>>"
+        return f"Option<std::boxed::Box<{rust_type(child(shape), interfaces)}>>"
     if shape.kind == "slice":
         if child(shape).underlying in ("byte", "uint8"):
             return f"crate::json::ByteSlice<{rust_type(child(shape), interfaces)}>"

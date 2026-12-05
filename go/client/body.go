@@ -14,10 +14,10 @@ type Body struct{ c *Client }
 // Body returns the body method group.
 func (c *Client) Body() Body { return Body{c} }
 
-// List enumerates the active part's bodies.
+// List enumerates the active part's bodies (unified across wire, surface, solid, and composite bodies).
 //
 // mcp:tool body_list
-// mcp:summary Enumerates the active part's bodies (name, solid flag, visibility, face/edge counts).
+// mcp:summary Enumerates all active part bodies (wire, surface, solid, composite) in the unified bodyIndex space with persistent key, producer featureId/featureName, faceKeys, edgeKeys, and collectionId.
 func (b Body) List() (wire.BodyListResult, error) {
 	return call[wire.BodyListResult](b.c, wire.MethodBodyList, struct{}{})
 }
@@ -158,10 +158,10 @@ func (b Body) Validate(bodyIndex, checkLevel int) (wire.ValidateBodyResult, erro
 	return call[wire.ValidateBodyResult](b.c, wire.MethodBodyValidate, wire.ValidateBodyArgs{BodyIndex: bodyIndex, CheckLevel: checkLevel})
 }
 
-// RangeBox returns the body's range box (topology, precise or oriented).
+// RangeBox returns the body's range box (topology, precise or oriented) in database units (cm).
 //
 // mcp:tool body_range_box
-// mcp:summary Returns the body's range box (topology, precise or oriented).
+// mcp:summary Returns the body's range box in cm (fast topology box by default; set precise:true for tight curve/surface extrema; oriented:true for minimal oriented box). Accepts bodyKey or bodyIndex.
 func (b Body) RangeBox(args wire.BodyRangeBoxArgs) (wire.BodyRangeBoxResult, error) {
 	return call[wire.BodyRangeBoxResult](b.c, wire.MethodBodyRangeBox, args)
 }
@@ -241,15 +241,43 @@ func (b Body) FaceCalculateStrokes(args wire.FaceFacetsArgs) (wire.StrokeSetResu
 	return call[wire.StrokeSetResult](b.c, wire.MethodFaceCalculateStrokes, args)
 }
 
-// FaceEvaluate batch-evaluates one face's surface (point/normal/tangents at given (u,v)
-// parameters, or the projection of given points onto the face), addressed by reference key.
-// The mode selects the query (see the wire.FaceEval* constants); inputs and the populated
-// result arrays are flat and parallel. Lengths are database units (cm); normals are unit
-// vectors. It is the out-of-process query a surface-following or point-projection toolpath
-// uses to sample a face densely in one call.
+// FaceEvaluate batch-evaluates one face's surface (point/normal/tangents/curvature/
+// secondDerivatives at given (u,v) parameters, or closestPoint projection onto the face),
+// addressed by reference key. BodyKey (preferred) or BodyIndex selects the body. Lengths and
+// coordinates are in database units (cm); curvature is in 1/cm (Gaussian in 1/cm²); normals
+// are unit vectors.
 //
 // mcp:tool body_face_evaluate
-// mcp:summary Batch-evaluates a face's surface (point/normal/tangents by param, or point projection).
+// mcp:summary Batch-evaluates a face's surface in cm (modes: pointAtParam, normalAtParam, tangents, curvature, secondDerivatives, closestPoint). Accepts bodyKey or bodyIndex + faceKey.
 func (b Body) FaceEvaluate(args wire.FaceEvaluateArgs) (wire.FaceEvaluateResult, error) {
 	return call[wire.FaceEvaluateResult](b.c, wire.MethodBodyFaceEvaluate, args)
+}
+
+// EdgeEvaluate single- or batch-evaluates one edge's 3D curve (point, tangent,
+// secondDerivative, curvature, or closestPoint) in database units (cm), addressed
+// by bodyKey or bodyIndex + edgeKey.
+//
+// mcp:tool body_edge_evaluate
+// mcp:summary Batch-evaluates an edge's 3D curve in cm (modes: point, tangent, secondDerivative, curvature, closestPoint). Accepts bodyKey or bodyIndex + edgeKey.
+func (b Body) EdgeEvaluate(args wire.BodyEdgeEvaluateArgs) (wire.BodyEdgeEvaluateResult, error) {
+	return call[wire.BodyEdgeEvaluateResult](b.c, wire.MethodBodyEdgeEvaluate, args)
+}
+
+// EdgeGeometry reads the exact analytic or NURBS curve definition (types.BrepCurveDef, cm)
+// of one B-Rep edge. Set AsNurbs:true to losslessly promote analytic curves to rational NURBS.
+//
+// mcp:tool body_edge_geometry
+// mcp:summary Read exact analytic or NURBS curve geometry (ADR-0044 BrepCurveDef, coordinates in cm) for an edge by bodyKey or bodyIndex + edgeKey. Set asNurbs:true to promote analytic curves to rational NURBS.
+func (b Body) EdgeGeometry(args wire.BodyEdgeGeometryArgs) (wire.BodyEdgeGeometryResult, error) {
+	return call[wire.BodyEdgeGeometryResult](b.c, wire.MethodBodyEdgeGeometry, args)
+}
+
+// FaceGeometry reads the exact analytic or NURBS surface definition (types.BrepSurfaceDef, cm)
+// and trim loops of one B-Rep face. Set AsNurbs:true to losslessly promote analytic surfaces
+// to rational NURBS.
+//
+// mcp:tool body_face_geometry
+// mcp:summary Read exact analytic or NURBS surface geometry and trim loops (ADR-0044 BrepSurfaceDef, coordinates in cm) for a face by bodyKey or bodyIndex + faceKey. Set asNurbs:true to promote analytic surfaces to rational NURBS.
+func (b Body) FaceGeometry(args wire.BodyFaceGeometryArgs) (wire.BodyFaceGeometryResult, error) {
+	return call[wire.BodyFaceGeometryResult](b.c, wire.MethodBodyFaceGeometry, args)
 }

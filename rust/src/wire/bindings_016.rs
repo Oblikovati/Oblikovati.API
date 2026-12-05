@@ -3,457 +3,463 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
-pub const METHOD_WINDOWS_LIST_FRAMES: &str = "windows.listFrames";
+pub const METHOD_OPTIONS_GET_GROUP: &str = "options.getGroup";
 
-pub const METHOD_WINDOWS_LIST_TABS: &str = "windows.listTabs";
+pub const METHOD_OPTIONS_LIST_GROUPS: &str = "options.listGroups";
 
-pub const METHOD_WIRE_OFFSET_PLANAR: &str = "wire.offsetPlanar";
+pub const METHOD_OPTIONS_SET_GROUP: &str = "options.setGroup";
 
-pub const METHOD_WORK_AXES_CREATE: &str = "workAxes.create";
+pub const METHOD_PARAMETERS_ADD: &str = "parameters.add";
 
-pub const METHOD_WORK_AXES_LIST: &str = "workAxes.list";
+pub const METHOD_PARAMETERS_CONVERT: &str = "parameters.convert";
 
-pub const METHOD_WORK_FEATURES_DELETE: &str = "workFeatures.delete";
+pub const METHOD_PARAMETERS_DELETE: &str = "parameters.delete";
 
-pub const METHOD_WORK_FEATURES_SET_VISIBLE: &str = "workFeatures.setVisible";
+pub const METHOD_PARAMETERS_DEPENDENTS: &str = "parameters.dependents";
 
-pub const METHOD_WORK_PLANES_CREATE: &str = "workPlanes.create";
+pub const METHOD_PARAMETERS_DERIVED_TABLES_ADD: &str = "parameters.derivedTables.add";
 
-pub const METHOD_WORK_PLANES_FLIP_NORMAL: &str = "workPlanes.flipNormal";
+pub const METHOD_PARAMETERS_DERIVED_TABLES_DELETE: &str = "parameters.derivedTables.delete";
 
-pub const METHOD_WORK_PLANES_LIST: &str = "workPlanes.list";
+pub const METHOD_PARAMETERS_DERIVED_TABLES_LIST: &str = "parameters.derivedTables.list";
 
-pub const METHOD_WORK_PLANES_REDEFINE: &str = "workPlanes.redefine";
+pub const METHOD_PARAMETERS_DERIVED_TABLES_SET_LINKED: &str = "parameters.derivedTables.setLinked";
 
-pub const METHOD_WORK_POINTS_CREATE: &str = "workPoints.create";
+pub const METHOD_PARAMETERS_DRIVEN_BY: &str = "parameters.drivenBy";
 
-pub const METHOD_WORK_POINTS_LIST: &str = "workPoints.list";
+pub const METHOD_PARAMETERS_EXPORT: &str = "parameters.export";
 
-pub const METHOD_WORK_SURFACES_GET: &str = "workSurfaces.get";
+pub const METHOD_PARAMETERS_GET: &str = "parameters.get";
 
-pub const METHOD_WORK_SURFACES_LIST: &str = "workSurfaces.list";
+pub const METHOD_PARAMETERS_GET_DETAIL: &str = "parameters.getDetail";
 
-pub const METHOD_WORK_SURFACES_RENAME: &str = "workSurfaces.rename";
+pub const METHOD_PARAMETERS_GET_SETTINGS: &str = "parameters.getSettings";
 
-pub const METHOD_WORK_SURFACES_SET_VISIBLE: &str = "workSurfaces.setVisible";
+pub const METHOD_PARAMETERS_GROUPS_ADD: &str = "parameters.groups.add";
 
-generated_dto! {
-#[doc = "```text\nMiniToolbarChangedEvent is the push event (type [EventMiniToolbarChanged]) fired\nwhen the user edits one control: the control's current value fields, per kind\n(a button click carries just the ids).\n```"]
-pub struct MiniToolbarChangedEvent {
-#[doc = "```text\nalways EventMiniToolbarChanged\n```"]
-    pub type_: String => required("type");
-    pub toolbar: String => required("toolbar");
-    pub control: String => required("control");
-    pub value: String => omitted("value", "crate::json::is_zero");
-    pub checked: bool => omitted("checked", "crate::json::is_zero");
-    pub number: f64 => omitted_finite("number", "crate::json::is_zero");
-    pub selected: i64 => omitted("selected", "crate::json::is_zero");
-}
-}
+pub const METHOD_PARAMETERS_GROUPS_ADD_MEMBER: &str = "parameters.groups.addMember";
 
-generated_dto! {
-#[doc = "```text\nMiniToolbarCommittedEvent is the push event (type [EventMiniToolbarCommitted])\nfired when the user presses OK, Apply or Cancel; Gesture is \"ok\", \"apply\" or\n\"cancel\" (ok and cancel also dismiss the toolbar).\n```"]
-pub struct MiniToolbarCommittedEvent {
-#[doc = "```text\nalways EventMiniToolbarCommitted\n```"]
-    pub type_: String => required("type");
-    pub toolbar: String => required("toolbar");
-    pub gesture: String => required("gesture");
-}
-}
+pub const METHOD_PARAMETERS_GROUPS_DELETE: &str = "parameters.groups.delete";
 
-generated_dto! {
-#[doc = "```text\nMiniToolbarControlSpec is one declarative control. ID names the control in change\nevents and updates. The value fields are per kind: Checked (checkbox), Number +\nMin/Max (slider), Value (textbox / value-editor expression / text-editor),\nOptions + Selected (combo).\n```"]
-pub struct MiniToolbarControlSpec {
-    pub kind: crate::types::MiniToolbarControlKind => omitted("kind", "crate::json::is_zero");
-    pub id: String => required("id");
-    pub label: String => omitted("label", "crate::json::is_zero");
-    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
-    pub value: String => omitted("value", "crate::json::is_zero");
-    pub checked: bool => omitted("checked", "crate::json::is_zero");
-    pub number: f64 => omitted_finite("number", "crate::json::is_zero");
-    pub min: f64 => omitted_finite("min", "crate::json::is_zero");
-    pub max: f64 => omitted_finite("max", "crate::json::is_zero");
-    pub options: Option<Vec<String>> => omitted("options", "crate::json::slice_is_empty");
-    pub selected: i64 => omitted("selected", "crate::json::is_zero");
-}
-}
+pub const METHOD_PARAMETERS_GROUPS_LIST: &str = "parameters.groups.list";
 
-generated_dto! {
-#[doc = "```text\nMiniToolbarSpec is one mini-toolbar. Anchor places it: a 3D model point the host\nprojects each frame (Anchor non-nil), else viewport-relative pixels (ScreenX/Y).\nCommand, when set, ties the toolbar's lifetime to that command: the host removes\nit when the active tool commits or cancels — the interaction-graphics lifecycle.\nOK/Apply/Cancel render when their Show flags are set; the user's choice arrives\nas a miniToolbar.committed event (ok and cancel also dismiss the toolbar).\n```"]
-pub struct MiniToolbarSpec {
-    pub id: String => required("id");
-    pub command: String => omitted("command", "crate::json::is_zero");
-    pub anchor: Option<Box<crate::types::Point>> => omitted("anchor", "Option::is_none");
-    pub screen_x: f64 => omitted_finite("screenX", "crate::json::is_zero");
-    pub screen_y: f64 => omitted_finite("screenY", "crate::json::is_zero");
-    pub visible: bool => required("visible");
-    pub heads_up_text: String => omitted("headsUpText", "crate::json::is_zero");
-    pub show_ok: bool => omitted("showOK", "crate::json::is_zero");
-    pub show_apply: bool => omitted("showApply", "crate::json::is_zero");
-    pub show_cancel: bool => omitted("showCancel", "crate::json::is_zero");
-    pub controls: Option<Vec<crate::wire::MiniToolbarControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
-}
-}
+pub const METHOD_PARAMETERS_GROUPS_REMOVE_MEMBER: &str = "parameters.groups.removeMember";
 
-generated_dto! {
-#[doc = "```text\nMinimumDistanceArgs is the request of [MethodBodyMinimumDistance]: the closest\napproach between the body and a transient probe polyline (e.g. a CAM travel\npath) — the out-of-process minimum-distance measurement for a transient\noperand. Points is a flat\n[x,y,z, x,y,z, ...] list in database units (cm); consecutive pairs are the\nprobe's segments, and a lone point measures that point to the body. Radius\n(cm) widens the probe into a swept-cylinder cross-section (the tool),\nsubtracted from the raw distance and clamped at 0 — 0 leaves the probe a bare\npolyline.\n```"]
-pub struct MinimumDistanceArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub points: Option<Vec<f64>> => finite("points");
-    pub radius: f64 => omitted_finite("radius", "crate::json::is_zero");
-}
-}
+pub const METHOD_PARAMETERS_GROUPS_SET_DISPLAY_NAME: &str = "parameters.groups.setDisplayName";
 
-generated_dto! {
-#[doc = "```text\nMinimumDistanceResult is the response of [MethodBodyMinimumDistance]: the\nminimum distance in database units (cm), 0 when the probe (after Radius)\ntouches or enters the body's material.\n```"]
-pub struct MinimumDistanceResult {
-    pub distance: f64 => finite("distance");
-}
-}
+pub const METHOD_PARAMETERS_IMPORT: &str = "parameters.import";
 
-generated_dto! {
-#[doc = "```text\nMirrorComponentsArgs is the request of [MethodAssemblyMirror]: add a mirror of each\nSource occurrence (by session id), reflected across the plane through Origin with unit\nNormal. Each mirror shares its source's component, handed by the reflection transform.\n```"]
-pub struct MirrorComponentsArgs {
-    pub sources: Option<Vec<u64>> => required("sources");
-    pub origin: [f64; 3] => finite("origin");
-    pub normal: [f64; 3] => finite("normal");
-}
-}
+pub const METHOD_PARAMETERS_LIST: &str = "parameters.list";
 
-generated_dto! {
-#[doc = "```text\nMirrorFeatureArgs is the args object for a [FeatureKindMirror] [MethodFeaturesAdd] call:\nmirror SourceFeatures across the plane through Origin (default origin) with the given\nNormal ([x,y,z], e.g. [1,0,0] for the YZ plane) (#189).\n```"]
-pub struct MirrorFeatureArgs {
-    pub source_features: Option<Vec<String>> => required("sourceFeatures");
-    pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
-    pub normal: Option<Vec<f64>> => finite("normal");
-}
-}
+pub const METHOD_PARAMETERS_RENAME: &str = "parameters.rename";
 
-generated_dto! {
-#[doc = "```text\nMirrorIntoPartArgs is the request of [MethodAssemblyMirrorIntoPart]: like\n[MethodAssemblyMirror], but for each chiral Source it derives a NEW opposite-hand PART\ndocument (the source geometry reflected across the plane through Origin with unit Normal,\nbaked into its own editable, separately-openable part) and places THAT as the mirrored\noccurrence — rather than sharing the source definition handed only by the placement. The\nreply is the created occurrences (each instancing a freshly derived mirror part). A\nSource that does not reference a saved component document is rejected (there is no source\ndocument to derive from).\n```"]
-pub struct MirrorIntoPartArgs {
-    pub sources: Option<Vec<u64>> => required("sources");
-    pub origin: [f64; 3] => finite("origin");
-    pub normal: [f64; 3] => finite("normal");
-}
-}
+pub const METHOD_PARAMETERS_SET: &str = "parameters.set";
 
-generated_dto! {
-#[doc = "```text\nModalDialogActionEvent is the push event (type [EventModalDialogAction]) fired for non-closing\nmodal footer or navigation actions (\"apply\", \"reset\", or \"pageChanged\" with PageID).\n```"]
-pub struct ModalDialogActionEvent {
-#[doc = "```text\nalways EventModalDialogAction\n```"]
-    pub type_: String => required("type");
-    pub id: String => required("id");
-    pub action: String => required("action");
-    pub page_id: String => omitted("pageId", "crate::json::is_zero");
-}
-}
+pub const METHOD_PARAMETERS_SET_ALL_MODEL_VALUE_TYPE: &str = "parameters.setAllModelValueType";
 
-generated_dto! {
-#[doc = "```text\nModalDialogClosedEvent is the push event (type [EventModalDialogClosed]) delivering the\nuser's final OK/Finish (Accepted: true) or Cancel/Escape/close (Accepted: false).\n```"]
-pub struct ModalDialogClosedEvent {
-#[doc = "```text\nalways EventModalDialogClosed\n```"]
-    pub type_: String => required("type");
-    pub id: String => required("id");
-    pub accepted: bool => required("accepted");
-}
-}
+pub const METHOD_PARAMETERS_SET_EXPRESSION_LIST: &str = "parameters.setExpressionList";
 
-generated_dto! {
-#[doc = "```text\nModalDialogSpec declares a centered, workspace-blocking modal dialog ([MethodDialogsShowModal])\nrendered natively by the host at z.modal (radius.lg 8px, Dark/Light/High-Contrast parity,\nsingle pinned 48px footer). Like TaskPanelSpec and ShowFileDialogArgs, showing is asynchronous:\nthe wire call returns immediately, field edits push [PanelValueChangedEvent] keyed on ID, and\ncompletion arrives via [ModalDialogClosedEvent] / [ModalDialogActionEvent].\n```"]
-pub struct ModalDialogSpec {
-    pub id: String => required("id");
-    pub title: String => required("title");
-    pub navigation: crate::types::ModalNavigationKind => omitted("navigation", "crate::json::is_zero");
-    pub active_page_id: String => omitted("activePageId", "crate::json::is_zero");
-    pub pages: Option<Vec<crate::wire::ModalPageSpec>> => omitted("pages", "crate::json::slice_is_empty");
-    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
-    pub ok_label: String => omitted("okLabel", "crate::json::is_zero");
-    pub apply_label: String => omitted("applyLabel", "crate::json::is_zero");
-    pub cancel_label: String => omitted("cancelLabel", "crate::json::is_zero");
-    pub reset_label: String => omitted("resetLabel", "crate::json::is_zero");
-    pub help_context_id: String => omitted("helpContextId", "crate::json::is_zero");
-    pub ok_disabled: bool => omitted("okDisabled", "crate::json::is_zero");
-    pub width_px: i64 => omitted("widthPx", "crate::json::is_zero");
-    pub height_px: i64 => omitted("heightPx", "crate::json::is_zero");
-}
-}
+pub const METHOD_PARAMETERS_SET_SETTINGS: &str = "parameters.setSettings";
 
-generated_dto! {
-#[doc = "```text\nModalPageSpec is one category pane, tab pane, or wizard step inside a [ModalDialogSpec].\n```"]
-pub struct ModalPageSpec {
-    pub id: String => required("id");
-    pub title: String => required("title");
-    pub completed: bool => omitted("completed", "crate::json::is_zero");
-    pub next_enabled: Option<Box<bool>> => omitted("nextEnabled", "Option::is_none");
-    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
-}
-}
+pub const METHOD_PARAMETERS_SET_TOLERANCE: &str = "parameters.setTolerance";
 
-generated_dto! {
-#[doc = "```text\nModelChangedEvent is the [EventModelChanged] push payload (#148): a committed batch of\nmodel changes on a document — feature/sketch/parameter mutations the engine just applied.\nDocument is the affected document's display name; Changes is how many changes were in the\nbatch. An add-in matches on Type and re-queries the document's state.\n```"]
-pub struct ModelChangedEvent {
-    pub type_: String => required("type");
-    pub document: String => omitted("document", "crate::json::is_zero");
-    pub changes: i64 => omitted("changes", "crate::json::is_zero");
-}
-}
+pub const METHOD_PARAMETERS_UPDATE: &str = "parameters.update";
 
-generated_dto! {
-#[doc = "```text\nModelHealthArgs is the request of [MethodAnalysisModelHealth]: aggregate the active part's\nfeature health. It has no fields — it inspects the active document.\n```"]
-pub struct ModelHealthArgs {
+pub const METHOD_PART_DESIGN_VIEWS_ACTIVATE: &str = "partDesignViews.activate";
 
-}
-}
+pub const METHOD_PART_DESIGN_VIEWS_CAPTURE_CAMERA: &str = "partDesignViews.captureCamera";
 
-generated_dto! {
-#[doc = "```text\nModelHealthResult is the response of [MethodAnalysisModelHealth]: the overall (worst) status\nacross the part's features, the count of sick features, and every feature that is not OK so the\nUI can list them for repair.\n```"]
-pub struct ModelHealthResult {
-    pub overall: String => required("overall");
-    pub sick_count: i64 => required("sickCount");
-    pub unhealthy: Option<Vec<crate::wire::FeatureHealth>> => omitted("unhealthy", "crate::json::slice_is_empty");
-}
-}
+pub const METHOD_PART_DESIGN_VIEWS_COPY: &str = "partDesignViews.copy";
 
-generated_dto! {
-#[doc = "```text\nModelStateInfo identifies a part or assembly member. Assembly family names select the\nrepresentation to activate; an empty family name leaves that family unchanged.\n```"]
-pub struct ModelStateInfo {
-    pub id: u64 => required("id");
-    pub name: String => required("name");
-    pub design_view: String => omitted("designView", "crate::json::is_zero");
-    pub positional: String => omitted("positional", "crate::json::is_zero");
-    pub level_of_detail: String => omitted("levelOfDetail", "crate::json::is_zero");
-    pub active: bool => omitted("active", "crate::json::is_zero");
-#[doc = "```text\nPrimary marks the built-in member; its identity is not inferred from Name.\n```"]
-    pub primary: bool => omitted("primary", "crate::json::is_zero");
-}
-}
+pub const METHOD_PART_DESIGN_VIEWS_DELETE: &str = "partDesignViews.delete";
 
-generated_dto! {
-#[doc = "```text\nModelStateNameArgs selects an existing member and requests a name for rename or copy.\nRename requires a nonempty unique name. Copy may omit Name to request a generated name.\n```"]
-pub struct ModelStateNameArgs {
-    pub id: u64 => required("id");
-    pub name: String => omitted("name", "crate::json::is_zero");
-}
-}
+pub const METHOD_PART_DESIGN_VIEWS_GET_CAMERA: &str = "partDesignViews.getCamera";
 
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct ModelStateResult {
-    pub model_state: crate::wire::ModelStateInfo => required("modelState");
-}
-}
+pub const METHOD_PART_DESIGN_VIEWS_LIST: &str = "partDesignViews.list";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableColumnRef identifies one visible column. Exactly one identity\nmust match Kind. Example: `wire.ModelStateTableColumnRef{Kind: types.ModelStateTableSuppressionColumn, FeatureID: 1}`.\n```"]
-pub struct ModelStateTableColumnRef {
-    pub kind: crate::types::ModelStateTableColumnKind => required("kind");
-    pub property: Option<Box<crate::types::ModelStatePropertyKey>> => omitted("property", "Option::is_none");
-    pub feature_id: u64 => omitted("featureId", "crate::json::is_zero");
-    pub parameter_id: u64 => omitted("parameterId", "crate::json::is_zero");
-}
-}
+pub const METHOD_PART_DESIGN_VIEWS_RENAME: &str = "partDesignViews.rename";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableCreatedRow maps a client draft key to its reserved member ID.\nExample: `wire.ModelStateTableCreatedRow{DraftKey: \"new-1\", MemberID: 7}`.\n```"]
-pub struct ModelStateTableCreatedRow {
-    pub draft_key: String => required("draftKey");
-    pub member_id: u64 => required("memberId");
-}
-}
+pub const METHOD_PART_DESIGN_VIEWS_SET_BODY_VISIBILITY: &str = "partDesignViews.setBodyVisibility";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableDiagnostic identifies a rejected table cell or a table-wide error.\nA nil Row and zero ParameterID identify an error that is not specific to a cell.\nExample: `wire.ModelStateTableDiagnostic{Row: &row, ParameterID: 3, Message: \"unknown name\"}`.\n```"]
-pub struct ModelStateTableDiagnostic {
-    pub row: Option<Box<crate::wire::ModelStateTableRowRef>> => required("row");
-    pub parameter_id: u64 => required("parameterId");
-    pub expression: String => required("expression");
-    pub message: String => required("message");
-}
-}
+pub const METHOD_PART_DESIGN_VIEWS_SET_OPTIONS: &str = "partDesignViews.setOptions";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableEvaluation describes a read-only evaluated parameter cell.\nFailure is empty for a healthy value. Example:\n`wire.ModelStateTableEvaluation{ParameterID: 1, Row: row, Value: \"10 mm\"}`.\n```"]
-pub struct ModelStateTableEvaluation {
-    pub parameter_id: u64 => required("parameterId");
-    pub row: crate::wire::ModelStateTableRowRef => required("row");
-    pub value: String => required("value");
-    pub failure: String => required("failure");
-}
-}
+pub const METHOD_POINT_CLOUDS_ADD_CROP: &str = "pointClouds.addCrop";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableFeatureChoice names a selectable authored feature.\nExample: `wire.ModelStateTableFeatureChoice{ID: 1, Name: \"Extrusion1\"}`.\n```"]
-pub struct ModelStateTableFeatureChoice {
-    pub id: u64 => required("id");
-    pub name: String => required("name");
-    pub base_suppressed: bool => required("baseSuppressed");
-}
-}
+pub const METHOD_POINT_CLOUDS_ATTACH: &str = "pointClouds.attach";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableParameter holds a parameter and one expression cell per row.\nBase is the inherited authored expression. Example:\n`wire.ModelStateTableParameter{ParameterID: 1, Base: \"10 mm\", Cells: cells}`.\n```"]
-pub struct ModelStateTableParameter {
-    pub parameter_id: u64 => required("parameterId");
-    pub base: String => required("base");
-    pub cells: Option<Vec<crate::wire::ModelStateTableParameterCell>> => required("cells");
-}
-}
+pub const METHOD_POINT_CLOUDS_DELETE: &str = "pointClouds.delete";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableParameterCell holds an expression override; nil inherits Base.\nExpressions are authored text, not evaluated numbers. Example:\n`wire.ModelStateTableParameterCell{Row: wire.ModelStateTableRowRef{MemberID: 1}}`.\n```"]
-pub struct ModelStateTableParameterCell {
-    pub row: crate::wire::ModelStateTableRowRef => required("row");
-    pub expression: Option<Box<String>> => required("expression");
-}
-}
+pub const METHOD_POINT_CLOUDS_DELETE_CROP: &str = "pointClouds.deleteCrop";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableParameterChoice names a selectable parameter and its feature,\nif any. Example: `wire.ModelStateTableParameterChoice{ID: 1, Name: \"d0\"}`.\n```"]
-pub struct ModelStateTableParameterChoice {
-    pub id: u64 => required("id");
-    pub feature_id: u64 => omitted("featureId", "crate::json::is_zero");
-    pub name: String => required("name");
-    pub unit: String => required("unit");
-    pub base_expression: String => required("baseExpression");
-}
-}
+pub const METHOD_POINT_CLOUDS_FIT_PLANE: &str = "pointClouds.fitPlane";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableProperty holds one visible or retained property and one cell per row.\nBase is the inherited document value, or nil when absent. Example:\n`wire.ModelStateTableProperty{Property: key, Cells: cells}`.\n```"]
-pub struct ModelStateTableProperty {
-    pub property: crate::types::ModelStatePropertyKey => required("property");
-    pub base: Option<Box<crate::types::Variant>> => required("base");
-    pub cells: Option<Vec<crate::wire::ModelStateTablePropertyCell>> => required("cells");
-}
-}
+pub const METHOD_POINT_CLOUDS_FROM_MODEL_SPACE: &str = "pointClouds.fromModelSpace";
 
-generated_dto! {
-#[doc = "```text\nModelStateTablePropertyCell holds a property override; nil inherits the base.\nAn authored empty string is distinct from nil. Example:\n`wire.ModelStateTablePropertyCell{Row: wire.ModelStateTableRowRef{MemberID: 1}}`.\n```"]
-pub struct ModelStateTablePropertyCell {
-    pub row: crate::wire::ModelStateTableRowRef => required("row");
-    pub value: Option<Box<crate::types::Variant>> => required("value");
-}
-}
+pub const METHOD_POINT_CLOUDS_GET: &str = "pointClouds.get";
 
-generated_dto! {
-#[doc = "```text\nModelStateTablePropertyChoice names a selectable document property and its\ninherited base, or nil when the property is absent. Example:\n`wire.ModelStateTablePropertyChoice{Property: key}`.\n```"]
-pub struct ModelStateTablePropertyChoice {
-    pub property: crate::types::ModelStatePropertyKey => required("property");
-    pub base: Option<Box<crate::types::Variant>> => required("base");
-}
-}
+pub const METHOD_POINT_CLOUDS_LIST: &str = "pointClouds.list";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableResult contains the adopted table and created-row identity map.\nExample: `result, err := client.ModelStates().SetTable(args)`.\n```"]
-pub struct ModelStateTableResult {
-    pub table: crate::wire::ModelStateTableView => required("table");
-    pub created_rows: Option<Vec<crate::wire::ModelStateTableCreatedRow>> => required("createdRows");
-}
-}
+pub const METHOD_POINT_CLOUDS_LIST_CROPS: &str = "pointClouds.listCrops";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableRow is an ordered member row. New rows require Source to refer\nto an existing row or an earlier new row; existing rows require Source to be\nnil. The built-in Primary member stays first and cannot be renamed or removed. Example:\n`wire.ModelStateTableRow{Ref: wire.ModelStateTableRowRef{MemberID: 1}, Name: \"Primary\"}`.\n```"]
-pub struct ModelStateTableRow {
-    pub ref_: crate::wire::ModelStateTableRowRef => required("ref");
-    pub name: String => required("name");
-    pub source: Option<Box<crate::wire::ModelStateTableRowRef>> => omitted("source", "Option::is_none");
-}
-}
+pub const METHOD_POINT_CLOUDS_NEAREST_POINT: &str = "pointClouds.nearestPoint";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableRowRef identifies an existing member or a new draft row, never both.\nDraftKey is nonempty and unique within one set request; MemberID is nonzero for\nan existing member. Example: `wire.ModelStateTableRowRef{MemberID: 1}`.\n```"]
-pub struct ModelStateTableRowRef {
-    pub member_id: u64 => omitted("memberId", "crate::json::is_zero");
-    pub draft_key: String => omitted("draftKey", "crate::json::is_zero");
-}
-}
+pub const METHOD_POINT_CLOUDS_SET_CROP_ACTIVE: &str = "pointClouds.setCropActive";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableSuppression holds a feature and one suppression cell per row.\nBase is the authored feature suppression state. Example:\n`wire.ModelStateTableSuppression{FeatureID: 1, Cells: cells}`.\n```"]
-pub struct ModelStateTableSuppression {
-    pub feature_id: u64 => required("featureId");
-    pub base: bool => required("base");
-    pub cells: Option<Vec<crate::wire::ModelStateTableSuppressionCell>> => required("cells");
-}
-}
+pub const METHOD_POINT_CLOUDS_SET_DENSITY: &str = "pointClouds.setDensity";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableSuppressionCell holds a feature suppression override; nil\ninherits the authored feature state. Example:\n`wire.ModelStateTableSuppressionCell{Row: wire.ModelStateTableRowRef{MemberID: 1}}`.\n```"]
-pub struct ModelStateTableSuppressionCell {
-    pub row: crate::wire::ModelStateTableRowRef => required("row");
-    pub suppressed: Option<Box<bool>> => required("suppressed");
-}
-}
+pub const METHOD_POINT_CLOUDS_SET_DISPLAY_MODE: &str = "pointClouds.setDisplayMode";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableVerification reports candidate validation without publishing it.\nExample: `wire.ModelStateTableVerification{Valid: false, Diagnostics: errors}`.\n```"]
-pub struct ModelStateTableVerification {
-    pub valid: bool => required("valid");
-    pub diagnostics: Option<Vec<crate::wire::ModelStateTableDiagnostic>> => required("diagnostics");
-}
-}
+pub const METHOD_POINT_CLOUDS_SET_SCALE: &str = "pointClouds.setScale";
 
-generated_dto! {
-#[doc = "```text\nModelStateTableView is the sampled complete table. Columns specifies visible\ngrid order; property, suppression and parameter collections also retain hidden\nvalues. ActiveMemberID is read-only. Evaluations are read-only results and are\nnever accepted as authored values. Example: `view, err := client.ModelStates().GetTable()`.\n```"]
-pub struct ModelStateTableView {
-    pub generation: u64 => required("generation");
-    pub active_member_id: u64 => required("activeMemberId");
-    pub rows: Option<Vec<crate::wire::ModelStateTableRow>> => required("rows");
-    pub columns: Option<Vec<crate::wire::ModelStateTableColumnRef>> => required("columns");
-    pub properties: Option<Vec<crate::wire::ModelStateTableProperty>> => required("properties");
-    pub suppressions: Option<Vec<crate::wire::ModelStateTableSuppression>> => required("suppressions");
-    pub parameters: Option<Vec<crate::wire::ModelStateTableParameter>> => required("parameters");
-    pub available_properties: Option<Vec<crate::wire::ModelStateTablePropertyChoice>> => required("availableProperties");
-    pub available_features: Option<Vec<crate::wire::ModelStateTableFeatureChoice>> => required("availableFeatures");
-    pub available_parameters: Option<Vec<crate::wire::ModelStateTableParameterChoice>> => required("availableParameters");
-    pub evaluations: Option<Vec<crate::wire::ModelStateTableEvaluation>> => required("evaluations");
-}
-}
+pub const METHOD_POINT_CLOUDS_SET_TRANSFORM: &str = "pointClouds.setTransform";
 
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct ModelStatesResult {
-    pub model_states: Option<Vec<crate::wire::ModelStateInfo>> => required("modelStates");
-}
-}
+pub const METHOD_POINT_CLOUDS_SET_VISIBLE: &str = "pointClouds.setVisible";
 
-generated_dto! {
-#[doc = "```text\nModelTreeResult is the response of [MethodModelTree]: a read-only snapshot of the\nactive part's structure (parameter names, sketch count, feature program, body\ncount).\n```"]
-pub struct ModelTreeResult {
-    pub document: String => required("document");
-    pub parameters: Option<Vec<String>> => required("parameters");
-    pub sketches: i64 => required("sketches");
-    pub features: Option<Vec<crate::wire::FeatureInfo>> => required("features");
-    pub bodies: i64 => required("bodies");
-}
-}
+pub const METHOD_POINT_CLOUDS_TO_MODEL_SPACE: &str = "pointClouds.toModelSpace";
 
-generated_dto! {
-#[doc = "```text\nMoveFreeformVerticesArgs is the request of [MethodFreeformMoveVertices]:\ntranslate the selected cage vertices (by cage index) by [dx,dy,dz] in\ndocument units. Indices outside the cage are rejected with the offending\nindex and the cage size.\n```"]
-pub struct MoveFreeformVerticesArgs {
-    pub id: u64 => required("id");
-    pub vertices: Option<Vec<i64>> => required("vertices");
-    pub translation: [f64; 3] => finite("translation");
-}
-}
+pub const METHOD_POSITIONAL_REPS_ACTIVATE: &str = "positionalReps.activate";
 
-generated_dto! {
-#[doc = "```text\nMoveSketchDimensionArgs is the request of [MethodSketchMoveDimension]: where to place a dimension's\nannotation text, as an [x,y] sketch-plane point in centimetres. This is the same placement\n[AddDimensionArgs.TextPoint] sets at create time and that dragging the label in the sketch\neditor writes; it moves only the annotation, never the geometry being measured. #2017.\n```"]
-pub struct MoveSketchDimensionArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub dimension_index: i64 => required("dimensionIndex");
-    pub text_point: Option<Vec<f64>> => finite("textPoint");
-}
-}
+pub const METHOD_POSITIONAL_REPS_CAPTURE: &str = "positionalReps.capture";
 
-generated_dto! {
-#[doc = "```text\nNameValueEntry is one named bag value: the canonical JSON shape of a\nNameValueMap element, {\"name\": …, \"value\": {\"type\": …, \"value\": …}}.\n```"]
-pub struct NameValueEntry {
-    pub name: String => required("name");
-    pub value: crate::types::Variant => raw(rename = "value");
-}
-}
+pub const METHOD_POSITIONAL_REPS_DELETE: &str = "positionalReps.delete";
 
-#[doc = "```text\nNameValueMap is the ordered options/context bag: entry order is meaningful\nand preserved (insert-before/after semantics live on the client collection).\n```"]
-pub type NameValueMap = Option<Vec<crate::wire::NameValueEntry>>;
+pub const METHOD_POSITIONAL_REPS_LIST: &str = "positionalReps.list";
+
+pub const METHOD_POSITIONAL_REPS_SET_FLEXIBLE: &str = "positionalReps.setFlexible";
+
+pub const METHOD_POSITIONAL_REPS_SET_OVERRIDE: &str = "positionalReps.setOverride";
+
+pub const METHOD_PROGRESS_BEGIN: &str = "progress.begin";
+
+pub const METHOD_PROGRESS_END: &str = "progress.end";
+
+pub const METHOD_PROGRESS_UPDATE: &str = "progress.update";
+
+pub const METHOD_PROMPTS_SHOW: &str = "prompts.show";
+
+pub const METHOD_RIBBON_LIST: &str = "ribbon.list";
+
+pub const METHOD_SCRIPT_RUN: &str = "scripts.run";
+
+pub const METHOD_SHEET_METAL_BEND_ALLOWANCE: &str = "sheetMetal.bendAllowance";
+
+pub const METHOD_SHEET_METAL_BENDS: &str = "sheetMetal.bends";
+
+pub const METHOD_SHEET_METAL_GET_STYLE: &str = "sheetMetal.getStyle";
+
+pub const METHOD_SHEET_METAL_SET_STYLE: &str = "sheetMetal.setStyle";
+
+pub const METHOD_SHEET_METAL_UNFOLD: &str = "sheetMetal.unfold";
+
+pub const METHOD_SKETCH3_D_ADD_CONSTRAINT: &str = "sketch3d.addConstraint";
+
+pub const METHOD_SKETCH3_D_ADD_DIMENSION: &str = "sketch3d.addDimension";
+
+pub const METHOD_SKETCH3_D_ADD_ENTITY: &str = "sketch3d.addEntity";
+
+pub const METHOD_SKETCH3_D_ADD_SURFACE_CURVE: &str = "sketch3d.addSurfaceCurve";
+
+pub const METHOD_SKETCH3_D_CONSTRAINT_STATUS: &str = "sketch3d.constraintStatus";
+
+pub const METHOD_SKETCH3_D_CONSTRAINTS: &str = "sketch3d.constraints";
+
+pub const METHOD_SKETCH3_D_CREATE: &str = "sketch3d.create";
+
+pub const METHOD_SKETCH3_D_DELETE: &str = "sketch3d.delete";
+
+pub const METHOD_SKETCH3_D_DELETE_CONSTRAINT: &str = "sketch3d.deleteConstraint";
+
+pub const METHOD_SKETCH3_D_DIMENSIONS: &str = "sketch3d.dimensions";
+
+pub const METHOD_SKETCH3_D_DRIVE_DIMENSION: &str = "sketch3d.driveDimension";
+
+pub const METHOD_SKETCH3_D_EDIT: &str = "sketch3d.edit";
+
+pub const METHOD_SKETCH3_D_EDIT_HELIX: &str = "sketch3d.editHelix";
+
+pub const METHOD_SKETCH3_D_ENTITIES: &str = "sketch3d.entities";
+
+pub const METHOD_SKETCH3_D_EXIT_EDIT: &str = "sketch3d.exitEdit";
+
+pub const METHOD_SKETCH3_D_GET: &str = "sketch3d.get";
+
+pub const METHOD_SKETCH3_D_INCLUDE: &str = "sketch3d.include";
+
+pub const METHOD_SKETCH3_D_INCLUDE_SKETCH: &str = "sketch3d.includeSketch";
+
+pub const METHOD_SKETCH3_D_LIST: &str = "sketch3d.list";
+
+pub const METHOD_SKETCH3_D_PATHS: &str = "sketch3d.paths";
+
+pub const METHOD_SKETCH3_D_PROFILES: &str = "sketch3d.profiles";
+
+pub const METHOD_SKETCH3_D_REFERENCE_KEY: &str = "sketch3d.referenceKey";
+
+pub const METHOD_SKETCH3_D_REGION_PROPERTIES: &str = "sketch3d.regionProperties";
+
+pub const METHOD_SKETCH3_D_SET_PROPERTY: &str = "sketch3d.setProperty";
+
+pub const METHOD_SKETCH3_D_SET_SPLINE_HANDLE: &str = "sketch3d.setSplineHandle";
+
+pub const METHOD_SKETCH3_D_SOLVE: &str = "sketch3d.solve";
+
+pub const METHOD_SKETCH3_D_TRANSFORM: &str = "sketch3d.transform";
+
+pub const METHOD_SKETCH_ADD_ASSOCIATIVE_ENTITY: &str = "sketch.addAssociativeEntity";
+
+pub const METHOD_SKETCH_ADD_BLOCK_INSTANCE: &str = "sketch.addBlockInstance";
+
+pub const METHOD_SKETCH_ADD_CONSTRAINT: &str = "sketch.addConstraint";
+
+pub const METHOD_SKETCH_ADD_DIMENSION: &str = "sketch.addDimension";
+
+pub const METHOD_SKETCH_ADD_ENTITY: &str = "sketch.addEntity";
+
+pub const METHOD_SKETCH_ADD_FILL_REGION: &str = "sketch.addFillRegion";
+
+pub const METHOD_SKETCH_ADD_IMAGE: &str = "sketch.addImage";
+
+pub const METHOD_SKETCH_ADD_PATTERN: &str = "sketch.addPattern";
+
+pub const METHOD_SKETCH_ADD_TEXT: &str = "sketch.addText";
+
+pub const METHOD_SKETCH_AUTO_DIMENSION: &str = "sketch.autoDimension";
+
+pub const METHOD_SKETCH_BLOCK_DEFINITION_CREATE: &str = "sketch.blockDefinitions.create";
+
+pub const METHOD_SKETCH_BLOCK_DEFINITION_DELETE: &str = "sketch.blockDefinitions.delete";
+
+pub const METHOD_SKETCH_BLOCK_DEFINITION_LIST: &str = "sketch.blockDefinitions.list";
+
+pub const METHOD_SKETCH_COMMIT_MOVE: &str = "sketch.commitMove";
+
+pub const METHOD_SKETCH_CONSTRAINT_GLYPH_VISIBILITY: &str = "sketch.constraintGlyphVisibility";
+
+pub const METHOD_SKETCH_CONSTRAINT_STATUS: &str = "sketch.constraintStatus";
+
+pub const METHOD_SKETCH_CONSTRAINTS: &str = "sketch.constraints";
+
+pub const METHOD_SKETCH_COPY_TO: &str = "sketch.copyTo";
+
+pub const METHOD_SKETCH_CREATE: &str = "sketch.create";
+
+pub const METHOD_SKETCH_DELETE: &str = "sketch.delete";
+
+pub const METHOD_SKETCH_DELETE_CONSTRAINT: &str = "sketch.deleteConstraint";
+
+pub const METHOD_SKETCH_DELETE_DIMENSION: &str = "sketch.deleteDimension";
+
+pub const METHOD_SKETCH_DEPENDENTS: &str = "sketch.dependents";
+
+pub const METHOD_SKETCH_DIMENSIONS: &str = "sketch.dimensions";
+
+pub const METHOD_SKETCH_DRIVE_DIMENSION: &str = "sketch.driveDimension";
+
+pub const METHOD_SKETCH_EDIT: &str = "sketch.edit";
+
+pub const METHOD_SKETCH_EDIT_TEXT: &str = "sketch.editText";
+
+pub const METHOD_SKETCH_ENTITIES: &str = "sketch.entities";
+
+pub const METHOD_SKETCH_EXIT_EDIT: &str = "sketch.exitEdit";
+
+pub const METHOD_SKETCH_EXPLODE_BLOCK_INSTANCE: &str = "sketch.explodeBlockInstance";
+
+pub const METHOD_SKETCH_GET: &str = "sketch.get";
+
+pub const METHOD_SKETCH_GET_CUSTOM_LINE_TYPE: &str = "sketch.getCustomLineType";
+
+pub const METHOD_SKETCH_GET_ENTITY_FORMAT: &str = "sketch.getEntityFormat";
+
+pub const METHOD_SKETCH_GET_FORMAT_MODES: &str = "sketch.getFormatModes";
+
+pub const METHOD_SKETCH_GET_INFERENCE_OPTIONS: &str = "sketch.getInferenceOptions";
+
+pub const METHOD_SKETCH_GET_INFERENCE_SCOPE: &str = "sketch.getInferenceScope";
+
+pub const METHOD_SKETCH_GET_TEXT: &str = "sketch.getText";
+
+pub const METHOD_SKETCH_LIST: &str = "sketch.list";
+
+pub const METHOD_SKETCH_LIST_BLOCK_INSTANCES: &str = "sketch.blockInstances";
+
+pub const METHOD_SKETCH_MOVE_DIMENSION: &str = "sketch.moveDimension";
+
+pub const METHOD_SKETCH_OFFSET: &str = "sketch.offset";
+
+pub const METHOD_SKETCH_PLAN_MOVE: &str = "sketch.planMove";
+
+pub const METHOD_SKETCH_PROFILES: &str = "sketch.profiles";
+
+pub const METHOD_SKETCH_PROJECT: &str = "sketch.project";
+
+pub const METHOD_SKETCH_PROJECT_CUT_EDGES: &str = "sketch.projectCutEdges";
+
+pub const METHOD_SKETCH_PROJECT_SILHOUETTE: &str = "sketch.projectSilhouette";
+
+pub const METHOD_SKETCH_RECTANGLE: &str = "sketch.rectangle";
+
+pub const METHOD_SKETCH_REFERENCE_KEY: &str = "sketch.referenceKey";
+
+pub const METHOD_SKETCH_REGION_PROPERTIES: &str = "sketch.regionProperties";
+
+pub const METHOD_SKETCH_RESOLVE_REFERENCE: &str = "sketch.resolveReference";
+
+pub const METHOD_SKETCH_SET_ALL_CONSTRAINT_GLYPHS_VISIBILITY: &str =
+    "sketch.setAllConstraintGlyphsVisibility";
+
+pub const METHOD_SKETCH_SET_BLOCK_DEFINITION_COLOR: &str = "sketch.blockDefinitions.setColor";
+
+pub const METHOD_SKETCH_SET_BLOCK_INSTANCE_COLOR: &str = "sketch.blockInstances.setColor";
+
+pub const METHOD_SKETCH_SET_CONSTRAINT_GLYPH_VISIBILITY: &str =
+    "sketch.setConstraintGlyphVisibility";
+
+pub const METHOD_SKETCH_SET_CUSTOM_LINE_TYPE: &str = "sketch.setCustomLineType";
+
+pub const METHOD_SKETCH_SET_ENTITY_FORMAT: &str = "sketch.setEntityFormat";
+
+pub const METHOD_SKETCH_SET_FORMAT_MODES: &str = "sketch.setFormatModes";
+
+pub const METHOD_SKETCH_SET_INFERENCE_OPTIONS: &str = "sketch.setInferenceOptions";
+
+pub const METHOD_SKETCH_SET_INFERENCE_SCOPE: &str = "sketch.setInferenceScope";
+
+pub const METHOD_SKETCH_SET_PROPERTY: &str = "sketch.setProperty";
+
+pub const METHOD_SKETCH_SET_SPLINE_HANDLE: &str = "sketch.setSplineHandle";
+
+pub const METHOD_SKETCH_SET_TEXT_FONT: &str = "sketch.setTextFont";
+
+pub const METHOD_SKETCH_SOLVE: &str = "sketch.solve";
+
+pub const METHOD_SKETCH_TRANSFORM: &str = "sketch.transform";
+
+pub const METHOD_STATUS_GET_TEXT: &str = "status.getText";
+
+pub const METHOD_STATUS_SET_TEXT: &str = "status.setText";
+
+pub const METHOD_STYLES_DELETE: &str = "styles.delete";
+
+pub const METHOD_STYLES_GET: &str = "styles.get";
+
+pub const METHOD_STYLES_IMPORT_LIBRARY: &str = "styles.importLibrary";
+
+pub const METHOD_STYLES_LIST: &str = "styles.list";
+
+pub const METHOD_STYLES_LIST_LIBRARIES: &str = "styles.listLibraries";
+
+pub const METHOD_STYLES_SET: &str = "styles.set";
+
+pub const METHOD_SYMMETRY_GET: &str = "symmetry.get";
+
+pub const METHOD_SYMMETRY_REALIZE: &str = "symmetry.realize";
+
+pub const METHOD_SYMMETRY_SET: &str = "symmetry.set";
+
+pub const METHOD_TASK_PANEL_CLOSE: &str = "taskPanel.close";
+
+pub const METHOD_TASK_PANEL_SHOW: &str = "taskPanel.show";
+
+pub const METHOD_TASK_PANEL_UPDATE: &str = "taskPanel.update";
+
+pub const METHOD_THEME_ACTIVE: &str = "theme.active";
+
+pub const METHOD_THEME_LIST: &str = "theme.list";
+
+pub const METHOD_THREADS_RESOLVE: &str = "threads.resolve";
+
+pub const METHOD_THREADS_TABLE_QUERY: &str = "threads.tableQuery";
+
+pub const METHOD_TRANSACTION_ABORT: &str = "transaction.abort";
+
+pub const METHOD_TRANSACTION_BEGIN: &str = "transaction.begin";
+
+pub const METHOD_TRANSACTION_END: &str = "transaction.end";
+
+pub const METHOD_TRANSACTION_HISTORY: &str = "transaction.history";
+
+pub const METHOD_TRANSACTION_JUMP_TO: &str = "transaction.jumpTo";
+
+pub const METHOD_TRANSACTION_REDO: &str = "transaction.redo";
+
+pub const METHOD_TRANSACTION_STATE: &str = "transaction.state";
+
+pub const METHOD_TRANSACTION_UNDO: &str = "transaction.undo";
+
+pub const METHOD_TRIAD_GET: &str = "triad.get";
+
+pub const METHOD_TRIAD_HIDE: &str = "triad.hide";
+
+pub const METHOD_TRIAD_SHOW: &str = "triad.show";
+
+pub const METHOD_TRIAD_UPDATE: &str = "triad.update";
+
+pub const METHOD_UI_ACTIVATE_ENVIRONMENT: &str = "ui.activateEnvironment";
+
+pub const METHOD_UI_ACTIVATE_PARALLEL_ENVIRONMENT: &str = "ui.activateParallelEnvironment";
+
+pub const METHOD_UI_EXIT_PARALLEL_ENVIRONMENT: &str = "ui.exitParallelEnvironment";
+
+pub const METHOD_UI_GET_MARKING_MENU: &str = "ui.getMarkingMenu";
+
+pub const METHOD_UI_GET_OBJECT_VISIBILITY: &str = "ui.getObjectVisibility";
+
+pub const METHOD_UI_GET_WORKSPACE_LAYOUT: &str = "ui.getWorkspaceLayout";
+
+pub const METHOD_UI_LIST_ENVIRONMENTS: &str = "ui.listEnvironments";
+
+pub const METHOD_UI_REGISTER_ENVIRONMENT: &str = "ui.registerEnvironment";
+
+pub const METHOD_UI_REGISTER_PARALLEL_ENVIRONMENT: &str = "ui.registerParallelEnvironment";
+
+pub const METHOD_UI_SEARCH: &str = "ui.search";
+
+pub const METHOD_UI_SET_CONTEXT_MENU: &str = "ui.setContextMenu";
+
+pub const METHOD_UI_SET_MARKING_MENU: &str = "ui.setMarkingMenu";
+
+pub const METHOD_UI_SET_OBJECT_VISIBILITY: &str = "ui.setObjectVisibility";
+
+pub const METHOD_UI_SET_WORKSPACE_LAYOUT: &str = "ui.setWorkspaceLayout";
+
+pub const METHOD_UNITS_COMPATIBLE_UNITS: &str = "units.compatibleUnits";
+
+pub const METHOD_UNITS_CONVERT: &str = "units.convert";
+
+pub const METHOD_UNITS_GET_DATABASE_UNITS_FROM_EXPRESSION: &str =
+    "units.getDatabaseUnitsFromExpression";
+
+pub const METHOD_UNITS_GET_DRIVING_PARAMETERS: &str = "units.getDrivingParameters";
+
+pub const METHOD_UNITS_GET_LOCALE_CORRECTED_EXPRESSION: &str = "units.getLocaleCorrectedExpression";
+
+pub const METHOD_UNITS_GET_PRECISE_STRING_FROM_VALUE: &str = "units.getPreciseStringFromValue";
+
+pub const METHOD_UNITS_GET_STRING_FROM_TYPE: &str = "units.getStringFromType";
+
+pub const METHOD_UNITS_GET_STRING_FROM_VALUE: &str = "units.getStringFromValue";
+
+pub const METHOD_UNITS_GET_TYPE_FROM_STRING: &str = "units.getTypeFromString";
+
+pub const METHOD_UNITS_GET_VALUE_FROM_EXPRESSION: &str = "units.getValueFromExpression";
+
+pub const METHOD_UNITS_IS_EXPRESSION_VALID: &str = "units.isExpressionValid";
+
+pub const METHOD_VIEW_GET_CAMERA: &str = "view.getCamera";
+
+pub const METHOD_VIEW_GET_DISPLAY_MODE: &str = "view.getDisplayMode";
+
+pub const METHOD_VIEW_GET_SHADOWS: &str = "view.getShadows";
+
+pub const METHOD_VIEW_LIST_DISPLAY_MODES: &str = "view.listDisplayModes";
+
+pub const METHOD_VIEW_REPS_ACTIVATE: &str = "viewReps.activate";
+
+pub const METHOD_VIEW_REPS_CREATE: &str = "viewReps.create";
+
+pub const METHOD_VIEW_REPS_LIST: &str = "viewReps.list";
+
+pub const METHOD_VIEW_REPS_SET_VISIBILITY: &str = "viewReps.setVisibility";
+
+pub const METHOD_VIEW_SET_CAMERA: &str = "view.setCamera";

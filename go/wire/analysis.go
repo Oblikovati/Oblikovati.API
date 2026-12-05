@@ -83,3 +83,77 @@ type MassPropertiesResult struct {
 	PrincipalMomentsGmm2 [3]float64    `json:"principalMomentsGmm2"`
 	PrincipalAxes        [3][3]float64 `json:"principalAxes"`
 }
+
+// Continuity analysis method and normalization constants (G3).
+const (
+	// MethodAnalysisContinuity evaluates G0/G1/G2/G3 continuity between a pair
+	// of surface edges or curve endpoints on any analytic or NURBS B-Rep body.
+	MethodAnalysisContinuity = "analysis.continuity"
+
+	// CurvatureNormalization modes for [AnalysisContinuityArgs.CurvatureNormalization].
+	CurvatureNormMax      = "max"      // |kA - kB| / max(|kA|, |kB|)
+	CurvatureNormSum      = "sum"      // |kA - kB| / (|kA| + |kB|)
+	CurvatureNormRelative = "relative" // |kA - kB| / |kA| (relative to master side A)
+)
+
+// ContinuityEntityRef addresses one side of a continuity check (either a surface
+// edge via BodyKey/BodyIndex + EdgeKey/FaceKey, or a curve endpoint with Endpoint
+// set to "start" or "end").
+type ContinuityEntityRef struct {
+	BodyIndex int    `json:"bodyIndex,omitempty"`
+	BodyKey   string `json:"bodyKey,omitempty"`
+	EdgeKey   string `json:"edgeKey,omitempty"`
+	FaceKey   string `json:"faceKey,omitempty"`
+	// Endpoint selects curve-curve endpoint mode: "start", "end", or empty (auto/surface-edge).
+	Endpoint string `json:"endpoint,omitempty"`
+}
+
+// ContinuityTolerances sets the pass/fail thresholds for [MethodAnalysisContinuity].
+// Position is in database units (cm); TangentDeg is in degrees; CurvatureRel is
+// dimensionless under the chosen CurvatureNormalization.
+type ContinuityTolerances struct {
+	Position     float64 `json:"position,omitempty"`
+	TangentDeg   float64 `json:"tangentDeg,omitempty"`
+	CurvatureRel float64 `json:"curvatureRel,omitempty"`
+}
+
+// AnalysisContinuityArgs is the request of [MethodAnalysisContinuity]: evaluate
+// G0/G1/G2/G3 geometric continuity between two surface edges or two curve endpoints.
+// Position gaps and sample points are in database units (cm).
+type AnalysisContinuityArgs struct {
+	A                      ContinuityEntityRef   `json:"a"`
+	B                      ContinuityEntityRef   `json:"b"`
+	Samples                int                   `json:"samples,omitempty"`
+	Tolerances             *ContinuityTolerances `json:"tolerances,omitempty"`
+	CurvatureNormalization string                `json:"curvatureNormalization,omitempty"`
+}
+
+// ContinuitySample is one evaluated station along a surface seam or at a curve
+// endpoint junction. PointA/PointB and G0Gap are in database units (cm).
+type ContinuitySample struct {
+	T          float64    `json:"t"`
+	PointA     [3]float64 `json:"pointA"`
+	PointB     [3]float64 `json:"pointB"`
+	G0Gap      float64    `json:"g0Gap"`
+	G1AngleDeg float64    `json:"g1AngleDeg"`
+	G2CurvDiff float64    `json:"g2CurvDiff"`
+	G3RateDiff float64    `json:"g3RateDiff,omitempty"`
+}
+
+// AnalysisContinuityResult is the response of [MethodAnalysisContinuity]: worst-case
+// and per-sample G0/G1/G2/G3 deviations plus pass flags. MaxG0Gap and sample points
+// are in database units (cm).
+type AnalysisContinuityResult struct {
+	Mode                   string             `json:"mode"`
+	CurvatureNormalization string             `json:"curvatureNormalization"`
+	MaxG0Gap               float64            `json:"maxG0Gap"`
+	MaxG1AngleDeg          float64            `json:"maxG1AngleDeg"`
+	MaxG2CurvDiff          float64            `json:"maxG2CurvDiff"`
+	MaxG3RateDiff          float64            `json:"maxG3RateDiff,omitempty"`
+	PassG0                 bool               `json:"passG0"`
+	PassG1                 bool               `json:"passG1"`
+	PassG2                 bool               `json:"passG2"`
+	PassG3                 bool               `json:"passG3,omitempty"`
+	Achieved               string             `json:"achieved"`
+	Samples                []ContinuitySample `json:"samples,omitempty"`
+}

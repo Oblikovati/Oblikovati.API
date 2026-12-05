@@ -39,6 +39,11 @@ func TestRustParityAddInsSetLoadBehavior(t *testing.T) {
 	checkGoGroup(t, c, "AddIns", "SetLoadBehavior")
 }
 
+func TestRustParityAnalysisContinuity(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAnalysisContinuity})
+	checkGoGroup(t, c, "Analysis", "Continuity")
+}
+
 func TestRustParityAnalysisMassProperties(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAnalysisMassProperties})
 	checkGoGroup(t, c, "Analysis", "MassProperties")
@@ -152,9 +157,4 @@ func TestRustParityAssemblyConstraintsAddSymmetry(t *testing.T) {
 func TestRustParityAssemblyConstraintsAddTangent(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddTangent})
 	checkGoGroup(t, c, "AssemblyConstraints", "AddTangent")
-}
-
-func TestRustParityAssemblyConstraintsAddTransitional(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddTransitional})
-	checkGoGroup(t, c, "AssemblyConstraints", "AddTransitional")
 }

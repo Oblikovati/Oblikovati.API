@@ -58,19 +58,26 @@ type Thicken struct {
 // Kind reports the feature kind Thicken creates.
 func (Thicken) Kind() string { return KindThicken }
 
-// Trim trims a surface body with a cutting tool, keeping one side (KindTrim). The tool is one of:
-// an explicit plane (Origin+Normal), a work plane / planar face (ToolRef), a planar surface body
-// (ToolBodyIndex), or a straight sketch line (ToolSketchIndex+ToolLineIndex — the line swept along
-// its sketch normal). KeepPositive selects the kept side. Curved tool surfaces / curved sketch
-// curves and multi-region selection are phase C (#1880).
+// Trim trims a surface body with a cutting tool, keeping one side or dividing regions (KindTrim).
+// The target is addressed by TargetFaceKey/TargetBodyKey (preferred) or the running surface body.
+// The tool is one of: an explicit plane (Origin+Normal), a work plane / planar face / curve-on-surface
+// (ToolRef), a surface body (ToolBodyIndex), or a sketch curve (ToolSketchIndex+ToolLineIndex).
+// TrimMode selects "keepInside", "keepOutside", or "divide" (superseding KeepPositive when set);
+// ProjectionDirection (optional vector) projects 3D curve tools onto the target face; Extend
+// extrapolates open trim curves to the face boundary.
 type Trim struct {
-	Origin          []float64 `json:"origin,omitempty"`
-	Normal          []float64 `json:"normal,omitempty"`
-	KeepPositive    bool      `json:"keepPositive,omitempty"`
-	ToolRef         string    `json:"toolRef,omitempty"`
-	ToolBodyIndex   *int      `json:"toolBodyIndex,omitempty"`
-	ToolSketchIndex *int      `json:"toolSketchIndex,omitempty"`
-	ToolLineIndex   int       `json:"toolLineIndex,omitempty"`
+	TargetBodyKey       string    `json:"targetBodyKey,omitempty"`
+	TargetFaceKey       string    `json:"targetFaceKey,omitempty"`
+	Origin              []float64 `json:"origin,omitempty"`
+	Normal              []float64 `json:"normal,omitempty"`
+	KeepPositive        bool      `json:"keepPositive,omitempty"`
+	ToolRef             string    `json:"toolRef,omitempty"`
+	ToolBodyIndex       *int      `json:"toolBodyIndex,omitempty"`
+	ToolSketchIndex     *int      `json:"toolSketchIndex,omitempty"`
+	ToolLineIndex       int       `json:"toolLineIndex,omitempty"`
+	TrimMode            string    `json:"trimMode,omitempty"`
+	ProjectionDirection []float64 `json:"projectionDirection,omitempty"`
+	Extend              bool      `json:"extend,omitempty"`
 }
 
 // Kind reports the feature kind Trim creates.

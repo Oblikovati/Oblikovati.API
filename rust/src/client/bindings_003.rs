@@ -61,6 +61,26 @@ impl<T: super::Caller> Body<'_, T> {
         self.0.invoke(crate::wire::METHOD_BODY_DELETE, Some(args))
     }
 
+    /// Call `MethodBodyEdgeEvaluate` with the canonical request and response types.
+    /// Example: `client.body().edge_evaluate(&args)`.
+    pub fn edge_evaluate(
+        &self,
+        args: &crate::wire::BodyEdgeEvaluateArgs,
+    ) -> Result<crate::wire::BodyEdgeEvaluateResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_BODY_EDGE_EVALUATE, Some(args))
+    }
+
+    /// Call `MethodBodyEdgeGeometry` with the canonical request and response types.
+    /// Example: `client.body().edge_geometry(&args)`.
+    pub fn edge_geometry(
+        &self,
+        args: &crate::wire::BodyEdgeGeometryArgs,
+    ) -> Result<crate::wire::BodyEdgeGeometryResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_BODY_EDGE_GEOMETRY, Some(args))
+    }
+
     /// Call `MethodBodyExistingFacets` with the canonical request and response types.
     /// Example: `client.body().existing_facets(&args)`.
     pub fn existing_facets(
@@ -111,6 +131,16 @@ impl<T: super::Caller> Body<'_, T> {
             .invoke(crate::wire::METHOD_BODY_FACE_EVALUATE, Some(args))
     }
 
+    /// Call `MethodBodyFaceGeometry` with the canonical request and response types.
+    /// Example: `client.body().face_geometry(&args)`.
+    pub fn face_geometry(
+        &self,
+        args: &crate::wire::BodyFaceGeometryArgs,
+    ) -> Result<crate::wire::BodyFaceGeometryResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_BODY_FACE_GEOMETRY, Some(args))
+    }
+
     /// Call `MethodBodyFacetTolerances` with the canonical request and response types.
     /// Example: `client.body().facet_tolerances(&args)`.
     pub fn facet_tolerances(
@@ -140,7 +170,9 @@ impl<T: super::Caller> Body<'_, T> {
         self.0
             .invoke(crate::wire::METHOD_BODY_IS_POINT_INSIDE, Some(args))
     }
+}
 
+impl<T: super::Caller> super::Body<'_, T> {
     /// Call `MethodBodyList` with the canonical request and response types.
     /// Example: `client.body().list(&args)`.
     pub fn list(
@@ -169,9 +201,7 @@ impl<T: super::Caller> Body<'_, T> {
         self.0
             .invoke(crate::wire::METHOD_BODY_MINIMUM_DISTANCE, Some(args))
     }
-}
 
-impl<T: super::Caller> super::Body<'_, T> {
     /// Call `MethodWireOffsetPlanar` with the canonical request and response types.
     /// Example: `client.body().offset_planar_wire(&args)`.
     pub fn offset_planar_wire(
@@ -368,96 +398,5 @@ impl<T: super::Caller> ClientApplications<'_, T> {
     ) -> Result<crate::wire::OKResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_CLIENT_APPS_UNREGISTER, Some(args))
-    }
-}
-
-/// Typed `ColorSchemes` calls over the shared API transport.
-pub struct ColorSchemes<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `ColorSchemes` API. Example: `client.color_schemes()`.
-    pub fn color_schemes(&self) -> ColorSchemes<'_, T> {
-        ColorSchemes(self)
-    }
-}
-impl<T: super::Caller> ColorSchemes<'_, T> {
-    /// Call `MethodColorSchemesGetActive` with the canonical request and response types.
-    /// Example: `client.color_schemes().active()`.
-    pub fn active(&self) -> Result<crate::wire::ColorSchemeView, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_COLOR_SCHEMES_GET_ACTIVE, None::<&()>)
-    }
-
-    /// Call `MethodColorSchemesList` with the canonical request and response types.
-    /// Example: `client.color_schemes().list()`.
-    pub fn list(&self) -> Result<crate::wire::ColorSchemesResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_COLOR_SCHEMES_LIST, None::<&()>)
-    }
-
-    /// Call `MethodColorSchemesSetActive` with the canonical request and response types.
-    /// Example: `client.color_schemes().set_active(&args)`.
-    pub fn set_active(
-        &self,
-        args: &crate::wire::SetColorSchemeArgs,
-    ) -> Result<crate::wire::ColorSchemeView, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_COLOR_SCHEMES_SET_ACTIVE, Some(args))
-    }
-}
-
-/// Typed `Commands` calls over the shared API transport.
-pub struct Commands<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `Commands` API. Example: `client.commands()`.
-    pub fn commands(&self) -> Commands<'_, T> {
-        Commands(self)
-    }
-}
-impl<T: super::Caller> Commands<'_, T> {
-    /// Call `MethodCommandsCreate` with the canonical request and response types.
-    /// Example: `client.commands().create(&args)`.
-    pub fn create(
-        &self,
-        args: &crate::wire::CreateCommandArgs,
-    ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_COMMANDS_CREATE, Some(args))
-    }
-
-    /// Call `MethodCommandsExecute` with the canonical request and response types.
-    /// Example: `client.commands().execute(&args)`.
-    pub fn execute(
-        &self,
-        args: &crate::wire::ExecuteCommandArgs,
-    ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_COMMANDS_EXECUTE, Some(args))
-    }
-
-    /// Call `MethodCommandsList` with the canonical request and response types.
-    /// Example: `client.commands().list()`.
-    pub fn list(&self) -> Result<crate::wire::ListCommandsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_COMMANDS_LIST, None::<&()>)
-    }
-
-    /// Call `MethodCommandsSetState` with the canonical request and response types.
-    /// Example: `client.commands().set_state(&args)`.
-    pub fn set_state(
-        &self,
-        args: &crate::wire::SetCommandStateArgs,
-    ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_COMMANDS_SET_STATE, Some(args))
-    }
-
-    /// Call `MethodCommandLineSubmit` with the canonical request and response types.
-    /// Example: `client.commands().submit_line(&args)`.
-    pub fn submit_line(
-        &self,
-        args: &crate::wire::SubmitCommandLineArgs,
-    ) -> Result<crate::wire::CommandLineResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_COMMAND_LINE_SUBMIT, Some(args))
     }
 }

@@ -41,3 +41,21 @@ func (f Freeform) MoveVertices(args wire.MoveFreeformVerticesArgs) (wire.Feature
 func (f Freeform) CreaseEdges(args wire.CreaseFreeformEdgesArgs) (wire.FeatureDetailResult, error) {
 	return call[wire.FeatureDetailResult](f.c, wire.MethodFreeformCreaseEdges, args)
 }
+
+// ConvertToNurbs converts a placed Freeform (SubD) feature into exact NURBS
+// SurfaceBody patches ready for Trim, Surface Fillet, Align, and Project Cut Edges.
+//
+// mcp:tool freeform_convert_to_nurbs
+// mcp:summary Converts a Freeform (SubD) feature into exact NURBS SurfaceBody patches ready for surfacing and parametric workflows.
+func (f Freeform) ConvertToNurbs(args wire.FreeformConvertToNurbsArgs) (wire.FreeformConvertToNurbsResult, error) {
+	return call[wire.FreeformConvertToNurbsResult](f.c, wire.MethodFreeformConvertToNurbs, args)
+}
+
+// GetCage reads back the persistent control cage (vertices in cm, faces, creased
+// edges, and subdivision level) of a placed Freeform feature.
+//
+// mcp:tool freeform_get_cage
+// mcp:summary Reads back the control cage (vertices in cm, faces, creased edges, subdivision level) of a Freeform (SubD) feature.
+func (f Freeform) GetCage(id uint64) (wire.FreeformGetCageResult, error) {
+	return call[wire.FreeformGetCageResult](f.c, wire.MethodFreeformGetCage, wire.FreeformGetCageArgs{ID: id})
+}

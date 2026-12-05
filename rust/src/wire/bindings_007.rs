@@ -4,6 +4,242 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDatabaseUnitsResult is the evaluated database-unit value of an expression and\nthe category it resolved to (response of\n[MethodUnitsGetDatabaseUnitsFromExpression]).\n```"]
+pub struct DatabaseUnitsResult {
+    pub value: f64 => finite("value");
+    pub units_type: String => required("unitsType");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDefineSheetFormatArgs is the request of [MethodDrawingDefineSheetFormat]: register a reusable sheet\nformat under Name — a size/orientation, an optional zoned border (HZones×VZones, 0 ⇒ plain) and a\ntitle-block corner — that [MethodDrawingAddSheetUsingFormat] stamps new sheets from (#1989).\n```"]
+pub struct DefineSheetFormatArgs {
+    pub name: String => required("name");
+    pub size: String => omitted("size", "crate::json::is_zero");
+    pub orientation: String => omitted("orientation", "crate::json::is_zero");
+    pub width_mm: f64 => omitted_finite("widthMm", "crate::json::is_zero");
+    pub height_mm: f64 => omitted_finite("heightMm", "crate::json::is_zero");
+    pub h_zones: i64 => omitted("hZones", "crate::json::is_zero");
+    pub v_zones: i64 => omitted("vZones", "crate::json::is_zero");
+    pub h_label_mode: String => omitted("hLabelMode", "crate::json::is_zero");
+    pub v_label_mode: String => omitted("vLabelMode", "crate::json::is_zero");
+    pub title_block_location: String => omitted("titleBlockLocation", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteAnnotationArgs is the request of [MethodDrawingAnnotationsDelete].\n```"]
+pub struct DeleteAnnotationArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteAssemblyConstraintArgs is the request of [MethodAssemblyConstraintsDelete]: remove\nthe constraint with id ID from the active assembly.\n```"]
+pub struct DeleteAssemblyConstraintArgs {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteAttributeArgs is the request of [MethodAttributesDelete]: remove the named attribute in the\nset, or the whole set when Name is empty, on the target (empty = the document itself).\n```"]
+pub struct DeleteAttributeArgs {
+    pub document: u64 => required("document");
+    pub set: String => required("set");
+    pub name: String => omitted("name", "crate::json::is_zero");
+    pub target: String => omitted("target", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteAttributeResult is the response of [MethodAttributesDelete]: how many attributes were\nremoved (0 when nothing matched).\n```"]
+pub struct DeleteAttributeResult {
+    pub removed: i64 => required("removed");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteBlockDefinitionArgs is the request of [MethodSketchBlockDefinitionDelete].\nA definition that still has instances cannot be deleted; the error names the\nblock and the sketches consuming it.\n```"]
+pub struct DeleteBlockDefinitionArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteBrowserPaneArgs is the request of [MethodBrowserDeletePane].\n```"]
+pub struct DeleteBrowserPaneArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteCenterlineArgs removes the cosmetic centerline at Index.\n```"]
+pub struct DeleteCenterlineArgs {
+    pub index: i64 => required("index");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteClientGraphicsArgs is the request of [MethodClientGraphicsDelete].\n```"]
+pub struct DeleteClientGraphicsArgs {
+    pub client_id: String => required("clientId");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteConstraintArgs is the request of [MethodSketchDeleteConstraint]: which sketch and\nthe index of the geometric constraint to remove (as listed by [MethodSketchConstraints]).\n```"]
+pub struct DeleteConstraintArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub constraint_index: i64 => required("constraintIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteDSJointArgs is the request of [MethodDSJointsDelete]: remove the DS joint with id ID.\n```"]
+pub struct DeleteDSJointArgs {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteDimensionArgs is the request of [MethodDrawingDimensionsDelete].\n```"]
+pub struct DeleteDimensionArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteDockableWindowArgs is the request of [MethodDockableWindowsDelete].\n```"]
+pub struct DeleteDockableWindowArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteFeatureResult is the response of [MethodFeaturesDelete].\n```"]
+pub struct DeleteFeatureResult {
+    pub id: u64 => required("id");
+    pub deleted: bool => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteJointArgs is the request of [MethodAssemblyJointsDelete]: remove the joint with id ID.\n```"]
+pub struct DeleteJointArgs {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
+pub struct DeleteOrientationArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeletePatternArgs is the request of [MethodAssemblyPatternDelete]: delete the whole pattern\n(by id) and remove the occurrences it generated (the seed component stays).\n```"]
+pub struct DeletePatternArgs {
+    pub pattern: u64 => required("pattern");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeletePatternResult is the reply of [MethodAssemblyPatternDelete]: the id of the deleted pattern.\n```"]
+pub struct DeletePatternResult {
+    pub deleted: u64 => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeletePointCloudCropResult is the response of [MethodPointCloudsDeleteCrop].\n```"]
+pub struct DeletePointCloudCropResult {
+    pub crop: String => required("crop");
+    pub deleted: bool => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeletePointCloudResult is the response of [MethodPointCloudsDelete].\n```"]
+pub struct DeletePointCloudResult {
+    pub name: String => required("name");
+    pub deleted: bool => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteSketch3DConstraintArgs is the request of [MethodSketch3DDeleteConstraint]: which\nsketch and which geometric constraint (by index) to remove.\n```"]
+pub struct DeleteSketch3DConstraintArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub constraint_index: i64 => required("constraintIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteSketchDimensionArgs is the request of [MethodSketchDeleteDimension]: which dimension, by its\nindex in the sketch's dimensional-constraint collection, to remove. Deleting a dimension frees\nthe degree of freedom it held and drops its backing parameter with it, so any expression\nreferring to that parameter must be rewritten first. #2017.\n```"]
+pub struct DeleteSketchDimensionArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub dimension_index: i64 => required("dimensionIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteSketchDimensionResult is the response of [MethodSketchDeleteDimension]: the sketch's degrees of\nfreedom after the removal, so a caller can confirm the constraint it dropped was the one holding\nthe DOF it meant to free.\n```"]
+pub struct DeleteSketchDimensionResult {
+    pub dof: i64 => required("dof");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteViewArgs is the request of [MethodDrawingViewsDelete]: the view to remove (deleting a\nbase view also removes the views projected from it).\n```"]
+pub struct DeleteViewArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteViewportLegendArgs is the request of [MethodClientGraphicsDeleteLegend].\n```"]
+pub struct DeleteViewportLegendArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteWorkFeatureArgs is the request of [MethodWorkFeaturesDelete]: remove the user datum work\nfeature (plane, axis, or point) named by Ref (a \"plane/N\" / \"axis/N\" / \"point/N\" reference).\n\nRetainDependents mirrors the reference CAD API's WorkFeature.Delete(RetainDependents): when false (the reference CAD API's\ndefault) every user work feature that references the datum, directly or transitively, is deleted\nwith it; when true those dependents are left in place and go unhealthy, since their reference no\nlonger resolves. Deleting an origin / coordinate-system datum, an unknown ref, or an\nalready-deleted datum fails with a reason. #1855.\n```"]
+pub struct DeleteWorkFeatureArgs {
+    pub ref_: String => required("ref");
+    pub retain_dependents: bool => omitted("retainDependents", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteWorkFeatureResult is the response of [MethodWorkFeaturesDelete]: the references of every\ndatum the call removed — the named datum plus, when RetainDependents was false, its cascaded\ndependents. Deletion is a tombstone: the datum's slot is kept so surviving datums keep their\nstable \"plane/N\" / \"axis/N\" / \"point/N\" references, but a deleted datum no longer appears in any\nlist and no longer resolves as a reference. #1855.\n```"]
+pub struct DeleteWorkFeatureResult {
+    pub deleted: Option<Vec<String>> => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeriveBreakLinkArgs is the request of [MethodAssemblyDeriveBreakLink]: freeze and\nsever the source link of the derived-assembly or shrinkwrap feature with this id\n(from model.tree), so the part keeps the current geometry without further updates.\n```"]
+pub struct DeriveBreakLinkArgs {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeriveCreateArgs is the request of [MethodAssemblyDeriveCreate]: derive the open\nassembly document Source into the active part as a base body, merging every\ncomponent (the include-all derive). Source is a document session id from\ndocuments.list; it must name an open assembly document.\n```"]
+pub struct DeriveCreateArgs {
+    pub source: u64 => required("source");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeriveStatusArgs is the request of [MethodAssemblyDeriveStatus] and\n[MethodAssemblyDeriveUpdate]: address a derive-family feature (derived-assembly,\nderived-part, or shrinkwrap) by its id (from model.tree).\n```"]
+pub struct DeriveStatusArgs {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDeriveStatusResult reports whether a derived component is out of date relative to its\nsource document — the reference API's drive state. OutOfDate is true when the source's\ncurrent recipe revision (CurrentRevision) differs from the one captured when the derive\nwas last created/updated (SavedRevision); it is the basis for the \"out of date\" badge.\nLinked is false after a break-link (the source is frozen). SourceDocument is the source's\nfull document name. CurrentRevision is empty when the source is not currently resolvable.\n```"]
 pub struct DeriveStatusResult {
     pub out_of_date: bool => required("outOfDate");
@@ -77,7 +313,7 @@ pub struct DesignViewInfo {
     pub hidden_count: i64 => omitted("hiddenCount", "crate::json::is_zero");
     pub appearance_count: i64 => omitted("appearanceCount", "crate::json::is_zero");
     pub section_planes: Option<Vec<crate::types::SectionPlane>> => omitted("sectionPlanes", "crate::json::slice_is_empty");
-    pub camera: Option<Box<crate::wire::CameraView>> => omitted("camera", "Option::is_none");
+    pub camera: Option<std::boxed::Box<crate::wire::CameraView>> => omitted("camera", "Option::is_none");
 }
 }
 
@@ -92,6 +328,63 @@ generated_dto! {
 #[doc = "```text\nResult envelopes.\n```"]
 pub struct DesignViewsResult {
     pub representations: Option<Vec<crate::wire::DesignViewInfo>> => required("representations");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeviationMapArgs is the request of [MethodInspectDeviationMap]: measure\nsurface/face deviation between Source and Target geometry. MaxDisplayDistance\nis in database units (cm).\n```"]
+pub struct DeviationMapArgs {
+    pub source_body_key: String => omitted("sourceBodyKey", "crate::json::is_zero");
+    pub source_face_keys: Option<Vec<String>> => omitted("sourceFaceKeys", "crate::json::slice_is_empty");
+    pub target_body_key: String => omitted("targetBodyKey", "crate::json::is_zero");
+    pub target_face_keys: Option<Vec<String>> => omitted("targetFaceKeys", "crate::json::slice_is_empty");
+    pub sample_density: i64 => omitted("sampleDensity", "crate::json::is_zero");
+    pub max_display_distance: f64 => omitted_finite("maxDisplayDistance", "crate::json::is_zero");
+    pub show_overlay: bool => omitted("showOverlay", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeviationMapResult is the response of [MethodInspectDeviationMap]. Unit is\nexplicitly reported (\"cm\"); MaxDeviation, MeanDeviation, RmsDeviation, and\nsample points/distances are in that unit.\n```"]
+pub struct DeviationMapResult {
+    pub unit: String => required("unit");
+    pub max_deviation: f64 => finite("maxDeviation");
+    pub mean_deviation: f64 => finite("meanDeviation");
+    pub rms_deviation: f64 => finite("rmsDeviation");
+    pub sample_count: i64 => required("sampleCount");
+    pub samples: Option<Vec<crate::wire::DeviationSample>> => omitted("samples", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeviationSample is one evaluated deviation station. Point, Distance, and\nSignedDistance are in database units (cm).\n```"]
+pub struct DeviationSample {
+    pub point: [f64; 3] => finite("point");
+    pub distance: f64 => finite("distance");
+    pub signed_distance: f64 => omitted_finite("signedDistance", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDiagnosticShadingArgs is the request of [MethodInspectSetDiagnosticShading].\nMode is \"off\" | \"zebra\" | \"isophotes\" | \"gaussianCurvature\" | \"meanCurvature\" |\n\"minRadius\" | \"draft\". BodyKeys/FaceKeys optionally scope shading to a subset\nof geometry (empty applies to all visible bodies).\n```"]
+pub struct DiagnosticShadingArgs {
+    pub mode: String => required("mode");
+    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+    pub face_keys: Option<Vec<String>> => omitted("faceKeys", "crate::json::slice_is_empty");
+    pub stripe_count: i64 => omitted("stripeCount", "crate::json::is_zero");
+    pub stripe_direction: Option<Vec<f64>> => omitted_finite("stripeDirection", "crate::json::slice_is_empty");
+    pub pull_direction: Option<Vec<f64>> => omitted_finite("pullDirection", "crate::json::slice_is_empty");
+    pub draft_angle_deg: f64 => omitted_finite("draftAngleDeg", "crate::json::is_zero");
+    pub min_value: Option<std::boxed::Box<f64>> => omitted_finite("minValue", "Option::is_none");
+    pub max_value: Option<std::boxed::Box<f64>> => omitted_finite("maxValue", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDiagnosticShadingResult is the response of [MethodInspectSetDiagnosticShading].\n```"]
+pub struct DiagnosticShadingResult {
+    pub mode: String => required("mode");
+    pub active: bool => required("active");
 }
 }
 
@@ -166,300 +459,5 @@ pub struct DisplayModeInfo {
     pub mode: crate::types::DisplayModeEnum => required("mode");
     pub name: String => required("name");
     pub active: bool => required("active");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDisplayModeOptionsView is the JSON shape of the application-level display options — the response\nof [MethodDisplayGetOptions] and the request of [MethodDisplaySetOptions].\n```"]
-pub struct DisplayModeOptionsView {
-    pub display_quality: crate::types::DisplayQualityEnum => required("displayQuality");
-    pub view_transition_time: f64 => finite("viewTransitionTime");
-    pub minimum_frame_rate: f64 => finite("minimumFrameRate");
-    pub hidden_line_dimming_percent: i64 => required("hiddenLineDimmingPercent");
-    pub edge_color: crate::types::Color => required("edgeColor");
-    pub new_window_display_mode: crate::types::DisplayModeEnum => required("newWindowDisplayMode");
-    pub new_window_projection: crate::types::ProjectionTypeEnum => required("newWindowProjection");
-    pub back_face_culling: crate::types::BackFaceCullingEnum => required("backFaceCulling");
-    pub use_ray_tracing: bool => required("useRayTracing");
-    pub ray_tracing_quality: crate::types::RayTracingQualityEnum => required("rayTracingQuality");
-    pub shaded: crate::wire::ShadedDisplayModeOptionsView => required("shaded");
-    pub wireframe: crate::wire::WireframeDisplayModeOptionsView => required("wireframe");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDisplayModeView is the JSON shape of the viewport's current display mode: the enum value and\nits label. The response of [MethodViewGetDisplayMode] and [MethodViewSetDisplayMode].\n```"]
-pub struct DisplayModeView {
-    pub mode: crate::types::DisplayModeEnum => required("mode");
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDisplayOptionsView is the \"display\" group: the color scheme (the active theme's\nname — themes themselves are managed by the theme.* methods) and the ViewCube.\nCubeCorner is the viewport corner the cube anchors to (0=top-right, 1=top-left,\n2=bottom-right, 3=bottom-left).\n```"]
-pub struct DisplayOptionsView {
-    pub color_scheme: String => required("colorScheme");
-    pub view_cube_hidden: bool => omitted("viewCubeHidden", "crate::json::is_zero");
-    pub compass_hidden: bool => omitted("compassHidden", "crate::json::is_zero");
-    pub lock_to_selection: bool => omitted("lockToSelection", "crate::json::is_zero");
-    pub cube_inactive_opacity: f64 => omitted_finite("cubeInactiveOpacity", "crate::json::is_zero");
-    pub cube_size_px: i64 => omitted("cubeSizePx", "crate::json::is_zero");
-    pub cube_corner: i64 => omitted("cubeCorner", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDisplaySettingsView is the JSON shape of a document's per-document display settings — the\nresponse of [MethodDocumentGetDisplaySettings] and the request of\n[MethodDocumentSetDisplaySettings].\n```"]
-pub struct DisplaySettingsView {
-    pub background_type: crate::types::BackgroundTypeEnum => required("backgroundType");
-    pub edge_color: crate::types::Color => required("edgeColor");
-    pub depth_dimming: bool => required("depthDimming");
-    pub display_silhouettes: bool => required("displaySilhouettes");
-    pub hidden_line_dimming_percent: i64 => required("hiddenLineDimmingPercent");
-    pub new_window_display_mode: crate::types::DisplayModeEnum => required("newWindowDisplayMode");
-    pub display_mode_source: crate::types::DisplayModeSourceTypeEnum => required("displayModeSource");
-    pub new_window_projection: crate::types::ProjectionTypeEnum => required("newWindowProjection");
-    pub ground_plane: crate::wire::GroundPlaneView => required("groundPlane");
-    pub ground_shadow: crate::types::GroundShadowEnum => required("groundShadow");
-    pub shadow_direction: crate::types::ShadowDirectionEnum => required("shadowDirection");
-    pub show_ground_reflections: bool => required("showGroundReflections");
-    pub show_object_shadows: bool => required("showObjectShadows");
-    pub show_ambient_shadows: bool => required("showAmbientShadows");
-    pub textures_on: bool => required("texturesOn");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDockPlacementSpec gives an add-in fine-grained, host-clamped control over where a\ndockable window lands, how it tabs or splits relative to existing panels, its preferred\nlogical pixel bounds, and its startup visibility policy.\n```"]
-pub struct DockPlacementSpec {
-    pub slot: crate::types::DockingState => omitted("slot", "crate::json::is_zero");
-    pub merge: crate::types::DockMergeMode => omitted("merge", "crate::json::is_zero");
-    pub tab_group: String => omitted("tabGroup", "crate::json::is_zero");
-    pub anchor_window_id: String => omitted("anchorWindowId", "crate::json::is_zero");
-    pub preferred_width: i64 => omitted("preferredWidth", "crate::json::is_zero");
-    pub preferred_height: i64 => omitted("preferredHeight", "crate::json::is_zero");
-    pub min_width: i64 => omitted("minWidth", "crate::json::is_zero");
-    pub max_width: i64 => omitted("maxWidth", "crate::json::is_zero");
-    pub min_height: i64 => omitted("minHeight", "crate::json::is_zero");
-    pub max_height: i64 => omitted("maxHeight", "crate::json::is_zero");
-    pub split_ratio: f64 => omitted_finite("splitRatio", "crate::json::is_zero");
-    pub startup: crate::types::WindowStartupPolicy => omitted("startup", "crate::json::is_zero");
-    pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDockableWindowChangedEvent is the push event (type [EventDockableWindowChanged])\nfired when a dockable window's visibility changes — whether by the add-in, a\nhost menu toggle, or the user closing the window (the DockableWindowsEvents\nOnShow/OnHide equivalent).\n```"]
-pub struct DockableWindowChangedEvent {
-#[doc = "```text\nalways EventDockableWindowChanged\n```"]
-    pub type_: String => required("type");
-    pub id: String => required("id");
-    pub visible: bool => required("visible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDockableWindowSpec is one add-in dockable window (M05-F03, #247): a titled panel\nthe host docks into its layout (or floats), holding declarative content the host\nrenders. Setting it again replaces title/content; Dock is only the initial\nplacement (the user's re-docking wins afterwards).\n```"]
-pub struct DockableWindowSpec {
-    pub id: String => required("id");
-    pub title: String => required("title");
-    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
-    pub dock: crate::types::DockingState => omitted("dock", "crate::json::is_zero");
-    pub placement: Option<Box<crate::wire::DockPlacementSpec>> => omitted("placement", "Option::is_none");
-    pub visible: bool => required("visible");
-    pub breadcrumbs: Option<Vec<crate::wire::BreadcrumbItem>> => omitted("breadcrumbs", "crate::json::slice_is_empty");
-    pub header_command_i_ds: Option<Vec<String>> => omitted("headerCommandIds", "crate::json::slice_is_empty");
-    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
-    pub footer: Option<Box<crate::wire::PanelFooterSpec>> => omitted("footer", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDocumentFileReferenceInfo is one entry of [MethodDocumentsListFileReferences]:\nthe document-side view of a file reference, bridging to the resolved document\nwhen one was found.\n```"]
-pub struct DocumentFileReferenceInfo {
-    pub display_name: String => omitted("displayName", "crate::json::is_zero");
-    pub full_file_name: String => required("fullFileName");
-    pub status: crate::types::ReferenceStatus => required("status");
-    pub document_found: bool => required("documentFound");
-    pub different_document: bool => omitted("differentDocument", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDocumentInfo is the JSON shape of an open document.\n```"]
-pub struct DocumentInfo {
-    pub id: u64 => required("id");
-    pub name: String => required("name");
-    pub type_: String => required("type");
-#[doc = "```text\nadd-in flavored subtype id (M05-F15)\n```"]
-    pub sub_type: String => omitted("subType", "crate::json::is_zero");
-    pub dirty: bool => required("dirty");
-    pub visible: bool => required("visible");
-    pub active: bool => required("active");
-#[doc = "```text\nassembly presentation is open without fully loaded components\n```"]
-    pub express: bool => omitted("express", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDocumentSubTypeInfo is one entry of [MethodDocumentsListSubTypes].\n```"]
-pub struct DocumentSubTypeInfo {
-    pub id: String => required("id");
-    pub base_type: String => required("baseType");
-    pub display_name: String => omitted("displayName", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDocumentUnitsInfo is the document's display-unit preferences and precision\n(response of [MethodDocumentsGetUnits], request body of partial updates via\n[SetDocumentUnitsArgs]). Unit fields carry unit-name spellings (\"mm\", \"deg\",\n\"kg\", \"s\"); the precisions are decimal places; LengthDisplayFormat is a\ntypes.ParameterDisplayFormat spelling (\"decimal\"/\"fractional\"/\"architectural\").\n```"]
-pub struct DocumentUnitsInfo {
-    pub length_unit: String => required("lengthUnit");
-    pub angle_unit: String => required("angleUnit");
-    pub mass_unit: String => required("massUnit");
-    pub time_unit: String => required("timeUnit");
-    pub length_display_precision: i64 => required("lengthDisplayPrecision");
-    pub angle_display_precision: i64 => required("angleDisplayPrecision");
-    pub length_display_format: String => omitted("lengthDisplayFormat", "crate::json::is_zero");
-#[doc = "```text\nWorkingScaleCm is the centimetre size of one stored (working) length unit (ADR-0042\nPhase 2). The kernel stores and reports geometry in working units; 1.0 means they are\ncentimetres (the default). A document centred on an extreme unit (µm/pm, km) reports a\ndifferent value, so an add-in reading raw geometry quantities multiplies by the\nappropriate power of this to recover centimetres. Omitted (0) means the centimetre default.\n```"]
-    pub working_scale_cm: f64 => omitted_finite("workingScaleCm", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDragContext rides every drag event: where the gesture started, the current\npointer ray, the modifiers, and any point inference the position snapped to.\n```"]
-pub struct DragContext {
-    pub start: crate::types::Point => raw(rename = "start");
-    pub ray_origin: crate::types::Point => raw(rename = "rayOrigin");
-    pub ray_dir: crate::types::Vector => raw(rename = "rayDir");
-    pub shift: bool => omitted("shift", "crate::json::is_zero");
-    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
-    pub inference: crate::types::PointInferenceKind => omitted("inference", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrawingAnnotationInfo is the JSON shape of one drawing annotation.\n```"]
-pub struct DrawingAnnotationInfo {
-    pub name: String => required("name");
-#[doc = "```text\ntypes.DrawingAnnotationKind (\"cog\"/\"revisionCloud\"/\"centerMark\"/\"centerline\"/\"featureControlFrame\"/\"datumFeature\"/\"surfaceTexture\"/\"partsList\"/\"balloon\"/\"holeTable\")\n```"]
-    pub kind: String => required("kind");
-#[doc = "```text\nthe view a CoG marker / centre mark is on\n```"]
-    pub view_name: String => omitted("viewName", "crate::json::is_zero");
-#[doc = "```text\na revision cloud's label\n```"]
-    pub tag: String => omitted("tag", "crate::json::is_zero");
-    pub curve_count: i64 => required("curveCount");
-#[doc = "```text\na parts list's data-row count (BOM items)\n```"]
-    pub row_count: i64 => omitted("rowCount", "crate::json::is_zero");
-#[doc = "```text\na hole note's tapped-hole count (0 = all plain), #1995\n```"]
-    pub thread_count: i64 => omitted("threadCount", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrawingCurveSegment is one projected edge segment in sheet millimetres: its endpoints, its\nvisibility (solid vs dashed), and the hex reference key of the source model edge.\n```"]
-pub struct DrawingCurveSegment {
-    pub ax: f64 => finite("ax");
-    pub ay: f64 => finite("ay");
-    pub bx: f64 => finite("bx");
-    pub by: f64 => finite("by");
-    pub visible: bool => required("visible");
-#[doc = "```text\ntypes.DrawingCurveKind (\"edge\" default; section/hatch/break)\n```"]
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-    pub edge_key: String => omitted("edgeKey", "crate::json::is_zero");
-#[doc = "```text\nEdgeType is the model-edge role (types.DrawingEdgeType: \"tangent\" for a smooth fillet/blend\ntransition, \"\" ⇒ unknown/ordinary sharp edge), so the curve can be styled or filtered (#1984).\n```"]
-    pub edge_type: String => omitted("edgeType", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrawingDimensionInfo is the JSON shape of one drawing dimension.\n```"]
-pub struct DrawingDimensionInfo {
-    pub name: String => required("name");
-#[doc = "```text\ntypes.DrawingDimensionType: aligned|horizontal|vertical|radius|diameter|angular|ordinate|arcLength\n```"]
-    pub type_: String => required("type");
-    pub view_name: String => required("viewName");
-#[doc = "```text\nmeasured model distance (mm), scale-independent; 0 for angular\n```"]
-    pub value_mm: f64 => finite("valueMm");
-#[doc = "```text\nmeasured angle (degrees) for an angular dimension\n```"]
-    pub value_deg: f64 => omitted_finite("valueDeg", "crate::json::is_zero");
-#[doc = "```text\ndisplayed dimension text (with the overrides applied)\n```"]
-    pub text: String => required("text");
-    pub curve_count: i64 => required("curveCount");
-#[doc = "```text\nText overrides (#1992/#1993). Prefix/Suffix wrap the value; OverrideText replaces the whole\nlabel; HideValue drops the value; DualUnit appends the inch value in brackets.\n```"]
-    pub prefix: String => omitted("prefix", "crate::json::is_zero");
-    pub suffix: String => omitted("suffix", "crate::json::is_zero");
-    pub override_text: String => omitted("overrideText", "crate::json::is_zero");
-    pub hide_value: bool => omitted("hideValue", "crate::json::is_zero");
-    pub dual_unit: bool => omitted("dualUnit", "crate::json::is_zero");
-#[doc = "```text\nTolerance is the dimension's engineering tolerance (#1990); nil ⇒ none.\n```"]
-    pub tolerance: Option<Box<crate::types::DimensionTolerance>> => omitted("tolerance", "Option::is_none");
-#[doc = "```text\nInspection is the dimension's inspection annotation (#1996); nil ⇒ not an inspection dimension.\n```"]
-    pub inspection: Option<Box<crate::types::InspectionDimension>> => omitted("inspection", "Option::is_none");
-#[doc = "```text\nRetrieved reports whether the dimension was retrieved from a model (parametric) dimension, and\nRetrievedFrom names that source parameter — the model↔drawing association (#1991).\n```"]
-    pub retrieved: bool => omitted("retrieved", "crate::json::is_zero");
-    pub retrieved_from: String => omitted("retrievedFrom", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrawingSketchInfo flattens a drawing sketch for the wire.\n```"]
-pub struct DrawingSketchInfo {
-    pub name: String => required("name");
-    pub entity_count: i64 => required("entityCount");
-    pub curve_count: i64 => required("curveCount");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrawingSketchResult is the response of the sketch add methods: the affected sketch.\n```"]
-pub struct DrawingSketchResult {
-    pub sketch: crate::wire::DrawingSketchInfo => required("sketch");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrawingViewInfo is the JSON shape of one drawing view.\n```"]
-pub struct DrawingViewInfo {
-    pub name: String => required("name");
-#[doc = "```text\ntypes.DrawingViewType spelling (base/projected/auxiliary/…)\n```"]
-    pub type_: String => required("type");
-#[doc = "```text\ntrue only for an orthographic projected view\n```"]
-    pub projected: bool => required("projected");
-#[doc = "```text\nthe parent view (projected/auxiliary/…)\n```"]
-    pub base_view: String => omitted("baseView", "crate::json::is_zero");
-#[doc = "```text\ntypes.BaseViewOrientation spelling\n```"]
-    pub orientation: String => required("orientation");
-#[doc = "```text\ntypes.ProjectionDirection (projected views)\n```"]
-    pub direction: String => omitted("direction", "crate::json::is_zero");
-#[doc = "```text\nfold-line angle on the parent (auxiliary views)\n```"]
-    pub fold_angle_deg: f64 => omitted_finite("foldAngleDeg", "crate::json::is_zero");
-    pub scale: f64 => finite("scale");
-#[doc = "```text\ntypes.DrawingViewStyle spelling\n```"]
-    pub style: String => required("style");
-    pub center_xmm: f64 => finite("centerXmm");
-    pub center_ymm: f64 => finite("centerYmm");
-    pub visible_count: i64 => required("visibleCount");
-    pub hidden_count: i64 => required("hiddenCount");
-#[doc = "```text\nLabel (#1983). Label is the composed caption drawn under the view (empty ⇒ none); the Show*\nflags report whether the label, its name, and its scale note are shown; LabelXMM/YMM place it.\n```"]
-    pub label: String => omitted("label", "crate::json::is_zero");
-    pub show_label: bool => required("showLabel");
-    pub show_name: bool => required("showName");
-    pub show_scale: bool => required("showScale");
-    pub label_xmm: f64 => omitted_finite("labelXmm", "crate::json::is_zero");
-    pub label_ymm: f64 => omitted_finite("labelYmm", "crate::json::is_zero");
-#[doc = "```text\nSection options (#1982), reported for section views. SectionDepthMM is 0 for a full\nthrough-cut; SectionReverse keeps the far half; SectionType is the partial-cut kind.\n```"]
-    pub section_depth_mm: f64 => omitted_finite("sectionDepthMm", "crate::json::is_zero");
-    pub section_reverse: bool => omitted("sectionReverse", "crate::json::is_zero");
-    pub section_type: String => omitted("sectionType", "crate::json::is_zero");
-#[doc = "```text\nCropCount is the number of crop fences clipping the view (#1987); 0 ⇒ uncropped.\n```"]
-    pub crop_count: i64 => omitted("cropCount", "crate::json::is_zero");
-#[doc = "```text\nDisplayTangentEdges reports whether smooth tangent edges are drawn in this view (#1984); when\nfalse, tangent curves are omitted from the projection.\n```"]
-    pub display_tangent_edges: bool => required("displayTangentEdges");
-#[doc = "```text\nPlacement (#1988). RotationDeg is the view's rotation about its centre (degrees, CCW positive).\nAligned reports whether the view is locked to another; AlignedTo/Alignment name that anchor and\nthe shared axis (types.DrawingViewAlignment); Justification is the centring mode.\n```"]
-    pub rotation_deg: f64 => omitted_finite("rotationDeg", "crate::json::is_zero");
-    pub aligned: bool => omitted("aligned", "crate::json::is_zero");
-    pub aligned_to: String => omitted("alignedTo", "crate::json::is_zero");
-    pub alignment: String => omitted("alignment", "crate::json::is_zero");
-    pub justification: String => omitted("justification", "crate::json::is_zero");
 }
 }

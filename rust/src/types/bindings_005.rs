@@ -3,6 +3,46 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const INCLUDE_ENCLOSED_GEOMETRY: crate::types::PatternBoundaryInclusion =
+    crate::types::PatternBoundaryInclusion(128769);
+
+pub const INFER_COINCIDENT: crate::types::ConstraintInferenceKind =
+    crate::types::ConstraintInferenceKind(1);
+
+pub const INFER_HORIZONTAL: crate::types::ConstraintInferenceKind =
+    crate::types::ConstraintInferenceKind(2);
+
+pub const INFER_INTERSECTION: crate::types::ConstraintInferenceKind =
+    crate::types::ConstraintInferenceKind(4);
+
+pub const INFER_MIDPOINT: crate::types::ConstraintInferenceKind =
+    crate::types::ConstraintInferenceKind(8);
+
+pub const INFER_ON_CURVE: crate::types::ConstraintInferenceKind =
+    crate::types::ConstraintInferenceKind(16);
+
+pub const INFER_PARALLEL: crate::types::ConstraintInferenceKind =
+    crate::types::ConstraintInferenceKind(32);
+
+pub const INFER_PERPENDICULAR: crate::types::ConstraintInferenceKind =
+    crate::types::ConstraintInferenceKind(64);
+
+pub const INFER_TANGENT: crate::types::ConstraintInferenceKind =
+    crate::types::ConstraintInferenceKind(128);
+
+pub const INFER_VERTICAL: crate::types::ConstraintInferenceKind =
+    crate::types::ConstraintInferenceKind(256);
+
+pub const INFERENCE_NONE: crate::types::PointInferenceKind = crate::types::PointInferenceKind(0);
+
+pub const INFERENCE_POINT: crate::types::PointInferenceKind = crate::types::PointInferenceKind(1);
+
+pub const INFERENCE_SCOPE_ALL_GEOMETRY: crate::types::SketchInferenceScope =
+    crate::types::SketchInferenceScope(std::borrow::Cow::Borrowed("allGeometry"));
+
+pub const INFERENCE_SCOPE_CURRENT_COMMAND: crate::types::SketchInferenceScope =
+    crate::types::SketchInferenceScope(std::borrow::Cow::Borrowed("currentCommand"));
+
 pub const INFERENCE_SCOPE_SELECTED_GEOMETRY: crate::types::SketchInferenceScope =
     crate::types::SketchInferenceScope(std::borrow::Cow::Borrowed("selectedGeometry"));
 
@@ -421,38 +461,3 @@ pub const MINI_TOOLBAR_SLIDER: crate::types::MiniToolbarControlKind =
 
 pub const MINI_TOOLBAR_TEXT_BOX: crate::types::MiniToolbarControlKind =
     crate::types::MiniToolbarControlKind(4);
-
-pub const MINI_TOOLBAR_TEXT_EDITOR: crate::types::MiniToolbarControlKind =
-    crate::types::MiniToolbarControlKind(6);
-
-pub const MINI_TOOLBAR_VALUE_EDITOR: crate::types::MiniToolbarControlKind =
-    crate::types::MiniToolbarControlKind(5);
-
-pub const MODAL_NAV_SIDEBAR: crate::types::ModalNavigationKind =
-    crate::types::ModalNavigationKind(std::borrow::Cow::Borrowed("sidebar"));
-
-pub const MODAL_NAV_SINGLE: crate::types::ModalNavigationKind =
-    crate::types::ModalNavigationKind(std::borrow::Cow::Borrowed(""));
-
-pub const MODAL_NAV_TABS: crate::types::ModalNavigationKind =
-    crate::types::ModalNavigationKind(std::borrow::Cow::Borrowed("tabs"));
-
-pub const MODAL_NAV_WIZARD: crate::types::ModalNavigationKind =
-    crate::types::ModalNavigationKind(std::borrow::Cow::Borrowed("wizard"));
-
-generated_scalar! { string,
-#[doc = "```text\nModalNavigationKind selects the page-switching chrome of a centered declarative modal dialog.\n```"]
-pub struct ModalNavigationKind(pub std::borrow::Cow<'static, str>);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nModelDiameterFromThread selects which diameter of a thread definition the\nmodeled cylindrical face represents (#325 parity).\n```"]
-pub struct ModelDiameterFromThread(pub i32);
-}
-
-pub const MODEL_PARAM: crate::types::ParameterKind = crate::types::ParameterKind(1);
-
-pub const MODEL_SPACE: crate::types::LineDefinitionSpaceEnum =
-    crate::types::LineDefinitionSpaceEnum(49922);
-
-pub const MODEL_SPACE_LIGHT: crate::types::LightTypeEnum = crate::types::LightTypeEnum(52993);

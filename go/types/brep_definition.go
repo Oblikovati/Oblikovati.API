@@ -6,11 +6,12 @@ package types
 // the value-struct form of the reference SurfaceBodyDefinition family
 // (lump → shell → face → loop → edge-use → edge → vertex, plus wire edges),
 // shared by the in-proc contract and the wire DTOs. Geometry is carried as
-// tagged analytic definitions; coordinates are [x, y, z] in database units.
+// tagged analytic or explicit NURBS definitions; all coordinates and radii are
+// in database units (cm).
 
-// BrepCurveDef is one edge's model-space curve, tagged by Kind.
+// BrepCurveDef is one edge's model-space curve in database units (cm), tagged by Kind.
 type BrepCurveDef struct {
-	// Kind is "lineSegment", "arc" or "polyline".
+	// Kind is "lineSegment", "arc", "polyline" or "bspline".
 	Kind string `json:"kind"`
 	// Points are flattened xyz triplets: the two ends of a lineSegment, the
 	// vertices of a polyline (unused for an arc).
@@ -24,11 +25,14 @@ type BrepCurveDef struct {
 	// about Normal.
 	StartAngle float64 `json:"startAngle,omitempty"`
 	SweepAngle float64 `json:"sweepAngle,omitempty"`
+	// BSpline carries explicit 3D NURBS curve geometry (cm) when Kind == "bspline"
+	// (ADR-0044, Oblikovati/Oblikovati#4246).
+	BSpline *BSplineCurveDef `json:"bspline,omitempty"`
 }
 
-// BrepSurfaceDef is one face's surface, tagged by Kind.
+// BrepSurfaceDef is one face's surface in database units (cm), tagged by Kind.
 type BrepSurfaceDef struct {
-	// Kind is "plane", "cylinder", "cone", "sphere" or "torus".
+	// Kind is "plane", "cylinder", "cone", "sphere", "torus" or "bspline".
 	Kind string `json:"kind"`
 	// Origin is the plane origin / cylinder base / cone apex / sphere or
 	// torus center.
@@ -41,6 +45,9 @@ type BrepSurfaceDef struct {
 	HalfAngle   float64 `json:"halfAngle,omitempty"`
 	MajorRadius float64 `json:"majorRadius,omitempty"`
 	MinorRadius float64 `json:"minorRadius,omitempty"`
+	// BSpline carries explicit NURBS surface geometry (cm) when Kind == "bspline"
+	// (ADR-0044, Oblikovati/Oblikovati#4246).
+	BSpline *BSplineSurfaceDef `json:"bspline,omitempty"`
 }
 
 // BrepVertexDef is one definition-graph vertex.
@@ -64,6 +71,9 @@ type BrepEdgeUseDef struct {
 	Edge int `json:"edge"`
 	// Opposed traverses the edge against its natural start→end direction.
 	Opposed bool `json:"opposed,omitempty"`
+	// PCurve carries an optional explicit 2D UV parameter-space trim curve
+	// (curve-on-surface) for this edge use (ADR-0044, Oblikovati/Oblikovati#4246).
+	PCurve *BSplineCurve2dDef `json:"pcurve,omitempty"`
 }
 
 // BrepLoopDef is one boundary loop; a face's FIRST loop is its outer.
@@ -71,13 +81,16 @@ type BrepLoopDef struct {
 	Uses []BrepEdgeUseDef `json:"uses"`
 }
 
-// BrepFaceDef is one face: surface, loops, material sense.
+// BrepFaceDef is one face: surface, loops, open curves-on-surface, material sense.
 type BrepFaceDef struct {
 	Surface BrepSurfaceDef `json:"surface"`
 	// ParamReversed marks the material side opposing the surface normal.
 	ParamReversed bool          `json:"paramReversed,omitempty"`
 	Loops         []BrepLoopDef `json:"loops,omitempty"`
-	AssociativeID int           `json:"associativeId,omitempty"`
+	// CurvesOnSurface carries optional open 2D UV curves lying on this NURBS
+	// surface (ADR-0044, Oblikovati/Oblikovati#4246).
+	CurvesOnSurface []BSplineCurve2dDef `json:"curvesOnSurface,omitempty"`
+	AssociativeID   int                 `json:"associativeId,omitempty"`
 }
 
 // BrepShellDef groups face indices into one shell.

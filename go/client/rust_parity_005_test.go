@@ -9,6 +9,56 @@ import (
 	"testing"
 )
 
+func TestRustParityColorSchemesActive(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodColorSchemesGetActive})
+	checkGoGroup(t, c, "ColorSchemes", "Active")
+}
+
+func TestRustParityColorSchemesList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodColorSchemesList})
+	checkGoGroup(t, c, "ColorSchemes", "List")
+}
+
+func TestRustParityColorSchemesSetActive(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodColorSchemesSetActive})
+	checkGoGroup(t, c, "ColorSchemes", "SetActive")
+}
+
+func TestRustParityCommandsCreate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCommandsCreate})
+	checkGoGroup(t, c, "Commands", "Create")
+}
+
+func TestRustParityCommandsExecute(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCommandsExecute})
+	checkGoGroup(t, c, "Commands", "Execute")
+}
+
+func TestRustParityCommandsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCommandsList})
+	checkGoGroup(t, c, "Commands", "List")
+}
+
+func TestRustParityCommandsSetState(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCommandsSetState})
+	checkGoGroup(t, c, "Commands", "SetState")
+}
+
+func TestRustParityCommandsSubmitLine(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCommandLineSubmit})
+	checkGoGroup(t, c, "Commands", "SubmitLine")
+}
+
+func TestRustParityConstrainAdd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddConstraint})
+	checkGoGroup(t, c, "Constrain", "Add")
+}
+
+func TestRustParityConstrainAddWith(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddConstraint})
+	checkGoGroup(t, c, "Constrain", "AddWith")
+}
+
 func TestRustParityConstrainDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchDeleteConstraint})
 	checkGoGroup(t, c, "Constrain", "Delete")
@@ -107,54 +157,4 @@ func TestRustParityDesignRepsDelete(t *testing.T) {
 func TestRustParityDesignRepsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDesignRepsList})
 	checkGoGroup(t, c, "DesignReps", "List")
-}
-
-func TestRustParityDesignRepsSetAppearance(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDesignRepsSetAppearance})
-	checkGoGroup(t, c, "DesignReps", "SetAppearance")
-}
-
-func TestRustParityDesignRepsSetVisibility(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDesignRepsSetVisibility})
-	checkGoGroup(t, c, "DesignReps", "SetVisibility")
-}
-
-func TestRustParityDiagnosticsTail(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLogsTail})
-	checkGoGroup(t, c, "Diagnostics", "Tail")
-}
-
-func TestRustParityDialogsCloseModal(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDialogsCloseModal})
-	checkGoGroup(t, c, "Dialogs", "CloseModal")
-}
-
-func TestRustParityDialogsCloseWebDialog(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDialogsCloseWebDialog})
-	checkGoGroup(t, c, "Dialogs", "CloseWebDialog")
-}
-
-func TestRustParityDialogsListWebViews(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDialogsListWebViews})
-	checkGoGroup(t, c, "Dialogs", "ListWebViews")
-}
-
-func TestRustParityDialogsShowFileDialog(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDialogsShowFileDialog})
-	checkGoGroup(t, c, "Dialogs", "ShowFileDialog")
-}
-
-func TestRustParityDialogsShowModal(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDialogsShowModal})
-	checkGoGroup(t, c, "Dialogs", "ShowModal")
-}
-
-func TestRustParityDialogsShowWebDialog(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDialogsShowWebDialog})
-	checkGoGroup(t, c, "Dialogs", "ShowWebDialog")
-}
-
-func TestRustParityDialogsUpdateModal(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDialogsUpdateModal})
-	checkGoGroup(t, c, "Dialogs", "UpdateModal")
 }

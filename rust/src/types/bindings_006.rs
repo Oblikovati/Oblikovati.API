@@ -3,6 +3,41 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const MINI_TOOLBAR_TEXT_EDITOR: crate::types::MiniToolbarControlKind =
+    crate::types::MiniToolbarControlKind(6);
+
+pub const MINI_TOOLBAR_VALUE_EDITOR: crate::types::MiniToolbarControlKind =
+    crate::types::MiniToolbarControlKind(5);
+
+pub const MODAL_NAV_SIDEBAR: crate::types::ModalNavigationKind =
+    crate::types::ModalNavigationKind(std::borrow::Cow::Borrowed("sidebar"));
+
+pub const MODAL_NAV_SINGLE: crate::types::ModalNavigationKind =
+    crate::types::ModalNavigationKind(std::borrow::Cow::Borrowed(""));
+
+pub const MODAL_NAV_TABS: crate::types::ModalNavigationKind =
+    crate::types::ModalNavigationKind(std::borrow::Cow::Borrowed("tabs"));
+
+pub const MODAL_NAV_WIZARD: crate::types::ModalNavigationKind =
+    crate::types::ModalNavigationKind(std::borrow::Cow::Borrowed("wizard"));
+
+generated_scalar! { string,
+#[doc = "```text\nModalNavigationKind selects the page-switching chrome of a centered declarative modal dialog.\n```"]
+pub struct ModalNavigationKind(pub std::borrow::Cow<'static, str>);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nModelDiameterFromThread selects which diameter of a thread definition the\nmodeled cylindrical face represents (#325 parity).\n```"]
+pub struct ModelDiameterFromThread(pub i32);
+}
+
+pub const MODEL_PARAM: crate::types::ParameterKind = crate::types::ParameterKind(1);
+
+pub const MODEL_SPACE: crate::types::LineDefinitionSpaceEnum =
+    crate::types::LineDefinitionSpaceEnum(49922);
+
+pub const MODEL_SPACE_LIGHT: crate::types::LightTypeEnum = crate::types::LightTypeEnum(52993);
+
 generated_dto! {
 #[doc = "```text\nModelStatePropertyKey names a document property without depending on a display label.\nExample: `types.ModelStatePropertyKey{Set: \"Summary Information\", Name: \"Category\"}`.\n```"]
 pub struct ModelStatePropertyKey {
@@ -262,13 +297,13 @@ pub struct OpenPBRGeometry {
 #[doc = "```text\ngeometry_thin_walled\n```"]
     pub thin_walled: bool => required("thinWalled");
 #[doc = "```text\ngeometry_normal\n```"]
-    pub normal: Option<Box<crate::types::Vector>> => omitted("normal", "Option::is_none");
+    pub normal: Option<std::boxed::Box<crate::types::Vector>> => omitted("normal", "Option::is_none");
 #[doc = "```text\ngeometry_tangent\n```"]
-    pub tangent: Option<Box<crate::types::Vector>> => omitted("tangent", "Option::is_none");
+    pub tangent: Option<std::boxed::Box<crate::types::Vector>> => omitted("tangent", "Option::is_none");
 #[doc = "```text\ngeometry_coat_normal\n```"]
-    pub coat_normal: Option<Box<crate::types::Vector>> => omitted("coatNormal", "Option::is_none");
+    pub coat_normal: Option<std::boxed::Box<crate::types::Vector>> => omitted("coatNormal", "Option::is_none");
 #[doc = "```text\ngeometry_coat_tangent\n```"]
-    pub coat_tangent: Option<Box<crate::types::Vector>> => omitted("coatTangent", "Option::is_none");
+    pub coat_tangent: Option<std::boxed::Box<crate::types::Vector>> => omitted("coatTangent", "Option::is_none");
 }
 }
 
@@ -428,37 +463,3 @@ pub const OVERRIDE_COLOR_SOURCE: crate::types::ColorSourceTypeEnum =
 
 pub const OVERRIDE_DISPLAY_MODE_SOURCE: crate::types::DisplayModeSourceTypeEnum =
     crate::types::DisplayModeSourceTypeEnum(54274);
-
-pub const PAN_VIEW_OPERATION: crate::types::ViewOperationTypeEnum =
-    crate::types::ViewOperationTypeEnum(30210);
-
-pub const PANEL_ACCORDION: crate::types::PanelControlKind = crate::types::PanelControlKind(15);
-
-pub const PANEL_BUTTON: crate::types::PanelControlKind = crate::types::PanelControlKind(1);
-
-pub const PANEL_CALLOUT: crate::types::PanelControlKind = crate::types::PanelControlKind(17);
-
-pub const PANEL_CANVAS2_D: crate::types::PanelControlKind = crate::types::PanelControlKind(20);
-
-pub const PANEL_CHECK_BOX: crate::types::PanelControlKind = crate::types::PanelControlKind(5);
-
-pub const PANEL_COMBO_BOX: crate::types::PanelControlKind = crate::types::PanelControlKind(7);
-
-generated_scalar! { integer,
-#[doc = "```text\nPanelControlKind is the kind of one declarative control inside an add-in panel\nsurface (a dockable window; also mini-toolbars, M05-F07). A panel is declared data the\nhost renders, not a widget toolkit (M05-F03, #247). The editable kinds mirror a\nconventional mini-toolbar control set (check box / combo box / dropdown / value editor /\nslider / text box) so add-ins get a familiar form vocabulary. Each editable control carries an ID;\nwhen the user changes it the host pushes a [PanelValueChangedEvent] to the add-in.\n```"]
-pub struct PanelControlKind(pub u8);
-}
-impl From<u8> for PanelControlKind {
-    fn from(value: u8) -> Self {
-        Self(value)
-    }
-}
-impl From<PanelControlKind> for u8 {
-    fn from(value: PanelControlKind) -> Self {
-        value.0
-    }
-}
-
-pub const PANEL_DROPDOWN: crate::types::PanelControlKind = crate::types::PanelControlKind(6);
-
-pub const PANEL_GRID: crate::types::PanelControlKind = crate::types::PanelControlKind(9);

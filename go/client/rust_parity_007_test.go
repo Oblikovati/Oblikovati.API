@@ -9,6 +9,56 @@ import (
 	"testing"
 )
 
+func TestRustParityDocumentsBatchSave(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsBatchSave})
+	checkGoGroup(t, c, "Documents", "BatchSave")
+}
+
+func TestRustParityDocumentsClose(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsClose})
+	checkGoGroup(t, c, "Documents", "Close")
+}
+
+func TestRustParityDocumentsCloseAll(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsCloseAll})
+	checkGoGroup(t, c, "Documents", "CloseAll")
+}
+
+func TestRustParityDocumentsCreate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsCreate})
+	checkGoGroup(t, c, "Documents", "Create")
+}
+
+func TestRustParityDocumentsExport(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsExport})
+	checkGoGroup(t, c, "Documents", "Export")
+}
+
+func TestRustParityDocumentsFileReferences(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsListFileReferences})
+	checkGoGroup(t, c, "Documents", "FileReferences")
+}
+
+func TestRustParityDocumentsGetEndOfPart(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentGetEndOfPart})
+	checkGoGroup(t, c, "Documents", "GetEndOfPart")
+}
+
+func TestRustParityDocumentsGetProperty(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsGetProperty})
+	checkGoGroup(t, c, "Documents", "GetProperty")
+}
+
+func TestRustParityDocumentsGetSketchSettings(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentGetSketchSettings})
+	checkGoGroup(t, c, "Documents", "GetSketchSettings")
+}
+
+func TestRustParityDocumentsGetUnits(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsGetUnits})
+	checkGoGroup(t, c, "Documents", "GetUnits")
+}
+
 func TestRustParityDocumentsHasInterest(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsHasInterest})
 	checkGoGroup(t, c, "Documents", "HasInterest")
@@ -107,54 +157,4 @@ func TestRustParityDocumentsSetUnits(t *testing.T) {
 func TestRustParityDocumentsSubTypes(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsListSubTypes})
 	checkGoGroup(t, c, "Documents", "SubTypes")
-}
-
-func TestRustParityDocumentsUpdate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsUpdate})
-	checkGoGroup(t, c, "Documents", "Update")
-}
-
-func TestRustParityDrawingAddDefaultBorder(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAddDefaultBorder})
-	checkGoGroup(t, c, "Drawing", "AddDefaultBorder")
-}
-
-func TestRustParityDrawingAddSheet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAddSheet})
-	checkGoGroup(t, c, "Drawing", "AddSheet")
-}
-
-func TestRustParityDrawingAddSheetUsingFormat(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAddSheetUsingFormat})
-	checkGoGroup(t, c, "Drawing", "AddSheetUsingFormat")
-}
-
-func TestRustParityDrawingAnnotationsAddBalloon(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddBalloon})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddBalloon")
-}
-
-func TestRustParityDrawingAnnotationsAddBendNote(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddBendNote})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddBendNote")
-}
-
-func TestRustParityDrawingAnnotationsAddCenterMarks(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddCenterMarks})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddCenterMarks")
-}
-
-func TestRustParityDrawingAnnotationsAddCenterlines(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddCenterlines})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddCenterlines")
-}
-
-func TestRustParityDrawingAnnotationsAddChamferNote(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddChamferNote})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddChamferNote")
-}
-
-func TestRustParityDrawingAnnotationsAddCoGMarker(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddCoG})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddCoGMarker")
 }

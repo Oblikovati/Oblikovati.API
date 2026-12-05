@@ -264,31 +264,33 @@ pub struct BOMViewKind(pub std::borrow::Cow<'static, str>);
 }
 
 generated_dto! {
-#[doc = "```text\nBSplineCurve2dDef is the 2D NURBS curve recipe.\n```"]
+#[doc = "```text\nBSplineCurve2dDef is the 2D NURBS curve recipe (parameter-space UV or 2D\nsketch coordinates in cm).\n```"]
 pub struct BSplineCurve2dDef {
     pub degree: i64 => required("degree");
     pub poles: Option<Vec<crate::types::Point2d>> => required("poles");
     pub weights: Option<Vec<f64>> => omitted_finite("weights", "crate::json::slice_is_empty");
     pub knots: Option<Vec<f64>> => finite("knots");
+    pub periodic: bool => omitted("periodic", "crate::json::is_zero");
 }
 }
 
 pub const B_SPLINE_CURVE2D_KIND: crate::types::Curve2dType = crate::types::Curve2dType(5256);
 
 generated_dto! {
-#[doc = "```text\nBSplineCurveDef is the complete NURBS curve recipe — the\nBSplineCurveDefinition equivalent as pure data, usable locally by an add-in\nand as the wire encoding of a spline crossing the boundary. Weights may be nil\nfor a non-rational curve (all 1).\n```"]
+#[doc = "```text\nBSplineCurveDef is the complete NURBS curve recipe — the\nBSplineCurveDefinition equivalent as pure data, usable locally by an add-in\nand as the wire encoding of a spline crossing the boundary. Pole coordinates\nare in database units (cm). Weights may be nil for a non-rational curve (all 1).\nKnots is the expanded flat knot vector (length == len(Poles) + Degree + 1 for\nopen clamped curves).\n```"]
 pub struct BSplineCurveDef {
     pub degree: i64 => required("degree");
     pub poles: Option<Vec<crate::types::Point>> => required("poles");
     pub weights: Option<Vec<f64>> => omitted_finite("weights", "crate::json::slice_is_empty");
     pub knots: Option<Vec<f64>> => finite("knots");
+    pub periodic: bool => omitted("periodic", "crate::json::is_zero");
 }
 }
 
 pub const B_SPLINE_CURVE_KIND: crate::types::CurveType = crate::types::CurveType(5128);
 
 generated_dto! {
-#[doc = "```text\nBSplineSurfaceDef is the NURBS surface recipe: poles in row-major (u-major)\norder, PolesU×PolesV of them, with optional weights in the same layout.\n```"]
+#[doc = "```text\nBSplineSurfaceDef is the NURBS surface recipe: poles in row-major (u-major)\norder, PolesU×PolesV of them in database units (cm), with optional weights in\nthe same layout and expanded flat knot vectors KnotsU/KnotsV.\n```"]
 pub struct BSplineSurfaceDef {
     pub degree_u: i64 => required("degreeU");
     pub degree_v: i64 => required("degreeV");
@@ -298,6 +300,8 @@ pub struct BSplineSurfaceDef {
     pub weights: Option<Vec<f64>> => omitted_finite("weights", "crate::json::slice_is_empty");
     pub knots_u: Option<Vec<f64>> => finite("knotsU");
     pub knots_v: Option<Vec<f64>> => finite("knotsV");
+    pub periodic_u: bool => omitted("periodicU", "crate::json::is_zero");
+    pub periodic_v: bool => omitted("periodicV", "crate::json::is_zero");
 }
 }
 
@@ -441,23 +445,5 @@ pub struct BrepBodyDefinition {
     pub edges: Option<Vec<crate::types::BrepEdgeDef>> => omitted("edges", "crate::json::slice_is_empty");
     pub faces: Option<Vec<crate::types::BrepFaceDef>> => omitted("faces", "crate::json::slice_is_empty");
     pub lumps: Option<Vec<crate::types::BrepLumpDef>> => omitted("lumps", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBrepCurveDef is one edge's model-space curve, tagged by Kind.\n```"]
-pub struct BrepCurveDef {
-#[doc = "```text\nKind is \"lineSegment\", \"arc\" or \"polyline\".\n```"]
-    pub kind: String => required("kind");
-#[doc = "```text\nPoints are flattened xyz triplets: the two ends of a lineSegment, the\nvertices of a polyline (unused for an arc).\n```"]
-    pub points: Option<Vec<f64>> => omitted_finite("points", "crate::json::slice_is_empty");
-#[doc = "```text\nArc geometry: center, plane normal, the radius direction at angle 0.\n```"]
-    pub center: Option<Vec<f64>> => omitted_finite("center", "crate::json::slice_is_empty");
-    pub normal: Option<Vec<f64>> => omitted_finite("normal", "crate::json::slice_is_empty");
-    pub ref_dir: Option<Vec<f64>> => omitted_finite("refDir", "crate::json::slice_is_empty");
-    pub radius: f64 => omitted_finite("radius", "crate::json::is_zero");
-#[doc = "```text\nStartAngle/SweepAngle in radians; positive sweep is counterclockwise\nabout Normal.\n```"]
-    pub start_angle: f64 => omitted_finite("startAngle", "crate::json::is_zero");
-    pub sweep_angle: f64 => omitted_finite("sweepAngle", "crate::json::is_zero");
 }
 }

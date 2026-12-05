@@ -3,6 +3,49 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+generated_scalar! { integer,
+#[doc = "```text\nSweepProfileOrientation controls how the profile rides the path.\n```"]
+pub struct SweepProfileOrientation(pub i32);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nSweepProfileScaling controls how a guide rail scales the profile.\n```"]
+pub struct SweepProfileScaling(pub i32);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nSweepType is the placed feature's sweep kind (the SweepFeature property\nmirroring its definition type).\n```"]
+pub struct SweepType(pub i32);
+}
+
+pub const SYMMETRIC_DIMENSION: crate::types::DrawingDimensionType =
+    crate::types::DrawingDimensionType(9);
+
+pub const SYMMETRIC_TOLERANCE: crate::types::DimensionToleranceType =
+    crate::types::DimensionToleranceType(1);
+
+pub const TABLE_PARAM: crate::types::ParameterKind = crate::types::ParameterKind(5);
+
+pub const TANGENT_DRAWING_EDGE: crate::types::DrawingEdgeType = crate::types::DrawingEdgeType(1);
+
+pub const TANGENT_FLAT_PATTERN_EDGE: crate::types::FlatPatternEdgeType =
+    crate::types::FlatPatternEdgeType(2);
+
+pub const TANGENTIALLY_CONNECTED_EDGES: crate::types::EdgeCollectionKind =
+    crate::types::EdgeCollectionKind(27649);
+
+pub const TECHNICAL_ILLUSTRATION_RENDERING: crate::types::DisplayModeEnum =
+    crate::types::DisplayModeEnum(8716);
+
+pub const TEXT_ALIGN_BASELINE: crate::types::TextVerticalAlign =
+    crate::types::TextVerticalAlign(std::borrow::Cow::Borrowed("baseline"));
+
+pub const TEXT_ALIGN_CENTER: crate::types::TextHorizontalAlign =
+    crate::types::TextHorizontalAlign(std::borrow::Cow::Borrowed("center"));
+
+pub const TEXT_ALIGN_LEFT: crate::types::TextHorizontalAlign =
+    crate::types::TextHorizontalAlign(std::borrow::Cow::Borrowed("left"));
+
 pub const TEXT_ALIGN_LOWER: crate::types::TextVerticalAlign =
     crate::types::TextVerticalAlign(std::borrow::Cow::Borrowed("lower"));
 
@@ -419,45 +462,3 @@ pub struct UnfoldMethodType(pub i32);
 }
 
 pub const UNIQUE_SOLUTION: crate::types::SolutionNature = crate::types::SolutionNature(1);
-
-pub const UNITS_ANGLE: crate::types::UnitsType = crate::types::UnitsType(2);
-
-pub const UNITS_AREA: crate::types::UnitsType = crate::types::UnitsType(3);
-
-pub const UNITS_LENGTH: crate::types::UnitsType = crate::types::UnitsType(1);
-
-pub const UNITS_MASS: crate::types::UnitsType = crate::types::UnitsType(5);
-
-pub const UNITS_TIME: crate::types::UnitsType = crate::types::UnitsType(6);
-
-generated_scalar! { integer,
-#[doc = "```text\nUnitsType is the dimension category of a measured value (parity:\nValueUnitsTypeEnum) — the kind of quantity a unit name belongs to, as opposed\nto the unit name itself (\"mm\", \"in\"). It is carried on the wire by its\nspelling (UnitsType.String()); the numeric ids are stable and must never be\nrenumbered.\n\nThis is the canonical, Apache-2.0 definition. The host's parameter engine has\nits own richer internal category type (which also models non-arithmetic flag/\ntext values); it maps to and from these spellings at the wire boundary.\n```"]
-pub struct UnitsType(pub i32);
-}
-
-pub const UNITS_UNITLESS: crate::types::UnitsType = crate::types::UnitsType(0);
-
-pub const UNITS_VOLUME: crate::types::UnitsType = crate::types::UnitsType(4);
-
-pub const UNKNOWN_CONTAINMENT: crate::types::Containment = crate::types::Containment(30977);
-
-pub const UNKNOWN_CURVE: crate::types::CurveType = crate::types::CurveType(5121);
-
-pub const UNKNOWN_CURVE2D: crate::types::Curve2dType = crate::types::Curve2dType(5249);
-
-pub const UNKNOWN_DOCUMENT_RIBBON: crate::types::RibbonKey =
-    crate::types::RibbonKey(std::borrow::Cow::Borrowed("UnknownDocument"));
-
-pub const UNKNOWN_DRAWING_EDGE: crate::types::DrawingEdgeType = crate::types::DrawingEdgeType(0);
-
-pub const UNKNOWN_FLAT_PATTERN_FACE: crate::types::FlatPatternFaceType =
-    crate::types::FlatPatternFaceType(0);
-
-pub const UNKNOWN_SOLUTION_NATURE: crate::types::SolutionNature = crate::types::SolutionNature(0);
-
-pub const UNKNOWN_SURFACE: crate::types::SurfaceType = crate::types::SurfaceType(5889);
-
-pub const UNKNOWN_VIEW_TILE_TYPE: crate::types::ViewTileTypeEnum =
-    crate::types::ViewTileTypeEnum(117761);
-
-pub const UNKNOWN_VIEW_TYPE: crate::types::ViewTypeEnum = crate::types::ViewTypeEnum(9217);

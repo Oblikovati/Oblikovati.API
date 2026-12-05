@@ -9,6 +9,56 @@ import (
 	"testing"
 )
 
+func TestRustParityDesignRepsSetAppearance(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDesignRepsSetAppearance})
+	checkGoGroup(t, c, "DesignReps", "SetAppearance")
+}
+
+func TestRustParityDesignRepsSetVisibility(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDesignRepsSetVisibility})
+	checkGoGroup(t, c, "DesignReps", "SetVisibility")
+}
+
+func TestRustParityDiagnosticsTail(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLogsTail})
+	checkGoGroup(t, c, "Diagnostics", "Tail")
+}
+
+func TestRustParityDialogsCloseModal(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDialogsCloseModal})
+	checkGoGroup(t, c, "Dialogs", "CloseModal")
+}
+
+func TestRustParityDialogsCloseWebDialog(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDialogsCloseWebDialog})
+	checkGoGroup(t, c, "Dialogs", "CloseWebDialog")
+}
+
+func TestRustParityDialogsListWebViews(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDialogsListWebViews})
+	checkGoGroup(t, c, "Dialogs", "ListWebViews")
+}
+
+func TestRustParityDialogsShowFileDialog(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDialogsShowFileDialog})
+	checkGoGroup(t, c, "Dialogs", "ShowFileDialog")
+}
+
+func TestRustParityDialogsShowModal(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDialogsShowModal})
+	checkGoGroup(t, c, "Dialogs", "ShowModal")
+}
+
+func TestRustParityDialogsShowWebDialog(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDialogsShowWebDialog})
+	checkGoGroup(t, c, "Dialogs", "ShowWebDialog")
+}
+
+func TestRustParityDialogsUpdateModal(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDialogsUpdateModal})
+	checkGoGroup(t, c, "Dialogs", "UpdateModal")
+}
+
 func TestRustParityDimensionAdd(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchAddDimension})
 	checkGoGroup(t, c, "Dimension", "Add")
@@ -107,54 +157,4 @@ func TestRustParityDocumentsAddInterest(t *testing.T) {
 func TestRustParityDocumentsAttachments(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsListAttachments})
 	checkGoGroup(t, c, "Documents", "Attachments")
-}
-
-func TestRustParityDocumentsBatchSave(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsBatchSave})
-	checkGoGroup(t, c, "Documents", "BatchSave")
-}
-
-func TestRustParityDocumentsClose(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsClose})
-	checkGoGroup(t, c, "Documents", "Close")
-}
-
-func TestRustParityDocumentsCloseAll(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsCloseAll})
-	checkGoGroup(t, c, "Documents", "CloseAll")
-}
-
-func TestRustParityDocumentsCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsCreate})
-	checkGoGroup(t, c, "Documents", "Create")
-}
-
-func TestRustParityDocumentsExport(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsExport})
-	checkGoGroup(t, c, "Documents", "Export")
-}
-
-func TestRustParityDocumentsFileReferences(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsListFileReferences})
-	checkGoGroup(t, c, "Documents", "FileReferences")
-}
-
-func TestRustParityDocumentsGetEndOfPart(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentGetEndOfPart})
-	checkGoGroup(t, c, "Documents", "GetEndOfPart")
-}
-
-func TestRustParityDocumentsGetProperty(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsGetProperty})
-	checkGoGroup(t, c, "Documents", "GetProperty")
-}
-
-func TestRustParityDocumentsGetSketchSettings(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentGetSketchSettings})
-	checkGoGroup(t, c, "Documents", "GetSketchSettings")
-}
-
-func TestRustParityDocumentsGetUnits(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsGetUnits})
-	checkGoGroup(t, c, "Documents", "GetUnits")
 }

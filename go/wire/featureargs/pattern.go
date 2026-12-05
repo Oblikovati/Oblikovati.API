@@ -78,11 +78,18 @@ type PatternCircular struct {
 // Kind reports the feature kind PatternCircular creates.
 func (PatternCircular) Kind() string { return KindPatternCircular }
 
-// Mirror mirrors features or whole solid bodies across a plane (KindMirror).
+// Mirror mirrors features, solid bodies, or surface bodies across a plane (KindMirror).
+// WorkPlaneRef binds the mirror plane associatively to a Part work plane ("plane/N" or
+// "origin/plane/xz"); Origin/Normal remain supported for explicit planes. SourceFeatureIDs
+// addresses source features by immutable id (preferred over mutable SourceFeatures names);
+// IncludedSurfaceKeys lists persistent surface body keys mirrored alongside or instead of solids.
 type Mirror struct {
-	SourceFeatures []string  `json:"sourceFeatures"`
-	Origin         []float64 `json:"origin,omitempty"`
-	Normal         []float64 `json:"normal,omitempty"`
+	SourceFeatures      []string  `json:"sourceFeatures"`
+	SourceFeatureIDs    []uint64  `json:"sourceFeatureIds,omitempty"`
+	WorkPlaneRef        string    `json:"workPlaneRef,omitempty"`
+	IncludedSurfaceKeys []string  `json:"includedSurfaceKeys,omitempty"`
+	Origin              []float64 `json:"origin,omitempty"`
+	Normal              []float64 `json:"normal,omitempty"`
 	// Mode picks what is reflected: "features" (default) re-applies the source features'
 	// own tools on the far side of the plane; "body" reflects the whole running solid,
 	// which is how a symmetric part is usually built (#1890). The reference CAD API spells the same

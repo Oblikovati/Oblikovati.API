@@ -5,11 +5,24 @@ package main
 
 import (
 	"oblikovati.org/api/types"
-	"oblikovati.org/api/wire"
 	"reflect"
 )
 
 var fixtureGroup4 = []fixtureType{
+	{"types.PointRenderStyleEnum", reflect.TypeFor[types.PointRenderStyleEnum]()},
+	{"types.ProjectCurveToSurfaceType", reflect.TypeFor[types.ProjectCurveToSurfaceType]()},
+	{"types.ProjectionDirection", reflect.TypeFor[types.ProjectionDirection]()},
+	{"types.ProjectionTypeEnum", reflect.TypeFor[types.ProjectionTypeEnum]()},
+	{"types.PromptRestriction", reflect.TypeFor[types.PromptRestriction]()},
+	{"types.PunchRepresentationType", reflect.TypeFor[types.PunchRepresentationType]()},
+	{"types.RayTracingQualityEnum", reflect.TypeFor[types.RayTracingQualityEnum]()},
+	{"types.ReferenceStatus", reflect.TypeFor[types.ReferenceStatus]()},
+	{"types.ReliefShape", reflect.TypeFor[types.ReliefShape]()},
+	{"types.RepresentationKind", reflect.TypeFor[types.RepresentationKind]()},
+	{"types.Rgba", reflect.TypeFor[types.Rgba]()},
+	{"types.RibbonKey", reflect.TypeFor[types.RibbonKey]()},
+	{"types.RipType", reflect.TypeFor[types.RipType]()},
+	{"types.ScreenQuadrant", reflect.TypeFor[types.ScreenQuadrant]()},
 	{"types.SectionPlane", reflect.TypeFor[types.SectionPlane]()},
 	{"types.SectionViewType", reflect.TypeFor[types.SectionViewType]()},
 	{"types.ShadowDirectionEnum", reflect.TypeFor[types.ShadowDirectionEnum]()},
@@ -76,18 +89,4 @@ var fixtureGroup4 = []fixtureType{
 	{"types.ViewOperationTypeEnum", reflect.TypeFor[types.ViewOperationTypeEnum]()},
 	{"types.ViewOrientationTypeEnum", reflect.TypeFor[types.ViewOrientationTypeEnum]()},
 	{"types.ViewTileTypeEnum", reflect.TypeFor[types.ViewTileTypeEnum]()},
-	{"types.ViewTypeEnum", reflect.TypeFor[types.ViewTypeEnum]()},
-	{"types.WindowStartupPolicy", reflect.TypeFor[types.WindowStartupPolicy]()},
-	{"types.WindowState", reflect.TypeFor[types.WindowState]()},
-	{"types.WorkAxisKind", reflect.TypeFor[types.WorkAxisKind]()},
-	{"types.WorkPlaneKind", reflect.TypeFor[types.WorkPlaneKind]()},
-	{"types.WorkPointKind", reflect.TypeFor[types.WorkPointKind]()},
-	{"wire.ActivateDocumentArgs", reflect.TypeFor[wire.ActivateDocumentArgs]()},
-	{"wire.ActivateEnvironmentArgs", reflect.TypeFor[wire.ActivateEnvironmentArgs]()},
-	{"wire.ActivateOrientationArgs", reflect.TypeFor[wire.ActivateOrientationArgs]()},
-	{"wire.ActivateParallelEnvironmentArgs", reflect.TypeFor[wire.ActivateParallelEnvironmentArgs]()},
-	{"wire.ActivateViewArgs", reflect.TypeFor[wire.ActivateViewArgs]()},
-	{"wire.ActivateViewTabArgs", reflect.TypeFor[wire.ActivateViewTabArgs]()},
-	{"wire.AddAngleArgs", reflect.TypeFor[wire.AddAngleArgs]()},
-	{"wire.AddAngularDimensionArgs", reflect.TypeFor[wire.AddAngularDimensionArgs]()},
 }

@@ -26,32 +26,40 @@ const (
 // planar sketch profile (SketchIndex/ProfileIndex) or a non-planar 3D edge loop taken from existing
 // surface-body edges (EdgeLoopRefs — reference keys of the boundary edges, #1867). Condition is the
 // continuity the patch holds to the faces adjacent to the loop: free (G0), tangent (G1), or
-// curvature (G2, alias "continuous"); tangent/curvature blend the patch into those faces. GuideRailRefs
-// are optional interior curves the patch must interpolate; TangentWeight scales the tangent pull.
+// curvature (G2, alias "continuous"); BoundaryContinuities supplies per-edge G0–G3/implied continuity
+// aligned with EdgeLoopRefs. Crown is an optional ScalarParameter expression for interior crown height.
+// GuideRailRefs are optional interior curves the patch must interpolate; TangentWeight scales pull.
 type BoundaryPatch struct {
-	SketchIndex   int      `json:"sketchIndex"`
-	ProfileIndex  int      `json:"profileIndex"`
-	Condition     string   `json:"condition,omitempty"`
-	EdgeLoopRefs  []string `json:"edgeLoopRefs,omitempty"`
-	GuideRailRefs []string `json:"guideRailRefs,omitempty"`
-	TangentWeight float64  `json:"tangentWeight,omitempty"`
+	SketchIndex          int      `json:"sketchIndex"`
+	ProfileIndex         int      `json:"profileIndex"`
+	Condition            string   `json:"condition,omitempty"`
+	EdgeLoopRefs         []string `json:"edgeLoopRefs,omitempty"`
+	GuideRailRefs        []string `json:"guideRailRefs,omitempty"`
+	TangentWeight        float64  `json:"tangentWeight,omitempty"`
+	Crown                string   `json:"crown,omitempty"`
+	BoundaryContinuities []string `json:"boundaryContinuities,omitempty"`
 }
 
 // Kind reports the feature kind BoundaryPatch creates.
 func (BoundaryPatch) Kind() string { return KindBoundaryPatch }
 
-// RuledSurface sweeps straight rulings off a profile into a surface (KindRuledSurface). Type selects
-// the ruling convention: normal (along the profile-plane normal, the default), sweep (along the
-// explicit Direction vector), or tangent (tangent to the adjacent face — phase C, not yet built).
-// DraftAngle flares each ruling radially outward; Flip reverses the ruling side (#1868).
+// RuledSurface sweeps straight rulings off a profile or B-Rep edges into a surface or flange
+// (KindRuledSurface). Type selects the ruling convention: normal, sweep (along Direction), or
+// tangent. FlangeMode ("none" | "draft" | "normal" | "tangent"), PullDirection (unit vector),
+// DraftAngle (ScalarParameter angle expression), and FilletRadius (ScalarParameter length
+// expression) support unified Class-A flange authoring without a duplicate flange kind.
 type RuledSurface struct {
-	SketchIndex  int       `json:"sketchIndex"`
-	ProfileIndex int       `json:"profileIndex"`
-	Type         string    `json:"type,omitempty"`
-	Distance     string    `json:"distance"`
-	Direction    []float64 `json:"direction,omitempty"`
-	DraftAngle   string    `json:"draftAngle,omitempty"`
-	Flip         bool      `json:"flip,omitempty"`
+	SketchIndex   int       `json:"sketchIndex"`
+	ProfileIndex  int       `json:"profileIndex"`
+	EdgeRefs      []string  `json:"edgeRefs,omitempty"`
+	Type          string    `json:"type,omitempty"`
+	Distance      string    `json:"distance"`
+	Direction     []float64 `json:"direction,omitempty"`
+	DraftAngle    string    `json:"draftAngle,omitempty"`
+	Flip          bool      `json:"flip,omitempty"`
+	FlangeMode    string    `json:"flangeMode,omitempty"`
+	PullDirection []float64 `json:"pullDirection,omitempty"`
+	FilletRadius  string    `json:"filletRadius,omitempty"`
 }
 
 // Kind reports the feature kind RuledSurface creates.
@@ -68,8 +76,9 @@ func (SurfaceOffset) Kind() string { return KindSurfaceOffset }
 // Extend extends a surface body past its boundary edges (KindExtend). EdgeRefs is the #1878
 // multi-edge set (EdgeRef is the legacy single edge, read when EdgeRefs is empty). ExtentType
 // distance grows by Distance; toPlane/toObject grows each edge until it reaches TargetRef (a work
-// plane or planar face). ExtensionType natural|stretched selects the continuity mode (they coincide
-// for the planar faces supported today; natural bites on the curved-surface extend).
+// plane or planar face). ExtensionType natural|stretched selects the legacy continuity mode;
+// ExtendMode selects the unified Class-A extrapolation mode ("linear" | "extrapolate" | "circular" |
+// "alongEdge"); Merge merges the extended span back into the original NURBS surface when true.
 type Extend struct {
 	EdgeRef       string   `json:"edgeRef,omitempty"`
 	EdgeRefs      []string `json:"edgeRefs,omitempty"`
@@ -77,6 +86,8 @@ type Extend struct {
 	ExtentType    string   `json:"extentType,omitempty"`
 	TargetRef     string   `json:"targetRef,omitempty"`
 	ExtensionType string   `json:"extensionType,omitempty"`
+	ExtendMode    string   `json:"extendMode,omitempty"`
+	Merge         bool     `json:"merge,omitempty"`
 }
 
 // Kind reports the feature kind Extend creates.
@@ -163,12 +174,22 @@ type NetworkSurface struct {
 // Kind reports the feature kind NetworkSurface creates.
 func (NetworkSurface) Kind() string { return KindNetworkSurface }
 
-// FairSurface smooths curvature wrinkles out of the running surface, holding its boundary
-// continuity (KindFairSurface).
+// FairSurface smooths curvature wrinkles out of a target surface face, holding its boundary
+// continuity (KindFairSurface). TargetFaceKey (with optional TargetFeatureID) addresses the
+// surface face by persistent reference key; SmoothingFactor and EdgeInfluence accept
+// ScalarParameter expressions (superseding raw Strength when set); LockBoundary pins boundary
+// CVs; SmoothU and SmoothV toggle per-direction smoothing (default true when nil).
 type FairSurface struct {
-	Continuity string  `json:"continuity,omitempty"`
-	Strength   float64 `json:"strength,omitempty"`
-	Iterations int     `json:"iterations,omitempty"`
+	TargetFeatureID uint64  `json:"targetFeatureId,omitempty"`
+	TargetFaceKey   string  `json:"targetFaceKey,omitempty"`
+	Continuity      string  `json:"continuity,omitempty"`
+	Strength        float64 `json:"strength,omitempty"`
+	SmoothingFactor string  `json:"smoothingFactor,omitempty"`
+	Iterations      int     `json:"iterations,omitempty"`
+	LockBoundary    bool    `json:"lockBoundary,omitempty"`
+	SmoothU         *bool   `json:"smoothU,omitempty"`
+	SmoothV         *bool   `json:"smoothV,omitempty"`
+	EdgeInfluence   string  `json:"edgeInfluence,omitempty"`
 }
 
 // Kind reports the feature kind FairSurface creates.

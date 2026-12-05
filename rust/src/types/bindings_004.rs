@@ -3,6 +3,45 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const GEO3_D_PARALLEL: crate::types::Geometric3DConstraintKind =
+    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallel"));
+
+pub const GEO3_D_PARALLEL_TO_X_AXIS: crate::types::Geometric3DConstraintKind =
+    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallelToXAxis"));
+
+pub const GEO3_D_PARALLEL_TO_XY_PLANE: crate::types::Geometric3DConstraintKind =
+    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallelToXYPlane"));
+
+pub const GEO3_D_PARALLEL_TO_XZ_PLANE: crate::types::Geometric3DConstraintKind =
+    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallelToXZPlane"));
+
+pub const GEO3_D_PARALLEL_TO_Y_AXIS: crate::types::Geometric3DConstraintKind =
+    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallelToYAxis"));
+
+pub const GEO3_D_PARALLEL_TO_YZ_PLANE: crate::types::Geometric3DConstraintKind =
+    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallelToYZPlane"));
+
+pub const GEO3_D_PARALLEL_TO_Z_AXIS: crate::types::Geometric3DConstraintKind =
+    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallelToZAxis"));
+
+pub const GEO3_D_PERPENDICULAR: crate::types::Geometric3DConstraintKind =
+    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("perpendicular"));
+
+pub const GEO3_D_SMOOTH: crate::types::Geometric3DConstraintKind =
+    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("smooth"));
+
+pub const GEO3_D_SPLINE_FIT_POINTS: crate::types::Geometric3DConstraintKind =
+    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("splineFitPoints"));
+
+pub const GEO3_D_TANGENT: crate::types::Geometric3DConstraintKind =
+    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("tangent"));
+
+pub const GEO3_D_UNKNOWN: crate::types::Geometric3DConstraintKind =
+    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("unknown"));
+
+pub const GEO_CONSTRAINT_COINCIDENT: crate::types::GeometricConstraintKind =
+    crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("coincident"));
+
 pub const GEO_CONSTRAINT_COLLINEAR: crate::types::GeometricConstraintKind =
     crate::types::GeometricConstraintKind(std::borrow::Cow::Borrowed("collinear"));
 
@@ -423,43 +462,3 @@ pub const INCLUDE_BY_BASE_POINT: crate::types::PatternBoundaryInclusion =
 
 pub const INCLUDE_BY_CENTROID: crate::types::PatternBoundaryInclusion =
     crate::types::PatternBoundaryInclusion(128770);
-
-pub const INCLUDE_ENCLOSED_GEOMETRY: crate::types::PatternBoundaryInclusion =
-    crate::types::PatternBoundaryInclusion(128769);
-
-pub const INFER_COINCIDENT: crate::types::ConstraintInferenceKind =
-    crate::types::ConstraintInferenceKind(1);
-
-pub const INFER_HORIZONTAL: crate::types::ConstraintInferenceKind =
-    crate::types::ConstraintInferenceKind(2);
-
-pub const INFER_INTERSECTION: crate::types::ConstraintInferenceKind =
-    crate::types::ConstraintInferenceKind(4);
-
-pub const INFER_MIDPOINT: crate::types::ConstraintInferenceKind =
-    crate::types::ConstraintInferenceKind(8);
-
-pub const INFER_ON_CURVE: crate::types::ConstraintInferenceKind =
-    crate::types::ConstraintInferenceKind(16);
-
-pub const INFER_PARALLEL: crate::types::ConstraintInferenceKind =
-    crate::types::ConstraintInferenceKind(32);
-
-pub const INFER_PERPENDICULAR: crate::types::ConstraintInferenceKind =
-    crate::types::ConstraintInferenceKind(64);
-
-pub const INFER_TANGENT: crate::types::ConstraintInferenceKind =
-    crate::types::ConstraintInferenceKind(128);
-
-pub const INFER_VERTICAL: crate::types::ConstraintInferenceKind =
-    crate::types::ConstraintInferenceKind(256);
-
-pub const INFERENCE_NONE: crate::types::PointInferenceKind = crate::types::PointInferenceKind(0);
-
-pub const INFERENCE_POINT: crate::types::PointInferenceKind = crate::types::PointInferenceKind(1);
-
-pub const INFERENCE_SCOPE_ALL_GEOMETRY: crate::types::SketchInferenceScope =
-    crate::types::SketchInferenceScope(std::borrow::Cow::Borrowed("allGeometry"));
-
-pub const INFERENCE_SCOPE_CURRENT_COMMAND: crate::types::SketchInferenceScope =
-    crate::types::SketchInferenceScope(std::borrow::Cow::Borrowed("currentCommand"));
