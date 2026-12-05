@@ -8,6 +8,17 @@ not part of the semver string). See [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+## [0.169.0] - 2026-12-05
+
+### Added
+
+- feat(sketch,view): add sketch coordinate-frame contract and unify partDesignViews collection visibility
+- feat(api): add unified surfacing & parametric CAD contracts (G1-G7, G9, G12-G13)
+
+### Fixed
+
+- fix(docs): remove third-party product name from NonParametricBaseFeature doc comment
+
 ## [0.168.0] - 2026-12-04
 
 ### Added
@@ -1521,7 +1532,8 @@ release (semver §4); there is no backward-compatibility guarantee yet.
 - `api.Version` — the module's semantic-version constant, the single source of
   truth a release is tagged from.
 
-[Unreleased]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.168.0...HEAD
+[Unreleased]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.169.0...HEAD
+[0.169.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.168.0...v0.169.0
 [0.168.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.167.0...v0.168.0
 [0.167.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.166.0...v0.167.0
 [0.166.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.165.0...v0.166.0
