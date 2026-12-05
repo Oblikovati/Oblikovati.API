@@ -281,7 +281,7 @@ impl crate::wire::featureargs::Arg for NetworkSurface {
 }
 
 generated_dto! {
-#[doc = "```text\nNonParametricBaseFeature promotes a transient B-Rep handle or an inline\nBrepBodyDefinition into a persistent Part NonParametricBaseFeature\n(mirroring Inventor NonParametricBaseFeatures.AddByDefinition). All coordinates\nin Definition are in database units (cm).\n```"]
+#[doc = "```text\nNonParametricBaseFeature promotes a transient B-Rep handle or an inline\nBrepBodyDefinition into a persistent Part NonParametricBaseFeature. All\ncoordinates in Definition are in database units (cm).\n```"]
 pub struct NonParametricBaseFeature {
 #[doc = "```text\nBodyHandle is a transient B-Rep handle returned by brep.createFromDefinition\nor any brep.* method. Mutually exclusive with Definition.\n```"]
     pub body_handle: u64 => omitted("bodyHandle", "crate::json::is_zero");

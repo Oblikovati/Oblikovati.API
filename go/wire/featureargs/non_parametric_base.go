@@ -10,9 +10,8 @@ import "oblikovati.org/api/types"
 const KindNonParametricBaseFeature = "nonParametricBaseFeature"
 
 // NonParametricBaseFeature promotes a transient B-Rep handle or an inline
-// BrepBodyDefinition into a persistent Part NonParametricBaseFeature
-// (mirroring Inventor NonParametricBaseFeatures.AddByDefinition). All coordinates
-// in Definition are in database units (cm).
+// BrepBodyDefinition into a persistent Part NonParametricBaseFeature. All
+// coordinates in Definition are in database units (cm).
 type NonParametricBaseFeature struct {
 	// BodyHandle is a transient B-Rep handle returned by brep.createFromDefinition
 	// or any brep.* method. Mutually exclusive with Definition.
