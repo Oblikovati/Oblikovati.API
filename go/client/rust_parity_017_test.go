@@ -9,6 +9,11 @@ import (
 	"testing"
 )
 
+func TestRustParitySheetMetalSetStyle(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSheetMetalSetStyle})
+	checkGoGroup(t, c, "SheetMetal", "SetStyle")
+}
+
 func TestRustParitySheetMetalUnfold(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSheetMetalUnfold})
 	checkGoGroup(t, c, "SheetMetal", "Unfold")
@@ -152,9 +157,4 @@ func TestRustParitySketch3DTransform(t *testing.T) {
 func TestRustParitySketchAddAssociativeEntity(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchAddAssociativeEntity})
 	checkGoGroup(t, c, "Sketch", "AddAssociativeEntity")
-}
-
-func TestRustParitySketchAddBlockInstance(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddBlockInstance})
-	checkGoGroup(t, c, "Sketch", "AddBlockInstance")
 }

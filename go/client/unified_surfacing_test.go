@@ -111,20 +111,11 @@ func TestUnifiedSurfacingClientDispatch(t *testing.T) {
 			_, err := c.Collections().SetProperties(wire.CollectionsSetPropertiesArgs{ID: "c1", ReferenceLock: &vis})
 			return err
 		}},
-		{"viewRepsList", wire.MethodViewRepsList, `{"viewReps":[{"id":1,"name":"Primary","active":true}]}`, func(c *Client) error {
-			_, err := c.ViewReps().List()
-			return err
-		}},
-		{"viewRepsCreate", wire.MethodViewRepsCreate, `{"viewRep":{"id":2,"name":"Surfacing"}}`, func(c *Client) error {
-			_, err := c.ViewReps().Create(wire.ViewRepsCreateArgs{Name: "Surfacing", CopyFromID: 1})
-			return err
-		}},
-		{"viewRepsActivate", wire.MethodViewRepsActivate, `{"viewRep":{"id":2,"active":true}}`, func(c *Client) error {
-			_, err := c.ViewReps().Activate(wire.ViewRepsActivateArgs{ID: 2})
-			return err
-		}},
-		{"viewRepsVisibility", wire.MethodViewRepsSetVisibility, `{"viewRep":{"id":2,"hiddenBodyKeys":["b1"]}}`, func(c *Client) error {
-			_, err := c.ViewReps().SetVisibility(wire.ViewRepsSetVisibilityArgs{ID: 2, BodyKeys: []string{"b1"}, Visible: false})
+		{"partDesignViewsCollectionVisibility", wire.MethodPartDesignViewsSetCollectionVisibility, `{"view":{"id":2,"hiddenCollectionIds":["c1"]}}`, func(c *Client) error {
+			r, err := c.PartDesignViews().SetCollectionVisibility(wire.SetPartDesignViewCollectionVisibilityArgs{ID: 2, CollectionIDs: []string{"c1"}, Visible: false})
+			if err == nil && (len(r.View.HiddenCollectionIDs) != 1 || r.View.HiddenCollectionIDs[0] != "c1") {
+				t.Errorf("hiddenCollectionIds = %v", r.View.HiddenCollectionIDs)
+			}
 			return err
 		}},
 		{"inspectShading", wire.MethodInspectSetDiagnosticShading, `{"mode":"zebra","active":true}`, func(c *Client) error {

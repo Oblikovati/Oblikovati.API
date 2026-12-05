@@ -4,6 +4,16 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetCommandStateArgs is the request of [MethodCommandsSetState]: an add-in updating one of\nits own commands' live ribbon state. Active toggles the button's pressed/highlighted look\n(rendered in the accent color), so a stateful control like a presenter or follow toggle\nreads on/off at a glance. DisplayName, when non-empty, relabels the button (e.g.\n\"Presenter\" → \"Presenting\") — leave it empty to keep the current label. Enabled, when\nnon-nil, greys the button out (false) or restores it (true) — e.g. a collaboration add-in\ndisabling its presenter/follow controls until the user joins a session; nil leaves the\nenabled state unchanged.\n```"]
+pub struct SetCommandStateArgs {
+    pub id: String => required("id");
+    pub active: bool => required("active");
+    pub enabled: Option<std::boxed::Box<bool>> => omitted("enabled", "Option::is_none");
+    pub display_name: String => omitted("displayName", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetConstraintLimitsArgs is the request of [MethodAssemblyConstraintsSetLimits]: set (or\nclear) the driven-value Limits of the constraint with id ID.\n```"]
 pub struct SetConstraintLimitsArgs {
     pub id: u64 => required("id");
@@ -394,6 +404,15 @@ pub struct SetPartDesignViewBodyVisibilityArgs {
 }
 
 generated_dto! {
+#[doc = "```text\nSetPartDesignViewCollectionVisibilityArgs changes Browser Collection/Layer\nvisibility in the active view. CollectionIDs are distinct, nonempty\ncollection IDs (from [MethodCollectionsList]). An empty list means all\ncurrent collections. Unknown or ambiguous IDs leave state unchanged. If the\nview is locked, the current display changes transiently but the stored view\nis not changed; otherwise the stored visibility changes with the display.\nExample: `args := wire.SetPartDesignViewCollectionVisibilityArgs{ID: 2, CollectionIDs: []string{\"c1\"}, Visible: false}`.\n```"]
+pub struct SetPartDesignViewCollectionVisibilityArgs {
+    pub id: u64 => required("id");
+    pub collection_i_ds: Option<Vec<String>> => required("collectionIds");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetPartDesignViewOptionsArgs changes only the supplied options atomically.\nA locked view retains its stored camera and body visibility when the active\ndisplay is changed; reactivation restores the stored state. Unlocking does not\nsilently replace that stored state. Annotation scale\napplies to the active view; changing an inactive view's scale is refused. Invalid options leave all state\nunchanged. Omitted fields preserve their existing values.\nExample: `args := wire.SetPartDesignViewOptionsArgs{ID: 2, Locked: new(bool)}`.\n```"]
 pub struct SetPartDesignViewOptionsArgs {
     pub id: u64 => required("id");
@@ -435,29 +454,5 @@ generated_dto! {
 pub struct SetPointCloudDensityArgs {
     pub name: String => required("name");
     pub maximum_point_count: i64 => required("maximumPointCount");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPointCloudDisplayModeArgs is the request of [MethodPointCloudsSetDisplayMode]: the viewport\ncolouring mode (default / rgb / intensity, #645). An unknown mode is rejected by the host.\n```"]
-pub struct SetPointCloudDisplayModeArgs {
-    pub name: String => required("name");
-    pub display_mode: crate::types::PointCloudDisplayMode => required("displayMode");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPointCloudScaleArgs is the request of [MethodPointCloudsSetScale]: the new uniform\ncloud→model scale, which must be positive.\n```"]
-pub struct SetPointCloudScaleArgs {
-    pub name: String => required("name");
-    pub scale: f64 => finite("scale");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPointCloudTransformArgs is the request of [MethodPointCloudsSetTransform]: the new\ncloud→model placement.\n```"]
-pub struct SetPointCloudTransformArgs {
-    pub name: String => required("name");
-    pub transform: crate::types::Matrix => raw(rename = "transform");
 }
 }

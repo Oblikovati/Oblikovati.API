@@ -242,6 +242,10 @@ const (
 	// (M06-F10, #625).
 	MethodSketchSetInferenceOptions = "sketch.setInferenceOptions"
 	MethodSketchGetInferenceOptions = "sketch.getInferenceOptions"
+	// Read, preview, or commit a finished planar sketch coordinate frame (#306).
+	MethodSketchGetCoordinateFrame     = "sketch.getCoordinateFrame"
+	MethodSketchPreviewCoordinateFrame = "sketch.previewCoordinateFrame"
+	MethodSketchSetCoordinateFrame     = "sketch.setCoordinateFrame"
 	// Candidate geometry for a named 2D sketch in the current document session (Oblikovati/Oblikovati#4107).
 	MethodSketchGetInferenceScope = "sketch.getInferenceScope"
 	MethodSketchSetInferenceScope = "sketch.setInferenceScope"

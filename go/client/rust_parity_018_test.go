@@ -9,6 +9,11 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchAddBlockInstance(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddBlockInstance})
+	checkGoGroup(t, c, "Sketch", "AddBlockInstance")
+}
+
 func TestRustParitySketchAddEntity(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchAddEntity})
 	checkGoGroup(t, c, "Sketch", "AddEntity")
@@ -62,6 +67,11 @@ func TestRustParitySketchConstraintStatus(t *testing.T) {
 func TestRustParitySketchConstraints(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchConstraints})
 	checkGoGroup(t, c, "Sketch", "Constraints")
+}
+
+func TestRustParitySketchCoordinateFrame(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchGetCoordinateFrame})
+	checkGoGroup(t, c, "Sketch", "CoordinateFrame")
 }
 
 func TestRustParitySketchCopyTo(t *testing.T) {
@@ -147,14 +157,4 @@ func TestRustParitySketchGetCustomLineType(t *testing.T) {
 func TestRustParitySketchGetText(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchGetText})
 	checkGoGroup(t, c, "Sketch", "GetText")
-}
-
-func TestRustParitySketchInferenceOptions(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchGetInferenceOptions})
-	checkGoGroup(t, c, "Sketch", "InferenceOptions")
-}
-
-func TestRustParitySketchInferenceScope(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchGetInferenceScope})
-	checkGoGroup(t, c, "Sketch", "InferenceScope")
 }

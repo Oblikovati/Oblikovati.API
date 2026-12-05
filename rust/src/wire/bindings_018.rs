@@ -4,6 +4,13 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nResult envelopes.\n```"]
+pub struct ModelStatesResult {
+    pub model_states: Option<Vec<crate::wire::ModelStateInfo>> => required("modelStates");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nModelTreeResult is the response of [MethodModelTree]: a read-only snapshot of the\nactive part's structure (parameter names, sketch count, feature program, body\ncount).\n```"]
 pub struct ModelTreeResult {
     pub document: String => required("document");
@@ -447,13 +454,5 @@ pub struct ParameterChangedEvent {
     pub type_: String => required("type");
     pub document: u64 => required("document");
     pub parameter: crate::wire::ParameterInfo => required("parameter");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterConvertArgs is the request of [MethodParametersConvert]: change the category of the\nparameter named Name to TargetKind — a [oblikovati.org/api/types.ParameterKind] spelling,\n\"user\" | \"model\" | \"reference\". The parameter keeps its identity (name, expression, value,\ntolerance, comment) and dependency edges; converting to \"reference\" makes it read-only. A\nbuilt-in/auto or derived parameter refuses conversion. #1850.\n```"]
-pub struct ParameterConvertArgs {
-    pub name: String => required("name");
-    pub target_kind: String => required("targetKind");
 }
 }

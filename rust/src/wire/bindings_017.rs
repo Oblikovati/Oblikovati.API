@@ -3,6 +3,8 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_VIEW_SET_CAMERA: &str = "view.setCamera";
+
 pub const METHOD_VIEW_SET_DISPLAY_MODE: &str = "view.setDisplayMode";
 
 pub const METHOD_VIEW_SET_ORIENTATION: &str = "view.setOrientation";
@@ -454,12 +456,5 @@ pub struct ModelStateTableView {
     pub available_features: Option<Vec<crate::wire::ModelStateTableFeatureChoice>> => required("availableFeatures");
     pub available_parameters: Option<Vec<crate::wire::ModelStateTableParameterChoice>> => required("availableParameters");
     pub evaluations: Option<Vec<crate::wire::ModelStateTableEvaluation>> => required("evaluations");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct ModelStatesResult {
-    pub model_states: Option<Vec<crate::wire::ModelStateInfo>> => required("modelStates");
 }
 }

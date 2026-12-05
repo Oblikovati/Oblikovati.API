@@ -9,6 +9,7 @@ import (
 )
 
 var fixtureGroup17 = []fixtureType{
+	{"wire.SheetMetalStyleResult", reflect.TypeFor[wire.SheetMetalStyleResult]()},
 	{"wire.SheetResult", reflect.TypeFor[wire.SheetResult]()},
 	{"wire.ShowBalloonTipArgs", reflect.TypeFor[wire.ShowBalloonTipArgs]()},
 	{"wire.ShowBalloonTipResult", reflect.TypeFor[wire.ShowBalloonTipResult]()},
@@ -24,8 +25,12 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.Sketch3DEntityInfo", reflect.TypeFor[wire.Sketch3DEntityInfo]()},
 	{"wire.Sketch3DInfo", reflect.TypeFor[wire.Sketch3DInfo]()},
 	{"wire.SketchArgs", reflect.TypeFor[wire.SketchArgs]()},
+	{"wire.SketchAxisAlignment", reflect.TypeFor[wire.SketchAxisAlignment]()},
 	{"wire.SketchBlockDefinitionInfo", reflect.TypeFor[wire.SketchBlockDefinitionInfo]()},
 	{"wire.SketchBlockInfo", reflect.TypeFor[wire.SketchBlockInfo]()},
+	{"wire.SketchCoordinateFrameArgs", reflect.TypeFor[wire.SketchCoordinateFrameArgs]()},
+	{"wire.SketchCoordinateFrameEdit", reflect.TypeFor[wire.SketchCoordinateFrameEdit]()},
+	{"wire.SketchCoordinateFrameView", reflect.TypeFor[wire.SketchCoordinateFrameView]()},
 	{"wire.SketchCustomLineTypeResult", reflect.TypeFor[wire.SketchCustomLineTypeResult]()},
 	{"wire.SketchDependent", reflect.TypeFor[wire.SketchDependent]()},
 	{"wire.SketchDependentsResult", reflect.TypeFor[wire.SketchDependentsResult]()},
@@ -34,6 +39,7 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.SketchEntityFormatView", reflect.TypeFor[wire.SketchEntityFormatView]()},
 	{"wire.SketchEntityInfo", reflect.TypeFor[wire.SketchEntityInfo]()},
 	{"wire.SketchFormatModesView", reflect.TypeFor[wire.SketchFormatModesView]()},
+	{"wire.SketchFrameOrigin", reflect.TypeFor[wire.SketchFrameOrigin]()},
 	{"wire.SketchInferenceScopeArgs", reflect.TypeFor[wire.SketchInferenceScopeArgs]()},
 	{"wire.SketchInferenceScopeView", reflect.TypeFor[wire.SketchInferenceScopeView]()},
 	{"wire.SketchInfo", reflect.TypeFor[wire.SketchInfo]()},
@@ -83,10 +89,4 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.TitleBlockFieldsArgs", reflect.TypeFor[wire.TitleBlockFieldsArgs]()},
 	{"wire.TitleBlockFieldsResult", reflect.TypeFor[wire.TitleBlockFieldsResult]()},
 	{"wire.ToleranceInfo", reflect.TypeFor[wire.ToleranceInfo]()},
-	{"wire.TopologyRef", reflect.TypeFor[wire.TopologyRef]()},
-	{"wire.TransactionBeginArgs", reflect.TypeFor[wire.TransactionBeginArgs]()},
-	{"wire.TransactionEventPayload", reflect.TypeFor[wire.TransactionEventPayload]()},
-	{"wire.TransactionHistory", reflect.TypeFor[wire.TransactionHistory]()},
-	{"wire.TransactionHistoryArgs", reflect.TypeFor[wire.TransactionHistoryArgs]()},
-	{"wire.TransactionHistoryEntry", reflect.TypeFor[wire.TransactionHistoryEntry]()},
 }

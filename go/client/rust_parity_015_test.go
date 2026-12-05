@@ -129,6 +129,11 @@ func TestRustParityPartDesignViewsSetBodyVisibility(t *testing.T) {
 	checkGoGroup(t, c, "PartDesignViews", "SetBodyVisibility")
 }
 
+func TestRustParityPartDesignViewsSetCollectionVisibility(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsSetCollectionVisibility})
+	checkGoGroup(t, c, "PartDesignViews", "SetCollectionVisibility")
+}
+
 func TestRustParityPartDesignViewsSetOptions(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPartDesignViewsSetOptions})
 	checkGoGroup(t, c, "PartDesignViews", "SetOptions")
@@ -152,9 +157,4 @@ func TestRustParityPointCloudsAddCrop(t *testing.T) {
 func TestRustParityPointCloudsAttach(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPointCloudsAttach})
 	checkGoGroup(t, c, "PointClouds", "Attach")
-}
-
-func TestRustParityPointCloudsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsDelete})
-	checkGoGroup(t, c, "PointClouds", "Delete")
 }

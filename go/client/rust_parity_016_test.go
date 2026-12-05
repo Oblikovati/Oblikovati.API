@@ -9,6 +9,11 @@ import (
 	"testing"
 )
 
+func TestRustParityPointCloudsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsDelete})
+	checkGoGroup(t, c, "PointClouds", "Delete")
+}
+
 func TestRustParityPointCloudsDeleteCrop(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPointCloudsDeleteCrop})
 	checkGoGroup(t, c, "PointClouds", "DeleteCrop")
@@ -152,9 +157,4 @@ func TestRustParitySheetMetalBends(t *testing.T) {
 func TestRustParitySheetMetalGetStyle(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSheetMetalGetStyle})
 	checkGoGroup(t, c, "SheetMetal", "GetStyle")
-}
-
-func TestRustParitySheetMetalSetStyle(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSheetMetalSetStyle})
-	checkGoGroup(t, c, "SheetMetal", "SetStyle")
 }

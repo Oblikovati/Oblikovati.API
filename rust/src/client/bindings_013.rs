@@ -226,6 +226,18 @@ impl<T: super::Caller> PartDesignViews<'_, T> {
         )
     }
 
+    /// Call `MethodPartDesignViewsSetCollectionVisibility` with the canonical request and response types.
+    /// Example: `client.part_design_views().set_collection_visibility(&args)`.
+    pub fn set_collection_visibility(
+        &self,
+        args: &crate::wire::SetPartDesignViewCollectionVisibilityArgs,
+    ) -> Result<crate::wire::PartDesignViewResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_PART_DESIGN_VIEWS_SET_COLLECTION_VISIBILITY,
+            Some(args),
+        )
+    }
+
     /// Call `MethodPartDesignViewsSetOptions` with the canonical request and response types.
     /// Example: `client.part_design_views().set_options(&args)`.
     pub fn set_options(
@@ -440,17 +452,5 @@ impl<T: super::Caller> PointClouds<'_, T> {
     ) -> Result<crate::wire::PointCloudInfo, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_POINT_CLOUDS_SET_VISIBLE, Some(args))
-    }
-}
-
-impl<T: super::Caller> super::PointClouds<'_, T> {
-    /// Call `MethodPointCloudsToModelSpace` with the canonical request and response types.
-    /// Example: `client.point_clouds().to_model_space(&args)`.
-    pub fn to_model_space(
-        &self,
-        args: &crate::wire::PointCloudSpaceArgs,
-    ) -> Result<crate::wire::PointCloudSpaceResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_POINT_CLOUDS_TO_MODEL_SPACE, Some(args))
     }
 }

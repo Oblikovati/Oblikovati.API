@@ -4,9 +4,53 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSketch3DEntityInfo is one enumerated entity from [MethodSketch3DEntities]: its index,\nsession id, kind ([oblikovati.org/api/types.Sketch3DEntityKind]), construction\nflag, the defining points (each [x,y,z] in model database units, cm), and a radius for\ncircular kinds (0 otherwise). MoveableStatus answers whether interactive tools may\ndrag the entity ([oblikovati.org/api/types.GeometryMoveableStatus] wire spelling —\nM06-F11, Oblikovati/Oblikovati#626).\n```"]
+pub struct Sketch3DEntityInfo {
+    pub index: i64 => required("index");
+    pub id: u64 => required("id");
+    pub kind: String => required("kind");
+    pub construction: bool => omitted("construction", "crate::json::is_zero");
+    pub points: Option<Vec<Option<Vec<f64>>>> => omitted_finite("points", "crate::json::slice_is_empty");
+    pub radius: f64 => omitted_finite("radius", "crate::json::is_zero");
+#[doc = "```text\nReferenceKey is the entity's persistent reference key (Oblikovati/Oblikovati#153): a\ndocument-scoped UUID stable across save/load and edits, unlike the session ID. Store\nit to refer to this entity durably; rebind it with [MethodSketchResolveReference].\n```"]
+    pub reference_key: String => omitted("referenceKey", "crate::json::is_zero");
+    pub moveable_status: String => omitted("moveableStatus", "crate::json::is_zero");
+#[doc = "```text\nCoordinateSystem reports an equation curve's coordinate system (cylindrical/spherical),\nabsent for a Cartesian curve and every other kind, so a round-trip preserves it (#1846).\n```"]
+    pub coordinate_system: String => omitted("coordinateSystem", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketch3DInfo is one row of [MethodSketch3DList] and the result of [MethodSketch3DGet]:\na 3D sketch's identity, visibility, entity count, remaining DOF, edit state, health,\nand the display/solve overrides (dimensions-visible, color, defer).\n```"]
+pub struct Sketch3DInfo {
+    pub index: i64 => required("index");
+    pub name: String => required("name");
+    pub visible: bool => required("visible");
+    pub dimensions_visible: bool => required("dimensionsVisible");
+    pub entity_count: i64 => required("entityCount");
+    pub dof: i64 => required("dof");
+    pub editing: bool => required("editing");
+    pub healthy: bool => required("healthy");
+#[doc = "```text\nShared reports the \"share sketch\" flag. (A 3D sketch's consumed/ownedBy state\nawaits the 3D path→sketch dependency link; see the 2D [SketchInfo] for those notions.)\n```"]
+    pub shared: bool => omitted("shared", "crate::json::is_zero");
+    pub color: String => omitted("color", "crate::json::is_zero");
+    pub defer_updates: bool => omitted("deferUpdates", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSketchArgs is the request of the per-sketch methods that take only a target:\n[MethodSketchGet], [MethodSketchEdit], [MethodSketchExitEdit], [MethodSketchSolve],\n[MethodSketchDelete], [MethodSketchEntities], [MethodSketchConstraints],\n[MethodSketchDimensions]. SketchIndex is the sketch's index in the active part's\nsketch collection (as returned by [MethodSketchCreate] / [MethodSketchList]).\n```"]
 pub struct SketchArgs {
     pub sketch_index: i64 => required("sketchIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchAxisAlignment assigns the in-plane projection of a referenced axis to\neither sketch X or sketch Y. Axis uses the same reference keys as\n[SketchOrientation], or a persistent sketch-line reference key. Reverse\nchanges the chosen direction. A reference whose\nprojection cannot define an in-plane direction is rejected.\nExample: `wire.SketchAxisAlignment{Axis: \"origin/axis/x\", AxisIsX: true}`.\n```"]
+pub struct SketchAxisAlignment {
+    pub axis: String => required("axis");
+    pub axis_is_x: bool => required("axisIsX");
+    pub reverse: bool => required("reverse");
 }
 }
 
@@ -32,6 +76,35 @@ pub struct SketchBlockInfo {
     pub scale: f64 => finite("scale");
     pub entity_count: i64 => required("entityCount");
     pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchCoordinateFrameArgs addresses one planar sketch by zero-based index.\nExample: `wire.SketchCoordinateFrameArgs{SketchIndex: 0}`.\n```"]
+pub struct SketchCoordinateFrameArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchCoordinateFrameEdit changes one or both aspects of a finished planar\nsketch frame. Origin nil leaves the current origin unchanged. Alignment nil\nleaves the current axes unchanged. At least one aspect must be supplied.\nGeometry retains its sketch-local coordinates, so changing the frame moves\nor rotates the sketch in world space. Preview never changes the document;\ncommit applies the edit to the current model as one undoable document edit.\nExpectedGeneration, when supplied, must match the current document\ngeneration or the host rejects the edit before mutation; clients can pass\nthe generation returned by preview. Invalid sketch, reference, or frame inputs are\nrejected atomically. Dependent feature failures follow the host's normal\nfeature-health and quarantine rules.\nExample: `wire.SketchCoordinateFrameEdit{SketchIndex: 0, Origin: &wire.SketchFrameOrigin{Position: []float64{1, 2, 0}}}`.\n```"]
+pub struct SketchCoordinateFrameEdit {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub expected_generation: Option<std::boxed::Box<u64>> => omitted("expectedGeneration", "Option::is_none");
+    pub origin: Option<std::boxed::Box<crate::wire::SketchFrameOrigin>> => omitted("origin", "Option::is_none");
+    pub alignment: Option<std::boxed::Box<crate::wire::SketchAxisAlignment>> => omitted("alignment", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchCoordinateFrameView is the evaluated right-handed world-space frame.\nGeneration is the sampled document generation for read or preview, and the\nadopted document generation for commit. Origin is in cm; XAxis, YAxis, and Normal are unit directions. Each contains\nexactly three finite values. It is returned by read, preview, and commit.\nExample: `wire.SketchCoordinateFrameView{SketchIndex: 0, Origin: []float64{0, 0, 0}, XAxis: []float64{1, 0, 0}, YAxis: []float64{0, 1, 0}, Normal: []float64{0, 0, 1}}`.\n```"]
+pub struct SketchCoordinateFrameView {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub generation: u64 => required("generation");
+    pub origin: Option<Vec<f64>> => finite("origin");
+    pub x_axis: Option<Vec<f64>> => finite("xAxis");
+    pub y_axis: Option<Vec<f64>> => finite("yAxis");
+    pub normal: Option<Vec<f64>> => finite("normal");
 }
 }
 
@@ -110,6 +183,16 @@ generated_dto! {
 #[doc = "```text\nSketchFormatModesView is the Format panel's armed creation state. It is the result of\n[MethodSketchGetFormatModes] and the request of [MethodSketchSetFormatModes]; a set replaces\nevery field, so read-modify-write to change one.\n```"]
 pub struct SketchFormatModesView {
     pub modes: crate::types::SketchFormatModes => required("modes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchFrameOrigin chooses one origin source. Exactly one field is supplied:\nPosition is a fixed world point in cm; DatumRef is a work-point reference;\nTopologyKey is the hexadecimal persistent key of a model vertex or circular\nedge (the latter means its center); SketchEntityKey is the persistent key of\na sketch point. References are re-resolved on recompute. Dependency cycles,\nunsupported entity kinds, and unresolved references are rejected.\nExample: `wire.SketchFrameOrigin{Position: []float64{1, 2, 0}}`.\n```"]
+pub struct SketchFrameOrigin {
+    pub position: Option<Vec<f64>> => omitted_finite("position", "crate::json::slice_is_empty");
+    pub datum_ref: String => omitted("datumRef", "crate::json::is_zero");
+    pub topology_key: String => omitted("topologyKey", "crate::json::is_zero");
+    pub sketch_entity_key: String => omitted("sketchEntityKey", "crate::json::is_zero");
 }
 }
 
@@ -373,92 +456,5 @@ pub struct SubstituteComponentsArgs {
     pub document: u64 => required("document");
     pub name: String => required("name");
     pub transform: crate::types::Matrix => raw(rename = "transform");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSuppressOccurrenceArgs is the request of [MethodAssemblySuppress]: exclude\n(Suppressed=true) or restore the occurrence with id ID from/to the model.\n```"]
-pub struct SuppressOccurrenceArgs {
-    pub id: u64 => required("id");
-    pub suppressed: bool => required("suppressed");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSymmetryGetArgs is the request of [MethodSymmetryGet] (Document 0 ⇒ active).\n```"]
-pub struct SymmetryGetArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSymmetryRealizeArgs is the request of [MethodSymmetryRealize]: commit an\nundoable Mirror (and optional Stitch) feature bound to WorkPlaneRef (defaults\nto the active symmetry state when omitted). StitchTolerance accepts a\nScalarParameter expression (e.g. \"0.01 mm\").\n```"]
-pub struct SymmetryRealizeArgs {
-    pub work_plane_ref: String => omitted("workPlaneRef", "crate::json::is_zero");
-    pub target_body_keys: Option<Vec<String>> => omitted("targetBodyKeys", "crate::json::slice_is_empty");
-    pub collection_id: String => omitted("collectionId", "crate::json::is_zero");
-    pub stitch: bool => omitted("stitch", "crate::json::is_zero");
-    pub stitch_tolerance: String => omitted("stitchTolerance", "crate::json::is_zero");
-    pub name: String => omitted("name", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSymmetryRealizeResult is the response of [MethodSymmetryRealize]: the created\nassociative Mirror feature, optional Stitch feature, and resulting body keys.\n```"]
-pub struct SymmetryRealizeResult {
-    pub mirror_feature: crate::wire::FeatureDetail => required("mirrorFeature");
-    pub stitch_feature: Option<std::boxed::Box<crate::wire::FeatureDetail>> => omitted("stitchFeature", "Option::is_none");
-    pub outputs: crate::wire::FeatureOutputs => required("outputs");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSymmetrySetArgs is the request of [MethodSymmetrySet]. WorkPlaneRef names a\nPart work plane (\"origin/plane/xz\", \"plane/N\"); CenterlineContinuity is\n\"none\", \"g1\", or \"g2\".\n```"]
-pub struct SymmetrySetArgs {
-    pub enabled: bool => required("enabled");
-    pub work_plane_ref: String => omitted("workPlaneRef", "crate::json::is_zero");
-    pub target_body_keys: Option<Vec<String>> => omitted("targetBodyKeys", "crate::json::slice_is_empty");
-    pub collection_id: String => omitted("collectionId", "crate::json::is_zero");
-    pub centerline_continuity: String => omitted("centerlineContinuity", "crate::json::is_zero");
-    pub show_zebra: bool => omitted("showZebra", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSymmetryState is the response of [MethodSymmetrySet] and [MethodSymmetryGet].\n```"]
-pub struct SymmetryState {
-    pub enabled: bool => required("enabled");
-    pub work_plane_ref: String => omitted("workPlaneRef", "crate::json::is_zero");
-    pub target_body_keys: Option<Vec<String>> => omitted("targetBodyKeys", "crate::json::slice_is_empty");
-    pub collection_id: String => omitted("collectionId", "crate::json::is_zero");
-    pub centerline_continuity: String => omitted("centerlineContinuity", "crate::json::is_zero");
-    pub show_zebra: bool => omitted("showZebra", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nTableRow is one row of a PanelTable. Key is the stable identifier the host echoes in a\nPanelValueChangedEvent when the row is clicked (kept distinct from the display Cells so the\nselection survives re-sends and filtering); Cells are the per-column display strings, in the\ncolumn order declared by the control's TableColumns.\n```"]
-pub struct TableRow {
-    pub key: String => required("key");
-    pub cells: Option<Vec<String>> => required("cells");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nTaskPanelAppliedEvent is the push event (type [EventTaskPanelApplied]) fired when the user\nclicks the \"+\" (ApplyNewLabel) button to commit the current entity and start the next one\nwithout closing the floating task panel.\n```"]
-pub struct TaskPanelAppliedEvent {
-#[doc = "```text\nalways EventTaskPanelApplied\n```"]
-    pub type_: String => required("type");
-    pub id: String => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nTaskPanelClosedEvent is the push event (type [EventTaskPanelClosed]) delivering the user's\naccept/cancel. Accepted is true for OK, false for Cancel/close. Control values are NOT echoed —\nthey already arrived incrementally via the value/references events while the panel was open.\n```"]
-pub struct TaskPanelClosedEvent {
-#[doc = "```text\nalways EventTaskPanelClosed\n```"]
-    pub type_: String => required("type");
-    pub id: String => required("id");
-    pub accepted: bool => required("accepted");
 }
 }

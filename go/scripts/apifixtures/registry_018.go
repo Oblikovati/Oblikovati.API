@@ -9,6 +9,12 @@ import (
 )
 
 var fixtureGroup18 = []fixtureType{
+	{"wire.TopologyRef", reflect.TypeFor[wire.TopologyRef]()},
+	{"wire.TransactionBeginArgs", reflect.TypeFor[wire.TransactionBeginArgs]()},
+	{"wire.TransactionEventPayload", reflect.TypeFor[wire.TransactionEventPayload]()},
+	{"wire.TransactionHistory", reflect.TypeFor[wire.TransactionHistory]()},
+	{"wire.TransactionHistoryArgs", reflect.TypeFor[wire.TransactionHistoryArgs]()},
+	{"wire.TransactionHistoryEntry", reflect.TypeFor[wire.TransactionHistoryEntry]()},
 	{"wire.TransactionJumpToArgs", reflect.TypeFor[wire.TransactionJumpToArgs]()},
 	{"wire.Transform3DArgs", reflect.TypeFor[wire.Transform3DArgs]()},
 	{"wire.Transform3DResult", reflect.TypeFor[wire.Transform3DResult]()},
@@ -42,12 +48,6 @@ var fixtureGroup18 = []fixtureType{
 	{"wire.ViewCurvesResult", reflect.TypeFor[wire.ViewCurvesResult]()},
 	{"wire.ViewFrameInfo", reflect.TypeFor[wire.ViewFrameInfo]()},
 	{"wire.ViewInfo", reflect.TypeFor[wire.ViewInfo]()},
-	{"wire.ViewRepInfo", reflect.TypeFor[wire.ViewRepInfo]()},
-	{"wire.ViewRepResult", reflect.TypeFor[wire.ViewRepResult]()},
-	{"wire.ViewRepsActivateArgs", reflect.TypeFor[wire.ViewRepsActivateArgs]()},
-	{"wire.ViewRepsCreateArgs", reflect.TypeFor[wire.ViewRepsCreateArgs]()},
-	{"wire.ViewRepsListResult", reflect.TypeFor[wire.ViewRepsListResult]()},
-	{"wire.ViewRepsSetVisibilityArgs", reflect.TypeFor[wire.ViewRepsSetVisibilityArgs]()},
 	{"wire.ViewResult", reflect.TypeFor[wire.ViewResult]()},
 	{"wire.ViewTabInfo", reflect.TypeFor[wire.ViewTabInfo]()},
 	{"wire.ViewportLegendSpec", reflect.TypeFor[wire.ViewportLegendSpec]()},

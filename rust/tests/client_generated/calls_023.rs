@@ -244,6 +244,24 @@ fn part_design_views_set_body_visibility() {
 }
 
 #[test]
+fn part_design_views_set_collection_visibility() {
+    let args: oblikovati_api::wire::SetPartDesignViewCollectionVisibilityArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_PART_DESIGN_VIEWS_SET_COLLECTION_VISIBILITY,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client
+            .part_design_views()
+            .set_collection_visibility(&args)
+            .unwrap_err()
+            .0,
+        "recorded"
+    );
+}
+
+#[test]
 fn part_design_views_set_options() {
     let args: oblikovati_api::wire::SetPartDesignViewOptionsArgs = Default::default();
     let fake = super::super::RecordingCaller::new(
@@ -278,20 +296,6 @@ fn pattern_rectangular() {
     let client = oblikovati_api::client::Client::new(fake);
     assert_eq!(
         client.pattern().rectangular(&args).unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn point_clouds_add_crop() {
-    let args: oblikovati_api::wire::AddPointCloudCropArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_POINT_CLOUDS_ADD_CROP,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.point_clouds().add_crop(&args).unwrap_err().0,
         "recorded"
     );
 }

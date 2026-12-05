@@ -81,6 +81,9 @@ pub const METHOD_PART_DESIGN_VIEWS_RENAME: &str = "partDesignViews.rename";
 
 pub const METHOD_PART_DESIGN_VIEWS_SET_BODY_VISIBILITY: &str = "partDesignViews.setBodyVisibility";
 
+pub const METHOD_PART_DESIGN_VIEWS_SET_COLLECTION_VISIBILITY: &str =
+    "partDesignViews.setCollectionVisibility";
+
 pub const METHOD_PART_DESIGN_VIEWS_SET_OPTIONS: &str = "partDesignViews.setOptions";
 
 pub const METHOD_POINT_CLOUDS_ADD_CROP: &str = "pointClouds.addCrop";
@@ -267,6 +270,8 @@ pub const METHOD_SKETCH_EXPLODE_BLOCK_INSTANCE: &str = "sketch.explodeBlockInsta
 
 pub const METHOD_SKETCH_GET: &str = "sketch.get";
 
+pub const METHOD_SKETCH_GET_COORDINATE_FRAME: &str = "sketch.getCoordinateFrame";
+
 pub const METHOD_SKETCH_GET_CUSTOM_LINE_TYPE: &str = "sketch.getCustomLineType";
 
 pub const METHOD_SKETCH_GET_ENTITY_FORMAT: &str = "sketch.getEntityFormat";
@@ -288,6 +293,8 @@ pub const METHOD_SKETCH_MOVE_DIMENSION: &str = "sketch.moveDimension";
 pub const METHOD_SKETCH_OFFSET: &str = "sketch.offset";
 
 pub const METHOD_SKETCH_PLAN_MOVE: &str = "sketch.planMove";
+
+pub const METHOD_SKETCH_PREVIEW_COORDINATE_FRAME: &str = "sketch.previewCoordinateFrame";
 
 pub const METHOD_SKETCH_PROFILES: &str = "sketch.profiles";
 
@@ -314,6 +321,8 @@ pub const METHOD_SKETCH_SET_BLOCK_INSTANCE_COLOR: &str = "sketch.blockInstances.
 
 pub const METHOD_SKETCH_SET_CONSTRAINT_GLYPH_VISIBILITY: &str =
     "sketch.setConstraintGlyphVisibility";
+
+pub const METHOD_SKETCH_SET_COORDINATE_FRAME: &str = "sketch.setCoordinateFrame";
 
 pub const METHOD_SKETCH_SET_CUSTOM_LINE_TYPE: &str = "sketch.setCustomLineType";
 
@@ -453,13 +462,3 @@ pub const METHOD_VIEW_GET_DISPLAY_MODE: &str = "view.getDisplayMode";
 pub const METHOD_VIEW_GET_SHADOWS: &str = "view.getShadows";
 
 pub const METHOD_VIEW_LIST_DISPLAY_MODES: &str = "view.listDisplayModes";
-
-pub const METHOD_VIEW_REPS_ACTIVATE: &str = "viewReps.activate";
-
-pub const METHOD_VIEW_REPS_CREATE: &str = "viewReps.create";
-
-pub const METHOD_VIEW_REPS_LIST: &str = "viewReps.list";
-
-pub const METHOD_VIEW_REPS_SET_VISIBILITY: &str = "viewReps.setVisibility";
-
-pub const METHOD_VIEW_SET_CAMERA: &str = "view.setCamera";

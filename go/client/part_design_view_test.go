@@ -49,8 +49,19 @@ func partViewContentCalls() []partViewCall {
 			_, e := p.SetBodyVisibility(wire.SetPartDesignViewBodyVisibilityArgs{ID: 2, BodyKeys: []string{"aabb"}})
 			return e
 		}},
+		{"collectionVisibility", wire.MethodPartDesignViewsSetCollectionVisibility, `{"id":2,"collectionIds":["c1"],"visible":false}`, `{"view":{"id":2,"hiddenCollectionIds":["c1"]}}`, func(p PartDesignViews) error {
+			res, e := p.SetCollectionVisibility(wire.SetPartDesignViewCollectionVisibilityArgs{ID: 2, CollectionIDs: []string{"c1"}})
+			if e == nil && (len(res.View.HiddenCollectionIDs) != 1 || res.View.HiddenCollectionIDs[0] != "c1") {
+				return &unexpectedCollectionIDsError{got: res.View.HiddenCollectionIDs}
+			}
+			return e
+		}},
 	}
 }
+
+type unexpectedCollectionIDsError struct{ got []string }
+
+func (e *unexpectedCollectionIDsError) Error() string { return "unexpected hiddenCollectionIds" }
 
 func TestPartDesignViewMethodsUseTypedWireRequests(t *testing.T) {
 	cases := append(partViewIdentityCalls(), partViewContentCalls()...)

@@ -4,6 +4,13 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nResetBindingArgs is the request of [MethodKeymapReset]: restore one action's shortcut\nand alias to their defaults.\n```"]
+pub struct ResetBindingArgs {
+    pub action_id: String => required("actionId");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nResolveSketchReferenceArgs is the request of [MethodSketchResolveReference]: a previously\nobtained persistent key (a sketch's key or a sketch-entity's key).\n```"]
 pub struct ResolveSketchReferenceArgs {
     pub reference_key: String => required("referenceKey");
@@ -451,15 +458,5 @@ generated_dto! {
 #[doc = "```text\nSetColorSchemeArgs is the request of [MethodColorSchemesSetActive]: activate the scheme by\nname (schemes are identified by name).\n```"]
 pub struct SetColorSchemeArgs {
     pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetCommandStateArgs is the request of [MethodCommandsSetState]: an add-in updating one of\nits own commands' live ribbon state. Active toggles the button's pressed/highlighted look\n(rendered in the accent color), so a stateful control like a presenter or follow toggle\nreads on/off at a glance. DisplayName, when non-empty, relabels the button (e.g.\n\"Presenter\" → \"Presenting\") — leave it empty to keep the current label. Enabled, when\nnon-nil, greys the button out (false) or restores it (true) — e.g. a collaboration add-in\ndisabling its presenter/follow controls until the user joins a session; nil leaves the\nenabled state unchanged.\n```"]
-pub struct SetCommandStateArgs {
-    pub id: String => required("id");
-    pub active: bool => required("active");
-    pub enabled: Option<std::boxed::Box<bool>> => omitted("enabled", "Option::is_none");
-    pub display_name: String => omitted("displayName", "crate::json::is_zero");
 }
 }

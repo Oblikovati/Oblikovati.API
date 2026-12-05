@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchInferenceOptions(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchGetInferenceOptions})
+	checkGoGroup(t, c, "Sketch", "InferenceOptions")
+}
+
+func TestRustParitySketchInferenceScope(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchGetInferenceScope})
+	checkGoGroup(t, c, "Sketch", "InferenceScope")
+}
+
 func TestRustParitySketchList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchList})
 	checkGoGroup(t, c, "Sketch", "List")
@@ -27,6 +37,11 @@ func TestRustParitySketchOffsetChain(t *testing.T) {
 func TestRustParitySketchPlanMove(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchPlanMove})
 	checkGoGroup(t, c, "Sketch", "PlanMove")
+}
+
+func TestRustParitySketchPreviewCoordinateFrame(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchPreviewCoordinateFrame})
+	checkGoGroup(t, c, "Sketch", "PreviewCoordinateFrame")
 }
 
 func TestRustParitySketchProfiles(t *testing.T) {
@@ -77,6 +92,11 @@ func TestRustParitySketchSetBlockDefinitionColor(t *testing.T) {
 func TestRustParitySketchSetBlockInstanceColor(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchSetBlockInstanceColor})
 	checkGoGroup(t, c, "Sketch", "SetBlockInstanceColor")
+}
+
+func TestRustParitySketchSetCoordinateFrame(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetCoordinateFrame})
+	checkGoGroup(t, c, "Sketch", "SetCoordinateFrame")
 }
 
 func TestRustParitySketchSetCustomLineType(t *testing.T) {
@@ -137,24 +157,4 @@ func TestRustParityStatusText(t *testing.T) {
 func TestRustParityStylesDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodStylesDelete})
 	checkGoGroup(t, c, "Styles", "Delete")
-}
-
-func TestRustParityStylesGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodStylesGet})
-	checkGoGroup(t, c, "Styles", "Get")
-}
-
-func TestRustParityStylesImportLibrary(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodStylesImportLibrary})
-	checkGoGroup(t, c, "Styles", "ImportLibrary")
-}
-
-func TestRustParityStylesLibraries(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodStylesListLibraries})
-	checkGoGroup(t, c, "Styles", "Libraries")
-}
-
-func TestRustParityStylesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodStylesList})
-	checkGoGroup(t, c, "Styles", "List")
 }

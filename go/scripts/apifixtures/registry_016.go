@@ -49,6 +49,7 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.SetOccurrenceStateArgs", reflect.TypeFor[wire.SetOccurrenceStateArgs]()},
 	{"wire.SetOrientationArgs", reflect.TypeFor[wire.SetOrientationArgs]()},
 	{"wire.SetPartDesignViewBodyVisibilityArgs", reflect.TypeFor[wire.SetPartDesignViewBodyVisibilityArgs]()},
+	{"wire.SetPartDesignViewCollectionVisibilityArgs", reflect.TypeFor[wire.SetPartDesignViewCollectionVisibilityArgs]()},
 	{"wire.SetPartDesignViewOptionsArgs", reflect.TypeFor[wire.SetPartDesignViewOptionsArgs]()},
 	{"wire.SetPatternElementSuppressedArgs", reflect.TypeFor[wire.SetPatternElementSuppressedArgs]()},
 	{"wire.SetPatternSuppressedArgs", reflect.TypeFor[wire.SetPatternSuppressedArgs]()},
@@ -88,5 +89,4 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.ShadowSettings", reflect.TypeFor[wire.ShadowSettings]()},
 	{"wire.SheetInfo", reflect.TypeFor[wire.SheetInfo]()},
 	{"wire.SheetMetalStyleInfo", reflect.TypeFor[wire.SheetMetalStyleInfo]()},
-	{"wire.SheetMetalStyleResult", reflect.TypeFor[wire.SheetMetalStyleResult]()},
 }

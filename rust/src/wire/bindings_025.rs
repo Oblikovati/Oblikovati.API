@@ -4,6 +4,93 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSuppressOccurrenceArgs is the request of [MethodAssemblySuppress]: exclude\n(Suppressed=true) or restore the occurrence with id ID from/to the model.\n```"]
+pub struct SuppressOccurrenceArgs {
+    pub id: u64 => required("id");
+    pub suppressed: bool => required("suppressed");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSymmetryGetArgs is the request of [MethodSymmetryGet] (Document 0 ⇒ active).\n```"]
+pub struct SymmetryGetArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSymmetryRealizeArgs is the request of [MethodSymmetryRealize]: commit an\nundoable Mirror (and optional Stitch) feature bound to WorkPlaneRef (defaults\nto the active symmetry state when omitted). StitchTolerance accepts a\nScalarParameter expression (e.g. \"0.01 mm\").\n```"]
+pub struct SymmetryRealizeArgs {
+    pub work_plane_ref: String => omitted("workPlaneRef", "crate::json::is_zero");
+    pub target_body_keys: Option<Vec<String>> => omitted("targetBodyKeys", "crate::json::slice_is_empty");
+    pub collection_id: String => omitted("collectionId", "crate::json::is_zero");
+    pub stitch: bool => omitted("stitch", "crate::json::is_zero");
+    pub stitch_tolerance: String => omitted("stitchTolerance", "crate::json::is_zero");
+    pub name: String => omitted("name", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSymmetryRealizeResult is the response of [MethodSymmetryRealize]: the created\nassociative Mirror feature, optional Stitch feature, and resulting body keys.\n```"]
+pub struct SymmetryRealizeResult {
+    pub mirror_feature: crate::wire::FeatureDetail => required("mirrorFeature");
+    pub stitch_feature: Option<std::boxed::Box<crate::wire::FeatureDetail>> => omitted("stitchFeature", "Option::is_none");
+    pub outputs: crate::wire::FeatureOutputs => required("outputs");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSymmetrySetArgs is the request of [MethodSymmetrySet]. WorkPlaneRef names a\nPart work plane (\"origin/plane/xz\", \"plane/N\"); CenterlineContinuity is\n\"none\", \"g1\", or \"g2\".\n```"]
+pub struct SymmetrySetArgs {
+    pub enabled: bool => required("enabled");
+    pub work_plane_ref: String => omitted("workPlaneRef", "crate::json::is_zero");
+    pub target_body_keys: Option<Vec<String>> => omitted("targetBodyKeys", "crate::json::slice_is_empty");
+    pub collection_id: String => omitted("collectionId", "crate::json::is_zero");
+    pub centerline_continuity: String => omitted("centerlineContinuity", "crate::json::is_zero");
+    pub show_zebra: bool => omitted("showZebra", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSymmetryState is the response of [MethodSymmetrySet] and [MethodSymmetryGet].\n```"]
+pub struct SymmetryState {
+    pub enabled: bool => required("enabled");
+    pub work_plane_ref: String => omitted("workPlaneRef", "crate::json::is_zero");
+    pub target_body_keys: Option<Vec<String>> => omitted("targetBodyKeys", "crate::json::slice_is_empty");
+    pub collection_id: String => omitted("collectionId", "crate::json::is_zero");
+    pub centerline_continuity: String => omitted("centerlineContinuity", "crate::json::is_zero");
+    pub show_zebra: bool => omitted("showZebra", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTableRow is one row of a PanelTable. Key is the stable identifier the host echoes in a\nPanelValueChangedEvent when the row is clicked (kept distinct from the display Cells so the\nselection survives re-sends and filtering); Cells are the per-column display strings, in the\ncolumn order declared by the control's TableColumns.\n```"]
+pub struct TableRow {
+    pub key: String => required("key");
+    pub cells: Option<Vec<String>> => required("cells");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTaskPanelAppliedEvent is the push event (type [EventTaskPanelApplied]) fired when the user\nclicks the \"+\" (ApplyNewLabel) button to commit the current entity and start the next one\nwithout closing the floating task panel.\n```"]
+pub struct TaskPanelAppliedEvent {
+#[doc = "```text\nalways EventTaskPanelApplied\n```"]
+    pub type_: String => required("type");
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTaskPanelClosedEvent is the push event (type [EventTaskPanelClosed]) delivering the user's\naccept/cancel. Accepted is true for OK, false for Cancel/close. Control values are NOT echoed —\nthey already arrived incrementally via the value/references events while the panel was open.\n```"]
+pub struct TaskPanelClosedEvent {
+#[doc = "```text\nalways EventTaskPanelClosed\n```"]
+    pub type_: String => required("type");
+    pub id: String => required("id");
+    pub accepted: bool => required("accepted");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nTaskPanelSpec is a modal task panel that takes over the host task area (FreeCAD Task-dialog\nsemantics): declarative PanelControlSpec content with OK/Cancel. Showing is asynchronous — like\nfile dialogs it must never block the session goroutine — so the user's accept/cancel arrives as a\n[TaskPanelClosedEvent]. While open, edits to its controls push the same PanelValueChangedEvent /\nPanelReferencesChangedEvent keyed on this panel's ID. Unlike WebDialogSpec it is built from the\nshared control vocabulary, so a referenceList composes inside it.\n```"]
 pub struct TaskPanelSpec {
     pub id: String => required("id");
@@ -367,97 +454,5 @@ generated_dto! {
 #[doc = "```text\nUpdateDocumentArgs is the request of [MethodDocumentsUpdate] and [MethodDocumentsRebuild].\nAcceptErrorsAndContinue mirrors Update2/Rebuild2: when true the call succeeds and reports any\nsick features in [UpdateDocumentResult.Errors]; when false (the default) a sick feature makes\nthe call fail instead.\n```"]
 pub struct UpdateDocumentArgs {
     pub accept_errors_and_continue: bool => omitted("acceptErrorsAndContinue", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateDocumentResult is the response of [MethodDocumentsUpdate] and [MethodDocumentsRebuild]:\nwhether the document still requires an update (false after a successful recompute) and the\nfeatures that ended up sick (only populated when AcceptErrorsAndContinue was set).\n```"]
-pub struct UpdateDocumentResult {
-    pub requires_update: bool => required("requiresUpdate");
-    pub errors: Option<Vec<crate::wire::FeatureError>> => omitted("errors", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateInteractionGraphicsArgs is the request of [MethodInteractionGraphicsUpdate]: it\nreplaces the transient nodes of one interaction lane (overlay or preview) — the\nrubber-band/manipulator update path that runs on mouse move. Lane is a\ntypes.GraphicsLane (\"overlay\" or \"preview\").\n```"]
-pub struct UpdateInteractionGraphicsArgs {
-    pub lane: String => required("lane");
-    pub nodes: Option<Vec<crate::wire::GraphicsNode>> => required("nodes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateMiniToolbarArgs is the request of [MethodMiniToolbarUpdate]: merge the\ngiven controls' values into the toolbar by control id (cheaper than a full\nre-set while a command streams state).\n```"]
-pub struct UpdateMiniToolbarArgs {
-    pub id: String => required("id");
-    pub controls: Option<Vec<crate::wire::MiniToolbarControlSpec>> => required("controls");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateModalDialogArgs is the request of [MethodDialogsUpdateModal]: refresh an open modal's\npages, validation errors, or button enablement in place.\n```"]
-pub struct UpdateModalDialogArgs {
-    pub dialog: crate::wire::ModalDialogSpec => required("dialog");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateProgressArgs is the request of [MethodProgressUpdate]: advance a bar to Step\n(of its Steps), optionally replacing its message.\n```"]
-pub struct UpdateProgressArgs {
-    pub id: i64 => required("id");
-    pub step: i64 => required("step");
-    pub message: String => omitted("message", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateProgressResult is the response of [MethodProgressUpdate]. Cancelled reports\nthe user pressed the bar's cancel control — the polling complement of the\n[ProgressCancelledEvent] push, so a step loop can stop without event plumbing.\n```"]
-pub struct UpdateProgressResult {
-    pub ok: bool => required("ok");
-    pub cancelled: bool => omitted("cancelled", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateTaskPanelArgs is the request of [MethodTaskPanelUpdate]: refresh an open task panel's\ncontrols, validation messages, or OKDisabled state in place without losing focus.\n```"]
-pub struct UpdateTaskPanelArgs {
-    pub panel: crate::wire::TaskPanelSpec => required("panel");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nValidateBodyArgs is the request of [MethodBodyValidate]. CheckLevel 1 runs\nthe topology checks (manifold/orientation/closure); 2 adds the face\nself-intersection scan. 0 means 1.\n```"]
-pub struct ValidateBodyArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub check_level: i64 => omitted("checkLevel", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nValidateBodyResult is the response of [MethodBodyValidate].\n```"]
-pub struct ValidateBodyResult {
-    pub valid: bool => required("valid");
-    pub problems: Option<Vec<crate::wire::ProblemEntityInfo>> => omitted("problems", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nValueResult is a single numeric value in database units (response of\n[MethodUnitsGetValueFromExpression]).\n```"]
-pub struct ValueResult {
-    pub value: f64 => finite("value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nViewCurvesArgs is the request of [MethodDrawingViewsCurves]: the view whose drawing curves\nto return.\n```"]
-pub struct ViewCurvesArgs {
-    pub view: String => required("view");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nViewCurvesResult is the response of [MethodDrawingViewsCurves]: the view's drawing curves.\n```"]
-pub struct ViewCurvesResult {
-    pub segments: Option<Vec<crate::wire::DrawingCurveSegment>> => required("segments");
 }
 }

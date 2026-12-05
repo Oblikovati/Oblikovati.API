@@ -3,6 +3,18 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+impl<T: super::Caller> super::PointClouds<'_, T> {
+    /// Call `MethodPointCloudsToModelSpace` with the canonical request and response types.
+    /// Example: `client.point_clouds().to_model_space(&args)`.
+    pub fn to_model_space(
+        &self,
+        args: &crate::wire::PointCloudSpaceArgs,
+    ) -> Result<crate::wire::PointCloudSpaceResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_POINT_CLOUDS_TO_MODEL_SPACE, Some(args))
+    }
+}
+
 /// Typed `PositionalReps` calls over the shared API transport.
 pub struct PositionalReps<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {
@@ -356,6 +368,16 @@ impl<T: super::Caller> Sketch<'_, T> {
             .invoke(crate::wire::METHOD_SKETCH_CONSTRAINTS, Some(args))
     }
 
+    /// Call `MethodSketchGetCoordinateFrame` with the canonical request and response types.
+    /// Example: `client.sketch().coordinate_frame(&args)`.
+    pub fn coordinate_frame(
+        &self,
+        args: &crate::wire::SketchCoordinateFrameArgs,
+    ) -> Result<crate::wire::SketchCoordinateFrameView, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_SKETCH_GET_COORDINATE_FRAME, Some(args))
+    }
+
     /// Call `MethodSketchCopyTo` with the canonical request and response types.
     /// Example: `client.sketch().copy_to(&args)`.
     pub fn copy_to(
@@ -373,17 +395,5 @@ impl<T: super::Caller> Sketch<'_, T> {
         args: &crate::wire::CreateSketchArgs,
     ) -> Result<crate::wire::CreateSketchResult, crate::Error> {
         self.0.invoke(crate::wire::METHOD_SKETCH_CREATE, Some(args))
-    }
-
-    /// Call `MethodSketchBlockDefinitionCreate` with the canonical request and response types.
-    /// Example: `client.sketch().create_block_definition(&args)`.
-    pub fn create_block_definition(
-        &self,
-        args: &crate::wire::CreateBlockDefinitionArgs,
-    ) -> Result<crate::wire::SketchBlockDefinitionInfo, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_SKETCH_BLOCK_DEFINITION_CREATE,
-            Some(args),
-        )
     }
 }

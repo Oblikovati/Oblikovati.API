@@ -4,6 +4,18 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 impl<T: super::Caller> super::Sketch<'_, T> {
+    /// Call `MethodSketchBlockDefinitionCreate` with the canonical request and response types.
+    /// Example: `client.sketch().create_block_definition(&args)`.
+    pub fn create_block_definition(
+        &self,
+        args: &crate::wire::CreateBlockDefinitionArgs,
+    ) -> Result<crate::wire::SketchBlockDefinitionInfo, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_SKETCH_BLOCK_DEFINITION_CREATE,
+            Some(args),
+        )
+    }
+
     /// Call `MethodSketchDelete` with the canonical request and response types.
     /// Example: `client.sketch().delete(&args)`.
     pub fn delete(
@@ -150,7 +162,9 @@ impl<T: super::Caller> super::Sketch<'_, T> {
             None::<&()>,
         )
     }
+}
 
+impl<T: super::Caller> super::Sketch<'_, T> {
     /// Call `MethodSketchGetInferenceScope` with the canonical request and response types.
     /// Example: `client.sketch().inference_scope(&args)`.
     pub fn inference_scope(
@@ -160,9 +174,7 @@ impl<T: super::Caller> super::Sketch<'_, T> {
         self.0
             .invoke(crate::wire::METHOD_SKETCH_GET_INFERENCE_SCOPE, Some(args))
     }
-}
 
-impl<T: super::Caller> super::Sketch<'_, T> {
     /// Call `MethodSketchList` with the canonical request and response types.
     /// Example: `client.sketch().list()`.
     pub fn list(&self) -> Result<crate::wire::ListSketchesResult, crate::Error> {
@@ -195,6 +207,18 @@ impl<T: super::Caller> super::Sketch<'_, T> {
     ) -> Result<crate::wire::PlanSketchMoveResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_SKETCH_PLAN_MOVE, Some(args))
+    }
+
+    /// Call `MethodSketchPreviewCoordinateFrame` with the canonical request and response types.
+    /// Example: `client.sketch().preview_coordinate_frame(&args)`.
+    pub fn preview_coordinate_frame(
+        &self,
+        args: &crate::wire::SketchCoordinateFrameEdit,
+    ) -> Result<crate::wire::SketchCoordinateFrameView, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_SKETCH_PREVIEW_COORDINATE_FRAME,
+            Some(args),
+        )
     }
 
     /// Call `MethodSketchProfiles` with the canonical request and response types.
@@ -300,6 +324,18 @@ impl<T: super::Caller> super::Sketch<'_, T> {
             Some(args),
         )
     }
+}
+
+impl<T: super::Caller> super::Sketch<'_, T> {
+    /// Call `MethodSketchSetCoordinateFrame` with the canonical request and response types.
+    /// Example: `client.sketch().set_coordinate_frame(&args)`.
+    pub fn set_coordinate_frame(
+        &self,
+        args: &crate::wire::SketchCoordinateFrameEdit,
+    ) -> Result<crate::wire::SketchCoordinateFrameView, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_SKETCH_SET_COORDINATE_FRAME, Some(args))
+    }
 
     /// Call `MethodSketchSetCustomLineType` with the canonical request and response types.
     /// Example: `client.sketch().set_custom_line_type(&args)`.
@@ -320,9 +356,7 @@ impl<T: super::Caller> super::Sketch<'_, T> {
         self.0
             .invoke(crate::wire::METHOD_SKETCH_SET_ENTITY_FORMAT, Some(args))
     }
-}
 
-impl<T: super::Caller> super::Sketch<'_, T> {
     /// Call `MethodSketchSetFormatModes` with the canonical request and response types.
     /// Example: `client.sketch().set_format_modes(&args)`.
     pub fn set_format_modes(

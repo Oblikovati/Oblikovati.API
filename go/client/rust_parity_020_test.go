@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityStylesGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodStylesGet})
+	checkGoGroup(t, c, "Styles", "Get")
+}
+
+func TestRustParityStylesImportLibrary(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodStylesImportLibrary})
+	checkGoGroup(t, c, "Styles", "ImportLibrary")
+}
+
+func TestRustParityStylesLibraries(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodStylesListLibraries})
+	checkGoGroup(t, c, "Styles", "Libraries")
+}
+
+func TestRustParityStylesList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodStylesList})
+	checkGoGroup(t, c, "Styles", "List")
+}
+
 func TestRustParityStylesSet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodStylesSet})
 	checkGoGroup(t, c, "Styles", "Set")
@@ -137,24 +157,4 @@ func TestRustParityTransientBRepCreateSilhouetteCurve(t *testing.T) {
 func TestRustParityTransientBRepDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepDelete})
 	checkGoGroup(t, c, "TransientBRep", "Delete")
-}
-
-func TestRustParityTransientBRepDeleteFaces(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepDeleteFaces})
-	checkGoGroup(t, c, "TransientBRep", "DeleteFaces")
-}
-
-func TestRustParityTransientBRepDescribe(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepDescribe})
-	checkGoGroup(t, c, "TransientBRep", "Describe")
-}
-
-func TestRustParityTransientBRepDoBoolean(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepBoolean})
-	checkGoGroup(t, c, "TransientBRep", "DoBoolean")
-}
-
-func TestRustParityTransientBRepGetIdenticalBodies(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepIdenticalBodies})
-	checkGoGroup(t, c, "TransientBRep", "GetIdenticalBodies")
 }

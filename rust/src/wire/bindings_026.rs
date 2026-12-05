@@ -4,6 +4,98 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nUpdateDocumentResult is the response of [MethodDocumentsUpdate] and [MethodDocumentsRebuild]:\nwhether the document still requires an update (false after a successful recompute) and the\nfeatures that ended up sick (only populated when AcceptErrorsAndContinue was set).\n```"]
+pub struct UpdateDocumentResult {
+    pub requires_update: bool => required("requiresUpdate");
+    pub errors: Option<Vec<crate::wire::FeatureError>> => omitted("errors", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateInteractionGraphicsArgs is the request of [MethodInteractionGraphicsUpdate]: it\nreplaces the transient nodes of one interaction lane (overlay or preview) — the\nrubber-band/manipulator update path that runs on mouse move. Lane is a\ntypes.GraphicsLane (\"overlay\" or \"preview\").\n```"]
+pub struct UpdateInteractionGraphicsArgs {
+    pub lane: String => required("lane");
+    pub nodes: Option<Vec<crate::wire::GraphicsNode>> => required("nodes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateMiniToolbarArgs is the request of [MethodMiniToolbarUpdate]: merge the\ngiven controls' values into the toolbar by control id (cheaper than a full\nre-set while a command streams state).\n```"]
+pub struct UpdateMiniToolbarArgs {
+    pub id: String => required("id");
+    pub controls: Option<Vec<crate::wire::MiniToolbarControlSpec>> => required("controls");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateModalDialogArgs is the request of [MethodDialogsUpdateModal]: refresh an open modal's\npages, validation errors, or button enablement in place.\n```"]
+pub struct UpdateModalDialogArgs {
+    pub dialog: crate::wire::ModalDialogSpec => required("dialog");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateProgressArgs is the request of [MethodProgressUpdate]: advance a bar to Step\n(of its Steps), optionally replacing its message.\n```"]
+pub struct UpdateProgressArgs {
+    pub id: i64 => required("id");
+    pub step: i64 => required("step");
+    pub message: String => omitted("message", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateProgressResult is the response of [MethodProgressUpdate]. Cancelled reports\nthe user pressed the bar's cancel control — the polling complement of the\n[ProgressCancelledEvent] push, so a step loop can stop without event plumbing.\n```"]
+pub struct UpdateProgressResult {
+    pub ok: bool => required("ok");
+    pub cancelled: bool => omitted("cancelled", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateTaskPanelArgs is the request of [MethodTaskPanelUpdate]: refresh an open task panel's\ncontrols, validation messages, or OKDisabled state in place without losing focus.\n```"]
+pub struct UpdateTaskPanelArgs {
+    pub panel: crate::wire::TaskPanelSpec => required("panel");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nValidateBodyArgs is the request of [MethodBodyValidate]. CheckLevel 1 runs\nthe topology checks (manifold/orientation/closure); 2 adds the face\nself-intersection scan. 0 means 1.\n```"]
+pub struct ValidateBodyArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub check_level: i64 => omitted("checkLevel", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nValidateBodyResult is the response of [MethodBodyValidate].\n```"]
+pub struct ValidateBodyResult {
+    pub valid: bool => required("valid");
+    pub problems: Option<Vec<crate::wire::ProblemEntityInfo>> => omitted("problems", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nValueResult is a single numeric value in database units (response of\n[MethodUnitsGetValueFromExpression]).\n```"]
+pub struct ValueResult {
+    pub value: f64 => finite("value");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nViewCurvesArgs is the request of [MethodDrawingViewsCurves]: the view whose drawing curves\nto return.\n```"]
+pub struct ViewCurvesArgs {
+    pub view: String => required("view");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nViewCurvesResult is the response of [MethodDrawingViewsCurves]: the view's drawing curves.\n```"]
+pub struct ViewCurvesResult {
+    pub segments: Option<Vec<crate::wire::DrawingCurveSegment>> => required("segments");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nViewFrameInfo is one top-level frame: its caption, window state and pixel size.\n```"]
 pub struct ViewFrameInfo {
     pub caption: String => required("caption");
@@ -22,57 +114,6 @@ pub struct ViewInfo {
     pub view_type: crate::types::ViewTypeEnum => required("viewType");
     pub camera: crate::wire::CameraView => required("camera");
     pub display_mode: crate::types::DisplayModeEnum => required("displayMode");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nViewRepInfo summarizes one Part Design View Representation.\n```"]
-pub struct ViewRepInfo {
-    pub id: u64 => required("id");
-    pub name: String => required("name");
-    pub active: bool => required("active");
-    pub built_in: bool => omitted("builtIn", "crate::json::is_zero");
-    pub hidden_body_keys: Option<Vec<String>> => omitted("hiddenBodyKeys", "crate::json::slice_is_empty");
-    pub hidden_collection_i_ds: Option<Vec<String>> => omitted("hiddenCollectionIds", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nViewRepResult is the response of [MethodViewRepsCreate], [MethodViewRepsActivate],\nand [MethodViewRepsSetVisibility].\n```"]
-pub struct ViewRepResult {
-    pub view_rep: crate::wire::ViewRepInfo => required("viewRep");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nViewRepsActivateArgs is the request of [MethodViewRepsActivate].\n```"]
-pub struct ViewRepsActivateArgs {
-    pub id: u64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nViewRepsCreateArgs is the request of [MethodViewRepsCreate]. CopyFromID\noptionally copies visibility overrides from an existing view representation.\n```"]
-pub struct ViewRepsCreateArgs {
-    pub name: String => required("name");
-    pub copy_from_id: u64 => omitted("copyFromId", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nViewRepsListResult is the response of [MethodViewRepsList].\n```"]
-pub struct ViewRepsListResult {
-    pub view_reps: Option<Vec<crate::wire::ViewRepInfo>> => omitted("viewReps", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nViewRepsSetVisibilityArgs is the request of [MethodViewRepsSetVisibility]:\nshow or hide the named BodyKeys and/or CollectionIDs within view rep ID.\n```"]
-pub struct ViewRepsSetVisibilityArgs {
-    pub id: u64 => required("id");
-    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
-    pub collection_i_ds: Option<Vec<String>> => omitted("collectionIds", "crate::json::slice_is_empty");
-    pub visible: bool => required("visible");
 }
 }
 

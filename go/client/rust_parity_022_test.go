@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityUnitsGetLocaleCorrectedExpression(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetLocaleCorrectedExpression})
+	checkGoGroup(t, c, "Units", "GetLocaleCorrectedExpression")
+}
+
+func TestRustParityUnitsGetPreciseStringFromValue(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetPreciseStringFromValue})
+	checkGoGroup(t, c, "Units", "GetPreciseStringFromValue")
+}
+
+func TestRustParityUnitsGetStringFromType(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetStringFromType})
+	checkGoGroup(t, c, "Units", "GetStringFromType")
+}
+
+func TestRustParityUnitsGetStringFromValue(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetStringFromValue})
+	checkGoGroup(t, c, "Units", "GetStringFromValue")
+}
+
 func TestRustParityUnitsGetTypeFromString(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUnitsGetTypeFromString})
 	checkGoGroup(t, c, "Units", "GetTypeFromString")
@@ -57,26 +77,6 @@ func TestRustParityViewListDisplayModes(t *testing.T) {
 func TestRustParityViewPressKey(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodViewportKey})
 	checkGoGroup(t, c, "View", "PressKey")
-}
-
-func TestRustParityViewRepsActivate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewRepsActivate})
-	checkGoGroup(t, c, "ViewReps", "Activate")
-}
-
-func TestRustParityViewRepsCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewRepsCreate})
-	checkGoGroup(t, c, "ViewReps", "Create")
-}
-
-func TestRustParityViewRepsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewRepsList})
-	checkGoGroup(t, c, "ViewReps", "List")
-}
-
-func TestRustParityViewRepsSetVisibility(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewRepsSetVisibility})
-	checkGoGroup(t, c, "ViewReps", "SetVisibility")
 }
 
 func TestRustParityViewScroll(t *testing.T) {
