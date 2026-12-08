@@ -8,6 +8,12 @@ not part of the semver string). See [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+## [0.170.0] - 2026-12-08
+
+### Added
+
+- feat(updater): add application software updater contract and wire methods
+
 ## [0.169.0] - 2026-12-05
 
 ### Added
@@ -1532,7 +1538,8 @@ release (semver §4); there is no backward-compatibility guarantee yet.
 - `api.Version` — the module's semantic-version constant, the single source of
   truth a release is tagged from.
 
-[Unreleased]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.169.0...HEAD
+[Unreleased]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.170.0...HEAD
+[0.170.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.169.0...v0.170.0
 [0.169.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.168.0...v0.169.0
 [0.168.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.167.0...v0.168.0
 [0.167.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.166.0...v0.167.0
