@@ -9,6 +9,13 @@ import (
 )
 
 var fixtureGroup17 = []fixtureType{
+	{"wire.SetWorkSurfaceVisibleArgs", reflect.TypeFor[wire.SetWorkSurfaceVisibleArgs]()},
+	{"wire.SetWorkspaceLayoutArgs", reflect.TypeFor[wire.SetWorkspaceLayoutArgs]()},
+	{"wire.SettingsResult", reflect.TypeFor[wire.SettingsResult]()},
+	{"wire.ShadedDisplayModeOptionsView", reflect.TypeFor[wire.ShadedDisplayModeOptionsView]()},
+	{"wire.ShadowSettings", reflect.TypeFor[wire.ShadowSettings]()},
+	{"wire.SheetInfo", reflect.TypeFor[wire.SheetInfo]()},
+	{"wire.SheetMetalStyleInfo", reflect.TypeFor[wire.SheetMetalStyleInfo]()},
 	{"wire.SheetMetalStyleResult", reflect.TypeFor[wire.SheetMetalStyleResult]()},
 	{"wire.SheetResult", reflect.TypeFor[wire.SheetResult]()},
 	{"wire.ShowBalloonTipArgs", reflect.TypeFor[wire.ShowBalloonTipArgs]()},
@@ -82,11 +89,4 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.ThemeChangedEvent", reflect.TypeFor[wire.ThemeChangedEvent]()},
 	{"wire.ThemeSummary", reflect.TypeFor[wire.ThemeSummary]()},
 	{"wire.ThemeView", reflect.TypeFor[wire.ThemeView]()},
-	{"wire.ThreadInfoResult", reflect.TypeFor[wire.ThreadInfoResult]()},
-	{"wire.ThreadTableQueryArgs", reflect.TypeFor[wire.ThreadTableQueryArgs]()},
-	{"wire.ThreadTableQueryResult", reflect.TypeFor[wire.ThreadTableQueryResult]()},
-	{"wire.TitleBlockField", reflect.TypeFor[wire.TitleBlockField]()},
-	{"wire.TitleBlockFieldsArgs", reflect.TypeFor[wire.TitleBlockFieldsArgs]()},
-	{"wire.TitleBlockFieldsResult", reflect.TypeFor[wire.TitleBlockFieldsResult]()},
-	{"wire.ToleranceInfo", reflect.TypeFor[wire.ToleranceInfo]()},
 }

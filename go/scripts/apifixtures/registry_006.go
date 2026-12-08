@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup6 = []fixtureType{
+	{"wire.AddRevisionCloudArgs", reflect.TypeFor[wire.AddRevisionCloudArgs]()},
+	{"wire.AddRevisionTableArgs", reflect.TypeFor[wire.AddRevisionTableArgs]()},
+	{"wire.AddRevisionTagArgs", reflect.TypeFor[wire.AddRevisionTagArgs]()},
+	{"wire.AddRotateRotateArgs", reflect.TypeFor[wire.AddRotateRotateArgs]()},
+	{"wire.AddRotateTranslateArgs", reflect.TypeFor[wire.AddRotateTranslateArgs]()},
 	{"wire.AddSectionArgs", reflect.TypeFor[wire.AddSectionArgs]()},
 	{"wire.AddSectionViewArgs", reflect.TypeFor[wire.AddSectionViewArgs]()},
 	{"wire.AddSheetArgs", reflect.TypeFor[wire.AddSheetArgs]()},
@@ -50,6 +55,7 @@ var fixtureGroup6 = []fixtureType{
 	{"wire.ApplicationApiVersionResult", reflect.TypeFor[wire.ApplicationApiVersionResult]()},
 	{"wire.AppliedConstraintInference", reflect.TypeFor[wire.AppliedConstraintInference]()},
 	{"wire.AppliedPointInference", reflect.TypeFor[wire.AppliedPointInference]()},
+	{"wire.ApplyUpdateArgs", reflect.TypeFor[wire.ApplyUpdateArgs]()},
 	{"wire.AssemblyConstraintInfo", reflect.TypeFor[wire.AssemblyConstraintInfo]()},
 	{"wire.AssemblyEdgeRef", reflect.TypeFor[wire.AssemblyEdgeRef]()},
 	{"wire.AssemblyFaceRef", reflect.TypeFor[wire.AssemblyFaceRef]()},
@@ -83,10 +89,4 @@ var fixtureGroup6 = []fixtureType{
 	{"wire.BatchSaveItem", reflect.TypeFor[wire.BatchSaveItem]()},
 	{"wire.BatchSaveItemResult", reflect.TypeFor[wire.BatchSaveItemResult]()},
 	{"wire.BatchSaveResult", reflect.TypeFor[wire.BatchSaveResult]()},
-	{"wire.BeginMessageSectionArgs", reflect.TypeFor[wire.BeginMessageSectionArgs]()},
-	{"wire.BeginMessageSectionResult", reflect.TypeFor[wire.BeginMessageSectionResult]()},
-	{"wire.BeginProgressArgs", reflect.TypeFor[wire.BeginProgressArgs]()},
-	{"wire.BeginProgressResult", reflect.TypeFor[wire.BeginProgressResult]()},
-	{"wire.BendAllowanceArgs", reflect.TypeFor[wire.BendAllowanceArgs]()},
-	{"wire.BendAllowanceResult", reflect.TypeFor[wire.BendAllowanceResult]()},
 }

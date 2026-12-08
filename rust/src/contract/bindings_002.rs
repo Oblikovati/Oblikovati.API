@@ -3,6 +3,34 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+#[doc = "```text\nDriveSettings describes one drive: which variable to sweep, the value range and step, how\nmany times to repeat, whether to ping-pong (end→start as well as start→end), and whether a\ncollision halts the sweep. Values are in the variable's units (radians for angular,\ncentimetres for linear).\n```"]
+pub trait DriveSettings {
+    #[doc = "```text\nCollisionDetection reports whether the drive halts when the moved component interferes\nwith another.\n```"]
+    fn collision_detection(&self) -> bool;
+    #[doc = "```text\nRange returns the start and end values of the sweep (variable units).\n```"]
+    fn range(&self) -> (f64, f64);
+    #[doc = "```text\nRepetitionCount returns how many times the sweep repeats (1 = a single pass).\n```"]
+    fn repetition_count(&self) -> i64;
+    #[doc = "```text\nRepetitionStartEndStart reports whether each repetition also plays back end→start\n(a ping-pong), versus restarting at the start value.\n```"]
+    fn repetition_start_end_start(&self) -> bool;
+    #[doc = "```text\nStep returns the increment between consecutive frames (variable units, always positive).\n```"]
+    fn step(&self) -> f64;
+    #[doc = "```text\nVariable selects which driven variable the drive sweeps (natural/angular/linear).\n```"]
+    fn variable(&self) -> crate::types::DriveVariable;
+}
+
+#[doc = "```text\nEdgeDisplaySettings is the document's edge, silhouette and hidden-line appearance.\n```"]
+pub trait EdgeDisplaySettings {
+    #[doc = "```text\nDepthDimming reports whether distant geometry is dimmed.\n```"]
+    fn depth_dimming(&self) -> bool;
+    #[doc = "```text\nDisplaySilhouettes reports whether silhouette edges are drawn.\n```"]
+    fn display_silhouettes(&self) -> bool;
+    #[doc = "```text\nEdgeColor is the document's model-edge color override.\n```"]
+    fn edge_color(&self) -> crate::types::Color;
+    #[doc = "```text\nHiddenLineDimmingPercent is the 0–100 dimming applied to hidden lines.\n```"]
+    fn hidden_line_dimming_percent(&self) -> i64;
+}
+
 #[doc = "```text\nEditableModelState is a model-state member whose owning collection supports\nnaming and copying. The built-in Primary member cannot be renamed or deleted.\nA copy receives a new identity and does not replace the active source member.\n```"]
 pub trait EditableModelState: crate::contract::ModelState {
     #[doc = "```text\nCopy makes an inactive copy; an empty name asks the owner for a unique name.\n```"]
@@ -433,23 +461,4 @@ pub trait JointLimits {
     fn linear_maximum(&self) -> (f64, bool);
     #[doc = "```text\nLinearMinimum returns the lower linear bound (cm) and whether it is set.\n```"]
     fn linear_minimum(&self) -> (f64, bool);
-}
-
-#[doc = "```text\nLevelOfDetailRepresentation suppresses occurrences for performance on large assemblies.\n```"]
-pub trait LevelOfDetailRepresentation: crate::contract::Representation {
-    #[doc = "```text\nSuppressedCount returns the number of occurrences the representation suppresses.\n```"]
-    fn suppressed_count(&self) -> i64;
-}
-
-#[doc = "```text\nDesignViewRepresentations / PositionalRepresentations / LevelOfDetailRepresentations are the\nper-family collections in creation order (host: assembly.Representations).\n```"]
-pub trait LevelOfDetailRepresentations:
-    crate::contract::Enumerable<std::sync::Arc<dyn crate::contract::LevelOfDetailRepresentation>>
-{
-}
-impl<
-    T: crate::contract::Enumerable<
-            std::sync::Arc<dyn crate::contract::LevelOfDetailRepresentation>,
-        > + ?Sized,
-> LevelOfDetailRepresentations for T
-{
 }

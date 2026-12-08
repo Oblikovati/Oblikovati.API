@@ -3,6 +3,25 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+#[doc = "```text\nLevelOfDetailRepresentation suppresses occurrences for performance on large assemblies.\n```"]
+pub trait LevelOfDetailRepresentation: crate::contract::Representation {
+    #[doc = "```text\nSuppressedCount returns the number of occurrences the representation suppresses.\n```"]
+    fn suppressed_count(&self) -> i64;
+}
+
+#[doc = "```text\nDesignViewRepresentations / PositionalRepresentations / LevelOfDetailRepresentations are the\nper-family collections in creation order (host: assembly.Representations).\n```"]
+pub trait LevelOfDetailRepresentations:
+    crate::contract::Enumerable<std::sync::Arc<dyn crate::contract::LevelOfDetailRepresentation>>
+{
+}
+impl<
+    T: crate::contract::Enumerable<
+            std::sync::Arc<dyn crate::contract::LevelOfDetailRepresentation>,
+        > + ?Sized,
+> LevelOfDetailRepresentations for T
+{
+}
+
 #[doc = "```text\nLight is the in-process contract for one scene light, scoped to the\nproperties our renderer consumes. It is read-mostly here; mutation goes through the wire\nmethods / the app. The GPL app satisfies it (compile-time asserted there).\n\nDirection and Position are world-space [3]float64 (cm); Direction points from a lit surface\ntoward the light. Color is a [types.Rgba]; Intensity scales it. Spot and attenuation getters\nare meaningful only for the matching [types.LightDefinitionTypeEnum].\n```"]
 pub trait Light {
     #[doc = "```text\nAttenuation is the (constant, linear, quadratic) distance falloff (point/spot).\n```"]
@@ -439,26 +458,4 @@ pub trait RepresentationsManager {
 pub trait RotateRotateConstraint: crate::contract::AssemblyConstraint {
     #[doc = "```text\nRatio is revolutions of the second axis per revolution of the first.\n```"]
     fn ratio(&self) -> f64;
-}
-
-#[doc = "```text\nRotateTranslateConstraint couples a rotation to a translation (rack and pinion).\n```"]
-pub trait RotateTranslateConstraint: crate::contract::AssemblyConstraint {
-    #[doc = "```text\nDistance is the translation moved per revolution (cm).\n```"]
-    fn distance(&self) -> f64;
-}
-
-#[doc = "```text\nSaveOptions is the application-level save policy. Setters error when the\nhost does not implement the requested behavior (no dead settings).\n```"]
-pub trait SaveOptions {
-    #[doc = "```text\nOldVersionsToKeep returns how many prior versions a save retains in the\nOldVersions sibling directory; 0 disables retention.\n```"]
-    fn old_versions_to_keep(&self) -> i64;
-    #[doc = "```text\nSaveDependents reports whether saving a document also saves its dirty\nreferenced documents first.\n```"]
-    fn save_dependents(&self) -> bool;
-    #[doc = "```text\nSetOldVersionsToKeep sets the retention count, erroring on negatives.\n```"]
-    fn set_old_versions_to_keep(&self, count: i64) -> Result<(), crate::Error>;
-    #[doc = "```text\nSetSaveDependents toggles dependent saving.\n```"]
-    fn set_save_dependents(&self, save: bool) -> ();
-    #[doc = "```text\nSetThumbnail selects the capture mode, erroring on modes this host\ncannot perform.\n```"]
-    fn set_thumbnail(&self, option: crate::types::ThumbnailSaveOption) -> Result<(), crate::Error>;
-    #[doc = "```text\nThumbnail returns how a preview thumbnail is captured on save.\n```"]
-    fn thumbnail(&self) -> crate::types::ThumbnailSaveOption;
 }

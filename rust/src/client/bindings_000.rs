@@ -191,6 +191,30 @@ impl<T: super::Caller> Application<'_, T> {
             .invoke(crate::wire::METHOD_APPLICATION_API_VERSION, None::<&()>)
     }
 
+    /// Call `MethodApplicationApplyUpdate` with the canonical request and response types.
+    /// Example: `client.application().apply_update(&args)`.
+    pub fn apply_update(
+        &self,
+        args: &crate::wire::ApplyUpdateArgs,
+    ) -> Result<crate::wire::UpdateStatusResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_APPLICATION_APPLY_UPDATE, Some(args))
+    }
+
+    /// Call `MethodApplicationCheckUpdates` with the canonical request and response types.
+    /// Example: `client.application().check_updates()`.
+    pub fn check_updates(&self) -> Result<crate::wire::UpdateStatusResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_APPLICATION_CHECK_UPDATES, None::<&()>)
+    }
+
+    /// Call `MethodApplicationDownloadUpdate` with the canonical request and response types.
+    /// Example: `client.application().download_update()`.
+    pub fn download_update(&self) -> Result<crate::wire::UpdateStatusResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_APPLICATION_DOWNLOAD_UPDATE, None::<&()>)
+    }
+
     /// Call `MethodApplicationGetHUDOptions` with the canonical request and response types.
     /// Example: `client.application().hud_options()`.
     pub fn hud_options(&self) -> Result<crate::wire::HeadsUpDisplayOptionsView, crate::Error> {
@@ -206,6 +230,25 @@ impl<T: super::Caller> Application<'_, T> {
     ) -> Result<crate::wire::HeadsUpDisplayOptionsView, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_APPLICATION_SET_HUD_OPTIONS, Some(args))
+    }
+
+    /// Call `MethodApplicationSetUpdateChannel` with the canonical request and response types.
+    /// Example: `client.application().set_update_channel(&args)`.
+    pub fn set_update_channel(
+        &self,
+        args: &crate::wire::SetUpdateChannelArgs,
+    ) -> Result<crate::wire::UpdateStatusResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_APPLICATION_SET_UPDATE_CHANNEL,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodApplicationUpdateStatus` with the canonical request and response types.
+    /// Example: `client.application().update_status()`.
+    pub fn update_status(&self) -> Result<crate::wire::UpdateStatusResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_APPLICATION_UPDATE_STATUS, None::<&()>)
     }
 }
 

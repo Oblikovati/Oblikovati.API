@@ -4,6 +4,43 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nInferenceOptionsView is the sketch inference configuration: whether point\nand constraint inference run at all, and which constraint family wins when\ntwo could apply (the [oblikovati.org/api/types.ConstraintInferencePriority]\nwire spelling). It is the result of [MethodSketchGetInferenceOptions] and\nthe request of [MethodSketchSetInferenceOptions]; on set, empty Priority\nkeeps the current value.\n```"]
+pub struct InferenceOptionsView {
+    pub infer_enabled: bool => required("inferEnabled");
+    pub constrain_enabled: bool => required("constrainEnabled");
+    pub priority: String => omitted("priority", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nInteractionState is the JSON shape of the host's current interaction status — whether\nthe local user is mid-action — the response of [MethodInteractionState].\n\nIt exists so a collaboration add-in can gate incoming remote edits: applying a remote\nmutation while the local user is dragging a handle or running a tool risks a race in\nthe host's recompute/undo state, so the add-in buffers remote operations while Busy is\ntrue (oblikovati-meeting ADR-0005).\n\nBusy is the single predicate add-ins should branch on (true when an interactive tool or\ncommand is active, or an explicit transaction is open). ActiveCommand/ActiveTool name\nwhat is running, for diagnostics/UI; they are empty when nothing is active.\n```"]
+pub struct InteractionState {
+    pub busy: bool => required("busy");
+    pub active_command: String => omitted("activeCommand", "crate::json::is_zero");
+    pub active_tool: String => omitted("activeTool", "crate::json::is_zero");
+    pub in_transaction: bool => required("inTransaction");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nInterferenceResultInfo is one overlapping pair: the two occurrence ids, the overlap volume\n(cm³), and a representative point inside the overlap.\n```"]
+pub struct InterferenceResultInfo {
+    pub occurrence_a: u64 => required("occurrenceA");
+    pub occurrence_b: u64 => required("occurrenceB");
+    pub volume: f64 => finite("volume");
+    pub center: crate::types::Point => raw(rename = "center");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nResult envelopes.\n```"]
+pub struct InterferenceResultsResult {
+    pub results: Option<Vec<crate::wire::InterferenceResultInfo>> => required("results");
+    pub total_volume: f64 => omitted_finite("totalVolume", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nIsPointInsideArgs is the request of [MethodBodyIsPointInside]. ShellIndex\n(when non-nil) classifies against one shell's bounded region instead of the\nwhole body's material.\n```"]
 pub struct IsPointInsideArgs {
     pub body_index: i64 => required("bodyIndex");
@@ -424,36 +461,5 @@ generated_dto! {
 #[doc = "```text\nListEnvironmentsResult is the response of [MethodUIListEnvironments].\n```"]
 pub struct ListEnvironmentsResult {
     pub environments: Option<Vec<crate::wire::EnvironmentInfo>> => required("environments");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListErrorsResult is the response of [MethodErrorsList]: the message tree and the\naggregate flags (the ErrorManager HasErrors/HasWarnings equivalents).\n```"]
-pub struct ListErrorsResult {
-    pub root: crate::wire::MessageSectionView => required("root");
-    pub has_errors: bool => required("hasErrors");
-    pub has_warnings: bool => required("hasWarnings");
-    pub last_message: String => omitted("lastMessage", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListFeatureKindsResult is the response of [MethodFeaturesList].\n```"]
-pub struct ListFeatureKindsResult {
-    pub kinds: Option<Vec<crate::wire::FeatureKindInfo>> => required("kinds");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListFileReferencesResult is the response of [MethodFilesListReferences].\n```"]
-pub struct ListFileReferencesResult {
-    pub references: Option<Vec<crate::wire::FileReferenceInfo>> => required("references");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListFontsResult is the response of [MethodFontsList]: every face the picker can offer — the\napplication's bundled faces plus the fonts installed on the host.\n```"]
-pub struct ListFontsResult {
-    pub faces: Option<Vec<crate::wire::FontFace>> => required("faces");
 }
 }

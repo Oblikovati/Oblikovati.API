@@ -4,6 +4,15 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nAssemblyFeaturesChangedEvent is the JSON shape of [EventAssemblyFeaturesChanged]:\nthe assembly document's id and each feature's resulting health, in program order.\n```"]
+pub struct AssemblyFeaturesChangedEvent {
+    pub type_: String => required("type");
+    pub document: u64 => required("document");
+    pub features: Option<Vec<crate::wire::AssemblyFeatureHealth>> => omitted("features", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nAssemblyFeaturesResult is the reply of [MethodAssemblyFeaturesList]: the feature\nprogram in order plus the end-of-features marker state.\n```"]
 pub struct AssemblyFeaturesResult {
     pub features: Option<Vec<crate::wire::AssemblyFeatureInfo>> => required("features");
@@ -432,29 +441,5 @@ generated_dto! {
 #[doc = "```text\nBodyIndexArgs addresses one body of the active part.\n```"]
 pub struct BodyIndexArgs {
     pub body_index: i64 => required("bodyIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyInfo is one body's summary in [MethodBodyList]'s result (unified across\nwire, surface, solid, and composite bodies — G7). Name is the body's display\nname (\"Solid1\" / \"Srf1\" by default, overridable with [MethodBodyRename]);\nVisible reports whether it is shown, toggled with [MethodBodySetVisible].\nKey is the body's persistent reference key (stable across recompute).\nFeatureID and FeatureName identify the producer feature; Kind classifies the\nbody as \"wire\", \"surface\", \"solid\", or \"composite\"; FaceKeys and EdgeKeys\ncarry the body's persistent topology keys; CollectionID links to a browser\ncollection/layer when assigned. Coordinates on body queries are in cm.\n```"]
-pub struct BodyInfo {
-    pub index: i64 => required("index");
-    pub name: String => required("name");
-    pub solid: bool => required("solid");
-    pub visible: bool => required("visible");
-    pub faces: i64 => required("faces");
-    pub edges: i64 => required("edges");
-    pub vertices: i64 => required("vertices");
-    pub shells: i64 => required("shells");
-    pub wires: i64 => required("wires");
-    pub key: String => omitted("key", "crate::json::is_zero");
-    pub style: String => omitted("style", "crate::json::is_zero");
-    pub material_id: String => omitted("materialID", "crate::json::is_zero");
-    pub feature_id: u64 => omitted("featureId", "crate::json::is_zero");
-    pub feature_name: String => omitted("featureName", "crate::json::is_zero");
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-    pub face_keys: Option<Vec<String>> => omitted("faceKeys", "crate::json::slice_is_empty");
-    pub edge_keys: Option<Vec<String>> => omitted("edgeKeys", "crate::json::slice_is_empty");
-    pub collection_id: String => omitted("collectionId", "crate::json::is_zero");
 }
 }

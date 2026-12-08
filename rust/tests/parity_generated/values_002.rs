@@ -34,6 +34,11 @@ fn types_attachment_kind() {
 }
 
 #[test]
+fn types_available_update_info() {
+    super::check::<oblikovati_api::types::AvailableUpdateInfo>("types.AvailableUpdateInfo");
+}
+
+#[test]
 fn types_bom_structure() {
     super::check::<oblikovati_api::types::BOMStructure>("types.BOMStructure");
 }
@@ -302,9 +307,4 @@ fn types_curve2d_type() {
 #[test]
 fn types_curve_geometry_form() {
     super::check::<oblikovati_api::types::CurveGeometryForm>("types.CurveGeometryForm");
-}
-
-#[test]
-fn types_curve_type() {
-    super::check::<oblikovati_api::types::CurveType>("types.CurveType");
 }

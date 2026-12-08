@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityUIWorkspaceLayout(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIGetWorkspaceLayout})
+	checkGoGroup(t, c, "UI", "WorkspaceLayout")
+}
+
+func TestRustParityUnitsCompatibleUnits(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsCompatibleUnits})
+	checkGoGroup(t, c, "Units", "CompatibleUnits")
+}
+
+func TestRustParityUnitsConvert(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsConvert})
+	checkGoGroup(t, c, "Units", "Convert")
+}
+
+func TestRustParityUnitsGetDatabaseUnitsFromExpression(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetDatabaseUnitsFromExpression})
+	checkGoGroup(t, c, "Units", "GetDatabaseUnitsFromExpression")
+}
+
+func TestRustParityUnitsGetDrivingParameters(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetDrivingParameters})
+	checkGoGroup(t, c, "Units", "GetDrivingParameters")
+}
+
 func TestRustParityUnitsGetLocaleCorrectedExpression(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUnitsGetLocaleCorrectedExpression})
 	checkGoGroup(t, c, "Units", "GetLocaleCorrectedExpression")
@@ -132,29 +157,4 @@ func TestRustParityViewsAdd(t *testing.T) {
 func TestRustParityViewsCaptureNamed(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodViewsCaptureNamed})
 	checkGoGroup(t, c, "Views", "CaptureNamed")
-}
-
-func TestRustParityViewsClose(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewsClose})
-	checkGoGroup(t, c, "Views", "Close")
-}
-
-func TestRustParityViewsDeleteNamed(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewsDeleteNamed})
-	checkGoGroup(t, c, "Views", "DeleteNamed")
-}
-
-func TestRustParityViewsLayout(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewsGetLayout})
-	checkGoGroup(t, c, "Views", "Layout")
-}
-
-func TestRustParityViewsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewsList})
-	checkGoGroup(t, c, "Views", "List")
-}
-
-func TestRustParityViewsListNamed(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewsListNamed})
-	checkGoGroup(t, c, "Views", "ListNamed")
 }

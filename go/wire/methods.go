@@ -852,6 +852,15 @@ const (
 	// boundary can still adapt to minor/patch differences.
 	MethodApplicationApiVersion = "application.apiVersion"
 
+	// Host software updater lifecycle (Oblikovati/Oblikovati#4315): origin-aware
+	// status inspection, signed manifest checks, staged downloads, atomic/package-manager
+	// application, and stable/nightly channel switching.
+	MethodApplicationUpdateStatus     = "application.updateStatus"
+	MethodApplicationCheckUpdates     = "application.checkUpdates"
+	MethodApplicationDownloadUpdate   = "application.downloadUpdate"
+	MethodApplicationApplyUpdate      = "application.applyUpdate"
+	MethodApplicationSetUpdateChannel = "application.setUpdateChannel"
+
 	// In-canvas sketch input configuration (Oblikovati/Oblikovati#2014): the pointer-input
 	// and dimension-input boxes shown while geometry is placed, and whether a typed value
 	// becomes a persistent driving dimension.

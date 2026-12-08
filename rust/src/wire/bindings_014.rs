@@ -4,6 +4,49 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nMassPropertiesResult is the response of [MethodAnalysisMassProperties]: the part's combined\ngeometry properties (over all its solid bodies), mass, and mass moment of inertia about the\ncentroid. Lengths are millimetres; inertia is g·mm².\n```"]
+pub struct MassPropertiesResult {
+    pub volume_mm3: f64 => finite("volumeMm3");
+    pub surface_area_mm2: f64 => finite("surfaceAreaMm2");
+    pub mass_g: f64 => finite("massG");
+    pub density_g_cm3: f64 => finite("densityGCm3");
+    pub centroid_x_mm: f64 => finite("centroidXMm");
+    pub centroid_y_mm: f64 => finite("centroidYMm");
+    pub centroid_z_mm: f64 => finite("centroidZMm");
+#[doc = "```text\nMass moment of inertia about the centroid (g·mm²); Ixy/Iyz/Izx are products of inertia.\n```"]
+    pub inertia_xx_gmm2: f64 => finite("inertiaXxGmm2");
+    pub inertia_yy_gmm2: f64 => finite("inertiaYyGmm2");
+    pub inertia_zz_gmm2: f64 => finite("inertiaZzGmm2");
+    pub inertia_xy_gmm2: f64 => finite("inertiaXyGmm2");
+    pub inertia_yz_gmm2: f64 => finite("inertiaYzGmm2");
+    pub inertia_zx_gmm2: f64 => finite("inertiaZxGmm2");
+#[doc = "```text\nPrincipal moments of inertia (g·mm²) and their axes (unit vectors, rows aligned to the\nmoments) about the centroid.\n```"]
+    pub principal_moments_gmm2: [f64; 3] => finite("principalMomentsGmm2");
+    pub principal_axes: [[f64; 3]; 3] => finite("principalAxes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMaterialInfo is the JSON shape of a material: identity, density, the property groups,\nand the id of the appearance it renders with.\n```"]
+pub struct MaterialInfo {
+    pub id: String => required("id");
+    pub display_name: String => required("displayName");
+    pub source: String => required("source");
+    pub density: f64 => finite("density");
+    pub mechanical: crate::types::Mechanical => required("mechanical");
+    pub thermal: crate::types::Thermal => required("thermal");
+    pub electrical: crate::types::Electrical => required("electrical");
+#[doc = "```text\nMagnetic carries the magnetostatics constitutive data (μr, Br, Hc, Bsat) for\nsoft-magnetic cores and permanent magnets; the zero value is a non-magnetic material.\n```"]
+    pub magnetic: crate::types::Magnetic => required("magnetic");
+#[doc = "```text\nIsotropyClass is \"isotropic\" (or empty), \"orthotropic\", or \"transversely-isotropic\".\n```"]
+    pub isotropy_class: String => omitted("isotropyClass", "crate::json::is_zero");
+#[doc = "```text\nAnisotropic carries the direction-dependent elastic constants when IsotropyClass is\nnot isotropic; zero-valued otherwise.\n```"]
+    pub anisotropic: crate::types::AnisotropicElastic => required("anisotropic");
+    pub appearance_id: String => required("appearanceId");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nMeasureArgs is the request of [MethodAnalysisMeasure]: measure an entity (or pair) of the active\npart's body BodyIndex, identified by reference key(s). Type selects the quantity: \"length\"\n(edge KeyA), \"area\" (face KeyA), \"distance\" (straight line between vertices KeyA and KeyB),\n\"minDistance\" (closest approach between the two entities KeyA and KeyB, each a vertex/edge/face),\n\"angle\" (between two entities KeyA and KeyB — an edge's direction or a planar face's normal —\nor, when KeyC is given, the angle at apex vertex KeyB between vertices KeyA and KeyC), or\n\"loopLength\" (the perimeter of face KeyA — its outer boundary loop length).\n```"]
 pub struct MeasureArgs {
     pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
@@ -78,9 +121,19 @@ pub const METHOD_APPEARANCES_UPDATE: &str = "appearances.update";
 
 pub const METHOD_APPLICATION_API_VERSION: &str = "application.apiVersion";
 
+pub const METHOD_APPLICATION_APPLY_UPDATE: &str = "application.applyUpdate";
+
+pub const METHOD_APPLICATION_CHECK_UPDATES: &str = "application.checkUpdates";
+
+pub const METHOD_APPLICATION_DOWNLOAD_UPDATE: &str = "application.downloadUpdate";
+
 pub const METHOD_APPLICATION_GET_HUD_OPTIONS: &str = "application.getHudOptions";
 
 pub const METHOD_APPLICATION_SET_HUD_OPTIONS: &str = "application.setHudOptions";
+
+pub const METHOD_APPLICATION_SET_UPDATE_CHANNEL: &str = "application.setUpdateChannel";
+
+pub const METHOD_APPLICATION_UPDATE_STATUS: &str = "application.updateStatus";
 
 pub const METHOD_ASSEMBLY_ADD_VIRTUAL: &str = "assembly.addVirtual";
 
@@ -410,55 +463,3 @@ pub const METHOD_CONTACT_SETS_ADD_MEMBER: &str = "contactSets.addMember";
 pub const METHOD_CONTACT_SETS_CREATE: &str = "contactSets.create";
 
 pub const METHOD_CONTACT_SETS_DELETE: &str = "contactSets.delete";
-
-pub const METHOD_CONTACT_SETS_LIST: &str = "contactSets.list";
-
-pub const METHOD_CONTACT_SETS_REMOVE_MEMBER: &str = "contactSets.removeMember";
-
-pub const METHOD_CONTACT_SOLVER_SET_ENABLED: &str = "contactSolver.setEnabled";
-
-pub const METHOD_CONTACT_SOLVER_STATUS: &str = "contactSolver.status";
-
-pub const METHOD_DS_JOINTS_ADD: &str = "dsJoints.add";
-
-pub const METHOD_DS_JOINTS_DELETE: &str = "dsJoints.delete";
-
-pub const METHOD_DS_JOINTS_LIST: &str = "dsJoints.list";
-
-pub const METHOD_DS_JOINTS_SET_IMPOSED_MOTION: &str = "dsJoints.setImposedMotion";
-
-pub const METHOD_DESIGN_REPS_ACTIVATE: &str = "designReps.activate";
-
-pub const METHOD_DESIGN_REPS_ADD_SECTION: &str = "designReps.addSection";
-
-pub const METHOD_DESIGN_REPS_CAPTURE: &str = "designReps.capture";
-
-pub const METHOD_DESIGN_REPS_DELETE: &str = "designReps.delete";
-
-pub const METHOD_DESIGN_REPS_LIST: &str = "designReps.list";
-
-pub const METHOD_DESIGN_REPS_SET_APPEARANCE: &str = "designReps.setAppearance";
-
-pub const METHOD_DESIGN_REPS_SET_VISIBILITY: &str = "designReps.setVisibility";
-
-pub const METHOD_DIALOGS_CLOSE_MODAL: &str = "dialogs.closeModal";
-
-pub const METHOD_DIALOGS_CLOSE_WEB_DIALOG: &str = "dialogs.closeWebDialog";
-
-pub const METHOD_DIALOGS_LIST_WEB_VIEWS: &str = "dialogs.listWebViews";
-
-pub const METHOD_DIALOGS_SHOW_FILE_DIALOG: &str = "dialogs.showFileDialog";
-
-pub const METHOD_DIALOGS_SHOW_MODAL: &str = "dialogs.showModal";
-
-pub const METHOD_DIALOGS_SHOW_WEB_DIALOG: &str = "dialogs.showWebDialog";
-
-pub const METHOD_DIALOGS_UPDATE_MODAL: &str = "dialogs.updateModal";
-
-pub const METHOD_DISPLAY_GET_OPTIONS: &str = "display.getOptions";
-
-pub const METHOD_DISPLAY_SET_OPTIONS: &str = "display.setOptions";
-
-pub const METHOD_DOCKABLE_WINDOWS_APPEND_LOG: &str = "dockableWindows.appendLog";
-
-pub const METHOD_DOCKABLE_WINDOWS_DELETE: &str = "dockableWindows.delete";

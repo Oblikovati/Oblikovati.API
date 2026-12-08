@@ -4,6 +4,57 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nStrokeSetResult is the wireframe payload: every edge sampled into a\npolyline; PolylineLengths gives each polyline's point count, in order,\nover the shared VertexCoordinates.\n```"]
+pub struct StrokeSetResult {
+    pub vertex_count: i64 => required("vertexCount");
+    pub vertex_coordinates: Option<Vec<f64>> => omitted_finite("vertexCoordinates", "crate::json::slice_is_empty");
+    pub polyline_count: i64 => required("polylineCount");
+    pub polyline_lengths: Option<Vec<i64>> => omitted("polylineLengths", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nStyleChangedEvent is the payload of the [EventStyleAdded] / [EventStyleChanged] /\n[EventStyleDeleted] push events: the style that changed and its kind (\"color\" / \"lighting\").\n```"]
+pub struct StyleChangedEvent {
+    pub name: String => required("name");
+    pub kind: String => required("kind");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nStyleLibrariesResult is the response of [MethodStylesListLibraries]: the loaded libraries in\ncascade order.\n```"]
+pub struct StyleLibrariesResult {
+    pub libraries: Option<Vec<crate::wire::StyleLibraryInfo>> => required("libraries");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nStyleLibraryInfo is one entry of [StyleLibrariesResult]: a loaded style library and its\ncascade position (lower Order shadows higher Order for a same-named style).\n```"]
+pub struct StyleLibraryInfo {
+    pub name: String => required("name");
+    pub path: String => required("path");
+    pub order: i64 => required("order");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSubmitCommandLineArgs is the request of [MethodCommandLineSubmit]: one line of Command\nWindow input — a command word (\"EXTRUDE\"), an alias (\"E\"), a coordinate/value/keyword for\nthe active command's current step (\"10,5\", \"25\", \"Close\"), or \"\" to finish/repeat. The\nhost drives the same command-line REPL the UI uses, so an add-in or MCP tool can model\nheadlessly: submit \"LINE\", then \"0,0\", then \"10,0\".\n```"]
+pub struct SubmitCommandLineArgs {
+    pub line: String => required("line");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSubstituteComponentsArgs is the request of [MethodAssemblySubstitute]: suppress the\nSource occurrences (by session id) and add one occurrence, named Name at Transform, that\ninstances the simplified component held by the open Document (by document id) — the\n\"substitute representation\" of the sources.\n```"]
+pub struct SubstituteComponentsArgs {
+    pub sources: Option<Vec<u64>> => required("sources");
+    pub document: u64 => required("document");
+    pub name: String => required("name");
+    pub transform: crate::types::Matrix => raw(rename = "transform");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSuppressOccurrenceArgs is the request of [MethodAssemblySuppress]: exclude\n(Suppressed=true) or restore the occurrence with id ID from/to the model.\n```"]
 pub struct SuppressOccurrenceArgs {
     pub id: u64 => required("id");
@@ -405,54 +456,5 @@ generated_dto! {
 #[doc = "```text\nUnitsTypeArgs is the request of [MethodUnitsGetStringFromType]: a category\nwhose document-preferred unit name is wanted.\n```"]
 pub struct UnitsTypeArgs {
     pub units_type: String => required("unitsType");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUnitsTypeResult is a single category spelling (response of\n[MethodUnitsGetTypeFromString]).\n```"]
-pub struct UnitsTypeResult {
-    pub units_type: String => required("unitsType");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUnregisterClientApplicationArgs is the request of [MethodClientAppsUnregister].\n```"]
-pub struct UnregisterClientApplicationArgs {
-    pub id: i64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateAppearanceArgs replaces the display name and every group of an existing,\neditable appearance ([MethodAppearancesUpdate]).\n```"]
-pub struct UpdateAppearanceArgs {
-    pub id: String => required("id");
-    pub display_name: String => required("displayName");
-    pub base: crate::types::OpenPBRBase => required("base");
-    pub specular: crate::types::OpenPBRSpecular => required("specular");
-    pub transmission: crate::types::OpenPBRTransmission => required("transmission");
-    pub subsurface: crate::types::OpenPBRSubsurface => required("subsurface");
-    pub coat: crate::types::OpenPBRCoat => required("coat");
-    pub fuzz: crate::types::OpenPBRFuzz => required("fuzz");
-    pub thin_film: crate::types::OpenPBRThinFilm => required("thinFilm");
-    pub emission: crate::types::OpenPBREmission => required("emission");
-    pub geometry: crate::types::OpenPBRGeometry => required("geometry");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateClientGraphicsScalarsArgs is the request of [MethodClientGraphicsUpdateScalars]:\nreplace a primitive's per-vertex scalar array (and optionally MapperName) for fast time-step,\neigenmode, or wavefield scrubbing without resending mesh coordinates or indices.\n```"]
-pub struct UpdateClientGraphicsScalarsArgs {
-    pub client_id: String => required("clientId");
-    pub node_id: String => omitted("nodeId", "crate::json::is_zero");
-    pub primitive_index: i64 => omitted("primitiveIndex", "crate::json::is_zero");
-    pub scalars: Option<Vec<f64>> => finite("scalars");
-    pub mapper_name: String => omitted("mapperName", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateDocumentArgs is the request of [MethodDocumentsUpdate] and [MethodDocumentsRebuild].\nAcceptErrorsAndContinue mirrors Update2/Rebuild2: when true the call succeeds and reports any\nsick features in [UpdateDocumentResult.Errors]; when false (the default) a sick feature makes\nthe call fail instead.\n```"]
-pub struct UpdateDocumentArgs {
-    pub accept_errors_and_continue: bool => omitted("acceptErrorsAndContinue", "crate::json::is_zero");
 }
 }

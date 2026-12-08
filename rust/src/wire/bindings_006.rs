@@ -4,6 +4,32 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nConstraintStatusResult is the response of [MethodSketchConstraintStatus]: the sketch's\nconstraint state without moving geometry (a non-mutating DOF analysis). Status is a\n[oblikovati.org/api/types.ConstraintStatus]; DOF is the remaining free degrees\nof freedom; Variables/Equations are the system size; Redundant counts the dependent\nconstraints (> 0 ⇒ over-constrained).\n```"]
+pub struct ConstraintStatusResult {
+    pub status: String => required("status");
+    pub dof: i64 => required("dof");
+    pub variables: i64 => required("variables");
+    pub equations: i64 => required("equations");
+    pub redundant: i64 => required("redundant");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConstraintsResult is the reply of [MethodAssemblyConstraintsList]: the active assembly's\nconstraint set in creation order.\n```"]
+pub struct ConstraintsResult {
+    pub constraints: Option<Vec<crate::wire::AssemblyConstraintInfo>> => required("constraints");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nContactMemberArgs adds or removes an occurrence to/from a contact set.\n```"]
+pub struct ContactMemberArgs {
+    pub set: u64 => required("set");
+    pub occurrence: u64 => required("occurrence");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nContactSetInfo is one contact set: its id, name, and member occurrence ids.\n```"]
 pub struct ContactSetInfo {
     pub id: u64 => required("id");
@@ -431,31 +457,5 @@ pub struct DSDOFInfo {
     pub rotational: bool => required("rotational");
     pub imposed_motion: String => required("imposedMotion");
     pub value: f64 => omitted_finite("value", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDSJointInfo is one row of the DS-joint set: its id, kind, name, and per-DOF imposed-motion\nbreakdown — the kinematic (degrees-of-freedom) view of a joint that motion/simulation\nconsumers read.\n```"]
-pub struct DSJointInfo {
-    pub id: u64 => required("id");
-    pub type_: String => required("type");
-    pub name: String => required("name");
-    pub a: crate::wire::ConstraintGeomRef => required("a");
-    pub b: crate::wire::ConstraintGeomRef => required("b");
-    pub degrees_of_freedom: Option<Vec<crate::wire::DSDOFInfo>> => required("degreesOfFreedom");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDSJointResult is the reply of the single DS-joint operations.\n```"]
-pub struct DSJointResult {
-    pub joint: crate::wire::DSJointInfo => required("joint");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDSJointsResult is the reply of [MethodDSJointsList]: the DS-joint set.\n```"]
-pub struct DSJointsResult {
-    pub joints: Option<Vec<crate::wire::DSJointInfo>> => required("joints");
 }
 }

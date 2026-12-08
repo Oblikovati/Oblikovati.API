@@ -3,6 +3,57 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_UI_GET_OBJECT_VISIBILITY: &str = "ui.getObjectVisibility";
+
+pub const METHOD_UI_GET_WORKSPACE_LAYOUT: &str = "ui.getWorkspaceLayout";
+
+pub const METHOD_UI_LIST_ENVIRONMENTS: &str = "ui.listEnvironments";
+
+pub const METHOD_UI_REGISTER_ENVIRONMENT: &str = "ui.registerEnvironment";
+
+pub const METHOD_UI_REGISTER_PARALLEL_ENVIRONMENT: &str = "ui.registerParallelEnvironment";
+
+pub const METHOD_UI_SEARCH: &str = "ui.search";
+
+pub const METHOD_UI_SET_CONTEXT_MENU: &str = "ui.setContextMenu";
+
+pub const METHOD_UI_SET_MARKING_MENU: &str = "ui.setMarkingMenu";
+
+pub const METHOD_UI_SET_OBJECT_VISIBILITY: &str = "ui.setObjectVisibility";
+
+pub const METHOD_UI_SET_WORKSPACE_LAYOUT: &str = "ui.setWorkspaceLayout";
+
+pub const METHOD_UNITS_COMPATIBLE_UNITS: &str = "units.compatibleUnits";
+
+pub const METHOD_UNITS_CONVERT: &str = "units.convert";
+
+pub const METHOD_UNITS_GET_DATABASE_UNITS_FROM_EXPRESSION: &str =
+    "units.getDatabaseUnitsFromExpression";
+
+pub const METHOD_UNITS_GET_DRIVING_PARAMETERS: &str = "units.getDrivingParameters";
+
+pub const METHOD_UNITS_GET_LOCALE_CORRECTED_EXPRESSION: &str = "units.getLocaleCorrectedExpression";
+
+pub const METHOD_UNITS_GET_PRECISE_STRING_FROM_VALUE: &str = "units.getPreciseStringFromValue";
+
+pub const METHOD_UNITS_GET_STRING_FROM_TYPE: &str = "units.getStringFromType";
+
+pub const METHOD_UNITS_GET_STRING_FROM_VALUE: &str = "units.getStringFromValue";
+
+pub const METHOD_UNITS_GET_TYPE_FROM_STRING: &str = "units.getTypeFromString";
+
+pub const METHOD_UNITS_GET_VALUE_FROM_EXPRESSION: &str = "units.getValueFromExpression";
+
+pub const METHOD_UNITS_IS_EXPRESSION_VALID: &str = "units.isExpressionValid";
+
+pub const METHOD_VIEW_GET_CAMERA: &str = "view.getCamera";
+
+pub const METHOD_VIEW_GET_DISPLAY_MODE: &str = "view.getDisplayMode";
+
+pub const METHOD_VIEW_GET_SHADOWS: &str = "view.getShadows";
+
+pub const METHOD_VIEW_LIST_DISPLAY_MODES: &str = "view.listDisplayModes";
+
 pub const METHOD_VIEW_SET_CAMERA: &str = "view.setCamera";
 
 pub const METHOD_VIEW_SET_DISPLAY_MODE: &str = "view.setDisplayMode";
@@ -406,55 +457,5 @@ pub struct ModelStateTableRow {
     pub ref_: crate::wire::ModelStateTableRowRef => required("ref");
     pub name: String => required("name");
     pub source: Option<std::boxed::Box<crate::wire::ModelStateTableRowRef>> => omitted("source", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableRowRef identifies an existing member or a new draft row, never both.\nDraftKey is nonempty and unique within one set request; MemberID is nonzero for\nan existing member. Example: `wire.ModelStateTableRowRef{MemberID: 1}`.\n```"]
-pub struct ModelStateTableRowRef {
-    pub member_id: u64 => omitted("memberId", "crate::json::is_zero");
-    pub draft_key: String => omitted("draftKey", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableSuppression holds a feature and one suppression cell per row.\nBase is the authored feature suppression state. Example:\n`wire.ModelStateTableSuppression{FeatureID: 1, Cells: cells}`.\n```"]
-pub struct ModelStateTableSuppression {
-    pub feature_id: u64 => required("featureId");
-    pub base: bool => required("base");
-    pub cells: Option<Vec<crate::wire::ModelStateTableSuppressionCell>> => required("cells");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableSuppressionCell holds a feature suppression override; nil\ninherits the authored feature state. Example:\n`wire.ModelStateTableSuppressionCell{Row: wire.ModelStateTableRowRef{MemberID: 1}}`.\n```"]
-pub struct ModelStateTableSuppressionCell {
-    pub row: crate::wire::ModelStateTableRowRef => required("row");
-    pub suppressed: Option<std::boxed::Box<bool>> => required("suppressed");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableVerification reports candidate validation without publishing it.\nExample: `wire.ModelStateTableVerification{Valid: false, Diagnostics: errors}`.\n```"]
-pub struct ModelStateTableVerification {
-    pub valid: bool => required("valid");
-    pub diagnostics: Option<Vec<crate::wire::ModelStateTableDiagnostic>> => required("diagnostics");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableView is the sampled complete table. Columns specifies visible\ngrid order; property, suppression and parameter collections also retain hidden\nvalues. ActiveMemberID is read-only. Evaluations are read-only results and are\nnever accepted as authored values. Example: `view, err := client.ModelStates().GetTable()`.\n```"]
-pub struct ModelStateTableView {
-    pub generation: u64 => required("generation");
-    pub active_member_id: u64 => required("activeMemberId");
-    pub rows: Option<Vec<crate::wire::ModelStateTableRow>> => required("rows");
-    pub columns: Option<Vec<crate::wire::ModelStateTableColumnRef>> => required("columns");
-    pub properties: Option<Vec<crate::wire::ModelStateTableProperty>> => required("properties");
-    pub suppressions: Option<Vec<crate::wire::ModelStateTableSuppression>> => required("suppressions");
-    pub parameters: Option<Vec<crate::wire::ModelStateTableParameter>> => required("parameters");
-    pub available_properties: Option<Vec<crate::wire::ModelStateTablePropertyChoice>> => required("availableProperties");
-    pub available_features: Option<Vec<crate::wire::ModelStateTableFeatureChoice>> => required("availableFeatures");
-    pub available_parameters: Option<Vec<crate::wire::ModelStateTableParameterChoice>> => required("availableParameters");
-    pub evaluations: Option<Vec<crate::wire::ModelStateTableEvaluation>> => required("evaluations");
 }
 }

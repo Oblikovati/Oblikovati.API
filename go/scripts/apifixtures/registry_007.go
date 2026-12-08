@@ -9,6 +9,12 @@ import (
 )
 
 var fixtureGroup7 = []fixtureType{
+	{"wire.BeginMessageSectionArgs", reflect.TypeFor[wire.BeginMessageSectionArgs]()},
+	{"wire.BeginMessageSectionResult", reflect.TypeFor[wire.BeginMessageSectionResult]()},
+	{"wire.BeginProgressArgs", reflect.TypeFor[wire.BeginProgressArgs]()},
+	{"wire.BeginProgressResult", reflect.TypeFor[wire.BeginProgressResult]()},
+	{"wire.BendAllowanceArgs", reflect.TypeFor[wire.BendAllowanceArgs]()},
+	{"wire.BendAllowanceResult", reflect.TypeFor[wire.BendAllowanceResult]()},
 	{"wire.BendInfo", reflect.TypeFor[wire.BendInfo]()},
 	{"wire.BendOrderInfo", reflect.TypeFor[wire.BendOrderInfo]()},
 	{"wire.BendOrderResult", reflect.TypeFor[wire.BendOrderResult]()},
@@ -83,10 +89,4 @@ var fixtureGroup7 = []fixtureType{
 	{"wire.CircularPatternFeatureArgs", reflect.TypeFor[wire.CircularPatternFeatureArgs]()},
 	{"wire.ClickViewportArgs", reflect.TypeFor[wire.ClickViewportArgs]()},
 	{"wire.ClickViewportResult", reflect.TypeFor[wire.ClickViewportResult]()},
-	{"wire.ClientApplicationInfo", reflect.TypeFor[wire.ClientApplicationInfo]()},
-	{"wire.ClientGraphicsInfo", reflect.TypeFor[wire.ClientGraphicsInfo]()},
-	{"wire.ClientOperationEvent", reflect.TypeFor[wire.ClientOperationEvent]()},
-	{"wire.CloseAllDocumentsArgs", reflect.TypeFor[wire.CloseAllDocumentsArgs]()},
-	{"wire.CloseDocumentArgs", reflect.TypeFor[wire.CloseDocumentArgs]()},
-	{"wire.CloseDocumentsResult", reflect.TypeFor[wire.CloseDocumentsResult]()},
 }

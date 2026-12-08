@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityAssemblyPlaceByDefinitionBatch(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyPlaceByDefinitionBatch})
+	checkGoGroup(t, c, "Assembly", "PlaceByDefinitionBatch")
+}
+
+func TestRustParityAssemblyRemove(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyRemove})
+	checkGoGroup(t, c, "Assembly", "Remove")
+}
+
+func TestRustParityAssemblyReplace(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyReplace})
+	checkGoGroup(t, c, "Assembly", "Replace")
+}
+
+func TestRustParityAssemblySetBOMStructure(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblySetBOMStructure})
+	checkGoGroup(t, c, "Assembly", "SetBOMStructure")
+}
+
+func TestRustParityAssemblySetFlexible(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblySetFlexible})
+	checkGoGroup(t, c, "Assembly", "SetFlexible")
+}
+
 func TestRustParityAssemblySetFlexibleChild(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblySetFlexibleChild})
 	checkGoGroup(t, c, "Assembly", "SetFlexibleChild")
@@ -132,29 +157,4 @@ func TestRustParityBodyExistingFacets(t *testing.T) {
 func TestRustParityBodyExistingStrokes(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBodyExistingStrokes})
 	checkGoGroup(t, c, "Body", "ExistingStrokes")
-}
-
-func TestRustParityBodyFaceCalculateFacets(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFaceCalculateFacets})
-	checkGoGroup(t, c, "Body", "FaceCalculateFacets")
-}
-
-func TestRustParityBodyFaceCalculateStrokes(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFaceCalculateStrokes})
-	checkGoGroup(t, c, "Body", "FaceCalculateStrokes")
-}
-
-func TestRustParityBodyFaceEvaluate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyFaceEvaluate})
-	checkGoGroup(t, c, "Body", "FaceEvaluate")
-}
-
-func TestRustParityBodyFaceGeometry(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyFaceGeometry})
-	checkGoGroup(t, c, "Body", "FaceGeometry")
-}
-
-func TestRustParityBodyFacetTolerances(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyFacetTolerances})
-	checkGoGroup(t, c, "Body", "FacetTolerances")
 }

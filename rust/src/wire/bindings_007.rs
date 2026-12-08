@@ -4,6 +4,32 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDSJointInfo is one row of the DS-joint set: its id, kind, name, and per-DOF imposed-motion\nbreakdown — the kinematic (degrees-of-freedom) view of a joint that motion/simulation\nconsumers read.\n```"]
+pub struct DSJointInfo {
+    pub id: u64 => required("id");
+    pub type_: String => required("type");
+    pub name: String => required("name");
+    pub a: crate::wire::ConstraintGeomRef => required("a");
+    pub b: crate::wire::ConstraintGeomRef => required("b");
+    pub degrees_of_freedom: Option<Vec<crate::wire::DSDOFInfo>> => required("degreesOfFreedom");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDSJointResult is the reply of the single DS-joint operations.\n```"]
+pub struct DSJointResult {
+    pub joint: crate::wire::DSJointInfo => required("joint");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDSJointsResult is the reply of [MethodDSJointsList]: the DS-joint set.\n```"]
+pub struct DSJointsResult {
+    pub joints: Option<Vec<crate::wire::DSJointInfo>> => required("joints");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDatabaseUnitsResult is the evaluated database-unit value of an expression and\nthe category it resolved to (response of\n[MethodUnitsGetDatabaseUnitsFromExpression]).\n```"]
 pub struct DatabaseUnitsResult {
     pub value: f64 => finite("value");
@@ -429,35 +455,5 @@ generated_dto! {
 #[doc = "```text\nDimensionSetResult is the response of the dimension-set methods: the created dimensions.\n```"]
 pub struct DimensionSetResult {
     pub dimensions: Option<Vec<crate::wire::DrawingDimensionInfo>> => required("dimensions");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDimensionStyleInfo is the JSON shape of a dimension style.\n```"]
-pub struct DimensionStyleInfo {
-    pub name: String => required("name");
-    pub text_height_mm: f64 => finite("textHeightMm");
-    pub arrow_size_mm: f64 => finite("arrowSizeMm");
-    pub decimal_places: i64 => required("decimalPlaces");
-#[doc = "```text\ntypes.DimensionUnit spelling (\"mm\"/\"in\")\n```"]
-    pub unit: String => required("unit");
-    pub line_weight_mm: f64 => finite("lineWeightMm");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDisplayHelpArgs is the request of [MethodHelpDisplay]: open a topic of a\nregistered source (\"\" ⇒ the host's own documentation).\n```"]
-pub struct DisplayHelpArgs {
-    pub source: String => omitted("source", "crate::json::is_zero");
-    pub topic: String => omitted("topic", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDisplayModeInfo is one entry of [ListDisplayModesResult]: a selectable mode, its label, and\nwhether it is the active one — enough to populate a display-mode picker.\n```"]
-pub struct DisplayModeInfo {
-    pub mode: crate::types::DisplayModeEnum => required("mode");
-    pub name: String => required("name");
-    pub active: bool => required("active");
 }
 }

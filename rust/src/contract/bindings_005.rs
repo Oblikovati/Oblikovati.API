@@ -3,6 +3,88 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+#[doc = "```text\nTransientCurves3d constructs the 3D transient curves. Constructors error on degenerate\ninput (zero directions, non-positive radii, malformed knot vectors).\n```"]
+pub trait TransientCurves3d {
+    fn create_arc(
+        &self,
+        center: crate::types::Point,
+        normal: crate::types::UnitVector,
+        reference: crate::types::UnitVector,
+        radius: f64,
+        start_angle: f64,
+        sweep_angle: f64,
+    ) -> Result<std::sync::Arc<dyn crate::contract::Arc3d>, crate::Error>;
+    fn create_arc_by_three_points(
+        &self,
+        start: crate::types::Point,
+        on: crate::types::Point,
+        end: crate::types::Point,
+    ) -> Result<std::sync::Arc<dyn crate::contract::Arc3d>, crate::Error>;
+    fn create_b_spline_curve(
+        &self,
+        def: crate::types::BSplineCurveDef,
+    ) -> Result<std::sync::Arc<dyn crate::contract::BSplineCurve>, crate::Error>;
+    fn create_circle(
+        &self,
+        center: crate::types::Point,
+        normal: crate::types::UnitVector,
+        radius: f64,
+    ) -> Result<std::sync::Arc<dyn crate::contract::Circle>, crate::Error>;
+    fn create_circle_by_three_points(
+        &self,
+        a: crate::types::Point,
+        b: crate::types::Point,
+        c: crate::types::Point,
+    ) -> Result<std::sync::Arc<dyn crate::contract::Circle>, crate::Error>;
+    fn create_ellipse_full(
+        &self,
+        center: crate::types::Point,
+        normal: crate::types::UnitVector,
+        major_axis: crate::types::UnitVector,
+        major_radius: f64,
+        minor_radius: f64,
+    ) -> Result<std::sync::Arc<dyn crate::contract::EllipseFull>, crate::Error>;
+    fn create_elliptical_arc(
+        &self,
+        center: crate::types::Point,
+        normal: crate::types::UnitVector,
+        major_axis: crate::types::UnitVector,
+        major_radius: f64,
+        minor_radius: f64,
+        start_angle: f64,
+        sweep_angle: f64,
+    ) -> Result<std::sync::Arc<dyn crate::contract::EllipticalArc>, crate::Error>;
+    fn create_fitted_b_spline_curve(
+        &self,
+        through: Option<Vec<crate::types::Point>>,
+    ) -> Result<std::sync::Arc<dyn crate::contract::BSplineCurve>, crate::Error>;
+    fn create_helix(
+        &self,
+        base: crate::types::Point,
+        axis: crate::types::UnitVector,
+        reference: crate::types::UnitVector,
+        start_radius: f64,
+        pitch: f64,
+        taper_per_turn: f64,
+        turns: f64,
+        clockwise: bool,
+    ) -> Result<std::sync::Arc<dyn crate::contract::Helix>, crate::Error>;
+    fn create_line(
+        &self,
+        root: crate::types::Point,
+        direction: crate::types::UnitVector,
+    ) -> Result<std::sync::Arc<dyn crate::contract::Line>, crate::Error>;
+    fn create_line_segment(
+        &self,
+        start: crate::types::Point,
+        end: crate::types::Point,
+    ) -> Result<std::sync::Arc<dyn crate::contract::LineSegment>, crate::Error>;
+    fn create_polyline(
+        &self,
+        points: Option<Vec<crate::types::Point>>,
+    ) -> Result<std::sync::Arc<dyn crate::contract::Polyline3d>, crate::Error>;
+}
+
 #[doc = "```text\nTransientGeometry is the single discoverable construction point for the\ntransient-geometry vocabulary (M01-F05, #602) — the reference factory of the\nsame name. Value types (points, vectors, matrices, boxes) are pure data with\ntheir math implemented in [oblikovati.org/api/types]; this factory exists for\nthe curve/surface objects, whose construction validates inputs and whose\nevaluation runs against the host kernel. Constructors error on degenerate\ninput (zero directions, non-positive radii, malformed knot vectors) — they\nnever return a half-valid curve.\n\nExample:\n\n\tcircle, err := tg.CreateCircle(types.NewPoint(0, 0, 0), zAxis, 2.5)\n\tp := circle.Evaluate(0.25) // a quarter of the way around\n\nThe vocabulary is segregated into three embedded capability families\n([TransientCurves3d], [TransientCurves2d], [TransientSurfaces]) so a consumer or\nfake that needs only one axis depends only on that family (Interface Segregation,\naudit I9). TransientGeometry stays their union, so every existing implementer and\ncaller is unaffected — new host code and add-in helpers should accept the narrowest\nfamily they use, not the whole union.\n```"]
 pub trait TransientGeometry:
     crate::contract::TransientCurves3d

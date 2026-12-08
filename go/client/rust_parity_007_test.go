@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityDockableWindowsSetVisible(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDockableWindowsSetVisible})
+	checkGoGroup(t, c, "DockableWindows", "SetVisible")
+}
+
+func TestRustParityDocumentsActivate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsActivate})
+	checkGoGroup(t, c, "Documents", "Activate")
+}
+
+func TestRustParityDocumentsAddAttachment(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsAddAttachment})
+	checkGoGroup(t, c, "Documents", "AddAttachment")
+}
+
+func TestRustParityDocumentsAddInterest(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsAddInterest})
+	checkGoGroup(t, c, "Documents", "AddInterest")
+}
+
+func TestRustParityDocumentsAttachments(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsListAttachments})
+	checkGoGroup(t, c, "Documents", "Attachments")
+}
+
 func TestRustParityDocumentsBatchSave(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsBatchSave})
 	checkGoGroup(t, c, "Documents", "BatchSave")
@@ -132,29 +157,4 @@ func TestRustParityDocumentsSaveAs(t *testing.T) {
 func TestRustParityDocumentsSaveCopyAs(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsSaveCopyAs})
 	checkGoGroup(t, c, "Documents", "SaveCopyAs")
-}
-
-func TestRustParityDocumentsSetEndOfPart(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentSetEndOfPart})
-	checkGoGroup(t, c, "Documents", "SetEndOfPart")
-}
-
-func TestRustParityDocumentsSetProperty(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsSetProperty})
-	checkGoGroup(t, c, "Documents", "SetProperty")
-}
-
-func TestRustParityDocumentsSetSketchSettings(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentSetSketchSettings})
-	checkGoGroup(t, c, "Documents", "SetSketchSettings")
-}
-
-func TestRustParityDocumentsSetUnits(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsSetUnits})
-	checkGoGroup(t, c, "Documents", "SetUnits")
-}
-
-func TestRustParityDocumentsSubTypes(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsListSubTypes})
-	checkGoGroup(t, c, "Documents", "SubTypes")
 }

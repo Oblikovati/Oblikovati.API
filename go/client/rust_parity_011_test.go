@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityFilesReferences(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFilesListReferences})
+	checkGoGroup(t, c, "Files", "References")
+}
+
+func TestRustParityFilesReplaceReference(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFilesReplaceReference})
+	checkGoGroup(t, c, "Files", "ReplaceReference")
+}
+
+func TestRustParityFlatPatternActivateOrientation(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFlatPatternActivateOrientation})
+	checkGoGroup(t, c, "FlatPattern", "ActivateOrientation")
+}
+
+func TestRustParityFlatPatternAddCenterline(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFlatPatternAddCenterline})
+	checkGoGroup(t, c, "FlatPattern", "AddCenterline")
+}
+
+func TestRustParityFlatPatternAddOrientation(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFlatPatternAddOrientation})
+	checkGoGroup(t, c, "FlatPattern", "AddOrientation")
+}
+
 func TestRustParityFlatPatternDeleteCenterline(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFlatPatternDeleteCenterline})
 	checkGoGroup(t, c, "FlatPattern", "DeleteCenterline")
@@ -132,29 +157,4 @@ func TestRustParityGraphicsList(t *testing.T) {
 func TestRustParityGraphicsRegisterColorMapper(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodClientGraphicsRegisterMapper})
 	checkGoGroup(t, c, "Graphics", "RegisterColorMapper")
-}
-
-func TestRustParityGraphicsSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodClientGraphicsSet})
-	checkGoGroup(t, c, "Graphics", "Set")
-}
-
-func TestRustParityGraphicsSetLegend(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodClientGraphicsSetLegend})
-	checkGoGroup(t, c, "Graphics", "SetLegend")
-}
-
-func TestRustParityGraphicsSetNodeSelectable(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodGraphicsNodeSetSelectable})
-	checkGoGroup(t, c, "Graphics", "SetNodeSelectable")
-}
-
-func TestRustParityGraphicsSetNodeTransform(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodGraphicsNodeSetTransform})
-	checkGoGroup(t, c, "Graphics", "SetNodeTransform")
-}
-
-func TestRustParityGraphicsSetNodeVisible(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodGraphicsNodeSetVisible})
-	checkGoGroup(t, c, "Graphics", "SetNodeVisible")
 }

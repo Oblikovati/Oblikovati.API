@@ -4,6 +4,37 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nListErrorsResult is the response of [MethodErrorsList]: the message tree and the\naggregate flags (the ErrorManager HasErrors/HasWarnings equivalents).\n```"]
+pub struct ListErrorsResult {
+    pub root: crate::wire::MessageSectionView => required("root");
+    pub has_errors: bool => required("hasErrors");
+    pub has_warnings: bool => required("hasWarnings");
+    pub last_message: String => omitted("lastMessage", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListFeatureKindsResult is the response of [MethodFeaturesList].\n```"]
+pub struct ListFeatureKindsResult {
+    pub kinds: Option<Vec<crate::wire::FeatureKindInfo>> => required("kinds");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListFileReferencesResult is the response of [MethodFilesListReferences].\n```"]
+pub struct ListFileReferencesResult {
+    pub references: Option<Vec<crate::wire::FileReferenceInfo>> => required("references");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListFontsResult is the response of [MethodFontsList]: every face the picker can offer — the\napplication's bundled faces plus the fonts installed on the host.\n```"]
+pub struct ListFontsResult {
+    pub faces: Option<Vec<crate::wire::FontFace>> => required("faces");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nListHighlightSetsResult is the response of [MethodModelHighlightSetList].\n```"]
 pub struct ListHighlightSetsResult {
     pub sets: Option<Vec<crate::wire::HighlightSetInfo>> => required("sets");
@@ -408,48 +439,5 @@ pub struct MassPropertiesArgs {
     pub density_g_cm3: f64 => omitted_finite("densityGCm3", "crate::json::is_zero");
 #[doc = "```text\nAccuracy is the tessellation fidelity (\"low\"/\"medium\"/\"high\"; empty ⇒ medium).\n```"]
     pub accuracy: String => omitted("accuracy", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMassPropertiesResult is the response of [MethodAnalysisMassProperties]: the part's combined\ngeometry properties (over all its solid bodies), mass, and mass moment of inertia about the\ncentroid. Lengths are millimetres; inertia is g·mm².\n```"]
-pub struct MassPropertiesResult {
-    pub volume_mm3: f64 => finite("volumeMm3");
-    pub surface_area_mm2: f64 => finite("surfaceAreaMm2");
-    pub mass_g: f64 => finite("massG");
-    pub density_g_cm3: f64 => finite("densityGCm3");
-    pub centroid_x_mm: f64 => finite("centroidXMm");
-    pub centroid_y_mm: f64 => finite("centroidYMm");
-    pub centroid_z_mm: f64 => finite("centroidZMm");
-#[doc = "```text\nMass moment of inertia about the centroid (g·mm²); Ixy/Iyz/Izx are products of inertia.\n```"]
-    pub inertia_xx_gmm2: f64 => finite("inertiaXxGmm2");
-    pub inertia_yy_gmm2: f64 => finite("inertiaYyGmm2");
-    pub inertia_zz_gmm2: f64 => finite("inertiaZzGmm2");
-    pub inertia_xy_gmm2: f64 => finite("inertiaXyGmm2");
-    pub inertia_yz_gmm2: f64 => finite("inertiaYzGmm2");
-    pub inertia_zx_gmm2: f64 => finite("inertiaZxGmm2");
-#[doc = "```text\nPrincipal moments of inertia (g·mm²) and their axes (unit vectors, rows aligned to the\nmoments) about the centroid.\n```"]
-    pub principal_moments_gmm2: [f64; 3] => finite("principalMomentsGmm2");
-    pub principal_axes: [[f64; 3]; 3] => finite("principalAxes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMaterialInfo is the JSON shape of a material: identity, density, the property groups,\nand the id of the appearance it renders with.\n```"]
-pub struct MaterialInfo {
-    pub id: String => required("id");
-    pub display_name: String => required("displayName");
-    pub source: String => required("source");
-    pub density: f64 => finite("density");
-    pub mechanical: crate::types::Mechanical => required("mechanical");
-    pub thermal: crate::types::Thermal => required("thermal");
-    pub electrical: crate::types::Electrical => required("electrical");
-#[doc = "```text\nMagnetic carries the magnetostatics constitutive data (μr, Br, Hc, Bsat) for\nsoft-magnetic cores and permanent magnets; the zero value is a non-magnetic material.\n```"]
-    pub magnetic: crate::types::Magnetic => required("magnetic");
-#[doc = "```text\nIsotropyClass is \"isotropic\" (or empty), \"orthotropic\", or \"transversely-isotropic\".\n```"]
-    pub isotropy_class: String => omitted("isotropyClass", "crate::json::is_zero");
-#[doc = "```text\nAnisotropic carries the direction-dependent elastic constants when IsotropyClass is\nnot isotropic; zero-valued otherwise.\n```"]
-    pub anisotropic: crate::types::AnisotropicElastic => required("anisotropic");
-    pub appearance_id: String => required("appearanceId");
 }
 }

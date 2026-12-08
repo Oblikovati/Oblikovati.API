@@ -4,6 +4,29 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nCaptureViewportArgs is the request of [MethodViewportCapture]: write the active document's viewport\nframebuffer to a PNG at Path (empty ⇒ a default temp location). The capture reflects the NEXT\nrendered frame, so the host writes the file asynchronously and the caller reads it once written.\n\nRealistic display mode (types.RealisticRendering, #2149) is NOT reflected: that mode's path-traced\nresult composites directly onto the application window's swapchain, bypassing the offscreen\nframebuffer this method reads back, so the file keeps showing the last raster-mode frame. Use\n[CaptureWindowArgs] instead when the active display mode is Realistic.\n```"]
+pub struct CaptureViewportArgs {
+    pub path: String => omitted("path", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCaptureViewportResult is the reply of [MethodViewportCapture]: the PNG path the host will write and\nthe viewport's pixel size. The file appears within a frame of the call (poll Path / its mtime).\n```"]
+pub struct CaptureViewportResult {
+    pub path: String => required("path");
+    pub width: i64 => required("width");
+    pub height: i64 => required("height");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCaptureWindowArgs is the request of [MethodViewportCaptureWindow]: write the WHOLE application\nwindow — the ImGui chrome (ribbon, browser, dialogs) composited with the 3D viewport, i.e.\neverything the user sees — to a PNG at Path (empty ⇒ a default temp location). Unlike\n[CaptureViewportArgs], which captures only the 3D framebuffer, this captures the full swapchain\nimage, so it shows open dialogs and UI state. The host writes the file asynchronously (within a\nframe); the caller reads it once written.\n```"]
+pub struct CaptureWindowArgs {
+    pub path: String => omitted("path", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nCaptureWindowResult is the reply of [MethodViewportCaptureWindow]: the PNG path the host will write\nand the window's pixel size. The file appears within a frame of the call (poll Path / its mtime).\n```"]
 pub struct CaptureWindowResult {
     pub path: String => required("path");
@@ -435,31 +458,5 @@ generated_dto! {
 #[doc = "```text\nConstraintResult is the reply of the single-constraint add operations: the new\nconstraint's info (after the assembly re-solves).\n```"]
 pub struct ConstraintResult {
     pub constraint: crate::wire::AssemblyConstraintInfo => required("constraint");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConstraintStatusResult is the response of [MethodSketchConstraintStatus]: the sketch's\nconstraint state without moving geometry (a non-mutating DOF analysis). Status is a\n[oblikovati.org/api/types.ConstraintStatus]; DOF is the remaining free degrees\nof freedom; Variables/Equations are the system size; Redundant counts the dependent\nconstraints (> 0 ⇒ over-constrained).\n```"]
-pub struct ConstraintStatusResult {
-    pub status: String => required("status");
-    pub dof: i64 => required("dof");
-    pub variables: i64 => required("variables");
-    pub equations: i64 => required("equations");
-    pub redundant: i64 => required("redundant");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConstraintsResult is the reply of [MethodAssemblyConstraintsList]: the active assembly's\nconstraint set in creation order.\n```"]
-pub struct ConstraintsResult {
-    pub constraints: Option<Vec<crate::wire::AssemblyConstraintInfo>> => required("constraints");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nContactMemberArgs adds or removes an occurrence to/from a contact set.\n```"]
-pub struct ContactMemberArgs {
-    pub set: u64 => required("set");
-    pub occurrence: u64 => required("occurrence");
 }
 }

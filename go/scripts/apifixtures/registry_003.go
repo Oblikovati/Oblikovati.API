@@ -9,6 +9,7 @@ import (
 )
 
 var fixtureGroup3 = []fixtureType{
+	{"types.GridCell", reflect.TypeFor[types.GridCell]()},
 	{"types.GridTrack", reflect.TypeFor[types.GridTrack]()},
 	{"types.GridTrackKind", reflect.TypeFor[types.GridTrackKind]()},
 	{"types.GroundShadowEnum", reflect.TypeFor[types.GroundShadowEnum]()},
@@ -20,6 +21,7 @@ var fixtureGroup3 = []fixtureType{
 	{"types.HoleNoteQuantity", reflect.TypeFor[types.HoleNoteQuantity]()},
 	{"types.InspectionDimension", reflect.TypeFor[types.InspectionDimension]()},
 	{"types.InspectionShape", reflect.TypeFor[types.InspectionShape]()},
+	{"types.InstallOriginKind", reflect.TypeFor[types.InstallOriginKind]()},
 	{"types.IsotropyClass", reflect.TypeFor[types.IsotropyClass]()},
 	{"types.KeyChord", reflect.TypeFor[types.KeyChord]()},
 	{"types.LegendPlacement", reflect.TypeFor[types.LegendPlacement]()},
@@ -87,6 +89,4 @@ var fixtureGroup3 = []fixtureType{
 	{"types.PlotSeriesKind", reflect.TypeFor[types.PlotSeriesKind]()},
 	{"types.Point", reflect.TypeFor[types.Point]()},
 	{"types.Point2d", reflect.TypeFor[types.Point2d]()},
-	{"types.PointCloudDisplayMode", reflect.TypeFor[types.PointCloudDisplayMode]()},
-	{"types.PointInferenceKind", reflect.TypeFor[types.PointInferenceKind]()},
 }

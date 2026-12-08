@@ -9,6 +9,7 @@ import (
 )
 
 var fixtureGroup2 = []fixtureType{
+	{"types.ChamferType", reflect.TypeFor[types.ChamferType]()},
 	{"types.ClientGraphicsTypeEnum", reflect.TypeFor[types.ClientGraphicsTypeEnum]()},
 	{"types.Color", reflect.TypeFor[types.Color]()},
 	{"types.Color3", reflect.TypeFor[types.Color3]()},
@@ -88,5 +89,4 @@ var fixtureGroup2 = []fixtureType{
 	{"types.GraphicsPrimitiveKind", reflect.TypeFor[types.GraphicsPrimitiveKind]()},
 	{"types.GraphicsSelectabilityEnum", reflect.TypeFor[types.GraphicsSelectabilityEnum]()},
 	{"types.GraphicsVisibilityEnum", reflect.TypeFor[types.GraphicsVisibilityEnum]()},
-	{"types.GridCell", reflect.TypeFor[types.GridCell]()},
 }

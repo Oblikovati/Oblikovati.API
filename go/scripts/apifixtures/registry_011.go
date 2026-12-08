@@ -9,6 +9,12 @@ import (
 )
 
 var fixtureGroup11 = []fixtureType{
+	{"wire.FitPointCloudPlaneResult", reflect.TypeFor[wire.FitPointCloudPlaneResult]()},
+	{"wire.FlatBendLineInfo", reflect.TypeFor[wire.FlatBendLineInfo]()},
+	{"wire.FlatEdgeInfo", reflect.TypeFor[wire.FlatEdgeInfo]()},
+	{"wire.FlatFaceInfo", reflect.TypeFor[wire.FlatFaceInfo]()},
+	{"wire.FlatPatternInfo", reflect.TypeFor[wire.FlatPatternInfo]()},
+	{"wire.FlatPatternOrientationInfo", reflect.TypeFor[wire.FlatPatternOrientationInfo]()},
 	{"wire.FlatPatternSettings", reflect.TypeFor[wire.FlatPatternSettings]()},
 	{"wire.FlatPunchInfo", reflect.TypeFor[wire.FlatPunchInfo]()},
 	{"wire.FlipWorkPlaneArgs", reflect.TypeFor[wire.FlipWorkPlaneArgs]()},
@@ -83,10 +89,4 @@ var fixtureGroup11 = []fixtureType{
 	{"wire.LineStyleInfo", reflect.TypeFor[wire.LineStyleInfo]()},
 	{"wire.ListAddInsResult", reflect.TypeFor[wire.ListAddInsResult]()},
 	{"wire.ListAppearancesResult", reflect.TypeFor[wire.ListAppearancesResult]()},
-	{"wire.ListAttachmentsArgs", reflect.TypeFor[wire.ListAttachmentsArgs]()},
-	{"wire.ListAttachmentsResult", reflect.TypeFor[wire.ListAttachmentsResult]()},
-	{"wire.ListAttributeSetsArgs", reflect.TypeFor[wire.ListAttributeSetsArgs]()},
-	{"wire.ListAttributeSetsResult", reflect.TypeFor[wire.ListAttributeSetsResult]()},
-	{"wire.ListAttributesArgs", reflect.TypeFor[wire.ListAttributesArgs]()},
-	{"wire.ListAttributesResult", reflect.TypeFor[wire.ListAttributesResult]()},
 }

@@ -4,6 +4,54 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nShowPromptResult is the response of [MethodPromptsShow]: when Resolved is true the\nremembered Answer is final and no event follows; otherwise the prompt is pending\nand the answer arrives as a [PromptAnsweredEvent].\n```"]
+pub struct ShowPromptResult {
+    pub resolved: bool => required("resolved");
+    pub answer: String => omitted("answer", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShowTaskPanelArgs is the request of [MethodTaskPanelShow].\n```"]
+pub struct ShowTaskPanelArgs {
+    pub panel: crate::wire::TaskPanelSpec => required("panel");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShowTriadArgs is the request of [MethodTriadShow] (and [MethodTriadUpdate]).\n```"]
+pub struct ShowTriadArgs {
+    pub triad: crate::wire::TriadSpec => required("triad");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShowWebDialogArgs is the request of [MethodDialogsShowWebDialog]: create the web\nview or replace its title/URL if it exists.\n```"]
+pub struct ShowWebDialogArgs {
+    pub dialog: crate::wire::WebDialogSpec => required("dialog");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShrinkwrapCreateArgs is the request of [MethodAssemblyShrinkwrapCreate]: derive the\nopen assembly document Source into the active part as a simplified, lightweight base\nbody. RemoveStyle/MinPartVolume drop parts before merging (MinPartVolume in document\nunits³ applies to RemoveSmallParts); EnvelopeStyle replaces the kept parts with\nbounding-box proxies; PatchHoles fills internal voids first; MaxHoleDiameter (when > 0,\ndocument units) caps surface-opening through-holes/pockets no wider than it, closing them\nflush while keeping the real outer geometry. The zero options reduce to a plain include-all\nderive.\n```"]
+pub struct ShrinkwrapCreateArgs {
+    pub source: u64 => required("source");
+    pub remove_style: crate::types::ShrinkwrapRemoveStyle => omitted("removeStyle", "crate::json::is_zero");
+    pub min_part_volume: f64 => omitted_finite("minPartVolume", "crate::json::is_zero");
+    pub envelope_style: crate::types::ShrinkwrapEnvelopeStyle => omitted("envelopeStyle", "crate::json::is_zero");
+    pub patch_holes: bool => omitted("patchHoles", "crate::json::is_zero");
+    pub max_hole_diameter: f64 => omitted_finite("maxHoleDiameter", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketch3DArgs is the request of the per-3D-sketch methods that take only a target:\n[MethodSketch3DGet], [MethodSketch3DEdit], [MethodSketch3DExitEdit],\n[MethodSketch3DSolve], [MethodSketch3DDelete], [MethodSketch3DEntities],\n[MethodSketch3DConstraints], [MethodSketch3DDimensions],\n[MethodSketch3DConstraintStatus]. SketchIndex is the sketch's index in the active\npart's 3D-sketch collection (as returned by [MethodSketch3DCreate]/[MethodSketch3DList]).\n```"]
+pub struct Sketch3DArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSketch3DEntityInfo is one enumerated entity from [MethodSketch3DEntities]: its index,\nsession id, kind ([oblikovati.org/api/types.Sketch3DEntityKind]), construction\nflag, the defining points (each [x,y,z] in model database units, cm), and a radius for\ncircular kinds (0 otherwise). MoveableStatus answers whether interactive tools may\ndrag the entity ([oblikovati.org/api/types.GeometryMoveableStatus] wire spelling —\nM06-F11, Oblikovati/Oblikovati#626).\n```"]
 pub struct Sketch3DEntityInfo {
     pub index: i64 => required("index");
@@ -405,56 +453,5 @@ generated_dto! {
 #[doc = "```text\nStringResult is a single formatted/normalized string (response of the\nvalue-formatting and locale/type-name methods).\n```"]
 pub struct StringResult {
     pub value: String => required("value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nStrokeSetResult is the wireframe payload: every edge sampled into a\npolyline; PolylineLengths gives each polyline's point count, in order,\nover the shared VertexCoordinates.\n```"]
-pub struct StrokeSetResult {
-    pub vertex_count: i64 => required("vertexCount");
-    pub vertex_coordinates: Option<Vec<f64>> => omitted_finite("vertexCoordinates", "crate::json::slice_is_empty");
-    pub polyline_count: i64 => required("polylineCount");
-    pub polyline_lengths: Option<Vec<i64>> => omitted("polylineLengths", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nStyleChangedEvent is the payload of the [EventStyleAdded] / [EventStyleChanged] /\n[EventStyleDeleted] push events: the style that changed and its kind (\"color\" / \"lighting\").\n```"]
-pub struct StyleChangedEvent {
-    pub name: String => required("name");
-    pub kind: String => required("kind");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nStyleLibrariesResult is the response of [MethodStylesListLibraries]: the loaded libraries in\ncascade order.\n```"]
-pub struct StyleLibrariesResult {
-    pub libraries: Option<Vec<crate::wire::StyleLibraryInfo>> => required("libraries");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nStyleLibraryInfo is one entry of [StyleLibrariesResult]: a loaded style library and its\ncascade position (lower Order shadows higher Order for a same-named style).\n```"]
-pub struct StyleLibraryInfo {
-    pub name: String => required("name");
-    pub path: String => required("path");
-    pub order: i64 => required("order");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSubmitCommandLineArgs is the request of [MethodCommandLineSubmit]: one line of Command\nWindow input — a command word (\"EXTRUDE\"), an alias (\"E\"), a coordinate/value/keyword for\nthe active command's current step (\"10,5\", \"25\", \"Close\"), or \"\" to finish/repeat. The\nhost drives the same command-line REPL the UI uses, so an add-in or MCP tool can model\nheadlessly: submit \"LINE\", then \"0,0\", then \"10,0\".\n```"]
-pub struct SubmitCommandLineArgs {
-    pub line: String => required("line");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSubstituteComponentsArgs is the request of [MethodAssemblySubstitute]: suppress the\nSource occurrences (by session id) and add one occurrence, named Name at Transform, that\ninstances the simplified component held by the open Document (by document id) — the\n\"substitute representation\" of the sources.\n```"]
-pub struct SubstituteComponentsArgs {
-    pub sources: Option<Vec<u64>> => required("sources");
-    pub document: u64 => required("document");
-    pub name: String => required("name");
-    pub transform: crate::types::Matrix => raw(rename = "transform");
 }
 }

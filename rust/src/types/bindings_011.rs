@@ -3,6 +3,44 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const TRIAD_Y_RING: crate::types::TriadSegment = crate::types::TriadSegment(8);
+
+pub const TRIAD_YZ_PLANE: crate::types::TriadSegment = crate::types::TriadSegment(5);
+
+pub const TRIAD_Z_AXIS: crate::types::TriadSegment = crate::types::TriadSegment(3);
+
+pub const TRIAD_Z_RING: crate::types::TriadSegment = crate::types::TriadSegment(9);
+
+pub const TRIM_SOLID_SPLIT: crate::types::SplitType = crate::types::SplitType(32769);
+
+pub const TRIM_TO_BEND_BEND_TRANSITION: crate::types::BendTransition =
+    crate::types::BendTransition(4);
+
+pub const UI_TIER_HEADLESS: crate::types::AddInUITier =
+    crate::types::AddInUITier(std::borrow::Cow::Borrowed("headless"));
+
+pub const UI_TIER_INSPECTOR: crate::types::AddInUITier =
+    crate::types::AddInUITier(std::borrow::Cow::Borrowed("inspector"));
+
+pub const UI_TIER_UNSPECIFIED: crate::types::AddInUITier =
+    crate::types::AddInUITier(std::borrow::Cow::Borrowed(""));
+
+pub const UI_TIER_UTILITY: crate::types::AddInUITier =
+    crate::types::AddInUITier(std::borrow::Cow::Borrowed("utility"));
+
+pub const UI_TIER_WORKBENCH: crate::types::AddInUITier =
+    crate::types::AddInUITier(std::borrow::Cow::Borrowed("workbench"));
+
+pub const UNDEFINED_EDGE_COLLECTION: crate::types::EdgeCollectionKind =
+    crate::types::EdgeCollectionKind(27652);
+
+generated_scalar! { integer,
+#[doc = "```text\nUnfoldMethodType names how a bend's flat length (its bend allowance) is computed when\nthe part is developed into its flat pattern. The three methods are the industry\nstandard set: a single K-factor, a per-angle bend table, or a custom equation.\n```"]
+pub struct UnfoldMethodType(pub i32);
+}
+
+pub const UNIQUE_SOLUTION: crate::types::SolutionNature = crate::types::SolutionNature(1);
+
 pub const UNITS_ANGLE: crate::types::UnitsType = crate::types::UnitsType(2);
 
 pub const UNITS_AREA: crate::types::UnitsType = crate::types::UnitsType(3);
@@ -47,6 +85,60 @@ pub const UNKNOWN_VIEW_TYPE: crate::types::ViewTypeEnum = crate::types::ViewType
 
 pub const UP_TO_DATE_CACHED_GRAPHICS: crate::types::CachedGraphicsStatusEnum =
     crate::types::CachedGraphicsStatusEnum(103171);
+
+generated_scalar! { string,
+#[doc = "```text\nUpdateChannel selects the release stream checked by the updater (Oblikovati/Oblikovati#4313, #4315).\nExample: `channel := types.UpdateChannelStable`.\n```"]
+pub struct UpdateChannel(pub std::borrow::Cow<'static, str>);
+}
+
+pub const UPDATE_CHANNEL_NIGHTLY: crate::types::UpdateChannel =
+    crate::types::UpdateChannel(std::borrow::Cow::Borrowed("nightly"));
+
+pub const UPDATE_CHANNEL_STABLE: crate::types::UpdateChannel =
+    crate::types::UpdateChannel(std::borrow::Cow::Borrowed("stable"));
+
+generated_scalar! { string,
+#[doc = "```text\nUpdatePhase reports the current lifecycle stage of the application updater (Oblikovati/Oblikovati#4315).\nExample: `phase := types.UpdatePhaseUpToDate`.\n```"]
+pub struct UpdatePhase(pub std::borrow::Cow<'static, str>);
+}
+
+pub const UPDATE_PHASE_APPLYING: crate::types::UpdatePhase =
+    crate::types::UpdatePhase(std::borrow::Cow::Borrowed("applying"));
+
+pub const UPDATE_PHASE_CHECKING: crate::types::UpdatePhase =
+    crate::types::UpdatePhase(std::borrow::Cow::Borrowed("checking"));
+
+pub const UPDATE_PHASE_DOWNLOADING: crate::types::UpdatePhase =
+    crate::types::UpdatePhase(std::borrow::Cow::Borrowed("downloading"));
+
+pub const UPDATE_PHASE_FAILED: crate::types::UpdatePhase =
+    crate::types::UpdatePhase(std::borrow::Cow::Borrowed("failed"));
+
+pub const UPDATE_PHASE_IDLE: crate::types::UpdatePhase =
+    crate::types::UpdatePhase(std::borrow::Cow::Borrowed("idle"));
+
+pub const UPDATE_PHASE_READY_TO_APPLY: crate::types::UpdatePhase =
+    crate::types::UpdatePhase(std::borrow::Cow::Borrowed("ready_to_apply"));
+
+pub const UPDATE_PHASE_UP_TO_DATE: crate::types::UpdatePhase =
+    crate::types::UpdatePhase(std::borrow::Cow::Borrowed("up_to_date"));
+
+pub const UPDATE_PHASE_UPDATE_AVAILABLE: crate::types::UpdatePhase =
+    crate::types::UpdatePhase(std::borrow::Cow::Borrowed("update_available"));
+
+generated_dto! {
+#[doc = "```text\nUpdateStatusInfo is the canonical snapshot of the host's updater state.\nExample: `status := types.UpdateStatusInfo{CurrentVersion: \"0.0016900.1.0\", Channel: types.UpdateChannelStable, Origin: types.InstallOriginLinuxStandalone, Phase: types.UpdatePhaseIdle}`.\n```"]
+pub struct UpdateStatusInfo {
+    pub current_version: String => required("currentVersion");
+    pub channel: crate::types::UpdateChannel => required("channel");
+    pub origin: crate::types::InstallOriginKind => required("origin");
+    pub phase: crate::types::UpdatePhase => required("phase");
+    pub available: Option<std::boxed::Box<crate::types::AvailableUpdateInfo>> => omitted("available", "Option::is_none");
+    pub staged_path: String => omitted("stagedPath", "crate::json::is_zero");
+    pub last_checked_unix: Option<std::boxed::Box<u64>> => omitted("lastCheckedUnix", "Option::is_none");
+    pub last_error: String => omitted("lastError", "crate::json::is_zero");
+}
+}
 
 pub const USER_PARAM: crate::types::ParameterKind = crate::types::ParameterKind(2);
 

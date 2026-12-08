@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchSetTextFont(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetTextFont})
+	checkGoGroup(t, c, "Sketch", "SetTextFont")
+}
+
+func TestRustParitySketchSolve(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSolve})
+	checkGoGroup(t, c, "Sketch", "Solve")
+}
+
+func TestRustParityStatusSetText(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodStatusSetText})
+	checkGoGroup(t, c, "Status", "SetText")
+}
+
+func TestRustParityStatusText(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodStatusGetText})
+	checkGoGroup(t, c, "Status", "Text")
+}
+
+func TestRustParityStylesDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodStylesDelete})
+	checkGoGroup(t, c, "Styles", "Delete")
+}
+
 func TestRustParityStylesGet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodStylesGet})
 	checkGoGroup(t, c, "Styles", "Get")
@@ -132,29 +157,4 @@ func TestRustParityTransientBRepCopy(t *testing.T) {
 func TestRustParityTransientBRepCreateFromDefinition(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepCreateFromDefinition})
 	checkGoGroup(t, c, "TransientBRep", "CreateFromDefinition")
-}
-
-func TestRustParityTransientBRepCreateIntersectionWithPlane(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepSectionWithPlane})
-	checkGoGroup(t, c, "TransientBRep", "CreateIntersectionWithPlane")
-}
-
-func TestRustParityTransientBRepCreatePrimitive(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepCreatePrimitive})
-	checkGoGroup(t, c, "TransientBRep", "CreatePrimitive")
-}
-
-func TestRustParityTransientBRepCreateRuledSurface(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepRuledSurface})
-	checkGoGroup(t, c, "TransientBRep", "CreateRuledSurface")
-}
-
-func TestRustParityTransientBRepCreateSilhouetteCurve(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepSilhouette})
-	checkGoGroup(t, c, "TransientBRep", "CreateSilhouetteCurve")
-}
-
-func TestRustParityTransientBRepDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepDelete})
-	checkGoGroup(t, c, "TransientBRep", "Delete")
 }

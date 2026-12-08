@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityLightingAddLight(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLightingAddLight})
+	checkGoGroup(t, c, "Lighting", "AddLight")
+}
+
+func TestRustParityLightingLights(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLightingListLights})
+	checkGoGroup(t, c, "Lighting", "Lights")
+}
+
+func TestRustParityLightingListStyles(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLightingListStyles})
+	checkGoGroup(t, c, "Lighting", "ListStyles")
+}
+
+func TestRustParityLightingSetLight(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLightingSetLight})
+	checkGoGroup(t, c, "Lighting", "SetLight")
+}
+
+func TestRustParityLightingSetStyle(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLightingSetStyle})
+	checkGoGroup(t, c, "Lighting", "SetStyle")
+}
+
 func TestRustParityLightingStyle(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodLightingGetStyle})
 	checkGoGroup(t, c, "Lighting", "Style")
@@ -132,29 +157,4 @@ func TestRustParityModelClearSelection(t *testing.T) {
 func TestRustParityModelCreateHighlightSet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelHighlightSetCreate})
 	checkGoGroup(t, c, "Model", "CreateHighlightSet")
-}
-
-func TestRustParityModelDeleteHighlightSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelHighlightSetDelete})
-	checkGoGroup(t, c, "Model", "DeleteHighlightSet")
-}
-
-func TestRustParityModelDeselect(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelDeselect})
-	checkGoGroup(t, c, "Model", "Deselect")
-}
-
-func TestRustParityModelHighlightSets(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelHighlightSetList})
-	checkGoGroup(t, c, "Model", "HighlightSets")
-}
-
-func TestRustParityModelReferenceKeys(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelReferenceKeys})
-	checkGoGroup(t, c, "Model", "ReferenceKeys")
-}
-
-func TestRustParityModelSelect(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelSelect})
-	checkGoGroup(t, c, "Model", "Select")
 }

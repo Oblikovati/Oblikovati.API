@@ -57,6 +57,26 @@ pub trait Appearance {
     fn transmission(&self) -> crate::types::OpenPBRTransmission;
 }
 
+#[doc = "```text\nApplicationUpdater exposes host software update inspection, channel switching,\nstaged downloading, and origin-aware update application (Oblikovati/Oblikovati#4315).\nPackage-manager installs never mutate managed system paths behind the OS package manager;\nstandalone and native-installer origins perform dual-verified atomic swaps with rollback.\n```"]
+pub trait ApplicationUpdater {
+    #[doc = "```text\nApplyUpdate applies a staged self-managed update or, when privilegedPkg is true on a\npackage-managed origin, requests the native OS package manager upgrade command.\n```"]
+    fn apply_update(
+        &self,
+        privileged_pkg: bool,
+    ) -> Result<crate::types::UpdateStatusInfo, crate::Error>;
+    #[doc = "```text\nCheckForUpdates fetches and verifies the signed release manifest for the active channel.\n```"]
+    fn check_for_updates(&self) -> Result<crate::types::UpdateStatusInfo, crate::Error>;
+    #[doc = "```text\nDownloadUpdate stages and verifies the payload for an available self-managed update.\n```"]
+    fn download_update(&self) -> Result<crate::types::UpdateStatusInfo, crate::Error>;
+    #[doc = "```text\nSetUpdateChannel switches between stable and nightly update feeds and returns updated status.\n```"]
+    fn set_update_channel(
+        &self,
+        channel: crate::types::UpdateChannel,
+    ) -> Result<crate::types::UpdateStatusInfo, crate::Error>;
+    #[doc = "```text\nUpdateStatus returns the host's current updater state without network I/O.\n```"]
+    fn update_status(&self) -> Result<crate::types::UpdateStatusInfo, crate::Error>;
+}
+
 #[doc = "```text\nArc2d is a 2D circular arc.\n```"]
 pub trait Arc2d: crate::contract::Curve2d {
     fn center(&self) -> crate::types::Point2d;
@@ -433,32 +453,4 @@ pub trait ConstraintLimits {
     fn minimum(&self) -> (f64, bool);
     #[doc = "```text\nResting returns the value a drive returns to when released and whether it is set.\n```"]
     fn resting(&self) -> (f64, bool);
-}
-
-#[doc = "```text\nContactSet is a named group of occurrences that resist interpenetration: when the contact\nsolver is enabled, dragging a member stops at contact with another member.\n```"]
-pub trait ContactSet {
-    #[doc = "```text\nID is the contact set's session id.\n```"]
-    fn id(&self) -> u64;
-    #[doc = "```text\nMemberCount returns the number of occurrences in the set.\n```"]
-    fn member_count(&self) -> i64;
-    #[doc = "```text\nName is the contact set's display name.\n```"]
-    fn name(&self) -> String;
-}
-
-#[doc = "```text\nContactSets is an assembly's contact-set collection (host: assembly.ContactSets).\n```"]
-pub trait ContactSets:
-    crate::contract::Enumerable<std::sync::Arc<dyn crate::contract::ContactSet>>
-{
-}
-impl<T: crate::contract::Enumerable<std::sync::Arc<dyn crate::contract::ContactSet>> + ?Sized>
-    ContactSets for T
-{
-}
-
-#[doc = "```text\nContactSolver reports whether contact enforcement is enabled and how many sets it governs —\nthe reference API's ActiveContactSolver toggle.\n```"]
-pub trait ContactSolver {
-    #[doc = "```text\nEnabled reports whether contact is enforced during a drag.\n```"]
-    fn enabled(&self) -> bool;
-    #[doc = "```text\nSetCount returns the number of contact sets the solver governs.\n```"]
-    fn set_count(&self) -> i64;
 }

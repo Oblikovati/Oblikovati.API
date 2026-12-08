@@ -89,6 +89,21 @@ func TestRustParityApplicationApiVersion(t *testing.T) {
 	checkGoGroup(t, c, "Application", "ApiVersion")
 }
 
+func TestRustParityApplicationApplyUpdate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodApplicationApplyUpdate})
+	checkGoGroup(t, c, "Application", "ApplyUpdate")
+}
+
+func TestRustParityApplicationCheckUpdates(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodApplicationCheckUpdates})
+	checkGoGroup(t, c, "Application", "CheckUpdates")
+}
+
+func TestRustParityApplicationDownloadUpdate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodApplicationDownloadUpdate})
+	checkGoGroup(t, c, "Application", "DownloadUpdate")
+}
+
 func TestRustParityApplicationHUDOptions(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodApplicationGetHUDOptions})
 	checkGoGroup(t, c, "Application", "HUDOptions")
@@ -97,6 +112,16 @@ func TestRustParityApplicationHUDOptions(t *testing.T) {
 func TestRustParityApplicationSetHUDOptions(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodApplicationSetHUDOptions})
 	checkGoGroup(t, c, "Application", "SetHUDOptions")
+}
+
+func TestRustParityApplicationSetUpdateChannel(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodApplicationSetUpdateChannel})
+	checkGoGroup(t, c, "Application", "SetUpdateChannel")
+}
+
+func TestRustParityApplicationUpdateStatus(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodApplicationUpdateStatus})
+	checkGoGroup(t, c, "Application", "UpdateStatus")
 }
 
 func TestRustParityAssemblyAddVirtual(t *testing.T) {
@@ -132,29 +157,4 @@ func TestRustParityAssemblyConstraintsAddFlush(t *testing.T) {
 func TestRustParityAssemblyConstraintsAddInsert(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddInsert})
 	checkGoGroup(t, c, "AssemblyConstraints", "AddInsert")
-}
-
-func TestRustParityAssemblyConstraintsAddMate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddMate})
-	checkGoGroup(t, c, "AssemblyConstraints", "AddMate")
-}
-
-func TestRustParityAssemblyConstraintsAddRotateRotate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddRotateRotate})
-	checkGoGroup(t, c, "AssemblyConstraints", "AddRotateRotate")
-}
-
-func TestRustParityAssemblyConstraintsAddRotateTranslate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddRotateTranslate})
-	checkGoGroup(t, c, "AssemblyConstraints", "AddRotateTranslate")
-}
-
-func TestRustParityAssemblyConstraintsAddSymmetry(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddSymmetry})
-	checkGoGroup(t, c, "AssemblyConstraints", "AddSymmetry")
-}
-
-func TestRustParityAssemblyConstraintsAddTangent(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddTangent})
-	checkGoGroup(t, c, "AssemblyConstraints", "AddTangent")
 }

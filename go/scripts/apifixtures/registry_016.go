@@ -9,6 +9,12 @@ import (
 )
 
 var fixtureGroup16 = []fixtureType{
+	{"wire.SetCommandStateArgs", reflect.TypeFor[wire.SetCommandStateArgs]()},
+	{"wire.SetConstraintLimitsArgs", reflect.TypeFor[wire.SetConstraintLimitsArgs]()},
+	{"wire.SetContextMenuArgs", reflect.TypeFor[wire.SetContextMenuArgs]()},
+	{"wire.SetDimensionInspectionArgs", reflect.TypeFor[wire.SetDimensionInspectionArgs]()},
+	{"wire.SetDimensionTextStyleArgs", reflect.TypeFor[wire.SetDimensionTextStyleArgs]()},
+	{"wire.SetDimensionToleranceArgs", reflect.TypeFor[wire.SetDimensionToleranceArgs]()},
 	{"wire.SetDisplayModeArgs", reflect.TypeFor[wire.SetDisplayModeArgs]()},
 	{"wire.SetDisplaySettingsArgs", reflect.TypeFor[wire.SetDisplaySettingsArgs]()},
 	{"wire.SetDockableWindowArgs", reflect.TypeFor[wire.SetDockableWindowArgs]()},
@@ -76,17 +82,11 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.SetTextFontArgs", reflect.TypeFor[wire.SetTextFontArgs]()},
 	{"wire.SetTextFontResult", reflect.TypeFor[wire.SetTextFontResult]()},
 	{"wire.SetTitleBlockArgs", reflect.TypeFor[wire.SetTitleBlockArgs]()},
+	{"wire.SetUpdateChannelArgs", reflect.TypeFor[wire.SetUpdateChannelArgs]()},
 	{"wire.SetViewDisplayArgs", reflect.TypeFor[wire.SetViewDisplayArgs]()},
 	{"wire.SetViewLabelArgs", reflect.TypeFor[wire.SetViewLabelArgs]()},
 	{"wire.SetViewportLegendArgs", reflect.TypeFor[wire.SetViewportLegendArgs]()},
 	{"wire.SetVisibilityArgs", reflect.TypeFor[wire.SetVisibilityArgs]()},
 	{"wire.SetVisibleOccurrenceArgs", reflect.TypeFor[wire.SetVisibleOccurrenceArgs]()},
 	{"wire.SetWorkFeatureVisibleArgs", reflect.TypeFor[wire.SetWorkFeatureVisibleArgs]()},
-	{"wire.SetWorkSurfaceVisibleArgs", reflect.TypeFor[wire.SetWorkSurfaceVisibleArgs]()},
-	{"wire.SetWorkspaceLayoutArgs", reflect.TypeFor[wire.SetWorkspaceLayoutArgs]()},
-	{"wire.SettingsResult", reflect.TypeFor[wire.SettingsResult]()},
-	{"wire.ShadedDisplayModeOptionsView", reflect.TypeFor[wire.ShadedDisplayModeOptionsView]()},
-	{"wire.ShadowSettings", reflect.TypeFor[wire.ShadowSettings]()},
-	{"wire.SheetInfo", reflect.TypeFor[wire.SheetInfo]()},
-	{"wire.SheetMetalStyleInfo", reflect.TypeFor[wire.SheetMetalStyleInfo]()},
 }

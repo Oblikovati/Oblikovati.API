@@ -76,6 +76,9 @@
 {"Name":"types.AttachmentKind","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.AttachmentKind","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.AttachmentKind","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.AvailableUpdateInfo","Case":"zero","Payload":{"productVersion":"","channel":"","publishedAtUnix":0,"releaseNotesSha256":""},"Canonical":{"productVersion":"","channel":"","publishedAtUnix":0,"releaseNotesSha256":""},"Error":""}
+{"Name":"types.AvailableUpdateInfo","Case":"filled","Payload":{"productVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","publishedAtUnix":7,"releaseNotesSha256":"example \u003c\u0026\u003e 日本語","packageManagerCommand":"example \u003c\u0026\u003e 日本語"},"Canonical":{"productVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","publishedAtUnix":7,"releaseNotesSha256":"example \u003c\u0026\u003e 日本語","packageManagerCommand":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"types.AvailableUpdateInfo","Case":"empty","Payload":{"productVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","publishedAtUnix":7,"releaseNotesSha256":"example \u003c\u0026\u003e 日本語","packageManagerCommand":"example \u003c\u0026\u003e 日本語"},"Canonical":{"productVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","publishedAtUnix":7,"releaseNotesSha256":"example \u003c\u0026\u003e 日本語","packageManagerCommand":"example \u003c\u0026\u003e 日本語"},"Error":""}
 {"Name":"types.BOMStructure","Case":"zero","Payload":"","Canonical":"","Error":""}
 {"Name":"types.BOMStructure","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.BOMStructure","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
@@ -145,6 +148,3 @@
 {"Name":"types.BrepLumpDef","Case":"zero","Payload":{},"Canonical":{},"Error":""}
 {"Name":"types.BrepLumpDef","Case":"filled","Payload":{"shells":[{"faces":[7]}],"wires":[{"edges":[7]}]},"Canonical":{"shells":[{"faces":[7]}],"wires":[{"edges":[7]}]},"Error":""}
 {"Name":"types.BrepLumpDef","Case":"empty","Payload":{},"Canonical":{},"Error":""}
-{"Name":"types.BrepShellDef","Case":"zero","Payload":{"faces":null},"Canonical":{"faces":null},"Error":""}
-{"Name":"types.BrepShellDef","Case":"filled","Payload":{"faces":[7]},"Canonical":{"faces":[7]},"Error":""}
-{"Name":"types.BrepShellDef","Case":"empty","Payload":{"faces":[]},"Canonical":{"faces":[]},"Error":""}

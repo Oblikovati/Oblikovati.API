@@ -1,6 +1,12 @@
+{"Name":"types.InspectionDimension","Case":"zero","Payload":{"shape":0},"Canonical":{"shape":0},"Error":""}
+{"Name":"types.InspectionDimension","Case":"filled","Payload":{"shape":7,"label":"example \u003c\u0026\u003e 日本語","rate":"example \u003c\u0026\u003e 日本語"},"Canonical":{"shape":7,"label":"example \u003c\u0026\u003e 日本語","rate":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"types.InspectionDimension","Case":"empty","Payload":{"shape":7,"label":"example \u003c\u0026\u003e 日本語","rate":"example \u003c\u0026\u003e 日本語"},"Canonical":{"shape":7,"label":"example \u003c\u0026\u003e 日本語","rate":"example \u003c\u0026\u003e 日本語"},"Error":""}
 {"Name":"types.InspectionShape","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.InspectionShape","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.InspectionShape","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.InstallOriginKind","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.InstallOriginKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.InstallOriginKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.IsotropyClass","Case":"zero","Payload":"","Canonical":"","Error":""}
 {"Name":"types.IsotropyClass","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.IsotropyClass","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
@@ -142,9 +148,3 @@
 {"Name":"types.OrientedBox","Case":"zero","Payload":{"corner":[0,0,0],"xAxis":[0,0,0],"yAxis":[0,0,0],"zAxis":[0,0,0],"extents":[0,0,0]},"Canonical":null,"Error":"types: cannot normalize the near-zero vector (0, 0, 0)"}
 {"Name":"types.OrientedBox","Case":"filled","Payload":{"corner":[1.25,1.25,1.25],"xAxis":[1,0,0],"yAxis":[1,0,0],"zAxis":[1,0,0],"extents":[1.25,1.25,1.25]},"Canonical":{"corner":[1.25,1.25,1.25],"xAxis":[1,0,0],"yAxis":[1,0,0],"zAxis":[1,0,0],"extents":[1.25,1.25,1.25]},"Error":""}
 {"Name":"types.OrientedBox","Case":"empty","Payload":{"corner":[1.25,1.25,1.25],"xAxis":[1,0,0],"yAxis":[1,0,0],"zAxis":[1,0,0],"extents":[1.25,1.25,1.25]},"Canonical":{"corner":[1.25,1.25,1.25],"xAxis":[1,0,0],"yAxis":[1,0,0],"zAxis":[1,0,0],"extents":[1.25,1.25,1.25]},"Error":""}
-{"Name":"types.OverConstrainedDimensionBehavior","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.OverConstrainedDimensionBehavior","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.OverConstrainedDimensionBehavior","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.OverlayColorRole","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.OverlayColorRole","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.OverlayColorRole","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}

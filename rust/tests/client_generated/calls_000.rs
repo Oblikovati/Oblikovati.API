@@ -203,6 +203,46 @@ fn application_api_version() {
 }
 
 #[test]
+fn application_apply_update() {
+    let args: oblikovati_api::wire::ApplyUpdateArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_APPLICATION_APPLY_UPDATE,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.application().apply_update(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
+fn application_check_updates() {
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_APPLICATION_CHECK_UPDATES,
+        Vec::new(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.application().check_updates().unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
+fn application_download_update() {
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_APPLICATION_DOWNLOAD_UPDATE,
+        Vec::new(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.application().download_update().unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
 fn application_hud_options() {
     let fake = super::super::RecordingCaller::new(
         oblikovati_api::wire::METHOD_APPLICATION_GET_HUD_OPTIONS,
@@ -211,48 +251,6 @@ fn application_hud_options() {
     let client = oblikovati_api::client::Client::new(fake);
     assert_eq!(
         client.application().hud_options().unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn application_set_hud_options() {
-    let args: oblikovati_api::wire::HeadsUpDisplayOptionsView = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_APPLICATION_SET_HUD_OPTIONS,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.application().set_hud_options(&args).unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn assembly_add_virtual() {
-    let args: oblikovati_api::wire::AddVirtualArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_ASSEMBLY_ADD_VIRTUAL,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.assembly().add_virtual(&args).unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn assembly_bom_export() {
-    let args: oblikovati_api::wire::BOMExportArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_ASSEMBLY_BOM_EXPORT,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.assembly().bom_export(&args).unwrap_err().0,
         "recorded"
     );
 }
