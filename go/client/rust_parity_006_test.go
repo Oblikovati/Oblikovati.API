@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityDesignRepsActivate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDesignRepsActivate})
+	checkGoGroup(t, c, "DesignReps", "Activate")
+}
+
+func TestRustParityDesignRepsAddSection(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDesignRepsAddSection})
+	checkGoGroup(t, c, "DesignReps", "AddSection")
+}
+
+func TestRustParityDesignRepsCapture(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDesignRepsCapture})
+	checkGoGroup(t, c, "DesignReps", "Capture")
+}
+
+func TestRustParityDesignRepsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDesignRepsDelete})
+	checkGoGroup(t, c, "DesignReps", "Delete")
+}
+
+func TestRustParityDesignRepsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDesignRepsList})
+	checkGoGroup(t, c, "DesignReps", "List")
+}
+
 func TestRustParityDesignRepsSetAppearance(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDesignRepsSetAppearance})
 	checkGoGroup(t, c, "DesignReps", "SetAppearance")
@@ -132,29 +157,4 @@ func TestRustParityDockableWindowsSetReferences(t *testing.T) {
 func TestRustParityDockableWindowsSetValue(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDockableWindowsSetValue})
 	checkGoGroup(t, c, "DockableWindows", "SetValue")
-}
-
-func TestRustParityDockableWindowsSetVisible(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDockableWindowsSetVisible})
-	checkGoGroup(t, c, "DockableWindows", "SetVisible")
-}
-
-func TestRustParityDocumentsActivate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsActivate})
-	checkGoGroup(t, c, "Documents", "Activate")
-}
-
-func TestRustParityDocumentsAddAttachment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsAddAttachment})
-	checkGoGroup(t, c, "Documents", "AddAttachment")
-}
-
-func TestRustParityDocumentsAddInterest(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsAddInterest})
-	checkGoGroup(t, c, "Documents", "AddInterest")
-}
-
-func TestRustParityDocumentsAttachments(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsListAttachments})
-	checkGoGroup(t, c, "Documents", "Attachments")
 }

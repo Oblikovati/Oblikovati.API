@@ -3,6 +3,34 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+#[doc = "```text\nContactSet is a named group of occurrences that resist interpenetration: when the contact\nsolver is enabled, dragging a member stops at contact with another member.\n```"]
+pub trait ContactSet {
+    #[doc = "```text\nID is the contact set's session id.\n```"]
+    fn id(&self) -> u64;
+    #[doc = "```text\nMemberCount returns the number of occurrences in the set.\n```"]
+    fn member_count(&self) -> i64;
+    #[doc = "```text\nName is the contact set's display name.\n```"]
+    fn name(&self) -> String;
+}
+
+#[doc = "```text\nContactSets is an assembly's contact-set collection (host: assembly.ContactSets).\n```"]
+pub trait ContactSets:
+    crate::contract::Enumerable<std::sync::Arc<dyn crate::contract::ContactSet>>
+{
+}
+impl<T: crate::contract::Enumerable<std::sync::Arc<dyn crate::contract::ContactSet>> + ?Sized>
+    ContactSets for T
+{
+}
+
+#[doc = "```text\nContactSolver reports whether contact enforcement is enabled and how many sets it governs —\nthe reference API's ActiveContactSolver toggle.\n```"]
+pub trait ContactSolver {
+    #[doc = "```text\nEnabled reports whether contact is enforced during a drag.\n```"]
+    fn enabled(&self) -> bool;
+    #[doc = "```text\nSetCount returns the number of contact sets the solver governs.\n```"]
+    fn set_count(&self) -> i64;
+}
+
 #[doc = "```text\nCurve is the umbrella every 3D transient curve satisfies.\n```"]
 pub trait Curve {
     #[doc = "```text\nCurveType identifies the concrete kind (frozen reference values).\n```"]
@@ -422,32 +450,4 @@ pub trait DrawingView {
     fn style(&self) -> crate::types::DrawingViewStyle;
     #[doc = "```text\nType discriminates the view kind (base, projected, auxiliary, section, detail, break).\n```"]
     fn type_(&self) -> crate::types::DrawingViewType;
-}
-
-#[doc = "```text\nDriveSettings describes one drive: which variable to sweep, the value range and step, how\nmany times to repeat, whether to ping-pong (end→start as well as start→end), and whether a\ncollision halts the sweep. Values are in the variable's units (radians for angular,\ncentimetres for linear).\n```"]
-pub trait DriveSettings {
-    #[doc = "```text\nCollisionDetection reports whether the drive halts when the moved component interferes\nwith another.\n```"]
-    fn collision_detection(&self) -> bool;
-    #[doc = "```text\nRange returns the start and end values of the sweep (variable units).\n```"]
-    fn range(&self) -> (f64, f64);
-    #[doc = "```text\nRepetitionCount returns how many times the sweep repeats (1 = a single pass).\n```"]
-    fn repetition_count(&self) -> i64;
-    #[doc = "```text\nRepetitionStartEndStart reports whether each repetition also plays back end→start\n(a ping-pong), versus restarting at the start value.\n```"]
-    fn repetition_start_end_start(&self) -> bool;
-    #[doc = "```text\nStep returns the increment between consecutive frames (variable units, always positive).\n```"]
-    fn step(&self) -> f64;
-    #[doc = "```text\nVariable selects which driven variable the drive sweeps (natural/angular/linear).\n```"]
-    fn variable(&self) -> crate::types::DriveVariable;
-}
-
-#[doc = "```text\nEdgeDisplaySettings is the document's edge, silhouette and hidden-line appearance.\n```"]
-pub trait EdgeDisplaySettings {
-    #[doc = "```text\nDepthDimming reports whether distant geometry is dimmed.\n```"]
-    fn depth_dimming(&self) -> bool;
-    #[doc = "```text\nDisplaySilhouettes reports whether silhouette edges are drawn.\n```"]
-    fn display_silhouettes(&self) -> bool;
-    #[doc = "```text\nEdgeColor is the document's model-edge color override.\n```"]
-    fn edge_color(&self) -> crate::types::Color;
-    #[doc = "```text\nHiddenLineDimmingPercent is the 0–100 dimming applied to hidden lines.\n```"]
-    fn hidden_line_dimming_percent(&self) -> i64;
 }

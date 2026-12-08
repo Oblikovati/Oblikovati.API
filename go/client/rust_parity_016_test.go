@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityPartDesignViewsSetOptions(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsSetOptions})
+	checkGoGroup(t, c, "PartDesignViews", "SetOptions")
+}
+
+func TestRustParityPatternCircular(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddPattern})
+	checkGoGroup(t, c, "Pattern", "Circular")
+}
+
+func TestRustParityPatternRectangular(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddPattern})
+	checkGoGroup(t, c, "Pattern", "Rectangular")
+}
+
+func TestRustParityPointCloudsAddCrop(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsAddCrop})
+	checkGoGroup(t, c, "PointClouds", "AddCrop")
+}
+
+func TestRustParityPointCloudsAttach(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsAttach})
+	checkGoGroup(t, c, "PointClouds", "Attach")
+}
+
 func TestRustParityPointCloudsDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPointCloudsDelete})
 	checkGoGroup(t, c, "PointClouds", "Delete")
@@ -132,29 +157,4 @@ func TestRustParityProgressUpdate(t *testing.T) {
 func TestRustParityRibbonEnvironments(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUIListEnvironments})
 	checkGoGroup(t, c, "Ribbon", "Environments")
-}
-
-func TestRustParityRibbonList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodRibbonList})
-	checkGoGroup(t, c, "Ribbon", "List")
-}
-
-func TestRustParityScriptsRun(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodScriptRun})
-	checkGoGroup(t, c, "Scripts", "Run")
-}
-
-func TestRustParitySheetMetalBendAllowance(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSheetMetalBendAllowance})
-	checkGoGroup(t, c, "SheetMetal", "BendAllowance")
-}
-
-func TestRustParitySheetMetalBends(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSheetMetalBends})
-	checkGoGroup(t, c, "SheetMetal", "Bends")
-}
-
-func TestRustParitySheetMetalGetStyle(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSheetMetalGetStyle})
-	checkGoGroup(t, c, "SheetMetal", "GetStyle")
 }

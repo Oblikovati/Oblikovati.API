@@ -4,6 +4,47 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFlatPunchInfo is one punch instance in the developed flat — the data a nest, a DXF punch layer\nor a punch note needs (#1963): which punch it came from, where its outline sits and how it is\nturned in the flat, whether it was punched from the front or the back, and how deep it goes.\n\nDepth is only meaningful when HasDepth is set: a through punch has no depth, and reporting one\nas 0 would read as a zero-deep punch rather than a cut clean through.\n```"]
+pub struct FlatPunchInfo {
+    pub id: String => required("id");
+    pub position: crate::types::Point2d => raw(rename = "position");
+    pub angle: f64 => finite("angle");
+    pub direction_up: bool => required("directionUp");
+    pub has_depth: bool => omitted("hasDepth", "crate::json::is_zero");
+    pub depth: f64 => omitted_finite("depth", "crate::json::is_zero");
+    pub outline: Option<Vec<crate::types::Point2d>> => omitted("outline", "crate::json::slice_is_empty");
+#[doc = "```text\nRepresentationType is the punch's flat/drawing representation (PunchRepresentationType, #1968) —\nwhat a punch note or DXF layer draws for it. Empty ⇒ the document default.\n```"]
+    pub representation_type: String => omitted("representationType", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlipWorkPlaneArgs is the request of [MethodWorkPlanesFlipNormal]: reverse the normal of the user\nwork plane at Index (its position in [MethodWorkPlanesList]). The flip is recorded on the\ndefinition and persists across recompute; the plane does not move, only its normal reverses (an\noffset plane keeps its offset sign relative to the new normal). The reference CAD API's WorkPlane.FlipNormal.\n#1851.\n```"]
+pub struct FlipWorkPlaneArgs {
+    pub index: i64 => required("index");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlipWorkPlaneResult is the response of [MethodWorkPlanesFlipNormal]: the plane's refreshed info\nwith its reversed normal. #1851.\n```"]
+pub struct FlipWorkPlaneResult {
+    pub plane: crate::wire::WorkPlaneInfo => required("plane");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFontFace is one selectable font in the picker: a family + style, its Source (\"embedded\" for\nan application-bundled face, \"system\" for a host-installed one), and — for a system face —\nthe file Path whose bytes are embedded into the document when it is chosen (ADR-0031).\n```"]
+pub struct FontFace {
+    pub family: String => required("family");
+    pub style: String => omitted("style", "crate::json::is_zero");
+#[doc = "```text\n\"embedded\" | \"system\"\n```"]
+    pub source: String => required("source");
+#[doc = "```text\nsystem fonts only: the file to embed on select\n```"]
+    pub path: String => omitted("path", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nFreeformCageEdge describes one creased edge of a Freeform control cage.\n```"]
 pub struct FreeformCageEdge {
     pub a: i64 => required("a");
@@ -418,42 +459,5 @@ generated_dto! {
 pub struct IncludeSketch3DResult {
     pub created: Option<Vec<u64>> => omitted("created", "crate::json::slice_is_empty");
     pub healthy: bool => required("healthy");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nInferenceOptionsView is the sketch inference configuration: whether point\nand constraint inference run at all, and which constraint family wins when\ntwo could apply (the [oblikovati.org/api/types.ConstraintInferencePriority]\nwire spelling). It is the result of [MethodSketchGetInferenceOptions] and\nthe request of [MethodSketchSetInferenceOptions]; on set, empty Priority\nkeeps the current value.\n```"]
-pub struct InferenceOptionsView {
-    pub infer_enabled: bool => required("inferEnabled");
-    pub constrain_enabled: bool => required("constrainEnabled");
-    pub priority: String => omitted("priority", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nInteractionState is the JSON shape of the host's current interaction status — whether\nthe local user is mid-action — the response of [MethodInteractionState].\n\nIt exists so a collaboration add-in can gate incoming remote edits: applying a remote\nmutation while the local user is dragging a handle or running a tool risks a race in\nthe host's recompute/undo state, so the add-in buffers remote operations while Busy is\ntrue (oblikovati-meeting ADR-0005).\n\nBusy is the single predicate add-ins should branch on (true when an interactive tool or\ncommand is active, or an explicit transaction is open). ActiveCommand/ActiveTool name\nwhat is running, for diagnostics/UI; they are empty when nothing is active.\n```"]
-pub struct InteractionState {
-    pub busy: bool => required("busy");
-    pub active_command: String => omitted("activeCommand", "crate::json::is_zero");
-    pub active_tool: String => omitted("activeTool", "crate::json::is_zero");
-    pub in_transaction: bool => required("inTransaction");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nInterferenceResultInfo is one overlapping pair: the two occurrence ids, the overlap volume\n(cm³), and a representative point inside the overlap.\n```"]
-pub struct InterferenceResultInfo {
-    pub occurrence_a: u64 => required("occurrenceA");
-    pub occurrence_b: u64 => required("occurrenceB");
-    pub volume: f64 => finite("volume");
-    pub center: crate::types::Point => raw(rename = "center");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct InterferenceResultsResult {
-    pub results: Option<Vec<crate::wire::InterferenceResultInfo>> => required("results");
-    pub total_volume: f64 => omitted_finite("totalVolume", "crate::json::is_zero");
 }
 }

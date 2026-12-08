@@ -4,6 +4,56 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nModelStateTableRowRef identifies an existing member or a new draft row, never both.\nDraftKey is nonempty and unique within one set request; MemberID is nonzero for\nan existing member. Example: `wire.ModelStateTableRowRef{MemberID: 1}`.\n```"]
+pub struct ModelStateTableRowRef {
+    pub member_id: u64 => omitted("memberId", "crate::json::is_zero");
+    pub draft_key: String => omitted("draftKey", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableSuppression holds a feature and one suppression cell per row.\nBase is the authored feature suppression state. Example:\n`wire.ModelStateTableSuppression{FeatureID: 1, Cells: cells}`.\n```"]
+pub struct ModelStateTableSuppression {
+    pub feature_id: u64 => required("featureId");
+    pub base: bool => required("base");
+    pub cells: Option<Vec<crate::wire::ModelStateTableSuppressionCell>> => required("cells");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableSuppressionCell holds a feature suppression override; nil\ninherits the authored feature state. Example:\n`wire.ModelStateTableSuppressionCell{Row: wire.ModelStateTableRowRef{MemberID: 1}}`.\n```"]
+pub struct ModelStateTableSuppressionCell {
+    pub row: crate::wire::ModelStateTableRowRef => required("row");
+    pub suppressed: Option<std::boxed::Box<bool>> => required("suppressed");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableVerification reports candidate validation without publishing it.\nExample: `wire.ModelStateTableVerification{Valid: false, Diagnostics: errors}`.\n```"]
+pub struct ModelStateTableVerification {
+    pub valid: bool => required("valid");
+    pub diagnostics: Option<Vec<crate::wire::ModelStateTableDiagnostic>> => required("diagnostics");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableView is the sampled complete table. Columns specifies visible\ngrid order; property, suppression and parameter collections also retain hidden\nvalues. ActiveMemberID is read-only. Evaluations are read-only results and are\nnever accepted as authored values. Example: `view, err := client.ModelStates().GetTable()`.\n```"]
+pub struct ModelStateTableView {
+    pub generation: u64 => required("generation");
+    pub active_member_id: u64 => required("activeMemberId");
+    pub rows: Option<Vec<crate::wire::ModelStateTableRow>> => required("rows");
+    pub columns: Option<Vec<crate::wire::ModelStateTableColumnRef>> => required("columns");
+    pub properties: Option<Vec<crate::wire::ModelStateTableProperty>> => required("properties");
+    pub suppressions: Option<Vec<crate::wire::ModelStateTableSuppression>> => required("suppressions");
+    pub parameters: Option<Vec<crate::wire::ModelStateTableParameter>> => required("parameters");
+    pub available_properties: Option<Vec<crate::wire::ModelStateTablePropertyChoice>> => required("availableProperties");
+    pub available_features: Option<Vec<crate::wire::ModelStateTableFeatureChoice>> => required("availableFeatures");
+    pub available_parameters: Option<Vec<crate::wire::ModelStateTableParameterChoice>> => required("availableParameters");
+    pub evaluations: Option<Vec<crate::wire::ModelStateTableEvaluation>> => required("evaluations");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nResult envelopes.\n```"]
 pub struct ModelStatesResult {
     pub model_states: Option<Vec<crate::wire::ModelStateInfo>> => required("modelStates");
@@ -400,59 +450,5 @@ pub struct PanelFooterSpec {
     pub secondary_command_id: String => omitted("secondaryCommandId", "crate::json::is_zero");
     pub apply_new_command_id: String => omitted("applyNewCommandId", "crate::json::is_zero");
     pub help_context_id: String => omitted("helpContextId", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPanelPlotSpec declares a host-rendered 2D scientific chart ([types.PanelPlot]) for\nsolver convergence histories, frequency responses, RF waveforms, B-H curves, and sweeps.\n```"]
-pub struct PanelPlotSpec {
-    pub title: String => omitted("title", "crate::json::is_zero");
-    pub x_axis: crate::wire::PlotAxisSpec => required("xAxis");
-    pub y_axis: crate::wire::PlotAxisSpec => required("yAxis");
-    pub series: Option<Vec<crate::wire::PlotSeriesSpec>> => omitted("series", "crate::json::slice_is_empty");
-    pub reference_lines: Option<Vec<crate::wire::PlotReferenceLine>> => omitted("referenceLines", "crate::json::slice_is_empty");
-    pub height_px: i64 => omitted("heightPx", "crate::json::is_zero");
-    pub allow_export: bool => omitted("allowExport", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPanelReferenceRow is one row of a referenceList control: a host geometry selection\nreference plus an optional display label (the host derives one, e.g. \"Face3\", when empty).\n```"]
-pub struct PanelReferenceRow {
-    pub ref_: String => required("ref");
-    pub label: String => omitted("label", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPanelReferencesChangedEvent is the push event (type [EventPanelReferencesChanged]) fired when a\nreferenceList control's rows change — by the user's Add-from-selection / per-row Remove or by\n[MethodDockableWindowsSetReferences]. Refs is the FULL new set (bulk-state, matching the rest of\nthe panel model); Action is \"add\"/\"remove\" for diagnostics only.\n```"]
-pub struct PanelReferencesChangedEvent {
-#[doc = "```text\nalways EventPanelReferencesChanged\n```"]
-    pub type_: String => required("type");
-    pub window_id: String => required("windowId");
-    pub control_id: String => required("controlId");
-    pub refs: Option<Vec<String>> => required("refs");
-    pub action: String => omitted("action", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPanelValueChangedEvent is the push event (type [EventPanelValueChanged]) fired when the\nuser edits an editable control of an add-in dockable window (M05-F03). It carries the\nowning window's id, the control's id, and the control's new Value — the add-in updates its\nmodel from it (and may re-Set the window to refresh derived labels). This is the editable-\npanel counterpart of CommandStartedEvent (which still observes button clicks).\n```"]
-pub struct PanelValueChangedEvent {
-#[doc = "```text\nalways EventPanelValueChanged\n```"]
-    pub type_: String => required("type");
-    pub window_id: String => required("windowId");
-    pub control_id: String => required("controlId");
-    pub value: String => required("value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterChangedEvent is the JSON shape of an [EventParameterChanged] push event (#148): a\nparameter's expression/value changed on a document. Like the other push events it is delivered\nto an add-in's Notify entry point (ADR-0016) with no request/response method — an add-in matches\non Type and reads the parameter's new state from Parameter (so it need not re-query).\n```"]
-pub struct ParameterChangedEvent {
-#[doc = "```text\nalways EventParameterChanged\n```"]
-    pub type_: String => required("type");
-    pub document: u64 => required("document");
-    pub parameter: crate::wire::ParameterInfo => required("parameter");
 }
 }

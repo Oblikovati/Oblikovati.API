@@ -9,6 +9,8 @@ import (
 )
 
 var fixtureGroup4 = []fixtureType{
+	{"types.PointCloudDisplayMode", reflect.TypeFor[types.PointCloudDisplayMode]()},
+	{"types.PointInferenceKind", reflect.TypeFor[types.PointInferenceKind]()},
 	{"types.PointRenderStyleEnum", reflect.TypeFor[types.PointRenderStyleEnum]()},
 	{"types.ProjectCurveToSurfaceType", reflect.TypeFor[types.ProjectCurveToSurfaceType]()},
 	{"types.ProjectionDirection", reflect.TypeFor[types.ProjectionDirection]()},
@@ -80,13 +82,11 @@ var fixtureGroup4 = []fixtureType{
 	{"types.UnitVector", reflect.TypeFor[types.UnitVector]()},
 	{"types.UnitVector2d", reflect.TypeFor[types.UnitVector2d]()},
 	{"types.UnitsType", reflect.TypeFor[types.UnitsType]()},
+	{"types.UpdateChannel", reflect.TypeFor[types.UpdateChannel]()},
+	{"types.UpdatePhase", reflect.TypeFor[types.UpdatePhase]()},
+	{"types.UpdateStatusInfo", reflect.TypeFor[types.UpdateStatusInfo]()},
 	{"types.ValueType", reflect.TypeFor[types.ValueType]()},
 	{"types.Variant", reflect.TypeFor[types.Variant]()},
 	{"types.Vector", reflect.TypeFor[types.Vector]()},
 	{"types.Vector2d", reflect.TypeFor[types.Vector2d]()},
-	{"types.ViewJustification", reflect.TypeFor[types.ViewJustification]()},
-	{"types.ViewLayout", reflect.TypeFor[types.ViewLayout]()},
-	{"types.ViewOperationTypeEnum", reflect.TypeFor[types.ViewOperationTypeEnum]()},
-	{"types.ViewOrientationTypeEnum", reflect.TypeFor[types.ViewOrientationTypeEnum]()},
-	{"types.ViewTileTypeEnum", reflect.TypeFor[types.ViewTileTypeEnum]()},
 }

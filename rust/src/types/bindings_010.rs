@@ -3,6 +3,44 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+generated_scalar! { string,
+#[doc = "```text\nSurfaceContinuity is the geometric-continuity order a Class-A surfacing operation holds to its\nneighbours across a seam: G0 (position), G1 (tangent), G2 (curvature), G3 (curvature-rate). It is\nthe public vocabulary for operations that take a continuity choice — the boundary fill (M36-F07),\nand reusable by match/extend. It is a string enum so it reads self-describingly on the wire; the\nkernel maps it to its internal derivative order via [SurfaceContinuity.Order].\n```"]
+pub struct SurfaceContinuity(pub std::borrow::Cow<'static, str>);
+}
+
+pub const SURFACE_FORM_CLOSED_UV_LOOPS: crate::types::SurfaceGeometryForm =
+    crate::types::SurfaceGeometryForm(1);
+
+pub const SURFACE_FORM_NURBS: crate::types::SurfaceGeometryForm =
+    crate::types::SurfaceGeometryForm(4);
+
+pub const SURFACE_FORM_NOT_CLOSED_UV_LOOPS: crate::types::SurfaceGeometryForm =
+    crate::types::SurfaceGeometryForm(2);
+
+pub const SURFACE_FORM_NOT_NURBS: crate::types::SurfaceGeometryForm =
+    crate::types::SurfaceGeometryForm(8);
+
+pub const SURFACE_FORM_PROCEDURAL_TO_NURBS: crate::types::SurfaceGeometryForm =
+    crate::types::SurfaceGeometryForm(16);
+
+generated_scalar! { integer,
+#[doc = "```text\nSurfaceGeometryForm is the surface representation classification (flag values,\nfrozen to the reference).\n```"]
+pub struct SurfaceGeometryForm(pub i32);
+}
+
+pub const SURFACE_TEXTURE_ANNOTATION: crate::types::DrawingAnnotationKind =
+    crate::types::DrawingAnnotationKind(6);
+
+generated_scalar! { integer,
+#[doc = "```text\nSurfaceType identifies a transient surface's concrete kind.\n```"]
+pub struct SurfaceType(pub i32);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nSweepDefinitionType discriminates the sweep definition union.\n```"]
+pub struct SweepDefinitionType(pub i32);
+}
+
 generated_scalar! { integer,
 #[doc = "```text\nSweepProfileOrientation controls how the profile rides the path.\n```"]
 pub struct SweepProfileOrientation(pub i32);
@@ -424,41 +462,3 @@ pub const TRIAD_XY_PLANE: crate::types::TriadSegment = crate::types::TriadSegmen
 pub const TRIAD_XZ_PLANE: crate::types::TriadSegment = crate::types::TriadSegment(6);
 
 pub const TRIAD_Y_AXIS: crate::types::TriadSegment = crate::types::TriadSegment(2);
-
-pub const TRIAD_Y_RING: crate::types::TriadSegment = crate::types::TriadSegment(8);
-
-pub const TRIAD_YZ_PLANE: crate::types::TriadSegment = crate::types::TriadSegment(5);
-
-pub const TRIAD_Z_AXIS: crate::types::TriadSegment = crate::types::TriadSegment(3);
-
-pub const TRIAD_Z_RING: crate::types::TriadSegment = crate::types::TriadSegment(9);
-
-pub const TRIM_SOLID_SPLIT: crate::types::SplitType = crate::types::SplitType(32769);
-
-pub const TRIM_TO_BEND_BEND_TRANSITION: crate::types::BendTransition =
-    crate::types::BendTransition(4);
-
-pub const UI_TIER_HEADLESS: crate::types::AddInUITier =
-    crate::types::AddInUITier(std::borrow::Cow::Borrowed("headless"));
-
-pub const UI_TIER_INSPECTOR: crate::types::AddInUITier =
-    crate::types::AddInUITier(std::borrow::Cow::Borrowed("inspector"));
-
-pub const UI_TIER_UNSPECIFIED: crate::types::AddInUITier =
-    crate::types::AddInUITier(std::borrow::Cow::Borrowed(""));
-
-pub const UI_TIER_UTILITY: crate::types::AddInUITier =
-    crate::types::AddInUITier(std::borrow::Cow::Borrowed("utility"));
-
-pub const UI_TIER_WORKBENCH: crate::types::AddInUITier =
-    crate::types::AddInUITier(std::borrow::Cow::Borrowed("workbench"));
-
-pub const UNDEFINED_EDGE_COLLECTION: crate::types::EdgeCollectionKind =
-    crate::types::EdgeCollectionKind(27652);
-
-generated_scalar! { integer,
-#[doc = "```text\nUnfoldMethodType names how a bend's flat length (its bend allowance) is computed when\nthe part is developed into its flat pattern. The three methods are the industry\nstandard set: a single K-factor, a per-angle bend table, or a custom equation.\n```"]
-pub struct UnfoldMethodType(pub i32);
-}
-
-pub const UNIQUE_SOLUTION: crate::types::SolutionNature = crate::types::SolutionNature(1);

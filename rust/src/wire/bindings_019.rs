@@ -4,6 +4,60 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nPanelPlotSpec declares a host-rendered 2D scientific chart ([types.PanelPlot]) for\nsolver convergence histories, frequency responses, RF waveforms, B-H curves, and sweeps.\n```"]
+pub struct PanelPlotSpec {
+    pub title: String => omitted("title", "crate::json::is_zero");
+    pub x_axis: crate::wire::PlotAxisSpec => required("xAxis");
+    pub y_axis: crate::wire::PlotAxisSpec => required("yAxis");
+    pub series: Option<Vec<crate::wire::PlotSeriesSpec>> => omitted("series", "crate::json::slice_is_empty");
+    pub reference_lines: Option<Vec<crate::wire::PlotReferenceLine>> => omitted("referenceLines", "crate::json::slice_is_empty");
+    pub height_px: i64 => omitted("heightPx", "crate::json::is_zero");
+    pub allow_export: bool => omitted("allowExport", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPanelReferenceRow is one row of a referenceList control: a host geometry selection\nreference plus an optional display label (the host derives one, e.g. \"Face3\", when empty).\n```"]
+pub struct PanelReferenceRow {
+    pub ref_: String => required("ref");
+    pub label: String => omitted("label", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPanelReferencesChangedEvent is the push event (type [EventPanelReferencesChanged]) fired when a\nreferenceList control's rows change — by the user's Add-from-selection / per-row Remove or by\n[MethodDockableWindowsSetReferences]. Refs is the FULL new set (bulk-state, matching the rest of\nthe panel model); Action is \"add\"/\"remove\" for diagnostics only.\n```"]
+pub struct PanelReferencesChangedEvent {
+#[doc = "```text\nalways EventPanelReferencesChanged\n```"]
+    pub type_: String => required("type");
+    pub window_id: String => required("windowId");
+    pub control_id: String => required("controlId");
+    pub refs: Option<Vec<String>> => required("refs");
+    pub action: String => omitted("action", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPanelValueChangedEvent is the push event (type [EventPanelValueChanged]) fired when the\nuser edits an editable control of an add-in dockable window (M05-F03). It carries the\nowning window's id, the control's id, and the control's new Value — the add-in updates its\nmodel from it (and may re-Set the window to refresh derived labels). This is the editable-\npanel counterpart of CommandStartedEvent (which still observes button clicks).\n```"]
+pub struct PanelValueChangedEvent {
+#[doc = "```text\nalways EventPanelValueChanged\n```"]
+    pub type_: String => required("type");
+    pub window_id: String => required("windowId");
+    pub control_id: String => required("controlId");
+    pub value: String => required("value");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterChangedEvent is the JSON shape of an [EventParameterChanged] push event (#148): a\nparameter's expression/value changed on a document. Like the other push events it is delivered\nto an add-in's Notify entry point (ADR-0016) with no request/response method — an add-in matches\non Type and reads the parameter's new state from Parameter (so it need not re-query).\n```"]
+pub struct ParameterChangedEvent {
+#[doc = "```text\nalways EventParameterChanged\n```"]
+    pub type_: String => required("type");
+    pub document: u64 => required("document");
+    pub parameter: crate::wire::ParameterInfo => required("parameter");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nParameterConvertArgs is the request of [MethodParametersConvert]: change the category of the\nparameter named Name to TargetKind — a [oblikovati.org/api/types.ParameterKind] spelling,\n\"user\" | \"model\" | \"reference\". The parameter keeps its identity (name, expression, value,\ntolerance, comment) and dependency edges; converting to \"reference\" makes it read-only. A\nbuilt-in/auto or derived parameter refuses conversion. #1850.\n```"]
 pub struct ParameterConvertArgs {
     pub name: String => required("name");
@@ -406,59 +460,5 @@ pub struct PlotReferenceLine {
     pub axis: String => required("axis");
     pub value: f64 => finite("value");
     pub label: String => omitted("label", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPlotSeriesSpec is one 2D data series inside a [PanelPlotSpec]. YLow and YHigh supply the\nlower and upper bounds when Kind is [types.PlotSeriesErrorBand] (e.g. UQ confidence bands).\n```"]
-pub struct PlotSeriesSpec {
-    pub id: String => required("id");
-    pub label: String => omitted("label", "crate::json::is_zero");
-    pub kind: crate::types::PlotSeriesKind => omitted("kind", "crate::json::is_zero");
-    pub x: Option<Vec<f64>> => omitted_finite("x", "crate::json::slice_is_empty");
-    pub y: Option<Vec<f64>> => omitted_finite("y", "crate::json::slice_is_empty");
-    pub y_low: Option<Vec<f64>> => omitted_finite("yLow", "crate::json::slice_is_empty");
-    pub y_high: Option<Vec<f64>> => omitted_finite("yHigh", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPointCloudCropArgs names one crop on a cloud — the request of [MethodPointCloudsDeleteCrop].\n```"]
-pub struct PointCloudCropArgs {
-    pub cloud: String => required("cloud");
-    pub crop: String => required("crop");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPointCloudCropInfo is one crop volume: the owning cloud, the crop name, whether it is active,\nand its model-space box corners.\n```"]
-pub struct PointCloudCropInfo {
-    pub cloud: String => required("cloud");
-    pub crop: String => required("crop");
-    pub active: bool => required("active");
-    pub min: crate::types::Point => raw(rename = "min");
-    pub max: crate::types::Point => raw(rename = "max");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPointCloudInfo is one attached cloud's state. Transform is the cloud→model placement; Scale is\nthe uniform cloud→model factor. TotalPointCount is the scan's size; DisplayedPointCount is how\nmany render after MaximumPointCount is applied (0 = unbounded). DisplayMode is how the cloud is\ncoloured in the viewport (#645).\n```"]
-pub struct PointCloudInfo {
-    pub name: String => required("name");
-    pub source: String => omitted("source", "crate::json::is_zero");
-    pub visible: bool => required("visible");
-    pub display_mode: crate::types::PointCloudDisplayMode => required("displayMode");
-    pub scale: f64 => finite("scale");
-    pub transform: crate::types::Matrix => raw(rename = "transform");
-    pub total_point_count: i64 => required("totalPointCount");
-    pub displayed_point_count: i64 => required("displayedPointCount");
-    pub maximum_point_count: i64 => omitted("maximumPointCount", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPointCloudNameArgs names a single cloud — the request of [MethodPointCloudsGet] and\n[MethodPointCloudsDelete].\n```"]
-pub struct PointCloudNameArgs {
-    pub name: String => required("name");
 }
 }

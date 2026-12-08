@@ -10,6 +10,11 @@ import (
 )
 
 var fixtureGroup5 = []fixtureType{
+	{"types.ViewJustification", reflect.TypeFor[types.ViewJustification]()},
+	{"types.ViewLayout", reflect.TypeFor[types.ViewLayout]()},
+	{"types.ViewOperationTypeEnum", reflect.TypeFor[types.ViewOperationTypeEnum]()},
+	{"types.ViewOrientationTypeEnum", reflect.TypeFor[types.ViewOrientationTypeEnum]()},
+	{"types.ViewTileTypeEnum", reflect.TypeFor[types.ViewTileTypeEnum]()},
 	{"types.ViewTypeEnum", reflect.TypeFor[types.ViewTypeEnum]()},
 	{"types.WindowStartupPolicy", reflect.TypeFor[types.WindowStartupPolicy]()},
 	{"types.WindowState", reflect.TypeFor[types.WindowState]()},
@@ -85,9 +90,4 @@ var fixtureGroup5 = []fixtureType{
 	{"wire.AddProjectedViewArgs", reflect.TypeFor[wire.AddProjectedViewArgs]()},
 	{"wire.AddProxyCutFeatureArgs", reflect.TypeFor[wire.AddProxyCutFeatureArgs]()},
 	{"wire.AddRadialDimensionArgs", reflect.TypeFor[wire.AddRadialDimensionArgs]()},
-	{"wire.AddRevisionCloudArgs", reflect.TypeFor[wire.AddRevisionCloudArgs]()},
-	{"wire.AddRevisionTableArgs", reflect.TypeFor[wire.AddRevisionTableArgs]()},
-	{"wire.AddRevisionTagArgs", reflect.TypeFor[wire.AddRevisionTagArgs]()},
-	{"wire.AddRotateRotateArgs", reflect.TypeFor[wire.AddRotateRotateArgs]()},
-	{"wire.AddRotateTranslateArgs", reflect.TypeFor[wire.AddRotateTranslateArgs]()},
 }

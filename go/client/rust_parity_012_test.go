@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityGraphicsSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsSet})
+	checkGoGroup(t, c, "Graphics", "Set")
+}
+
+func TestRustParityGraphicsSetLegend(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsSetLegend})
+	checkGoGroup(t, c, "Graphics", "SetLegend")
+}
+
+func TestRustParityGraphicsSetNodeSelectable(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodGraphicsNodeSetSelectable})
+	checkGoGroup(t, c, "Graphics", "SetNodeSelectable")
+}
+
+func TestRustParityGraphicsSetNodeTransform(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodGraphicsNodeSetTransform})
+	checkGoGroup(t, c, "Graphics", "SetNodeTransform")
+}
+
+func TestRustParityGraphicsSetNodeVisible(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodGraphicsNodeSetVisible})
+	checkGoGroup(t, c, "Graphics", "SetNodeVisible")
+}
+
 func TestRustParityGraphicsSetVisible(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodClientGraphicsSetVisible})
 	checkGoGroup(t, c, "Graphics", "SetVisible")
@@ -132,29 +157,4 @@ func TestRustParityLODRepsList(t *testing.T) {
 func TestRustParityLODRepsSetSuppressed(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodLODRepsSetSuppressed})
 	checkGoGroup(t, c, "LODReps", "SetSuppressed")
-}
-
-func TestRustParityLightingAddLight(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLightingAddLight})
-	checkGoGroup(t, c, "Lighting", "AddLight")
-}
-
-func TestRustParityLightingLights(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLightingListLights})
-	checkGoGroup(t, c, "Lighting", "Lights")
-}
-
-func TestRustParityLightingListStyles(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLightingListStyles})
-	checkGoGroup(t, c, "Lighting", "ListStyles")
-}
-
-func TestRustParityLightingSetLight(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLightingSetLight})
-	checkGoGroup(t, c, "Lighting", "SetLight")
-}
-
-func TestRustParityLightingSetStyle(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLightingSetStyle})
-	checkGoGroup(t, c, "Lighting", "SetStyle")
 }

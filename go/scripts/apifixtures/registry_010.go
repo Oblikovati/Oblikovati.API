@@ -9,6 +9,12 @@ import (
 )
 
 var fixtureGroup10 = []fixtureType{
+	{"wire.DriveFrame", reflect.TypeFor[wire.DriveFrame]()},
+	{"wire.DriveJointArgs", reflect.TypeFor[wire.DriveJointArgs]()},
+	{"wire.DrivePlacement", reflect.TypeFor[wire.DrivePlacement]()},
+	{"wire.DriveResult", reflect.TypeFor[wire.DriveResult]()},
+	{"wire.DriveSettingsDTO", reflect.TypeFor[wire.DriveSettingsDTO]()},
+	{"wire.DriveSketch3DDimensionArgs", reflect.TypeFor[wire.DriveSketch3DDimensionArgs]()},
 	{"wire.DrivingParametersResult", reflect.TypeFor[wire.DrivingParametersResult]()},
 	{"wire.DuplicateAssetArgs", reflect.TypeFor[wire.DuplicateAssetArgs]()},
 	{"wire.EdgesOfTypeArgs", reflect.TypeFor[wire.EdgesOfTypeArgs]()},
@@ -83,10 +89,4 @@ var fixtureGroup10 = []fixtureType{
 	{"wire.FindUsingRayArgs", reflect.TypeFor[wire.FindUsingRayArgs]()},
 	{"wire.FindUsingRayResult", reflect.TypeFor[wire.FindUsingRayResult]()},
 	{"wire.FitPointCloudPlaneArgs", reflect.TypeFor[wire.FitPointCloudPlaneArgs]()},
-	{"wire.FitPointCloudPlaneResult", reflect.TypeFor[wire.FitPointCloudPlaneResult]()},
-	{"wire.FlatBendLineInfo", reflect.TypeFor[wire.FlatBendLineInfo]()},
-	{"wire.FlatEdgeInfo", reflect.TypeFor[wire.FlatEdgeInfo]()},
-	{"wire.FlatFaceInfo", reflect.TypeFor[wire.FlatFaceInfo]()},
-	{"wire.FlatPatternInfo", reflect.TypeFor[wire.FlatPatternInfo]()},
-	{"wire.FlatPatternOrientationInfo", reflect.TypeFor[wire.FlatPatternOrientationInfo]()},
 }

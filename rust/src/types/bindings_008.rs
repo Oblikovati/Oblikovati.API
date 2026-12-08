@@ -3,6 +3,52 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const PREVIEW_CLIENT_GRAPHICS: crate::types::ClientGraphicsTypeEnum =
+    crate::types::ClientGraphicsTypeEnum(45314);
+
+pub const PRIORITY_HORIZONTAL_VERTICAL: crate::types::ConstraintInferencePriority =
+    crate::types::ConstraintInferencePriority(50434);
+
+pub const PRIORITY_NONE: crate::types::ConstraintInferencePriority =
+    crate::types::ConstraintInferencePriority(50435);
+
+pub const PRIORITY_PARALLEL_PERPENDICULAR: crate::types::ConstraintInferencePriority =
+    crate::types::ConstraintInferencePriority(50433);
+
+pub const PROJECT_ALONG_VECTOR: crate::types::ProjectCurveToSurfaceType =
+    crate::types::ProjectCurveToSurfaceType(117505);
+
+generated_scalar! { integer,
+#[doc = "```text\nProjectCurveToSurfaceType is how a source curve is projected onto a target surface (the\nreference CAD API's ProjectCurveToSurfaceTypeEnum, #1841): perpendicular to the closest point, along a fixed\ndirection vector, or wrapped (arc-length) onto the surface. The values are a frozen block\nmatching the reference enum. The zero value is not a member; an omitted selector parses to\nclosest-point (the pre-#1841 default).\n```"]
+pub struct ProjectCurveToSurfaceType(pub i32);
+}
+
+pub const PROJECT_DOWN: crate::types::ProjectionDirection = crate::types::ProjectionDirection(3);
+
+pub const PROJECT_FILE_EXTENSION: &str = ".opj";
+
+pub const PROJECT_LEFT: crate::types::ProjectionDirection = crate::types::ProjectionDirection(1);
+
+pub const PROJECT_RIGHT: crate::types::ProjectionDirection = crate::types::ProjectionDirection(0);
+
+pub const PROJECT_TO_CLOSEST_POINT: crate::types::ProjectCurveToSurfaceType =
+    crate::types::ProjectCurveToSurfaceType(117506);
+
+pub const PROJECT_UP: crate::types::ProjectionDirection = crate::types::ProjectionDirection(2);
+
+pub const PROJECT_WRAP_TO_SURFACE: crate::types::ProjectCurveToSurfaceType =
+    crate::types::ProjectCurveToSurfaceType(117507);
+
+generated_scalar! { integer,
+#[doc = "```text\nProjectionDirection names where a projected view sits relative to its base view; it also\nfixes the orthographic direction the projection looks from. The zero value is ProjectRight.\n```"]
+pub struct ProjectionDirection(pub i32);
+}
+
+generated_scalar! { integer,
+#[doc = "```text\nProjectionTypeEnum is a view's camera projection: orthographic (parallel), perspective, or\nperspective with the faces of the view cube drawn orthographically. The numeric ids are\nstable, frozen values (86273–86275).\n\nFirst consumed by the display-settings new-window default; the views surface reuses it. This\nis the canonical Apache-2.0 definition; the GPL implementation aliases it.\n```"]
+pub struct ProjectionTypeEnum(pub i32);
+}
+
 pub const PROMPT_ALLOW_REMEMBER: crate::types::PromptRestriction =
     crate::types::PromptRestriction(1);
 
@@ -416,41 +462,3 @@ generated_scalar! { string,
 #[doc = "```text\nSketchEntityKind discriminates the kind of a 2D sketch entity in the wire\nprotocol — the value of [oblikovati.org/api/wire.AddSketchEntityArgs.Kind]\nand of each enumerated entity's Kind. The set grows as M21 adds entity families\n(conics/splines, slots, polygons, …); the string values are frozen.\n```"]
 pub struct SketchEntityKind(pub std::borrow::Cow<'static, str>);
 }
-
-pub const SKETCH_ENTITY_LINE: crate::types::SketchEntityKind =
-    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("line"));
-
-pub const SKETCH_ENTITY_OFFSET_SPLINE: crate::types::SketchEntityKind =
-    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("offsetSpline"));
-
-pub const SKETCH_ENTITY_POINT: crate::types::SketchEntityKind =
-    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("point"));
-
-pub const SKETCH_ENTITY_POLYGON: crate::types::SketchEntityKind =
-    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("polygon"));
-
-pub const SKETCH_ENTITY_PROJECTED_CURVE: crate::types::SketchEntityKind =
-    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("projectedCurve"));
-
-pub const SKETCH_ENTITY_PROJECTED_POINT: crate::types::SketchEntityKind =
-    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("projectedPoint"));
-
-pub const SKETCH_ENTITY_RECTANGLE: crate::types::SketchEntityKind =
-    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("rectangle"));
-
-pub const SKETCH_ENTITY_SLOT: crate::types::SketchEntityKind =
-    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("slot"));
-
-pub const SKETCH_ENTITY_SPLINE: crate::types::SketchEntityKind =
-    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("spline"));
-
-pub const SKETCH_ENTITY_SPLINE_HANDLE: crate::types::SketchEntityKind =
-    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("splineHandle"));
-
-pub const SKETCH_ENTITY_TEXT: crate::types::SketchEntityKind =
-    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("text"));
-
-pub const SKETCH_ENTITY_UNKNOWN: crate::types::SketchEntityKind =
-    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("unknown"));
-
-pub const SKETCH_ENVIRONMENT: crate::types::Environment = crate::types::Environment(1);

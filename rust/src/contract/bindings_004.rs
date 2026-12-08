@@ -3,6 +3,28 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+#[doc = "```text\nRotateTranslateConstraint couples a rotation to a translation (rack and pinion).\n```"]
+pub trait RotateTranslateConstraint: crate::contract::AssemblyConstraint {
+    #[doc = "```text\nDistance is the translation moved per revolution (cm).\n```"]
+    fn distance(&self) -> f64;
+}
+
+#[doc = "```text\nSaveOptions is the application-level save policy. Setters error when the\nhost does not implement the requested behavior (no dead settings).\n```"]
+pub trait SaveOptions {
+    #[doc = "```text\nOldVersionsToKeep returns how many prior versions a save retains in the\nOldVersions sibling directory; 0 disables retention.\n```"]
+    fn old_versions_to_keep(&self) -> i64;
+    #[doc = "```text\nSaveDependents reports whether saving a document also saves its dirty\nreferenced documents first.\n```"]
+    fn save_dependents(&self) -> bool;
+    #[doc = "```text\nSetOldVersionsToKeep sets the retention count, erroring on negatives.\n```"]
+    fn set_old_versions_to_keep(&self, count: i64) -> Result<(), crate::Error>;
+    #[doc = "```text\nSetSaveDependents toggles dependent saving.\n```"]
+    fn set_save_dependents(&self, save: bool) -> ();
+    #[doc = "```text\nSetThumbnail selects the capture mode, erroring on modes this host\ncannot perform.\n```"]
+    fn set_thumbnail(&self, option: crate::types::ThumbnailSaveOption) -> Result<(), crate::Error>;
+    #[doc = "```text\nThumbnail returns how a preview thumbnail is captured on save.\n```"]
+    fn thumbnail(&self) -> crate::types::ThumbnailSaveOption;
+}
+
 #[doc = "```text\nSectionDrawingView is a view cut from a parent view by a section line: the model is sliced by\nthe plane through that line (perpendicular to the parent), the near half removed, the cut\noutline drawn bold and the exposed faces hatched. The reference contracts give section views a\ndistinct interface (unlike auxiliary/projected, which are a plain DrawingView + a type tag).\n```"]
 pub trait SectionDrawingView: crate::contract::DrawingView {
     #[doc = "```text\nSectionDepthMM is the retained-slab depth in model millimetres, or 0 for a full through-cut\n(#1982).\n```"]
@@ -373,86 +395,4 @@ pub trait TransientCurves2d {
         &self,
         points: Option<Vec<crate::types::Point2d>>,
     ) -> Result<std::sync::Arc<dyn crate::contract::Polyline2d>, crate::Error>;
-}
-
-#[doc = "```text\nTransientCurves3d constructs the 3D transient curves. Constructors error on degenerate\ninput (zero directions, non-positive radii, malformed knot vectors).\n```"]
-pub trait TransientCurves3d {
-    fn create_arc(
-        &self,
-        center: crate::types::Point,
-        normal: crate::types::UnitVector,
-        reference: crate::types::UnitVector,
-        radius: f64,
-        start_angle: f64,
-        sweep_angle: f64,
-    ) -> Result<std::sync::Arc<dyn crate::contract::Arc3d>, crate::Error>;
-    fn create_arc_by_three_points(
-        &self,
-        start: crate::types::Point,
-        on: crate::types::Point,
-        end: crate::types::Point,
-    ) -> Result<std::sync::Arc<dyn crate::contract::Arc3d>, crate::Error>;
-    fn create_b_spline_curve(
-        &self,
-        def: crate::types::BSplineCurveDef,
-    ) -> Result<std::sync::Arc<dyn crate::contract::BSplineCurve>, crate::Error>;
-    fn create_circle(
-        &self,
-        center: crate::types::Point,
-        normal: crate::types::UnitVector,
-        radius: f64,
-    ) -> Result<std::sync::Arc<dyn crate::contract::Circle>, crate::Error>;
-    fn create_circle_by_three_points(
-        &self,
-        a: crate::types::Point,
-        b: crate::types::Point,
-        c: crate::types::Point,
-    ) -> Result<std::sync::Arc<dyn crate::contract::Circle>, crate::Error>;
-    fn create_ellipse_full(
-        &self,
-        center: crate::types::Point,
-        normal: crate::types::UnitVector,
-        major_axis: crate::types::UnitVector,
-        major_radius: f64,
-        minor_radius: f64,
-    ) -> Result<std::sync::Arc<dyn crate::contract::EllipseFull>, crate::Error>;
-    fn create_elliptical_arc(
-        &self,
-        center: crate::types::Point,
-        normal: crate::types::UnitVector,
-        major_axis: crate::types::UnitVector,
-        major_radius: f64,
-        minor_radius: f64,
-        start_angle: f64,
-        sweep_angle: f64,
-    ) -> Result<std::sync::Arc<dyn crate::contract::EllipticalArc>, crate::Error>;
-    fn create_fitted_b_spline_curve(
-        &self,
-        through: Option<Vec<crate::types::Point>>,
-    ) -> Result<std::sync::Arc<dyn crate::contract::BSplineCurve>, crate::Error>;
-    fn create_helix(
-        &self,
-        base: crate::types::Point,
-        axis: crate::types::UnitVector,
-        reference: crate::types::UnitVector,
-        start_radius: f64,
-        pitch: f64,
-        taper_per_turn: f64,
-        turns: f64,
-        clockwise: bool,
-    ) -> Result<std::sync::Arc<dyn crate::contract::Helix>, crate::Error>;
-    fn create_line(
-        &self,
-        root: crate::types::Point,
-        direction: crate::types::UnitVector,
-    ) -> Result<std::sync::Arc<dyn crate::contract::Line>, crate::Error>;
-    fn create_line_segment(
-        &self,
-        start: crate::types::Point,
-        end: crate::types::Point,
-    ) -> Result<std::sync::Arc<dyn crate::contract::LineSegment>, crate::Error>;
-    fn create_polyline(
-        &self,
-        points: Option<Vec<crate::types::Point>>,
-    ) -> Result<std::sync::Arc<dyn crate::contract::Polyline3d>, crate::Error>;
 }

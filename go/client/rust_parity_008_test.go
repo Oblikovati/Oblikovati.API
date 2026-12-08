@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityDocumentsSetEndOfPart(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentSetEndOfPart})
+	checkGoGroup(t, c, "Documents", "SetEndOfPart")
+}
+
+func TestRustParityDocumentsSetProperty(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsSetProperty})
+	checkGoGroup(t, c, "Documents", "SetProperty")
+}
+
+func TestRustParityDocumentsSetSketchSettings(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentSetSketchSettings})
+	checkGoGroup(t, c, "Documents", "SetSketchSettings")
+}
+
+func TestRustParityDocumentsSetUnits(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsSetUnits})
+	checkGoGroup(t, c, "Documents", "SetUnits")
+}
+
+func TestRustParityDocumentsSubTypes(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsListSubTypes})
+	checkGoGroup(t, c, "Documents", "SubTypes")
+}
+
 func TestRustParityDocumentsUpdate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsUpdate})
 	checkGoGroup(t, c, "Documents", "Update")
@@ -132,29 +157,4 @@ func TestRustParityDrawingDefineSheetFormat(t *testing.T) {
 func TestRustParityDrawingDimensionsAddAngular(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsAddAngular})
 	checkGoGroup(t, c, "DrawingDimensions", "AddAngular")
-}
-
-func TestRustParityDrawingDimensionsAddArcLength(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsAddArcLength})
-	checkGoGroup(t, c, "DrawingDimensions", "AddArcLength")
-}
-
-func TestRustParityDrawingDimensionsAddBaseline(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsAddBaseline})
-	checkGoGroup(t, c, "DrawingDimensions", "AddBaseline")
-}
-
-func TestRustParityDrawingDimensionsAddChain(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsAddChain})
-	checkGoGroup(t, c, "DrawingDimensions", "AddChain")
-}
-
-func TestRustParityDrawingDimensionsAddLinear(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsAddLinear})
-	checkGoGroup(t, c, "DrawingDimensions", "AddLinear")
-}
-
-func TestRustParityDrawingDimensionsAddOrdinate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsAddOrdinate})
-	checkGoGroup(t, c, "DrawingDimensions", "AddOrdinate")
 }

@@ -9,6 +9,12 @@ import (
 )
 
 var fixtureGroup13 = []fixtureType{
+	{"wire.MapEntityArgs", reflect.TypeFor[wire.MapEntityArgs]()},
+	{"wire.MapEntityResult", reflect.TypeFor[wire.MapEntityResult]()},
+	{"wire.MarkingMenuItem", reflect.TypeFor[wire.MarkingMenuItem]()},
+	{"wire.MarkingMenuView", reflect.TypeFor[wire.MarkingMenuView]()},
+	{"wire.MassPropertiesArgs", reflect.TypeFor[wire.MassPropertiesArgs]()},
+	{"wire.MassPropertiesResult", reflect.TypeFor[wire.MassPropertiesResult]()},
 	{"wire.MaterialInfo", reflect.TypeFor[wire.MaterialInfo]()},
 	{"wire.MeasureArgs", reflect.TypeFor[wire.MeasureArgs]()},
 	{"wire.MeasureResult", reflect.TypeFor[wire.MeasureResult]()},
@@ -83,10 +89,4 @@ var fixtureGroup13 = []fixtureType{
 	{"wire.OrientationResult", reflect.TypeFor[wire.OrientationResult]()},
 	{"wire.OrientationsResult", reflect.TypeFor[wire.OrientationsResult]()},
 	{"wire.PanelBreadcrumbClickedEvent", reflect.TypeFor[wire.PanelBreadcrumbClickedEvent]()},
-	{"wire.PanelCanvas2DSpec", reflect.TypeFor[wire.PanelCanvas2DSpec]()},
-	{"wire.PanelControlSpec", reflect.TypeFor[wire.PanelControlSpec]()},
-	{"wire.PanelFooterSpec", reflect.TypeFor[wire.PanelFooterSpec]()},
-	{"wire.PanelPlotSpec", reflect.TypeFor[wire.PanelPlotSpec]()},
-	{"wire.PanelReferenceRow", reflect.TypeFor[wire.PanelReferenceRow]()},
-	{"wire.PanelReferencesChangedEvent", reflect.TypeFor[wire.PanelReferencesChangedEvent]()},
 }

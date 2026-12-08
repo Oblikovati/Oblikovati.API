@@ -1,3 +1,6 @@
+{"Name":"types.BrepShellDef","Case":"zero","Payload":{"faces":null},"Canonical":{"faces":null},"Error":""}
+{"Name":"types.BrepShellDef","Case":"filled","Payload":{"faces":[7]},"Canonical":{"faces":[7]},"Error":""}
+{"Name":"types.BrepShellDef","Case":"empty","Payload":{"faces":[]},"Canonical":{"faces":[]},"Error":""}
 {"Name":"types.BrepSurfaceDef","Case":"zero","Payload":{"kind":""},"Canonical":{"kind":""},"Error":""}
 {"Name":"types.BrepSurfaceDef","Case":"filled","Payload":{"kind":"example \u003c\u0026\u003e 日本語","origin":[1.25],"normal":[1.25],"axis":[1.25],"radius":1.25,"halfAngle":1.25,"majorRadius":1.25,"minorRadius":1.25,"bspline":{"degreeU":7,"degreeV":7,"polesU":7,"polesV":7,"poles":[[1.25,1.25,1.25]],"weights":[1.25],"knotsU":[1.25],"knotsV":[1.25],"periodicU":true,"periodicV":true}},"Canonical":{"kind":"example \u003c\u0026\u003e 日本語","origin":[1.25],"normal":[1.25],"axis":[1.25],"radius":1.25,"halfAngle":1.25,"majorRadius":1.25,"minorRadius":1.25,"bspline":{"degreeU":7,"degreeV":7,"polesU":7,"polesV":7,"poles":[[1.25,1.25,1.25]],"weights":[1.25],"knotsU":[1.25],"knotsV":[1.25],"periodicU":true,"periodicV":true}},"Error":""}
 {"Name":"types.BrepSurfaceDef","Case":"empty","Payload":{"kind":"example \u003c\u0026\u003e 日本語","radius":1.25,"halfAngle":1.25,"majorRadius":1.25,"minorRadius":1.25,"bspline":{"degreeU":7,"degreeV":7,"polesU":7,"polesV":7,"poles":[],"knotsU":[],"knotsV":[],"periodicU":true,"periodicV":true}},"Canonical":{"kind":"example \u003c\u0026\u003e 日本語","radius":1.25,"halfAngle":1.25,"majorRadius":1.25,"minorRadius":1.25,"bspline":{"degreeU":7,"degreeV":7,"polesU":7,"polesV":7,"poles":[],"knotsU":[],"knotsV":[],"periodicU":true,"periodicV":true}},"Error":""}
@@ -145,6 +148,3 @@
 {"Name":"types.DockMergeMode","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.DockMergeMode","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.DockMergeMode","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DockingState","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.DockingState","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DockingState","Case":"empty","Payload":7,"Canonical":7,"Error":""}

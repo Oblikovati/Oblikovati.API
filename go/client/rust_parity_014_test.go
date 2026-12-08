@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityModelDeleteHighlightSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelHighlightSetDelete})
+	checkGoGroup(t, c, "Model", "DeleteHighlightSet")
+}
+
+func TestRustParityModelDeselect(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelDeselect})
+	checkGoGroup(t, c, "Model", "Deselect")
+}
+
+func TestRustParityModelHighlightSets(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelHighlightSetList})
+	checkGoGroup(t, c, "Model", "HighlightSets")
+}
+
+func TestRustParityModelReferenceKeys(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelReferenceKeys})
+	checkGoGroup(t, c, "Model", "ReferenceKeys")
+}
+
+func TestRustParityModelSelect(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelSelect})
+	checkGoGroup(t, c, "Model", "Select")
+}
+
 func TestRustParityModelSelection(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelSelection})
 	checkGoGroup(t, c, "Model", "Selection")
@@ -132,29 +157,4 @@ func TestRustParityParametersDelete(t *testing.T) {
 func TestRustParityParametersDeleteDerivedTable(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodParametersDerivedTablesDelete})
 	checkGoGroup(t, c, "Parameters", "DeleteDerivedTable")
-}
-
-func TestRustParityParametersDeleteGroup(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersGroupsDelete})
-	checkGoGroup(t, c, "Parameters", "DeleteGroup")
-}
-
-func TestRustParityParametersDependents(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersDependents})
-	checkGoGroup(t, c, "Parameters", "Dependents")
-}
-
-func TestRustParityParametersDrivenBy(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersDrivenBy})
-	checkGoGroup(t, c, "Parameters", "DrivenBy")
-}
-
-func TestRustParityParametersExport(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersExport})
-	checkGoGroup(t, c, "Parameters", "Export")
-}
-
-func TestRustParityParametersGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersGet})
-	checkGoGroup(t, c, "Parameters", "Get")
 }

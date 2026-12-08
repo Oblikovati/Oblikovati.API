@@ -1,3 +1,9 @@
+{"Name":"types.SketchMoveDimensionPolicy","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.SketchMoveDimensionPolicy","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.SketchMoveDimensionPolicy","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.SketchMoveGeometricPolicy","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.SketchMoveGeometricPolicy","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.SketchMoveGeometricPolicy","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.SketchPatternKind","Case":"zero","Payload":"","Canonical":"","Error":""}
 {"Name":"types.SketchPatternKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.SketchPatternKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
@@ -121,6 +127,15 @@
 {"Name":"types.UnitsType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.UnitsType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.UnitsType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.UpdateChannel","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.UpdateChannel","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.UpdateChannel","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.UpdatePhase","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.UpdatePhase","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.UpdatePhase","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.UpdateStatusInfo","Case":"zero","Payload":{"currentVersion":"","channel":"","origin":"","phase":""},"Canonical":{"currentVersion":"","channel":"","origin":"","phase":""},"Error":""}
+{"Name":"types.UpdateStatusInfo","Case":"filled","Payload":{"currentVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","origin":"example \u003c\u0026\u003e 日本語","phase":"example \u003c\u0026\u003e 日本語","available":{"productVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","publishedAtUnix":7,"releaseNotesSha256":"example \u003c\u0026\u003e 日本語","packageManagerCommand":"example \u003c\u0026\u003e 日本語"},"stagedPath":"example \u003c\u0026\u003e 日本語","lastCheckedUnix":7,"lastError":"example \u003c\u0026\u003e 日本語"},"Canonical":{"currentVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","origin":"example \u003c\u0026\u003e 日本語","phase":"example \u003c\u0026\u003e 日本語","available":{"productVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","publishedAtUnix":7,"releaseNotesSha256":"example \u003c\u0026\u003e 日本語","packageManagerCommand":"example \u003c\u0026\u003e 日本語"},"stagedPath":"example \u003c\u0026\u003e 日本語","lastCheckedUnix":7,"lastError":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"types.UpdateStatusInfo","Case":"empty","Payload":{"currentVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","origin":"example \u003c\u0026\u003e 日本語","phase":"example \u003c\u0026\u003e 日本語","available":{"productVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","publishedAtUnix":7,"releaseNotesSha256":"example \u003c\u0026\u003e 日本語","packageManagerCommand":"example \u003c\u0026\u003e 日本語"},"stagedPath":"example \u003c\u0026\u003e 日本語","lastCheckedUnix":7,"lastError":"example \u003c\u0026\u003e 日本語"},"Canonical":{"currentVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","origin":"example \u003c\u0026\u003e 日本語","phase":"example \u003c\u0026\u003e 日本語","available":{"productVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","publishedAtUnix":7,"releaseNotesSha256":"example \u003c\u0026\u003e 日本語","packageManagerCommand":"example \u003c\u0026\u003e 日本語"},"stagedPath":"example \u003c\u0026\u003e 日本語","lastCheckedUnix":7,"lastError":"example \u003c\u0026\u003e 日本語"},"Error":""}
 {"Name":"types.ValueType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.ValueType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.ValueType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
@@ -133,18 +148,3 @@
 {"Name":"types.Vector2d","Case":"zero","Payload":[0,0],"Canonical":[0,0],"Error":""}
 {"Name":"types.Vector2d","Case":"filled","Payload":[1.25,1.25],"Canonical":[1.25,1.25],"Error":""}
 {"Name":"types.Vector2d","Case":"empty","Payload":[1.25,1.25],"Canonical":[1.25,1.25],"Error":""}
-{"Name":"types.ViewJustification","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.ViewJustification","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ViewJustification","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ViewLayout","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.ViewLayout","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ViewLayout","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ViewOperationTypeEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.ViewOperationTypeEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ViewOperationTypeEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ViewOrientationTypeEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.ViewOrientationTypeEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ViewOrientationTypeEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ViewTileTypeEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.ViewTileTypeEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ViewTileTypeEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}

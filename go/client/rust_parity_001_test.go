@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityAssemblyConstraintsAddMate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddMate})
+	checkGoGroup(t, c, "AssemblyConstraints", "AddMate")
+}
+
+func TestRustParityAssemblyConstraintsAddRotateRotate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddRotateRotate})
+	checkGoGroup(t, c, "AssemblyConstraints", "AddRotateRotate")
+}
+
+func TestRustParityAssemblyConstraintsAddRotateTranslate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddRotateTranslate})
+	checkGoGroup(t, c, "AssemblyConstraints", "AddRotateTranslate")
+}
+
+func TestRustParityAssemblyConstraintsAddSymmetry(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddSymmetry})
+	checkGoGroup(t, c, "AssemblyConstraints", "AddSymmetry")
+}
+
+func TestRustParityAssemblyConstraintsAddTangent(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddTangent})
+	checkGoGroup(t, c, "AssemblyConstraints", "AddTangent")
+}
+
 func TestRustParityAssemblyConstraintsAddTransitional(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddTransitional})
 	checkGoGroup(t, c, "AssemblyConstraints", "AddTransitional")
@@ -132,29 +157,4 @@ func TestRustParityAssemblyFeaturesEdit(t *testing.T) {
 func TestRustParityAssemblyFeaturesGetEndOfFeatures(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyGetEndOfFeatures})
 	checkGoGroup(t, c, "AssemblyFeatures", "GetEndOfFeatures")
-}
-
-func TestRustParityAssemblyFeaturesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesList})
-	checkGoGroup(t, c, "AssemblyFeatures", "List")
-}
-
-func TestRustParityAssemblyFeaturesSetEndOfFeatures(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblySetEndOfFeatures})
-	checkGoGroup(t, c, "AssemblyFeatures", "SetEndOfFeatures")
-}
-
-func TestRustParityAssemblyFeaturesSetParticipantPaths(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesSetParticipantPaths})
-	checkGoGroup(t, c, "AssemblyFeatures", "SetParticipantPaths")
-}
-
-func TestRustParityAssemblyFeaturesSetParticipants(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesSetParticipants})
-	checkGoGroup(t, c, "AssemblyFeatures", "SetParticipants")
-}
-
-func TestRustParityAssemblyFeaturesSetSuppressed(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesSetSuppressed})
-	checkGoGroup(t, c, "AssemblyFeatures", "SetSuppressed")
 }

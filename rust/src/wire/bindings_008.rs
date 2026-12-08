@@ -4,6 +4,36 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDimensionStyleInfo is the JSON shape of a dimension style.\n```"]
+pub struct DimensionStyleInfo {
+    pub name: String => required("name");
+    pub text_height_mm: f64 => finite("textHeightMm");
+    pub arrow_size_mm: f64 => finite("arrowSizeMm");
+    pub decimal_places: i64 => required("decimalPlaces");
+#[doc = "```text\ntypes.DimensionUnit spelling (\"mm\"/\"in\")\n```"]
+    pub unit: String => required("unit");
+    pub line_weight_mm: f64 => finite("lineWeightMm");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDisplayHelpArgs is the request of [MethodHelpDisplay]: open a topic of a\nregistered source (\"\" ⇒ the host's own documentation).\n```"]
+pub struct DisplayHelpArgs {
+    pub source: String => omitted("source", "crate::json::is_zero");
+    pub topic: String => omitted("topic", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDisplayModeInfo is one entry of [ListDisplayModesResult]: a selectable mode, its label, and\nwhether it is the active one — enough to populate a display-mode picker.\n```"]
+pub struct DisplayModeInfo {
+    pub mode: crate::types::DisplayModeEnum => required("mode");
+    pub name: String => required("name");
+    pub active: bool => required("active");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDisplayModeOptionsView is the JSON shape of the application-level display options — the response\nof [MethodDisplayGetOptions] and the request of [MethodDisplaySetOptions].\n```"]
 pub struct DisplayModeOptionsView {
     pub display_quality: crate::types::DisplayQualityEnum => required("displayQuality");
@@ -426,40 +456,5 @@ pub struct EditCommittedEvent {
     pub document: u64 => required("document");
     pub method: String => required("method");
     pub args: crate::json::JsonValue => raw(rename = "args", skip_serializing_if = "crate::json::JsonValue::is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditFeatureArgs is the request of [MethodFeaturesEdit]: edit the feature in place — set\neditable scalars, re-pick its geometric references, and/or apply a JSON merge-patch Args\nobject over its effective featureargs. Every edit (scalar parse, slot resolution, args patch)\nis validated before ANY is applied, so a failed batch leaves the definition untouched; then\nthe part recomputes once. Scalar indices come from [FeatureDetail.Scalars]; Repick slot\nindices from [FeatureDetail.Slots].\n```"]
-pub struct EditFeatureArgs {
-    pub id: u64 => required("id");
-    pub scalars: Option<Vec<crate::wire::ScalarEdit>> => omitted("scalars", "crate::json::slice_is_empty");
-    pub repick: Option<Vec<crate::wire::FeatureRepick>> => omitted("repick", "crate::json::slice_is_empty");
-    pub args: crate::json::JsonValue => raw(rename = "args", skip_serializing_if = "crate::json::JsonValue::is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditHelixArgs is the request of [MethodSketch3DEditHelix]: redefine an\nexisting helical curve in place. Entity is the helix's session id. Mode,\nPitch, Height, Revolutions, Taper and Clockwise have the same meaning as in\n[AddSketch3DEntityArgs] and replace the constant-shape definition; a\nnon-empty Rows replaces the definition with a variable shape instead.\nStart/End set the end conditions (nil keeps the current ones). The curve is\nregenerated and dependents resolve against the new shape.\n```"]
-pub struct EditHelixArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub entity: u64 => required("entity");
-    pub mode: String => omitted("mode", "crate::json::is_zero");
-    pub pitch: String => omitted("pitch", "crate::json::is_zero");
-    pub height: String => omitted("height", "crate::json::is_zero");
-    pub revolutions: f64 => omitted_finite("revolutions", "crate::json::is_zero");
-    pub taper: String => omitted("taper", "crate::json::is_zero");
-    pub clockwise: bool => omitted("clockwise", "crate::json::is_zero");
-    pub rows: Option<Vec<crate::wire::HelixShapeRow>> => omitted("rows", "crate::json::slice_is_empty");
-    pub start: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("start", "Option::is_none");
-    pub end: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("end", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditSketch3DResult is the response of [MethodSketch3DEdit]/[MethodSketch3DExitEdit]:\nthe sketch index and its resulting edit state.\n```"]
-pub struct EditSketch3DResult {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub editing: bool => required("editing");
 }
 }

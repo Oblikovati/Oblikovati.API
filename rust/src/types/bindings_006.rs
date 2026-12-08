@@ -3,6 +3,51 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+generated_scalar! { integer,
+#[doc = "```text\nMessageSeverity grades a message-center entry (M05-F09, #616). The zero value is\ninformational so a bare message is never accidentally an error.\n```"]
+pub struct MessageSeverity(pub u8);
+}
+impl From<u8> for MessageSeverity {
+    fn from(value: u8) -> Self {
+        Self(value)
+    }
+}
+impl From<MessageSeverity> for u8 {
+    fn from(value: MessageSeverity) -> Self {
+        value.0
+    }
+}
+
+pub const MINI_TOOLBAR_BUTTON: crate::types::MiniToolbarControlKind =
+    crate::types::MiniToolbarControlKind(0);
+
+pub const MINI_TOOLBAR_CHECKBOX: crate::types::MiniToolbarControlKind =
+    crate::types::MiniToolbarControlKind(1);
+
+pub const MINI_TOOLBAR_COMBO: crate::types::MiniToolbarControlKind =
+    crate::types::MiniToolbarControlKind(2);
+
+generated_scalar! { integer,
+#[doc = "```text\nMiniToolbarControlKind is the kind of one declarative control on an in-canvas\nmini-toolbar — the MiniToolbarControlTypeEnum equivalent (M05-F07, #614). Like\nthe dockable-window panel controls, a mini-toolbar is declared data the host\nrenders, not a widget toolkit.\n```"]
+pub struct MiniToolbarControlKind(pub u8);
+}
+impl From<u8> for MiniToolbarControlKind {
+    fn from(value: u8) -> Self {
+        Self(value)
+    }
+}
+impl From<MiniToolbarControlKind> for u8 {
+    fn from(value: MiniToolbarControlKind) -> Self {
+        value.0
+    }
+}
+
+pub const MINI_TOOLBAR_SLIDER: crate::types::MiniToolbarControlKind =
+    crate::types::MiniToolbarControlKind(3);
+
+pub const MINI_TOOLBAR_TEXT_BOX: crate::types::MiniToolbarControlKind =
+    crate::types::MiniToolbarControlKind(4);
+
 pub const MINI_TOOLBAR_TEXT_EDITOR: crate::types::MiniToolbarControlKind =
     crate::types::MiniToolbarControlKind(6);
 
@@ -416,50 +461,3 @@ pub const OVER_CONSTRAINED_APPLY_DRIVEN: crate::types::OverConstrainedDimensionB
 
 pub const OVER_CONSTRAINED_APPLY_DRIVING: crate::types::OverConstrainedDimensionBehavior =
     crate::types::OverConstrainedDimensionBehavior(1);
-
-generated_scalar! { integer,
-#[doc = "```text\nOverConstrainedDimensionBehavior is a document's preference for what happens when a dimension the\nuser adds would over-constrain the sketch (the reference CAD API's SketchConstraintSettings.\nOverConstrainedDimensionBehavior, #1877). The reference enum's numeric ids are not in-repo, so\nthis is an Oblikovati-owned frozen block — the wire contract is the string spelling; never\nrenumber the ids.\n```"]
-pub struct OverConstrainedDimensionBehavior(pub i32);
-}
-
-pub const OVER_CONSTRAINED_PROMPT: crate::types::OverConstrainedDimensionBehavior =
-    crate::types::OverConstrainedDimensionBehavior(2);
-
-pub const OVERALL_COLOR: crate::types::ColorBindingEnum = crate::types::ColorBindingEnum(19460);
-
-pub const OVERALL_NORMAL: crate::types::NormalBindingEnum = crate::types::NormalBindingEnum(19716);
-
-generated_scalar! { string,
-#[doc = "```text\nOverlayColorRole names a theme-synced semantic color role for non-scalar 3D add-in overlays\n(boundary-condition symbols, excitation arrows, domain boxes, and CAM toolpaths).\n```"]
-pub struct OverlayColorRole(pub std::borrow::Cow<'static, str>);
-}
-
-pub const OVERLAY_ROLE_DOMAIN: crate::types::OverlayColorRole =
-    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.domain"));
-
-pub const OVERLAY_ROLE_LOAD: crate::types::OverlayColorRole =
-    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.load"));
-
-pub const OVERLAY_ROLE_STOCK: crate::types::OverlayColorRole =
-    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.stock"));
-
-pub const OVERLAY_ROLE_SUPPORT: crate::types::OverlayColorRole =
-    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.support"));
-
-pub const OVERLAY_ROLE_TOOLPATH_FEED: crate::types::OverlayColorRole =
-    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.toolpath_feed"));
-
-pub const OVERLAY_ROLE_TOOLPATH_LEAD: crate::types::OverlayColorRole =
-    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.toolpath_lead"));
-
-pub const OVERLAY_ROLE_TOOLPATH_RAPID: crate::types::OverlayColorRole =
-    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.toolpath_rapid"));
-
-pub const OVERLAY_ROLE_TOOLPATH_RETRACT: crate::types::OverlayColorRole =
-    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.toolpath_retract"));
-
-pub const OVERRIDE_COLOR_SOURCE: crate::types::ColorSourceTypeEnum =
-    crate::types::ColorSourceTypeEnum(79105);
-
-pub const OVERRIDE_DISPLAY_MODE_SOURCE: crate::types::DisplayModeSourceTypeEnum =
-    crate::types::DisplayModeSourceTypeEnum(54274);

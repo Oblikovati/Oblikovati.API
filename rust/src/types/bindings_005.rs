@@ -64,6 +64,41 @@ generated_scalar! { integer,
 pub struct InspectionShape(pub i32);
 }
 
+generated_scalar! { string,
+#[doc = "```text\nInstallOriginKind identifies how the running Oblikovati installation was deployed\nso the updater respects package-manager ownership (Oblikovati/Oblikovati#4314, #4315).\nExample: `origin := types.InstallOriginLinuxDeb`.\n```"]
+pub struct InstallOriginKind(pub std::borrow::Cow<'static, str>);
+}
+
+pub const INSTALL_ORIGIN_LINUX_APP_IMAGE: crate::types::InstallOriginKind =
+    crate::types::InstallOriginKind(std::borrow::Cow::Borrowed("linux_appimage"));
+
+pub const INSTALL_ORIGIN_LINUX_DEB: crate::types::InstallOriginKind =
+    crate::types::InstallOriginKind(std::borrow::Cow::Borrowed("linux_deb"));
+
+pub const INSTALL_ORIGIN_LINUX_PACMAN_AUR: crate::types::InstallOriginKind =
+    crate::types::InstallOriginKind(std::borrow::Cow::Borrowed("linux_pacman_aur"));
+
+pub const INSTALL_ORIGIN_LINUX_RPM: crate::types::InstallOriginKind =
+    crate::types::InstallOriginKind(std::borrow::Cow::Borrowed("linux_rpm"));
+
+pub const INSTALL_ORIGIN_LINUX_STANDALONE: crate::types::InstallOriginKind =
+    crate::types::InstallOriginKind(std::borrow::Cow::Borrowed("linux_standalone"));
+
+pub const INSTALL_ORIGIN_MAC_OS_APP_BUNDLE: crate::types::InstallOriginKind =
+    crate::types::InstallOriginKind(std::borrow::Cow::Borrowed("macos_app_bundle"));
+
+pub const INSTALL_ORIGIN_MAC_OS_HOMEBREW_CASK: crate::types::InstallOriginKind =
+    crate::types::InstallOriginKind(std::borrow::Cow::Borrowed("macos_homebrew_cask"));
+
+pub const INSTALL_ORIGIN_WINDOWS_MSI_PER_MACHINE: crate::types::InstallOriginKind =
+    crate::types::InstallOriginKind(std::borrow::Cow::Borrowed("windows_msi_per_machine"));
+
+pub const INSTALL_ORIGIN_WINDOWS_MSI_PER_USER: crate::types::InstallOriginKind =
+    crate::types::InstallOriginKind(std::borrow::Cow::Borrowed("windows_msi_per_user"));
+
+pub const INSTALL_ORIGIN_WINDOWS_PORTABLE: crate::types::InstallOriginKind =
+    crate::types::InstallOriginKind(std::borrow::Cow::Borrowed("windows_portable"));
+
 pub const INTEGER_VALUE: crate::types::ValueType = crate::types::ValueType(14593);
 
 pub const INTERACTIVE_RAY_TRACING_QUALITY: crate::types::RayTracingQualityEnum =
@@ -416,48 +451,3 @@ generated_scalar! { string,
 #[doc = "```text\nMeshResolution selects the tessellation density of an exported mesh: coarser (low)\nto finer (high). It maps in the host to chord/angle tolerances — higher resolution\nyields more triangles for curved bodies (planar bodies are unaffected; they\ntriangulate exactly). The zero value \"\" is treated as Medium.\n\nExample:\n\n\treq := wire.ExportRequest{Path: \"p.stl\", Format: \"stl\", Resolution: string(types.ResolutionHigh)}\n```"]
 pub struct MeshResolution(pub std::borrow::Cow<'static, str>);
 }
-
-generated_scalar! { integer,
-#[doc = "```text\nMessageSeverity grades a message-center entry (M05-F09, #616). The zero value is\ninformational so a bare message is never accidentally an error.\n```"]
-pub struct MessageSeverity(pub u8);
-}
-impl From<u8> for MessageSeverity {
-    fn from(value: u8) -> Self {
-        Self(value)
-    }
-}
-impl From<MessageSeverity> for u8 {
-    fn from(value: MessageSeverity) -> Self {
-        value.0
-    }
-}
-
-pub const MINI_TOOLBAR_BUTTON: crate::types::MiniToolbarControlKind =
-    crate::types::MiniToolbarControlKind(0);
-
-pub const MINI_TOOLBAR_CHECKBOX: crate::types::MiniToolbarControlKind =
-    crate::types::MiniToolbarControlKind(1);
-
-pub const MINI_TOOLBAR_COMBO: crate::types::MiniToolbarControlKind =
-    crate::types::MiniToolbarControlKind(2);
-
-generated_scalar! { integer,
-#[doc = "```text\nMiniToolbarControlKind is the kind of one declarative control on an in-canvas\nmini-toolbar — the MiniToolbarControlTypeEnum equivalent (M05-F07, #614). Like\nthe dockable-window panel controls, a mini-toolbar is declared data the host\nrenders, not a widget toolkit.\n```"]
-pub struct MiniToolbarControlKind(pub u8);
-}
-impl From<u8> for MiniToolbarControlKind {
-    fn from(value: u8) -> Self {
-        Self(value)
-    }
-}
-impl From<MiniToolbarControlKind> for u8 {
-    fn from(value: MiniToolbarControlKind) -> Self {
-        value.0
-    }
-}
-
-pub const MINI_TOOLBAR_SLIDER: crate::types::MiniToolbarControlKind =
-    crate::types::MiniToolbarControlKind(3);
-
-pub const MINI_TOOLBAR_TEXT_BOX: crate::types::MiniToolbarControlKind =
-    crate::types::MiniToolbarControlKind(4);

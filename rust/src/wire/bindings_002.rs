@@ -387,6 +387,13 @@ pub struct AppliedPointInference {
 }
 
 generated_dto! {
+#[doc = "```text\nApplyUpdateArgs configures [MethodApplicationApplyUpdate] (Oblikovati/Oblikovati#4315).\nSet PrivilegedPkg to true only when opting in to a package-manager upgrade helper on\npackage-managed installations (for example pkexec apt-get/dnf on Linux).\nExample: `wire.ApplyUpdateArgs{PrivilegedPkg: false}`.\n```"]
+pub struct ApplyUpdateArgs {
+    pub privileged_pkg: bool => omitted("privilegedPkg", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nAssemblyConstraintInfo is one row of the assembly's constraint set: its session id, kind,\nname, the two geometry inputs, the driven value (offset for mate/flush/insert, angle for\nangle, ratio for the motion kinds), the solution-type discriminator where it applies,\noptional limits, health, and suppression. Default-zero/false fields are omitted.\n```"]
 pub struct AssemblyConstraintInfo {
     pub id: u64 => required("id");
@@ -447,14 +454,5 @@ generated_dto! {
 #[doc = "```text\nAssemblyFeatureResult is the reply of the single-feature mutators (add,\nsetParticipants): the affected feature's refreshed info.\n```"]
 pub struct AssemblyFeatureResult {
     pub feature: crate::wire::AssemblyFeatureInfo => required("feature");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAssemblyFeaturesChangedEvent is the JSON shape of [EventAssemblyFeaturesChanged]:\nthe assembly document's id and each feature's resulting health, in program order.\n```"]
-pub struct AssemblyFeaturesChangedEvent {
-    pub type_: String => required("type");
-    pub document: u64 => required("document");
-    pub features: Option<Vec<crate::wire::AssemblyFeatureHealth>> => omitted("features", "crate::json::slice_is_empty");
 }
 }

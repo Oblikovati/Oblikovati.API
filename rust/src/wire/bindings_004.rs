@@ -4,6 +4,30 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nBodyInfo is one body's summary in [MethodBodyList]'s result (unified across\nwire, surface, solid, and composite bodies — G7). Name is the body's display\nname (\"Solid1\" / \"Srf1\" by default, overridable with [MethodBodyRename]);\nVisible reports whether it is shown, toggled with [MethodBodySetVisible].\nKey is the body's persistent reference key (stable across recompute).\nFeatureID and FeatureName identify the producer feature; Kind classifies the\nbody as \"wire\", \"surface\", \"solid\", or \"composite\"; FaceKeys and EdgeKeys\ncarry the body's persistent topology keys; CollectionID links to a browser\ncollection/layer when assigned. Coordinates on body queries are in cm.\n```"]
+pub struct BodyInfo {
+    pub index: i64 => required("index");
+    pub name: String => required("name");
+    pub solid: bool => required("solid");
+    pub visible: bool => required("visible");
+    pub faces: i64 => required("faces");
+    pub edges: i64 => required("edges");
+    pub vertices: i64 => required("vertices");
+    pub shells: i64 => required("shells");
+    pub wires: i64 => required("wires");
+    pub key: String => omitted("key", "crate::json::is_zero");
+    pub style: String => omitted("style", "crate::json::is_zero");
+    pub material_id: String => omitted("materialID", "crate::json::is_zero");
+    pub feature_id: u64 => omitted("featureId", "crate::json::is_zero");
+    pub feature_name: String => omitted("featureName", "crate::json::is_zero");
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+    pub face_keys: Option<Vec<String>> => omitted("faceKeys", "crate::json::slice_is_empty");
+    pub edge_keys: Option<Vec<String>> => omitted("edgeKeys", "crate::json::slice_is_empty");
+    pub collection_id: String => omitted("collectionId", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nBodyInfoResult is the response of [MethodBodySetVisible]: the body's refreshed summary.\n```"]
 pub struct BodyInfoResult {
     pub body: crate::wire::BodyInfo => required("body");
@@ -433,28 +457,5 @@ generated_dto! {
 #[doc = "```text\nCaptureRepArgs captures the current scene state into a new representation of its family.\n```"]
 pub struct CaptureRepArgs {
     pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCaptureViewportArgs is the request of [MethodViewportCapture]: write the active document's viewport\nframebuffer to a PNG at Path (empty ⇒ a default temp location). The capture reflects the NEXT\nrendered frame, so the host writes the file asynchronously and the caller reads it once written.\n\nRealistic display mode (types.RealisticRendering, #2149) is NOT reflected: that mode's path-traced\nresult composites directly onto the application window's swapchain, bypassing the offscreen\nframebuffer this method reads back, so the file keeps showing the last raster-mode frame. Use\n[CaptureWindowArgs] instead when the active display mode is Realistic.\n```"]
-pub struct CaptureViewportArgs {
-    pub path: String => omitted("path", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCaptureViewportResult is the reply of [MethodViewportCapture]: the PNG path the host will write and\nthe viewport's pixel size. The file appears within a frame of the call (poll Path / its mtime).\n```"]
-pub struct CaptureViewportResult {
-    pub path: String => required("path");
-    pub width: i64 => required("width");
-    pub height: i64 => required("height");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCaptureWindowArgs is the request of [MethodViewportCaptureWindow]: write the WHOLE application\nwindow — the ImGui chrome (ribbon, browser, dialogs) composited with the 3D viewport, i.e.\neverything the user sees — to a PNG at Path (empty ⇒ a default temp location). Unlike\n[CaptureViewportArgs], which captures only the 3D framebuffer, this captures the full swapchain\nimage, so it shows open dialogs and UI state. The host writes the file asynchronously (within a\nframe); the caller reads it once written.\n```"]
-pub struct CaptureWindowArgs {
-    pub path: String => omitted("path", "crate::json::is_zero");
 }
 }

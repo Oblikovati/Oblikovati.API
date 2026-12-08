@@ -3,6 +3,44 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const SKETCH_ENTITY_LINE: crate::types::SketchEntityKind =
+    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("line"));
+
+pub const SKETCH_ENTITY_OFFSET_SPLINE: crate::types::SketchEntityKind =
+    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("offsetSpline"));
+
+pub const SKETCH_ENTITY_POINT: crate::types::SketchEntityKind =
+    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("point"));
+
+pub const SKETCH_ENTITY_POLYGON: crate::types::SketchEntityKind =
+    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("polygon"));
+
+pub const SKETCH_ENTITY_PROJECTED_CURVE: crate::types::SketchEntityKind =
+    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("projectedCurve"));
+
+pub const SKETCH_ENTITY_PROJECTED_POINT: crate::types::SketchEntityKind =
+    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("projectedPoint"));
+
+pub const SKETCH_ENTITY_RECTANGLE: crate::types::SketchEntityKind =
+    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("rectangle"));
+
+pub const SKETCH_ENTITY_SLOT: crate::types::SketchEntityKind =
+    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("slot"));
+
+pub const SKETCH_ENTITY_SPLINE: crate::types::SketchEntityKind =
+    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("spline"));
+
+pub const SKETCH_ENTITY_SPLINE_HANDLE: crate::types::SketchEntityKind =
+    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("splineHandle"));
+
+pub const SKETCH_ENTITY_TEXT: crate::types::SketchEntityKind =
+    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("text"));
+
+pub const SKETCH_ENTITY_UNKNOWN: crate::types::SketchEntityKind =
+    crate::types::SketchEntityKind(std::borrow::Cow::Borrowed("unknown"));
+
+pub const SKETCH_ENVIRONMENT: crate::types::Environment = crate::types::Environment(1);
+
 generated_dto! {
 #[doc = "```text\nSketchFormatModes is the Format panel's armed creation state: what newly drawn geometry becomes\n(Oblikovati/Oblikovati#2015).\n\nEach mode is what the matching panel button arms when it is pressed with nothing selected. With\ngeometry selected the same button converts the selection instead, which is an action rather\nthan a setting and so is not represented here.\n```"]
 pub struct SketchFormatModes {
@@ -424,41 +462,3 @@ pub const SUB_TYPE_SHEET_METAL_PART: crate::types::DocumentSubTypeID =
 
 pub const SUM_DIMENSION: crate::types::DrawingDimensionType =
     crate::types::DrawingDimensionType(10);
-
-generated_scalar! { string,
-#[doc = "```text\nSurfaceContinuity is the geometric-continuity order a Class-A surfacing operation holds to its\nneighbours across a seam: G0 (position), G1 (tangent), G2 (curvature), G3 (curvature-rate). It is\nthe public vocabulary for operations that take a continuity choice — the boundary fill (M36-F07),\nand reusable by match/extend. It is a string enum so it reads self-describingly on the wire; the\nkernel maps it to its internal derivative order via [SurfaceContinuity.Order].\n```"]
-pub struct SurfaceContinuity(pub std::borrow::Cow<'static, str>);
-}
-
-pub const SURFACE_FORM_CLOSED_UV_LOOPS: crate::types::SurfaceGeometryForm =
-    crate::types::SurfaceGeometryForm(1);
-
-pub const SURFACE_FORM_NURBS: crate::types::SurfaceGeometryForm =
-    crate::types::SurfaceGeometryForm(4);
-
-pub const SURFACE_FORM_NOT_CLOSED_UV_LOOPS: crate::types::SurfaceGeometryForm =
-    crate::types::SurfaceGeometryForm(2);
-
-pub const SURFACE_FORM_NOT_NURBS: crate::types::SurfaceGeometryForm =
-    crate::types::SurfaceGeometryForm(8);
-
-pub const SURFACE_FORM_PROCEDURAL_TO_NURBS: crate::types::SurfaceGeometryForm =
-    crate::types::SurfaceGeometryForm(16);
-
-generated_scalar! { integer,
-#[doc = "```text\nSurfaceGeometryForm is the surface representation classification (flag values,\nfrozen to the reference).\n```"]
-pub struct SurfaceGeometryForm(pub i32);
-}
-
-pub const SURFACE_TEXTURE_ANNOTATION: crate::types::DrawingAnnotationKind =
-    crate::types::DrawingAnnotationKind(6);
-
-generated_scalar! { integer,
-#[doc = "```text\nSurfaceType identifies a transient surface's concrete kind.\n```"]
-pub struct SurfaceType(pub i32);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nSweepDefinitionType discriminates the sweep definition union.\n```"]
-pub struct SweepDefinitionType(pub i32);
-}

@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityBodyFaceCalculateFacets(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFaceCalculateFacets})
+	checkGoGroup(t, c, "Body", "FaceCalculateFacets")
+}
+
+func TestRustParityBodyFaceCalculateStrokes(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFaceCalculateStrokes})
+	checkGoGroup(t, c, "Body", "FaceCalculateStrokes")
+}
+
+func TestRustParityBodyFaceEvaluate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyFaceEvaluate})
+	checkGoGroup(t, c, "Body", "FaceEvaluate")
+}
+
+func TestRustParityBodyFaceGeometry(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyFaceGeometry})
+	checkGoGroup(t, c, "Body", "FaceGeometry")
+}
+
+func TestRustParityBodyFacetTolerances(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyFacetTolerances})
+	checkGoGroup(t, c, "Body", "FacetTolerances")
+}
+
 func TestRustParityBodyFindUsingRay(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBodyFindUsingRay})
 	checkGoGroup(t, c, "Body", "FindUsingRay")
@@ -132,29 +157,4 @@ func TestRustParityClientImportPDF(t *testing.T) {
 func TestRustParityCollectionsAssignBodies(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodCollectionsAssignBodies})
 	checkGoGroup(t, c, "Collections", "AssignBodies")
-}
-
-func TestRustParityCollectionsCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodCollectionsCreate})
-	checkGoGroup(t, c, "Collections", "Create")
-}
-
-func TestRustParityCollectionsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodCollectionsDelete})
-	checkGoGroup(t, c, "Collections", "Delete")
-}
-
-func TestRustParityCollectionsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodCollectionsList})
-	checkGoGroup(t, c, "Collections", "List")
-}
-
-func TestRustParityCollectionsRename(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodCollectionsRename})
-	checkGoGroup(t, c, "Collections", "Rename")
-}
-
-func TestRustParityCollectionsSetProperties(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodCollectionsSetProperties})
-	checkGoGroup(t, c, "Collections", "SetProperties")
 }

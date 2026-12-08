@@ -3,6 +3,58 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_CONTACT_SETS_LIST: &str = "contactSets.list";
+
+pub const METHOD_CONTACT_SETS_REMOVE_MEMBER: &str = "contactSets.removeMember";
+
+pub const METHOD_CONTACT_SOLVER_SET_ENABLED: &str = "contactSolver.setEnabled";
+
+pub const METHOD_CONTACT_SOLVER_STATUS: &str = "contactSolver.status";
+
+pub const METHOD_DS_JOINTS_ADD: &str = "dsJoints.add";
+
+pub const METHOD_DS_JOINTS_DELETE: &str = "dsJoints.delete";
+
+pub const METHOD_DS_JOINTS_LIST: &str = "dsJoints.list";
+
+pub const METHOD_DS_JOINTS_SET_IMPOSED_MOTION: &str = "dsJoints.setImposedMotion";
+
+pub const METHOD_DESIGN_REPS_ACTIVATE: &str = "designReps.activate";
+
+pub const METHOD_DESIGN_REPS_ADD_SECTION: &str = "designReps.addSection";
+
+pub const METHOD_DESIGN_REPS_CAPTURE: &str = "designReps.capture";
+
+pub const METHOD_DESIGN_REPS_DELETE: &str = "designReps.delete";
+
+pub const METHOD_DESIGN_REPS_LIST: &str = "designReps.list";
+
+pub const METHOD_DESIGN_REPS_SET_APPEARANCE: &str = "designReps.setAppearance";
+
+pub const METHOD_DESIGN_REPS_SET_VISIBILITY: &str = "designReps.setVisibility";
+
+pub const METHOD_DIALOGS_CLOSE_MODAL: &str = "dialogs.closeModal";
+
+pub const METHOD_DIALOGS_CLOSE_WEB_DIALOG: &str = "dialogs.closeWebDialog";
+
+pub const METHOD_DIALOGS_LIST_WEB_VIEWS: &str = "dialogs.listWebViews";
+
+pub const METHOD_DIALOGS_SHOW_FILE_DIALOG: &str = "dialogs.showFileDialog";
+
+pub const METHOD_DIALOGS_SHOW_MODAL: &str = "dialogs.showModal";
+
+pub const METHOD_DIALOGS_SHOW_WEB_DIALOG: &str = "dialogs.showWebDialog";
+
+pub const METHOD_DIALOGS_UPDATE_MODAL: &str = "dialogs.updateModal";
+
+pub const METHOD_DISPLAY_GET_OPTIONS: &str = "display.getOptions";
+
+pub const METHOD_DISPLAY_SET_OPTIONS: &str = "display.setOptions";
+
+pub const METHOD_DOCKABLE_WINDOWS_APPEND_LOG: &str = "dockableWindows.appendLog";
+
+pub const METHOD_DOCKABLE_WINDOWS_DELETE: &str = "dockableWindows.delete";
+
 pub const METHOD_DOCKABLE_WINDOWS_LIST: &str = "dockableWindows.list";
 
 pub const METHOD_DOCKABLE_WINDOWS_PATCH_CONTROLS: &str = "dockableWindows.patchControls";
@@ -410,55 +462,3 @@ pub const METHOD_MATERIALS_LIST: &str = "materials.list";
 pub const METHOD_MATERIALS_UPDATE: &str = "materials.update";
 
 pub const METHOD_MINI_TOOLBAR_LIST: &str = "miniToolbar.list";
-
-pub const METHOD_MINI_TOOLBAR_REMOVE: &str = "miniToolbar.remove";
-
-pub const METHOD_MINI_TOOLBAR_SET: &str = "miniToolbar.set";
-
-pub const METHOD_MINI_TOOLBAR_UPDATE: &str = "miniToolbar.update";
-
-pub const METHOD_MODEL_ASSIGN_APPEARANCE: &str = "model.assignAppearance";
-
-pub const METHOD_MODEL_ASSIGN_MATERIAL: &str = "model.assignMaterial";
-
-pub const METHOD_MODEL_CLEAR_SELECTION: &str = "model.clearSelection";
-
-pub const METHOD_MODEL_DESELECT: &str = "model.deselect";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_ADD_ITEMS: &str = "model.highlightSets.addItems";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_CREATE: &str = "model.highlightSets.create";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_DELETE: &str = "model.highlightSets.delete";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_LIST: &str = "model.highlightSets.list";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_SET_COLOR: &str = "model.highlightSets.setColor";
-
-pub const METHOD_MODEL_PHYSICAL_PROPERTIES: &str = "model.physicalProperties";
-
-pub const METHOD_MODEL_REFERENCE_KEYS: &str = "model.referenceKeys";
-
-pub const METHOD_MODEL_SELECT: &str = "model.select";
-
-pub const METHOD_MODEL_SELECTION: &str = "model.selection";
-
-pub const METHOD_MODEL_STATES_ACTIVATE: &str = "modelStates.activate";
-
-pub const METHOD_MODEL_STATES_COPY: &str = "modelStates.copy";
-
-pub const METHOD_MODEL_STATES_CREATE: &str = "modelStates.create";
-
-pub const METHOD_MODEL_STATES_DELETE: &str = "modelStates.delete";
-
-pub const METHOD_MODEL_STATES_GET_TABLE: &str = "modelStates.getTable";
-
-pub const METHOD_MODEL_STATES_LIST: &str = "modelStates.list";
-
-pub const METHOD_MODEL_STATES_RENAME: &str = "modelStates.rename";
-
-pub const METHOD_MODEL_STATES_SET_TABLE: &str = "modelStates.setTable";
-
-pub const METHOD_MODEL_STATES_VERIFY_TABLE: &str = "modelStates.verifyTable";
-
-pub const METHOD_MODEL_TREE: &str = "model.tree";

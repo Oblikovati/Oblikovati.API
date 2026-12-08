@@ -1,3 +1,9 @@
+{"Name":"types.OverConstrainedDimensionBehavior","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.OverConstrainedDimensionBehavior","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.OverConstrainedDimensionBehavior","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.OverlayColorRole","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.OverlayColorRole","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.OverlayColorRole","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.PanelControlKind","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.PanelControlKind","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.PanelControlKind","Case":"empty","Payload":7,"Canonical":7,"Error":""}
@@ -142,9 +148,3 @@
 {"Name":"types.SketchLineType","Case":"zero","Payload":"","Canonical":"","Error":""}
 {"Name":"types.SketchLineType","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.SketchLineType","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.SketchMoveDimensionPolicy","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.SketchMoveDimensionPolicy","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.SketchMoveDimensionPolicy","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.SketchMoveGeometricPolicy","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.SketchMoveGeometricPolicy","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.SketchMoveGeometricPolicy","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}

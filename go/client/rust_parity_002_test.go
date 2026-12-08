@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityAssemblyFeaturesList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesList})
+	checkGoGroup(t, c, "AssemblyFeatures", "List")
+}
+
+func TestRustParityAssemblyFeaturesSetEndOfFeatures(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblySetEndOfFeatures})
+	checkGoGroup(t, c, "AssemblyFeatures", "SetEndOfFeatures")
+}
+
+func TestRustParityAssemblyFeaturesSetParticipantPaths(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesSetParticipantPaths})
+	checkGoGroup(t, c, "AssemblyFeatures", "SetParticipantPaths")
+}
+
+func TestRustParityAssemblyFeaturesSetParticipants(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesSetParticipants})
+	checkGoGroup(t, c, "AssemblyFeatures", "SetParticipants")
+}
+
+func TestRustParityAssemblyFeaturesSetSuppressed(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesSetSuppressed})
+	checkGoGroup(t, c, "AssemblyFeatures", "SetSuppressed")
+}
+
 func TestRustParityAssemblyGround(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyGround})
 	checkGoGroup(t, c, "Assembly", "Ground")
@@ -132,29 +157,4 @@ func TestRustParityAssemblyPlace(t *testing.T) {
 func TestRustParityAssemblyPlaceByDefinition(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyPlaceByDefinition})
 	checkGoGroup(t, c, "Assembly", "PlaceByDefinition")
-}
-
-func TestRustParityAssemblyPlaceByDefinitionBatch(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyPlaceByDefinitionBatch})
-	checkGoGroup(t, c, "Assembly", "PlaceByDefinitionBatch")
-}
-
-func TestRustParityAssemblyRemove(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyRemove})
-	checkGoGroup(t, c, "Assembly", "Remove")
-}
-
-func TestRustParityAssemblyReplace(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyReplace})
-	checkGoGroup(t, c, "Assembly", "Replace")
-}
-
-func TestRustParityAssemblySetBOMStructure(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblySetBOMStructure})
-	checkGoGroup(t, c, "Assembly", "SetBOMStructure")
-}
-
-func TestRustParityAssemblySetFlexible(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblySetFlexible})
-	checkGoGroup(t, c, "Assembly", "SetFlexible")
 }

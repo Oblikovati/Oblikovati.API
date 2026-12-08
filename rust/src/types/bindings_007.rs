@@ -3,6 +3,53 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+generated_scalar! { integer,
+#[doc = "```text\nOverConstrainedDimensionBehavior is a document's preference for what happens when a dimension the\nuser adds would over-constrain the sketch (the reference CAD API's SketchConstraintSettings.\nOverConstrainedDimensionBehavior, #1877). The reference enum's numeric ids are not in-repo, so\nthis is an Oblikovati-owned frozen block — the wire contract is the string spelling; never\nrenumber the ids.\n```"]
+pub struct OverConstrainedDimensionBehavior(pub i32);
+}
+
+pub const OVER_CONSTRAINED_PROMPT: crate::types::OverConstrainedDimensionBehavior =
+    crate::types::OverConstrainedDimensionBehavior(2);
+
+pub const OVERALL_COLOR: crate::types::ColorBindingEnum = crate::types::ColorBindingEnum(19460);
+
+pub const OVERALL_NORMAL: crate::types::NormalBindingEnum = crate::types::NormalBindingEnum(19716);
+
+generated_scalar! { string,
+#[doc = "```text\nOverlayColorRole names a theme-synced semantic color role for non-scalar 3D add-in overlays\n(boundary-condition symbols, excitation arrows, domain boxes, and CAM toolpaths).\n```"]
+pub struct OverlayColorRole(pub std::borrow::Cow<'static, str>);
+}
+
+pub const OVERLAY_ROLE_DOMAIN: crate::types::OverlayColorRole =
+    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.domain"));
+
+pub const OVERLAY_ROLE_LOAD: crate::types::OverlayColorRole =
+    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.load"));
+
+pub const OVERLAY_ROLE_STOCK: crate::types::OverlayColorRole =
+    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.stock"));
+
+pub const OVERLAY_ROLE_SUPPORT: crate::types::OverlayColorRole =
+    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.support"));
+
+pub const OVERLAY_ROLE_TOOLPATH_FEED: crate::types::OverlayColorRole =
+    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.toolpath_feed"));
+
+pub const OVERLAY_ROLE_TOOLPATH_LEAD: crate::types::OverlayColorRole =
+    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.toolpath_lead"));
+
+pub const OVERLAY_ROLE_TOOLPATH_RAPID: crate::types::OverlayColorRole =
+    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.toolpath_rapid"));
+
+pub const OVERLAY_ROLE_TOOLPATH_RETRACT: crate::types::OverlayColorRole =
+    crate::types::OverlayColorRole(std::borrow::Cow::Borrowed("overlay.toolpath_retract"));
+
+pub const OVERRIDE_COLOR_SOURCE: crate::types::ColorSourceTypeEnum =
+    crate::types::ColorSourceTypeEnum(79105);
+
+pub const OVERRIDE_DISPLAY_MODE_SOURCE: crate::types::DisplayModeSourceTypeEnum =
+    crate::types::DisplayModeSourceTypeEnum(54274);
+
 pub const PAN_VIEW_OPERATION: crate::types::ViewOperationTypeEnum =
     crate::types::ViewOperationTypeEnum(30210);
 
@@ -414,49 +461,3 @@ pub const PRESS_BRAKE_FACET_ANGLE_LOFTED_FLANGE: crate::types::LoftedFlangeOutpu
 
 pub const PRESS_BRAKE_FACET_DISTANCE_LOFTED_FLANGE: crate::types::LoftedFlangeOutputType =
     crate::types::LoftedFlangeOutputType(3);
-
-pub const PREVIEW_CLIENT_GRAPHICS: crate::types::ClientGraphicsTypeEnum =
-    crate::types::ClientGraphicsTypeEnum(45314);
-
-pub const PRIORITY_HORIZONTAL_VERTICAL: crate::types::ConstraintInferencePriority =
-    crate::types::ConstraintInferencePriority(50434);
-
-pub const PRIORITY_NONE: crate::types::ConstraintInferencePriority =
-    crate::types::ConstraintInferencePriority(50435);
-
-pub const PRIORITY_PARALLEL_PERPENDICULAR: crate::types::ConstraintInferencePriority =
-    crate::types::ConstraintInferencePriority(50433);
-
-pub const PROJECT_ALONG_VECTOR: crate::types::ProjectCurveToSurfaceType =
-    crate::types::ProjectCurveToSurfaceType(117505);
-
-generated_scalar! { integer,
-#[doc = "```text\nProjectCurveToSurfaceType is how a source curve is projected onto a target surface (the\nreference CAD API's ProjectCurveToSurfaceTypeEnum, #1841): perpendicular to the closest point, along a fixed\ndirection vector, or wrapped (arc-length) onto the surface. The values are a frozen block\nmatching the reference enum. The zero value is not a member; an omitted selector parses to\nclosest-point (the pre-#1841 default).\n```"]
-pub struct ProjectCurveToSurfaceType(pub i32);
-}
-
-pub const PROJECT_DOWN: crate::types::ProjectionDirection = crate::types::ProjectionDirection(3);
-
-pub const PROJECT_FILE_EXTENSION: &str = ".opj";
-
-pub const PROJECT_LEFT: crate::types::ProjectionDirection = crate::types::ProjectionDirection(1);
-
-pub const PROJECT_RIGHT: crate::types::ProjectionDirection = crate::types::ProjectionDirection(0);
-
-pub const PROJECT_TO_CLOSEST_POINT: crate::types::ProjectCurveToSurfaceType =
-    crate::types::ProjectCurveToSurfaceType(117506);
-
-pub const PROJECT_UP: crate::types::ProjectionDirection = crate::types::ProjectionDirection(2);
-
-pub const PROJECT_WRAP_TO_SURFACE: crate::types::ProjectCurveToSurfaceType =
-    crate::types::ProjectCurveToSurfaceType(117507);
-
-generated_scalar! { integer,
-#[doc = "```text\nProjectionDirection names where a projected view sits relative to its base view; it also\nfixes the orthographic direction the projection looks from. The zero value is ProjectRight.\n```"]
-pub struct ProjectionDirection(pub i32);
-}
-
-generated_scalar! { integer,
-#[doc = "```text\nProjectionTypeEnum is a view's camera projection: orthographic (parallel), perspective, or\nperspective with the faces of the view cube drawn orthographically. The numeric ids are\nstable, frozen values (86273–86275).\n\nFirst consumed by the display-settings new-window default; the views surface reuses it. This\nis the canonical Apache-2.0 definition; the GPL implementation aliases it.\n```"]
-pub struct ProjectionTypeEnum(pub i32);
-}

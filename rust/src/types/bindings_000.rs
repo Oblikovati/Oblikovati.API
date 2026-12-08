@@ -226,6 +226,17 @@ pub const ATTACHMENT_LINKED: crate::types::AttachmentKind = crate::types::Attach
 pub const AUTOMATIC_COLOR_SOURCE: crate::types::ColorSourceTypeEnum =
     crate::types::ColorSourceTypeEnum(79106);
 
+generated_dto! {
+#[doc = "```text\nAvailableUpdateInfo summarizes a cryptographically verified release available for installation.\nExample: `info := types.AvailableUpdateInfo{ProductVersion: \"0.0017000.1.0\", Channel: types.UpdateChannelStable}`.\n```"]
+pub struct AvailableUpdateInfo {
+    pub product_version: String => required("productVersion");
+    pub channel: crate::types::UpdateChannel => required("channel");
+    pub published_at_unix: u64 => required("publishedAtUnix");
+    pub release_notes_sha256: String => required("releaseNotesSha256");
+    pub package_manager_command: String => omitted("packageManagerCommand", "crate::json::is_zero");
+}
+}
+
 pub const BOM_DEFAULT: crate::types::BOMStructure =
     crate::types::BOMStructure(std::borrow::Cow::Borrowed("default"));
 

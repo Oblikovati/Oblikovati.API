@@ -9,6 +9,12 @@ import (
 )
 
 var fixtureGroup9 = []fixtureType{
+	{"wire.CreateWorkPlaneResult", reflect.TypeFor[wire.CreateWorkPlaneResult]()},
+	{"wire.CreateWorkPointArgs", reflect.TypeFor[wire.CreateWorkPointArgs]()},
+	{"wire.CreateWorkPointResult", reflect.TypeFor[wire.CreateWorkPointResult]()},
+	{"wire.CustomPropertyFormatInfo", reflect.TypeFor[wire.CustomPropertyFormatInfo]()},
+	{"wire.DSDOFInfo", reflect.TypeFor[wire.DSDOFInfo]()},
+	{"wire.DSJointInfo", reflect.TypeFor[wire.DSJointInfo]()},
 	{"wire.DSJointResult", reflect.TypeFor[wire.DSJointResult]()},
 	{"wire.DSJointsResult", reflect.TypeFor[wire.DSJointsResult]()},
 	{"wire.DatabaseUnitsResult", reflect.TypeFor[wire.DatabaseUnitsResult]()},
@@ -83,10 +89,4 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.DrawingSketchResult", reflect.TypeFor[wire.DrawingSketchResult]()},
 	{"wire.DrawingViewInfo", reflect.TypeFor[wire.DrawingViewInfo]()},
 	{"wire.DriveDimensionArgs", reflect.TypeFor[wire.DriveDimensionArgs]()},
-	{"wire.DriveFrame", reflect.TypeFor[wire.DriveFrame]()},
-	{"wire.DriveJointArgs", reflect.TypeFor[wire.DriveJointArgs]()},
-	{"wire.DrivePlacement", reflect.TypeFor[wire.DrivePlacement]()},
-	{"wire.DriveResult", reflect.TypeFor[wire.DriveResult]()},
-	{"wire.DriveSettingsDTO", reflect.TypeFor[wire.DriveSettingsDTO]()},
-	{"wire.DriveSketch3DDimensionArgs", reflect.TypeFor[wire.DriveSketch3DDimensionArgs]()},
 }

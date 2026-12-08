@@ -4,6 +4,38 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFaceEvaluateResult is the response of [MethodBodyFaceEvaluate]. Only the arrays relevant to\nthe requested mode are populated; each is parallel to the inputs (flat xyz triples for\npoints/normals/tangents, uv pairs for UVs, per-sample structs for curvature/secondDerivatives).\nParamRange is always returned as [uMin, vMin, uMax, vMax] (infinite surface domains are clamped\nto a finite window). Points and tangents are in database units (cm); normals are unit vectors.\n```"]
+pub struct FaceEvaluateResult {
+    pub points: Option<Vec<f64>> => omitted_finite("points", "crate::json::slice_is_empty");
+    pub normals: Option<Vec<f64>> => omitted_finite("normals", "crate::json::slice_is_empty");
+    pub u_tangents: Option<Vec<f64>> => omitted_finite("uTangents", "crate::json::slice_is_empty");
+    pub v_tangents: Option<Vec<f64>> => omitted_finite("vTangents", "crate::json::slice_is_empty");
+    pub u_vs: Option<Vec<f64>> => omitted_finite("uvs", "crate::json::slice_is_empty");
+    pub curvature: Option<Vec<crate::wire::FaceCurvatureSample>> => omitted("curvature", "crate::json::slice_is_empty");
+    pub second_derivatives: Option<Vec<crate::wire::FaceSecondDerivativeSample>> => omitted("secondDerivatives", "crate::json::slice_is_empty");
+    pub param_range: Option<Vec<f64>> => finite("paramRange");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFaceFacetsArgs is the request of [MethodFaceCalculateFacets] and\n[MethodFaceCalculateStrokes]: one face addressed by its reference key.\n```"]
+pub struct FaceFacetsArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub face_key: String => required("faceKey");
+    pub tolerance: f64 => finite("tolerance");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFaceSecondDerivativeSample holds the second partial derivatives ∂²S/∂u²,\n∂²S/∂u∂v, and ∂²S/∂v² at one (u, v) sample point (in cm per unit parameter²).\n```"]
+pub struct FaceSecondDerivativeSample {
+    pub duu: [f64; 3] => finite("duu");
+    pub duv: [f64; 3] => finite("duv");
+    pub dvv: [f64; 3] => finite("dvv");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nFaceShellInfo is one shell in [MethodBodyShells]'s result.\n```"]
 pub struct FaceShellInfo {
     pub index: i64 => required("index");
@@ -415,46 +447,5 @@ generated_dto! {
 #[doc = "```text\nFlatPatternSettings is the per-document flat-pattern settings. DeferUpdate suppresses the\nautomatic flat-pattern recompute, so a heavy flat is only developed on demand.\n```"]
 pub struct FlatPatternSettings {
     pub defer_update: bool => required("deferUpdate");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatPunchInfo is one punch instance in the developed flat — the data a nest, a DXF punch layer\nor a punch note needs (#1963): which punch it came from, where its outline sits and how it is\nturned in the flat, whether it was punched from the front or the back, and how deep it goes.\n\nDepth is only meaningful when HasDepth is set: a through punch has no depth, and reporting one\nas 0 would read as a zero-deep punch rather than a cut clean through.\n```"]
-pub struct FlatPunchInfo {
-    pub id: String => required("id");
-    pub position: crate::types::Point2d => raw(rename = "position");
-    pub angle: f64 => finite("angle");
-    pub direction_up: bool => required("directionUp");
-    pub has_depth: bool => omitted("hasDepth", "crate::json::is_zero");
-    pub depth: f64 => omitted_finite("depth", "crate::json::is_zero");
-    pub outline: Option<Vec<crate::types::Point2d>> => omitted("outline", "crate::json::slice_is_empty");
-#[doc = "```text\nRepresentationType is the punch's flat/drawing representation (PunchRepresentationType, #1968) —\nwhat a punch note or DXF layer draws for it. Empty ⇒ the document default.\n```"]
-    pub representation_type: String => omitted("representationType", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlipWorkPlaneArgs is the request of [MethodWorkPlanesFlipNormal]: reverse the normal of the user\nwork plane at Index (its position in [MethodWorkPlanesList]). The flip is recorded on the\ndefinition and persists across recompute; the plane does not move, only its normal reverses (an\noffset plane keeps its offset sign relative to the new normal). The reference CAD API's WorkPlane.FlipNormal.\n#1851.\n```"]
-pub struct FlipWorkPlaneArgs {
-    pub index: i64 => required("index");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlipWorkPlaneResult is the response of [MethodWorkPlanesFlipNormal]: the plane's refreshed info\nwith its reversed normal. #1851.\n```"]
-pub struct FlipWorkPlaneResult {
-    pub plane: crate::wire::WorkPlaneInfo => required("plane");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFontFace is one selectable font in the picker: a family + style, its Source (\"embedded\" for\nan application-bundled face, \"system\" for a host-installed one), and — for a system face —\nthe file Path whose bytes are embedded into the document when it is chosen (ADR-0031).\n```"]
-pub struct FontFace {
-    pub family: String => required("family");
-    pub style: String => omitted("style", "crate::json::is_zero");
-#[doc = "```text\n\"embedded\" | \"system\"\n```"]
-    pub source: String => required("source");
-#[doc = "```text\nsystem fonts only: the file to embed on select\n```"]
-    pub path: String => omitted("path", "crate::json::is_zero");
 }
 }

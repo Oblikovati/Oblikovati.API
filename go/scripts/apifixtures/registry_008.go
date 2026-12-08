@@ -9,6 +9,12 @@ import (
 )
 
 var fixtureGroup8 = []fixtureType{
+	{"wire.ClientApplicationInfo", reflect.TypeFor[wire.ClientApplicationInfo]()},
+	{"wire.ClientGraphicsInfo", reflect.TypeFor[wire.ClientGraphicsInfo]()},
+	{"wire.ClientOperationEvent", reflect.TypeFor[wire.ClientOperationEvent]()},
+	{"wire.CloseAllDocumentsArgs", reflect.TypeFor[wire.CloseAllDocumentsArgs]()},
+	{"wire.CloseDocumentArgs", reflect.TypeFor[wire.CloseDocumentArgs]()},
+	{"wire.CloseDocumentsResult", reflect.TypeFor[wire.CloseDocumentsResult]()},
 	{"wire.CloseModalDialogArgs", reflect.TypeFor[wire.CloseModalDialogArgs]()},
 	{"wire.CloseTaskPanelArgs", reflect.TypeFor[wire.CloseTaskPanelArgs]()},
 	{"wire.CloseViewArgs", reflect.TypeFor[wire.CloseViewArgs]()},
@@ -83,10 +89,4 @@ var fixtureGroup8 = []fixtureType{
 	{"wire.CreateWorkAxisArgs", reflect.TypeFor[wire.CreateWorkAxisArgs]()},
 	{"wire.CreateWorkAxisResult", reflect.TypeFor[wire.CreateWorkAxisResult]()},
 	{"wire.CreateWorkPlaneArgs", reflect.TypeFor[wire.CreateWorkPlaneArgs]()},
-	{"wire.CreateWorkPlaneResult", reflect.TypeFor[wire.CreateWorkPlaneResult]()},
-	{"wire.CreateWorkPointArgs", reflect.TypeFor[wire.CreateWorkPointArgs]()},
-	{"wire.CreateWorkPointResult", reflect.TypeFor[wire.CreateWorkPointResult]()},
-	{"wire.CustomPropertyFormatInfo", reflect.TypeFor[wire.CustomPropertyFormatInfo]()},
-	{"wire.DSDOFInfo", reflect.TypeFor[wire.DSDOFInfo]()},
-	{"wire.DSJointInfo", reflect.TypeFor[wire.DSJointInfo]()},
 }

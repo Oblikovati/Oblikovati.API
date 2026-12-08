@@ -9,6 +9,13 @@ import (
 )
 
 var fixtureGroup18 = []fixtureType{
+	{"wire.ThreadInfoResult", reflect.TypeFor[wire.ThreadInfoResult]()},
+	{"wire.ThreadTableQueryArgs", reflect.TypeFor[wire.ThreadTableQueryArgs]()},
+	{"wire.ThreadTableQueryResult", reflect.TypeFor[wire.ThreadTableQueryResult]()},
+	{"wire.TitleBlockField", reflect.TypeFor[wire.TitleBlockField]()},
+	{"wire.TitleBlockFieldsArgs", reflect.TypeFor[wire.TitleBlockFieldsArgs]()},
+	{"wire.TitleBlockFieldsResult", reflect.TypeFor[wire.TitleBlockFieldsResult]()},
+	{"wire.ToleranceInfo", reflect.TypeFor[wire.ToleranceInfo]()},
 	{"wire.TopologyRef", reflect.TypeFor[wire.TopologyRef]()},
 	{"wire.TransactionBeginArgs", reflect.TypeFor[wire.TransactionBeginArgs]()},
 	{"wire.TransactionEventPayload", reflect.TypeFor[wire.TransactionEventPayload]()},
@@ -40,6 +47,7 @@ var fixtureGroup18 = []fixtureType{
 	{"wire.UpdateModalDialogArgs", reflect.TypeFor[wire.UpdateModalDialogArgs]()},
 	{"wire.UpdateProgressArgs", reflect.TypeFor[wire.UpdateProgressArgs]()},
 	{"wire.UpdateProgressResult", reflect.TypeFor[wire.UpdateProgressResult]()},
+	{"wire.UpdateStatusResult", reflect.TypeFor[wire.UpdateStatusResult]()},
 	{"wire.UpdateTaskPanelArgs", reflect.TypeFor[wire.UpdateTaskPanelArgs]()},
 	{"wire.ValidateBodyArgs", reflect.TypeFor[wire.ValidateBodyArgs]()},
 	{"wire.ValidateBodyResult", reflect.TypeFor[wire.ValidateBodyResult]()},

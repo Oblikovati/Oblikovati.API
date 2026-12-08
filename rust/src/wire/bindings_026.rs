@@ -4,6 +4,55 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nUnitsTypeResult is a single category spelling (response of\n[MethodUnitsGetTypeFromString]).\n```"]
+pub struct UnitsTypeResult {
+    pub units_type: String => required("unitsType");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUnregisterClientApplicationArgs is the request of [MethodClientAppsUnregister].\n```"]
+pub struct UnregisterClientApplicationArgs {
+    pub id: i64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateAppearanceArgs replaces the display name and every group of an existing,\neditable appearance ([MethodAppearancesUpdate]).\n```"]
+pub struct UpdateAppearanceArgs {
+    pub id: String => required("id");
+    pub display_name: String => required("displayName");
+    pub base: crate::types::OpenPBRBase => required("base");
+    pub specular: crate::types::OpenPBRSpecular => required("specular");
+    pub transmission: crate::types::OpenPBRTransmission => required("transmission");
+    pub subsurface: crate::types::OpenPBRSubsurface => required("subsurface");
+    pub coat: crate::types::OpenPBRCoat => required("coat");
+    pub fuzz: crate::types::OpenPBRFuzz => required("fuzz");
+    pub thin_film: crate::types::OpenPBRThinFilm => required("thinFilm");
+    pub emission: crate::types::OpenPBREmission => required("emission");
+    pub geometry: crate::types::OpenPBRGeometry => required("geometry");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateClientGraphicsScalarsArgs is the request of [MethodClientGraphicsUpdateScalars]:\nreplace a primitive's per-vertex scalar array (and optionally MapperName) for fast time-step,\neigenmode, or wavefield scrubbing without resending mesh coordinates or indices.\n```"]
+pub struct UpdateClientGraphicsScalarsArgs {
+    pub client_id: String => required("clientId");
+    pub node_id: String => omitted("nodeId", "crate::json::is_zero");
+    pub primitive_index: i64 => omitted("primitiveIndex", "crate::json::is_zero");
+    pub scalars: Option<Vec<f64>> => finite("scalars");
+    pub mapper_name: String => omitted("mapperName", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateDocumentArgs is the request of [MethodDocumentsUpdate] and [MethodDocumentsRebuild].\nAcceptErrorsAndContinue mirrors Update2/Rebuild2: when true the call succeeds and reports any\nsick features in [UpdateDocumentResult.Errors]; when false (the default) a sick feature makes\nthe call fail instead.\n```"]
+pub struct UpdateDocumentArgs {
+    pub accept_errors_and_continue: bool => omitted("acceptErrorsAndContinue", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nUpdateDocumentResult is the response of [MethodDocumentsUpdate] and [MethodDocumentsRebuild]:\nwhether the document still requires an update (false after a successful recompute) and the\nfeatures that ended up sick (only populated when AcceptErrorsAndContinue was set).\n```"]
 pub struct UpdateDocumentResult {
     pub requires_update: bool => required("requiresUpdate");
@@ -48,6 +97,13 @@ generated_dto! {
 pub struct UpdateProgressResult {
     pub ok: bool => required("ok");
     pub cancelled: bool => omitted("cancelled", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateStatusResult is the response of [MethodApplicationUpdateStatus],\n[MethodApplicationCheckUpdates], [MethodApplicationDownloadUpdate],\n[MethodApplicationApplyUpdate], and [MethodApplicationSetUpdateChannel].\nExample: `wire.UpdateStatusResult{Status: types.UpdateStatusInfo{CurrentVersion: \"0.0016900.1.0\", Channel: types.UpdateChannelStable, Origin: types.InstallOriginLinuxStandalone, Phase: types.UpdatePhaseIdle}}`.\n```"]
+pub struct UpdateStatusResult {
+    pub status: crate::types::UpdateStatusInfo => required("status");
 }
 }
 

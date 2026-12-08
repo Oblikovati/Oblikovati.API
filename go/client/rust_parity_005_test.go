@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityCollectionsCreate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionsCreate})
+	checkGoGroup(t, c, "Collections", "Create")
+}
+
+func TestRustParityCollectionsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionsDelete})
+	checkGoGroup(t, c, "Collections", "Delete")
+}
+
+func TestRustParityCollectionsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionsList})
+	checkGoGroup(t, c, "Collections", "List")
+}
+
+func TestRustParityCollectionsRename(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionsRename})
+	checkGoGroup(t, c, "Collections", "Rename")
+}
+
+func TestRustParityCollectionsSetProperties(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionsSetProperties})
+	checkGoGroup(t, c, "Collections", "SetProperties")
+}
+
 func TestRustParityColorSchemesActive(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodColorSchemesGetActive})
 	checkGoGroup(t, c, "ColorSchemes", "Active")
@@ -132,29 +157,4 @@ func TestRustParityDSJointsList(t *testing.T) {
 func TestRustParityDSJointsSetImposedMotion(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDSJointsSetImposedMotion})
 	checkGoGroup(t, c, "DSJoints", "SetImposedMotion")
-}
-
-func TestRustParityDesignRepsActivate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDesignRepsActivate})
-	checkGoGroup(t, c, "DesignReps", "Activate")
-}
-
-func TestRustParityDesignRepsAddSection(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDesignRepsAddSection})
-	checkGoGroup(t, c, "DesignReps", "AddSection")
-}
-
-func TestRustParityDesignRepsCapture(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDesignRepsCapture})
-	checkGoGroup(t, c, "DesignReps", "Capture")
-}
-
-func TestRustParityDesignRepsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDesignRepsDelete})
-	checkGoGroup(t, c, "DesignReps", "Delete")
-}
-
-func TestRustParityDesignRepsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDesignRepsList})
-	checkGoGroup(t, c, "DesignReps", "List")
 }

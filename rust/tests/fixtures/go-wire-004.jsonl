@@ -1,3 +1,6 @@
+{"Name":"types.DockingState","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.DockingState","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.DockingState","Case":"empty","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.DocumentInterestRecord","Case":"zero","Payload":{"clientId":"","name":"","interestType":0},"Canonical":{"clientId":"","name":"","interestType":0},"Error":""}
 {"Name":"types.DocumentInterestRecord","Case":"filled","Payload":{"clientId":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語","interestType":7,"dataVersion":7,"clientData":"example \u003c\u0026\u003e 日本語"},"Canonical":{"clientId":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語","interestType":7,"dataVersion":7,"clientData":"example \u003c\u0026\u003e 日本語"},"Error":""}
 {"Name":"types.DocumentInterestRecord","Case":"empty","Payload":{"clientId":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語","interestType":7,"dataVersion":7,"clientData":"example \u003c\u0026\u003e 日本語"},"Canonical":{"clientId":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語","interestType":7,"dataVersion":7,"clientData":"example \u003c\u0026\u003e 日本語"},"Error":""}
@@ -145,6 +148,3 @@
 {"Name":"types.HoleNoteQuantity","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.HoleNoteQuantity","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.HoleNoteQuantity","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.InspectionDimension","Case":"zero","Payload":{"shape":0},"Canonical":{"shape":0},"Error":""}
-{"Name":"types.InspectionDimension","Case":"filled","Payload":{"shape":7,"label":"example \u003c\u0026\u003e 日本語","rate":"example \u003c\u0026\u003e 日本語"},"Canonical":{"shape":7,"label":"example \u003c\u0026\u003e 日本語","rate":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"types.InspectionDimension","Case":"empty","Payload":{"shape":7,"label":"example \u003c\u0026\u003e 日本語","rate":"example \u003c\u0026\u003e 日本語"},"Canonical":{"shape":7,"label":"example \u003c\u0026\u003e 日本語","rate":"example \u003c\u0026\u003e 日本語"},"Error":""}
