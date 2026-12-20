@@ -2,6 +2,8 @@
 
 package wire
 
+import "oblikovati.org/api/types"
+
 // This file is the JSON contract for capturing the live viewport framebuffer (the rendered 3D image)
 // to a PNG file — the headless way to SEE what the renderer drew (import diagnostics, normal-debug).
 // The method-name constant lives in methods.go; these are the request/response DTOs.
@@ -68,4 +70,18 @@ type SetMeshColorsArgs struct {
 type MeshColorsResult struct {
 	On          bool `json:"on"`
 	PerTriangle bool `json:"perTriangle"`
+}
+
+// ClippingPlanesView is the response of [MethodViewGetClippingPlanes] and
+// [MethodViewSetClippingPlanes]: up to 6 active live viewport section planes.
+type ClippingPlanesView struct {
+	Planes     []types.SectionPlane `json:"planes,omitempty"`
+	CapVisible bool                 `json:"capVisible,omitempty"`
+}
+
+// SetClippingPlanesArgs is the request of [MethodViewSetClippingPlanes]: replace
+// the viewport's active live clipping planes (empty Planes clears all clipping).
+type SetClippingPlanesArgs struct {
+	Planes     []types.SectionPlane `json:"planes,omitempty"`
+	CapVisible bool                 `json:"capVisible,omitempty"`
 }

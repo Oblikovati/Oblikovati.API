@@ -160,3 +160,21 @@ func (t TransientBRep) Delete(handle int) error {
 	_, err := call[wire.OKResult](t.c, wire.MethodBrepDelete, wire.BrepHandleArgs{Handle: handle})
 	return err
 }
+
+// Stitch sews transient or document surface bodies into a single watertight solid
+// or stitched sheet quilt within the requested tolerance.
+//
+// mcp:tool brep_stitch
+// mcp:summary Sews transient or document surface bodies into a watertight solid or sheet quilt.
+func (t TransientBRep) Stitch(args wire.BrepStitchArgs) (wire.BrepHandleResult, error) {
+	return call[wire.BrepHandleResult](t.c, wire.MethodBrepStitch, args)
+}
+
+// SplitFaces splits faces on a target body using 2D UV parameter curves and/or 3D
+// tool bodies while optionally preserving AssociativeID lineage on the split faces.
+//
+// mcp:tool brep_split_faces
+// mcp:summary Splits faces on a target body using 2D UV curves or 3D tool bodies with lineage preservation.
+func (t TransientBRep) SplitFaces(args wire.BrepSplitFacesArgs) (wire.BrepSplitFacesResult, error) {
+	return call[wire.BrepSplitFacesResult](t.c, wire.MethodBrepSplitFaces, args)
+}

@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup15 = []fixtureType{
+	{"wire.PropertyInfo", reflect.TypeFor[wire.PropertyInfo]()},
+	{"wire.PropertyResult", reflect.TypeFor[wire.PropertyResult]()},
+	{"wire.PunchesResult", reflect.TypeFor[wire.PunchesResult]()},
+	{"wire.RectangularPatternFeatureArgs", reflect.TypeFor[wire.RectangularPatternFeatureArgs]()},
+	{"wire.RedefineWorkPlaneArgs", reflect.TypeFor[wire.RedefineWorkPlaneArgs]()},
+	{"wire.RedefineWorkPlaneResult", reflect.TypeFor[wire.RedefineWorkPlaneResult]()},
+	{"wire.ReferenceKeysResult", reflect.TypeFor[wire.ReferenceKeysResult]()},
+	{"wire.RegionPropertiesArgs", reflect.TypeFor[wire.RegionPropertiesArgs]()},
 	{"wire.RegionPropertiesResult", reflect.TypeFor[wire.RegionPropertiesResult]()},
 	{"wire.RegisterBalloonTipArgs", reflect.TypeFor[wire.RegisterBalloonTipArgs]()},
 	{"wire.RegisterClientApplicationArgs", reflect.TypeFor[wire.RegisterClientApplicationArgs]()},
@@ -81,12 +89,4 @@ var fixtureGroup15 = []fixtureType{
 	{"wire.SetBOMStructureResult", reflect.TypeFor[wire.SetBOMStructureResult]()},
 	{"wire.SetBendOrderArgs", reflect.TypeFor[wire.SetBendOrderArgs]()},
 	{"wire.SetBlockDefinitionColorArgs", reflect.TypeFor[wire.SetBlockDefinitionColorArgs]()},
-	{"wire.SetBlockInstanceColorArgs", reflect.TypeFor[wire.SetBlockInstanceColorArgs]()},
-	{"wire.SetBrowserPaneArgs", reflect.TypeFor[wire.SetBrowserPaneArgs]()},
-	{"wire.SetCameraArgs", reflect.TypeFor[wire.SetCameraArgs]()},
-	{"wire.SetChordArgs", reflect.TypeFor[wire.SetChordArgs]()},
-	{"wire.SetClientGraphicsArgs", reflect.TypeFor[wire.SetClientGraphicsArgs]()},
-	{"wire.SetClientGraphicsResult", reflect.TypeFor[wire.SetClientGraphicsResult]()},
-	{"wire.SetClientGraphicsVisibleArgs", reflect.TypeFor[wire.SetClientGraphicsVisibleArgs]()},
-	{"wire.SetColorSchemeArgs", reflect.TypeFor[wire.SetColorSchemeArgs]()},
 }

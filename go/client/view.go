@@ -168,3 +168,19 @@ func (v View) SetNormalDebug(a wire.SetNormalDebugArgs) (wire.NormalDebugResult,
 func (v View) SetMeshColors(a wire.SetMeshColorsArgs) (wire.MeshColorsResult, error) {
 	return call[wire.MeshColorsResult](v.c, wire.MethodViewportSetMeshColors, a)
 }
+
+// ClippingPlanes returns the viewport's currently active live clipping planes.
+//
+// mcp:tool get_clipping_planes
+// mcp:summary Read the viewport's active live clipping planes (up to 6 section planes) and cap visibility.
+func (v View) ClippingPlanes() (wire.ClippingPlanesView, error) {
+	return call[wire.ClippingPlanesView](v.c, wire.MethodViewGetClippingPlanes, nil)
+}
+
+// SetClippingPlanes replaces the viewport's active live clipping planes (empty clears all).
+//
+// mcp:tool set_clipping_planes
+// mcp:summary Replace the viewport's active live clipping planes (up to 6 section planes) and cap visibility.
+func (v View) SetClippingPlanes(a wire.SetClippingPlanesArgs) (wire.ClippingPlanesView, error) {
+	return call[wire.ClippingPlanesView](v.c, wire.MethodViewSetClippingPlanes, a)
+}

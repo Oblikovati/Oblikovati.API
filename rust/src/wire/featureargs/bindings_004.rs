@@ -4,6 +4,44 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nShellFaceThickness overrides the wall thickness on one retained face of a shell (#1864).\n```"]
+pub struct ShellFaceThickness {
+    pub face_ref: String => required("faceRef");
+#[doc = "```text\nThickness is that face's wall, a distance expression like \"3 mm\".\n```"]
+    pub thickness: String => required("thickness");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSimplify removes and heals selected faces and/or fills internal voids (KindSimplify).\n```"]
+pub struct Simplify {
+    pub face_refs: Option<Vec<String>> => omitted("faceRefs", "crate::json::slice_is_empty");
+    pub fill_voids: bool => omitted("fillVoids", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for Simplify {
+    fn kind(&self) -> String {
+        "simplify".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nSnapFit adds a cantilever snap-fit hook (a beam with a catch lip) to the part (KindSnapFit).\n```"]
+pub struct SnapFit {
+    pub length: String => required("length");
+    pub width: String => required("width");
+    pub thickness: String => required("thickness");
+    pub catch_length: String => required("catchLength");
+    pub catch_height: String => required("catchHeight");
+}
+}
+impl crate::wire::featureargs::Arg for SnapFit {
+    fn kind(&self) -> String {
+        "snapFit".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nSplit splits picked faces along their intersections (KindSplit).\n```"]
 pub struct Split {
     pub face_refs: Option<Vec<String>> => required("faceRefs");
@@ -41,6 +79,7 @@ generated_dto! {
 pub struct Stitch {
     pub tolerance: String => omitted("tolerance", "crate::json::is_zero");
     pub maintain_as_surface: bool => omitted("maintainAsSurface", "crate::json::is_zero");
+    pub target_body_keys: Option<Vec<String>> => omitted("targetBodyKeys", "crate::json::slice_is_empty");
 }
 }
 impl crate::wire::featureargs::Arg for Stitch {

@@ -4,6 +4,76 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nModelStateTableParameter holds a parameter and one expression cell per row.\nBase is the inherited authored expression. Example:\n`wire.ModelStateTableParameter{ParameterID: 1, Base: \"10 mm\", Cells: cells}`.\n```"]
+pub struct ModelStateTableParameter {
+    pub parameter_id: u64 => required("parameterId");
+    pub base: String => required("base");
+    pub cells: Option<Vec<crate::wire::ModelStateTableParameterCell>> => required("cells");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableParameterCell holds an expression override; nil inherits Base.\nExpressions are authored text, not evaluated numbers. Example:\n`wire.ModelStateTableParameterCell{Row: wire.ModelStateTableRowRef{MemberID: 1}}`.\n```"]
+pub struct ModelStateTableParameterCell {
+    pub row: crate::wire::ModelStateTableRowRef => required("row");
+    pub expression: Option<std::boxed::Box<String>> => required("expression");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableParameterChoice names a selectable parameter and its feature,\nif any. Example: `wire.ModelStateTableParameterChoice{ID: 1, Name: \"d0\"}`.\n```"]
+pub struct ModelStateTableParameterChoice {
+    pub id: u64 => required("id");
+    pub feature_id: u64 => omitted("featureId", "crate::json::is_zero");
+    pub name: String => required("name");
+    pub unit: String => required("unit");
+    pub base_expression: String => required("baseExpression");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableProperty holds one visible or retained property and one cell per row.\nBase is the inherited document value, or nil when absent. Example:\n`wire.ModelStateTableProperty{Property: key, Cells: cells}`.\n```"]
+pub struct ModelStateTableProperty {
+    pub property: crate::types::ModelStatePropertyKey => required("property");
+    pub base: Option<std::boxed::Box<crate::types::Variant>> => required("base");
+    pub cells: Option<Vec<crate::wire::ModelStateTablePropertyCell>> => required("cells");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTablePropertyCell holds a property override; nil inherits the base.\nAn authored empty string is distinct from nil. Example:\n`wire.ModelStateTablePropertyCell{Row: wire.ModelStateTableRowRef{MemberID: 1}}`.\n```"]
+pub struct ModelStateTablePropertyCell {
+    pub row: crate::wire::ModelStateTableRowRef => required("row");
+    pub value: Option<std::boxed::Box<crate::types::Variant>> => required("value");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTablePropertyChoice names a selectable document property and its\ninherited base, or nil when the property is absent. Example:\n`wire.ModelStateTablePropertyChoice{Property: key}`.\n```"]
+pub struct ModelStateTablePropertyChoice {
+    pub property: crate::types::ModelStatePropertyKey => required("property");
+    pub base: Option<std::boxed::Box<crate::types::Variant>> => required("base");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableResult contains the adopted table and created-row identity map.\nExample: `result, err := client.ModelStates().SetTable(args)`.\n```"]
+pub struct ModelStateTableResult {
+    pub table: crate::wire::ModelStateTableView => required("table");
+    pub created_rows: Option<Vec<crate::wire::ModelStateTableCreatedRow>> => required("createdRows");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableRow is an ordered member row. New rows require Source to refer\nto an existing row or an earlier new row; existing rows require Source to be\nnil. The built-in Primary member stays first and cannot be renamed or removed. Example:\n`wire.ModelStateTableRow{Ref: wire.ModelStateTableRowRef{MemberID: 1}, Name: \"Primary\"}`.\n```"]
+pub struct ModelStateTableRow {
+    pub ref_: crate::wire::ModelStateTableRowRef => required("ref");
+    pub name: String => required("name");
+    pub source: Option<std::boxed::Box<crate::wire::ModelStateTableRowRef>> => omitted("source", "Option::is_none");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nModelStateTableRowRef identifies an existing member or a new draft row, never both.\nDraftKey is nonempty and unique within one set request; MemberID is nonzero for\nan existing member. Example: `wire.ModelStateTableRowRef{MemberID: 1}`.\n```"]
 pub struct ModelStateTableRowRef {
     pub member_id: u64 => omitted("memberId", "crate::json::is_zero");
@@ -369,86 +439,5 @@ pub struct PanelCanvas2DSpec {
     pub svg: String => omitted("svg", "crate::json::is_zero");
     pub hotspots: Option<Vec<crate::wire::CanvasCalloutHotspot>> => omitted("hotspots", "crate::json::slice_is_empty");
     pub height_px: i64 => omitted("heightPx", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPanelControlSpec is one declarative control of a dockable window's content. A\nPanelButton executes CommandID when clicked, so the add-in observes it through\nthe ordinary command-ended event — no separate click plumbing. Text is the\nlabel/button caption (or the field label for editable controls); ID names the\ncontrol. Editable controls (textBox/valueEditor/checkBox/dropdown/comboBox/slider)\ncarry their current Value; dropdown/comboBox list their choices in Options; slider\nand valueEditor bound the input with Min/Max/Step. When the user edits an editable\ncontrol the host pushes a [PanelValueChangedEvent] carrying the control's ID + new Value.\n\nContainer kinds (grid/group/tabs, ADR-0019) nest: they own Children and are laid out\nrather than drawn. A grid declares its column tracks in Columns with ColumnGap/RowGap\nspacing, and each child may carry a Cell placement (nil = auto-flow). A group is a\ntitled vertical stack (Title is its caption). Tabs treats each child as one tab whose\nTitle is the caption. All these fields are omitempty, so a leaf control marshals exactly\nas before — older hosts ignore the unknown fields and degrade an unknown kind to its Text.\n```"]
-pub struct PanelControlSpec {
-    pub kind: crate::types::PanelControlKind => omitted("kind", "crate::json::is_zero");
-    pub id: String => omitted("id", "crate::json::is_zero");
-    pub text: String => omitted("text", "crate::json::is_zero");
-    pub command_id: String => omitted("commandId", "crate::json::is_zero");
-#[doc = "```text\ncurrent value of an editable control\n```"]
-    pub value: String => omitted("value", "crate::json::is_zero");
-#[doc = "```text\nchoices for dropdown/comboBox\n```"]
-    pub options: Option<Vec<String>> => omitted("options", "crate::json::slice_is_empty");
-#[doc = "```text\nslider/valueEditor lower bound\n```"]
-    pub min: f64 => omitted_finite("min", "crate::json::is_zero");
-#[doc = "```text\nslider/valueEditor upper bound\n```"]
-    pub max: f64 => omitted_finite("max", "crate::json::is_zero");
-#[doc = "```text\nslider/valueEditor increment\n```"]
-    pub step: f64 => omitted_finite("step", "crate::json::is_zero");
-#[doc = "```text\nContainer fields (grid/group/tabs only).\ngroup/tab caption\n```"]
-    pub title: String => omitted("title", "crate::json::is_zero");
-#[doc = "```text\nnested controls of a container\n```"]
-    pub children: Option<Vec<crate::wire::PanelControlSpec>> => omitted("children", "crate::json::slice_is_empty");
-#[doc = "```text\ngrid: column tracks (rows are auto-height)\n```"]
-    pub columns: Option<Vec<crate::types::GridTrack>> => omitted("columns", "crate::json::slice_is_empty");
-#[doc = "```text\ngrid: px gap between columns\n```"]
-    pub column_gap: f64 => omitted_finite("columnGap", "crate::json::is_zero");
-#[doc = "```text\ngrid: px gap between rows\n```"]
-    pub row_gap: f64 => omitted_finite("rowGap", "crate::json::is_zero");
-#[doc = "```text\nthis control's placement in its parent grid\n```"]
-    pub cell: Option<std::boxed::Box<crate::types::GridCell>> => omitted("cell", "Option::is_none");
-#[doc = "```text\nreferenceList: current picked refs\n```"]
-    pub rows: Option<Vec<crate::wire::PanelReferenceRow>> => omitted("rows", "crate::json::slice_is_empty");
-#[doc = "```text\nreferenceList: allowed kinds (\"face\"/\"edge\"/\"vertex\"); empty = any\n```"]
-    pub accepts: Option<Vec<String>> => omitted("accepts", "crate::json::slice_is_empty");
-#[doc = "```text\nPanelTree fields.\ntree: the root nodes\n```"]
-    pub nodes: Option<Vec<crate::wire::TreeNode>> => omitted("nodes", "crate::json::slice_is_empty");
-#[doc = "```text\nPanelTable fields (Columns is already []GridTrack and Rows []PanelReferenceRow, so the\ndata-grid header/body use distinct names).\ntable: header column names\n```"]
-    pub table_columns: Option<Vec<String>> => omitted("tableColumns", "crate::json::slice_is_empty");
-#[doc = "```text\ntable: data rows\n```"]
-    pub table_rows: Option<Vec<crate::wire::TableRow>> => omitted("tableRows", "crate::json::slice_is_empty");
-#[doc = "```text\nSemantic metadata, conditional visibility, validation & analytical widget payloads.\nphysical unit symbol (\"mm\", \"MPa\", \"W/(m^2*K)\")\n```"]
-    pub unit: String => omitted("unit", "crate::json::is_zero");
-#[doc = "```text\nrow hover explanation\n```"]
-    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
-#[doc = "```text\nmuted hint when input/picker is empty\n```"]
-    pub placeholder: String => omitted("placeholder", "crate::json::is_zero");
-#[doc = "```text\nnil = enabled; false greys out input\n```"]
-    pub enabled: Option<std::boxed::Box<bool>> => omitted("enabled", "Option::is_none");
-#[doc = "```text\nnil = visible; false hides inactive conditional row\n```"]
-    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
-#[doc = "```text\naccordion: true starts collapsed (default expanded)\n```"]
-    pub collapsed: bool => omitted("collapsed", "crate::json::is_zero");
-#[doc = "```text\ncallout/validation severity\n```"]
-    pub callout_severity: crate::types::CalloutSeverity => omitted("calloutSeverity", "crate::json::is_zero");
-#[doc = "```text\ninline field error/warning message\n```"]
-    pub validation_text: String => omitted("validationText", "crate::json::is_zero");
-#[doc = "```text\nprogressBar: 0..1 fraction (<0 indeterminate)\n```"]
-    pub progress: f64 => omitted_finite("progress", "crate::json::is_zero");
-#[doc = "```text\nplot: 2D scientific chart payload\n```"]
-    pub plot: Option<std::boxed::Box<crate::wire::PanelPlotSpec>> => omitted("plot", "Option::is_none");
-#[doc = "```text\ncanvas2d: 2D scalar raster or SVG schematic\n```"]
-    pub canvas: Option<std::boxed::Box<crate::wire::PanelCanvas2DSpec>> => omitted("canvas", "Option::is_none");
-#[doc = "```text\nlogView: initial console lines\n```"]
-    pub log_lines: Option<Vec<crate::wire::LogLineSpec>> => omitted("logLines", "crate::json::slice_is_empty");
-#[doc = "```text\nlogView: ring-buffer line cap\n```"]
-    pub max_log_lines: i64 => omitted("maxLogLines", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPanelFooterSpec declares the pinned 44px bottom action bar of a dockable inspector\n(Primary CTA, Secondary Reset/Cancel, optional \"+\" Apply-and-New, and \"?\" Help).\n```"]
-pub struct PanelFooterSpec {
-    pub primary_label: String => omitted("primaryLabel", "crate::json::is_zero");
-    pub primary_command_id: String => omitted("primaryCommandId", "crate::json::is_zero");
-    pub primary_disabled: bool => omitted("primaryDisabled", "crate::json::is_zero");
-    pub secondary_label: String => omitted("secondaryLabel", "crate::json::is_zero");
-    pub secondary_command_id: String => omitted("secondaryCommandId", "crate::json::is_zero");
-    pub apply_new_command_id: String => omitted("applyNewCommandId", "crate::json::is_zero");
-    pub help_context_id: String => omitted("helpContextId", "crate::json::is_zero");
 }
 }

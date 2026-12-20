@@ -4,6 +4,62 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nListDocumentInterestsResult is the response of [MethodDocumentsListInterests].\n```"]
+pub struct ListDocumentInterestsResult {
+    pub interests: Option<Vec<crate::types::DocumentInterestRecord>> => required("interests");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentSubTypesResult is the response of [MethodDocumentsListSubTypes].\n```"]
+pub struct ListDocumentSubTypesResult {
+    pub sub_types: Option<Vec<crate::wire::DocumentSubTypeInfo>> => required("subTypes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentsResult is the response of [MethodDocumentsList]: every open document\nand (via each DocumentInfo.Active flag) which one is active.\n```"]
+pub struct ListDocumentsResult {
+    pub documents: Option<Vec<crate::wire::DocumentInfo>> => required("documents");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDrawingAnnotationsResult is the response of [MethodDrawingAnnotationsList].\n```"]
+pub struct ListDrawingAnnotationsResult {
+    pub annotations: Option<Vec<crate::wire::DrawingAnnotationInfo>> => required("annotations");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDrawingDimensionsResult is the response of [MethodDrawingDimensionsList].\n```"]
+pub struct ListDrawingDimensionsResult {
+    pub dimensions: Option<Vec<crate::wire::DrawingDimensionInfo>> => required("dimensions");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDrawingSketchesResult is the response of [MethodDrawingSketchesList].\n```"]
+pub struct ListDrawingSketchesResult {
+    pub sketches: Option<Vec<crate::wire::DrawingSketchInfo>> => required("sketches");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDrawingViewsResult is the response of [MethodDrawingViewsList]: the active sheet's views.\n```"]
+pub struct ListDrawingViewsResult {
+    pub views: Option<Vec<crate::wire::DrawingViewInfo>> => required("views");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListEnvironmentsResult is the response of [MethodUIListEnvironments].\n```"]
+pub struct ListEnvironmentsResult {
+    pub environments: Option<Vec<crate::wire::EnvironmentInfo>> => required("environments");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nListErrorsResult is the response of [MethodErrorsList]: the message tree and the\naggregate flags (the ErrorManager HasErrors/HasWarnings equivalents).\n```"]
 pub struct ListErrorsResult {
     pub root: crate::wire::MessageSectionView => required("root");
@@ -403,41 +459,5 @@ generated_dto! {
 pub struct MapEntityArgs {
     pub key: String => required("key");
     pub to_flat: bool => omitted("toFlat", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMapEntityResult is the reply of mapEntity: the corresponding entity's reference key, its\nkind (\"face\"), and whether a counterpart was found.\n```"]
-pub struct MapEntityResult {
-    pub key: String => omitted("key", "crate::json::is_zero");
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-    pub found: bool => required("found");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMarkingMenuItem is one radial slot: the command it runs, placed at a quadrant.\n```"]
-pub struct MarkingMenuItem {
-    pub quadrant: crate::types::ScreenQuadrant => required("quadrant");
-    pub command_id: String => required("commandId");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMarkingMenuView is one environment's radial marking menu: up to eight quadrant\nslots plus the linear overflow items below them.\n```"]
-pub struct MarkingMenuView {
-    pub environment: crate::types::Environment => required("environment");
-    pub quadrants: Option<Vec<crate::wire::MarkingMenuItem>> => omitted("quadrants", "crate::json::slice_is_empty");
-    pub overflow: Option<Vec<String>> => omitted("overflow", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMassPropertiesArgs is the request of [MethodAnalysisMassProperties]: compute the active part's\nmass properties. DensityGCm3 is the material density in g/cm³ used for the mass (0 ⇒ 1.0, so the\nmass equals the volume in cm³).\n```"]
-pub struct MassPropertiesArgs {
-#[doc = "```text\nDensityGCm3 overrides the material density (g/cm³). 0 ⇒ the part's assigned material density,\nfalling back to 1.0 when no material is assigned.\n```"]
-    pub density_g_cm3: f64 => omitted_finite("densityGCm3", "crate::json::is_zero");
-#[doc = "```text\nAccuracy is the tessellation fidelity (\"low\"/\"medium\"/\"high\"; empty ⇒ medium).\n```"]
-    pub accuracy: String => omitted("accuracy", "crate::json::is_zero");
 }
 }

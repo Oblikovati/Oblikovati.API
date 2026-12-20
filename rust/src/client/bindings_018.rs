@@ -312,6 +312,13 @@ impl<T: super::Caller> View<'_, T> {
             .invoke(crate::wire::METHOD_VIEWPORT_CLICK, Some(args))
     }
 
+    /// Call `MethodViewGetClippingPlanes` with the canonical request and response types.
+    /// Example: `client.view().clipping_planes()`.
+    pub fn clipping_planes(&self) -> Result<crate::wire::ClippingPlanesView, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_VIEW_GET_CLIPPING_PLANES, None::<&()>)
+    }
+
     /// Call `MethodViewGetDisplayMode` with the canonical request and response types.
     /// Example: `client.view().display_mode()`.
     pub fn display_mode(&self) -> Result<crate::wire::DisplayModeView, crate::Error> {
@@ -353,6 +360,16 @@ impl<T: super::Caller> View<'_, T> {
     ) -> Result<crate::wire::CameraView, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_VIEW_SET_CAMERA, Some(args))
+    }
+
+    /// Call `MethodViewSetClippingPlanes` with the canonical request and response types.
+    /// Example: `client.view().set_clipping_planes(&args)`.
+    pub fn set_clipping_planes(
+        &self,
+        args: &crate::wire::SetClippingPlanesArgs,
+    ) -> Result<crate::wire::ClippingPlanesView, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_VIEW_SET_CLIPPING_PLANES, Some(args))
     }
 
     /// Call `MethodViewSetDisplayMode` with the canonical request and response types.
@@ -404,7 +421,9 @@ impl<T: super::Caller> View<'_, T> {
         self.0
             .invoke(crate::wire::METHOD_VIEW_SET_SHADOWS, Some(args))
     }
+}
 
+impl<T: super::Caller> super::View<'_, T> {
     /// Call `MethodViewGetShadows` with the canonical request and response types.
     /// Example: `client.view().shadows()`.
     pub fn shadows(&self) -> Result<crate::wire::ShadowSettings, crate::Error> {

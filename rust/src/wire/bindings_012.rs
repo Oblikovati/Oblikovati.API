@@ -4,6 +4,56 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nImportRequest is the request of [MethodDocumentsImport]: read the file at Path\n(interpreted as Format — an [oblikovati.org/api/types.ExchangeFormat] string) into the\nactive part as an imported-body feature. Options carries free-form translator knobs\n(e.g. \"weldTolerance\"); unknown keys are ignored.\n```"]
+pub struct ImportRequest {
+    pub path: String => required("path");
+    pub format: String => required("format");
+    pub options: Option<std::collections::BTreeMap<String, String>> => omitted("options", "crate::json::map_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nImportResponse is the reply of [MethodDocumentsImport]: how many bodies were\nimported, whether the (first) body came in as a watertight solid (vs an open\nsurface body), and any non-fatal warnings (non-manifold edges, dropped attributes).\n```"]
+pub struct ImportResponse {
+    pub body_count: i64 => required("bodyCount");
+    pub solid: bool => required("solid");
+    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nImportStyleLibraryArgs is the request of [MethodStylesImportLibrary]: the path to a style\nlibrary file to load into the cascade.\n```"]
+pub struct ImportStyleLibraryArgs {
+    pub path: String => required("path");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nIncludeSketch2DArgs is the request of [MethodSketch3DIncludeSketch]: include geometry of\nan existing 2D sketch into a 3D sketch as associative reference geometry, lifted through\nthe 2D sketch's host plane. SketchIndex is the target 3D sketch; SourceSketchIndex is\nthe source 2D sketch; EntityIDs are the session ids of the 2D points/curves to include.\n```"]
+pub struct IncludeSketch2DArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub source_sketch_index: i64 => required("sourceSketchIndex");
+    pub entity_i_ds: Option<Vec<u64>> => required("entityIDs");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nIncludeSketch3DArgs is the request of [MethodSketch3DInclude]: include referenced part\ngeometry (edges/vertices, by reference key) into a 3D sketch as associative reference\ngeometry. Refs are the reference keys of the part edges/vertices to include.\n```"]
+pub struct IncludeSketch3DArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub refs: Option<Vec<String>> => required("refs");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nIncludeSketch3DResult is the response of [MethodSketch3DInclude]: the session ids of the\ncreated included entities, and whether every reference resolved (Healthy false ⇒ a\nreference was lost, its include skipped).\n```"]
+pub struct IncludeSketch3DResult {
+    pub created: Option<Vec<u64>> => omitted("created", "crate::json::slice_is_empty");
+    pub healthy: bool => required("healthy");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nInferenceOptionsView is the sketch inference configuration: whether point\nand constraint inference run at all, and which constraint family wins when\ntwo could apply (the [oblikovati.org/api/types.ConstraintInferencePriority]\nwire spelling). It is the result of [MethodSketchGetInferenceOptions] and\nthe request of [MethodSketchSetInferenceOptions]; on set, empty Priority\nkeeps the current value.\n```"]
 pub struct InferenceOptionsView {
     pub infer_enabled: bool => required("inferEnabled");
@@ -405,61 +455,5 @@ generated_dto! {
 #[doc = "```text\nListDocumentInterestsArgs is the request of [MethodDocumentsListInterests].\n```"]
 pub struct ListDocumentInterestsArgs {
     pub document: u64 => required("document");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDocumentInterestsResult is the response of [MethodDocumentsListInterests].\n```"]
-pub struct ListDocumentInterestsResult {
-    pub interests: Option<Vec<crate::types::DocumentInterestRecord>> => required("interests");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDocumentSubTypesResult is the response of [MethodDocumentsListSubTypes].\n```"]
-pub struct ListDocumentSubTypesResult {
-    pub sub_types: Option<Vec<crate::wire::DocumentSubTypeInfo>> => required("subTypes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDocumentsResult is the response of [MethodDocumentsList]: every open document\nand (via each DocumentInfo.Active flag) which one is active.\n```"]
-pub struct ListDocumentsResult {
-    pub documents: Option<Vec<crate::wire::DocumentInfo>> => required("documents");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDrawingAnnotationsResult is the response of [MethodDrawingAnnotationsList].\n```"]
-pub struct ListDrawingAnnotationsResult {
-    pub annotations: Option<Vec<crate::wire::DrawingAnnotationInfo>> => required("annotations");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDrawingDimensionsResult is the response of [MethodDrawingDimensionsList].\n```"]
-pub struct ListDrawingDimensionsResult {
-    pub dimensions: Option<Vec<crate::wire::DrawingDimensionInfo>> => required("dimensions");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDrawingSketchesResult is the response of [MethodDrawingSketchesList].\n```"]
-pub struct ListDrawingSketchesResult {
-    pub sketches: Option<Vec<crate::wire::DrawingSketchInfo>> => required("sketches");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDrawingViewsResult is the response of [MethodDrawingViewsList]: the active sheet's views.\n```"]
-pub struct ListDrawingViewsResult {
-    pub views: Option<Vec<crate::wire::DrawingViewInfo>> => required("views");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListEnvironmentsResult is the response of [MethodUIListEnvironments].\n```"]
-pub struct ListEnvironmentsResult {
-    pub environments: Option<Vec<crate::wire::EnvironmentInfo>> => required("environments");
 }
 }

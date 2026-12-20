@@ -9,6 +9,13 @@ import (
 )
 
 var fixtureGroup10 = []fixtureType{
+	{"wire.DrawingAnnotationInfo", reflect.TypeFor[wire.DrawingAnnotationInfo]()},
+	{"wire.DrawingCurveSegment", reflect.TypeFor[wire.DrawingCurveSegment]()},
+	{"wire.DrawingDimensionInfo", reflect.TypeFor[wire.DrawingDimensionInfo]()},
+	{"wire.DrawingSketchInfo", reflect.TypeFor[wire.DrawingSketchInfo]()},
+	{"wire.DrawingSketchResult", reflect.TypeFor[wire.DrawingSketchResult]()},
+	{"wire.DrawingViewInfo", reflect.TypeFor[wire.DrawingViewInfo]()},
+	{"wire.DriveDimensionArgs", reflect.TypeFor[wire.DriveDimensionArgs]()},
 	{"wire.DriveFrame", reflect.TypeFor[wire.DriveFrame]()},
 	{"wire.DriveJointArgs", reflect.TypeFor[wire.DriveJointArgs]()},
 	{"wire.DrivePlacement", reflect.TypeFor[wire.DrivePlacement]()},
@@ -82,11 +89,4 @@ var fixtureGroup10 = []fixtureType{
 	{"wire.FileDirtyEventPayload", reflect.TypeFor[wire.FileDirtyEventPayload]()},
 	{"wire.FileInfo", reflect.TypeFor[wire.FileInfo]()},
 	{"wire.FileMetadataEntry", reflect.TypeFor[wire.FileMetadataEntry]()},
-	{"wire.FileReferenceInfo", reflect.TypeFor[wire.FileReferenceInfo]()},
-	{"wire.FileResolutionEventPayload", reflect.TypeFor[wire.FileResolutionEventPayload]()},
-	{"wire.FindByAttributeArgs", reflect.TypeFor[wire.FindByAttributeArgs]()},
-	{"wire.FindByAttributeResult", reflect.TypeFor[wire.FindByAttributeResult]()},
-	{"wire.FindUsingRayArgs", reflect.TypeFor[wire.FindUsingRayArgs]()},
-	{"wire.FindUsingRayResult", reflect.TypeFor[wire.FindUsingRayResult]()},
-	{"wire.FitPointCloudPlaneArgs", reflect.TypeFor[wire.FitPointCloudPlaneArgs]()},
 }

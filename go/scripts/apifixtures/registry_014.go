@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup14 = []fixtureType{
+	{"wire.OffsetPlanarWireResult", reflect.TypeFor[wire.OffsetPlanarWireResult]()},
+	{"wire.OffsetSketchArgs", reflect.TypeFor[wire.OffsetSketchArgs]()},
+	{"wire.OffsetSketchResult", reflect.TypeFor[wire.OffsetSketchResult]()},
+	{"wire.OpenDocumentArgs", reflect.TypeFor[wire.OpenDocumentArgs]()},
+	{"wire.OptionGroupView", reflect.TypeFor[wire.OptionGroupView]()},
+	{"wire.OrientationResult", reflect.TypeFor[wire.OrientationResult]()},
+	{"wire.OrientationsResult", reflect.TypeFor[wire.OrientationsResult]()},
+	{"wire.PanelBreadcrumbClickedEvent", reflect.TypeFor[wire.PanelBreadcrumbClickedEvent]()},
 	{"wire.PanelCanvas2DSpec", reflect.TypeFor[wire.PanelCanvas2DSpec]()},
 	{"wire.PanelControlSpec", reflect.TypeFor[wire.PanelControlSpec]()},
 	{"wire.PanelFooterSpec", reflect.TypeFor[wire.PanelFooterSpec]()},
@@ -81,12 +89,4 @@ var fixtureGroup14 = []fixtureType{
 	{"wire.ProjectSilhouetteArgs", reflect.TypeFor[wire.ProjectSilhouetteArgs]()},
 	{"wire.PromptAnsweredEvent", reflect.TypeFor[wire.PromptAnsweredEvent]()},
 	{"wire.PropertyChangedEvent", reflect.TypeFor[wire.PropertyChangedEvent]()},
-	{"wire.PropertyInfo", reflect.TypeFor[wire.PropertyInfo]()},
-	{"wire.PropertyResult", reflect.TypeFor[wire.PropertyResult]()},
-	{"wire.PunchesResult", reflect.TypeFor[wire.PunchesResult]()},
-	{"wire.RectangularPatternFeatureArgs", reflect.TypeFor[wire.RectangularPatternFeatureArgs]()},
-	{"wire.RedefineWorkPlaneArgs", reflect.TypeFor[wire.RedefineWorkPlaneArgs]()},
-	{"wire.RedefineWorkPlaneResult", reflect.TypeFor[wire.RedefineWorkPlaneResult]()},
-	{"wire.ReferenceKeysResult", reflect.TypeFor[wire.ReferenceKeysResult]()},
-	{"wire.RegionPropertiesArgs", reflect.TypeFor[wire.RegionPropertiesArgs]()},
 }

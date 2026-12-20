@@ -4,6 +4,111 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nTransformOccurrenceArgs is the request of [MethodAssemblyTransform]: reposition the\noccurrence with id ID to Transform (its placement in the assembly's space).\n```"]
+pub struct TransformOccurrenceArgs {
+    pub id: u64 => required("id");
+    pub transform: crate::types::Matrix => raw(rename = "transform");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTransformSketchArgs is the request of [MethodSketchTransform] — the discriminated edit\noperation on a selection of entities. Op is \"move\" | \"rotate\" | \"copy\" | \"mirror\":\n\n  - move:   translate the selection in place by Vector ([dx,dy] cm).\n  - copy:   duplicate the selection, offset by Vector; the copies are returned.\n  - rotate: rotate the selection in place about Center ([x,y] cm) by Angle (a\n    unit-bearing expression like \"90 deg\").\n  - mirror: reflect the selection across the line MirrorLine (an entity id); the\n    mirrored copies are returned.\n```"]
+pub struct TransformSketchArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub op: String => required("op");
+    pub entities: Option<Vec<u64>> => required("entities");
+    pub vector: Option<Vec<f64>> => omitted_finite("vector", "crate::json::slice_is_empty");
+    pub center: Option<Vec<f64>> => omitted_finite("center", "crate::json::slice_is_empty");
+    pub angle: String => omitted("angle", "crate::json::is_zero");
+    pub mirror_line: u64 => omitted("mirrorLine", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTransformSketchResult is the response of [MethodSketchTransform]: the ids of any newly\ncreated entities (the copies for \"copy\"/\"mirror\"; empty for the in-place \"move\"/\"rotate\").\n```"]
+pub struct TransformSketchResult {
+    pub created: Option<Vec<u64>> => omitted("created", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTreeNode is one node of a PanelTree (a category-browser hierarchy). ID is the stable key the\nhost echoes in a PanelValueChangedEvent when the node's label is clicked; Label is the display\ntext; Children nests sub-nodes (empty = a leaf). Expanded is a FIRST-RENDER hint only —\nafterwards the host owns expand/collapse (twirling a node does not notify the add-in), so a\nre-sent spec does not fight the user's open/closed state.\n```"]
+pub struct TreeNode {
+    pub id: String => required("id");
+    pub label: String => required("label");
+    pub children: Option<Vec<crate::wire::TreeNode>> => omitted("children", "crate::json::slice_is_empty");
+    pub expanded: bool => omitted("expanded", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTriadDragEvent is the push event (type [EventTriadDrag]) streaming a triad\ngesture: Phase is \"start\", \"move\" or \"end\"; Delta is the row-major 4×4 transform\naccumulated since the drag started (identity at start).\n```"]
+pub struct TriadDragEvent {
+#[doc = "```text\nalways EventTriadDrag\n```"]
+    pub type_: String => required("type");
+    pub phase: String => required("phase");
+    pub segment: crate::types::TriadSegment => required("segment");
+    pub move_type: crate::types::TriadMoveType => required("moveType");
+    pub delta: crate::types::Matrix => raw(rename = "delta");
+    pub context: crate::wire::DragContext => required("context");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTriadSegmentEvent is the push event (type [EventTriadSegment]) fired when the\nhovered/selected segment changes (OnSegmentSelectionChange).\n```"]
+pub struct TriadSegmentEvent {
+#[doc = "```text\nalways EventTriadSegment\n```"]
+    pub type_: String => required("type");
+    pub segment: crate::types::TriadSegment => required("segment");
+    pub hovered: bool => required("hovered");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTriadSpec places the triad: a position and an orientation (three column axes;\nidentity when omitted), with the allowed segments (empty ⇒ all). Command, when\nset, ties the triad's lifetime to that command like interaction graphics.\n```"]
+pub struct TriadSpec {
+    pub position: crate::types::Point => raw(rename = "position");
+    pub axis_x: Option<std::boxed::Box<crate::types::UnitVector>> => omitted("axisX", "Option::is_none");
+    pub axis_y: Option<std::boxed::Box<crate::types::UnitVector>> => omitted("axisY", "Option::is_none");
+    pub axis_z: Option<std::boxed::Box<crate::types::UnitVector>> => omitted("axisZ", "Option::is_none");
+    pub allowed: crate::json::ByteSlice<crate::types::TriadSegment> => omitted("allowed", "crate::json::ByteSlice::is_empty");
+    pub visible: bool => required("visible");
+    pub command: String => omitted("command", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUndoState is the JSON shape of the active document's transaction-stream cursor: what\nundo and redo can do next. It is the result of [MethodTransactionState] and of the\nmutating [MethodTransactionUndo] / [MethodTransactionRedo] (which return the state the\nmove produced, so a caller learns the new cursor position in one round trip). The\nNext* labels are the names of the steps undo/redo would act on, for a menu/tooltip;\nthey are empty when there is nothing to act on.\n```"]
+pub struct UndoState {
+    pub can_undo: bool => required("canUndo");
+    pub can_redo: bool => required("canRedo");
+    pub next_undo: String => omitted("nextUndo", "crate::json::is_zero");
+    pub next_redo: String => omitted("nextRedo", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUnfoldResult is the reply of unfold: the developed flat pattern of the active part.\n```"]
+pub struct UnfoldResult {
+    pub flat: crate::wire::FlatPatternInfo => required("flat");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUnitStringArgs is the request of [MethodUnitsGetTypeFromString]: a unit-name\nspelling (\"mm\") whose category is wanted.\n```"]
+pub struct UnitStringArgs {
+    pub unit_string: String => required("unitString");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUnitsTypeArgs is the request of [MethodUnitsGetStringFromType]: a category\nwhose document-preferred unit name is wanted.\n```"]
+pub struct UnitsTypeArgs {
+    pub units_type: String => required("unitsType");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nUnitsTypeResult is a single category spelling (response of\n[MethodUnitsGetTypeFromString]).\n```"]
 pub struct UnitsTypeResult {
     pub units_type: String => required("unitsType");
@@ -213,6 +318,25 @@ pub struct ViewportLegendSpec {
 }
 
 generated_dto! {
+#[doc = "```text\nViewportPickedEvent is the push event (type [EventViewportPicked]) delivered\nwhen the user picks a 3D surface, ClientGraphics node, or point-cloud region\n(or cancels the pick session).\n```"]
+pub struct ViewportPickedEvent {
+#[doc = "```text\nalways EventViewportPicked\n```"]
+    pub type_: String => required("type");
+    pub pick_id: String => required("pickId");
+    pub cancelled: bool => omitted("cancelled", "crate::json::is_zero");
+    pub point: [f64; 3] => finite("point");
+    pub normal: [f64; 3] => finite("normal");
+    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
+    pub face_key: String => omitted("faceKey", "crate::json::is_zero");
+    pub uv: [f64; 2] => finite("uv");
+    pub client_graphics_id: String => omitted("clientGraphicsId", "crate::json::is_zero");
+    pub node_id: String => omitted("nodeId", "crate::json::is_zero");
+    pub point_cloud: String => omitted("pointCloud", "crate::json::is_zero");
+    pub point_indices: Option<Vec<i64>> => omitted("pointIndices", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nWebDialogChangedEvent is the push event (type [EventWebDialogChanged]) fired when\na web view's visibility changes (shown, or closed by the user/the owner).\n```"]
 pub struct WebDialogChangedEvent {
 #[doc = "```text\nalways EventWebDialogChanged\n```"]
@@ -329,71 +453,5 @@ pub struct WorkPlaneScalar {
     pub label: String => required("label");
     pub unit: String => omitted("unit", "crate::json::is_zero");
     pub value: f64 => finite("value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nWorkPointInfo is one row of [MethodWorkPointsList]: a datum point's identity, current position\n([x, y, z] in model units), whether it is the origin centre point, its visibility, health, and\nconstructor kind. #1842.\n```"]
-pub struct WorkPointInfo {
-    pub index: i64 => required("index");
-    pub name: String => required("name");
-    pub ref_: String => required("ref");
-    pub position: Option<Vec<f64>> => finite("position");
-    pub is_origin: bool => required("isOrigin");
-    pub visible: bool => required("visible");
-#[doc = "```text\nhidden, consumer-tied datum (#1849)\n```"]
-    pub construction: bool => omitted("construction", "crate::json::is_zero");
-    pub healthy: bool => required("healthy");
-#[doc = "```text\nwhy Healthy is false (empty when healthy)\n```"]
-    pub reason: String => omitted("reason", "crate::json::is_zero");
-#[doc = "```text\nthe point's constructor kind\n```"]
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nWorkSurfaceDetailResult is the response of [MethodWorkSurfacesGet],\n[MethodWorkSurfacesSetVisible], and [MethodWorkSurfacesRename]: the surface's refreshed\nstate after the call.\n```"]
-pub struct WorkSurfaceDetailResult {
-    pub surface: crate::wire::WorkSurfaceInfo => required("surface");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nWorkSurfaceInfo is one row of [MethodWorkSurfacesList] and the payload of\n[MethodWorkSurfacesGet]: a construction surface's identity, display state, the count of\nsurface bodies it wraps, the feature that produced it, and a stable reference for\nconsuming it as a feature input.\n```"]
-pub struct WorkSurfaceInfo {
-    pub index: i64 => required("index");
-    pub name: String => required("name");
-    pub ref_: String => required("ref");
-    pub visible: bool => required("visible");
-    pub translucent: bool => required("translucent");
-#[doc = "```text\nnumber of surface bodies wrapped\n```"]
-    pub bodies: i64 => required("bodies");
-#[doc = "```text\nname of the feature that produced it\n```"]
-    pub source: String => omitted("source", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nWorkSurfaceRefArgs is the request of [MethodWorkSurfacesGet]: one work surface by its\nIndex in the collection (from [MethodWorkSurfacesList]).\n```"]
-pub struct WorkSurfaceRefArgs {
-    pub index: i64 => required("index");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nWorkspaceLayoutSpec declares an add-in's requested dock arrangement across the host's\n1+1+1 surface budget (Left Browser Pane + Right Inspector group + Bottom Monitor/Plot\ngroup, plus optional ViewportSplit and multi-view tiling). The host clamps requested\ndimensions so side docks never exceed 45% of window width and the bottom dock never\nexceeds 35% of workspace height.\n```"]
-pub struct WorkspaceLayoutSpec {
-    pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
-    pub left_browser_pane_id: String => omitted("leftBrowserPaneId", "crate::json::is_zero");
-    pub left_width_px: i64 => omitted("leftWidthPx", "crate::json::is_zero");
-    pub right_window_i_ds: Option<Vec<String>> => omitted("rightWindowIds", "crate::json::slice_is_empty");
-    pub right_active_id: String => omitted("rightActiveId", "crate::json::is_zero");
-    pub right_width_px: i64 => omitted("rightWidthPx", "crate::json::is_zero");
-    pub bottom_window_i_ds: Option<Vec<String>> => omitted("bottomWindowIds", "crate::json::slice_is_empty");
-    pub bottom_active_id: String => omitted("bottomActiveId", "crate::json::is_zero");
-    pub bottom_height_px: i64 => omitted("bottomHeightPx", "crate::json::is_zero");
-    pub viewport_split_window_id: String => omitted("viewportSplitWindowId", "crate::json::is_zero");
-    pub viewport_split_ratio: f64 => omitted_finite("viewportSplitRatio", "crate::json::is_zero");
-    pub view_layout: crate::types::ViewLayout => omitted("viewLayout", "crate::json::is_zero");
 }
 }

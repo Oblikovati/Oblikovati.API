@@ -4,6 +4,61 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nCreateWorkPointArgs is the request of [MethodWorkPointsCreate]: which constructor (Kind, a\n[oblikovati.org/api/types.WorkPointKind] value) and its inputs. An empty Kind means the\nposition constructor, so the original position-only request (just At) is unchanged.\n\n  - position (default): At is the point [x, y, z] in model units.\n  - plane-axis-intersection: Refs = [plane, axis] — the point where the axis pierces the\n    plane. At is ignored.\n  - curve-and-entity: Refs = [curve, entity]; Proximity [x,y,z] cm picks the nearest\n    intersection when the curve crosses the entity more than once.\n  - centroid: Refs = [edge, edge, …] — the length-weighted centroid of the edges.\n  - cloud-point: Refs = [cloudID]; At is the frozen [x,y,z] captured from that cloud.\n```"]
+pub struct CreateWorkPointArgs {
+#[doc = "```text\nposition kind: [x, y, z] in model units\n```"]
+    pub at: Option<Vec<f64>> => omitted_finite("at", "crate::json::slice_is_empty");
+#[doc = "```text\na types.WorkPointKind value (empty = position)\n```"]
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+#[doc = "```text\nreference-model kinds: plane-axis-intersection = [plane, axis]\n```"]
+    pub refs: Option<Vec<String>> => omitted("refs", "crate::json::slice_is_empty");
+#[doc = "```text\nProximity is the solution-selection point [x, y, z] (cm) for the curve-and-entity kind: when\nthe curve pierces the entity at more than one point, the intersection nearest Proximity is\nchosen (the reference CAD API's AddByCurveAndEntity ProximityPoint). Omitting it takes the first solution. #1842.\n```"]
+    pub proximity: Option<Vec<f64>> => omitted_finite("proximity", "crate::json::slice_is_empty");
+#[doc = "```text\nConstruction, when true, creates the point as a construction (hidden, consumer-tied) work\nfeature — the reference CAD API's WorkPoints.Add* Construction parameter; excluded from the browser and\nauto-deleted with its last consumer. #1849.\n```"]
+    pub construction: bool => omitted("construction", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreateWorkPointResult is the response of [MethodWorkPointsCreate]: the new point's index in\nthe work-points collection, its stable reference (usable as a point input to a work plane —\ne.g. a three-point plane — or to [MethodWorkPlanesRedefine]'s Repick), and its name. Healthy\nis false (with Reason) for a well-formed but unsatisfiable definition — e.g. a\nplane-axis-intersection whose axis is parallel to the plane; a position point is always\nhealthy.\n```"]
+pub struct CreateWorkPointResult {
+    pub index: i64 => required("index");
+    pub ref_: String => required("ref");
+    pub name: String => required("name");
+    pub healthy: bool => required("healthy");
+#[doc = "```text\nempty when healthy\n```"]
+    pub reason: String => omitted("reason", "crate::json::is_zero");
+}
+}
+
+pub const CURVATURE_NORM_MAX: &str = "max";
+
+pub const CURVATURE_NORM_RELATIVE: &str = "relative";
+
+pub const CURVATURE_NORM_SUM: &str = "sum";
+
+generated_dto! {
+#[doc = "```text\nCustomPropertyFormatInfo is the JSON shape of how a parameter value is\nformatted when exposed as a custom document property. PropertyType and\nPrecision carry the wire spellings of types.CustomPropertyType and\ntypes.CustomPropertyPrecision; Units empty means the document display unit.\n```"]
+pub struct CustomPropertyFormatInfo {
+    pub property_type: String => required("propertyType");
+    pub units: String => omitted("units", "crate::json::is_zero");
+    pub precision: String => required("precision");
+    pub show_leading_zeros: bool => omitted("showLeadingZeros", "crate::json::is_zero");
+    pub show_trailing_zeros: bool => omitted("showTrailingZeros", "crate::json::is_zero");
+    pub show_units_string: bool => omitted("showUnitsString", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDSDOFInfo is one degree of freedom of a DS joint: whether it is translational or\nrotational, how its motion is imposed (free/driven/locked), and its current value\n(cm or radians).\n```"]
+pub struct DSDOFInfo {
+    pub rotational: bool => required("rotational");
+    pub imposed_motion: String => required("imposedMotion");
+    pub value: f64 => omitted_finite("value", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDSJointInfo is one row of the DS-joint set: its id, kind, name, and per-DOF imposed-motion\nbreakdown — the kinematic (degrees-of-freedom) view of a joint that motion/simulation\nconsumers read.\n```"]
 pub struct DSJointInfo {
     pub id: u64 => required("id");
@@ -403,57 +458,5 @@ pub struct DiagnosticShadingArgs {
     pub draft_angle_deg: f64 => omitted_finite("draftAngleDeg", "crate::json::is_zero");
     pub min_value: Option<std::boxed::Box<f64>> => omitted_finite("minValue", "Option::is_none");
     pub max_value: Option<std::boxed::Box<f64>> => omitted_finite("maxValue", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDiagnosticShadingResult is the response of [MethodInspectSetDiagnosticShading].\n```"]
-pub struct DiagnosticShadingResult {
-    pub mode: String => required("mode");
-    pub active: bool => required("active");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDimension3DInfo is one enumerated dimensional constraint from\n[MethodSketch3DDimensions]: its index, kind\n([oblikovati.org/api/types.Dimension3DConstraintKind]), backing parameter name\n+ expression, current model value (cm/rad), and whether it is driven (reports) rather\nthan driving (constrains).\n```"]
-pub struct Dimension3DInfo {
-    pub index: i64 => required("index");
-    pub kind: String => required("kind");
-    pub name: String => required("name");
-    pub expression: String => required("expression");
-    pub value: f64 => finite("value");
-    pub driven: bool => required("driven");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDimensionInfo is one enumerated dimensional constraint from [MethodSketchDimensions]:\nits index, kind ([oblikovati.org/api/types.DimensionConstraintKind]), backing\nparameter name + expression, current model value (cm/rad), and whether it is driven\n(reports) rather than driving (constrains).\n```"]
-pub struct DimensionInfo {
-    pub index: i64 => required("index");
-    pub kind: String => required("kind");
-    pub name: String => required("name");
-    pub expression: String => required("expression");
-    pub value: f64 => finite("value");
-    pub driven: bool => required("driven");
-#[doc = "```text\nOrientation is what a \"distance\" dimension measures — \"horizontal\" or \"vertical\" for an\naxis-aligned linear dim, absent for the default aligned (Euclidean) distance and every\nother kind. #1869.\n```"]
-    pub orientation: String => omitted("orientation", "crate::json::is_zero");
-#[doc = "```text\nTextPoint is the [x,y] sketch-plane placement (cm) of the dimension's annotation text,\nabsent when the dimension has no stored text placement. #1875.\n```"]
-    pub text_point: Option<Vec<f64>> => omitted_finite("textPoint", "crate::json::slice_is_empty");
-#[doc = "```text\nLinearDiameter reports whether an offset/tangent-distance dimension reads as a diameter\n(value = 2× the linear distance); absent for every other kind. #1875.\n```"]
-    pub linear_diameter: bool => omitted("linearDiameter", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDimensionResult is the response of [MethodDrawingDimensionsAddLinear]: the created dimension.\n```"]
-pub struct DimensionResult {
-    pub dimension: crate::wire::DrawingDimensionInfo => required("dimension");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDimensionSetResult is the response of the dimension-set methods: the created dimensions.\n```"]
-pub struct DimensionSetResult {
-    pub dimensions: Option<Vec<crate::wire::DrawingDimensionInfo>> => required("dimensions");
 }
 }

@@ -4,6 +4,62 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nConstraintGlyphVisibilityArgs identifies one geometric constraint by its\nstable relation ID and changes only its glyph visibility. The host\nrejects stale or invalid IDs without modifying the sketch. Example:\nConstraintGlyphVisibilityArgs{SketchIndex: 0, ConstraintID: 1, Visible: false}.\n```"]
+pub struct ConstraintGlyphVisibilityArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub constraint_id: u64 => required("constraintId");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConstraintGlyphsVisibilityArgs selects a sketch for a visibility query.\nExample: ConstraintGlyphsVisibilityArgs{SketchIndex: 0}.\n```"]
+pub struct ConstraintGlyphsVisibilityArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConstraintGlyphsVisibilityResult reports the global display switch and the\nstable geometric relation IDs and those hidden individually, in ascending\norder. Shown false masks every relation; HiddenIDs still reports overrides.\nThe IDs belong to the specified sketch. Example:\nConstraintGlyphsVisibilityResult{Shown: true, RelationIDs: []uint64{1}, HiddenIDs: []uint64{1}}.\n```"]
+pub struct ConstraintGlyphsVisibilityResult {
+    pub shown: bool => required("shown");
+    pub relation_i_ds: Option<Vec<u64>> => required("relationIds");
+    pub hidden_i_ds: Option<Vec<u64>> => required("hiddenIds");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConstraintInfo is one enumerated geometric constraint from [MethodSketchConstraints]:\nits index, kind ([oblikovati.org/api/types.GeometricConstraintKind]), and the\nsession ids of the entities it relates. Deletable is false for system-owned\nconstraints (the textBox anchor — M06-F11, Oblikovati/Oblikovati#626);\nsketch.deleteConstraint rejects those. ClientID and Name carry the owning add-in and\nthe record name of a \"custom\" tag constraint.\n```"]
+pub struct ConstraintInfo {
+    pub index: i64 => required("index");
+    pub kind: String => required("kind");
+    pub entities: Option<Vec<u64>> => required("entities");
+    pub deletable: bool => required("deletable");
+    pub client_id: String => omitted("clientId", "crate::json::is_zero");
+    pub name: String => omitted("name", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConstraintLimits bounds a constraint's driven value (offset/angle). Each bound is\noptional; an absent bound (its Has* flag false) does not clamp. Resting is the value\na drive returns to when released.\n```"]
+pub struct ConstraintLimits {
+    pub has_min: bool => omitted("hasMin", "crate::json::is_zero");
+    pub min: f64 => omitted_finite("min", "crate::json::is_zero");
+    pub has_max: bool => omitted("hasMax", "crate::json::is_zero");
+    pub max: f64 => omitted_finite("max", "crate::json::is_zero");
+    pub has_resting: bool => omitted("hasResting", "crate::json::is_zero");
+    pub resting: f64 => omitted_finite("resting", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConstraintResult is the reply of the single-constraint add operations: the new\nconstraint's info (after the assembly re-solves).\n```"]
+pub struct ConstraintResult {
+    pub constraint: crate::wire::AssemblyConstraintInfo => required("constraint");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nConstraintStatusResult is the response of [MethodSketchConstraintStatus]: the sketch's\nconstraint state without moving geometry (a non-mutating DOF analysis). Status is a\n[oblikovati.org/api/types.ConstraintStatus]; DOF is the remaining free degrees\nof freedom; Variables/Equations are the system size; Redundant counts the dependent\nconstraints (> 0 ⇒ over-constrained).\n```"]
 pub struct ConstraintStatusResult {
     pub status: String => required("status");
@@ -402,60 +458,5 @@ pub struct CreateWorkPlaneResult {
     pub ref_: String => required("ref");
     pub name: String => required("name");
     pub healthy: bool => required("healthy");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateWorkPointArgs is the request of [MethodWorkPointsCreate]: which constructor (Kind, a\n[oblikovati.org/api/types.WorkPointKind] value) and its inputs. An empty Kind means the\nposition constructor, so the original position-only request (just At) is unchanged.\n\n  - position (default): At is the point [x, y, z] in model units.\n  - plane-axis-intersection: Refs = [plane, axis] — the point where the axis pierces the\n    plane. At is ignored.\n  - curve-and-entity: Refs = [curve, entity]; Proximity [x,y,z] cm picks the nearest\n    intersection when the curve crosses the entity more than once.\n  - centroid: Refs = [edge, edge, …] — the length-weighted centroid of the edges.\n  - cloud-point: Refs = [cloudID]; At is the frozen [x,y,z] captured from that cloud.\n```"]
-pub struct CreateWorkPointArgs {
-#[doc = "```text\nposition kind: [x, y, z] in model units\n```"]
-    pub at: Option<Vec<f64>> => omitted_finite("at", "crate::json::slice_is_empty");
-#[doc = "```text\na types.WorkPointKind value (empty = position)\n```"]
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-#[doc = "```text\nreference-model kinds: plane-axis-intersection = [plane, axis]\n```"]
-    pub refs: Option<Vec<String>> => omitted("refs", "crate::json::slice_is_empty");
-#[doc = "```text\nProximity is the solution-selection point [x, y, z] (cm) for the curve-and-entity kind: when\nthe curve pierces the entity at more than one point, the intersection nearest Proximity is\nchosen (the reference CAD API's AddByCurveAndEntity ProximityPoint). Omitting it takes the first solution. #1842.\n```"]
-    pub proximity: Option<Vec<f64>> => omitted_finite("proximity", "crate::json::slice_is_empty");
-#[doc = "```text\nConstruction, when true, creates the point as a construction (hidden, consumer-tied) work\nfeature — the reference CAD API's WorkPoints.Add* Construction parameter; excluded from the browser and\nauto-deleted with its last consumer. #1849.\n```"]
-    pub construction: bool => omitted("construction", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateWorkPointResult is the response of [MethodWorkPointsCreate]: the new point's index in\nthe work-points collection, its stable reference (usable as a point input to a work plane —\ne.g. a three-point plane — or to [MethodWorkPlanesRedefine]'s Repick), and its name. Healthy\nis false (with Reason) for a well-formed but unsatisfiable definition — e.g. a\nplane-axis-intersection whose axis is parallel to the plane; a position point is always\nhealthy.\n```"]
-pub struct CreateWorkPointResult {
-    pub index: i64 => required("index");
-    pub ref_: String => required("ref");
-    pub name: String => required("name");
-    pub healthy: bool => required("healthy");
-#[doc = "```text\nempty when healthy\n```"]
-    pub reason: String => omitted("reason", "crate::json::is_zero");
-}
-}
-
-pub const CURVATURE_NORM_MAX: &str = "max";
-
-pub const CURVATURE_NORM_RELATIVE: &str = "relative";
-
-pub const CURVATURE_NORM_SUM: &str = "sum";
-
-generated_dto! {
-#[doc = "```text\nCustomPropertyFormatInfo is the JSON shape of how a parameter value is\nformatted when exposed as a custom document property. PropertyType and\nPrecision carry the wire spellings of types.CustomPropertyType and\ntypes.CustomPropertyPrecision; Units empty means the document display unit.\n```"]
-pub struct CustomPropertyFormatInfo {
-    pub property_type: String => required("propertyType");
-    pub units: String => omitted("units", "crate::json::is_zero");
-    pub precision: String => required("precision");
-    pub show_leading_zeros: bool => omitted("showLeadingZeros", "crate::json::is_zero");
-    pub show_trailing_zeros: bool => omitted("showTrailingZeros", "crate::json::is_zero");
-    pub show_units_string: bool => omitted("showUnitsString", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDSDOFInfo is one degree of freedom of a DS joint: whether it is translational or\nrotational, how its motion is imposed (free/driven/locked), and its current value\n(cm or radians).\n```"]
-pub struct DSDOFInfo {
-    pub rotational: bool => required("rotational");
-    pub imposed_motion: String => required("imposedMotion");
-    pub value: f64 => omitted_finite("value", "crate::json::is_zero");
 }
 }

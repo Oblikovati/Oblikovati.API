@@ -227,6 +227,26 @@ impl<T: super::Caller> super::Client<T> {
     }
 }
 impl<T: super::Caller> Interaction<'_, T> {
+    /// Call `MethodInteractionBeginPick` with the canonical request and response types.
+    /// Example: `client.interaction().begin_pick(&args)`.
+    pub fn begin_pick(
+        &self,
+        args: &crate::wire::BeginPickArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_INTERACTION_BEGIN_PICK, Some(args))
+    }
+
+    /// Call `MethodInteractionCancelPick` with the canonical request and response types.
+    /// Example: `client.interaction().cancel_pick(&args)`.
+    pub fn cancel_pick(
+        &self,
+        args: &crate::wire::CancelPickArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_INTERACTION_CANCEL_PICK, Some(args))
+    }
+
     /// Call `MethodInteractionSetNotice` with the canonical request and response types.
     /// Example: `client.interaction().set_notice(&args)`.
     pub fn set_notice(

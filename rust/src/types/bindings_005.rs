@@ -3,6 +3,9 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const INCLUDE_BY_CENTROID: crate::types::PatternBoundaryInclusion =
+    crate::types::PatternBoundaryInclusion(128770);
+
 pub const INCLUDE_ENCLOSED_GEOMETRY: crate::types::PatternBoundaryInclusion =
     crate::types::PatternBoundaryInclusion(128769);
 

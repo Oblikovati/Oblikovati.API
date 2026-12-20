@@ -49,15 +49,30 @@ type ModelHealthResult struct {
 	Unhealthy []FeatureHealth `json:"unhealthy,omitempty"`
 }
 
+// MassOverride specifies an explicit mass, centroid, and inertia tensor for a
+// virtual or lumped occurrence during assembly mass-properties rollup.
+type MassOverride struct {
+	OccurrenceKey string     `json:"occurrenceKey"`
+	MassG         float64    `json:"massG"`
+	CentroidMm    [3]float64 `json:"centroidMm,omitempty"`
+	InertiaGmm2   [6]float64 `json:"inertiaGmm2,omitempty"` // [Ixx, Iyy, Izz, Ixy, Iyz, Izx]
+}
+
 // MassPropertiesArgs is the request of [MethodAnalysisMassProperties]: compute the active part's
-// mass properties. DensityGCm3 is the material density in g/cm³ used for the mass (0 ⇒ 1.0, so the
-// mass equals the volume in cm³).
+// or assembly's mass properties. DensityGCm3 is the material density in g/cm³ used for the mass
+// (0 ⇒ 1.0, so the mass equals the volume in cm³).
 type MassPropertiesArgs struct {
 	// DensityGCm3 overrides the material density (g/cm³). 0 ⇒ the part's assigned material density,
 	// falling back to 1.0 when no material is assigned.
 	DensityGCm3 float64 `json:"densityGCm3,omitempty"`
 	// Accuracy is the tessellation fidelity ("low"/"medium"/"high"; empty ⇒ medium).
 	Accuracy string `json:"accuracy,omitempty"`
+	// IncludeAssembly rolls up all non-excluded assembly occurrences when the active document is an assembly.
+	IncludeAssembly bool `json:"includeAssembly,omitempty"`
+	// ShellThicknessCm assigns a uniform wall thickness (cm) for open surface bodies.
+	ShellThicknessCm float64 `json:"shellThicknessCm,omitempty"`
+	// Overrides supplies virtual or lumped point-mass overrides keyed by OccurrenceKey.
+	Overrides []MassOverride `json:"overrides,omitempty"`
 }
 
 // MassPropertiesResult is the response of [MethodAnalysisMassProperties]: the part's combined

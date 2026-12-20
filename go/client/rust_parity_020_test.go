@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchSetProperty(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetProperty})
+	checkGoGroup(t, c, "Sketch", "SetProperty")
+}
+
+func TestRustParitySketchSetSplineHandle(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetSplineHandle})
+	checkGoGroup(t, c, "Sketch", "SetSplineHandle")
+}
+
 func TestRustParitySketchSetTextFont(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchSetTextFont})
 	checkGoGroup(t, c, "Sketch", "SetTextFont")
@@ -147,14 +157,4 @@ func TestRustParityTransactionsState(t *testing.T) {
 func TestRustParityTransactionsUndo(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodTransactionUndo})
 	checkGoGroup(t, c, "Transactions", "Undo")
-}
-
-func TestRustParityTransientBRepCopy(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepCopy})
-	checkGoGroup(t, c, "TransientBRep", "Copy")
-}
-
-func TestRustParityTransientBRepCreateFromDefinition(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepCreateFromDefinition})
-	checkGoGroup(t, c, "TransientBRep", "CreateFromDefinition")
 }

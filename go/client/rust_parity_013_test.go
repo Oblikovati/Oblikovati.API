@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityLODRepsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLODRepsList})
+	checkGoGroup(t, c, "LODReps", "List")
+}
+
+func TestRustParityLODRepsSetSuppressed(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLODRepsSetSuppressed})
+	checkGoGroup(t, c, "LODReps", "SetSuppressed")
+}
+
 func TestRustParityLightingAddLight(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodLightingAddLight})
 	checkGoGroup(t, c, "Lighting", "AddLight")
@@ -147,14 +157,4 @@ func TestRustParityMiniToolbarsUpdate(t *testing.T) {
 func TestRustParityModelAddHighlightItems(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelHighlightSetAddItems})
 	checkGoGroup(t, c, "Model", "AddHighlightItems")
-}
-
-func TestRustParityModelClearSelection(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelClearSelection})
-	checkGoGroup(t, c, "Model", "ClearSelection")
-}
-
-func TestRustParityModelCreateHighlightSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelHighlightSetCreate})
-	checkGoGroup(t, c, "Model", "CreateHighlightSet")
 }

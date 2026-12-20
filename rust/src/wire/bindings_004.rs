@@ -47,6 +47,7 @@ pub struct BodyPhysicalPropertiesArgs {
     pub body_index: i64 => required("bodyIndex");
     pub density_g_cm3: f64 => omitted_finite("densityGCm3", "crate::json::is_zero");
     pub accuracy: String => omitted("accuracy", "crate::json::is_zero");
+    pub shell_thickness_cm: f64 => omitted_finite("shellThicknessCm", "crate::json::is_zero");
 }
 }
 
@@ -284,6 +285,35 @@ pub struct BrepSilhouetteArgs {
 }
 
 generated_dto! {
+#[doc = "```text\nBrepSplitFacesArgs is the request of [MethodBrepSplitFaces]: split faces of\nTarget using 2D UV parameter curves and/or 3D tool bodies.\n```"]
+pub struct BrepSplitFacesArgs {
+    pub target: crate::wire::BrepBodyRef => required("target");
+    pub face_keys: Option<Vec<String>> => omitted("faceKeys", "crate::json::slice_is_empty");
+    pub uv_curves: Option<Vec<crate::wire::BrepUVCurve2D>> => omitted("uvCurves", "crate::json::slice_is_empty");
+    pub tool_bodies: Option<Vec<crate::wire::BrepBodyRef>> => omitted("toolBodies", "crate::json::slice_is_empty");
+    pub preserve_associative_i_ds: bool => omitted("preserveAssociativeIds", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrepSplitFacesResult is the response of [MethodBrepSplitFaces]: the resulting\ntransient body handle, stats, and reference keys of newly split faces.\n```"]
+pub struct BrepSplitFacesResult {
+    pub handle: i64 => required("handle");
+    pub stats: crate::wire::BrepBodyStats => required("stats");
+    pub split_face_keys: Option<Vec<String>> => omitted("splitFaceKeys", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrepStitchArgs is the request of [MethodBrepStitch]: sew multiple transient or\ndocument surface bodies into a single watertight solid or stitched sheet quilt.\n```"]
+pub struct BrepStitchArgs {
+    pub sources: Option<Vec<crate::wire::BrepBodyRef>> => required("sources");
+    pub tolerance: f64 => omitted_finite("tolerance", "crate::json::is_zero");
+    pub maintain_as_surface: bool => omitted("maintainAsSurface", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nBrepToDefinitionArgs is the request of [MethodBrepToDefinition]: export the\nbody addressed by BodyKey (preferred when non-empty) or BodyIndex into a\nround-trippable [types.BrepBodyDefinition] (coordinates in cm). When AsNurbs\nis true, analytic faces and edges are promoted to exact rational NURBS.\n```"]
 pub struct BrepToDefinitionArgs {
     pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
@@ -304,6 +334,14 @@ generated_dto! {
 pub struct BrepTransformArgs {
     pub handle: i64 => required("handle");
     pub matrix: Option<Vec<f64>> => finite("matrix");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrepUVCurve2D is a 2D parametric (u, v) curve polyline used to split a B-Rep\nface while assigning an immutable AssociativeID to the resulting sub-face.\n```"]
+pub struct BrepUVCurve2D {
+    pub points: Option<Vec<[f64; 2]>> => finite("points");
+    pub associative_id: String => omitted("associativeId", "crate::json::is_zero");
 }
 }
 
@@ -414,48 +452,5 @@ generated_dto! {
 pub struct CameraChangedEvent {
     pub document: u64 => required("document");
     pub camera: crate::wire::CameraView => required("camera");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCameraView is the JSON shape of the viewport's camera as a look-at frame: the eye\nposition, the target it looks at, the up vector, and the vertical field of view in\nradians. It is the response of [MethodViewGetCamera] and [MethodViewSetCamera].\n\nThe look-at form is the host-native representation (lossless round-trip with the\nrenderer's camera). A collaboration add-in that wants a position+orientation form\n(e.g. for slerp during presenter-follow, see the oblikovati-meeting ADR-0003)\nderives the rotation from eye→target and up on its own side.\n\nEye and Target are positions, Up a direction — the M01-F05 geometry value\ntypes, whose [x, y, z] JSON form is identical to the [3]float64 encoding this\ntype used before they existed.\n```"]
-pub struct CameraView {
-    pub eye: crate::types::Point => raw(rename = "eye");
-    pub target: crate::types::Point => raw(rename = "target");
-    pub up: crate::types::Vector => raw(rename = "up");
-    pub fov: f64 => finite("fov");
-#[doc = "```text\nProjection is how the view projects: orthographic (parallel), perspective, or perspective\nwith orthographic view-cube faces. It is a property of the VIEW, not of the look-at frame,\nand was previously reachable only as the global new-window default — so a client could not\ntell whether what it captured was foreshortened.\n```"]
-    pub projection: crate::types::ProjectionTypeEnum => omitted("projection", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCanvasCalloutHotspot links an editable panel control (ParameterID) to an SVG element ID\ninside a [types.Canvas2DSchematicSVG] diagram so focusing the input highlights its callout.\n```"]
-pub struct CanvasCalloutHotspot {
-    pub parameter_id: String => required("parameterId");
-    pub element_id: String => required("elementId");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCaptureNamedViewArgs is the request of [MethodViewsCaptureNamed]: save the active view's\ncurrent camera under Name (replacing any existing named view of that name).\n```"]
-pub struct CaptureNamedViewArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCapturePartDesignViewCameraArgs stores a camera for an unlocked view.\nThe camera must be finite and usable. A locked or unknown view is refused.\nExample: `args := wire.CapturePartDesignViewCameraArgs{ID: 2, Camera: camera}`.\n```"]
-pub struct CapturePartDesignViewCameraArgs {
-    pub id: u64 => required("id");
-    pub camera: crate::types::PartDesignViewCamera => required("camera");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCaptureRepArgs captures the current scene state into a new representation of its family.\n```"]
-pub struct CaptureRepArgs {
-    pub name: String => required("name");
 }
 }

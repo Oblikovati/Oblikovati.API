@@ -3,6 +3,64 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_CLIENT_APPS_REGISTER: &str = "clientApps.register";
+
+pub const METHOD_CLIENT_APPS_UNREGISTER: &str = "clientApps.unregister";
+
+pub const METHOD_CLIENT_GRAPHICS_DELETE: &str = "clientGraphics.delete";
+
+pub const METHOD_CLIENT_GRAPHICS_DELETE_LEGEND: &str = "clientGraphics.deleteLegend";
+
+pub const METHOD_CLIENT_GRAPHICS_LIST: &str = "clientGraphics.list";
+
+pub const METHOD_CLIENT_GRAPHICS_LIST_LEGENDS: &str = "clientGraphics.listLegends";
+
+pub const METHOD_CLIENT_GRAPHICS_LIST_MAPPERS: &str = "clientGraphics.listColorMappers";
+
+pub const METHOD_CLIENT_GRAPHICS_REGISTER_MAPPER: &str = "clientGraphics.registerColorMapper";
+
+pub const METHOD_CLIENT_GRAPHICS_SET: &str = "clientGraphics.set";
+
+pub const METHOD_CLIENT_GRAPHICS_SET_LEGEND: &str = "clientGraphics.setLegend";
+
+pub const METHOD_CLIENT_GRAPHICS_SET_VISIBLE: &str = "clientGraphics.setVisible";
+
+pub const METHOD_CLIENT_GRAPHICS_UPDATE_SCALARS: &str = "clientGraphics.updateScalars";
+
+pub const METHOD_COLLECTIONS_ASSIGN_BODIES: &str = "collections.assignBodies";
+
+pub const METHOD_COLLECTIONS_CREATE: &str = "collections.create";
+
+pub const METHOD_COLLECTIONS_DELETE: &str = "collections.delete";
+
+pub const METHOD_COLLECTIONS_LIST: &str = "collections.list";
+
+pub const METHOD_COLLECTIONS_RENAME: &str = "collections.rename";
+
+pub const METHOD_COLLECTIONS_SET_PROPERTIES: &str = "collections.setProperties";
+
+pub const METHOD_COLOR_SCHEMES_GET_ACTIVE: &str = "colorSchemes.getActive";
+
+pub const METHOD_COLOR_SCHEMES_LIST: &str = "colorSchemes.list";
+
+pub const METHOD_COLOR_SCHEMES_SET_ACTIVE: &str = "colorSchemes.setActive";
+
+pub const METHOD_COMMAND_LINE_SUBMIT: &str = "commandLine.submit";
+
+pub const METHOD_COMMANDS_CREATE: &str = "commands.create";
+
+pub const METHOD_COMMANDS_EXECUTE: &str = "commands.execute";
+
+pub const METHOD_COMMANDS_LIST: &str = "commands.list";
+
+pub const METHOD_COMMANDS_SET_STATE: &str = "commands.setState";
+
+pub const METHOD_CONTACT_SETS_ADD_MEMBER: &str = "contactSets.addMember";
+
+pub const METHOD_CONTACT_SETS_CREATE: &str = "contactSets.create";
+
+pub const METHOD_CONTACT_SETS_DELETE: &str = "contactSets.delete";
+
 pub const METHOD_CONTACT_SETS_LIST: &str = "contactSets.list";
 
 pub const METHOD_CONTACT_SETS_REMOVE_MEMBER: &str = "contactSets.removeMember";
@@ -399,66 +457,8 @@ pub const METHOD_INSPECT_DEVIATION_MAP: &str = "inspect.deviationMap";
 
 pub const METHOD_INSPECT_SET_DIAGNOSTIC_SHADING: &str = "inspect.setDiagnosticShading";
 
+pub const METHOD_INTERACTION_BEGIN_PICK: &str = "interaction.beginPick";
+
+pub const METHOD_INTERACTION_CANCEL_PICK: &str = "interaction.cancelPick";
+
 pub const METHOD_INTERACTION_GRAPHICS_CLEAR: &str = "interactionGraphics.clear";
-
-pub const METHOD_INTERACTION_GRAPHICS_UPDATE: &str = "interactionGraphics.update";
-
-pub const METHOD_INTERACTION_SET_NOTICE: &str = "interaction.setNotice";
-
-pub const METHOD_INTERACTION_STATE: &str = "interaction.state";
-
-pub const METHOD_INTERFERENCE_ANALYZE: &str = "interference.analyze";
-
-pub const METHOD_KEYMAP_EXPORT: &str = "keymap.export";
-
-pub const METHOD_KEYMAP_IMPORT: &str = "keymap.import";
-
-pub const METHOD_KEYMAP_LIST: &str = "keymap.list";
-
-pub const METHOD_KEYMAP_RESET: &str = "keymap.reset";
-
-pub const METHOD_KEYMAP_RESET_ALL: &str = "keymap.resetAll";
-
-pub const METHOD_KEYMAP_SET_ALIAS: &str = "keymap.setAlias";
-
-pub const METHOD_KEYMAP_SET_CHORD: &str = "keymap.setChord";
-
-pub const METHOD_LOD_REPS_ACTIVATE: &str = "lodReps.activate";
-
-pub const METHOD_LOD_REPS_CAPTURE: &str = "lodReps.capture";
-
-pub const METHOD_LOD_REPS_DELETE: &str = "lodReps.delete";
-
-pub const METHOD_LOD_REPS_LIST: &str = "lodReps.list";
-
-pub const METHOD_LOD_REPS_SET_SUPPRESSED: &str = "lodReps.setSuppressed";
-
-pub const METHOD_LANGUAGE_INFO: &str = "language.info";
-
-pub const METHOD_LIGHTING_ADD_LIGHT: &str = "lighting.addLight";
-
-pub const METHOD_LIGHTING_GET_STYLE: &str = "lighting.getStyle";
-
-pub const METHOD_LIGHTING_LIST_LIGHTS: &str = "lighting.listLights";
-
-pub const METHOD_LIGHTING_LIST_STYLES: &str = "lighting.listStyles";
-
-pub const METHOD_LIGHTING_SET_LIGHT: &str = "lighting.setLight";
-
-pub const METHOD_LIGHTING_SET_STYLE: &str = "lighting.setStyle";
-
-pub const METHOD_LOGS_TAIL: &str = "logs.tail";
-
-pub const METHOD_MANIPULATORS_REMOVE: &str = "manipulators.remove";
-
-pub const METHOD_MANIPULATORS_SET: &str = "manipulators.set";
-
-pub const METHOD_MATERIALS_CREATE: &str = "materials.create";
-
-pub const METHOD_MATERIALS_GET: &str = "materials.get";
-
-pub const METHOD_MATERIALS_LIST: &str = "materials.list";
-
-pub const METHOD_MATERIALS_UPDATE: &str = "materials.update";
-
-pub const METHOD_MINI_TOOLBAR_LIST: &str = "miniToolbar.list";

@@ -37,6 +37,8 @@ const (
 	FormatLAS ExchangeFormat = "las"
 	// FormatSTEP reserves the ISO 10303 B-rep format (translator ships separately, M17-F02).
 	FormatSTEP ExchangeFormat = "step"
+	// FormatIGES is the Initial Graphics Exchange Specification (IGES 5.3) NURBS B-rep format.
+	FormatIGES ExchangeFormat = "iges"
 	// FormatDWG is the AutoCAD DWG drawing format. Unlike the mesh/B-rep formats it
 	// carries 2D/3D curve geometry, so it imports into a sketch (2D Sketch on a chosen
 	// plane, or Sketch3D) rather than into surface bodies.

@@ -114,6 +114,11 @@ fn wire_begin_message_section_result() {
 }
 
 #[test]
+fn wire_begin_pick_args() {
+    super::check::<oblikovati_api::wire::BeginPickArgs>("wire.BeginPickArgs");
+}
+
+#[test]
 fn wire_begin_progress_args() {
     super::check::<oblikovati_api::wire::BeginProgressArgs>("wire.BeginProgressArgs");
 }
@@ -302,9 +307,4 @@ fn wire_brep_create_from_definition_result() {
     super::check::<oblikovati_api::wire::BrepCreateFromDefinitionResult>(
         "wire.BrepCreateFromDefinitionResult",
     );
-}
-
-#[test]
-fn wire_brep_delete_faces_args() {
-    super::check::<oblikovati_api::wire::BrepDeleteFacesArgs>("wire.BrepDeleteFacesArgs");
 }

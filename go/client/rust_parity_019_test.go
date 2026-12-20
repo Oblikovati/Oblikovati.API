@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchEntityFormat(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchGetEntityFormat})
+	checkGoGroup(t, c, "Sketch", "EntityFormat")
+}
+
+func TestRustParitySketchExitEdit(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchExitEdit})
+	checkGoGroup(t, c, "Sketch", "ExitEdit")
+}
+
 func TestRustParitySketchExplodeBlockInstance(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchExplodeBlockInstance})
 	checkGoGroup(t, c, "Sketch", "ExplodeBlockInstance")
@@ -147,14 +157,4 @@ func TestRustParitySketchSetInferenceOptions(t *testing.T) {
 func TestRustParitySketchSetInferenceScope(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchSetInferenceScope})
 	checkGoGroup(t, c, "Sketch", "SetInferenceScope")
-}
-
-func TestRustParitySketchSetProperty(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchSetProperty})
-	checkGoGroup(t, c, "Sketch", "SetProperty")
-}
-
-func TestRustParitySketchSetSplineHandle(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchSetSplineHandle})
-	checkGoGroup(t, c, "Sketch", "SetSplineHandle")
 }
