@@ -8,6 +8,12 @@ not part of the semver string). See [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+## [0.171.0] - 2026-12-20
+
+### Added
+
+- feat(api): add B-Rep stitch/splitFaces, async picking, clipping planes, mass rollup, IGES export, and base-feature lineage metadata
+
 ### Added
 
 - feat(api): add B-Rep stitch/splitFaces, async viewport picking, live clipping planes, assembly/thin-shell mass rollup, IGES/scoped export, and procedural NonParametricBaseFeature lineage metadata
@@ -1542,7 +1548,8 @@ release (semver §4); there is no backward-compatibility guarantee yet.
 - `api.Version` — the module's semantic-version constant, the single source of
   truth a release is tagged from.
 
-[Unreleased]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.170.0...HEAD
+[Unreleased]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.171.0...HEAD
+[0.171.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.170.0...v0.171.0
 [0.170.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.169.0...v0.170.0
 [0.169.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.168.0...v0.169.0
 [0.168.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.167.0...v0.168.0
