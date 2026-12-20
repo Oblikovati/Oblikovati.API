@@ -9,9 +9,16 @@ import (
 )
 
 var fixtureGroup8 = []fixtureType{
+	{"wire.CenterMarksResult", reflect.TypeFor[wire.CenterMarksResult]()},
+	{"wire.CenterlineInfo", reflect.TypeFor[wire.CenterlineInfo]()},
+	{"wire.CenterlinesResult", reflect.TypeFor[wire.CenterlinesResult]()},
+	{"wire.CircularPatternFeatureArgs", reflect.TypeFor[wire.CircularPatternFeatureArgs]()},
+	{"wire.ClickViewportArgs", reflect.TypeFor[wire.ClickViewportArgs]()},
+	{"wire.ClickViewportResult", reflect.TypeFor[wire.ClickViewportResult]()},
 	{"wire.ClientApplicationInfo", reflect.TypeFor[wire.ClientApplicationInfo]()},
 	{"wire.ClientGraphicsInfo", reflect.TypeFor[wire.ClientGraphicsInfo]()},
 	{"wire.ClientOperationEvent", reflect.TypeFor[wire.ClientOperationEvent]()},
+	{"wire.ClippingPlanesView", reflect.TypeFor[wire.ClippingPlanesView]()},
 	{"wire.CloseAllDocumentsArgs", reflect.TypeFor[wire.CloseAllDocumentsArgs]()},
 	{"wire.CloseDocumentArgs", reflect.TypeFor[wire.CloseDocumentArgs]()},
 	{"wire.CloseDocumentsResult", reflect.TypeFor[wire.CloseDocumentsResult]()},
@@ -82,11 +89,4 @@ var fixtureGroup8 = []fixtureType{
 	{"wire.CreatePatternArgs", reflect.TypeFor[wire.CreatePatternArgs]()},
 	{"wire.CreatePatternResult", reflect.TypeFor[wire.CreatePatternResult]()},
 	{"wire.CreatePrimitiveArgs", reflect.TypeFor[wire.CreatePrimitiveArgs]()},
-	{"wire.CreateSketch3DArgs", reflect.TypeFor[wire.CreateSketch3DArgs]()},
-	{"wire.CreateSketch3DResult", reflect.TypeFor[wire.CreateSketch3DResult]()},
-	{"wire.CreateSketchArgs", reflect.TypeFor[wire.CreateSketchArgs]()},
-	{"wire.CreateSketchResult", reflect.TypeFor[wire.CreateSketchResult]()},
-	{"wire.CreateWorkAxisArgs", reflect.TypeFor[wire.CreateWorkAxisArgs]()},
-	{"wire.CreateWorkAxisResult", reflect.TypeFor[wire.CreateWorkAxisResult]()},
-	{"wire.CreateWorkPlaneArgs", reflect.TypeFor[wire.CreateWorkPlaneArgs]()},
 }

@@ -74,6 +74,16 @@ func TestRustParityInspectSetDiagnosticShading(t *testing.T) {
 	checkGoGroup(t, c, "Inspect", "SetDiagnosticShading")
 }
 
+func TestRustParityInteractionBeginPick(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInteractionBeginPick})
+	checkGoGroup(t, c, "Interaction", "BeginPick")
+}
+
+func TestRustParityInteractionCancelPick(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInteractionCancelPick})
+	checkGoGroup(t, c, "Interaction", "CancelPick")
+}
+
 func TestRustParityInteractionGraphicsClear(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodInteractionGraphicsClear})
 	checkGoGroup(t, c, "InteractionGraphics", "Clear")
@@ -147,14 +157,4 @@ func TestRustParityLODRepsCapture(t *testing.T) {
 func TestRustParityLODRepsDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodLODRepsDelete})
 	checkGoGroup(t, c, "LODReps", "Delete")
-}
-
-func TestRustParityLODRepsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLODRepsList})
-	checkGoGroup(t, c, "LODReps", "List")
-}
-
-func TestRustParityLODRepsSetSuppressed(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLODRepsSetSuppressed})
-	checkGoGroup(t, c, "LODReps", "SetSuppressed")
 }

@@ -3,6 +3,68 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_INTERACTION_GRAPHICS_UPDATE: &str = "interactionGraphics.update";
+
+pub const METHOD_INTERACTION_SET_NOTICE: &str = "interaction.setNotice";
+
+pub const METHOD_INTERACTION_STATE: &str = "interaction.state";
+
+pub const METHOD_INTERFERENCE_ANALYZE: &str = "interference.analyze";
+
+pub const METHOD_KEYMAP_EXPORT: &str = "keymap.export";
+
+pub const METHOD_KEYMAP_IMPORT: &str = "keymap.import";
+
+pub const METHOD_KEYMAP_LIST: &str = "keymap.list";
+
+pub const METHOD_KEYMAP_RESET: &str = "keymap.reset";
+
+pub const METHOD_KEYMAP_RESET_ALL: &str = "keymap.resetAll";
+
+pub const METHOD_KEYMAP_SET_ALIAS: &str = "keymap.setAlias";
+
+pub const METHOD_KEYMAP_SET_CHORD: &str = "keymap.setChord";
+
+pub const METHOD_LOD_REPS_ACTIVATE: &str = "lodReps.activate";
+
+pub const METHOD_LOD_REPS_CAPTURE: &str = "lodReps.capture";
+
+pub const METHOD_LOD_REPS_DELETE: &str = "lodReps.delete";
+
+pub const METHOD_LOD_REPS_LIST: &str = "lodReps.list";
+
+pub const METHOD_LOD_REPS_SET_SUPPRESSED: &str = "lodReps.setSuppressed";
+
+pub const METHOD_LANGUAGE_INFO: &str = "language.info";
+
+pub const METHOD_LIGHTING_ADD_LIGHT: &str = "lighting.addLight";
+
+pub const METHOD_LIGHTING_GET_STYLE: &str = "lighting.getStyle";
+
+pub const METHOD_LIGHTING_LIST_LIGHTS: &str = "lighting.listLights";
+
+pub const METHOD_LIGHTING_LIST_STYLES: &str = "lighting.listStyles";
+
+pub const METHOD_LIGHTING_SET_LIGHT: &str = "lighting.setLight";
+
+pub const METHOD_LIGHTING_SET_STYLE: &str = "lighting.setStyle";
+
+pub const METHOD_LOGS_TAIL: &str = "logs.tail";
+
+pub const METHOD_MANIPULATORS_REMOVE: &str = "manipulators.remove";
+
+pub const METHOD_MANIPULATORS_SET: &str = "manipulators.set";
+
+pub const METHOD_MATERIALS_CREATE: &str = "materials.create";
+
+pub const METHOD_MATERIALS_GET: &str = "materials.get";
+
+pub const METHOD_MATERIALS_LIST: &str = "materials.list";
+
+pub const METHOD_MATERIALS_UPDATE: &str = "materials.update";
+
+pub const METHOD_MINI_TOOLBAR_LIST: &str = "miniToolbar.list";
+
 pub const METHOD_MINI_TOOLBAR_REMOVE: &str = "miniToolbar.remove";
 
 pub const METHOD_MINI_TOOLBAR_SET: &str = "miniToolbar.set";
@@ -401,65 +463,3 @@ pub const METHOD_STATUS_GET_TEXT: &str = "status.getText";
 pub const METHOD_STATUS_SET_TEXT: &str = "status.setText";
 
 pub const METHOD_STYLES_DELETE: &str = "styles.delete";
-
-pub const METHOD_STYLES_GET: &str = "styles.get";
-
-pub const METHOD_STYLES_IMPORT_LIBRARY: &str = "styles.importLibrary";
-
-pub const METHOD_STYLES_LIST: &str = "styles.list";
-
-pub const METHOD_STYLES_LIST_LIBRARIES: &str = "styles.listLibraries";
-
-pub const METHOD_STYLES_SET: &str = "styles.set";
-
-pub const METHOD_SYMMETRY_GET: &str = "symmetry.get";
-
-pub const METHOD_SYMMETRY_REALIZE: &str = "symmetry.realize";
-
-pub const METHOD_SYMMETRY_SET: &str = "symmetry.set";
-
-pub const METHOD_TASK_PANEL_CLOSE: &str = "taskPanel.close";
-
-pub const METHOD_TASK_PANEL_SHOW: &str = "taskPanel.show";
-
-pub const METHOD_TASK_PANEL_UPDATE: &str = "taskPanel.update";
-
-pub const METHOD_THEME_ACTIVE: &str = "theme.active";
-
-pub const METHOD_THEME_LIST: &str = "theme.list";
-
-pub const METHOD_THREADS_RESOLVE: &str = "threads.resolve";
-
-pub const METHOD_THREADS_TABLE_QUERY: &str = "threads.tableQuery";
-
-pub const METHOD_TRANSACTION_ABORT: &str = "transaction.abort";
-
-pub const METHOD_TRANSACTION_BEGIN: &str = "transaction.begin";
-
-pub const METHOD_TRANSACTION_END: &str = "transaction.end";
-
-pub const METHOD_TRANSACTION_HISTORY: &str = "transaction.history";
-
-pub const METHOD_TRANSACTION_JUMP_TO: &str = "transaction.jumpTo";
-
-pub const METHOD_TRANSACTION_REDO: &str = "transaction.redo";
-
-pub const METHOD_TRANSACTION_STATE: &str = "transaction.state";
-
-pub const METHOD_TRANSACTION_UNDO: &str = "transaction.undo";
-
-pub const METHOD_TRIAD_GET: &str = "triad.get";
-
-pub const METHOD_TRIAD_HIDE: &str = "triad.hide";
-
-pub const METHOD_TRIAD_SHOW: &str = "triad.show";
-
-pub const METHOD_TRIAD_UPDATE: &str = "triad.update";
-
-pub const METHOD_UI_ACTIVATE_ENVIRONMENT: &str = "ui.activateEnvironment";
-
-pub const METHOD_UI_ACTIVATE_PARALLEL_ENVIRONMENT: &str = "ui.activateParallelEnvironment";
-
-pub const METHOD_UI_EXIT_PARALLEL_ENVIRONMENT: &str = "ui.exitParallelEnvironment";
-
-pub const METHOD_UI_GET_MARKING_MENU: &str = "ui.getMarkingMenu";

@@ -4,6 +4,40 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nRevolve sweeps a closed sketch profile about an axis (KindRevolve).\n```"]
+pub struct Revolve {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub profile_index: i64 => required("profileIndex");
+    pub axis_ref: String => omitted("axisRef", "crate::json::is_zero");
+#[doc = "```text\nAboutCenterline revolves about the sketch's single centerline (the reference CAD API's \"revolve about\nthe sketch centerline\") instead of an explicit AxisRef — the way to spin a profile about\nan internal, tilted axis authored with [AddSketchEntityArgs.Centerline]. When set, AxisRef\nis ignored; the sketch must have exactly one centerline. See PartDesigner #54.\n```"]
+    pub about_centerline: bool => omitted("aboutCenterline", "crate::json::is_zero");
+    pub angle: String => required("angle");
+#[doc = "```text\nsecond-direction sweep (#313)\n```"]
+    pub angle2: String => omitted("angle2", "crate::json::is_zero");
+#[doc = "```text\nDirection is the side Angle sweeps to: \"positive\" (default, forward from the profile),\n\"negative\" (the same sweep the other way) or \"symmetric\" (half the angle each way) — the\nrevolve counterpart of [Extrude.Direction] (#2019). Ignored when Angle2 is set, which is the\nasymmetric mode and names both sides itself. Unobservable on a full revolution.\n```"]
+    pub direction: String => omitted("direction", "crate::json::is_zero");
+    pub operation: String => omitted("operation", "crate::json::is_zero");
+#[doc = "```text\nExtent is how the revolve TERMINATES, the revolve half of PartFeatureExtentEnum: \"angle\"\n(default — sweep Angle/Angle2, the reference CAD API's kAngleExtent, with a full turn spelled \"360 deg\"),\n\"to-face\" (sweep until the profile reaches ToFace), \"from-to\" (bounded by FromFace and\nToFace) or \"to-next\" (stop at the next material the sweep meets). The geometric extents\nterminate a turned part on its own geometry — a groove that stops on a rib wall keeps its\nparametric link instead of freezing a hand-computed angle. Angle is unused by them.\n```"]
+    pub extent: String => omitted("extent", "crate::json::is_zero");
+#[doc = "```text\nToFace is the stop target of the \"to-face\" extent and the END of \"from-to\": a planar face\nreference key, \"plane/N\", or \"origin/plane/xy\". A revolve terminator must CONTAIN the revolve\naxis (a radial face) — only then does the swept solid meet it at one constant sweep angle.\n```"]
+    pub to_face: String => omitted("toFace", "crate::json::is_zero");
+#[doc = "```text\nToFaceGeom names the ToFace target by GEOMETRY (a planar face's centroid + normal) instead of\na key, for an author that cannot mint one — see [Extrude.ToFaceGeom]. Wins over ToFace.\n```"]
+    pub to_face_geom: Option<std::boxed::Box<crate::wire::featureargs::GeomFaceSel>> => omitted("toFaceGeom", "Option::is_none");
+#[doc = "```text\nFromFace is the START target of a \"from-to\" revolve, named like ToFace. The swept wedge runs\nbackwards from the profile to FromFace and forwards to ToFace, so it always contains the\nprofile; a span that closes on itself is a full revolution.\n```"]
+    pub from_face: String => omitted("fromFace", "crate::json::is_zero");
+#[doc = "```text\nFromFaceGeom names the \"from-to\" START target by GEOMETRY instead of a key. Wins over FromFace.\n```"]
+    pub from_face_geom: Option<std::boxed::Box<crate::wire::featureargs::GeomFaceSel>> => omitted("fromFaceGeom", "Option::is_none");
+#[doc = "```text\nProfileSeed selects the revolved region by an interior seed point (sketch 2-D, cm) instead\nof ProfileIndex, resolved by containment on the solved sketch each recompute (see\n[Extrude.ProfileSeeds]). When present it wins over ProfileIndex.\n```"]
+    pub profile_seed: Option<Vec<f64>> => omitted_finite("profileSeed", "crate::json::slice_is_empty");
+}
+}
+impl crate::wire::featureargs::Arg for Revolve {
+    fn kind(&self) -> String {
+        "revolve".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nRib thickens an open sketch profile into a supporting rib/web (KindRib).\n```"]
 pub struct Rib {
     pub sketch_index: i64 => required("sketchIndex");
@@ -422,43 +456,5 @@ pub struct Shell {
 impl crate::wire::featureargs::Arg for Shell {
     fn kind(&self) -> String {
         "shell".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nShellFaceThickness overrides the wall thickness on one retained face of a shell (#1864).\n```"]
-pub struct ShellFaceThickness {
-    pub face_ref: String => required("faceRef");
-#[doc = "```text\nThickness is that face's wall, a distance expression like \"3 mm\".\n```"]
-    pub thickness: String => required("thickness");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSimplify removes and heals selected faces and/or fills internal voids (KindSimplify).\n```"]
-pub struct Simplify {
-    pub face_refs: Option<Vec<String>> => omitted("faceRefs", "crate::json::slice_is_empty");
-    pub fill_voids: bool => omitted("fillVoids", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for Simplify {
-    fn kind(&self) -> String {
-        "simplify".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nSnapFit adds a cantilever snap-fit hook (a beam with a catch lip) to the part (KindSnapFit).\n```"]
-pub struct SnapFit {
-    pub length: String => required("length");
-    pub width: String => required("width");
-    pub thickness: String => required("thickness");
-    pub catch_length: String => required("catchLength");
-    pub catch_height: String => required("catchHeight");
-}
-}
-impl crate::wire::featureargs::Arg for SnapFit {
-    fn kind(&self) -> String {
-        "snapFit".into()
     }
 }

@@ -200,3 +200,36 @@ type BrepHandleArgs struct {
 type BrepListResult struct {
 	Handles []int `json:"handles,omitempty"`
 }
+
+// BrepStitchArgs is the request of [MethodBrepStitch]: sew multiple transient or
+// document surface bodies into a single watertight solid or stitched sheet quilt.
+type BrepStitchArgs struct {
+	Sources           []BrepBodyRef `json:"sources"`
+	Tolerance         float64       `json:"tolerance,omitempty"`
+	MaintainAsSurface bool          `json:"maintainAsSurface,omitempty"`
+}
+
+// BrepUVCurve2D is a 2D parametric (u, v) curve polyline used to split a B-Rep
+// face while assigning an immutable AssociativeID to the resulting sub-face.
+type BrepUVCurve2D struct {
+	Points        [][2]float64 `json:"points"`
+	AssociativeID string       `json:"associativeId,omitempty"`
+}
+
+// BrepSplitFacesArgs is the request of [MethodBrepSplitFaces]: split faces of
+// Target using 2D UV parameter curves and/or 3D tool bodies.
+type BrepSplitFacesArgs struct {
+	Target                 BrepBodyRef     `json:"target"`
+	FaceKeys               []string        `json:"faceKeys,omitempty"`
+	UVCurves               []BrepUVCurve2D `json:"uvCurves,omitempty"`
+	ToolBodies             []BrepBodyRef   `json:"toolBodies,omitempty"`
+	PreserveAssociativeIDs bool            `json:"preserveAssociativeIds,omitempty"`
+}
+
+// BrepSplitFacesResult is the response of [MethodBrepSplitFaces]: the resulting
+// transient body handle, stats, and reference keys of newly split faces.
+type BrepSplitFacesResult struct {
+	Handle        int           `json:"handle"`
+	Stats         BrepBodyStats `json:"stats"`
+	SplitFaceKeys []string      `json:"splitFaceKeys,omitempty"`
+}

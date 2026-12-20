@@ -9,6 +9,13 @@ import (
 )
 
 var fixtureGroup9 = []fixtureType{
+	{"wire.CreateSketch3DArgs", reflect.TypeFor[wire.CreateSketch3DArgs]()},
+	{"wire.CreateSketch3DResult", reflect.TypeFor[wire.CreateSketch3DResult]()},
+	{"wire.CreateSketchArgs", reflect.TypeFor[wire.CreateSketchArgs]()},
+	{"wire.CreateSketchResult", reflect.TypeFor[wire.CreateSketchResult]()},
+	{"wire.CreateWorkAxisArgs", reflect.TypeFor[wire.CreateWorkAxisArgs]()},
+	{"wire.CreateWorkAxisResult", reflect.TypeFor[wire.CreateWorkAxisResult]()},
+	{"wire.CreateWorkPlaneArgs", reflect.TypeFor[wire.CreateWorkPlaneArgs]()},
 	{"wire.CreateWorkPlaneResult", reflect.TypeFor[wire.CreateWorkPlaneResult]()},
 	{"wire.CreateWorkPointArgs", reflect.TypeFor[wire.CreateWorkPointArgs]()},
 	{"wire.CreateWorkPointResult", reflect.TypeFor[wire.CreateWorkPointResult]()},
@@ -82,11 +89,4 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.DocumentSubTypeInfo", reflect.TypeFor[wire.DocumentSubTypeInfo]()},
 	{"wire.DocumentUnitsInfo", reflect.TypeFor[wire.DocumentUnitsInfo]()},
 	{"wire.DragContext", reflect.TypeFor[wire.DragContext]()},
-	{"wire.DrawingAnnotationInfo", reflect.TypeFor[wire.DrawingAnnotationInfo]()},
-	{"wire.DrawingCurveSegment", reflect.TypeFor[wire.DrawingCurveSegment]()},
-	{"wire.DrawingDimensionInfo", reflect.TypeFor[wire.DrawingDimensionInfo]()},
-	{"wire.DrawingSketchInfo", reflect.TypeFor[wire.DrawingSketchInfo]()},
-	{"wire.DrawingSketchResult", reflect.TypeFor[wire.DrawingSketchResult]()},
-	{"wire.DrawingViewInfo", reflect.TypeFor[wire.DrawingViewInfo]()},
-	{"wire.DriveDimensionArgs", reflect.TypeFor[wire.DriveDimensionArgs]()},
 }

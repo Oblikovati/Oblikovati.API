@@ -4,6 +4,57 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDuplicateAssetArgs creates a custom asset by copying an existing one under a new name\n([MethodAppearancesCreate]/[MethodMaterialsCreate]).\n```"]
+pub struct DuplicateAssetArgs {
+    pub base_id: String => required("baseId");
+    pub name: String => required("name");
+}
+}
+
+pub const EDGE_EVAL_CLOSEST_POINT: &str = "closestPoint";
+
+pub const EDGE_EVAL_CURVATURE: &str = "curvature";
+
+pub const EDGE_EVAL_POINT: &str = "point";
+
+pub const EDGE_EVAL_SECOND_DERIVATIVE: &str = "secondDerivative";
+
+pub const EDGE_EVAL_TANGENT: &str = "tangent";
+
+generated_dto! {
+#[doc = "```text\nEdgesOfTypeArgs filters the flat's classified edges to a single type (\"bendUp\", \"bendDown\"\nor \"tangent\"); an empty Type returns all classified edges.\n```"]
+pub struct EdgesOfTypeArgs {
+    pub type_: String => omitted("type", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEdgesResult is the reply of edgesOfType: the matching classified edges.\n```"]
+pub struct EdgesResult {
+    pub edges: Option<Vec<crate::wire::FlatEdgeInfo>> => required("edges");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEditAssemblyFeatureArgs is the request of [MethodAssemblyFeaturesEdit]: set editable\nscalars of assembly feature ID in place (the assembly-context Edit Feature), mirroring\nthe part [EditFeatureArgs]. Scalar indices come from [AssemblyFeatureInfo.Scalars];\nvalues are unit-bearing expressions (\"5 mm\", \"30 deg\"). Every edit is validated before\nany is applied, then the feature program recomputes once.\n```"]
+pub struct EditAssemblyFeatureArgs {
+    pub id: u64 => required("id");
+    pub scalars: Option<Vec<crate::wire::ScalarEdit>> => required("scalars");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEditCommittedEvent is the JSON shape of an [EventEditCommitted] push event: a model\nmutation that was committed on a document, expressed as the very [wire] request that\nproduced it. The host delivers it to an add-in's Notify entry point (ADR-0016); there\nis no request/response method and no client call — an add-in matches on Type.\n\nIt is the basis for operational replication in a collaboration session\n(oblikovati-meeting ADR-0004): a remote add-in can replay the edit by dispatching\nMethod with Args through its own client, since the payload is the same frozen contract.\n\nMethod is a method-name constant from this package (e.g. [MethodParametersSet]); Args\nis that method's request DTO, left raw so the receiver decodes it with the matching\ntype. Document is the affected document's id.\n\nNOTE (v1 scope): only edits that arrive through the host's method router are emitted.\nEdits performed directly in the host UI are not yet captured — a known gap tracked in\noblikovati-meeting ADR-0004.\n```"]
+pub struct EditCommittedEvent {
+#[doc = "```text\nalways EventEditCommitted\n```"]
+    pub type_: String => required("type");
+    pub document: u64 => required("document");
+    pub method: String => required("method");
+    pub args: crate::json::JsonValue => raw(rename = "args", skip_serializing_if = "crate::json::JsonValue::is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nEditFeatureArgs is the request of [MethodFeaturesEdit]: edit the feature in place — set\neditable scalars, re-pick its geometric references, and/or apply a JSON merge-patch Args\nobject over its effective featureargs. Every edit (scalar parse, slot resolution, args patch)\nis validated before ANY is applied, so a failed batch leaves the definition untouched; then\nthe part recomputes once. Scalar indices come from [FeatureDetail.Scalars]; Repick slot\nindices from [FeatureDetail.Slots].\n```"]
 pub struct EditFeatureArgs {
     pub id: u64 => required("id");
@@ -325,6 +376,8 @@ pub const EVENT_TRIAD_DRAG: &str = "triad.drag";
 
 pub const EVENT_TRIAD_SEGMENT: &str = "triad.segment";
 
+pub const EVENT_VIEWPORT_PICKED: &str = "viewport.picked";
+
 pub const EVENT_WEB_DIALOG_CHANGED: &str = "webDialog.changed";
 
 generated_dto! {
@@ -381,11 +434,14 @@ pub struct ExportDrawingDXFResult {
 }
 
 generated_dto! {
-#[doc = "```text\nExportRequest is the request of [MethodDocumentsExport]: write the active part's\nbodies to Path in Format at the given tessellation Resolution (an\n[oblikovati.org/api/types.MeshResolution] string; \"\" ⇒ medium).\n```"]
+#[doc = "```text\nExportRequest is the request of [MethodDocumentsExport]: write the active (or\nspecified Document's) bodies to Path in Format at the given tessellation Resolution\n(an [oblikovati.org/api/types.MeshResolution] string; \"\" ⇒ medium). BodyKeys scopes\nexport to specific bodies (empty ⇒ all bodies); Options carries translator knobs.\n```"]
 pub struct ExportRequest {
     pub path: String => required("path");
     pub format: String => required("format");
     pub resolution: String => omitted("resolution", "crate::json::is_zero");
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+    pub options: Option<std::collections::BTreeMap<String, String>> => omitted("options", "crate::json::map_is_empty");
 }
 }
 
@@ -401,65 +457,5 @@ generated_dto! {
 #[doc = "```text\nExpressionArgs is the request of the expression methods that auto-detect the\nunit: [MethodUnitsGetDatabaseUnitsFromExpression],\n[MethodUnitsGetLocaleCorrectedExpression], and\n[MethodUnitsGetDrivingParameters].\n```"]
 pub struct ExpressionArgs {
     pub expression: String => required("expression");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExpressionListInfo is the JSON shape of a parameter's multi-value choices.\nAn absent/empty Expressions means the parameter is single-valued.\n```"]
-pub struct ExpressionListInfo {
-    pub expressions: Option<Vec<String>> => omitted("expressions", "crate::json::slice_is_empty");
-    pub allow_custom_values: bool => omitted("allowCustomValues", "crate::json::is_zero");
-    pub custom_order: bool => omitted("customOrder", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExpressionValidResult reports whether an expression is valid for the target\ncategory, with the parse/dimension error when not (response of\n[MethodUnitsIsExpressionValid]).\n```"]
-pub struct ExpressionValidResult {
-    pub valid: bool => required("valid");
-    pub error: String => omitted("error", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExpressionWithTypeArgs is the request of the expression methods that need a\ntarget category: [MethodUnitsGetValueFromExpression],\n[MethodUnitsIsExpressionValid], and [MethodUnitsCompatibleUnits]. UnitsType\nis a types.UnitsType spelling.\n```"]
-pub struct ExpressionWithTypeArgs {
-    pub expression: String => required("expression");
-    pub units_type: String => required("unitsType");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFaceCurvatureSample holds principal, Gaussian, and mean curvature at one (u, v)\nsample point on a face. K1/K2/Mean are in 1/cm; Gaussian is in 1/cm²; Dir1/Dir2\nare unit principal curvature direction vectors.\n```"]
-pub struct FaceCurvatureSample {
-    pub k1: f64 => finite("k1");
-    pub k2: f64 => finite("k2");
-    pub dir1: [f64; 3] => finite("dir1");
-    pub dir2: [f64; 3] => finite("dir2");
-    pub gaussian: f64 => finite("gaussian");
-    pub mean: f64 => finite("mean");
-}
-}
-
-pub const FACE_EVAL_CLOSEST_POINT: &str = "closestPoint";
-
-pub const FACE_EVAL_CURVATURE: &str = "curvature";
-
-pub const FACE_EVAL_NORMAL_AT_PARAM: &str = "normalAtParam";
-
-pub const FACE_EVAL_POINT_AT_PARAM: &str = "pointAtParam";
-
-pub const FACE_EVAL_SECOND_DERIVATIVES: &str = "secondDerivatives";
-
-pub const FACE_EVAL_TANGENTS: &str = "tangents";
-
-generated_dto! {
-#[doc = "```text\nFaceEvaluateArgs is the request of [MethodBodyFaceEvaluate]: a batched evaluation of one\nface's surface, addressed by reference key. BodyKey (preferred when non-empty) or BodyIndex\nselects the body. Inputs is a flat array — (u, v) parameter pairs for the parametric modes,\nor (x, y, z) point triples (database units, cm) for closestPoint.\nBatching matters: callers that sample a surface densely (surface-following toolpaths,\ndrop-cutter projection) issue one request, not one per point.\n```"]
-pub struct FaceEvaluateArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
-    pub face_key: String => required("faceKey");
-    pub mode: String => required("mode");
-    pub inputs: Option<Vec<f64>> => omitted_finite("inputs", "crate::json::slice_is_empty");
 }
 }

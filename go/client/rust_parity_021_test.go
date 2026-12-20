@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityTransientBRepCopy(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepCopy})
+	checkGoGroup(t, c, "TransientBRep", "Copy")
+}
+
+func TestRustParityTransientBRepCreateFromDefinition(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepCreateFromDefinition})
+	checkGoGroup(t, c, "TransientBRep", "CreateFromDefinition")
+}
+
 func TestRustParityTransientBRepCreateIntersectionWithPlane(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepSectionWithPlane})
 	checkGoGroup(t, c, "TransientBRep", "CreateIntersectionWithPlane")
@@ -67,6 +77,16 @@ func TestRustParityTransientBRepList(t *testing.T) {
 func TestRustParityTransientBRepOffsetFaces(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepOffsetFaces})
 	checkGoGroup(t, c, "TransientBRep", "OffsetFaces")
+}
+
+func TestRustParityTransientBRepSplitFaces(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepSplitFaces})
+	checkGoGroup(t, c, "TransientBRep", "SplitFaces")
+}
+
+func TestRustParityTransientBRepStitch(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepStitch})
+	checkGoGroup(t, c, "TransientBRep", "Stitch")
 }
 
 func TestRustParityTransientBRepToDefinition(t *testing.T) {
@@ -137,24 +157,4 @@ func TestRustParityUIRegisterParallelEnvironment(t *testing.T) {
 func TestRustParityUISearch(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUISearch})
 	checkGoGroup(t, c, "UI", "Search")
-}
-
-func TestRustParityUISetContextMenu(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISetContextMenu})
-	checkGoGroup(t, c, "UI", "SetContextMenu")
-}
-
-func TestRustParityUISetMarkingMenu(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISetMarkingMenu})
-	checkGoGroup(t, c, "UI", "SetMarkingMenu")
-}
-
-func TestRustParityUISetObjectVisibility(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISetObjectVisibility})
-	checkGoGroup(t, c, "UI", "SetObjectVisibility")
-}
-
-func TestRustParityUISetWorkspaceLayout(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISetWorkspaceLayout})
-	checkGoGroup(t, c, "UI", "SetWorkspaceLayout")
 }

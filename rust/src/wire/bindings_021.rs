@@ -4,6 +4,89 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nRemoveManipulatorsArgs is the request of [MethodManipulatorsRemove].\n```"]
+pub struct RemoveManipulatorsArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRemoveMiniToolbarArgs is the request of [MethodMiniToolbarRemove].\n```"]
+pub struct RemoveMiniToolbarArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRemoveOccurrenceArgs is the request of [MethodAssemblyRemove]: delete the occurrence with\nid ID from the active assembly.\n```"]
+pub struct RemoveOccurrenceArgs {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRemoveSheetArgs is the request of [MethodDrawingRemoveSheet]: the sheet to remove\n(a drawing must keep at least one sheet).\n```"]
+pub struct RemoveSheetArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRemoveViewCropArgs is the request of [MethodDrawingViewsRemoveCrop]: drop every crop on the\nnamed view, restoring its full curve set (#1987).\n```"]
+pub struct RemoveViewCropArgs {
+    pub view: String => required("view");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRenameFeatureArgs is the request of [MethodFeaturesRename]. The id is stable\nacross renames; the new name must be non-empty and unique within the part.\n```"]
+pub struct RenameFeatureArgs {
+    pub id: u64 => required("id");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRenamePartDesignViewArgs changes an authored view's name while retaining ID.\nHosts decline renames of built-in views until their behavior is established.\nA duplicate or invalid name leaves state unchanged.\nExample: `args := wire.RenamePartDesignViewArgs{ID: 2, Name: \"Review\"}`.\n```"]
+pub struct RenamePartDesignViewArgs {
+    pub id: u64 => required("id");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRenameViewArgs is the request of [MethodViewsRename]: set the indexed view's name.\n```"]
+pub struct RenameViewArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub index: i64 => required("index");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRenameWorkSurfaceArgs is the request of [MethodWorkSurfacesRename]. The new name must\nbe non-empty and unique within the part.\n```"]
+pub struct RenameWorkSurfaceArgs {
+    pub index: i64 => required("index");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nReorderFeatureArgs is the request of [MethodFeaturesReorder]: move the feature to\nNewIndex in history order (0-based, from model.tree). A move that would place a\nfeature before one it depends on is rejected.\n```"]
+pub struct ReorderFeatureArgs {
+    pub id: u64 => required("id");
+    pub new_index: i64 => required("newIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRepRef names a representation (or model state) by id — the request of activate/delete.\n```"]
+pub struct RepRef {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nReplaceFileReferenceArgs is the request of [MethodFilesReplaceReference]: the\nrepair operation re-pointing one reference of FullFileName — the record whose\nas-saved name is RequestedName — at NewFileName. The owning file reports the\nreference as replaced until it is saved.\n```"]
 pub struct ReplaceFileReferenceArgs {
     pub full_file_name: String => required("fullFileName");
@@ -373,86 +456,5 @@ generated_dto! {
 pub struct SetAssemblyFeaturesSuppressedArgs {
     pub i_ds: Option<Vec<u64>> => required("ids");
     pub suppressed: bool => required("suppressed");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetAssemblyOptionsArgs is the request of [MethodAssemblyOptionsSet]: replace the assembly's editing\noptions. Clearing DeferUpdate flushes any recompute deferred while it was set.\n```"]
-pub struct SetAssemblyOptionsArgs {
-    pub options: crate::wire::AssemblyOptions => required("options");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetAssemblyParticipantPathsArgs is the request of\n[MethodAssemblyFeaturesSetParticipantPaths]: restrict feature ID to the given nested\noccurrence paths (each a sequence of instance names, root first), disambiguating a\nsub-assembly placed more than once. Passing no paths clears the restriction so the\nfeature again machines every path through a participating leaf occurrence.\n```"]
-pub struct SetAssemblyParticipantPathsArgs {
-    pub id: u64 => required("id");
-    pub paths: Option<Vec<Option<Vec<String>>>> => required("paths");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetAssemblyParticipantsArgs is the request of [MethodAssemblyFeaturesSetParticipants]:\nreplace the participation set of feature ID with the occurrences named by their\nsession ids. An unknown occurrence id is rejected.\n```"]
-pub struct SetAssemblyParticipantsArgs {
-    pub id: u64 => required("id");
-    pub participants: Option<Vec<u64>> => required("participants");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetAttributeArgs is the request of [MethodAttributesSet]: create or replace the named attribute\nin the named set on the document (by session id from documents.list) with the typed value,\nanchored to Target (empty = the document itself). The set is created on first use.\n```"]
-pub struct SetAttributeArgs {
-    pub document: u64 => required("document");
-    pub set: String => required("set");
-    pub name: String => required("name");
-    pub value: crate::types::Variant => raw(rename = "value");
-    pub target: String => omitted("target", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetBOMStructureArgs is the request of [MethodAssemblySetBOMStructure]: set a placed component's BOM\nstructure (#1978). Occurrence is the target occurrence's session id, and Structure is the\n[types.BOMStructure] spelling to set as a per-occurrence override (\"default\" clears the override so\nit inherits the definition; \"phantom\"/\"purchased\"/… set a concrete structure).\n```"]
-pub struct SetBOMStructureArgs {
-    pub occurrence: u64 => required("occurrence");
-    pub structure: crate::types::BOMStructure => required("structure");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetBOMStructureResult is the reply of [MethodAssemblySetBOMStructure]: the occurrence and the\nstructure it now carries (its override, or \"default\" when it inherits the definition).\n```"]
-pub struct SetBOMStructureResult {
-    pub occurrence: u64 => required("occurrence");
-    pub structure: crate::types::BOMStructure => required("structure");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetBendOrderArgs sets the bend sequence: Order lists the bend features (by name) in the\ndesired order; any bend the list omits keeps its natural (creation) order after the listed\nones. An empty Order resets to the natural order.\n```"]
-pub struct SetBendOrderArgs {
-    pub order: Option<Vec<String>> => required("order");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetBlockDefinitionColorArgs changes a definition override. Color nil restores\ninheritance. A non-nil color must have OverrideColorSource and finite opacity\nin [0,1]. Example: SetBlockDefinitionColorArgs{Name: \"Rib\", Color: nil}.\n```"]
-pub struct SetBlockDefinitionColorArgs {
-    pub name: String => required("name");
-    pub color: Option<std::boxed::Box<crate::types::Color>> => required("color");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetBlockInstanceColorArgs changes one placed instance override. Color nil\nrestores inheritance. An instance override draws all its members in that\ncolor; otherwise each member inherits from its definition if it has no\nmember override. Example: SetBlockInstanceColorArgs{InstanceID: 42}.\n```"]
-pub struct SetBlockInstanceColorArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub instance_id: u64 => required("instanceId");
-    pub color: Option<std::boxed::Box<crate::types::Color>> => required("color");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetBrowserPaneArgs is the request of [MethodBrowserSetPane]: create the pane or\nreplace its content if it exists.\n```"]
-pub struct SetBrowserPaneArgs {
-    pub pane: crate::wire::BrowserPaneSpec => required("pane");
 }
 }

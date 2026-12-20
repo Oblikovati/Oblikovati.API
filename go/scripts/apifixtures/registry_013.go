@@ -9,10 +9,18 @@ import (
 )
 
 var fixtureGroup13 = []fixtureType{
+	{"wire.LocatedEntityInfo", reflect.TypeFor[wire.LocatedEntityInfo]()},
+	{"wire.LogLineSpec", reflect.TypeFor[wire.LogLineSpec]()},
+	{"wire.LogRecord", reflect.TypeFor[wire.LogRecord]()},
+	{"wire.LogsResult", reflect.TypeFor[wire.LogsResult]()},
+	{"wire.LogsTailArgs", reflect.TypeFor[wire.LogsTailArgs]()},
+	{"wire.ManipulatorDragEvent", reflect.TypeFor[wire.ManipulatorDragEvent]()},
+	{"wire.ManipulatorHandleSpec", reflect.TypeFor[wire.ManipulatorHandleSpec]()},
 	{"wire.MapEntityArgs", reflect.TypeFor[wire.MapEntityArgs]()},
 	{"wire.MapEntityResult", reflect.TypeFor[wire.MapEntityResult]()},
 	{"wire.MarkingMenuItem", reflect.TypeFor[wire.MarkingMenuItem]()},
 	{"wire.MarkingMenuView", reflect.TypeFor[wire.MarkingMenuView]()},
+	{"wire.MassOverride", reflect.TypeFor[wire.MassOverride]()},
 	{"wire.MassPropertiesArgs", reflect.TypeFor[wire.MassPropertiesArgs]()},
 	{"wire.MassPropertiesResult", reflect.TypeFor[wire.MassPropertiesResult]()},
 	{"wire.MaterialInfo", reflect.TypeFor[wire.MaterialInfo]()},
@@ -81,12 +89,4 @@ var fixtureGroup13 = []fixtureType{
 	{"wire.OccurrenceResult", reflect.TypeFor[wire.OccurrenceResult]()},
 	{"wire.OccurrencesResult", reflect.TypeFor[wire.OccurrencesResult]()},
 	{"wire.OffsetPlanarWireArgs", reflect.TypeFor[wire.OffsetPlanarWireArgs]()},
-	{"wire.OffsetPlanarWireResult", reflect.TypeFor[wire.OffsetPlanarWireResult]()},
-	{"wire.OffsetSketchArgs", reflect.TypeFor[wire.OffsetSketchArgs]()},
-	{"wire.OffsetSketchResult", reflect.TypeFor[wire.OffsetSketchResult]()},
-	{"wire.OpenDocumentArgs", reflect.TypeFor[wire.OpenDocumentArgs]()},
-	{"wire.OptionGroupView", reflect.TypeFor[wire.OptionGroupView]()},
-	{"wire.OrientationResult", reflect.TypeFor[wire.OrientationResult]()},
-	{"wire.OrientationsResult", reflect.TypeFor[wire.OrientationsResult]()},
-	{"wire.PanelBreadcrumbClickedEvent", reflect.TypeFor[wire.PanelBreadcrumbClickedEvent]()},
 }

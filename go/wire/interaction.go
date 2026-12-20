@@ -28,3 +28,37 @@ type InteractionState struct {
 type SetNoticeArgs struct {
 	Message string `json:"message"`
 }
+
+// BeginPickArgs is the request of [MethodInteractionBeginPick]: start an async
+// 3D viewport picking session for surfaces (with UV coordinates), ClientGraphics
+// nodes, or point clouds. Results arrive asynchronously as [ViewportPickedEvent].
+type BeginPickArgs struct {
+	PickID  string   `json:"pickId"`
+	Prompt  string   `json:"prompt,omitempty"`
+	Accepts []string `json:"accepts,omitempty"`
+	Multi   bool     `json:"multi,omitempty"`
+}
+
+// CancelPickArgs is the request of [MethodInteractionCancelPick]: cancel an
+// active viewport picking session by PickID.
+type CancelPickArgs struct {
+	PickID string `json:"pickId"`
+}
+
+// ViewportPickedEvent is the push event (type [EventViewportPicked]) delivered
+// when the user picks a 3D surface, ClientGraphics node, or point-cloud region
+// (or cancels the pick session).
+type ViewportPickedEvent struct {
+	Type             string     `json:"type"` // always EventViewportPicked
+	PickID           string     `json:"pickId"`
+	Cancelled        bool       `json:"cancelled,omitempty"`
+	Point            [3]float64 `json:"point,omitempty"`
+	Normal           [3]float64 `json:"normal,omitempty"`
+	BodyKey          string     `json:"bodyKey,omitempty"`
+	FaceKey          string     `json:"faceKey,omitempty"`
+	UV               [2]float64 `json:"uv,omitempty"`
+	ClientGraphicsID string     `json:"clientGraphicsId,omitempty"`
+	NodeID           string     `json:"nodeId,omitempty"`
+	PointCloud       string     `json:"pointCloud,omitempty"`
+	PointIndices     []int      `json:"pointIndices,omitempty"`
+}

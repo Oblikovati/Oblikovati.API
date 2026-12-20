@@ -4,6 +4,56 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nCameraView is the JSON shape of the viewport's camera as a look-at frame: the eye\nposition, the target it looks at, the up vector, and the vertical field of view in\nradians. It is the response of [MethodViewGetCamera] and [MethodViewSetCamera].\n\nThe look-at form is the host-native representation (lossless round-trip with the\nrenderer's camera). A collaboration add-in that wants a position+orientation form\n(e.g. for slerp during presenter-follow, see the oblikovati-meeting ADR-0003)\nderives the rotation from eye→target and up on its own side.\n\nEye and Target are positions, Up a direction — the M01-F05 geometry value\ntypes, whose [x, y, z] JSON form is identical to the [3]float64 encoding this\ntype used before they existed.\n```"]
+pub struct CameraView {
+    pub eye: crate::types::Point => raw(rename = "eye");
+    pub target: crate::types::Point => raw(rename = "target");
+    pub up: crate::types::Vector => raw(rename = "up");
+    pub fov: f64 => finite("fov");
+#[doc = "```text\nProjection is how the view projects: orthographic (parallel), perspective, or perspective\nwith orthographic view-cube faces. It is a property of the VIEW, not of the look-at frame,\nand was previously reachable only as the global new-window default — so a client could not\ntell whether what it captured was foreshortened.\n```"]
+    pub projection: crate::types::ProjectionTypeEnum => omitted("projection", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCancelPickArgs is the request of [MethodInteractionCancelPick]: cancel an\nactive viewport picking session by PickID.\n```"]
+pub struct CancelPickArgs {
+    pub pick_id: String => required("pickId");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCanvasCalloutHotspot links an editable panel control (ParameterID) to an SVG element ID\ninside a [types.Canvas2DSchematicSVG] diagram so focusing the input highlights its callout.\n```"]
+pub struct CanvasCalloutHotspot {
+    pub parameter_id: String => required("parameterId");
+    pub element_id: String => required("elementId");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCaptureNamedViewArgs is the request of [MethodViewsCaptureNamed]: save the active view's\ncurrent camera under Name (replacing any existing named view of that name).\n```"]
+pub struct CaptureNamedViewArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCapturePartDesignViewCameraArgs stores a camera for an unlocked view.\nThe camera must be finite and usable. A locked or unknown view is refused.\nExample: `args := wire.CapturePartDesignViewCameraArgs{ID: 2, Camera: camera}`.\n```"]
+pub struct CapturePartDesignViewCameraArgs {
+    pub id: u64 => required("id");
+    pub camera: crate::types::PartDesignViewCamera => required("camera");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCaptureRepArgs captures the current scene state into a new representation of its family.\n```"]
+pub struct CaptureRepArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nCaptureViewportArgs is the request of [MethodViewportCapture]: write the active document's viewport\nframebuffer to a PNG at Path (empty ⇒ a default temp location). The capture reflects the NEXT\nrendered frame, so the host writes the file asynchronously and the caller reads it once written.\n\nRealistic display mode (types.RealisticRendering, #2149) is NOT reflected: that mode's path-traced\nresult composites directly onto the application window's swapchain, bypassing the offscreen\nframebuffer this method reads back, so the file keeps showing the last raster-mode frame. Use\n[CaptureWindowArgs] instead when the active display mode is Realistic.\n```"]
 pub struct CaptureViewportArgs {
     pub path: String => omitted("path", "crate::json::is_zero");
@@ -122,6 +172,14 @@ pub struct ClientOperationEvent {
     pub document: u64 => required("document");
     pub sub_type: String => required("subType");
     pub operation: String => required("operation");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nClippingPlanesView is the response of [MethodViewGetClippingPlanes] and\n[MethodViewSetClippingPlanes]: up to 6 active live viewport section planes.\n```"]
+pub struct ClippingPlanesView {
+    pub planes: Option<Vec<crate::types::SectionPlane>> => omitted("planes", "crate::json::slice_is_empty");
+    pub cap_visible: bool => omitted("capVisible", "crate::json::is_zero");
 }
 }
 
@@ -402,61 +460,5 @@ generated_dto! {
 pub struct ConstraintGeomRef {
     pub occurrence: u64 => required("occurrence");
     pub entity: String => required("entity");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConstraintGlyphVisibilityArgs identifies one geometric constraint by its\nstable relation ID and changes only its glyph visibility. The host\nrejects stale or invalid IDs without modifying the sketch. Example:\nConstraintGlyphVisibilityArgs{SketchIndex: 0, ConstraintID: 1, Visible: false}.\n```"]
-pub struct ConstraintGlyphVisibilityArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub constraint_id: u64 => required("constraintId");
-    pub visible: bool => required("visible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConstraintGlyphsVisibilityArgs selects a sketch for a visibility query.\nExample: ConstraintGlyphsVisibilityArgs{SketchIndex: 0}.\n```"]
-pub struct ConstraintGlyphsVisibilityArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConstraintGlyphsVisibilityResult reports the global display switch and the\nstable geometric relation IDs and those hidden individually, in ascending\norder. Shown false masks every relation; HiddenIDs still reports overrides.\nThe IDs belong to the specified sketch. Example:\nConstraintGlyphsVisibilityResult{Shown: true, RelationIDs: []uint64{1}, HiddenIDs: []uint64{1}}.\n```"]
-pub struct ConstraintGlyphsVisibilityResult {
-    pub shown: bool => required("shown");
-    pub relation_i_ds: Option<Vec<u64>> => required("relationIds");
-    pub hidden_i_ds: Option<Vec<u64>> => required("hiddenIds");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConstraintInfo is one enumerated geometric constraint from [MethodSketchConstraints]:\nits index, kind ([oblikovati.org/api/types.GeometricConstraintKind]), and the\nsession ids of the entities it relates. Deletable is false for system-owned\nconstraints (the textBox anchor — M06-F11, Oblikovati/Oblikovati#626);\nsketch.deleteConstraint rejects those. ClientID and Name carry the owning add-in and\nthe record name of a \"custom\" tag constraint.\n```"]
-pub struct ConstraintInfo {
-    pub index: i64 => required("index");
-    pub kind: String => required("kind");
-    pub entities: Option<Vec<u64>> => required("entities");
-    pub deletable: bool => required("deletable");
-    pub client_id: String => omitted("clientId", "crate::json::is_zero");
-    pub name: String => omitted("name", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConstraintLimits bounds a constraint's driven value (offset/angle). Each bound is\noptional; an absent bound (its Has* flag false) does not clamp. Resting is the value\na drive returns to when released.\n```"]
-pub struct ConstraintLimits {
-    pub has_min: bool => omitted("hasMin", "crate::json::is_zero");
-    pub min: f64 => omitted_finite("min", "crate::json::is_zero");
-    pub has_max: bool => omitted("hasMax", "crate::json::is_zero");
-    pub max: f64 => omitted_finite("max", "crate::json::is_zero");
-    pub has_resting: bool => omitted("hasResting", "crate::json::is_zero");
-    pub resting: f64 => omitted_finite("resting", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConstraintResult is the reply of the single-constraint add operations: the new\nconstraint's info (after the assembly re-solves).\n```"]
-pub struct ConstraintResult {
-    pub constraint: crate::wire::AssemblyConstraintInfo => required("constraint");
 }
 }

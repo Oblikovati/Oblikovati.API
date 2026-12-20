@@ -25,13 +25,17 @@ type ImportResponse struct {
 	Warnings  []string `json:"warnings,omitempty"`
 }
 
-// ExportRequest is the request of [MethodDocumentsExport]: write the active part's
-// bodies to Path in Format at the given tessellation Resolution (an
-// [oblikovati.org/api/types.MeshResolution] string; "" ⇒ medium).
+// ExportRequest is the request of [MethodDocumentsExport]: write the active (or
+// specified Document's) bodies to Path in Format at the given tessellation Resolution
+// (an [oblikovati.org/api/types.MeshResolution] string; "" ⇒ medium). BodyKeys scopes
+// export to specific bodies (empty ⇒ all bodies); Options carries translator knobs.
 type ExportRequest struct {
-	Path       string `json:"path"`
-	Format     string `json:"format"`
-	Resolution string `json:"resolution,omitempty"`
+	Path       string            `json:"path"`
+	Format     string            `json:"format"`
+	Resolution string            `json:"resolution,omitempty"`
+	Document   uint64            `json:"document,omitempty"`
+	BodyKeys   []string          `json:"bodyKeys,omitempty"`
+	Options    map[string]string `json:"options,omitempty"`
 }
 
 // ExportResponse is the reply of [MethodDocumentsExport]: the total triangle count

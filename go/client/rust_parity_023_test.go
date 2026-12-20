@@ -9,6 +9,36 @@ import (
 	"testing"
 )
 
+func TestRustParityViewSetOrientation(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewSetOrientation})
+	checkGoGroup(t, c, "View", "SetOrientation")
+}
+
+func TestRustParityViewSetShadows(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewSetShadows})
+	checkGoGroup(t, c, "View", "SetShadows")
+}
+
+func TestRustParityViewShadows(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewGetShadows})
+	checkGoGroup(t, c, "View", "Shadows")
+}
+
+func TestRustParityViewsActivate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewsActivate})
+	checkGoGroup(t, c, "Views", "Activate")
+}
+
+func TestRustParityViewsAdd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewsAdd})
+	checkGoGroup(t, c, "Views", "Add")
+}
+
+func TestRustParityViewsCaptureNamed(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewsCaptureNamed})
+	checkGoGroup(t, c, "Views", "CaptureNamed")
+}
+
 func TestRustParityViewsClose(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodViewsClose})
 	checkGoGroup(t, c, "Views", "Close")
@@ -127,29 +157,4 @@ func TestRustParityWorkPointsCreate(t *testing.T) {
 func TestRustParityWorkPointsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodWorkPointsList})
 	checkGoGroup(t, c, "WorkPoints", "List")
-}
-
-func TestRustParityWorkPointsListWithOptions(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkPointsList})
-	checkGoGroup(t, c, "WorkPoints", "ListWithOptions")
-}
-
-func TestRustParityWorkSurfacesGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkSurfacesGet})
-	checkGoGroup(t, c, "WorkSurfaces", "Get")
-}
-
-func TestRustParityWorkSurfacesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkSurfacesList})
-	checkGoGroup(t, c, "WorkSurfaces", "List")
-}
-
-func TestRustParityWorkSurfacesRename(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkSurfacesRename})
-	checkGoGroup(t, c, "WorkSurfaces", "Rename")
-}
-
-func TestRustParityWorkSurfacesSetVisible(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkSurfacesSetVisible})
-	checkGoGroup(t, c, "WorkSurfaces", "SetVisible")
 }

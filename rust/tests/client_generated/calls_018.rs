@@ -191,6 +191,34 @@ fn inspect_set_diagnostic_shading() {
 }
 
 #[test]
+fn interaction_begin_pick() {
+    let args: oblikovati_api::wire::BeginPickArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_INTERACTION_BEGIN_PICK,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.interaction().begin_pick(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
+fn interaction_cancel_pick() {
+    let args: oblikovati_api::wire::CancelPickArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_INTERACTION_CANCEL_PICK,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.interaction().cancel_pick(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
 fn interaction_graphics_clear() {
     let fake = super::super::RecordingCaller::new(
         oblikovati_api::wire::METHOD_INTERACTION_GRAPHICS_CLEAR,
@@ -239,26 +267,4 @@ fn interaction_state() {
     );
     let client = oblikovati_api::client::Client::new(fake);
     assert_eq!(client.interaction().state().unwrap_err().0, "recorded");
-}
-
-#[test]
-fn interference_analyze() {
-    let args: oblikovati_api::wire::AnalyzeInterferenceArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_INTERFERENCE_ANALYZE,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.interference().analyze(&args).unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn keymap_export() {
-    let fake =
-        super::super::RecordingCaller::new(oblikovati_api::wire::METHOD_KEYMAP_EXPORT, Vec::new());
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(client.keymap().export().unwrap_err().0, "recorded");
 }

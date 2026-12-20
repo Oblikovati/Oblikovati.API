@@ -33,3 +33,20 @@ func (i Interaction) State() (wire.InteractionState, error) {
 func (i Interaction) SetNotice(message string) (wire.OKResult, error) {
 	return call[wire.OKResult](i.c, wire.MethodInteractionSetNotice, wire.SetNoticeArgs{Message: message})
 }
+
+// BeginPick starts an asynchronous 3D viewport picking session for surfaces (returning UV),
+// ClientGraphics nodes, or point-cloud points. Results arrive via EventViewportPicked.
+//
+// mcp:tool interaction_begin_pick
+// mcp:summary Starts an async 3D viewport picking session (surfaces with UV, graphics nodes, or point clouds).
+func (i Interaction) BeginPick(args wire.BeginPickArgs) (wire.OKResult, error) {
+	return call[wire.OKResult](i.c, wire.MethodInteractionBeginPick, args)
+}
+
+// CancelPick cancels an active viewport picking session by its PickID.
+//
+// mcp:tool interaction_cancel_pick
+// mcp:summary Cancels an active 3D viewport picking session by pickId.
+func (i Interaction) CancelPick(pickID string) (wire.OKResult, error) {
+	return call[wire.OKResult](i.c, wire.MethodInteractionCancelPick, wire.CancelPickArgs{PickID: pickID})
+}

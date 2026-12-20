@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityModelClearSelection(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelClearSelection})
+	checkGoGroup(t, c, "Model", "ClearSelection")
+}
+
+func TestRustParityModelCreateHighlightSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelHighlightSetCreate})
+	checkGoGroup(t, c, "Model", "CreateHighlightSet")
+}
+
 func TestRustParityModelDeleteHighlightSet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelHighlightSetDelete})
 	checkGoGroup(t, c, "Model", "DeleteHighlightSet")
@@ -147,14 +157,4 @@ func TestRustParityParametersAddGroupMember(t *testing.T) {
 func TestRustParityParametersConvert(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodParametersConvert})
 	checkGoGroup(t, c, "Parameters", "Convert")
-}
-
-func TestRustParityParametersDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersDelete})
-	checkGoGroup(t, c, "Parameters", "Delete")
-}
-
-func TestRustParityParametersDeleteDerivedTable(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersDerivedTablesDelete})
-	checkGoGroup(t, c, "Parameters", "DeleteDerivedTable")
 }

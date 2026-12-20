@@ -4,6 +4,59 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nMapEntityResult is the reply of mapEntity: the corresponding entity's reference key, its\nkind (\"face\"), and whether a counterpart was found.\n```"]
+pub struct MapEntityResult {
+    pub key: String => omitted("key", "crate::json::is_zero");
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+    pub found: bool => required("found");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMarkingMenuItem is one radial slot: the command it runs, placed at a quadrant.\n```"]
+pub struct MarkingMenuItem {
+    pub quadrant: crate::types::ScreenQuadrant => required("quadrant");
+    pub command_id: String => required("commandId");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMarkingMenuView is one environment's radial marking menu: up to eight quadrant\nslots plus the linear overflow items below them.\n```"]
+pub struct MarkingMenuView {
+    pub environment: crate::types::Environment => required("environment");
+    pub quadrants: Option<Vec<crate::wire::MarkingMenuItem>> => omitted("quadrants", "crate::json::slice_is_empty");
+    pub overflow: Option<Vec<String>> => omitted("overflow", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMassOverride specifies an explicit mass, centroid, and inertia tensor for a\nvirtual or lumped occurrence during assembly mass-properties rollup.\n```"]
+pub struct MassOverride {
+    pub occurrence_key: String => required("occurrenceKey");
+    pub mass_g: f64 => finite("massG");
+    pub centroid_mm: [f64; 3] => finite("centroidMm");
+#[doc = "```text\n[Ixx, Iyy, Izz, Ixy, Iyz, Izx]\n```"]
+    pub inertia_gmm2: [f64; 6] => finite("inertiaGmm2");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMassPropertiesArgs is the request of [MethodAnalysisMassProperties]: compute the active part's\nor assembly's mass properties. DensityGCm3 is the material density in g/cm³ used for the mass\n(0 ⇒ 1.0, so the mass equals the volume in cm³).\n```"]
+pub struct MassPropertiesArgs {
+#[doc = "```text\nDensityGCm3 overrides the material density (g/cm³). 0 ⇒ the part's assigned material density,\nfalling back to 1.0 when no material is assigned.\n```"]
+    pub density_g_cm3: f64 => omitted_finite("densityGCm3", "crate::json::is_zero");
+#[doc = "```text\nAccuracy is the tessellation fidelity (\"low\"/\"medium\"/\"high\"; empty ⇒ medium).\n```"]
+    pub accuracy: String => omitted("accuracy", "crate::json::is_zero");
+#[doc = "```text\nIncludeAssembly rolls up all non-excluded assembly occurrences when the active document is an assembly.\n```"]
+    pub include_assembly: bool => omitted("includeAssembly", "crate::json::is_zero");
+#[doc = "```text\nShellThicknessCm assigns a uniform wall thickness (cm) for open surface bodies.\n```"]
+    pub shell_thickness_cm: f64 => omitted_finite("shellThicknessCm", "crate::json::is_zero");
+#[doc = "```text\nOverrides supplies virtual or lumped point-mass overrides keyed by OccurrenceKey.\n```"]
+    pub overrides: Option<Vec<crate::wire::MassOverride>> => omitted("overrides", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nMassPropertiesResult is the response of [MethodAnalysisMassProperties]: the part's combined\ngeometry properties (over all its solid bodies), mass, and mass moment of inertia about the\ncentroid. Lengths are millimetres; inertia is g·mm².\n```"]
 pub struct MassPropertiesResult {
     pub volume_mm3: f64 => finite("volumeMm3");
@@ -394,6 +447,10 @@ pub const METHOD_BREP_SECTION_WITH_PLANE: &str = "brep.sectionWithPlane";
 
 pub const METHOD_BREP_SILHOUETTE: &str = "brep.silhouette";
 
+pub const METHOD_BREP_SPLIT_FACES: &str = "brep.splitFaces";
+
+pub const METHOD_BREP_STITCH: &str = "brep.stitch";
+
 pub const METHOD_BREP_TO_DEFINITION: &str = "brep.toDefinition";
 
 pub const METHOD_BREP_TRANSFORM: &str = "brep.transform";
@@ -405,61 +462,3 @@ pub const METHOD_BROWSER_LIST_PANES: &str = "browser.listPanes";
 pub const METHOD_BROWSER_SET_PANE: &str = "browser.setPane";
 
 pub const METHOD_CLIENT_APPS_LIST: &str = "clientApps.list";
-
-pub const METHOD_CLIENT_APPS_REGISTER: &str = "clientApps.register";
-
-pub const METHOD_CLIENT_APPS_UNREGISTER: &str = "clientApps.unregister";
-
-pub const METHOD_CLIENT_GRAPHICS_DELETE: &str = "clientGraphics.delete";
-
-pub const METHOD_CLIENT_GRAPHICS_DELETE_LEGEND: &str = "clientGraphics.deleteLegend";
-
-pub const METHOD_CLIENT_GRAPHICS_LIST: &str = "clientGraphics.list";
-
-pub const METHOD_CLIENT_GRAPHICS_LIST_LEGENDS: &str = "clientGraphics.listLegends";
-
-pub const METHOD_CLIENT_GRAPHICS_LIST_MAPPERS: &str = "clientGraphics.listColorMappers";
-
-pub const METHOD_CLIENT_GRAPHICS_REGISTER_MAPPER: &str = "clientGraphics.registerColorMapper";
-
-pub const METHOD_CLIENT_GRAPHICS_SET: &str = "clientGraphics.set";
-
-pub const METHOD_CLIENT_GRAPHICS_SET_LEGEND: &str = "clientGraphics.setLegend";
-
-pub const METHOD_CLIENT_GRAPHICS_SET_VISIBLE: &str = "clientGraphics.setVisible";
-
-pub const METHOD_CLIENT_GRAPHICS_UPDATE_SCALARS: &str = "clientGraphics.updateScalars";
-
-pub const METHOD_COLLECTIONS_ASSIGN_BODIES: &str = "collections.assignBodies";
-
-pub const METHOD_COLLECTIONS_CREATE: &str = "collections.create";
-
-pub const METHOD_COLLECTIONS_DELETE: &str = "collections.delete";
-
-pub const METHOD_COLLECTIONS_LIST: &str = "collections.list";
-
-pub const METHOD_COLLECTIONS_RENAME: &str = "collections.rename";
-
-pub const METHOD_COLLECTIONS_SET_PROPERTIES: &str = "collections.setProperties";
-
-pub const METHOD_COLOR_SCHEMES_GET_ACTIVE: &str = "colorSchemes.getActive";
-
-pub const METHOD_COLOR_SCHEMES_LIST: &str = "colorSchemes.list";
-
-pub const METHOD_COLOR_SCHEMES_SET_ACTIVE: &str = "colorSchemes.setActive";
-
-pub const METHOD_COMMAND_LINE_SUBMIT: &str = "commandLine.submit";
-
-pub const METHOD_COMMANDS_CREATE: &str = "commands.create";
-
-pub const METHOD_COMMANDS_EXECUTE: &str = "commands.execute";
-
-pub const METHOD_COMMANDS_LIST: &str = "commands.list";
-
-pub const METHOD_COMMANDS_SET_STATE: &str = "commands.setState";
-
-pub const METHOD_CONTACT_SETS_ADD_MEMBER: &str = "contactSets.addMember";
-
-pub const METHOD_CONTACT_SETS_CREATE: &str = "contactSets.create";
-
-pub const METHOD_CONTACT_SETS_DELETE: &str = "contactSets.delete";

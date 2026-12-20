@@ -55,9 +55,10 @@ type BodyRenameArgs struct {
 // which sums all bodies). DensityGCm3 0 ⇒ the part's assigned material density (1.0 g/cm³ when
 // none); Accuracy is "low"/"medium"/"high" (empty ⇒ medium).
 type BodyPhysicalPropertiesArgs struct {
-	BodyIndex   int     `json:"bodyIndex"`
-	DensityGCm3 float64 `json:"densityGCm3,omitempty"`
-	Accuracy    string  `json:"accuracy,omitempty"`
+	BodyIndex        int     `json:"bodyIndex"`
+	DensityGCm3      float64 `json:"densityGCm3,omitempty"`
+	Accuracy         string  `json:"accuracy,omitempty"`
+	ShellThicknessCm float64 `json:"shellThicknessCm,omitempty"`
 }
 
 // BodyListResult is the response of [MethodBodyList].

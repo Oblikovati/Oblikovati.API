@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup18 = []fixtureType{
+	{"wire.SymmetryState", reflect.TypeFor[wire.SymmetryState]()},
+	{"wire.TableRow", reflect.TypeFor[wire.TableRow]()},
+	{"wire.TaskPanelAppliedEvent", reflect.TypeFor[wire.TaskPanelAppliedEvent]()},
+	{"wire.TaskPanelClosedEvent", reflect.TypeFor[wire.TaskPanelClosedEvent]()},
+	{"wire.TaskPanelSpec", reflect.TypeFor[wire.TaskPanelSpec]()},
+	{"wire.TextStyleInfo", reflect.TypeFor[wire.TextStyleInfo]()},
+	{"wire.ThemeChangedEvent", reflect.TypeFor[wire.ThemeChangedEvent]()},
+	{"wire.ThemeSummary", reflect.TypeFor[wire.ThemeSummary]()},
+	{"wire.ThemeView", reflect.TypeFor[wire.ThemeView]()},
 	{"wire.ThreadInfoResult", reflect.TypeFor[wire.ThreadInfoResult]()},
 	{"wire.ThreadTableQueryArgs", reflect.TypeFor[wire.ThreadTableQueryArgs]()},
 	{"wire.ThreadTableQueryResult", reflect.TypeFor[wire.ThreadTableQueryResult]()},
@@ -59,6 +68,7 @@ var fixtureGroup18 = []fixtureType{
 	{"wire.ViewResult", reflect.TypeFor[wire.ViewResult]()},
 	{"wire.ViewTabInfo", reflect.TypeFor[wire.ViewTabInfo]()},
 	{"wire.ViewportLegendSpec", reflect.TypeFor[wire.ViewportLegendSpec]()},
+	{"wire.ViewportPickedEvent", reflect.TypeFor[wire.ViewportPickedEvent]()},
 	{"wire.WebDialogChangedEvent", reflect.TypeFor[wire.WebDialogChangedEvent]()},
 	{"wire.WebDialogSpec", reflect.TypeFor[wire.WebDialogSpec]()},
 	{"wire.WireInfo", reflect.TypeFor[wire.WireInfo]()},

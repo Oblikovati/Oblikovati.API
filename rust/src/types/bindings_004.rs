@@ -3,6 +3,9 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const GEO3_D_ON_FACE: crate::types::Geometric3DConstraintKind =
+    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("onFace"));
+
 pub const GEO3_D_PARALLEL: crate::types::Geometric3DConstraintKind =
     crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("parallel"));
 
@@ -459,6 +462,3 @@ pub const IN_POSITION_VIEW_ALIGNMENT: crate::types::DrawingViewAlignment =
 
 pub const INCLUDE_BY_BASE_POINT: crate::types::PatternBoundaryInclusion =
     crate::types::PatternBoundaryInclusion(128771);
-
-pub const INCLUDE_BY_CENTROID: crate::types::PatternBoundaryInclusion =
-    crate::types::PatternBoundaryInclusion(128770);

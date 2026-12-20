@@ -273,6 +273,27 @@ impl<T: super::Caller> TransientBRep<'_, T> {
             .invoke(crate::wire::METHOD_BREP_OFFSET_FACES, Some(args))
     }
 
+    /// Call `MethodBrepSplitFaces` with the canonical request and response types.
+    /// Example: `client.transient_b_rep().split_faces(&args)`.
+    pub fn split_faces(
+        &self,
+        args: &crate::wire::BrepSplitFacesArgs,
+    ) -> Result<crate::wire::BrepSplitFacesResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_BREP_SPLIT_FACES, Some(args))
+    }
+
+    /// Call `MethodBrepStitch` with the canonical request and response types.
+    /// Example: `client.transient_b_rep().stitch(&args)`.
+    pub fn stitch(
+        &self,
+        args: &crate::wire::BrepStitchArgs,
+    ) -> Result<crate::wire::BrepHandleResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_BREP_STITCH, Some(args))
+    }
+}
+
+impl<T: super::Caller> super::TransientBRep<'_, T> {
     /// Call `MethodBrepToDefinition` with the canonical request and response types.
     /// Example: `client.transient_b_rep().to_definition(&args)`.
     pub fn to_definition(

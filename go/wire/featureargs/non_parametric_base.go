@@ -24,6 +24,12 @@ type NonParametricBaseFeature struct {
 	OutputType string `json:"outputType,omitempty"`
 	// Name is the optional feature display name (defaults to "Base1", "Base2", ...).
 	Name string `json:"name,omitempty"`
+	// ClientID identifies the owning add-in (e.g. "org.oblikovati.openvsp") for in-place edits.
+	ClientID string `json:"clientId,omitempty"`
+	// ClientFeatureID is the add-in's immutable component identifier for lineage preservation.
+	ClientFeatureID string `json:"clientFeatureId,omitempty"`
+	// DrivingParameters lists host parameter names that invalidate this procedural base feature.
+	DrivingParameters []string `json:"drivingParameters,omitempty"`
 }
 
 // Kind reports the feature kind NonParametricBaseFeature creates.

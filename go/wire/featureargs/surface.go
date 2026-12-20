@@ -115,8 +115,9 @@ func (MidSurface) Kind() string { return KindMidSurface }
 
 // Stitch stitches surface bodies into a quilt (or solid) within Tolerance (KindStitch).
 type Stitch struct {
-	Tolerance         string `json:"tolerance,omitempty"`
-	MaintainAsSurface bool   `json:"maintainAsSurface,omitempty"`
+	Tolerance         string   `json:"tolerance,omitempty"`
+	MaintainAsSurface bool     `json:"maintainAsSurface,omitempty"`
+	TargetBodyKeys    []string `json:"targetBodyKeys,omitempty"`
 }
 
 // Kind reports the feature kind Stitch creates.

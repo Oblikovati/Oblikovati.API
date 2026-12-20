@@ -678,6 +678,10 @@ const (
 	MethodViewGetCamera = "view.getCamera"
 	MethodViewSetCamera = "view.setCamera"
 
+	// Live viewport clipping planes (up to 6 active section planes with optional cap fill).
+	MethodViewGetClippingPlanes = "view.getClippingPlanes"
+	MethodViewSetClippingPlanes = "view.setClippingPlanes"
+
 	MethodViewportCapture        = "viewport.capture"
 	MethodViewportCaptureWindow  = "viewport.captureWindow"
 	MethodViewportSetNormalDebug = "viewport.setNormalDebug"
@@ -783,6 +787,8 @@ const (
 	MethodBrepImprint              = "brep.imprint"
 	MethodBrepIdenticalBodies      = "brep.identicalBodies"
 	MethodBrepCreateFromDefinition = "brep.createFromDefinition"
+	MethodBrepStitch               = "brep.stitch"
+	MethodBrepSplitFaces           = "brep.splitFaces"
 	MethodBrepDescribe             = "brep.describe"
 	MethodBrepList                 = "brep.list"
 	MethodBrepDelete               = "brep.delete"
@@ -825,8 +831,10 @@ const (
 	// undoing or redoing as many steps as needed in one call. Returns [TransactionHistory].
 	MethodTransactionJumpTo = "transaction.jumpTo"
 
-	MethodInteractionState     = "interaction.state"
-	MethodInteractionSetNotice = "interaction.setNotice"
+	MethodInteractionState      = "interaction.state"
+	MethodInteractionSetNotice  = "interaction.setNotice"
+	MethodInteractionBeginPick  = "interaction.beginPick"
+	MethodInteractionCancelPick = "interaction.cancelPick"
 
 	MethodScriptRun = "scripts.run"
 
@@ -1057,6 +1065,9 @@ const (
 	// EventPromptAnswered delivers a pending prompt's answer
 	// (see [PromptAnsweredEvent], M05-F09 #616).
 	EventPromptAnswered = "prompt.answered"
+	// EventViewportPicked delivers an interactive 3D surface-UV or point-cloud pick
+	// started by [MethodInteractionBeginPick] (see [ViewportPickedEvent]).
+	EventViewportPicked = "viewport.picked"
 	// EventMiniToolbarChanged streams a mini-toolbar control edit
 	// (see [MiniToolbarChangedEvent], M05-F07 #614).
 	EventMiniToolbarChanged = "miniToolbar.changed"

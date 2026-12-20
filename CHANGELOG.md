@@ -8,6 +8,10 @@ not part of the semver string). See [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+### Added
+
+- feat(api): add B-Rep stitch/splitFaces, async viewport picking, live clipping planes, assembly/thin-shell mass rollup, IGES/scoped export, and procedural NonParametricBaseFeature lineage metadata
+
 ## [0.170.0] - 2026-12-08
 
 ### Added

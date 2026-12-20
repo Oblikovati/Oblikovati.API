@@ -4,6 +4,66 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nExpressionListInfo is the JSON shape of a parameter's multi-value choices.\nAn absent/empty Expressions means the parameter is single-valued.\n```"]
+pub struct ExpressionListInfo {
+    pub expressions: Option<Vec<String>> => omitted("expressions", "crate::json::slice_is_empty");
+    pub allow_custom_values: bool => omitted("allowCustomValues", "crate::json::is_zero");
+    pub custom_order: bool => omitted("customOrder", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExpressionValidResult reports whether an expression is valid for the target\ncategory, with the parse/dimension error when not (response of\n[MethodUnitsIsExpressionValid]).\n```"]
+pub struct ExpressionValidResult {
+    pub valid: bool => required("valid");
+    pub error: String => omitted("error", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExpressionWithTypeArgs is the request of the expression methods that need a\ntarget category: [MethodUnitsGetValueFromExpression],\n[MethodUnitsIsExpressionValid], and [MethodUnitsCompatibleUnits]. UnitsType\nis a types.UnitsType spelling.\n```"]
+pub struct ExpressionWithTypeArgs {
+    pub expression: String => required("expression");
+    pub units_type: String => required("unitsType");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFaceCurvatureSample holds principal, Gaussian, and mean curvature at one (u, v)\nsample point on a face. K1/K2/Mean are in 1/cm; Gaussian is in 1/cm²; Dir1/Dir2\nare unit principal curvature direction vectors.\n```"]
+pub struct FaceCurvatureSample {
+    pub k1: f64 => finite("k1");
+    pub k2: f64 => finite("k2");
+    pub dir1: [f64; 3] => finite("dir1");
+    pub dir2: [f64; 3] => finite("dir2");
+    pub gaussian: f64 => finite("gaussian");
+    pub mean: f64 => finite("mean");
+}
+}
+
+pub const FACE_EVAL_CLOSEST_POINT: &str = "closestPoint";
+
+pub const FACE_EVAL_CURVATURE: &str = "curvature";
+
+pub const FACE_EVAL_NORMAL_AT_PARAM: &str = "normalAtParam";
+
+pub const FACE_EVAL_POINT_AT_PARAM: &str = "pointAtParam";
+
+pub const FACE_EVAL_SECOND_DERIVATIVES: &str = "secondDerivatives";
+
+pub const FACE_EVAL_TANGENTS: &str = "tangents";
+
+generated_dto! {
+#[doc = "```text\nFaceEvaluateArgs is the request of [MethodBodyFaceEvaluate]: a batched evaluation of one\nface's surface, addressed by reference key. BodyKey (preferred when non-empty) or BodyIndex\nselects the body. Inputs is a flat array — (u, v) parameter pairs for the parametric modes,\nor (x, y, z) point triples (database units, cm) for closestPoint.\nBatching matters: callers that sample a surface densely (surface-following toolpaths,\ndrop-cutter projection) issue one request, not one per point.\n```"]
+pub struct FaceEvaluateArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
+    pub face_key: String => required("faceKey");
+    pub mode: String => required("mode");
+    pub inputs: Option<Vec<f64>> => omitted_finite("inputs", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nFaceEvaluateResult is the response of [MethodBodyFaceEvaluate]. Only the arrays relevant to\nthe requested mode are populated; each is parallel to the inputs (flat xyz triples for\npoints/normals/tangents, uv pairs for UVs, per-sample structs for curvature/secondDerivatives).\nParamRange is always returned as [uMin, vMin, uMax, vMax] (infinite surface domains are clamped\nto a finite window). Points and tangents are in database units (cm); normals are unit vectors.\n```"]
 pub struct FaceEvaluateResult {
     pub points: Option<Vec<f64>> => omitted_finite("points", "crate::json::slice_is_empty");
@@ -395,57 +455,5 @@ pub struct FlatBendLineInfo {
     pub start: crate::types::Point2d => raw(rename = "start");
     pub end: crate::types::Point2d => raw(rename = "end");
     pub angle: f64 => finite("angle");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatEdgeInfo is one classified edge of the developed flat: the fold/tangent line segment\n(in flat 2D, database units cm) and its type, plus the bend angle for a fold line.\n```"]
-pub struct FlatEdgeInfo {
-    pub start: crate::types::Point2d => raw(rename = "start");
-    pub end: crate::types::Point2d => raw(rename = "end");
-    pub type_: String => required("type");
-    pub angle: f64 => omitted_finite("angle", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatFaceInfo is one classified flat face: its type (\"front\"/\"back\"/…) and developed area\n(cm²).\n```"]
-pub struct FlatFaceInfo {
-    pub type_: String => required("type");
-    pub area: f64 => finite("area");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatPatternInfo is the developed flat: its 2D extents (the footprint bounding box in\nbase-plane coordinates), the gauge, the developed footprint area, and the fold lines. All\nlengths are in database units (cm), matching the rest of the sheet-metal surface; areas in\ncm². It lets an add-in size stock and place bend lines before cutting.\n```"]
-pub struct FlatPatternInfo {
-    pub extents: crate::types::Box2d => required("extents");
-    pub thickness: f64 => finite("thickness");
-    pub area: f64 => finite("area");
-    pub bends: Option<Vec<crate::wire::FlatBendLineInfo>> => required("bends");
-#[doc = "```text\nPunches are the punch instances developed into this flat (#1963), the same list\nflatPattern.listPunches reports.\n```"]
-    pub punches: Option<Vec<crate::wire::FlatPunchInfo>> => omitted("punches", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatPatternOrientationInfo is one orientation, as reported by listOrientations and returned\nby addOrientation/activateOrientation. AlignmentRotation is in degrees; Length and Width are\nthe flat's extents under this orientation (database units, cm). AlignmentAxis is a topology\nreference key, empty when the orientation uses the part's natural axes.\n```"]
-pub struct FlatPatternOrientationInfo {
-    pub name: String => required("name");
-    pub alignment_type: String => required("alignmentType");
-    pub alignment_rotation: f64 => finite("alignmentRotation");
-    pub alignment_axis: String => omitted("alignmentAxis", "crate::json::is_zero");
-    pub flip_alignment_axis: bool => omitted("flipAlignmentAxis", "crate::json::is_zero");
-    pub flip_base_face: bool => omitted("flipBaseFace", "crate::json::is_zero");
-    pub active: bool => omitted("active", "crate::json::is_zero");
-    pub length: f64 => finite("length");
-    pub width: f64 => finite("width");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatPatternSettings is the per-document flat-pattern settings. DeferUpdate suppresses the\nautomatic flat-pattern recompute, so a heavy flat is only developed on demand.\n```"]
-pub struct FlatPatternSettings {
-    pub defer_update: bool => required("deferUpdate");
 }
 }

@@ -4,6 +4,58 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFlatEdgeInfo is one classified edge of the developed flat: the fold/tangent line segment\n(in flat 2D, database units cm) and its type, plus the bend angle for a fold line.\n```"]
+pub struct FlatEdgeInfo {
+    pub start: crate::types::Point2d => raw(rename = "start");
+    pub end: crate::types::Point2d => raw(rename = "end");
+    pub type_: String => required("type");
+    pub angle: f64 => omitted_finite("angle", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlatFaceInfo is one classified flat face: its type (\"front\"/\"back\"/…) and developed area\n(cm²).\n```"]
+pub struct FlatFaceInfo {
+    pub type_: String => required("type");
+    pub area: f64 => finite("area");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlatPatternInfo is the developed flat: its 2D extents (the footprint bounding box in\nbase-plane coordinates), the gauge, the developed footprint area, and the fold lines. All\nlengths are in database units (cm), matching the rest of the sheet-metal surface; areas in\ncm². It lets an add-in size stock and place bend lines before cutting.\n```"]
+pub struct FlatPatternInfo {
+    pub extents: crate::types::Box2d => required("extents");
+    pub thickness: f64 => finite("thickness");
+    pub area: f64 => finite("area");
+    pub bends: Option<Vec<crate::wire::FlatBendLineInfo>> => required("bends");
+#[doc = "```text\nPunches are the punch instances developed into this flat (#1963), the same list\nflatPattern.listPunches reports.\n```"]
+    pub punches: Option<Vec<crate::wire::FlatPunchInfo>> => omitted("punches", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlatPatternOrientationInfo is one orientation, as reported by listOrientations and returned\nby addOrientation/activateOrientation. AlignmentRotation is in degrees; Length and Width are\nthe flat's extents under this orientation (database units, cm). AlignmentAxis is a topology\nreference key, empty when the orientation uses the part's natural axes.\n```"]
+pub struct FlatPatternOrientationInfo {
+    pub name: String => required("name");
+    pub alignment_type: String => required("alignmentType");
+    pub alignment_rotation: f64 => finite("alignmentRotation");
+    pub alignment_axis: String => omitted("alignmentAxis", "crate::json::is_zero");
+    pub flip_alignment_axis: bool => omitted("flipAlignmentAxis", "crate::json::is_zero");
+    pub flip_base_face: bool => omitted("flipBaseFace", "crate::json::is_zero");
+    pub active: bool => omitted("active", "crate::json::is_zero");
+    pub length: f64 => finite("length");
+    pub width: f64 => finite("width");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlatPatternSettings is the per-document flat-pattern settings. DeferUpdate suppresses the\nautomatic flat-pattern recompute, so a heavy flat is only developed on demand.\n```"]
+pub struct FlatPatternSettings {
+    pub defer_update: bool => required("deferUpdate");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nFlatPunchInfo is one punch instance in the developed flat — the data a nest, a DXF punch layer\nor a punch note needs (#1963): which punch it came from, where its outline sits and how it is\nturned in the flat, whether it was punched from the front or the back, and how deep it goes.\n\nDepth is only meaningful when HasDepth is set: a through punch has no depth, and reporting one\nas 0 would read as a zero-deep punch rather than a cut clean through.\n```"]
 pub struct FlatPunchInfo {
     pub id: String => required("id");
@@ -409,55 +461,5 @@ pub struct ImportPDFResult {
     pub is3_d: bool => required("is3D");
     pub entity_count: i64 => required("entityCount");
     pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nImportRequest is the request of [MethodDocumentsImport]: read the file at Path\n(interpreted as Format — an [oblikovati.org/api/types.ExchangeFormat] string) into the\nactive part as an imported-body feature. Options carries free-form translator knobs\n(e.g. \"weldTolerance\"); unknown keys are ignored.\n```"]
-pub struct ImportRequest {
-    pub path: String => required("path");
-    pub format: String => required("format");
-    pub options: Option<std::collections::BTreeMap<String, String>> => omitted("options", "crate::json::map_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nImportResponse is the reply of [MethodDocumentsImport]: how many bodies were\nimported, whether the (first) body came in as a watertight solid (vs an open\nsurface body), and any non-fatal warnings (non-manifold edges, dropped attributes).\n```"]
-pub struct ImportResponse {
-    pub body_count: i64 => required("bodyCount");
-    pub solid: bool => required("solid");
-    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nImportStyleLibraryArgs is the request of [MethodStylesImportLibrary]: the path to a style\nlibrary file to load into the cascade.\n```"]
-pub struct ImportStyleLibraryArgs {
-    pub path: String => required("path");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nIncludeSketch2DArgs is the request of [MethodSketch3DIncludeSketch]: include geometry of\nan existing 2D sketch into a 3D sketch as associative reference geometry, lifted through\nthe 2D sketch's host plane. SketchIndex is the target 3D sketch; SourceSketchIndex is\nthe source 2D sketch; EntityIDs are the session ids of the 2D points/curves to include.\n```"]
-pub struct IncludeSketch2DArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub source_sketch_index: i64 => required("sourceSketchIndex");
-    pub entity_i_ds: Option<Vec<u64>> => required("entityIDs");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nIncludeSketch3DArgs is the request of [MethodSketch3DInclude]: include referenced part\ngeometry (edges/vertices, by reference key) into a 3D sketch as associative reference\ngeometry. Refs are the reference keys of the part edges/vertices to include.\n```"]
-pub struct IncludeSketch3DArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub refs: Option<Vec<String>> => required("refs");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nIncludeSketch3DResult is the response of [MethodSketch3DInclude]: the session ids of the\ncreated included entities, and whether every reference resolved (Healthy false ⇒ a\nreference was lost, its include skipped).\n```"]
-pub struct IncludeSketch3DResult {
-    pub created: Option<Vec<u64>> => omitted("created", "crate::json::slice_is_empty");
-    pub healthy: bool => required("healthy");
 }
 }

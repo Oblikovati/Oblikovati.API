@@ -9,6 +9,13 @@ import (
 )
 
 var fixtureGroup12 = []fixtureType{
+	{"wire.LightListResult", reflect.TypeFor[wire.LightListResult]()},
+	{"wire.LightingStyleInfo", reflect.TypeFor[wire.LightingStyleInfo]()},
+	{"wire.LightingStyleListResult", reflect.TypeFor[wire.LightingStyleListResult]()},
+	{"wire.LightingStyleView", reflect.TypeFor[wire.LightingStyleView]()},
+	{"wire.LineStyleInfo", reflect.TypeFor[wire.LineStyleInfo]()},
+	{"wire.ListAddInsResult", reflect.TypeFor[wire.ListAddInsResult]()},
+	{"wire.ListAppearancesResult", reflect.TypeFor[wire.ListAppearancesResult]()},
 	{"wire.ListAttachmentsArgs", reflect.TypeFor[wire.ListAttachmentsArgs]()},
 	{"wire.ListAttachmentsResult", reflect.TypeFor[wire.ListAttachmentsResult]()},
 	{"wire.ListAttributeSetsArgs", reflect.TypeFor[wire.ListAttributeSetsArgs]()},
@@ -82,11 +89,4 @@ var fixtureGroup12 = []fixtureType{
 	{"wire.LoadFullDocumentArgs", reflect.TypeFor[wire.LoadFullDocumentArgs]()},
 	{"wire.LocateUsingPointArgs", reflect.TypeFor[wire.LocateUsingPointArgs]()},
 	{"wire.LocateUsingPointResult", reflect.TypeFor[wire.LocateUsingPointResult]()},
-	{"wire.LocatedEntityInfo", reflect.TypeFor[wire.LocatedEntityInfo]()},
-	{"wire.LogLineSpec", reflect.TypeFor[wire.LogLineSpec]()},
-	{"wire.LogRecord", reflect.TypeFor[wire.LogRecord]()},
-	{"wire.LogsResult", reflect.TypeFor[wire.LogsResult]()},
-	{"wire.LogsTailArgs", reflect.TypeFor[wire.LogsTailArgs]()},
-	{"wire.ManipulatorDragEvent", reflect.TypeFor[wire.ManipulatorDragEvent]()},
-	{"wire.ManipulatorHandleSpec", reflect.TypeFor[wire.ManipulatorHandleSpec]()},
 }

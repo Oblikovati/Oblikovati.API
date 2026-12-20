@@ -260,6 +260,16 @@ pub struct BeginMessageSectionResult {
 }
 
 generated_dto! {
+#[doc = "```text\nBeginPickArgs is the request of [MethodInteractionBeginPick]: start an async\n3D viewport picking session for surfaces (with UV coordinates), ClientGraphics\nnodes, or point clouds. Results arrive asynchronously as [ViewportPickedEvent].\n```"]
+pub struct BeginPickArgs {
+    pub pick_id: String => required("pickId");
+    pub prompt: String => omitted("prompt", "crate::json::is_zero");
+    pub accepts: Option<Vec<String>> => omitted("accepts", "crate::json::slice_is_empty");
+    pub multi: bool => omitted("multi", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nBeginProgressArgs is the request of [MethodProgressBegin]: start a progress bar of\nSteps steps with an initial message. Bars nest safely — each begin returns its own\nid and the status bar shows the innermost live bar.\n```"]
 pub struct BeginProgressArgs {
     pub steps: i64 => required("steps");

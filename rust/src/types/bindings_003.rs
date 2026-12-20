@@ -391,6 +391,9 @@ pub const FORMAT_E57: crate::types::ExchangeFormat =
 pub const FORMAT_GLTF: crate::types::ExchangeFormat =
     crate::types::ExchangeFormat(std::borrow::Cow::Borrowed("gltf"));
 
+pub const FORMAT_IGES: crate::types::ExchangeFormat =
+    crate::types::ExchangeFormat(std::borrow::Cow::Borrowed("iges"));
+
 pub const FORMAT_LAS: crate::types::ExchangeFormat =
     crate::types::ExchangeFormat(std::borrow::Cow::Borrowed("las"));
 
@@ -459,6 +462,3 @@ pub const GEO3_D_HELICAL: crate::types::Geometric3DConstraintKind =
 
 pub const GEO3_D_MIDPOINT: crate::types::Geometric3DConstraintKind =
     crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("midpoint"));
-
-pub const GEO3_D_ON_FACE: crate::types::Geometric3DConstraintKind =
-    crate::types::Geometric3DConstraintKind(std::borrow::Cow::Borrowed("onFace"));
