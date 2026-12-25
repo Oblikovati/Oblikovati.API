@@ -4,6 +4,13 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDrivingParametersResult lists the parameter names an expression references\n(response of [MethodUnitsGetDrivingParameters]).\n```"]
+pub struct DrivingParametersResult {
+    pub names: Option<Vec<String>> => required("names");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDuplicateAssetArgs creates a custom asset by copying an existing one under a new name\n([MethodAppearancesCreate]/[MethodMaterialsCreate]).\n```"]
 pub struct DuplicateAssetArgs {
     pub base_id: String => required("baseId");
@@ -450,12 +457,5 @@ generated_dto! {
 pub struct ExportResponse {
     pub triangle_count: i64 => required("triangleCount");
     pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExpressionArgs is the request of the expression methods that auto-detect the\nunit: [MethodUnitsGetDatabaseUnitsFromExpression],\n[MethodUnitsGetLocaleCorrectedExpression], and\n[MethodUnitsGetDrivingParameters].\n```"]
-pub struct ExpressionArgs {
-    pub expression: String => required("expression");
 }
 }

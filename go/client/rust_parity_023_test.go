@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityViewSetMeshColors(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewportSetMeshColors})
+	checkGoGroup(t, c, "View", "SetMeshColors")
+}
+
+func TestRustParityViewSetNormalDebug(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewportSetNormalDebug})
+	checkGoGroup(t, c, "View", "SetNormalDebug")
+}
+
 func TestRustParityViewSetOrientation(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodViewSetOrientation})
 	checkGoGroup(t, c, "View", "SetOrientation")
@@ -147,14 +157,4 @@ func TestRustParityWorkPlanesListWithOptions(t *testing.T) {
 func TestRustParityWorkPlanesRedefine(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodWorkPlanesRedefine})
 	checkGoGroup(t, c, "WorkPlanes", "Redefine")
-}
-
-func TestRustParityWorkPointsCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkPointsCreate})
-	checkGoGroup(t, c, "WorkPoints", "Create")
-}
-
-func TestRustParityWorkPointsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkPointsList})
-	checkGoGroup(t, c, "WorkPoints", "List")
 }

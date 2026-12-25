@@ -300,6 +300,15 @@ impl<T: super::Caller> Assembly<'_, T> {
         self.0.invoke(crate::wire::METHOD_ASSEMBLY_COPY, Some(args))
     }
 
+    /// Call `MethodAssemblyCopy` with the canonical request and response types.
+    /// Example: `client.assembly().copy_components(&args)`.
+    pub fn copy_components(
+        &self,
+        args: &crate::wire::CopyComponentsArgs,
+    ) -> Result<crate::wire::NewOccurrencesResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_ASSEMBLY_COPY, Some(args))
+    }
+
     /// Call `MethodAssemblyDeriveBreakLink` with the canonical request and response types.
     /// Example: `client.assembly().derive_break_link(&args)`.
     pub fn derive_break_link(
@@ -408,17 +417,5 @@ impl<T: super::Caller> Assembly<'_, T> {
     ) -> Result<crate::wire::DeletePatternResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_ASSEMBLY_PATTERN_DELETE, Some(args))
-    }
-
-    /// Call `MethodAssemblyPatternElementReposition` with the canonical request and response types.
-    /// Example: `client.assembly().pattern_element_reposition(&args)`.
-    pub fn pattern_element_reposition(
-        &self,
-        args: &crate::wire::RepositionPatternElementArgs,
-    ) -> Result<crate::wire::PatternInfo, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_ASSEMBLY_PATTERN_ELEMENT_REPOSITION,
-            Some(args),
-        )
     }
 }

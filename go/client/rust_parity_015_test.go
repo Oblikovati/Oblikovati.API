@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityParametersAddGroupMember(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersGroupsAddMember})
+	checkGoGroup(t, c, "Parameters", "AddGroupMember")
+}
+
+func TestRustParityParametersConvert(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersConvert})
+	checkGoGroup(t, c, "Parameters", "Convert")
+}
+
 func TestRustParityParametersDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodParametersDelete})
 	checkGoGroup(t, c, "Parameters", "Delete")
@@ -147,14 +157,4 @@ func TestRustParityPartDesignViewsCopy(t *testing.T) {
 func TestRustParityPartDesignViewsDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPartDesignViewsDelete})
 	checkGoGroup(t, c, "PartDesignViews", "Delete")
-}
-
-func TestRustParityPartDesignViewsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPartDesignViewsList})
-	checkGoGroup(t, c, "PartDesignViews", "List")
-}
-
-func TestRustParityPartDesignViewsRename(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPartDesignViewsRename})
-	checkGoGroup(t, c, "PartDesignViews", "Rename")
 }

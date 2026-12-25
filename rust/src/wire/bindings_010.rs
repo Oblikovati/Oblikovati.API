@@ -4,6 +4,13 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nExpressionArgs is the request of the expression methods that auto-detect the\nunit: [MethodUnitsGetDatabaseUnitsFromExpression],\n[MethodUnitsGetLocaleCorrectedExpression], and\n[MethodUnitsGetDrivingParameters].\n```"]
+pub struct ExpressionArgs {
+    pub expression: String => required("expression");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nExpressionListInfo is the JSON shape of a parameter's multi-value choices.\nAn absent/empty Expressions means the parameter is single-valued.\n```"]
 pub struct ExpressionListInfo {
     pub expressions: Option<Vec<String>> => omitted("expressions", "crate::json::slice_is_empty");
@@ -446,14 +453,5 @@ pub struct FitPointCloudPlaneResult {
     pub work_plane: String => required("workPlane");
     pub origin: crate::types::Point => raw(rename = "origin");
     pub normal: crate::types::Point => raw(rename = "normal");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatBendLineInfo is one fold line in the flat pattern: the segment (in base-plane 2D, cm)\nand the bend angle in degrees — what a DXF export draws on the bend layer.\n```"]
-pub struct FlatBendLineInfo {
-    pub start: crate::types::Point2d => raw(rename = "start");
-    pub end: crate::types::Point2d => raw(rename = "end");
-    pub angle: f64 => finite("angle");
 }
 }

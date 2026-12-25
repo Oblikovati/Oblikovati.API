@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParitySketch3DPaths(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DPaths})
+	checkGoGroup(t, c, "Sketch3D", "Paths")
+}
+
+func TestRustParitySketch3DProfiles(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DProfiles})
+	checkGoGroup(t, c, "Sketch3D", "Profiles")
+}
+
 func TestRustParitySketch3DReferenceKey(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketch3DReferenceKey})
 	checkGoGroup(t, c, "Sketch3D", "ReferenceKey")
@@ -147,14 +157,4 @@ func TestRustParitySketchDimensions(t *testing.T) {
 func TestRustParitySketchEdit(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchEdit})
 	checkGoGroup(t, c, "Sketch", "Edit")
-}
-
-func TestRustParitySketchEditText(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchEditText})
-	checkGoGroup(t, c, "Sketch", "EditText")
-}
-
-func TestRustParitySketchEntities(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchEntities})
-	checkGoGroup(t, c, "Sketch", "Entities")
 }

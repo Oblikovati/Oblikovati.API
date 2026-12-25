@@ -574,6 +574,7 @@ const (
 	MethodAssemblyConstraintsAddCustom             = "assemblyConstraints.addCustom"
 	MethodAssemblyConstraintsDelete                = "assemblyConstraints.delete"
 	MethodAssemblyConstraintsSetLimits             = "assemblyConstraints.setLimits"
+	MethodAssemblyConstraintsSetValue              = "assemblyConstraints.setValue"
 	MethodAssemblyConstraintsSolve                 = "assemblyConstraints.solve"
 	MethodAssemblyConstraintsHealth                = "assemblyConstraints.health"
 

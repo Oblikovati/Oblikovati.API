@@ -9,6 +9,7 @@ import (
 )
 
 var fixtureGroup16 = []fixtureType{
+	{"wire.SetBlockDefinitionColorArgs", reflect.TypeFor[wire.SetBlockDefinitionColorArgs]()},
 	{"wire.SetBlockInstanceColorArgs", reflect.TypeFor[wire.SetBlockInstanceColorArgs]()},
 	{"wire.SetBrowserPaneArgs", reflect.TypeFor[wire.SetBrowserPaneArgs]()},
 	{"wire.SetCameraArgs", reflect.TypeFor[wire.SetCameraArgs]()},
@@ -20,6 +21,7 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.SetColorSchemeArgs", reflect.TypeFor[wire.SetColorSchemeArgs]()},
 	{"wire.SetCommandStateArgs", reflect.TypeFor[wire.SetCommandStateArgs]()},
 	{"wire.SetConstraintLimitsArgs", reflect.TypeFor[wire.SetConstraintLimitsArgs]()},
+	{"wire.SetConstraintValueArgs", reflect.TypeFor[wire.SetConstraintValueArgs]()},
 	{"wire.SetContextMenuArgs", reflect.TypeFor[wire.SetContextMenuArgs]()},
 	{"wire.SetDimensionInspectionArgs", reflect.TypeFor[wire.SetDimensionInspectionArgs]()},
 	{"wire.SetDimensionTextStyleArgs", reflect.TypeFor[wire.SetDimensionTextStyleArgs]()},
@@ -87,6 +89,4 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.SetSplineHandleArgs", reflect.TypeFor[wire.SetSplineHandleArgs]()},
 	{"wire.SetStandardArgs", reflect.TypeFor[wire.SetStandardArgs]()},
 	{"wire.SetStatusTextArgs", reflect.TypeFor[wire.SetStatusTextArgs]()},
-	{"wire.SetSuppressedArgs", reflect.TypeFor[wire.SetSuppressedArgs]()},
-	{"wire.SetTextFontArgs", reflect.TypeFor[wire.SetTextFontArgs]()},
 }

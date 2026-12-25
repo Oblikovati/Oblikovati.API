@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityUIRegisterParallelEnvironment(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIRegisterParallelEnvironment})
+	checkGoGroup(t, c, "UI", "RegisterParallelEnvironment")
+}
+
+func TestRustParityUISearch(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUISearch})
+	checkGoGroup(t, c, "UI", "Search")
+}
+
 func TestRustParityUISetContextMenu(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUISetContextMenu})
 	checkGoGroup(t, c, "UI", "SetContextMenu")
@@ -147,14 +157,4 @@ func TestRustParityViewSetClippingPlanes(t *testing.T) {
 func TestRustParityViewSetDisplayMode(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodViewSetDisplayMode})
 	checkGoGroup(t, c, "View", "SetDisplayMode")
-}
-
-func TestRustParityViewSetMeshColors(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewportSetMeshColors})
-	checkGoGroup(t, c, "View", "SetMeshColors")
-}
-
-func TestRustParityViewSetNormalDebug(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewportSetNormalDebug})
-	checkGoGroup(t, c, "View", "SetNormalDebug")
 }

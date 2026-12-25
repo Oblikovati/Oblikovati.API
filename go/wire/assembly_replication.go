@@ -133,8 +133,18 @@ type MirrorIntoPartArgs struct {
 
 // CopyComponentsArgs is the request of [MethodAssemblyCopy]: add an independent copy of
 // each Source occurrence (by session id) — same component and placement, a new instance.
+//
+// NameSuffix goes after the name of the source and before its instance number: "Bolt:1" with
+// "_CPY" gives "Bolt_CPY:1". If that name is in use, the copy gets the next free instance number.
+// "" ⇒ the host names the copy as the next instance of the source.
+//
+// CopyRelationships also copies the constraints and joints whose components are all in Sources, and
+// attaches them to the copies. A relationship to a component outside Sources is not copied, because
+// it would hold the copy at the position of its source.
 type CopyComponentsArgs struct {
-	Sources []uint64 `json:"sources"`
+	Sources           []uint64 `json:"sources"`
+	NameSuffix        string   `json:"nameSuffix,omitempty"`
+	CopyRelationships bool     `json:"copyRelationships,omitempty"`
 }
 
 // SubstituteComponentsArgs is the request of [MethodAssemblySubstitute]: suppress the

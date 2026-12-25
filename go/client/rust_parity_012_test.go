@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityGraphicsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsList})
+	checkGoGroup(t, c, "Graphics", "List")
+}
+
+func TestRustParityGraphicsRegisterColorMapper(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsRegisterMapper})
+	checkGoGroup(t, c, "Graphics", "RegisterColorMapper")
+}
+
 func TestRustParityGraphicsSet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodClientGraphicsSet})
 	checkGoGroup(t, c, "Graphics", "Set")
@@ -147,14 +157,4 @@ func TestRustParityKeymapSetChord(t *testing.T) {
 func TestRustParityLODRepsActivate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodLODRepsActivate})
 	checkGoGroup(t, c, "LODReps", "Activate")
-}
-
-func TestRustParityLODRepsCapture(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLODRepsCapture})
-	checkGoGroup(t, c, "LODReps", "Capture")
-}
-
-func TestRustParityLODRepsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLODRepsDelete})
-	checkGoGroup(t, c, "LODReps", "Delete")
 }

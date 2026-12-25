@@ -14,8 +14,8 @@
 {"Name":"wire.ConvexityEdgesResult","Case":"filled","Payload":{"edges":[{"key":"example \u003c\u0026\u003e 日本語","point":[1.25],"kind":"example \u003c\u0026\u003e 日本語"}]},"Canonical":{"edges":[{"key":"example \u003c\u0026\u003e 日本語","point":[1.25],"kind":"example \u003c\u0026\u003e 日本語"}]},"Error":""}
 {"Name":"wire.ConvexityEdgesResult","Case":"empty","Payload":{},"Canonical":{},"Error":""}
 {"Name":"wire.CopyComponentsArgs","Case":"zero","Payload":{"sources":null},"Canonical":{"sources":null},"Error":""}
-{"Name":"wire.CopyComponentsArgs","Case":"filled","Payload":{"sources":[7]},"Canonical":{"sources":[7]},"Error":""}
-{"Name":"wire.CopyComponentsArgs","Case":"empty","Payload":{"sources":[]},"Canonical":{"sources":[]},"Error":""}
+{"Name":"wire.CopyComponentsArgs","Case":"filled","Payload":{"sources":[7],"nameSuffix":"example \u003c\u0026\u003e 日本語","copyRelationships":true},"Canonical":{"sources":[7],"nameSuffix":"example \u003c\u0026\u003e 日本語","copyRelationships":true},"Error":""}
+{"Name":"wire.CopyComponentsArgs","Case":"empty","Payload":{"sources":[],"nameSuffix":"example \u003c\u0026\u003e 日本語","copyRelationships":true},"Canonical":{"sources":[],"nameSuffix":"example \u003c\u0026\u003e 日本語","copyRelationships":true},"Error":""}
 {"Name":"wire.CopyPartDesignViewArgs","Case":"zero","Payload":{"sourceId":0},"Canonical":{"sourceId":0},"Error":""}
 {"Name":"wire.CopyPartDesignViewArgs","Case":"filled","Payload":{"sourceId":7,"name":"example \u003c\u0026\u003e 日本語"},"Canonical":{"sourceId":7,"name":"example \u003c\u0026\u003e 日本語"},"Error":""}
 {"Name":"wire.CopyPartDesignViewArgs","Case":"empty","Payload":{"sourceId":7,"name":"example \u003c\u0026\u003e 日本語"},"Canonical":{"sourceId":7,"name":"example \u003c\u0026\u003e 日本語"},"Error":""}

@@ -167,6 +167,14 @@ pub struct SetConstraintLimitsArgs {
 }
 
 generated_dto! {
+#[doc = "```text\nSetConstraintValueArgs is the request of [MethodAssemblyConstraintsSetValue]: change the driven\nValue of the constraint with id ID and re-solve. The constraint keeps its id, name, geometry, and\nlimits, so references to it stay valid. Value has the unit of the kind: an offset or a distance\nper revolution in cm, an angle in radians, or a ratio. The host refuses a constraint kind that has\nno driven value. Value is always sent, because 0 is a usual target.\n```"]
+pub struct SetConstraintValueArgs {
+    pub id: u64 => required("id");
+    pub value: f64 => finite("value");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetContextMenuArgs is the request of [MethodUISetContextMenu]: replace an\nadd-in's injected entries for one browser node kind (e.g. \"feature\", \"sketch\",\n\"body\"; \"\" injects into every node's menu) — the OnContextMenu equivalent,\ndeclarative so no round-trip happens while the menu is open.\n```"]
 pub struct SetContextMenuArgs {
     pub add_in: String => required("addin");
@@ -447,12 +455,5 @@ generated_dto! {
 #[doc = "```text\nSetModelReferenceArgs is the request of [MethodDrawingSetModelReference]: the full\ndocument name of the model the drawing documents (its title-block fields resolve\nagainst this model's iProperties). An empty name clears the reference.\n```"]
 pub struct SetModelReferenceArgs {
     pub full_document_name: String => required("fullDocumentName");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetModelReferenceResult is the response of [MethodDrawingSetModelReference]: the\nreference as stored (empty when cleared).\n```"]
-pub struct SetModelReferenceResult {
-    pub model_reference: String => required("modelReference");
 }
 }

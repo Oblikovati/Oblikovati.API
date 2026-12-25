@@ -147,6 +147,15 @@ func (a AssemblyConstraints) SetLimits(args wire.SetConstraintLimitsArgs) (wire.
 	return call[wire.ConstraintResult](a.c, wire.MethodAssemblyConstraintsSetLimits, args)
 }
 
+// SetValue changes the driven value (offset, angle, or ratio) of a constraint, which keeps its id,
+// and re-solves the assembly, e.g. SetValue(id, 2.5).
+//
+// mcp:tool set_constraint_value
+// mcp:summary Change the driven value of an assembly constraint (id) and re-solve: an offset or distance in cm, an angle in radians, or a ratio, depending on its kind. The constraint keeps its id, name, geometry, and limits. Returns the updated constraint.
+func (a AssemblyConstraints) SetValue(id uint64, value float64) (wire.ConstraintResult, error) {
+	return call[wire.ConstraintResult](a.c, wire.MethodAssemblyConstraintsSetValue, wire.SetConstraintValueArgs{ID: id, Value: value})
+}
+
 // Solve re-positions the active assembly's occurrences to satisfy its constraints and
 // returns the resulting health and DOF report.
 //

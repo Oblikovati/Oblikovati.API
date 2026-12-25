@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityTransactionsState(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionState})
+	checkGoGroup(t, c, "Transactions", "State")
+}
+
+func TestRustParityTransactionsUndo(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionUndo})
+	checkGoGroup(t, c, "Transactions", "Undo")
+}
+
 func TestRustParityTransientBRepCopy(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepCopy})
 	checkGoGroup(t, c, "TransientBRep", "Copy")
@@ -147,14 +157,4 @@ func TestRustParityUIObjectVisibility(t *testing.T) {
 func TestRustParityUIRegisterEnvironment(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUIRegisterEnvironment})
 	checkGoGroup(t, c, "UI", "RegisterEnvironment")
-}
-
-func TestRustParityUIRegisterParallelEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIRegisterParallelEnvironment})
-	checkGoGroup(t, c, "UI", "RegisterParallelEnvironment")
-}
-
-func TestRustParityUISearch(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISearch})
-	checkGoGroup(t, c, "UI", "Search")
 }

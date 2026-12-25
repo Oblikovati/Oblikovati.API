@@ -4,6 +4,15 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nImportPDFResult is the response of [MethodImportPDF]: whether any page landed in a 3D\nsketch (always false for the page-flat PDFs this importer targets, but kept parallel\nto the DWG/DXF results), how many curve entities were added across all pages, and any\nper-page warnings (unsupported operators, skipped text/raster content, or pages that\ncould not be decoded).\n```"]
+pub struct ImportPDFResult {
+    pub is3_d: bool => required("is3D");
+    pub entity_count: i64 => required("entityCount");
+    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nImportRequest is the request of [MethodDocumentsImport]: read the file at Path\n(interpreted as Format — an [oblikovati.org/api/types.ExchangeFormat] string) into the\nactive part as an imported-body feature. Options carries free-form translator knobs\n(e.g. \"weldTolerance\"); unknown keys are ignored.\n```"]
 pub struct ImportRequest {
     pub path: String => required("path");
@@ -448,12 +457,5 @@ generated_dto! {
 #[doc = "```text\nListDocumentFileReferencesResult is the response of\n[MethodDocumentsListFileReferences].\n```"]
 pub struct ListDocumentFileReferencesResult {
     pub references: Option<Vec<crate::wire::DocumentFileReferenceInfo>> => required("references");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDocumentInterestsArgs is the request of [MethodDocumentsListInterests].\n```"]
-pub struct ListDocumentInterestsArgs {
-    pub document: u64 => required("document");
 }
 }

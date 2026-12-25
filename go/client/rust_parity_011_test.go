@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityFeaturesSetSuppressed(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFeaturesSetSuppressed})
+	checkGoGroup(t, c, "Features", "SetSuppressed")
+}
+
+func TestRustParityFilesGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFilesGet})
+	checkGoGroup(t, c, "Files", "Get")
+}
+
 func TestRustParityFilesReferences(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFilesListReferences})
 	checkGoGroup(t, c, "Files", "References")
@@ -147,14 +157,4 @@ func TestRustParityGraphicsDeleteLegend(t *testing.T) {
 func TestRustParityGraphicsLegends(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodClientGraphicsListLegends})
 	checkGoGroup(t, c, "Graphics", "Legends")
-}
-
-func TestRustParityGraphicsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodClientGraphicsList})
-	checkGoGroup(t, c, "Graphics", "List")
-}
-
-func TestRustParityGraphicsRegisterColorMapper(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodClientGraphicsRegisterMapper})
-	checkGoGroup(t, c, "Graphics", "RegisterColorMapper")
 }

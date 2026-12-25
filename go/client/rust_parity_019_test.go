@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchEditText(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchEditText})
+	checkGoGroup(t, c, "Sketch", "EditText")
+}
+
+func TestRustParitySketchEntities(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchEntities})
+	checkGoGroup(t, c, "Sketch", "Entities")
+}
+
 func TestRustParitySketchEntityFormat(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchGetEntityFormat})
 	checkGoGroup(t, c, "Sketch", "EntityFormat")
@@ -147,14 +157,4 @@ func TestRustParitySketchSetEntityFormat(t *testing.T) {
 func TestRustParitySketchSetFormatModes(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchSetFormatModes})
 	checkGoGroup(t, c, "Sketch", "SetFormatModes")
-}
-
-func TestRustParitySketchSetInferenceOptions(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchSetInferenceOptions})
-	checkGoGroup(t, c, "Sketch", "SetInferenceOptions")
-}
-
-func TestRustParitySketchSetInferenceScope(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchSetInferenceScope})
-	checkGoGroup(t, c, "Sketch", "SetInferenceScope")
 }

@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityDSJointsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDSJointsList})
+	checkGoGroup(t, c, "DSJoints", "List")
+}
+
+func TestRustParityDSJointsSetImposedMotion(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDSJointsSetImposedMotion})
+	checkGoGroup(t, c, "DSJoints", "SetImposedMotion")
+}
+
 func TestRustParityDesignRepsActivate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDesignRepsActivate})
 	checkGoGroup(t, c, "DesignReps", "Activate")
@@ -147,14 +157,4 @@ func TestRustParityDockableWindowsPatchControls(t *testing.T) {
 func TestRustParityDockableWindowsSet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDockableWindowsSet})
 	checkGoGroup(t, c, "DockableWindows", "Set")
-}
-
-func TestRustParityDockableWindowsSetReferences(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDockableWindowsSetReferences})
-	checkGoGroup(t, c, "DockableWindows", "SetReferences")
-}
-
-func TestRustParityDockableWindowsSetValue(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDockableWindowsSetValue})
-	checkGoGroup(t, c, "DockableWindows", "SetValue")
 }

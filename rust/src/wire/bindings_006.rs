@@ -211,9 +211,11 @@ pub struct ConvexityEdgesResult {
 }
 
 generated_dto! {
-#[doc = "```text\nCopyComponentsArgs is the request of [MethodAssemblyCopy]: add an independent copy of\neach Source occurrence (by session id) — same component and placement, a new instance.\n```"]
+#[doc = "```text\nCopyComponentsArgs is the request of [MethodAssemblyCopy]: add an independent copy of\neach Source occurrence (by session id) — same component and placement, a new instance.\n\nNameSuffix goes after the name of the source and before its instance number: \"Bolt:1\" with\n\"_CPY\" gives \"Bolt_CPY:1\". If that name is in use, the copy gets the next free instance number.\n\"\" ⇒ the host names the copy as the next instance of the source.\n\nCopyRelationships also copies the constraints and joints whose components are all in Sources, and\nattaches them to the copies. A relationship to a component outside Sources is not copied, because\nit would hold the copy at the position of its source.\n```"]
 pub struct CopyComponentsArgs {
     pub sources: Option<Vec<u64>> => required("sources");
+    pub name_suffix: String => omitted("nameSuffix", "crate::json::is_zero");
+    pub copy_relationships: bool => omitted("copyRelationships", "crate::json::is_zero");
 }
 }
 

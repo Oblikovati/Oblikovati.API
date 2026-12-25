@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityAssemblyPlace(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyPlace})
+	checkGoGroup(t, c, "Assembly", "Place")
+}
+
+func TestRustParityAssemblyPlaceByDefinition(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyPlaceByDefinition})
+	checkGoGroup(t, c, "Assembly", "PlaceByDefinition")
+}
+
 func TestRustParityAssemblyPlaceByDefinitionBatch(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyPlaceByDefinitionBatch})
 	checkGoGroup(t, c, "Assembly", "PlaceByDefinitionBatch")
@@ -147,14 +157,4 @@ func TestRustParityBodyEdgeEvaluate(t *testing.T) {
 func TestRustParityBodyEdgeGeometry(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBodyEdgeGeometry})
 	checkGoGroup(t, c, "Body", "EdgeGeometry")
-}
-
-func TestRustParityBodyExistingFacets(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyExistingFacets})
-	checkGoGroup(t, c, "Body", "ExistingFacets")
-}
-
-func TestRustParityBodyExistingStrokes(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyExistingStrokes})
-	checkGoGroup(t, c, "Body", "ExistingStrokes")
 }

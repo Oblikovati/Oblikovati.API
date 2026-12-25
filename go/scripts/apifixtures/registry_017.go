@@ -9,6 +9,8 @@ import (
 )
 
 var fixtureGroup17 = []fixtureType{
+	{"wire.SetSuppressedArgs", reflect.TypeFor[wire.SetSuppressedArgs]()},
+	{"wire.SetTextFontArgs", reflect.TypeFor[wire.SetTextFontArgs]()},
 	{"wire.SetTextFontResult", reflect.TypeFor[wire.SetTextFontResult]()},
 	{"wire.SetTitleBlockArgs", reflect.TypeFor[wire.SetTitleBlockArgs]()},
 	{"wire.SetUpdateChannelArgs", reflect.TypeFor[wire.SetUpdateChannelArgs]()},
@@ -87,6 +89,4 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.SuppressOccurrenceArgs", reflect.TypeFor[wire.SuppressOccurrenceArgs]()},
 	{"wire.SymmetryGetArgs", reflect.TypeFor[wire.SymmetryGetArgs]()},
 	{"wire.SymmetryRealizeArgs", reflect.TypeFor[wire.SymmetryRealizeArgs]()},
-	{"wire.SymmetryRealizeResult", reflect.TypeFor[wire.SymmetryRealizeResult]()},
-	{"wire.SymmetrySetArgs", reflect.TypeFor[wire.SymmetrySetArgs]()},
 }

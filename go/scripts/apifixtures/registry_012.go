@@ -9,6 +9,7 @@ import (
 )
 
 var fixtureGroup12 = []fixtureType{
+	{"wire.LightInfo", reflect.TypeFor[wire.LightInfo]()},
 	{"wire.LightListResult", reflect.TypeFor[wire.LightListResult]()},
 	{"wire.LightingStyleInfo", reflect.TypeFor[wire.LightingStyleInfo]()},
 	{"wire.LightingStyleListResult", reflect.TypeFor[wire.LightingStyleListResult]()},
@@ -88,5 +89,4 @@ var fixtureGroup12 = []fixtureType{
 	{"wire.LoadEnvironmentImageArgs", reflect.TypeFor[wire.LoadEnvironmentImageArgs]()},
 	{"wire.LoadFullDocumentArgs", reflect.TypeFor[wire.LoadFullDocumentArgs]()},
 	{"wire.LocateUsingPointArgs", reflect.TypeFor[wire.LocateUsingPointArgs]()},
-	{"wire.LocateUsingPointResult", reflect.TypeFor[wire.LocateUsingPointResult]()},
 }

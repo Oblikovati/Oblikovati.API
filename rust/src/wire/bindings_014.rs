@@ -4,6 +4,14 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nMapEntityArgs maps one topology entity between the folded model and the developed flat by\nreference key. Key is a topology reference key as model.referenceKeys reports it (so a key\ncan be fed straight back in); ToFlat maps folded→flat (false maps flat→folded). The mapping\nis face-level: a folded top/bottom face maps to the flat front/back face and back.\n```"]
+pub struct MapEntityArgs {
+    pub key: String => required("key");
+    pub to_flat: bool => omitted("toFlat", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nMapEntityResult is the reply of mapEntity: the corresponding entity's reference key, its\nkind (\"face\"), and whether a counterpart was found.\n```"]
 pub struct MapEntityResult {
     pub key: String => omitted("key", "crate::json::is_zero");
@@ -227,6 +235,8 @@ pub const METHOD_ASSEMBLY_CONSTRAINTS_HEALTH: &str = "assemblyConstraints.health
 pub const METHOD_ASSEMBLY_CONSTRAINTS_LIST: &str = "assemblyConstraints.list";
 
 pub const METHOD_ASSEMBLY_CONSTRAINTS_SET_LIMITS: &str = "assemblyConstraints.setLimits";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_SET_VALUE: &str = "assemblyConstraints.setValue";
 
 pub const METHOD_ASSEMBLY_CONSTRAINTS_SNAP: &str = "assemblyConstraints.snap";
 
@@ -452,13 +462,3 @@ pub const METHOD_BREP_SPLIT_FACES: &str = "brep.splitFaces";
 pub const METHOD_BREP_STITCH: &str = "brep.stitch";
 
 pub const METHOD_BREP_TO_DEFINITION: &str = "brep.toDefinition";
-
-pub const METHOD_BREP_TRANSFORM: &str = "brep.transform";
-
-pub const METHOD_BROWSER_DELETE_PANE: &str = "browser.deletePane";
-
-pub const METHOD_BROWSER_LIST_PANES: &str = "browser.listPanes";
-
-pub const METHOD_BROWSER_SET_PANE: &str = "browser.setPane";
-
-pub const METHOD_CLIENT_APPS_LIST: &str = "clientApps.list";

@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityWorkPointsCreate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWorkPointsCreate})
+	checkGoGroup(t, c, "WorkPoints", "Create")
+}
+
+func TestRustParityWorkPointsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWorkPointsList})
+	checkGoGroup(t, c, "WorkPoints", "List")
+}
+
 func TestRustParityWorkPointsListWithOptions(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodWorkPointsList})
 	checkGoGroup(t, c, "WorkPoints", "ListWithOptions")

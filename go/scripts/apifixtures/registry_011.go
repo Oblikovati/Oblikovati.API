@@ -9,6 +9,7 @@ import (
 )
 
 var fixtureGroup11 = []fixtureType{
+	{"wire.FileMetadataEntry", reflect.TypeFor[wire.FileMetadataEntry]()},
 	{"wire.FileReferenceInfo", reflect.TypeFor[wire.FileReferenceInfo]()},
 	{"wire.FileResolutionEventPayload", reflect.TypeFor[wire.FileResolutionEventPayload]()},
 	{"wire.FindByAttributeArgs", reflect.TypeFor[wire.FindByAttributeArgs]()},
@@ -88,5 +89,4 @@ var fixtureGroup11 = []fixtureType{
 	{"wire.LODsResult", reflect.TypeFor[wire.LODsResult]()},
 	{"wire.LanguageInfoResult", reflect.TypeFor[wire.LanguageInfoResult]()},
 	{"wire.LayoutResult", reflect.TypeFor[wire.LayoutResult]()},
-	{"wire.LightInfo", reflect.TypeFor[wire.LightInfo]()},
 }

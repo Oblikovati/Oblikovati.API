@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityAssemblyFeaturesEdit(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesEdit})
+	checkGoGroup(t, c, "AssemblyFeatures", "Edit")
+}
+
+func TestRustParityAssemblyFeaturesGetEndOfFeatures(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyGetEndOfFeatures})
+	checkGoGroup(t, c, "AssemblyFeatures", "GetEndOfFeatures")
+}
+
 func TestRustParityAssemblyFeaturesList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesList})
 	checkGoGroup(t, c, "AssemblyFeatures", "List")
@@ -147,14 +157,4 @@ func TestRustParityAssemblyPatternList(t *testing.T) {
 func TestRustParityAssemblyPatternSetSuppressed(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyPatternSetSuppressed})
 	checkGoGroup(t, c, "Assembly", "PatternSetSuppressed")
-}
-
-func TestRustParityAssemblyPlace(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyPlace})
-	checkGoGroup(t, c, "Assembly", "Place")
-}
-
-func TestRustParityAssemblyPlaceByDefinition(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyPlaceByDefinition})
-	checkGoGroup(t, c, "Assembly", "PlaceByDefinition")
 }

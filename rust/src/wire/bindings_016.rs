@@ -3,6 +3,16 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_INSPECT_DEVIATION_MAP: &str = "inspect.deviationMap";
+
+pub const METHOD_INSPECT_SET_DIAGNOSTIC_SHADING: &str = "inspect.setDiagnosticShading";
+
+pub const METHOD_INTERACTION_BEGIN_PICK: &str = "interaction.beginPick";
+
+pub const METHOD_INTERACTION_CANCEL_PICK: &str = "interaction.cancelPick";
+
+pub const METHOD_INTERACTION_GRAPHICS_CLEAR: &str = "interactionGraphics.clear";
+
 pub const METHOD_INTERACTION_GRAPHICS_UPDATE: &str = "interactionGraphics.update";
 
 pub const METHOD_INTERACTION_SET_NOTICE: &str = "interaction.setNotice";
@@ -453,13 +463,3 @@ pub const METHOD_SKETCH_SET_PROPERTY: &str = "sketch.setProperty";
 pub const METHOD_SKETCH_SET_SPLINE_HANDLE: &str = "sketch.setSplineHandle";
 
 pub const METHOD_SKETCH_SET_TEXT_FONT: &str = "sketch.setTextFont";
-
-pub const METHOD_SKETCH_SOLVE: &str = "sketch.solve";
-
-pub const METHOD_SKETCH_TRANSFORM: &str = "sketch.transform";
-
-pub const METHOD_STATUS_GET_TEXT: &str = "status.getText";
-
-pub const METHOD_STATUS_SET_TEXT: &str = "status.setText";
-
-pub const METHOD_STYLES_DELETE: &str = "styles.delete";

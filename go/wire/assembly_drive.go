@@ -30,12 +30,22 @@ type DrivePlacement struct {
 	Transform  types.Matrix `json:"transform"`
 }
 
+// DriveCollision names the two components that have a common volume, by occurrence session id. The
+// pair has no order. Contact without a common volume is not a collision.
+type DriveCollision struct {
+	OccurrenceA uint64 `json:"occurrenceA"`
+	OccurrenceB uint64 `json:"occurrenceB"`
+}
+
 // DriveFrame is one step of a drive: the driven value and the occurrence placements the
-// assembly solved to there. Collided marks the frame at which interference was detected.
+// assembly solved to there. Collided marks the frame at which interference was detected, and
+// Collision names the first pair of components found there (nil ⇒ no collision, or a host that
+// does not report the pair).
 type DriveFrame struct {
 	Value      float64          `json:"value"`
 	Placements []DrivePlacement `json:"placements"`
 	Collided   bool             `json:"collided,omitempty"`
+	Collision  *DriveCollision  `json:"collision,omitempty"`
 }
 
 // DriveJointArgs is the request of [MethodAssemblyDrivePreview]: sweep the joint with the
@@ -46,9 +56,11 @@ type DriveJointArgs struct {
 }
 
 // DriveResult is the response of a drive preview: the frames in play order, and — when
-// collision detection halted the sweep — the flag and the index of the last (collided) frame.
+// collision detection halted the sweep — the flag, the index of the last (collided) frame, and the
+// Collision that halted it (the same pair as on that frame).
 type DriveResult struct {
-	Frames             []DriveFrame `json:"frames"`
-	StoppedByCollision bool         `json:"stoppedByCollision,omitempty"`
-	StoppedAtStep      int          `json:"stoppedAtStep,omitempty"`
+	Frames             []DriveFrame    `json:"frames"`
+	StoppedByCollision bool            `json:"stoppedByCollision,omitempty"`
+	StoppedAtStep      int             `json:"stoppedAtStep,omitempty"`
+	Collision          *DriveCollision `json:"collision,omitempty"`
 }

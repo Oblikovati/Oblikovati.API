@@ -3,6 +3,16 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_SKETCH_SOLVE: &str = "sketch.solve";
+
+pub const METHOD_SKETCH_TRANSFORM: &str = "sketch.transform";
+
+pub const METHOD_STATUS_GET_TEXT: &str = "status.getText";
+
+pub const METHOD_STATUS_SET_TEXT: &str = "status.setText";
+
+pub const METHOD_STYLES_DELETE: &str = "styles.delete";
+
 pub const METHOD_STYLES_GET: &str = "styles.get";
 
 pub const METHOD_STYLES_IMPORT_LIBRARY: &str = "styles.importLibrary";
@@ -444,14 +454,5 @@ pub struct ModelStateTableEvaluation {
     pub row: crate::wire::ModelStateTableRowRef => required("row");
     pub value: String => required("value");
     pub failure: String => required("failure");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableFeatureChoice names a selectable authored feature.\nExample: `wire.ModelStateTableFeatureChoice{ID: 1, Name: \"Extrusion1\"}`.\n```"]
-pub struct ModelStateTableFeatureChoice {
-    pub id: u64 => required("id");
-    pub name: String => required("name");
-    pub base_suppressed: bool => required("baseSuppressed");
 }
 }

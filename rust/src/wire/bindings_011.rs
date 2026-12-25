@@ -4,6 +4,15 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFlatBendLineInfo is one fold line in the flat pattern: the segment (in base-plane 2D, cm)\nand the bend angle in degrees — what a DXF export draws on the bend layer.\n```"]
+pub struct FlatBendLineInfo {
+    pub start: crate::types::Point2d => raw(rename = "start");
+    pub end: crate::types::Point2d => raw(rename = "end");
+    pub angle: f64 => finite("angle");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nFlatEdgeInfo is one classified edge of the developed flat: the fold/tangent line segment\n(in flat 2D, database units cm) and its type, plus the bend angle for a fold line.\n```"]
 pub struct FlatEdgeInfo {
     pub start: crate::types::Point2d => raw(rename = "start");
@@ -452,14 +461,5 @@ generated_dto! {
 pub struct ImportPDFArgs {
     pub path: String => required("path");
     pub plane: String => omitted("plane", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nImportPDFResult is the response of [MethodImportPDF]: whether any page landed in a 3D\nsketch (always false for the page-flat PDFs this importer targets, but kept parallel\nto the DWG/DXF results), how many curve entities were added across all pages, and any\nper-page warnings (unsupported operators, skipped text/raster content, or pages that\ncould not be decoded).\n```"]
-pub struct ImportPDFResult {
-    pub is3_d: bool => required("is3D");
-    pub entity_count: i64 => required("entityCount");
-    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
 }
 }

@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityBodyExistingFacets(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyExistingFacets})
+	checkGoGroup(t, c, "Body", "ExistingFacets")
+}
+
+func TestRustParityBodyExistingStrokes(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyExistingStrokes})
+	checkGoGroup(t, c, "Body", "ExistingStrokes")
+}
+
 func TestRustParityBodyFaceCalculateFacets(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFaceCalculateFacets})
 	checkGoGroup(t, c, "Body", "FaceCalculateFacets")
@@ -147,14 +157,4 @@ func TestRustParityClientImportDWG(t *testing.T) {
 func TestRustParityClientImportDXF(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodImportDXF})
 	checkGoGroup(t, c, "Client", "ImportDXF")
-}
-
-func TestRustParityClientImportPDF(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodImportPDF})
-	checkGoGroup(t, c, "Client", "ImportPDF")
-}
-
-func TestRustParityCollectionsAssignBodies(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodCollectionsAssignBodies})
-	checkGoGroup(t, c, "Collections", "AssignBodies")
 }

@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchSetInferenceOptions(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetInferenceOptions})
+	checkGoGroup(t, c, "Sketch", "SetInferenceOptions")
+}
+
+func TestRustParitySketchSetInferenceScope(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetInferenceScope})
+	checkGoGroup(t, c, "Sketch", "SetInferenceScope")
+}
+
 func TestRustParitySketchSetProperty(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchSetProperty})
 	checkGoGroup(t, c, "Sketch", "SetProperty")
@@ -147,14 +157,4 @@ func TestRustParityTransactionsJumpTo(t *testing.T) {
 func TestRustParityTransactionsRedo(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodTransactionRedo})
 	checkGoGroup(t, c, "Transactions", "Redo")
-}
-
-func TestRustParityTransactionsState(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionState})
-	checkGoGroup(t, c, "Transactions", "State")
-}
-
-func TestRustParityTransactionsUndo(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionUndo})
-	checkGoGroup(t, c, "Transactions", "Undo")
 }

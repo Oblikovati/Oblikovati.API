@@ -381,6 +381,14 @@ pub struct DrawingViewInfo {
 }
 
 generated_dto! {
+#[doc = "```text\nDriveCollision names the two components that have a common volume, by occurrence session id. The\npair has no order. Contact without a common volume is not a collision.\n```"]
+pub struct DriveCollision {
+    pub occurrence_a: u64 => required("occurrenceA");
+    pub occurrence_b: u64 => required("occurrenceB");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDriveDimensionArgs is the request of [MethodSketchDriveDimension]: which dimension (by\ncollection index) to edit, an optional new value (a unit-bearing expression; empty\nleaves it), whether to set its driven flag (SetDriven + Driven), and optional limits.\n```"]
 pub struct DriveDimensionArgs {
     pub sketch_index: i64 => required("sketchIndex");
@@ -395,11 +403,12 @@ pub struct DriveDimensionArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nDriveFrame is one step of a drive: the driven value and the occurrence placements the\nassembly solved to there. Collided marks the frame at which interference was detected.\n```"]
+#[doc = "```text\nDriveFrame is one step of a drive: the driven value and the occurrence placements the\nassembly solved to there. Collided marks the frame at which interference was detected, and\nCollision names the first pair of components found there (nil ⇒ no collision, or a host that\ndoes not report the pair).\n```"]
 pub struct DriveFrame {
     pub value: f64 => finite("value");
     pub placements: Option<Vec<crate::wire::DrivePlacement>> => required("placements");
     pub collided: bool => omitted("collided", "crate::json::is_zero");
+    pub collision: Option<std::boxed::Box<crate::wire::DriveCollision>> => omitted("collision", "Option::is_none");
 }
 }
 
@@ -420,11 +429,12 @@ pub struct DrivePlacement {
 }
 
 generated_dto! {
-#[doc = "```text\nDriveResult is the response of a drive preview: the frames in play order, and — when\ncollision detection halted the sweep — the flag and the index of the last (collided) frame.\n```"]
+#[doc = "```text\nDriveResult is the response of a drive preview: the frames in play order, and — when\ncollision detection halted the sweep — the flag, the index of the last (collided) frame, and the\nCollision that halted it (the same pair as on that frame).\n```"]
 pub struct DriveResult {
     pub frames: Option<Vec<crate::wire::DriveFrame>> => required("frames");
     pub stopped_by_collision: bool => omitted("stoppedByCollision", "crate::json::is_zero");
     pub stopped_at_step: i64 => omitted("stoppedAtStep", "crate::json::is_zero");
+    pub collision: Option<std::boxed::Box<crate::wire::DriveCollision>> => omitted("collision", "Option::is_none");
 }
 }
 
@@ -450,12 +460,5 @@ pub struct DriveSketch3DDimensionArgs {
     pub expression: String => omitted("expression", "crate::json::is_zero");
     pub set_driven: bool => omitted("setDriven", "crate::json::is_zero");
     pub driven: bool => omitted("driven", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrivingParametersResult lists the parameter names an expression references\n(response of [MethodUnitsGetDrivingParameters]).\n```"]
-pub struct DrivingParametersResult {
-    pub names: Option<Vec<String>> => required("names");
 }
 }

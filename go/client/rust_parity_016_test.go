@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityPartDesignViewsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsList})
+	checkGoGroup(t, c, "PartDesignViews", "List")
+}
+
+func TestRustParityPartDesignViewsRename(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsRename})
+	checkGoGroup(t, c, "PartDesignViews", "Rename")
+}
+
 func TestRustParityPartDesignViewsSetBodyVisibility(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPartDesignViewsSetBodyVisibility})
 	checkGoGroup(t, c, "PartDesignViews", "SetBodyVisibility")
@@ -147,14 +157,4 @@ func TestRustParityPositionalRepsSetFlexible(t *testing.T) {
 func TestRustParityPositionalRepsSetOverride(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPositionalRepsSetOverride})
 	checkGoGroup(t, c, "PositionalReps", "SetOverride")
-}
-
-func TestRustParityProgressBegin(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodProgressBegin})
-	checkGoGroup(t, c, "Progress", "Begin")
-}
-
-func TestRustParityProgressEnd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodProgressEnd})
-	checkGoGroup(t, c, "Progress", "End")
 }

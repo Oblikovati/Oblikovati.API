@@ -9,6 +9,24 @@ import (
 	"oblikovati.org/api/wire"
 )
 
+func TestAssemblyDrivePreviewNamesTheCollidingComponents(t *testing.T) {
+	ft := &fakeTransport{reply: []byte(
+		`{"frames":[{"value":1,"placements":[],"collided":true,"collision":{"occurrenceA":2,"occurrenceB":5}}],` +
+			`"stoppedByCollision":true,"collision":{"occurrenceA":2,"occurrenceB":5}}`)}
+
+	r, err := New(ft).AssemblyDrive().Preview(wire.DriveJointArgs{Joint: 7})
+	if err != nil {
+		t.Fatalf("Preview: %v", err)
+	}
+	want := wire.DriveCollision{OccurrenceA: 2, OccurrenceB: 5}
+	if r.Collision == nil || *r.Collision != want {
+		t.Errorf("result collision = %+v, want %+v", r.Collision, want)
+	}
+	if len(r.Frames) != 1 || r.Frames[0].Collision == nil || *r.Frames[0].Collision != want {
+		t.Errorf("frames = %+v, want one frame with collision %+v", r.Frames, want)
+	}
+}
+
 func TestAssemblyDrivePreviewRoutesAndMarshals(t *testing.T) {
 	ft := &fakeTransport{reply: []byte(
 		`{"frames":[{"value":0,"placements":[{"occurrence":2,"transform":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]}]}],"stoppedByCollision":true,"stoppedAtStep":1}`)}

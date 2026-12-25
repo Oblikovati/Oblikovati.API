@@ -9,6 +9,7 @@ import (
 )
 
 var fixtureGroup14 = []fixtureType{
+	{"wire.OffsetPlanarWireArgs", reflect.TypeFor[wire.OffsetPlanarWireArgs]()},
 	{"wire.OffsetPlanarWireResult", reflect.TypeFor[wire.OffsetPlanarWireResult]()},
 	{"wire.OffsetSketchArgs", reflect.TypeFor[wire.OffsetSketchArgs]()},
 	{"wire.OffsetSketchResult", reflect.TypeFor[wire.OffsetSketchResult]()},
@@ -88,5 +89,4 @@ var fixtureGroup14 = []fixtureType{
 	{"wire.ProjectGeometryResult", reflect.TypeFor[wire.ProjectGeometryResult]()},
 	{"wire.ProjectSilhouetteArgs", reflect.TypeFor[wire.ProjectSilhouetteArgs]()},
 	{"wire.PromptAnsweredEvent", reflect.TypeFor[wire.PromptAnsweredEvent]()},
-	{"wire.PropertyChangedEvent", reflect.TypeFor[wire.PropertyChangedEvent]()},
 }

@@ -64,6 +64,11 @@ func TestRustParityAssemblyConstraintsSetLimits(t *testing.T) {
 	checkGoGroup(t, c, "AssemblyConstraints", "SetLimits")
 }
 
+func TestRustParityAssemblyConstraintsSetValue(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsSetValue})
+	checkGoGroup(t, c, "AssemblyConstraints", "SetValue")
+}
+
 func TestRustParityAssemblyConstraintsSnap(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsSnap})
 	checkGoGroup(t, c, "AssemblyConstraints", "Snap")
@@ -77,6 +82,11 @@ func TestRustParityAssemblyConstraintsSolve(t *testing.T) {
 func TestRustParityAssemblyCopy(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyCopy})
 	checkGoGroup(t, c, "Assembly", "Copy")
+}
+
+func TestRustParityAssemblyCopyComponents(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyCopy})
+	checkGoGroup(t, c, "Assembly", "CopyComponents")
 }
 
 func TestRustParityAssemblyDeriveBreakLink(t *testing.T) {
@@ -147,14 +157,4 @@ func TestRustParityAssemblyFeaturesAddRevolve(t *testing.T) {
 func TestRustParityAssemblyFeaturesAddSweep(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesAddSweep})
 	checkGoGroup(t, c, "AssemblyFeatures", "AddSweep")
-}
-
-func TestRustParityAssemblyFeaturesEdit(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesEdit})
-	checkGoGroup(t, c, "AssemblyFeatures", "Edit")
-}
-
-func TestRustParityAssemblyFeaturesGetEndOfFeatures(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyGetEndOfFeatures})
-	checkGoGroup(t, c, "AssemblyFeatures", "GetEndOfFeatures")
 }

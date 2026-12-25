@@ -9,6 +9,7 @@ import (
 )
 
 var fixtureGroup13 = []fixtureType{
+	{"wire.LocateUsingPointResult", reflect.TypeFor[wire.LocateUsingPointResult]()},
 	{"wire.LocatedEntityInfo", reflect.TypeFor[wire.LocatedEntityInfo]()},
 	{"wire.LogLineSpec", reflect.TypeFor[wire.LogLineSpec]()},
 	{"wire.LogRecord", reflect.TypeFor[wire.LogRecord]()},
@@ -88,5 +89,4 @@ var fixtureGroup13 = []fixtureType{
 	{"wire.OccurrenceInfo", reflect.TypeFor[wire.OccurrenceInfo]()},
 	{"wire.OccurrenceResult", reflect.TypeFor[wire.OccurrenceResult]()},
 	{"wire.OccurrencesResult", reflect.TypeFor[wire.OccurrencesResult]()},
-	{"wire.OffsetPlanarWireArgs", reflect.TypeFor[wire.OffsetPlanarWireArgs]()},
 }

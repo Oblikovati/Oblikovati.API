@@ -136,6 +136,11 @@ fn wire_drawing_view_info() {
 }
 
 #[test]
+fn wire_drive_collision() {
+    super::check::<oblikovati_api::wire::DriveCollision>("wire.DriveCollision");
+}
+
+#[test]
 fn wire_drive_dimension_args() {
     super::check::<oblikovati_api::wire::DriveDimensionArgs>("wire.DriveDimensionArgs");
 }
@@ -304,9 +309,4 @@ fn wire_execute_command_args() {
 #[test]
 fn wire_explode_sketch_block_args() {
     super::check::<oblikovati_api::wire::ExplodeSketchBlockArgs>("wire.ExplodeSketchBlockArgs");
-}
-
-#[test]
-fn wire_explode_sketch_block_result() {
-    super::check::<oblikovati_api::wire::ExplodeSketchBlockResult>("wire.ExplodeSketchBlockResult");
 }

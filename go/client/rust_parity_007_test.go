@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityDockableWindowsSetReferences(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDockableWindowsSetReferences})
+	checkGoGroup(t, c, "DockableWindows", "SetReferences")
+}
+
+func TestRustParityDockableWindowsSetValue(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDockableWindowsSetValue})
+	checkGoGroup(t, c, "DockableWindows", "SetValue")
+}
+
 func TestRustParityDockableWindowsSetVisible(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDockableWindowsSetVisible})
 	checkGoGroup(t, c, "DockableWindows", "SetVisible")
@@ -147,14 +157,4 @@ func TestRustParityDocumentsRequiresUpdate(t *testing.T) {
 func TestRustParityDocumentsSave(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsSave})
 	checkGoGroup(t, c, "Documents", "Save")
-}
-
-func TestRustParityDocumentsSaveAs(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsSaveAs})
-	checkGoGroup(t, c, "Documents", "SaveAs")
-}
-
-func TestRustParityDocumentsSaveCopyAs(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsSaveCopyAs})
-	checkGoGroup(t, c, "Documents", "SaveCopyAs")
 }

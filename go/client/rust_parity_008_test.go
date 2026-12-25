@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityDocumentsSaveAs(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsSaveAs})
+	checkGoGroup(t, c, "Documents", "SaveAs")
+}
+
+func TestRustParityDocumentsSaveCopyAs(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsSaveCopyAs})
+	checkGoGroup(t, c, "Documents", "SaveCopyAs")
+}
+
 func TestRustParityDocumentsSetEndOfPart(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentSetEndOfPart})
 	checkGoGroup(t, c, "Documents", "SetEndOfPart")
@@ -147,14 +157,4 @@ func TestRustParityDrawingAnnotationsDelete(t *testing.T) {
 func TestRustParityDrawingAnnotationsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsList})
 	checkGoGroup(t, c, "DrawingAnnotations", "List")
-}
-
-func TestRustParityDrawingDefineSheetFormat(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDefineSheetFormat})
-	checkGoGroup(t, c, "Drawing", "DefineSheetFormat")
-}
-
-func TestRustParityDrawingDimensionsAddAngular(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsAddAngular})
-	checkGoGroup(t, c, "DrawingDimensions", "AddAngular")
 }

@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityClientImportPDF(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodImportPDF})
+	checkGoGroup(t, c, "Client", "ImportPDF")
+}
+
+func TestRustParityCollectionsAssignBodies(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionsAssignBodies})
+	checkGoGroup(t, c, "Collections", "AssignBodies")
+}
+
 func TestRustParityCollectionsCreate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodCollectionsCreate})
 	checkGoGroup(t, c, "Collections", "Create")
@@ -147,14 +157,4 @@ func TestRustParityDSJointsAdd(t *testing.T) {
 func TestRustParityDSJointsDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDSJointsDelete})
 	checkGoGroup(t, c, "DSJoints", "Delete")
-}
-
-func TestRustParityDSJointsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDSJointsList})
-	checkGoGroup(t, c, "DSJoints", "List")
-}
-
-func TestRustParityDSJointsSetImposedMotion(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDSJointsSetImposedMotion})
-	checkGoGroup(t, c, "DSJoints", "SetImposedMotion")
 }

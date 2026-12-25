@@ -15,6 +15,7 @@ var fixtureGroup10 = []fixtureType{
 	{"wire.DrawingSketchInfo", reflect.TypeFor[wire.DrawingSketchInfo]()},
 	{"wire.DrawingSketchResult", reflect.TypeFor[wire.DrawingSketchResult]()},
 	{"wire.DrawingViewInfo", reflect.TypeFor[wire.DrawingViewInfo]()},
+	{"wire.DriveCollision", reflect.TypeFor[wire.DriveCollision]()},
 	{"wire.DriveDimensionArgs", reflect.TypeFor[wire.DriveDimensionArgs]()},
 	{"wire.DriveFrame", reflect.TypeFor[wire.DriveFrame]()},
 	{"wire.DriveJointArgs", reflect.TypeFor[wire.DriveJointArgs]()},
@@ -88,5 +89,4 @@ var fixtureGroup10 = []fixtureType{
 	{"wire.FileDialogHookPayload", reflect.TypeFor[wire.FileDialogHookPayload]()},
 	{"wire.FileDirtyEventPayload", reflect.TypeFor[wire.FileDirtyEventPayload]()},
 	{"wire.FileInfo", reflect.TypeFor[wire.FileInfo]()},
-	{"wire.FileMetadataEntry", reflect.TypeFor[wire.FileMetadataEntry]()},
 }

@@ -4,6 +4,18 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 impl<T: super::Caller> super::Assembly<'_, T> {
+    /// Call `MethodAssemblyPatternElementReposition` with the canonical request and response types.
+    /// Example: `client.assembly().pattern_element_reposition(&args)`.
+    pub fn pattern_element_reposition(
+        &self,
+        args: &crate::wire::RepositionPatternElementArgs,
+    ) -> Result<crate::wire::PatternInfo, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_ASSEMBLY_PATTERN_ELEMENT_REPOSITION,
+            Some(args),
+        )
+    }
+
     /// Call `MethodAssemblyPatternElementSuppress` with the canonical request and response types.
     /// Example: `client.assembly().pattern_element_set_suppressed(&args)`.
     pub fn pattern_element_set_suppressed(
@@ -161,7 +173,9 @@ impl<T: super::Caller> super::Assembly<'_, T> {
         self.0
             .invoke(crate::wire::METHOD_ASSEMBLY_SHRINKWRAP_CREATE, Some(args))
     }
+}
 
+impl<T: super::Caller> super::Assembly<'_, T> {
     /// Call `MethodAssemblySubstitute` with the canonical request and response types.
     /// Example: `client.assembly().substitute(&args)`.
     pub fn substitute(
@@ -171,9 +185,7 @@ impl<T: super::Caller> super::Assembly<'_, T> {
         self.0
             .invoke(crate::wire::METHOD_ASSEMBLY_SUBSTITUTE, Some(args))
     }
-}
 
-impl<T: super::Caller> super::Assembly<'_, T> {
     /// Call `MethodAssemblySuppress` with the canonical request and response types.
     /// Example: `client.assembly().suppress(&args)`.
     pub fn suppress(
@@ -378,6 +390,20 @@ impl<T: super::Caller> AssemblyConstraints<'_, T> {
         )
     }
 
+    /// Call `MethodAssemblyConstraintsSetValue` with the canonical request and response types.
+    /// Example: `client.assembly_constraints().set_value(&args)`.
+    pub fn set_value(
+        &self,
+        args: &crate::wire::SetConstraintValueArgs,
+    ) -> Result<crate::wire::ConstraintResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_ASSEMBLY_CONSTRAINTS_SET_VALUE,
+            Some(args),
+        )
+    }
+}
+
+impl<T: super::Caller> super::AssemblyConstraints<'_, T> {
     /// Call `MethodAssemblyConstraintsSnap` with the canonical request and response types.
     /// Example: `client.assembly_constraints().snap(&args)`.
     pub fn snap(
@@ -387,9 +413,7 @@ impl<T: super::Caller> AssemblyConstraints<'_, T> {
         self.0
             .invoke(crate::wire::METHOD_ASSEMBLY_CONSTRAINTS_SNAP, Some(args))
     }
-}
 
-impl<T: super::Caller> super::AssemblyConstraints<'_, T> {
     /// Call `MethodAssemblyConstraintsSolve` with the canonical request and response types.
     /// Example: `client.assembly_constraints().solve(&args)`.
     pub fn solve(

@@ -4,6 +4,13 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nListDocumentInterestsArgs is the request of [MethodDocumentsListInterests].\n```"]
+pub struct ListDocumentInterestsArgs {
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nListDocumentInterestsResult is the response of [MethodDocumentsListInterests].\n```"]
 pub struct ListDocumentInterestsResult {
     pub interests: Option<Vec<crate::types::DocumentInterestRecord>> => required("interests");
@@ -451,13 +458,5 @@ pub struct ManipulatorHandleSpec {
     pub label: String => omitted("label", "crate::json::is_zero");
     pub color_role: crate::types::OverlayColorRole => omitted("colorRole", "crate::json::is_zero");
     pub radius_px: f64 => omitted_finite("radiusPx", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMapEntityArgs maps one topology entity between the folded model and the developed flat by\nreference key. Key is a topology reference key as model.referenceKeys reports it (so a key\ncan be fed straight back in); ToFlat maps folded→flat (false maps flat→folded). The mapping\nis face-level: a folded top/bottom face maps to the flat front/back face and back.\n```"]
-pub struct MapEntityArgs {
-    pub key: String => required("key");
-    pub to_flat: bool => omitted("toFlat", "crate::json::is_zero");
 }
 }

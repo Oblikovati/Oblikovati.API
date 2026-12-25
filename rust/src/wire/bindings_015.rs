@@ -3,6 +3,16 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_BREP_TRANSFORM: &str = "brep.transform";
+
+pub const METHOD_BROWSER_DELETE_PANE: &str = "browser.deletePane";
+
+pub const METHOD_BROWSER_LIST_PANES: &str = "browser.listPanes";
+
+pub const METHOD_BROWSER_SET_PANE: &str = "browser.setPane";
+
+pub const METHOD_CLIENT_APPS_LIST: &str = "clientApps.list";
+
 pub const METHOD_CLIENT_APPS_REGISTER: &str = "clientApps.register";
 
 pub const METHOD_CLIENT_APPS_UNREGISTER: &str = "clientApps.unregister";
@@ -452,13 +462,3 @@ pub const METHOD_IMPORT_DWG: &str = "import.dwg";
 pub const METHOD_IMPORT_DXF: &str = "import.dxf";
 
 pub const METHOD_IMPORT_PDF: &str = "import.pdf";
-
-pub const METHOD_INSPECT_DEVIATION_MAP: &str = "inspect.deviationMap";
-
-pub const METHOD_INSPECT_SET_DIAGNOSTIC_SHADING: &str = "inspect.setDiagnosticShading";
-
-pub const METHOD_INTERACTION_BEGIN_PICK: &str = "interaction.beginPick";
-
-pub const METHOD_INTERACTION_CANCEL_PICK: &str = "interaction.cancelPick";
-
-pub const METHOD_INTERACTION_GRAPHICS_CLEAR: &str = "interactionGraphics.clear";

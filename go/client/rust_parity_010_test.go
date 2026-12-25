@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingViewsAddAuxiliary(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingViewsAddAuxiliary})
+	checkGoGroup(t, c, "DrawingViews", "AddAuxiliary")
+}
+
+func TestRustParityDrawingViewsAddBase(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingViewsAddBase})
+	checkGoGroup(t, c, "DrawingViews", "AddBase")
+}
+
 func TestRustParityDrawingViewsAddBreak(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingViewsAddBreak})
 	checkGoGroup(t, c, "DrawingViews", "AddBreak")
@@ -147,14 +157,4 @@ func TestRustParityFeaturesRename(t *testing.T) {
 func TestRustParityFeaturesReorder(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFeaturesReorder})
 	checkGoGroup(t, c, "Features", "Reorder")
-}
-
-func TestRustParityFeaturesSetSuppressed(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesSetSuppressed})
-	checkGoGroup(t, c, "Features", "SetSuppressed")
-}
-
-func TestRustParityFilesGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFilesGet})
-	checkGoGroup(t, c, "Files", "Get")
 }

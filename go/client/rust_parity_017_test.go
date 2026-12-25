@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityProgressBegin(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodProgressBegin})
+	checkGoGroup(t, c, "Progress", "Begin")
+}
+
+func TestRustParityProgressEnd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodProgressEnd})
+	checkGoGroup(t, c, "Progress", "End")
+}
+
 func TestRustParityProgressUpdate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodProgressUpdate})
 	checkGoGroup(t, c, "Progress", "Update")
@@ -147,14 +157,4 @@ func TestRustParitySketch3DIncludeSketch(t *testing.T) {
 func TestRustParitySketch3DList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketch3DList})
 	checkGoGroup(t, c, "Sketch3D", "List")
-}
-
-func TestRustParitySketch3DPaths(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DPaths})
-	checkGoGroup(t, c, "Sketch3D", "Paths")
-}
-
-func TestRustParitySketch3DProfiles(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DProfiles})
-	checkGoGroup(t, c, "Sketch3D", "Profiles")
 }
