@@ -4,6 +4,34 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSettingsResult is the reply of getSettings/setSettings: the settings after the call.\n```"]
+pub struct SettingsResult {
+    pub settings: crate::wire::FlatPatternSettings => required("settings");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShadedDisplayModeOptionsView is the JSON shape of the shaded-mode sub-options — a member of\n[DisplayModeOptionsView].\n```"]
+pub struct ShadedDisplayModeOptionsView {
+    pub edge_display: bool => required("edgeDisplay");
+    pub edge_color: crate::types::Color => required("edgeColor");
+    pub silhouettes: bool => required("silhouettes");
+    pub transparency_type: crate::types::TransparencyTypeEnum => required("transparencyType");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShadowSettings is the JSON shape of the View's shadow toggles — the response of\n[MethodViewGetShadows] / [MethodViewSetShadows] and the request of the latter.\nDensity and Softness are in [0,1]. GroundShadow selects the ground-shadow style.\n```"]
+pub struct ShadowSettings {
+    pub ground_shadow: crate::types::GroundShadowEnum => required("groundShadow");
+    pub object_shadows: bool => required("objectShadows");
+    pub ambient_shadows: bool => required("ambientShadows");
+    pub density: f64 => finite("density");
+    pub softness: f64 => finite("softness");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSheetInfo is the JSON shape of one drawing sheet.\n```"]
 pub struct SheetInfo {
     pub name: String => required("name");
@@ -60,7 +88,7 @@ pub struct SheetMetalStyleResult {
 }
 
 generated_dto! {
-#[doc = "```text\nSheetResult is the response of [MethodDrawingAddSheet] / [MethodDrawingSetActiveSheet]:\nthe affected sheet.\n```"]
+#[doc = "```text\nSheetResult is the response of the methods for one sheet, such as [MethodDrawingAddSheet],\n[MethodDrawingSetActiveSheet], and [MethodDrawingEditSheet]: the affected sheet.\n[MethodDrawingCopySheet] gives the source sheet, and [MethodDrawingPasteSheet] the new sheet.\n```"]
 pub struct SheetResult {
     pub sheet: crate::wire::SheetInfo => required("sheet");
 }
@@ -420,43 +448,5 @@ pub struct SketchOptionsView {
     pub snap_to_grid: bool => required("snapToGrid");
 #[doc = "```text\nAutoProjectOrigin projects the part's origin centre point into every newly created\nsketch, giving it an anchor to constrain against at (0,0). On by default, so a client\nthat means to leave it alone must round-trip the value it read from getGroup rather\nthan send a zero SketchOptionsView (#2016).\n```"]
     pub auto_project_origin: bool => required("autoProjectOrigin");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchOrientation fixes a new sketch's in-plane coordinate frame to a reference axis —\nthe reference CAD API's PlanarSketches.AddWithOrientation(AxisEntity, NaturalAxisDirection, AxisIsX,\nOrigin). Axis is the reference whose direction, projected into the sketch plane, becomes\none of the sketch axes; the other is the plane normal crossed with it (right-handed). The\nprojection must be non-degenerate — the axis may not be perpendicular to the plane.\n\nExample: to sketch a meridian on a plane built through the Z axis at an angle, set\nAxis:\"origin/axis/z\", AxisIsX:false — the sketch's Y then runs along +Z (axial) and X\nruns radially, so the same (radius, axial) profile drawn on XZ works unchanged.\n```"]
-pub struct SketchOrientation {
-#[doc = "```text\nAxis is the reference axis whose in-plane projection fixes a sketch axis: an origin\naxis constant (types.WorkRefZAxis …), a work-axis ref, or a linear-edge ref.\n```"]
-    pub axis: String => required("axis");
-#[doc = "```text\nAxisIsX selects which sketch axis the projected reference becomes: X (true) or Y\n(false). The reference CAD API's AxisIsX.\n```"]
-    pub axis_is_x: bool => omitted("axisIsX", "crate::json::is_zero");
-#[doc = "```text\nReverse uses the reference direction reversed (the reference CAD API's NaturalAxisDirection=false).\n```"]
-    pub reverse: bool => omitted("reverse", "crate::json::is_zero");
-#[doc = "```text\nOrigin optionally sets the sketch origin [x,y,z] in cm; empty keeps the plane origin.\n```"]
-    pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchRectangleArgs is the request of [MethodSketchRectangle]: a closed rectangle\nfrom the sketch origin to (Width, Height), each a unit-bearing expression\n(e.g. \"40 mm\").\n```"]
-pub struct SketchRectangleArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub width: String => required("width");
-    pub height: String => required("height");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchRectangleResult is the response of [MethodSketchRectangle]: the sketch index\nand its resulting profile count.\n```"]
-pub struct SketchRectangleResult {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub profiles: i64 => required("profiles");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchReferenceKeyResult is the response of [MethodSketchReferenceKey]: the persistent\nreference key of the sketch addressed by [SketchArgs.SketchIndex].\n```"]
-pub struct SketchReferenceKeyResult {
-    pub reference_key: String => required("referenceKey");
 }
 }

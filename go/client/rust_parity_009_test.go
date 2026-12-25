@@ -9,6 +9,11 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingCopySheet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingCopySheet})
+	checkGoGroup(t, c, "Drawing", "CopySheet")
+}
+
 func TestRustParityDrawingDefineSheetFormat(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingDefineSheetFormat})
 	checkGoGroup(t, c, "Drawing", "DefineSheetFormat")
@@ -84,6 +89,11 @@ func TestRustParityDrawingDimensionsSetTolerance(t *testing.T) {
 	checkGoGroup(t, c, "DrawingDimensions", "SetTolerance")
 }
 
+func TestRustParityDrawingEditSheet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingEditSheet})
+	checkGoGroup(t, c, "Drawing", "EditSheet")
+}
+
 func TestRustParityDrawingExportDXF(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingExportDXF})
 	checkGoGroup(t, c, "Drawing", "ExportDXF")
@@ -92,6 +102,11 @@ func TestRustParityDrawingExportDXF(t *testing.T) {
 func TestRustParityDrawingListSheets(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingListSheets})
 	checkGoGroup(t, c, "Drawing", "ListSheets")
+}
+
+func TestRustParityDrawingPasteSheet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingPasteSheet})
+	checkGoGroup(t, c, "Drawing", "PasteSheet")
 }
 
 func TestRustParityDrawingRemoveSheet(t *testing.T) {
@@ -142,19 +157,4 @@ func TestRustParityDrawingSketchesList(t *testing.T) {
 func TestRustParityDrawingStylesGetActiveStyle(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingStylesGetActiveStyle})
 	checkGoGroup(t, c, "DrawingStyles", "GetActiveStyle")
-}
-
-func TestRustParityDrawingStylesListStandards(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingStylesListStandards})
-	checkGoGroup(t, c, "DrawingStyles", "ListStandards")
-}
-
-func TestRustParityDrawingStylesSetStandard(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingStylesSetStandard})
-	checkGoGroup(t, c, "DrawingStyles", "SetStandard")
-}
-
-func TestRustParityDrawingTitleBlockFields(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingTitleBlockFields})
-	checkGoGroup(t, c, "Drawing", "TitleBlockFields")
 }

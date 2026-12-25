@@ -4,6 +4,16 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nCreateWorkPlaneResult is the response of [MethodWorkPlanesCreate]: the new plane's\nindex in the work-planes collection, its stable reference (for building further\ndatums), its name, and whether it resolved (an unsatisfiable definition reports\nhealthy=false rather than failing the call).\n```"]
+pub struct CreateWorkPlaneResult {
+    pub index: i64 => required("index");
+    pub ref_: String => required("ref");
+    pub name: String => required("name");
+    pub healthy: bool => required("healthy");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nCreateWorkPointArgs is the request of [MethodWorkPointsCreate]: which constructor (Kind, a\n[oblikovati.org/api/types.WorkPointKind] value) and its inputs. An empty Kind means the\nposition constructor, so the original position-only request (just At) is unchanged.\n\n  - position (default): At is the point [x, y, z] in model units.\n  - plane-axis-intersection: Refs = [plane, axis] — the point where the axis pierces the\n    plane. At is ignored.\n  - curve-and-entity: Refs = [curve, entity]; Proximity [x,y,z] cm picks the nearest\n    intersection when the curve crosses the entity more than once.\n  - centroid: Refs = [edge, edge, …] — the length-weighted centroid of the edges.\n  - cloud-point: Refs = [cloudID]; At is the frozen [x,y,z] captured from that cloud.\n```"]
 pub struct CreateWorkPointArgs {
 #[doc = "```text\nposition kind: [x, y, z] in model units\n```"]
@@ -46,6 +56,14 @@ pub struct CustomPropertyFormatInfo {
     pub show_leading_zeros: bool => omitted("showLeadingZeros", "crate::json::is_zero");
     pub show_trailing_zeros: bool => omitted("showTrailingZeros", "crate::json::is_zero");
     pub show_units_string: bool => omitted("showUnitsString", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCustomTableSource is the CSV file that a custom table is linked to, by its Path on the host.\nFirstRowHeaders uses the first row of the file as the column headers; false ⇒ the headers are empty\nand each row of the file is a data row.\n```"]
+pub struct CustomTableSource {
+    pub path: String => required("path");
+    pub first_row_headers: bool => omitted("firstRowHeaders", "crate::json::is_zero");
 }
 }
 
@@ -278,6 +296,14 @@ pub struct DeleteViewArgs {
 }
 
 generated_dto! {
+#[doc = "```text\nDeleteViewBreakArgs is the request of [MethodDrawingViewsDeleteBreak]: remove the break named Break\nfrom View, which then shows the removed band again. Break is one of the view's BreakNames.\n```"]
+pub struct DeleteViewBreakArgs {
+    pub view: String => required("view");
+    pub break_: String => required("break");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDeleteViewportLegendArgs is the request of [MethodClientGraphicsDeleteLegend].\n```"]
 pub struct DeleteViewportLegendArgs {
     pub id: String => required("id");
@@ -434,29 +460,5 @@ pub struct DeviationMapResult {
     pub rms_deviation: f64 => finite("rmsDeviation");
     pub sample_count: i64 => required("sampleCount");
     pub samples: Option<Vec<crate::wire::DeviationSample>> => omitted("samples", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeviationSample is one evaluated deviation station. Point, Distance, and\nSignedDistance are in database units (cm).\n```"]
-pub struct DeviationSample {
-    pub point: [f64; 3] => finite("point");
-    pub distance: f64 => finite("distance");
-    pub signed_distance: f64 => omitted_finite("signedDistance", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDiagnosticShadingArgs is the request of [MethodInspectSetDiagnosticShading].\nMode is \"off\" | \"zebra\" | \"isophotes\" | \"gaussianCurvature\" | \"meanCurvature\" |\n\"minRadius\" | \"draft\". BodyKeys/FaceKeys optionally scope shading to a subset\nof geometry (empty applies to all visible bodies).\n```"]
-pub struct DiagnosticShadingArgs {
-    pub mode: String => required("mode");
-    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
-    pub face_keys: Option<Vec<String>> => omitted("faceKeys", "crate::json::slice_is_empty");
-    pub stripe_count: i64 => omitted("stripeCount", "crate::json::is_zero");
-    pub stripe_direction: Option<Vec<f64>> => omitted_finite("stripeDirection", "crate::json::slice_is_empty");
-    pub pull_direction: Option<Vec<f64>> => omitted_finite("pullDirection", "crate::json::slice_is_empty");
-    pub draft_angle_deg: f64 => omitted_finite("draftAngleDeg", "crate::json::is_zero");
-    pub min_value: Option<std::boxed::Box<f64>> => omitted_finite("minValue", "Option::is_none");
-    pub max_value: Option<std::boxed::Box<f64>> => omitted_finite("maxValue", "Option::is_none");
 }
 }

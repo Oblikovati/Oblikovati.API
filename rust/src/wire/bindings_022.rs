@@ -4,6 +4,46 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetActiveSheetArgs is the request of [MethodDrawingSetActiveSheet]: the sheet to\nmake active.\n```"]
+pub struct SetActiveSheetArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetAddInLoadBehaviorArgs is the request of [MethodAddInsSetLoadBehavior]: persist\nwhen the host should activate the add-in on future startups. Setting LoadDisabled\ndoes not deactivate a running add-in — call [MethodAddInsDeactivate] for that.\n```"]
+pub struct SetAddInLoadBehaviorArgs {
+    pub id: String => required("id");
+    pub load_behavior: crate::types::AddInLoadBehavior => required("loadBehavior");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetAliasArgs is the request of [MethodKeymapSetAlias]: set one action's typed command\nalias. An empty Alias clears it. The host rejects an alias already bound to another\naction.\n```"]
+pub struct SetAliasArgs {
+    pub action_id: String => required("actionId");
+    pub alias: String => required("alias");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetAppearanceArgs overrides an occurrence's appearance within a design-view representation\n(an empty AppearanceID clears the override).\n```"]
+pub struct SetAppearanceArgs {
+    pub rep: u64 => required("rep");
+    pub occurrence: u64 => required("occurrence");
+    pub appearance_id: String => omitted("appearanceId", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetAssemblyFeaturesSuppressedArgs is the request of\n[MethodAssemblyFeaturesSetSuppressed]: suppress or unsuppress every named feature in\none batch.\n```"]
+pub struct SetAssemblyFeaturesSuppressedArgs {
+    pub i_ds: Option<Vec<u64>> => required("ids");
+    pub suppressed: bool => required("suppressed");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetAssemblyOptionsArgs is the request of [MethodAssemblyOptionsSet]: replace the assembly's editing\noptions. Clearing DeferUpdate flushes any recompute deferred while it was set.\n```"]
 pub struct SetAssemblyOptionsArgs {
     pub options: crate::wire::AssemblyOptions => required("options");
@@ -417,43 +457,5 @@ generated_dto! {
 #[doc = "```text\nSetLightingStyleArgs is the request of [MethodLightingSetStyle]: the style to activate, by\nname (lighting styles are identified by name, not by an enum).\n```"]
 pub struct SetLightingStyleArgs {
     pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetManipulatorsArgs is the request of [MethodManipulatorsSet]: replace one\nadd-in gizmo's handle set (the declared-bulk precedent).\n```"]
-pub struct SetManipulatorsArgs {
-    pub id: String => required("id");
-    pub handles: Option<Vec<crate::wire::ManipulatorHandleSpec>> => required("handles");
-    pub command: String => omitted("command", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetMarkingMenuArgs is the request of [MethodUISetMarkingMenu]: replace one\nenvironment's radial menu (the customization hook behind OnRadialMarkingMenu).\n```"]
-pub struct SetMarkingMenuArgs {
-    pub menu: crate::wire::MarkingMenuView => required("menu");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetMeshColorsArgs is the request of [MethodViewportSetMeshColors]: turn the mesh-debug-colors render\nOn or off — every B-rep face (or every TRIANGLE when PerTriangle) is painted a distinct, index-\nderived color, so a captured region maps back to a face/triangle index in the mesh data.\n```"]
-pub struct SetMeshColorsArgs {
-    pub on: bool => required("on");
-    pub per_triangle: bool => omitted("perTriangle", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetMiniToolbarArgs is the request of [MethodMiniToolbarSet]: create the toolbar\nor replace it entirely.\n```"]
-pub struct SetMiniToolbarArgs {
-    pub toolbar: crate::wire::MiniToolbarSpec => required("toolbar");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetModelReferenceArgs is the request of [MethodDrawingSetModelReference]: the full\ndocument name of the model the drawing documents (its title-block fields resolve\nagainst this model's iProperties). An empty name clears the reference.\n```"]
-pub struct SetModelReferenceArgs {
-    pub full_document_name: String => required("fullDocumentName");
 }
 }

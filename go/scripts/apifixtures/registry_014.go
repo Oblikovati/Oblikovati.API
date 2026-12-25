@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup14 = []fixtureType{
+	{"wire.OccurrenceEventPayload", reflect.TypeFor[wire.OccurrenceEventPayload]()},
+	{"wire.OccurrenceInfo", reflect.TypeFor[wire.OccurrenceInfo]()},
+	{"wire.OccurrenceResult", reflect.TypeFor[wire.OccurrenceResult]()},
+	{"wire.OccurrencesResult", reflect.TypeFor[wire.OccurrencesResult]()},
 	{"wire.OffsetPlanarWireArgs", reflect.TypeFor[wire.OffsetPlanarWireArgs]()},
 	{"wire.OffsetPlanarWireResult", reflect.TypeFor[wire.OffsetPlanarWireResult]()},
 	{"wire.OffsetSketchArgs", reflect.TypeFor[wire.OffsetSketchArgs]()},
@@ -85,8 +89,4 @@ var fixtureGroup14 = []fixtureType{
 	{"wire.ProfileInfo", reflect.TypeFor[wire.ProfileInfo]()},
 	{"wire.ProgressCancelledEvent", reflect.TypeFor[wire.ProgressCancelledEvent]()},
 	{"wire.ProjectCutEdgesArgs", reflect.TypeFor[wire.ProjectCutEdgesArgs]()},
-	{"wire.ProjectGeometryArgs", reflect.TypeFor[wire.ProjectGeometryArgs]()},
-	{"wire.ProjectGeometryResult", reflect.TypeFor[wire.ProjectGeometryResult]()},
-	{"wire.ProjectSilhouetteArgs", reflect.TypeFor[wire.ProjectSilhouetteArgs]()},
-	{"wire.PromptAnsweredEvent", reflect.TypeFor[wire.PromptAnsweredEvent]()},
 }

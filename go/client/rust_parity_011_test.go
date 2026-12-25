@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityFeaturesGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFeaturesGet})
+	checkGoGroup(t, c, "Features", "Get")
+}
+
+func TestRustParityFeaturesList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFeaturesList})
+	checkGoGroup(t, c, "Features", "List")
+}
+
+func TestRustParityFeaturesRename(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFeaturesRename})
+	checkGoGroup(t, c, "Features", "Rename")
+}
+
+func TestRustParityFeaturesReorder(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFeaturesReorder})
+	checkGoGroup(t, c, "Features", "Reorder")
+}
+
 func TestRustParityFeaturesSetSuppressed(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFeaturesSetSuppressed})
 	checkGoGroup(t, c, "Features", "SetSuppressed")
@@ -137,24 +157,4 @@ func TestRustParityFreeformMoveVertices(t *testing.T) {
 func TestRustParityFreeformSetLevel(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFreeformSetLevel})
 	checkGoGroup(t, c, "Freeform", "SetLevel")
-}
-
-func TestRustParityGraphicsColorMappers(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodClientGraphicsListMappers})
-	checkGoGroup(t, c, "Graphics", "ColorMappers")
-}
-
-func TestRustParityGraphicsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodClientGraphicsDelete})
-	checkGoGroup(t, c, "Graphics", "Delete")
-}
-
-func TestRustParityGraphicsDeleteLegend(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodClientGraphicsDeleteLegend})
-	checkGoGroup(t, c, "Graphics", "DeleteLegend")
-}
-
-func TestRustParityGraphicsLegends(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodClientGraphicsListLegends})
-	checkGoGroup(t, c, "Graphics", "Legends")
 }

@@ -173,12 +173,25 @@ type AddDrawingNoteArgs struct {
 // AddCustomTableArgs is the request of [MethodDrawingAnnotationsAddCustomTable]: a general-purpose
 // table at (XMM, YMM) on the sheet (its top-left corner) with the given column Headers and Rows
 // (each row's cells align to the headers). The table is user-supplied content, persisted verbatim.
+//
+// Title is the text above the headers ("" ⇒ no title). Source links the table to a file: the headers
+// and rows then come from the file, and the host refuses a request that also has Headers or Rows.
 type AddCustomTableArgs struct {
-	Name    string     `json:"name,omitempty"`
-	XMM     float64    `json:"xmm"`
-	YMM     float64    `json:"ymm"`
-	Headers []string   `json:"headers"`
-	Rows    [][]string `json:"rows,omitempty"`
+	Name    string             `json:"name,omitempty"`
+	XMM     float64            `json:"xmm"`
+	YMM     float64            `json:"ymm"`
+	Headers []string           `json:"headers"`
+	Rows    [][]string         `json:"rows,omitempty"`
+	Title   string             `json:"title,omitempty"`
+	Source  *CustomTableSource `json:"source,omitempty"`
+}
+
+// CustomTableSource is the CSV file that a custom table is linked to, by its Path on the host.
+// FirstRowHeaders uses the first row of the file as the column headers; false ⇒ the headers are empty
+// and each row of the file is a data row.
+type CustomTableSource struct {
+	Path            string `json:"path"`
+	FirstRowHeaders bool   `json:"firstRowHeaders,omitempty"`
 }
 
 // AddHoleNotesArgs is the request of [MethodDrawingAnnotationsAddHoleNotes]: a feature note on each

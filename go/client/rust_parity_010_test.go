@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingStylesListStandards(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingStylesListStandards})
+	checkGoGroup(t, c, "DrawingStyles", "ListStandards")
+}
+
+func TestRustParityDrawingStylesSetStandard(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingStylesSetStandard})
+	checkGoGroup(t, c, "DrawingStyles", "SetStandard")
+}
+
+func TestRustParityDrawingTitleBlockFields(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingTitleBlockFields})
+	checkGoGroup(t, c, "Drawing", "TitleBlockFields")
+}
+
 func TestRustParityDrawingViewsAddAuxiliary(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingViewsAddAuxiliary})
 	checkGoGroup(t, c, "DrawingViews", "AddAuxiliary")
@@ -74,6 +89,11 @@ func TestRustParityDrawingViewsDelete(t *testing.T) {
 	checkGoGroup(t, c, "DrawingViews", "Delete")
 }
 
+func TestRustParityDrawingViewsDeleteBreak(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingViewsDeleteBreak})
+	checkGoGroup(t, c, "DrawingViews", "DeleteBreak")
+}
+
 func TestRustParityDrawingViewsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingViewsList})
 	checkGoGroup(t, c, "DrawingViews", "List")
@@ -137,24 +157,4 @@ func TestRustParityFeaturesDependencies(t *testing.T) {
 func TestRustParityFeaturesEdit(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFeaturesEdit})
 	checkGoGroup(t, c, "Features", "Edit")
-}
-
-func TestRustParityFeaturesGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesGet})
-	checkGoGroup(t, c, "Features", "Get")
-}
-
-func TestRustParityFeaturesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesList})
-	checkGoGroup(t, c, "Features", "List")
-}
-
-func TestRustParityFeaturesRename(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesRename})
-	checkGoGroup(t, c, "Features", "Rename")
-}
-
-func TestRustParityFeaturesReorder(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesReorder})
-	checkGoGroup(t, c, "Features", "Reorder")
 }

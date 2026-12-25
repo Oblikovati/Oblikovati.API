@@ -4,6 +4,44 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetManipulatorsArgs is the request of [MethodManipulatorsSet]: replace one\nadd-in gizmo's handle set (the declared-bulk precedent).\n```"]
+pub struct SetManipulatorsArgs {
+    pub id: String => required("id");
+    pub handles: Option<Vec<crate::wire::ManipulatorHandleSpec>> => required("handles");
+    pub command: String => omitted("command", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetMarkingMenuArgs is the request of [MethodUISetMarkingMenu]: replace one\nenvironment's radial menu (the customization hook behind OnRadialMarkingMenu).\n```"]
+pub struct SetMarkingMenuArgs {
+    pub menu: crate::wire::MarkingMenuView => required("menu");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetMeshColorsArgs is the request of [MethodViewportSetMeshColors]: turn the mesh-debug-colors render\nOn or off — every B-rep face (or every TRIANGLE when PerTriangle) is painted a distinct, index-\nderived color, so a captured region maps back to a face/triangle index in the mesh data.\n```"]
+pub struct SetMeshColorsArgs {
+    pub on: bool => required("on");
+    pub per_triangle: bool => omitted("perTriangle", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetMiniToolbarArgs is the request of [MethodMiniToolbarSet]: create the toolbar\nor replace it entirely.\n```"]
+pub struct SetMiniToolbarArgs {
+    pub toolbar: crate::wire::MiniToolbarSpec => required("toolbar");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetModelReferenceArgs is the request of [MethodDrawingSetModelReference]: the full\ndocument name of the model the drawing documents (its title-block fields resolve\nagainst this model's iProperties). An empty name clears the reference.\n```"]
+pub struct SetModelReferenceArgs {
+    pub full_document_name: String => required("fullDocumentName");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetModelReferenceResult is the response of [MethodDrawingSetModelReference]: the\nreference as stored (empty when cleared).\n```"]
 pub struct SetModelReferenceResult {
     pub model_reference: String => required("modelReference");
@@ -422,33 +460,5 @@ generated_dto! {
 #[doc = "```text\nSetWorkspaceLayoutArgs is the request of [MethodUISetWorkspaceLayout].\n```"]
 pub struct SetWorkspaceLayoutArgs {
     pub layout: crate::wire::WorkspaceLayoutSpec => required("layout");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSettingsResult is the reply of getSettings/setSettings: the settings after the call.\n```"]
-pub struct SettingsResult {
-    pub settings: crate::wire::FlatPatternSettings => required("settings");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nShadedDisplayModeOptionsView is the JSON shape of the shaded-mode sub-options — a member of\n[DisplayModeOptionsView].\n```"]
-pub struct ShadedDisplayModeOptionsView {
-    pub edge_display: bool => required("edgeDisplay");
-    pub edge_color: crate::types::Color => required("edgeColor");
-    pub silhouettes: bool => required("silhouettes");
-    pub transparency_type: crate::types::TransparencyTypeEnum => required("transparencyType");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nShadowSettings is the JSON shape of the View's shadow toggles — the response of\n[MethodViewGetShadows] / [MethodViewSetShadows] and the request of the latter.\nDensity and Softness are in [0,1]. GroundShadow selects the ground-shadow style.\n```"]
-pub struct ShadowSettings {
-    pub ground_shadow: crate::types::GroundShadowEnum => required("groundShadow");
-    pub object_shadows: bool => required("objectShadows");
-    pub ambient_shadows: bool => required("ambientShadows");
-    pub density: f64 => finite("density");
-    pub softness: f64 => finite("softness");
 }
 }

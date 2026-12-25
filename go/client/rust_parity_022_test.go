@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityUIExitParallelEnvironment(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIExitParallelEnvironment})
+	checkGoGroup(t, c, "UI", "ExitParallelEnvironment")
+}
+
+func TestRustParityUIMarkingMenu(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIGetMarkingMenu})
+	checkGoGroup(t, c, "UI", "MarkingMenu")
+}
+
+func TestRustParityUIObjectVisibility(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIGetObjectVisibility})
+	checkGoGroup(t, c, "UI", "ObjectVisibility")
+}
+
+func TestRustParityUIRegisterEnvironment(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIRegisterEnvironment})
+	checkGoGroup(t, c, "UI", "RegisterEnvironment")
+}
+
 func TestRustParityUIRegisterParallelEnvironment(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUIRegisterParallelEnvironment})
 	checkGoGroup(t, c, "UI", "RegisterParallelEnvironment")
@@ -137,24 +157,4 @@ func TestRustParityViewListDisplayModes(t *testing.T) {
 func TestRustParityViewPressKey(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodViewportKey})
 	checkGoGroup(t, c, "View", "PressKey")
-}
-
-func TestRustParityViewScroll(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewportScroll})
-	checkGoGroup(t, c, "View", "Scroll")
-}
-
-func TestRustParityViewSetCamera(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewSetCamera})
-	checkGoGroup(t, c, "View", "SetCamera")
-}
-
-func TestRustParityViewSetClippingPlanes(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewSetClippingPlanes})
-	checkGoGroup(t, c, "View", "SetClippingPlanes")
-}
-
-func TestRustParityViewSetDisplayMode(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewSetDisplayMode})
-	checkGoGroup(t, c, "View", "SetDisplayMode")
 }

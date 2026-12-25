@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityGraphicsColorMappers(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsListMappers})
+	checkGoGroup(t, c, "Graphics", "ColorMappers")
+}
+
+func TestRustParityGraphicsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsDelete})
+	checkGoGroup(t, c, "Graphics", "Delete")
+}
+
+func TestRustParityGraphicsDeleteLegend(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsDeleteLegend})
+	checkGoGroup(t, c, "Graphics", "DeleteLegend")
+}
+
+func TestRustParityGraphicsLegends(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsListLegends})
+	checkGoGroup(t, c, "Graphics", "Legends")
+}
+
 func TestRustParityGraphicsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodClientGraphicsList})
 	checkGoGroup(t, c, "Graphics", "List")
@@ -137,24 +157,4 @@ func TestRustParityKeymapList(t *testing.T) {
 func TestRustParityKeymapReset(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodKeymapReset})
 	checkGoGroup(t, c, "Keymap", "Reset")
-}
-
-func TestRustParityKeymapResetAll(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodKeymapResetAll})
-	checkGoGroup(t, c, "Keymap", "ResetAll")
-}
-
-func TestRustParityKeymapSetAlias(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodKeymapSetAlias})
-	checkGoGroup(t, c, "Keymap", "SetAlias")
-}
-
-func TestRustParityKeymapSetChord(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodKeymapSetChord})
-	checkGoGroup(t, c, "Keymap", "SetChord")
-}
-
-func TestRustParityLODRepsActivate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLODRepsActivate})
-	checkGoGroup(t, c, "LODReps", "Activate")
 }

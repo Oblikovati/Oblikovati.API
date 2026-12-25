@@ -3,6 +3,56 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_FLAT_PATTERN_FACES: &str = "flatPattern.faces";
+
+pub const METHOD_FLAT_PATTERN_GET_SETTINGS: &str = "flatPattern.getSettings";
+
+pub const METHOD_FLAT_PATTERN_LIST_BEND_ORDER: &str = "flatPattern.listBendOrder";
+
+pub const METHOD_FLAT_PATTERN_LIST_CENTERLINES: &str = "flatPattern.listCenterlines";
+
+pub const METHOD_FLAT_PATTERN_LIST_ORIENTATIONS: &str = "flatPattern.listOrientations";
+
+pub const METHOD_FLAT_PATTERN_LIST_PLATES: &str = "flatPattern.listPlates";
+
+pub const METHOD_FLAT_PATTERN_LIST_PUNCHES: &str = "flatPattern.listPunches";
+
+pub const METHOD_FLAT_PATTERN_MAP_ENTITY: &str = "flatPattern.mapEntity";
+
+pub const METHOD_FLAT_PATTERN_SET_BEND_ORDER: &str = "flatPattern.setBendOrder";
+
+pub const METHOD_FLAT_PATTERN_SET_SETTINGS: &str = "flatPattern.setSettings";
+
+pub const METHOD_FONTS_LIST: &str = "fonts.list";
+
+pub const METHOD_FREEFORM_CONVERT_TO_NURBS: &str = "freeform.convertToNurbs";
+
+pub const METHOD_FREEFORM_CREASE_EDGES: &str = "freeform.creaseEdges";
+
+pub const METHOD_FREEFORM_GET_CAGE: &str = "freeform.getCage";
+
+pub const METHOD_FREEFORM_MOVE_VERTICES: &str = "freeform.moveVertices";
+
+pub const METHOD_FREEFORM_SET_LEVEL: &str = "freeform.setLevel";
+
+pub const METHOD_GRAPHICS_NODE_SET_SELECTABLE: &str = "graphicsNode.setSelectable";
+
+pub const METHOD_GRAPHICS_NODE_SET_TRANSFORM: &str = "graphicsNode.setTransform";
+
+pub const METHOD_GRAPHICS_NODE_SET_VISIBLE: &str = "graphicsNode.setVisible";
+
+pub const METHOD_HELP_DISPLAY: &str = "help.display";
+
+pub const METHOD_HELP_PATH: &str = "help.path";
+
+pub const METHOD_HELP_REGISTER_CONTEXT: &str = "help.registerContext";
+
+pub const METHOD_IMPORT_DWG: &str = "import.dwg";
+
+pub const METHOD_IMPORT_DXF: &str = "import.dxf";
+
+pub const METHOD_IMPORT_PDF: &str = "import.pdf";
+
 pub const METHOD_INSPECT_DEVIATION_MAP: &str = "inspect.deviationMap";
 
 pub const METHOD_INSPECT_SET_DIAGNOSTIC_SHADING: &str = "inspect.setDiagnosticShading";
@@ -413,53 +463,3 @@ pub const METHOD_SKETCH_LIST: &str = "sketch.list";
 pub const METHOD_SKETCH_LIST_BLOCK_INSTANCES: &str = "sketch.blockInstances";
 
 pub const METHOD_SKETCH_MOVE_DIMENSION: &str = "sketch.moveDimension";
-
-pub const METHOD_SKETCH_OFFSET: &str = "sketch.offset";
-
-pub const METHOD_SKETCH_PLAN_MOVE: &str = "sketch.planMove";
-
-pub const METHOD_SKETCH_PREVIEW_COORDINATE_FRAME: &str = "sketch.previewCoordinateFrame";
-
-pub const METHOD_SKETCH_PROFILES: &str = "sketch.profiles";
-
-pub const METHOD_SKETCH_PROJECT: &str = "sketch.project";
-
-pub const METHOD_SKETCH_PROJECT_CUT_EDGES: &str = "sketch.projectCutEdges";
-
-pub const METHOD_SKETCH_PROJECT_SILHOUETTE: &str = "sketch.projectSilhouette";
-
-pub const METHOD_SKETCH_RECTANGLE: &str = "sketch.rectangle";
-
-pub const METHOD_SKETCH_REFERENCE_KEY: &str = "sketch.referenceKey";
-
-pub const METHOD_SKETCH_REGION_PROPERTIES: &str = "sketch.regionProperties";
-
-pub const METHOD_SKETCH_RESOLVE_REFERENCE: &str = "sketch.resolveReference";
-
-pub const METHOD_SKETCH_SET_ALL_CONSTRAINT_GLYPHS_VISIBILITY: &str =
-    "sketch.setAllConstraintGlyphsVisibility";
-
-pub const METHOD_SKETCH_SET_BLOCK_DEFINITION_COLOR: &str = "sketch.blockDefinitions.setColor";
-
-pub const METHOD_SKETCH_SET_BLOCK_INSTANCE_COLOR: &str = "sketch.blockInstances.setColor";
-
-pub const METHOD_SKETCH_SET_CONSTRAINT_GLYPH_VISIBILITY: &str =
-    "sketch.setConstraintGlyphVisibility";
-
-pub const METHOD_SKETCH_SET_COORDINATE_FRAME: &str = "sketch.setCoordinateFrame";
-
-pub const METHOD_SKETCH_SET_CUSTOM_LINE_TYPE: &str = "sketch.setCustomLineType";
-
-pub const METHOD_SKETCH_SET_ENTITY_FORMAT: &str = "sketch.setEntityFormat";
-
-pub const METHOD_SKETCH_SET_FORMAT_MODES: &str = "sketch.setFormatModes";
-
-pub const METHOD_SKETCH_SET_INFERENCE_OPTIONS: &str = "sketch.setInferenceOptions";
-
-pub const METHOD_SKETCH_SET_INFERENCE_SCOPE: &str = "sketch.setInferenceScope";
-
-pub const METHOD_SKETCH_SET_PROPERTY: &str = "sketch.setProperty";
-
-pub const METHOD_SKETCH_SET_SPLINE_HANDLE: &str = "sketch.setSplineHandle";
-
-pub const METHOD_SKETCH_SET_TEXT_FONT: &str = "sketch.setTextFont";

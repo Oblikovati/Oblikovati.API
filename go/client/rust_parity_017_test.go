@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityPositionalRepsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPositionalRepsDelete})
+	checkGoGroup(t, c, "PositionalReps", "Delete")
+}
+
+func TestRustParityPositionalRepsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPositionalRepsList})
+	checkGoGroup(t, c, "PositionalReps", "List")
+}
+
+func TestRustParityPositionalRepsSetFlexible(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPositionalRepsSetFlexible})
+	checkGoGroup(t, c, "PositionalReps", "SetFlexible")
+}
+
+func TestRustParityPositionalRepsSetOverride(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPositionalRepsSetOverride})
+	checkGoGroup(t, c, "PositionalReps", "SetOverride")
+}
+
 func TestRustParityProgressBegin(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodProgressBegin})
 	checkGoGroup(t, c, "Progress", "Begin")
@@ -137,24 +157,4 @@ func TestRustParitySketch3DEntities(t *testing.T) {
 func TestRustParitySketch3DExitEdit(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketch3DExitEdit})
 	checkGoGroup(t, c, "Sketch3D", "ExitEdit")
-}
-
-func TestRustParitySketch3DGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DGet})
-	checkGoGroup(t, c, "Sketch3D", "Get")
-}
-
-func TestRustParitySketch3DInclude(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DInclude})
-	checkGoGroup(t, c, "Sketch3D", "Include")
-}
-
-func TestRustParitySketch3DIncludeSketch(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DIncludeSketch})
-	checkGoGroup(t, c, "Sketch3D", "IncludeSketch")
-}
-
-func TestRustParitySketch3DList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DList})
-	checkGoGroup(t, c, "Sketch3D", "List")
 }

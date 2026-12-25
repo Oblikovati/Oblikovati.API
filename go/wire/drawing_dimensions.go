@@ -7,6 +7,11 @@ import "oblikovati.org/api/types"
 // Drawing dimensions (M14-F03 PBI-141, #388): standalone linear dimensions placed on a view by
 // two pick points (each snapped to the nearest projected model vertex), measuring the true model
 // distance and updating with the model.
+//
+// Edge keys (Oblikovati/Oblikovati#4399). A request can name the model edge of each pick point by its
+// reference key ([DrawingCurveSegment].EdgeKey). The pick point then selects only the place on that
+// edge. Without a key ("") the host finds the nearest edge. The host refuses a key that is not in the
+// view, and a list of keys that does not have one entry for each point.
 
 // DrawingDimensionInfo is the JSON shape of one drawing dimension.
 type DrawingDimensionInfo struct {
@@ -32,6 +37,10 @@ type DrawingDimensionInfo struct {
 	// RetrievedFrom names that source parameter — the model↔drawing association (#1991).
 	Retrieved     bool   `json:"retrieved,omitempty"`
 	RetrievedFrom string `json:"retrievedFrom,omitempty"`
+	// EdgeLost reports that the model does not have an edge of this dimension now, and EdgeLostCause
+	// tells why. The dimension then keeps its last value and position, and does not follow the model.
+	EdgeLost      bool   `json:"edgeLost,omitempty"`
+	EdgeLostCause string `json:"edgeLostCause,omitempty"`
 }
 
 // RetrievableDimensionInfo is one candidate model dimension a view can retrieve: its source parameter
@@ -107,6 +116,7 @@ type ListDrawingDimensionsResult struct {
 // projected model vertex, so the dimension re-measures when the model changes. Type selects the
 // measured component (aligned = true distance, default; horizontal/vertical = the view-X/Y
 // component). OffsetMM stands the dimension line off the measured points (signed, sheet mm).
+// EdgeKey1 and EdgeKey2 optionally name the model edges of the two points.
 type AddLinearDimensionArgs struct {
 	Name     string  `json:"name,omitempty"`
 	ViewName string  `json:"viewName"`
@@ -116,29 +126,42 @@ type AddLinearDimensionArgs struct {
 	X2       float64 `json:"x2"`
 	Y2       float64 `json:"y2"`
 	OffsetMM float64 `json:"offsetMm,omitempty"`
+	EdgeKey1 string  `json:"edgeKey1,omitempty"`
+	EdgeKey2 string  `json:"edgeKey2,omitempty"`
 }
 
 // AddRadialDimensionArgs is the request of [MethodDrawingDimensionsAddRadial]: a radius or
 // diameter dimension on ViewName, attached to the circular model edge nearest the pick point
 // (sheet mm). Type is "radius" or "diameter". The dimension re-measures when the model changes.
+// EdgeKey optionally names the edge. TextXMM and TextYMM put the centre of the text at a sheet point;
+// set both, or neither for the automatic position.
 type AddRadialDimensionArgs struct {
-	Name     string  `json:"name,omitempty"`
-	ViewName string  `json:"viewName"`
-	Type     string  `json:"type,omitempty"` // radius (default) | diameter
-	PickXMM  float64 `json:"pickXmm"`
-	PickYMM  float64 `json:"pickYmm"`
+	Name     string   `json:"name,omitempty"`
+	ViewName string   `json:"viewName"`
+	Type     string   `json:"type,omitempty"` // radius (default) | diameter
+	PickXMM  float64  `json:"pickXmm"`
+	PickYMM  float64  `json:"pickYmm"`
+	EdgeKey  string   `json:"edgeKey,omitempty"`
+	TextXMM  *float64 `json:"textXmm,omitempty"`
+	TextYMM  *float64 `json:"textYmm,omitempty"`
 }
 
 // AddAngularDimensionArgs is the request of [MethodDrawingDimensionsAddAngular]: an angular
 // dimension on ViewName between the two straight model edges nearest the pick points (sheet mm).
-// The measured angle re-derives when the model changes.
+// The measured angle re-derives when the model changes. EdgeKey1 and EdgeKey2 optionally name the
+// edges. TextXMM and TextYMM put the centre of the text, and thus the arc, at a sheet point; set
+// both, or neither for the automatic position.
 type AddAngularDimensionArgs struct {
-	Name     string  `json:"name,omitempty"`
-	ViewName string  `json:"viewName"`
-	X1       float64 `json:"x1"`
-	Y1       float64 `json:"y1"`
-	X2       float64 `json:"x2"`
-	Y2       float64 `json:"y2"`
+	Name     string   `json:"name,omitempty"`
+	ViewName string   `json:"viewName"`
+	X1       float64  `json:"x1"`
+	Y1       float64  `json:"y1"`
+	X2       float64  `json:"x2"`
+	Y2       float64  `json:"y2"`
+	EdgeKey1 string   `json:"edgeKey1,omitempty"`
+	EdgeKey2 string   `json:"edgeKey2,omitempty"`
+	TextXMM  *float64 `json:"textXmm,omitempty"`
+	TextYMM  *float64 `json:"textYmm,omitempty"`
 }
 
 // AddDimensionSetArgs is the request of [MethodDrawingDimensionsAddBaseline] /
@@ -146,10 +169,15 @@ type AddAngularDimensionArgs struct {
 // points (each [x,y] sheet mm, snapped to the nearest projected model vertex). A baseline set
 // measures from the first point to each of the others (stacked); a chain set measures between
 // consecutive points (in a line). Type selects the measured component (aligned/horizontal/vertical).
+// EdgeKeys optionally names the model edge of each point ("" ⇒ the nearest). OffsetMM is the signed
+// distance (sheet mm) from the first point to the first dimension line, as for a linear dimension; a
+// baseline set stacks its other lines from there. 0 ⇒ the host selects the distance.
 type AddDimensionSetArgs struct {
 	ViewName string      `json:"viewName"`
 	Type     string      `json:"type,omitempty"`
 	Points   [][]float64 `json:"points"`
+	EdgeKeys []string    `json:"edgeKeys,omitempty"`
+	OffsetMM float64     `json:"offsetMm,omitempty"`
 }
 
 // DimensionSetResult is the response of the dimension-set methods: the created dimensions.
@@ -162,22 +190,26 @@ type DimensionSetResult struct {
 // ([x,y] sheet mm) along Axis. Datum and every point are snapped to the nearest projected model
 // vertex, so the values stay associative. Axis is "horizontal" (the view-X offset) or "vertical"
 // (the view-Y offset). Each ordinate is drawn as a leader to its value with no dimension line.
+// DatumEdgeKey and EdgeKeys optionally name the model edges of Datum and of each point.
 type AddOrdinateDimensionsArgs struct {
-	ViewName string      `json:"viewName"`
-	Axis     string      `json:"axis,omitempty"` // horizontal (default) | vertical
-	Datum    []float64   `json:"datum"`          // [x,y] sheet mm — the common origin
-	Points   [][]float64 `json:"points"`         // each [x,y] sheet mm
+	ViewName     string      `json:"viewName"`
+	Axis         string      `json:"axis,omitempty"` // horizontal (default) | vertical
+	Datum        []float64   `json:"datum"`          // [x,y] sheet mm — the common origin
+	Points       [][]float64 `json:"points"`         // each [x,y] sheet mm
+	DatumEdgeKey string      `json:"datumEdgeKey,omitempty"`
+	EdgeKeys     []string    `json:"edgeKeys,omitempty"` // one for each point ("" ⇒ the nearest)
 }
 
 // AddArcLengthDimensionArgs is the request of [MethodDrawingDimensionsAddArcLength]: an arc-length
 // dimension on ViewName, attached to the circular/arc model edge nearest the pick point (sheet mm).
 // It measures the edge's swept length (a full circle's circumference) with the dimension line
-// following the arc; the value re-measures when the model changes.
+// following the arc; the value re-measures when the model changes. EdgeKey optionally names the edge.
 type AddArcLengthDimensionArgs struct {
 	Name     string  `json:"name,omitempty"`
 	ViewName string  `json:"viewName"`
 	PickXMM  float64 `json:"pickXmm"`
 	PickYMM  float64 `json:"pickYmm"`
+	EdgeKey  string  `json:"edgeKey,omitempty"`
 }
 
 // DeleteDimensionArgs is the request of [MethodDrawingDimensionsDelete].

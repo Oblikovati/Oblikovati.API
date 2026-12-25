@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityTransactionsEnd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionEnd})
+	checkGoGroup(t, c, "Transactions", "End")
+}
+
+func TestRustParityTransactionsHistory(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionHistory})
+	checkGoGroup(t, c, "Transactions", "History")
+}
+
+func TestRustParityTransactionsJumpTo(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionJumpTo})
+	checkGoGroup(t, c, "Transactions", "JumpTo")
+}
+
+func TestRustParityTransactionsRedo(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionRedo})
+	checkGoGroup(t, c, "Transactions", "Redo")
+}
+
 func TestRustParityTransactionsState(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodTransactionState})
 	checkGoGroup(t, c, "Transactions", "State")
@@ -137,24 +157,4 @@ func TestRustParityUIActivateEnvironment(t *testing.T) {
 func TestRustParityUIActivateParallelEnvironment(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUIActivateParallelEnvironment})
 	checkGoGroup(t, c, "UI", "ActivateParallelEnvironment")
-}
-
-func TestRustParityUIExitParallelEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIExitParallelEnvironment})
-	checkGoGroup(t, c, "UI", "ExitParallelEnvironment")
-}
-
-func TestRustParityUIMarkingMenu(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIGetMarkingMenu})
-	checkGoGroup(t, c, "UI", "MarkingMenu")
-}
-
-func TestRustParityUIObjectVisibility(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIGetObjectVisibility})
-	checkGoGroup(t, c, "UI", "ObjectVisibility")
-}
-
-func TestRustParityUIRegisterEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIRegisterEnvironment})
-	checkGoGroup(t, c, "UI", "RegisterEnvironment")
 }

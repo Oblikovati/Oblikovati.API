@@ -245,6 +245,11 @@ fn wire_copy_part_design_view_args() {
 }
 
 #[test]
+fn wire_copy_sheet_args() {
+    super::check::<oblikovati_api::wire::CopySheetArgs>("wire.CopySheetArgs");
+}
+
+#[test]
 fn wire_copy_sketch_args() {
     super::check::<oblikovati_api::wire::CopySketchArgs>("wire.CopySketchArgs");
 }
@@ -304,9 +309,4 @@ fn wire_create_pattern_args() {
 #[test]
 fn wire_create_pattern_result() {
     super::check::<oblikovati_api::wire::CreatePatternResult>("wire.CreatePatternResult");
-}
-
-#[test]
-fn wire_create_primitive_args() {
-    super::check::<oblikovati_api::wire::CreatePrimitiveArgs>("wire.CreatePrimitiveArgs");
 }

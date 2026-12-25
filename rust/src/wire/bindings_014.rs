@@ -4,6 +4,49 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nLogsResult is the response of [MethodLogsTail]: the matching records oldest-first, the\nnext cursor to poll with (the highest Seq seen, or SinceSeq when none matched), and\nDropped — how many records aged out of the ring buffer before this poll (a hint that the\ncaller polled too slowly to see everything).\n```"]
+pub struct LogsResult {
+    pub records: Option<Vec<crate::wire::LogRecord>> => required("records");
+    pub next_seq: u64 => required("nextSeq");
+    pub dropped: u64 => omitted("dropped", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLogsTailArgs is the request of [MethodLogsTail]. SinceSeq returns only records with a\nsequence strictly greater than it (0 ⇒ from the oldest retained record); Level filters to\nrecords at or above a minimum severity (\"debug\"|\"info\"|\"warn\"|\"error\", empty ⇒ all); Max\ncaps how many records are returned (0 ⇒ a server default).\n```"]
+pub struct LogsTailArgs {
+    pub since_seq: u64 => omitted("sinceSeq", "crate::json::is_zero");
+    pub level: String => omitted("level", "crate::json::is_zero");
+    pub max: i64 => omitted("max", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nManipulatorDragEvent is the push event (type [EventManipulatorDrag]) streaming a\nhandle gesture: Phase is \"start\", \"move\" or \"end\"; Position is the handle's\ndragged world position (on the view plane through its start, snapped per the\ncontext's inference).\n```"]
+pub struct ManipulatorDragEvent {
+#[doc = "```text\nalways EventManipulatorDrag\n```"]
+    pub type_: String => required("type");
+    pub gizmo: String => required("gizmo");
+    pub handle: String => required("handle");
+    pub phase: String => required("phase");
+    pub position: crate::types::Point => raw(rename = "position");
+    pub context: crate::wire::DragContext => required("context");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nManipulatorHandleSpec is one add-in drag handle: a world-space hotspot of\nRadiusPx pixels, typically placed over the add-in's client graphics — the\ncustom-gizmo building block (ManipulatorEvents).\n```"]
+pub struct ManipulatorHandleSpec {
+    pub id: String => required("id");
+    pub position: crate::types::Point => raw(rename = "position");
+    pub direction: Option<std::boxed::Box<crate::types::UnitVector>> => omitted("direction", "Option::is_none");
+    pub label: String => omitted("label", "crate::json::is_zero");
+    pub color_role: crate::types::OverlayColorRole => omitted("colorRole", "crate::json::is_zero");
+    pub radius_px: f64 => omitted_finite("radiusPx", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nMapEntityArgs maps one topology entity between the folded model and the developed flat by\nreference key. Key is a topology reference key as model.referenceKeys reports it (so a key\ncan be fed straight back in); ToFlat maps folded→flat (false maps flat→folded). The mapping\nis face-level: a folded top/bottom face maps to the flat front/back face and back.\n```"]
 pub struct MapEntityArgs {
     pub key: String => required("key");
@@ -420,45 +463,3 @@ pub const METHOD_BODY_RANGE_BOX: &str = "body.rangeBox";
 pub const METHOD_BODY_RENAME: &str = "body.rename";
 
 pub const METHOD_BODY_SET_VISIBLE: &str = "body.setVisible";
-
-pub const METHOD_BODY_SHELLS: &str = "body.shells";
-
-pub const METHOD_BODY_STROKE_TOLERANCES: &str = "body.strokeTolerances";
-
-pub const METHOD_BODY_VALIDATE: &str = "body.validate";
-
-pub const METHOD_BODY_WIRES: &str = "body.wires";
-
-pub const METHOD_BREP_BOOLEAN: &str = "brep.boolean";
-
-pub const METHOD_BREP_COPY: &str = "brep.copy";
-
-pub const METHOD_BREP_CREATE_FROM_DEFINITION: &str = "brep.createFromDefinition";
-
-pub const METHOD_BREP_CREATE_PRIMITIVE: &str = "brep.createPrimitive";
-
-pub const METHOD_BREP_DELETE: &str = "brep.delete";
-
-pub const METHOD_BREP_DELETE_FACES: &str = "brep.deleteFaces";
-
-pub const METHOD_BREP_DESCRIBE: &str = "brep.describe";
-
-pub const METHOD_BREP_IDENTICAL_BODIES: &str = "brep.identicalBodies";
-
-pub const METHOD_BREP_IMPRINT: &str = "brep.imprint";
-
-pub const METHOD_BREP_LIST: &str = "brep.list";
-
-pub const METHOD_BREP_OFFSET_FACES: &str = "brep.offsetFaces";
-
-pub const METHOD_BREP_RULED_SURFACE: &str = "brep.ruledSurface";
-
-pub const METHOD_BREP_SECTION_WITH_PLANE: &str = "brep.sectionWithPlane";
-
-pub const METHOD_BREP_SILHOUETTE: &str = "brep.silhouette";
-
-pub const METHOD_BREP_SPLIT_FACES: &str = "brep.splitFaces";
-
-pub const METHOD_BREP_STITCH: &str = "brep.stitch";
-
-pub const METHOD_BREP_TO_DEFINITION: &str = "brep.toDefinition";

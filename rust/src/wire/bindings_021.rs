@@ -4,6 +4,46 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nRegisterEnvironmentArgs is the request of [MethodUIRegisterEnvironment]: an\nadd-in declaring its own contextual UI environment (M05-F16, Oblikovati#667).\nEnvironment must be ≥ 2 (0 and 1 are the built-in base/sketch); commands\nregistered with the value form the environment's contextual tabs.\n```"]
+pub struct RegisterEnvironmentArgs {
+    pub environment: crate::types::Environment => required("environment");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRegisterHelpContextArgs is the request of [MethodHelpRegisterContext]: declare a\nhelp source — Base is a URL prefix (https://…) or a local directory; topics\nresolve against it.\n```"]
+pub struct RegisterHelpContextArgs {
+    pub source: String => required("source");
+    pub base: String => required("base");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRegisterParallelEnvironmentArgs is the request of [MethodUIRegisterParallelEnvironment].\n```"]
+pub struct RegisterParallelEnvironmentArgs {
+    pub environment: crate::wire::EnvironmentSpec => required("environment");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRemoveAttachmentArgs is the request of [MethodDocumentsRemoveAttachment]:\ndelete the named attachment record (and an embedded payload with it).\n```"]
+pub struct RemoveAttachmentArgs {
+    pub document: u64 => required("document");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRemoveDocumentInterestArgs is the request of [MethodDocumentsRemoveInterest]:\ndelete the record identified by (ClientID, Name).\n```"]
+pub struct RemoveDocumentInterestArgs {
+    pub document: u64 => required("document");
+    pub client_id: String => required("clientId");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nRemoveManipulatorsArgs is the request of [MethodManipulatorsRemove].\n```"]
 pub struct RemoveManipulatorsArgs {
     pub id: String => required("id");
@@ -416,45 +456,5 @@ pub struct SelectionResult {
     pub count: i64 => required("count");
     pub kinds: Option<Vec<i64>> => required("kinds");
     pub refs: Option<Vec<String>> => required("refs");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetActiveSheetArgs is the request of [MethodDrawingSetActiveSheet]: the sheet to\nmake active.\n```"]
-pub struct SetActiveSheetArgs {
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetAddInLoadBehaviorArgs is the request of [MethodAddInsSetLoadBehavior]: persist\nwhen the host should activate the add-in on future startups. Setting LoadDisabled\ndoes not deactivate a running add-in — call [MethodAddInsDeactivate] for that.\n```"]
-pub struct SetAddInLoadBehaviorArgs {
-    pub id: String => required("id");
-    pub load_behavior: crate::types::AddInLoadBehavior => required("loadBehavior");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetAliasArgs is the request of [MethodKeymapSetAlias]: set one action's typed command\nalias. An empty Alias clears it. The host rejects an alias already bound to another\naction.\n```"]
-pub struct SetAliasArgs {
-    pub action_id: String => required("actionId");
-    pub alias: String => required("alias");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetAppearanceArgs overrides an occurrence's appearance within a design-view representation\n(an empty AppearanceID clears the override).\n```"]
-pub struct SetAppearanceArgs {
-    pub rep: u64 => required("rep");
-    pub occurrence: u64 => required("occurrence");
-    pub appearance_id: String => omitted("appearanceId", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetAssemblyFeaturesSuppressedArgs is the request of\n[MethodAssemblyFeaturesSetSuppressed]: suppress or unsuppress every named feature in\none batch.\n```"]
-pub struct SetAssemblyFeaturesSuppressedArgs {
-    pub i_ds: Option<Vec<u64>> => required("ids");
-    pub suppressed: bool => required("suppressed");
 }
 }

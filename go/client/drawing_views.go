@@ -17,7 +17,7 @@ func (c *Client) DrawingViews() DrawingViews { return DrawingViews{c} }
 // List returns the active sheet's views.
 //
 // mcp:tool drawing_list_views
-// mcp:summary List the active sheet's drawing views (name, base/projected, orientation, scale, style, sheet centre, and visible/hidden curve counts).
+// mcp:summary List the active sheet's drawing views (name, base/projected, orientation, scale, style, sheet centre, visible/hidden curve counts, the letter of a section or detail, and breakNames).
 func (d DrawingViews) List() (wire.ListDrawingViewsResult, error) {
 	return call[wire.ListDrawingViewsResult](d.c, wire.MethodDrawingViewsList, struct{}{})
 }
@@ -50,7 +50,7 @@ func (d DrawingViews) AddAuxiliary(args wire.AddAuxiliaryViewArgs) (wire.ViewRes
 // AddSection adds a section view cutting the parent's model along a section line.
 //
 // mcp:tool drawing_add_section_view
-// mcp:summary Add a section view off a parent view: the model is cut by the plane through the section line (x1,y1)-(x2,y2) drawn on the parent (sheet mm), the near half removed, the cut outline drawn bold and the exposed faces hatched; placed at centerXmm/centerYmm.
+// mcp:summary Add a section view off a parent view: the model is cut by the plane through the section line (x1,y1)-(x2,y2) drawn on the parent (sheet mm), the near half removed, the cut outline drawn bold and the exposed faces hatched; placed at centerXmm/centerYmm. For a stepped section, give points ([x,y] sheet mm; segments parallel or at a right angle to the first) in place of x1..y2.
 func (d DrawingViews) AddSection(args wire.AddSectionViewArgs) (wire.ViewResult, error) {
 	return call[wire.ViewResult](d.c, wire.MethodDrawingViewsAddSection, args)
 }
@@ -77,6 +77,15 @@ func (d DrawingViews) AddBreak(args wire.AddBreakViewArgs) (wire.ViewResult, err
 // mcp:summary Add a slice view off a parent: only the zero-thickness slice outline at the section line (x1,y1)-(x2,y2) on the parent (sheet mm), with nothing projected behind it; placed at centerXmm/centerYmm.
 func (d DrawingViews) AddSlice(args wire.AddSliceViewArgs) (wire.ViewResult, error) {
 	return call[wire.ViewResult](d.c, wire.MethodDrawingViewsAddSlice, args)
+}
+
+// DeleteBreak removes one break of a view, which then shows its full length again. The names are in
+// the BreakNames of the view, e.g. DeleteBreak(wire.DeleteViewBreakArgs{View: "VIEW1", Break: "Break1"}).
+//
+// mcp:tool drawing_delete_view_break
+// mcp:summary Delete a break of a drawing view (view name, break name from the view's breakNames); the view shows the removed band again. Returns the view.
+func (d DrawingViews) DeleteBreak(args wire.DeleteViewBreakArgs) (wire.ViewResult, error) {
+	return call[wire.ViewResult](d.c, wire.MethodDrawingViewsDeleteBreak, args)
 }
 
 // AddBreakout adds a breakout view: a parent copy with the interior revealed in a bounded region.

@@ -77,6 +77,26 @@ type AddSheetUsingFormatArgs struct {
 	Format string `json:"format"`
 }
 
+// CopySheetArgs is the request of [MethodDrawingCopySheet]: keep a copy of a sheet of the active
+// drawing, with its views and annotations, for [MethodDrawingPasteSheet]. Sheet names the source
+// ("" ⇒ active). The drawing does not change, and a later copy replaces this one.
+type CopySheetArgs struct {
+	Sheet string `json:"sheet,omitempty"`
+}
+
+// EditSheetArgs is the request of [MethodDrawingEditSheet]: change any subset of the name and the
+// paper of a sheet. Sheet names the target ("" ⇒ active). Each pointer field is applied only when
+// present. Name must be unique in the drawing. Size and Orientation are types.SheetSize and
+// types.SheetOrientation spellings. WidthMM and HeightMM apply only to the size "custom".
+type EditSheetArgs struct {
+	Sheet       string   `json:"sheet,omitempty"`
+	Name        *string  `json:"name,omitempty"`
+	Size        *string  `json:"size,omitempty"`
+	Orientation *string  `json:"orientation,omitempty"`
+	WidthMM     *float64 `json:"widthMm,omitempty"`
+	HeightMM    *float64 `json:"heightMm,omitempty"`
+}
+
 // ListSheetsResult is the response of [MethodDrawingListSheets]: every sheet (the
 // active one flagged) and the drawing's primary referenced model, if set.
 type ListSheetsResult struct {
@@ -95,8 +115,9 @@ type AddSheetArgs struct {
 	HeightMM    float64 `json:"heightMm,omitempty"`
 }
 
-// SheetResult is the response of [MethodDrawingAddSheet] / [MethodDrawingSetActiveSheet]:
-// the affected sheet.
+// SheetResult is the response of the methods for one sheet, such as [MethodDrawingAddSheet],
+// [MethodDrawingSetActiveSheet], and [MethodDrawingEditSheet]: the affected sheet.
+// [MethodDrawingCopySheet] gives the source sheet, and [MethodDrawingPasteSheet] the new sheet.
 type SheetResult struct {
 	Sheet SheetInfo `json:"sheet"`
 }

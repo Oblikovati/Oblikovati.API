@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup18 = []fixtureType{
+	{"wire.SubstituteComponentsArgs", reflect.TypeFor[wire.SubstituteComponentsArgs]()},
+	{"wire.SuppressOccurrenceArgs", reflect.TypeFor[wire.SuppressOccurrenceArgs]()},
+	{"wire.SymmetryGetArgs", reflect.TypeFor[wire.SymmetryGetArgs]()},
+	{"wire.SymmetryRealizeArgs", reflect.TypeFor[wire.SymmetryRealizeArgs]()},
 	{"wire.SymmetryRealizeResult", reflect.TypeFor[wire.SymmetryRealizeResult]()},
 	{"wire.SymmetrySetArgs", reflect.TypeFor[wire.SymmetrySetArgs]()},
 	{"wire.SymmetryState", reflect.TypeFor[wire.SymmetryState]()},

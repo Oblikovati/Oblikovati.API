@@ -4,6 +4,41 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFindUsingRayArgs is the request of [MethodBodyFindUsingRay].\n```"]
+pub struct FindUsingRayArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub origin: Option<Vec<f64>> => finite("origin");
+    pub direction: Option<Vec<f64>> => finite("direction");
+#[doc = "```text\nRadius widens the ray into a pick cylinder for edges and vertices.\n```"]
+    pub radius: f64 => omitted_finite("radius", "crate::json::is_zero");
+    pub find_first_only: bool => omitted("findFirstOnly", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFindUsingRayResult is the response of [MethodBodyFindUsingRay], nearest\nfirst.\n```"]
+pub struct FindUsingRayResult {
+    pub hits: Option<Vec<crate::wire::LocatedEntityInfo>> => omitted("hits", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFitPointCloudPlaneArgs is the request of [MethodPointCloudsFitPlane]: fit a work plane to the\nnamed cloud's currently displayed points — those in model space passing the cloud's active crops\n— so cropping to a planar region first selects what the plane is fitted to.\n```"]
+pub struct FitPointCloudPlaneArgs {
+    pub cloud: String => required("cloud");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFitPointCloudPlaneResult is the response of [MethodPointCloudsFitPlane]: the created work plane's\nbrowser name, and the fitted plane's Origin (the points' centroid) and unit Normal (the\nleast-variance direction). Normal is a direction, not a position.\n```"]
+pub struct FitPointCloudPlaneResult {
+    pub work_plane: String => required("workPlane");
+    pub origin: crate::types::Point => raw(rename = "origin");
+    pub normal: crate::types::Point => raw(rename = "normal");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nFlatBendLineInfo is one fold line in the flat pattern: the segment (in base-plane 2D, cm)\nand the bend angle in degrees — what a DXF export draws on the bend layer.\n```"]
 pub struct FlatBendLineInfo {
     pub start: crate::types::Point2d => raw(rename = "start");
@@ -419,47 +454,5 @@ generated_dto! {
 #[doc = "```text\nHighlightSetRefArgs addresses a highlight set by Name ([MethodModelHighlightSetDelete]).\n```"]
 pub struct HighlightSetRefArgs {
     pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nImportDWGArgs is the request of [MethodImportDWG]: the host-side path of a .dwg\nfile and the target work plane for a 2D drawing. Plane names a plane from\nlist_work_planes (e.g. \"XY Plane\", or a user work plane); empty defaults to the\nfirst origin plane. A non-planar drawing imports into a 3D sketch and ignores\nPlane. The DWG world origin maps onto the chosen plane's origin.\n```"]
-pub struct ImportDWGArgs {
-    pub path: String => required("path");
-    pub plane: String => omitted("plane", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nImportDWGResult is the response of [MethodImportDWG]: whether the drawing landed\nin a 3D sketch (vs a 2D sketch on the chosen plane), how many curve entities were\nadded, and any per-entity warnings (unmapped/undecodable objects that were\nskipped).\n```"]
-pub struct ImportDWGResult {
-    pub is3_d: bool => required("is3D");
-    pub entity_count: i64 => required("entityCount");
-    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nImportDXFArgs is the request of [MethodImportDXF]: the host-side path of a .dxf file and\nthe target work plane for a 2D drawing. Plane names a plane from list_work_planes (e.g.\n\"XY Plane\", or a user work plane); empty defaults to the first origin plane. A non-planar\ndrawing imports into a 3D sketch and ignores Plane. The DXF world origin maps onto the\nchosen plane's origin. (DXF is DWG's open text sibling; the import behaves identically.)\n```"]
-pub struct ImportDXFArgs {
-    pub path: String => required("path");
-    pub plane: String => omitted("plane", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nImportDXFResult is the response of [MethodImportDXF]: whether the drawing landed in a 3D\nsketch (vs a 2D sketch on the chosen plane), how many curve entities were added, and any\nper-entity warnings (unmapped/undecodable objects that were skipped).\n```"]
-pub struct ImportDXFResult {
-    pub is3_d: bool => required("is3D");
-    pub entity_count: i64 => required("entityCount");
-    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nImportPDFArgs is the request of [MethodImportPDF]: the host-side path of a vector\n.pdf file and the target work plane for its 2D geometry. Plane names a plane from\nlist_work_planes (e.g. \"XY Plane\", or a user work plane); empty defaults to the\nfirst origin plane. Every page imports onto the same plane (one 2D sketch per page),\nthe PDF page origin mapping onto the plane origin.\n```"]
-pub struct ImportPDFArgs {
-    pub path: String => required("path");
-    pub plane: String => omitted("plane", "crate::json::is_zero");
 }
 }

@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParitySketch3DGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DGet})
+	checkGoGroup(t, c, "Sketch3D", "Get")
+}
+
+func TestRustParitySketch3DInclude(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DInclude})
+	checkGoGroup(t, c, "Sketch3D", "Include")
+}
+
+func TestRustParitySketch3DIncludeSketch(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DIncludeSketch})
+	checkGoGroup(t, c, "Sketch3D", "IncludeSketch")
+}
+
+func TestRustParitySketch3DList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DList})
+	checkGoGroup(t, c, "Sketch3D", "List")
+}
+
 func TestRustParitySketch3DPaths(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketch3DPaths})
 	checkGoGroup(t, c, "Sketch3D", "Paths")
@@ -137,24 +157,4 @@ func TestRustParitySketchCreateBlockDefinition(t *testing.T) {
 func TestRustParitySketchDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchDelete})
 	checkGoGroup(t, c, "Sketch", "Delete")
-}
-
-func TestRustParitySketchDeleteBlockDefinition(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchBlockDefinitionDelete})
-	checkGoGroup(t, c, "Sketch", "DeleteBlockDefinition")
-}
-
-func TestRustParitySketchDependents(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchDependents})
-	checkGoGroup(t, c, "Sketch", "Dependents")
-}
-
-func TestRustParitySketchDimensions(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchDimensions})
-	checkGoGroup(t, c, "Sketch", "Dimensions")
-}
-
-func TestRustParitySketchEdit(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchEdit})
-	checkGoGroup(t, c, "Sketch", "Edit")
 }

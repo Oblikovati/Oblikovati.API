@@ -4,6 +4,49 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nExportDXFResult is the response of [MethodExportDXF]: how many sketch curves were written.\n```"]
+pub struct ExportDXFResult {
+    pub entity_count: i64 => required("entityCount");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExportDrawingDXFArgs is the request of [MethodDrawingExportDXF]: write the active sheet to\nthe DXF file at Path. Version is a types.DXFVersion spelling (\"r2000\"/\"r2018\"; \"\" ⇒ r2000).\n```"]
+pub struct ExportDrawingDXFArgs {
+    pub path: String => required("path");
+    pub version: String => omitted("version", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExportDrawingDXFResult is the response of [MethodDrawingExportDXF]: the file written and the\nnumber of DXF entities (view edges, border and title-block lines/text) in it.\n```"]
+pub struct ExportDrawingDXFResult {
+    pub path: String => required("path");
+    pub entities: i64 => required("entities");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExportRequest is the request of [MethodDocumentsExport]: write the active (or\nspecified Document's) bodies to Path in Format at the given tessellation Resolution\n(an [oblikovati.org/api/types.MeshResolution] string; \"\" ⇒ medium). BodyKeys scopes\nexport to specific bodies (empty ⇒ all bodies); Options carries translator knobs.\n```"]
+pub struct ExportRequest {
+    pub path: String => required("path");
+    pub format: String => required("format");
+    pub resolution: String => omitted("resolution", "crate::json::is_zero");
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+    pub options: Option<std::collections::BTreeMap<String, String>> => omitted("options", "crate::json::map_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExportResponse is the reply of [MethodDocumentsExport]: the total triangle count\nwritten and any non-fatal warnings.\n```"]
+pub struct ExportResponse {
+    pub triangle_count: i64 => required("triangleCount");
+    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nExpressionArgs is the request of the expression methods that auto-detect the\nunit: [MethodUnitsGetDatabaseUnitsFromExpression],\n[MethodUnitsGetLocaleCorrectedExpression], and\n[MethodUnitsGetDrivingParameters].\n```"]
 pub struct ExpressionArgs {
     pub expression: String => required("expression");
@@ -418,40 +461,5 @@ generated_dto! {
 #[doc = "```text\nFindByAttributeResult is the response of [MethodAttributesFind]: every match across open documents.\n```"]
 pub struct FindByAttributeResult {
     pub matches: Option<Vec<crate::wire::AttributeMatch>> => required("matches");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFindUsingRayArgs is the request of [MethodBodyFindUsingRay].\n```"]
-pub struct FindUsingRayArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub origin: Option<Vec<f64>> => finite("origin");
-    pub direction: Option<Vec<f64>> => finite("direction");
-#[doc = "```text\nRadius widens the ray into a pick cylinder for edges and vertices.\n```"]
-    pub radius: f64 => omitted_finite("radius", "crate::json::is_zero");
-    pub find_first_only: bool => omitted("findFirstOnly", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFindUsingRayResult is the response of [MethodBodyFindUsingRay], nearest\nfirst.\n```"]
-pub struct FindUsingRayResult {
-    pub hits: Option<Vec<crate::wire::LocatedEntityInfo>> => omitted("hits", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFitPointCloudPlaneArgs is the request of [MethodPointCloudsFitPlane]: fit a work plane to the\nnamed cloud's currently displayed points — those in model space passing the cloud's active crops\n— so cropping to a planar region first selects what the plane is fitted to.\n```"]
-pub struct FitPointCloudPlaneArgs {
-    pub cloud: String => required("cloud");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFitPointCloudPlaneResult is the response of [MethodPointCloudsFitPlane]: the created work plane's\nbrowser name, and the fitted plane's Origin (the points' centroid) and unit Normal (the\nleast-variance direction). Normal is a direction, not a position.\n```"]
-pub struct FitPointCloudPlaneResult {
-    pub work_plane: String => required("workPlane");
-    pub origin: crate::types::Point => raw(rename = "origin");
-    pub normal: crate::types::Point => raw(rename = "normal");
 }
 }

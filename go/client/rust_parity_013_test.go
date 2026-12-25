@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityKeymapResetAll(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodKeymapResetAll})
+	checkGoGroup(t, c, "Keymap", "ResetAll")
+}
+
+func TestRustParityKeymapSetAlias(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodKeymapSetAlias})
+	checkGoGroup(t, c, "Keymap", "SetAlias")
+}
+
+func TestRustParityKeymapSetChord(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodKeymapSetChord})
+	checkGoGroup(t, c, "Keymap", "SetChord")
+}
+
+func TestRustParityLODRepsActivate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLODRepsActivate})
+	checkGoGroup(t, c, "LODReps", "Activate")
+}
+
 func TestRustParityLODRepsCapture(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodLODRepsCapture})
 	checkGoGroup(t, c, "LODReps", "Capture")
@@ -137,24 +157,4 @@ func TestRustParityMessagesShow(t *testing.T) {
 func TestRustParityMessagesShowBalloonTip(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBalloonTipShow})
 	checkGoGroup(t, c, "Messages", "ShowBalloonTip")
-}
-
-func TestRustParityMessagesShowPrompt(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPromptsShow})
-	checkGoGroup(t, c, "Messages", "ShowPrompt")
-}
-
-func TestRustParityMiniToolbarsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodMiniToolbarList})
-	checkGoGroup(t, c, "MiniToolbars", "List")
-}
-
-func TestRustParityMiniToolbarsRemove(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodMiniToolbarRemove})
-	checkGoGroup(t, c, "MiniToolbars", "Remove")
-}
-
-func TestRustParityMiniToolbarsSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodMiniToolbarSet})
-	checkGoGroup(t, c, "MiniToolbars", "Set")
 }

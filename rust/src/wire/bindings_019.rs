@@ -4,6 +4,42 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nOrientationsResult is the reply of listOrientations: every orientation in creation order\n(the active one flagged).\n```"]
+pub struct OrientationsResult {
+    pub orientations: Option<Vec<crate::wire::FlatPatternOrientationInfo>> => required("orientations");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPanelBreadcrumbClickedEvent is the push event (type [EventPanelBreadcrumbClicked])\nfired when the user clicks an ancestor segment in a dockable window's breadcrumb bar.\n```"]
+pub struct PanelBreadcrumbClickedEvent {
+#[doc = "```text\nalways EventPanelBreadcrumbClicked\n```"]
+    pub type_: String => required("type");
+    pub window_id: String => required("windowId");
+    pub breadcrumb_id: String => required("breadcrumbId");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPanelCanvas2DSpec declares a 2D field or schematic view ([types.PanelCanvas2D]): either a\ncolormapped WxH float32 scalar grid (tomograms, sinograms, 2D field slices) or a dual-theme\nPure SVG 1.1 parametric callout diagram.\n```"]
+pub struct PanelCanvas2DSpec {
+    pub kind: crate::types::Canvas2DKind => required("kind");
+    pub title: String => omitted("title", "crate::json::is_zero");
+    pub width: i64 => omitted("width", "crate::json::is_zero");
+    pub height: i64 => omitted("height", "crate::json::is_zero");
+    pub scalars: Option<Vec<f32>> => omitted_finite("scalars", "crate::json::slice_is_empty");
+    pub mapper_name: String => omitted("mapperName", "crate::json::is_zero");
+    pub min: Option<std::boxed::Box<f64>> => omitted_finite("min", "Option::is_none");
+    pub max: Option<std::boxed::Box<f64>> => omitted_finite("max", "Option::is_none");
+    pub unit: String => omitted("unit", "crate::json::is_zero");
+    pub lock_aspect: bool => omitted("lockAspect", "crate::json::is_zero");
+    pub svg: String => omitted("svg", "crate::json::is_zero");
+    pub hotspots: Option<Vec<crate::wire::CanvasCalloutHotspot>> => omitted("hotspots", "crate::json::slice_is_empty");
+    pub height_px: i64 => omitted("heightPx", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nPanelControlSpec is one declarative control of a dockable window's content. A\nPanelButton executes CommandID when clicked, so the add-in observes it through\nthe ordinary command-ended event — no separate click plumbing. Text is the\nlabel/button caption (or the field label for editable controls); ID names the\ncontrol. Editable controls (textBox/valueEditor/checkBox/dropdown/comboBox/slider)\ncarry their current Value; dropdown/comboBox list their choices in Options; slider\nand valueEditor bound the input with Min/Max/Step. When the user edits an editable\ncontrol the host pushes a [PanelValueChangedEvent] carrying the control's ID + new Value.\n\nContainer kinds (grid/group/tabs, ADR-0019) nest: they own Children and are laid out\nrather than drawn. A grid declares its column tracks in Columns with ColumnGap/RowGap\nspacing, and each child may carry a Cell placement (nil = auto-flow). A group is a\ntitled vertical stack (Title is its caption). Tabs treats each child as one tab whose\nTitle is the caption. All these fields are omitempty, so a leaf control marshals exactly\nas before — older hosts ignore the unknown fields and degrade an unknown kind to its Text.\n```"]
 pub struct PanelControlSpec {
     pub kind: crate::types::PanelControlKind => omitted("kind", "crate::json::is_zero");
@@ -424,41 +460,5 @@ pub struct Path3DInfo {
     pub index: i64 => required("index");
     pub closed: bool => required("closed");
     pub points: i64 => required("points");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPatternElementInfo is one element of a persistent occurrence pattern (#1976): its position\nin arrangement order, whether it is suppressed, and whether its placement was individually\nrepositioned off the regular grid. Element 0 is the seed.\n```"]
-pub struct PatternElementInfo {
-    pub index: i64 => required("index");
-    pub suppressed: bool => required("suppressed");
-    pub repositioned: bool => required("repositioned");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPatternInfo is a persistent occurrence pattern (#1976): its session id, name, arrangement\nkind (\"circular\"/\"rectangular\"), the whole-pattern suppression state (\"all\"/\"none\"/\"some\"),\nand its elements. It is returned by patternCreate and the edit ops, and listed by patternList.\n```"]
-pub struct PatternInfo {
-    pub id: u64 => required("id");
-    pub name: String => required("name");
-    pub kind: String => required("kind");
-    pub suppression: String => required("suppression");
-    pub elements: Option<Vec<crate::wire::PatternElementInfo>> => required("elements");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPatternListResult is the reply of [MethodAssemblyPatternList]: every persistent pattern in\nthe active assembly.\n```"]
-pub struct PatternListResult {
-    pub patterns: Option<Vec<crate::wire::PatternInfo>> => required("patterns");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPlaceByDefinitionArgs is the request of [MethodAssemblyPlaceByDefinition]: place another\ninstance of the component that occurrence Source (by session id) already instances, under\nName at Transform — reusing the shared definition without re-resolving a document.\n```"]
-pub struct PlaceByDefinitionArgs {
-    pub source: u64 => required("source");
-    pub name: String => required("name");
-    pub transform: crate::types::Matrix => raw(rename = "transform");
 }
 }

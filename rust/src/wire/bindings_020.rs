@@ -4,6 +4,42 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nPatternElementInfo is one element of a persistent occurrence pattern (#1976): its position\nin arrangement order, whether it is suppressed, and whether its placement was individually\nrepositioned off the regular grid. Element 0 is the seed.\n```"]
+pub struct PatternElementInfo {
+    pub index: i64 => required("index");
+    pub suppressed: bool => required("suppressed");
+    pub repositioned: bool => required("repositioned");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPatternInfo is a persistent occurrence pattern (#1976): its session id, name, arrangement\nkind (\"circular\"/\"rectangular\"), the whole-pattern suppression state (\"all\"/\"none\"/\"some\"),\nand its elements. It is returned by patternCreate and the edit ops, and listed by patternList.\n```"]
+pub struct PatternInfo {
+    pub id: u64 => required("id");
+    pub name: String => required("name");
+    pub kind: String => required("kind");
+    pub suppression: String => required("suppression");
+    pub elements: Option<Vec<crate::wire::PatternElementInfo>> => required("elements");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPatternListResult is the reply of [MethodAssemblyPatternList]: every persistent pattern in\nthe active assembly.\n```"]
+pub struct PatternListResult {
+    pub patterns: Option<Vec<crate::wire::PatternInfo>> => required("patterns");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPlaceByDefinitionArgs is the request of [MethodAssemblyPlaceByDefinition]: place another\ninstance of the component that occurrence Source (by session id) already instances, under\nName at Transform — reusing the shared definition without re-resolving a document.\n```"]
+pub struct PlaceByDefinitionArgs {
+    pub source: u64 => required("source");
+    pub name: String => required("name");
+    pub transform: crate::types::Matrix => raw(rename = "transform");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nPlaceByDefinitionBatchArgs is the request of [MethodAssemblyPlaceByDefinitionBatch]: place MANY\ninstances of the component Source already instances, in one call. Placing copies one at a time\nbumps the assembly's geometry version per call, so a live host recomputes/re-tessellates per\nplacement — batching collapses that to a single recompute, the difference between minutes and\nseconds for a large (e.g. 10k-fastener) assembly.\n```"]
 pub struct PlaceByDefinitionBatchArgs {
     pub source: u64 => required("source");
@@ -419,45 +455,5 @@ pub struct RegisterDocumentSubTypeArgs {
     pub id: String => required("id");
     pub base_type: String => required("baseType");
     pub display_name: String => omitted("displayName", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterEnvironmentArgs is the request of [MethodUIRegisterEnvironment]: an\nadd-in declaring its own contextual UI environment (M05-F16, Oblikovati#667).\nEnvironment must be ≥ 2 (0 and 1 are the built-in base/sketch); commands\nregistered with the value form the environment's contextual tabs.\n```"]
-pub struct RegisterEnvironmentArgs {
-    pub environment: crate::types::Environment => required("environment");
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterHelpContextArgs is the request of [MethodHelpRegisterContext]: declare a\nhelp source — Base is a URL prefix (https://…) or a local directory; topics\nresolve against it.\n```"]
-pub struct RegisterHelpContextArgs {
-    pub source: String => required("source");
-    pub base: String => required("base");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterParallelEnvironmentArgs is the request of [MethodUIRegisterParallelEnvironment].\n```"]
-pub struct RegisterParallelEnvironmentArgs {
-    pub environment: crate::wire::EnvironmentSpec => required("environment");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRemoveAttachmentArgs is the request of [MethodDocumentsRemoveAttachment]:\ndelete the named attachment record (and an embedded payload with it).\n```"]
-pub struct RemoveAttachmentArgs {
-    pub document: u64 => required("document");
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRemoveDocumentInterestArgs is the request of [MethodDocumentsRemoveInterest]:\ndelete the record identified by (ClientID, Name).\n```"]
-pub struct RemoveDocumentInterestArgs {
-    pub document: u64 => required("document");
-    pub client_id: String => required("clientId");
-    pub name: String => required("name");
 }
 }

@@ -44,6 +44,16 @@ impl<T: super::Caller> Drawing<'_, T> {
         )
     }
 
+    /// Call `MethodDrawingCopySheet` with the canonical request and response types.
+    /// Example: `client.drawing().copy_sheet(&args)`.
+    pub fn copy_sheet(
+        &self,
+        args: &crate::wire::CopySheetArgs,
+    ) -> Result<crate::wire::SheetResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_COPY_SHEET, Some(args))
+    }
+
     /// Call `MethodDrawingDefineSheetFormat` with the canonical request and response types.
     /// Example: `client.drawing().define_sheet_format(&args)`.
     pub fn define_sheet_format(
@@ -52,6 +62,16 @@ impl<T: super::Caller> Drawing<'_, T> {
     ) -> Result<crate::wire::ListSheetsResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_DRAWING_DEFINE_SHEET_FORMAT, Some(args))
+    }
+
+    /// Call `MethodDrawingEditSheet` with the canonical request and response types.
+    /// Example: `client.drawing().edit_sheet(&args)`.
+    pub fn edit_sheet(
+        &self,
+        args: &crate::wire::EditSheetArgs,
+    ) -> Result<crate::wire::SheetResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_EDIT_SHEET, Some(args))
     }
 
     /// Call `MethodDrawingExportDXF` with the canonical request and response types.
@@ -72,6 +92,16 @@ impl<T: super::Caller> Drawing<'_, T> {
     ) -> Result<crate::wire::ListSheetsResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_DRAWING_LIST_SHEETS, Some(args))
+    }
+
+    /// Call `MethodDrawingPasteSheet` with the canonical request and response types.
+    /// Example: `client.drawing().paste_sheet(&args)`.
+    pub fn paste_sheet(
+        &self,
+        args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::SheetResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_PASTE_SHEET, Some(args))
     }
 
     /// Call `MethodDrawingRemoveSheet` with the canonical request and response types.

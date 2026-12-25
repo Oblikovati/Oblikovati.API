@@ -406,6 +406,16 @@ impl<T: super::Caller> DrawingViews<'_, T> {
             .invoke(crate::wire::METHOD_DRAWING_VIEWS_DELETE, Some(args))
     }
 
+    /// Call `MethodDrawingViewsDeleteBreak` with the canonical request and response types.
+    /// Example: `client.drawing_views().delete_break(&args)`.
+    pub fn delete_break(
+        &self,
+        args: &crate::wire::DeleteViewBreakArgs,
+    ) -> Result<crate::wire::ViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_DELETE_BREAK, Some(args))
+    }
+
     /// Call `MethodDrawingViewsList` with the canonical request and response types.
     /// Example: `client.drawing_views().list(&args)`.
     pub fn list(
@@ -424,37 +434,5 @@ impl<T: super::Caller> DrawingViews<'_, T> {
     ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_DRAWING_VIEWS_REMOVE_CROP, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsRotate` with the canonical request and response types.
-    /// Example: `client.drawing_views().rotate(&args)`.
-    pub fn rotate(
-        &self,
-        args: &crate::wire::RotateViewArgs,
-    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ROTATE, Some(args))
-    }
-}
-
-impl<T: super::Caller> super::DrawingViews<'_, T> {
-    /// Call `MethodDrawingViewsSetDisplay` with the canonical request and response types.
-    /// Example: `client.drawing_views().set_display(&args)`.
-    pub fn set_display(
-        &self,
-        args: &crate::wire::SetViewDisplayArgs,
-    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_SET_DISPLAY, Some(args))
-    }
-
-    /// Call `MethodDrawingViewsSetLabel` with the canonical request and response types.
-    /// Example: `client.drawing_views().set_label(&args)`.
-    pub fn set_label(
-        &self,
-        args: &crate::wire::SetViewLabelArgs,
-    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DRAWING_VIEWS_SET_LABEL, Some(args))
     }
 }

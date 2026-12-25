@@ -188,6 +188,20 @@ fn drawing_annotations_list() {
 }
 
 #[test]
+fn drawing_copy_sheet() {
+    let args: oblikovati_api::wire::CopySheetArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_DRAWING_COPY_SHEET,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.drawing().copy_sheet(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
 fn drawing_define_sheet_format() {
     let args: oblikovati_api::wire::DefineSheetFormatArgs = Default::default();
     let fake = super::super::RecordingCaller::new(
@@ -311,20 +325,6 @@ fn drawing_dimensions_add_radial() {
     let client = oblikovati_api::client::Client::new(fake);
     assert_eq!(
         client.drawing_dimensions().add_radial(&args).unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn drawing_dimensions_delete() {
-    let args: oblikovati_api::wire::DeleteDimensionArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_DRAWING_DIMENSIONS_DELETE,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.drawing_dimensions().delete(&args).unwrap_err().0,
         "recorded"
     );
 }

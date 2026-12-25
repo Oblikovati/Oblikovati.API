@@ -4,6 +4,55 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nWorkPlaneInfo is one row of [MethodWorkPlanesList]: a datum plane's identity and\ncurrent geometry (origin and unit normal, in model units), whether it is one of the\norigin coordinate-system planes, its health, its constructor Kind, and — for a user\nplane — the editable inputs [MethodWorkPlanesRedefine] accepts (its scalars and its\nre-pickable reference slots). Origin planes report no scalars/slots (not redefinable).\n```"]
+pub struct WorkPlaneInfo {
+    pub index: i64 => required("index");
+    pub name: String => required("name");
+    pub ref_: String => required("ref");
+    pub origin: Option<Vec<f64>> => finite("origin");
+    pub normal: Option<Vec<f64>> => finite("normal");
+    pub is_origin: bool => required("isOrigin");
+    pub visible: bool => required("visible");
+#[doc = "```text\nhidden, consumer-tied datum (#1849)\n```"]
+    pub construction: bool => omitted("construction", "crate::json::is_zero");
+#[doc = "```text\ndisplayed size tracks the component box (#1851)\n```"]
+    pub auto_resize: bool => omitted("autoResize", "crate::json::is_zero");
+#[doc = "```text\ngrounded flag (#1851)\n```"]
+    pub grounded: bool => omitted("grounded", "crate::json::is_zero");
+#[doc = "```text\ndisplayed rectangle extents: two corners [x,y,z] cm (#1851)\n```"]
+    pub size: Option<Vec<Option<Vec<f64>>>> => omitted_finite("size", "crate::json::slice_is_empty");
+    pub healthy: bool => required("healthy");
+#[doc = "```text\nwhy Healthy is false (empty when healthy)\n```"]
+    pub reason: String => omitted("reason", "crate::json::is_zero");
+#[doc = "```text\na types.WorkPlaneKind value\n```"]
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+#[doc = "```text\neditable distance/angle inputs\n```"]
+    pub scalars: Option<Vec<crate::wire::WorkPlaneScalar>> => omitted("scalars", "crate::json::slice_is_empty");
+#[doc = "```text\nre-pickable reference inputs\n```"]
+    pub slots: Option<Vec<crate::wire::WorkPlaneRefSlot>> => omitted("slots", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nWorkPlaneRefSlot describes one re-pickable reference of a work plane: its slot Index, Label,\nand Kind — \"plane\" | \"axis\" | \"point\" | \"face\" — so a client knows what reference string a\n[SlotRepick] for this slot accepts (an origin constant, a List ref, or a face key).\n```"]
+pub struct WorkPlaneRefSlot {
+    pub index: i64 => required("index");
+    pub label: String => required("label");
+    pub kind: String => required("kind");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nWorkPlaneScalar describes one editable scalar of a work plane (offset distance, line-plane\nangle): its slot Index, Label, the Unit its value is shown in (\"mm\", \"deg\", …), and the\ncurrent Value in that unit. A redefine sets it via [ScalarEdit] keyed on Index.\n```"]
+pub struct WorkPlaneScalar {
+    pub index: i64 => required("index");
+    pub label: String => required("label");
+    pub unit: String => omitted("unit", "crate::json::is_zero");
+    pub value: f64 => finite("value");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nWorkPointInfo is one row of [MethodWorkPointsList]: a datum point's identity, current position\n([x, y, z] in model units), whether it is the origin centre point, its visibility, health, and\nconstructor kind. #1842.\n```"]
 pub struct WorkPointInfo {
     pub index: i64 => required("index");

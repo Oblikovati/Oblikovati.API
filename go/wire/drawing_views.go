@@ -49,6 +49,12 @@ type DrawingViewInfo struct {
 	AlignedTo     string  `json:"alignedTo,omitempty"`
 	Alignment     string  `json:"alignment,omitempty"`
 	Justification string  `json:"justification,omitempty"`
+	// Letter identifies a section or a detail view ("A") on its parent and in its caption; empty for
+	// the other view types.
+	Letter string `json:"letter,omitempty"`
+	// BreakNames are the breaks that shorten this view, in creation order. [MethodDrawingViewsDeleteBreak]
+	// takes one of these names.
+	BreakNames []string `json:"breakNames,omitempty"`
 }
 
 // RotateViewArgs is the request of [MethodDrawingViewsRotate]: set the named view's rotation about its
@@ -139,6 +145,11 @@ type AddAuxiliaryViewArgs struct {
 // plane, or FullDepth=false limits it to a slab SectionDepthMM deep so only geometry within that
 // distance of the plane participates. Reverse keeps the opposite half. SectionType selects a
 // partial cut (none/quarter/half/threeQuarter; "" ⇒ none, a plain full cut).
+//
+// Points gives a stepped section line of two or more [x,y] points on the parent (sheet mm). When it
+// is present, it replaces (X1,Y1)-(X2,Y2). The line cuts along the direction of its first segment;
+// each other segment is parallel to that direction (a cut) or at a right angle to it (a step). The
+// host refuses other lines, because the view could not show them flat.
 type AddSectionViewArgs struct {
 	Name           string  `json:"name,omitempty"`
 	ParentView     string  `json:"parentView"`
@@ -152,6 +163,8 @@ type AddSectionViewArgs struct {
 	SectionDepthMM float64 `json:"sectionDepthMm,omitempty"`
 	Reverse        bool    `json:"reverse,omitempty"`
 	SectionType    string  `json:"sectionType,omitempty"`
+
+	Points [][2]float64 `json:"points,omitempty"`
 }
 
 // AddDetailViewArgs is the request of [MethodDrawingViewsAddDetail]: a magnified view of the
@@ -171,7 +184,8 @@ type AddDetailViewArgs struct {
 // AddBreakViewArgs is the request of [MethodDrawingViewsAddBreak]: a compressed view of the
 // parent with a band removed. Orientation is "horizontal" (remove a vertical band) or
 // "vertical"; GapStartMM/GapEndMM bound the removed band along that axis on the parent (sheet
-// millimetres). The view is placed at (CenterXMM, CenterYMM).
+// millimetres). The view is placed at (CenterXMM, CenterYMM). The view in the result has the name of
+// the break in its BreakNames.
 type AddBreakViewArgs struct {
 	Name        string  `json:"name,omitempty"`
 	ParentView  string  `json:"parentView"`
@@ -180,6 +194,13 @@ type AddBreakViewArgs struct {
 	GapEndMM    float64 `json:"gapEndMm"`
 	CenterXMM   float64 `json:"centerXmm,omitempty"`
 	CenterYMM   float64 `json:"centerYmm,omitempty"`
+}
+
+// DeleteViewBreakArgs is the request of [MethodDrawingViewsDeleteBreak]: remove the break named Break
+// from View, which then shows the removed band again. Break is one of the view's BreakNames.
+type DeleteViewBreakArgs struct {
+	View  string `json:"view"`
+	Break string `json:"break"`
 }
 
 // AddSliceViewArgs is the request of [MethodDrawingViewsAddSlice]: a zero-thickness slice at the

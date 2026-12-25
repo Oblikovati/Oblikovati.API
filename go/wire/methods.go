@@ -388,6 +388,11 @@ const (
 	MethodDrawingSetSheetRevision    = "drawing.setSheetRevision"
 	MethodDrawingDefineSheetFormat   = "drawing.defineSheetFormat"
 	MethodDrawingAddSheetUsingFormat = "drawing.addSheetUsingFormat"
+	// Sheet editing (Oblikovati#4427): copy a sheet, paste it in the active drawing, and change the
+	// name or the paper of a sheet.
+	MethodDrawingCopySheet  = "drawing.copySheet"
+	MethodDrawingPasteSheet = "drawing.pasteSheet"
+	MethodDrawingEditSheet  = "drawing.editSheet"
 	// Drawing sheet DXF export (M14-F05 PBI-145, Oblikovati#392): write the active sheet —
 	// its views' visible/hidden edges, border and title block — to a DXF file, on named layers.
 	MethodDrawingExportDXF = "drawing.exportDXF"
@@ -409,6 +414,7 @@ const (
 	MethodDrawingViewsAddSection   = "drawingViews.addSection"
 	MethodDrawingViewsAddDetail    = "drawingViews.addDetail"
 	MethodDrawingViewsAddBreak     = "drawingViews.addBreak"
+	MethodDrawingViewsDeleteBreak  = "drawingViews.deleteBreak" // Oblikovati#4427
 	MethodDrawingViewsAddSlice     = "drawingViews.addSlice"
 	MethodDrawingViewsAddBreakout  = "drawingViews.addBreakout"
 	MethodDrawingViewsAddDraft     = "drawingViews.addDraft"

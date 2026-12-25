@@ -228,6 +228,13 @@ pub struct CopyPartDesignViewArgs {
 }
 
 generated_dto! {
+#[doc = "```text\nCopySheetArgs is the request of [MethodDrawingCopySheet]: keep a copy of a sheet of the active\ndrawing, with its views and annotations, for [MethodDrawingPasteSheet]. Sheet names the source\n(\"\" ⇒ active). The drawing does not change, and a later copy replaces this one.\n```"]
+pub struct CopySheetArgs {
+    pub sheet: String => omitted("sheet", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nCopySketchArgs is the request of [MethodSketchCopyTo]. SourceIndex/TargetIndex are the\nsketches' indices. EntityIDs selects the source entities to copy (from sketch.entities);\nempty copies the whole sketch's contents. Position (target-plane [x, y] in cm) offsets the\ncopies; absent (nil) copies in place.\n```"]
 pub struct CopySketchArgs {
     pub source_index: i64 => required("sourceIndex");
@@ -450,15 +457,5 @@ pub struct CreateWorkPlaneArgs {
     pub proximity: Option<Vec<f64>> => omitted_finite("proximity", "crate::json::slice_is_empty");
 #[doc = "```text\ntwo-planes bisector solution point [x,y,z] cm (#1844)\n```"]
     pub quadrant: Option<Vec<f64>> => omitted_finite("quadrant", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateWorkPlaneResult is the response of [MethodWorkPlanesCreate]: the new plane's\nindex in the work-planes collection, its stable reference (for building further\ndatums), its name, and whether it resolved (an unsatisfiable definition reports\nhealthy=false rather than failing the call).\n```"]
-pub struct CreateWorkPlaneResult {
-    pub index: i64 => required("index");
-    pub ref_: String => required("ref");
-    pub name: String => required("name");
-    pub healthy: bool => required("healthy");
 }
 }

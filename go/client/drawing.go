@@ -108,6 +108,33 @@ func (d Drawing) AddSheetUsingFormat(args wire.AddSheetUsingFormatArgs) (wire.Sh
 	return call[wire.SheetResult](d.c, wire.MethodDrawingAddSheetUsingFormat, args)
 }
 
+// CopySheet keeps a copy of a sheet (blank ⇒ active) for PasteSheet, and returns the source sheet,
+// e.g. CopySheet(wire.CopySheetArgs{Sheet: "Sheet:1"}).
+//
+// mcp:tool drawing_copy_sheet
+// mcp:summary Copy a sheet of the active drawing (blank sheet ⇒ active) with its views and annotations, ready for drawing_paste_sheet. The drawing does not change.
+func (d Drawing) CopySheet(args wire.CopySheetArgs) (wire.SheetResult, error) {
+	return call[wire.SheetResult](d.c, wire.MethodDrawingCopySheet, args)
+}
+
+// PasteSheet adds the sheet that CopySheet kept to the active drawing, which can be a different
+// drawing. The host gives the new sheet a unique name, and the active sheet does not change.
+//
+// mcp:tool drawing_paste_sheet
+// mcp:summary Add the sheet from drawing_copy_sheet to the active drawing, which can be a different drawing. The new sheet gets a unique name and does not become active. Returns the new sheet.
+func (d Drawing) PasteSheet() (wire.SheetResult, error) {
+	return call[wire.SheetResult](d.c, wire.MethodDrawingPasteSheet, struct{}{})
+}
+
+// EditSheet changes the name or the paper of a sheet (blank ⇒ active) and keeps its content, e.g.
+// EditSheet(wire.EditSheetArgs{Sheet: "Sheet:1", Name: &name}).
+//
+// mcp:tool drawing_edit_sheet
+// mcp:summary Change any subset of the name, size (a0..a4|ansiA..ansiE|custom), orientation (portrait|landscape), and, for size custom, widthMm/heightMm of a sheet (blank sheet ⇒ active). Unset fields do not change.
+func (d Drawing) EditSheet(args wire.EditSheetArgs) (wire.SheetResult, error) {
+	return call[wire.SheetResult](d.c, wire.MethodDrawingEditSheet, args)
+}
+
 // ExportDXF writes the active sheet to a DXF file — its views' visible/hidden edges, border and
 // title block on named layers.
 //

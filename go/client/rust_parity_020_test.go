@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchSetCoordinateFrame(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetCoordinateFrame})
+	checkGoGroup(t, c, "Sketch", "SetCoordinateFrame")
+}
+
+func TestRustParitySketchSetCustomLineType(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetCustomLineType})
+	checkGoGroup(t, c, "Sketch", "SetCustomLineType")
+}
+
+func TestRustParitySketchSetEntityFormat(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetEntityFormat})
+	checkGoGroup(t, c, "Sketch", "SetEntityFormat")
+}
+
+func TestRustParitySketchSetFormatModes(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetFormatModes})
+	checkGoGroup(t, c, "Sketch", "SetFormatModes")
+}
+
 func TestRustParitySketchSetInferenceOptions(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchSetInferenceOptions})
 	checkGoGroup(t, c, "Sketch", "SetInferenceOptions")
@@ -137,24 +157,4 @@ func TestRustParityTransactionsAbort(t *testing.T) {
 func TestRustParityTransactionsBegin(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodTransactionBegin})
 	checkGoGroup(t, c, "Transactions", "Begin")
-}
-
-func TestRustParityTransactionsEnd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionEnd})
-	checkGoGroup(t, c, "Transactions", "End")
-}
-
-func TestRustParityTransactionsHistory(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionHistory})
-	checkGoGroup(t, c, "Transactions", "History")
-}
-
-func TestRustParityTransactionsJumpTo(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionJumpTo})
-	checkGoGroup(t, c, "Transactions", "JumpTo")
-}
-
-func TestRustParityTransactionsRedo(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionRedo})
-	checkGoGroup(t, c, "Transactions", "Redo")
 }

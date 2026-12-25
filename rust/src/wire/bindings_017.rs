@@ -3,6 +3,56 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_SKETCH_OFFSET: &str = "sketch.offset";
+
+pub const METHOD_SKETCH_PLAN_MOVE: &str = "sketch.planMove";
+
+pub const METHOD_SKETCH_PREVIEW_COORDINATE_FRAME: &str = "sketch.previewCoordinateFrame";
+
+pub const METHOD_SKETCH_PROFILES: &str = "sketch.profiles";
+
+pub const METHOD_SKETCH_PROJECT: &str = "sketch.project";
+
+pub const METHOD_SKETCH_PROJECT_CUT_EDGES: &str = "sketch.projectCutEdges";
+
+pub const METHOD_SKETCH_PROJECT_SILHOUETTE: &str = "sketch.projectSilhouette";
+
+pub const METHOD_SKETCH_RECTANGLE: &str = "sketch.rectangle";
+
+pub const METHOD_SKETCH_REFERENCE_KEY: &str = "sketch.referenceKey";
+
+pub const METHOD_SKETCH_REGION_PROPERTIES: &str = "sketch.regionProperties";
+
+pub const METHOD_SKETCH_RESOLVE_REFERENCE: &str = "sketch.resolveReference";
+
+pub const METHOD_SKETCH_SET_ALL_CONSTRAINT_GLYPHS_VISIBILITY: &str =
+    "sketch.setAllConstraintGlyphsVisibility";
+
+pub const METHOD_SKETCH_SET_BLOCK_DEFINITION_COLOR: &str = "sketch.blockDefinitions.setColor";
+
+pub const METHOD_SKETCH_SET_BLOCK_INSTANCE_COLOR: &str = "sketch.blockInstances.setColor";
+
+pub const METHOD_SKETCH_SET_CONSTRAINT_GLYPH_VISIBILITY: &str =
+    "sketch.setConstraintGlyphVisibility";
+
+pub const METHOD_SKETCH_SET_COORDINATE_FRAME: &str = "sketch.setCoordinateFrame";
+
+pub const METHOD_SKETCH_SET_CUSTOM_LINE_TYPE: &str = "sketch.setCustomLineType";
+
+pub const METHOD_SKETCH_SET_ENTITY_FORMAT: &str = "sketch.setEntityFormat";
+
+pub const METHOD_SKETCH_SET_FORMAT_MODES: &str = "sketch.setFormatModes";
+
+pub const METHOD_SKETCH_SET_INFERENCE_OPTIONS: &str = "sketch.setInferenceOptions";
+
+pub const METHOD_SKETCH_SET_INFERENCE_SCOPE: &str = "sketch.setInferenceScope";
+
+pub const METHOD_SKETCH_SET_PROPERTY: &str = "sketch.setProperty";
+
+pub const METHOD_SKETCH_SET_SPLINE_HANDLE: &str = "sketch.setSplineHandle";
+
+pub const METHOD_SKETCH_SET_TEXT_FONT: &str = "sketch.setTextFont";
+
 pub const METHOD_SKETCH_SOLVE: &str = "sketch.solve";
 
 pub const METHOD_SKETCH_TRANSFORM: &str = "sketch.transform";
@@ -409,50 +459,5 @@ generated_dto! {
 pub struct ModelStateNameArgs {
     pub id: u64 => required("id");
     pub name: String => omitted("name", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct ModelStateResult {
-    pub model_state: crate::wire::ModelStateInfo => required("modelState");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableColumnRef identifies one visible column. Exactly one identity\nmust match Kind. Example: `wire.ModelStateTableColumnRef{Kind: types.ModelStateTableSuppressionColumn, FeatureID: 1}`.\n```"]
-pub struct ModelStateTableColumnRef {
-    pub kind: crate::types::ModelStateTableColumnKind => required("kind");
-    pub property: Option<std::boxed::Box<crate::types::ModelStatePropertyKey>> => omitted("property", "Option::is_none");
-    pub feature_id: u64 => omitted("featureId", "crate::json::is_zero");
-    pub parameter_id: u64 => omitted("parameterId", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableCreatedRow maps a client draft key to its reserved member ID.\nExample: `wire.ModelStateTableCreatedRow{DraftKey: \"new-1\", MemberID: 7}`.\n```"]
-pub struct ModelStateTableCreatedRow {
-    pub draft_key: String => required("draftKey");
-    pub member_id: u64 => required("memberId");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableDiagnostic identifies a rejected table cell or a table-wide error.\nA nil Row and zero ParameterID identify an error that is not specific to a cell.\nExample: `wire.ModelStateTableDiagnostic{Row: &row, ParameterID: 3, Message: \"unknown name\"}`.\n```"]
-pub struct ModelStateTableDiagnostic {
-    pub row: Option<std::boxed::Box<crate::wire::ModelStateTableRowRef>> => required("row");
-    pub parameter_id: u64 => required("parameterId");
-    pub expression: String => required("expression");
-    pub message: String => required("message");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableEvaluation describes a read-only evaluated parameter cell.\nFailure is empty for a healthy value. Example:\n`wire.ModelStateTableEvaluation{ParameterID: 1, Row: row, Value: \"10 mm\"}`.\n```"]
-pub struct ModelStateTableEvaluation {
-    pub parameter_id: u64 => required("parameterId");
-    pub row: crate::wire::ModelStateTableRowRef => required("row");
-    pub value: String => required("value");
-    pub failure: String => required("failure");
 }
 }

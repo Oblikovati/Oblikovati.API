@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup11 = []fixtureType{
+	{"wire.FileDialogChosenEvent", reflect.TypeFor[wire.FileDialogChosenEvent]()},
+	{"wire.FileDialogHookPayload", reflect.TypeFor[wire.FileDialogHookPayload]()},
+	{"wire.FileDirtyEventPayload", reflect.TypeFor[wire.FileDirtyEventPayload]()},
+	{"wire.FileInfo", reflect.TypeFor[wire.FileInfo]()},
 	{"wire.FileMetadataEntry", reflect.TypeFor[wire.FileMetadataEntry]()},
 	{"wire.FileReferenceInfo", reflect.TypeFor[wire.FileReferenceInfo]()},
 	{"wire.FileResolutionEventPayload", reflect.TypeFor[wire.FileResolutionEventPayload]()},
@@ -85,8 +89,4 @@ var fixtureGroup11 = []fixtureType{
 	{"wire.KeyedObjectRefList", reflect.TypeFor[wire.KeyedObjectRefList]()},
 	{"wire.KeymapExport", reflect.TypeFor[wire.KeymapExport]()},
 	{"wire.LODInfo", reflect.TypeFor[wire.LODInfo]()},
-	{"wire.LODResult", reflect.TypeFor[wire.LODResult]()},
-	{"wire.LODsResult", reflect.TypeFor[wire.LODsResult]()},
-	{"wire.LanguageInfoResult", reflect.TypeFor[wire.LanguageInfoResult]()},
-	{"wire.LayoutResult", reflect.TypeFor[wire.LayoutResult]()},
 }

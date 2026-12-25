@@ -58,7 +58,7 @@ pub struct AddAngleArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nAddAngularDimensionArgs is the request of [MethodDrawingDimensionsAddAngular]: an angular\ndimension on ViewName between the two straight model edges nearest the pick points (sheet mm).\nThe measured angle re-derives when the model changes.\n```"]
+#[doc = "```text\nAddAngularDimensionArgs is the request of [MethodDrawingDimensionsAddAngular]: an angular\ndimension on ViewName between the two straight model edges nearest the pick points (sheet mm).\nThe measured angle re-derives when the model changes. EdgeKey1 and EdgeKey2 optionally name the\nedges. TextXMM and TextYMM put the centre of the text, and thus the arc, at a sheet point; set\nboth, or neither for the automatic position.\n```"]
 pub struct AddAngularDimensionArgs {
     pub name: String => omitted("name", "crate::json::is_zero");
     pub view_name: String => required("viewName");
@@ -66,16 +66,21 @@ pub struct AddAngularDimensionArgs {
     pub y1: f64 => finite("y1");
     pub x2: f64 => finite("x2");
     pub y2: f64 => finite("y2");
+    pub edge_key1: String => omitted("edgeKey1", "crate::json::is_zero");
+    pub edge_key2: String => omitted("edgeKey2", "crate::json::is_zero");
+    pub text_xmm: Option<std::boxed::Box<f64>> => omitted_finite("textXmm", "Option::is_none");
+    pub text_ymm: Option<std::boxed::Box<f64>> => omitted_finite("textYmm", "Option::is_none");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nAddArcLengthDimensionArgs is the request of [MethodDrawingDimensionsAddArcLength]: an arc-length\ndimension on ViewName, attached to the circular/arc model edge nearest the pick point (sheet mm).\nIt measures the edge's swept length (a full circle's circumference) with the dimension line\nfollowing the arc; the value re-measures when the model changes.\n```"]
+#[doc = "```text\nAddArcLengthDimensionArgs is the request of [MethodDrawingDimensionsAddArcLength]: an arc-length\ndimension on ViewName, attached to the circular/arc model edge nearest the pick point (sheet mm).\nIt measures the edge's swept length (a full circle's circumference) with the dimension line\nfollowing the arc; the value re-measures when the model changes. EdgeKey optionally names the edge.\n```"]
 pub struct AddArcLengthDimensionArgs {
     pub name: String => omitted("name", "crate::json::is_zero");
     pub view_name: String => required("viewName");
     pub pick_xmm: f64 => finite("pickXmm");
     pub pick_ymm: f64 => finite("pickYmm");
+    pub edge_key: String => omitted("edgeKey", "crate::json::is_zero");
 }
 }
 
@@ -210,7 +215,7 @@ pub struct AddBendNoteArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nAddBreakViewArgs is the request of [MethodDrawingViewsAddBreak]: a compressed view of the\nparent with a band removed. Orientation is \"horizontal\" (remove a vertical band) or\n\"vertical\"; GapStartMM/GapEndMM bound the removed band along that axis on the parent (sheet\nmillimetres). The view is placed at (CenterXMM, CenterYMM).\n```"]
+#[doc = "```text\nAddBreakViewArgs is the request of [MethodDrawingViewsAddBreak]: a compressed view of the\nparent with a band removed. Orientation is \"horizontal\" (remove a vertical band) or\n\"vertical\"; GapStartMM/GapEndMM bound the removed band along that axis on the parent (sheet\nmillimetres). The view is placed at (CenterXMM, CenterYMM). The view in the result has the name of\nthe break in its BreakNames.\n```"]
 pub struct AddBreakViewArgs {
     pub name: String => omitted("name", "crate::json::is_zero");
     pub parent_view: String => required("parentView");
@@ -311,13 +316,15 @@ pub struct AddCustomArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nAddCustomTableArgs is the request of [MethodDrawingAnnotationsAddCustomTable]: a general-purpose\ntable at (XMM, YMM) on the sheet (its top-left corner) with the given column Headers and Rows\n(each row's cells align to the headers). The table is user-supplied content, persisted verbatim.\n```"]
+#[doc = "```text\nAddCustomTableArgs is the request of [MethodDrawingAnnotationsAddCustomTable]: a general-purpose\ntable at (XMM, YMM) on the sheet (its top-left corner) with the given column Headers and Rows\n(each row's cells align to the headers). The table is user-supplied content, persisted verbatim.\n\nTitle is the text above the headers (\"\" ⇒ no title). Source links the table to a file: the headers\nand rows then come from the file, and the host refuses a request that also has Headers or Rows.\n```"]
 pub struct AddCustomTableArgs {
     pub name: String => omitted("name", "crate::json::is_zero");
     pub xmm: f64 => finite("xmm");
     pub ymm: f64 => finite("ymm");
     pub headers: Option<Vec<String>> => required("headers");
     pub rows: Option<Vec<Option<Vec<String>>>> => omitted("rows", "crate::json::slice_is_empty");
+    pub title: String => omitted("title", "crate::json::is_zero");
+    pub source: Option<std::boxed::Box<crate::wire::CustomTableSource>> => omitted("source", "Option::is_none");
 }
 }
 
@@ -397,11 +404,13 @@ pub struct AddDimensionResult {
 }
 
 generated_dto! {
-#[doc = "```text\nAddDimensionSetArgs is the request of [MethodDrawingDimensionsAddBaseline] /\n[MethodDrawingDimensionsAddChain]: a set of linear dimensions on ViewName from a list of pick\npoints (each [x,y] sheet mm, snapped to the nearest projected model vertex). A baseline set\nmeasures from the first point to each of the others (stacked); a chain set measures between\nconsecutive points (in a line). Type selects the measured component (aligned/horizontal/vertical).\n```"]
+#[doc = "```text\nAddDimensionSetArgs is the request of [MethodDrawingDimensionsAddBaseline] /\n[MethodDrawingDimensionsAddChain]: a set of linear dimensions on ViewName from a list of pick\npoints (each [x,y] sheet mm, snapped to the nearest projected model vertex). A baseline set\nmeasures from the first point to each of the others (stacked); a chain set measures between\nconsecutive points (in a line). Type selects the measured component (aligned/horizontal/vertical).\nEdgeKeys optionally names the model edge of each point (\"\" ⇒ the nearest). OffsetMM is the signed\ndistance (sheet mm) from the first point to the first dimension line, as for a linear dimension; a\nbaseline set stacks its other lines from there. 0 ⇒ the host selects the distance.\n```"]
 pub struct AddDimensionSetArgs {
     pub view_name: String => required("viewName");
     pub type_: String => omitted("type", "crate::json::is_zero");
     pub points: Option<Vec<Option<Vec<f64>>>> => finite("points");
+    pub edge_keys: Option<Vec<String>> => omitted("edgeKeys", "crate::json::slice_is_empty");
+    pub offset_mm: f64 => omitted_finite("offsetMm", "crate::json::is_zero");
 }
 }
 
@@ -450,12 +459,5 @@ pub struct AddDrawingSketchEntityArgs {
     pub kind: String => required("kind");
     pub points: Option<Vec<[f64; 2]>> => finite("points");
     pub radius: f64 => omitted_finite("radiusMm", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAddEntityIDResult is the trivial response carrying just a created entity's id (used by\n[MethodSketchAddFillRegion] and [MethodSketchAddText]).\n```"]
-pub struct AddEntityIDResult {
-    pub entity_id: u64 => required("entityId");
 }
 }

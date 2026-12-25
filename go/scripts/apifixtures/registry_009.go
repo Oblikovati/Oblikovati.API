@@ -9,6 +9,7 @@ import (
 )
 
 var fixtureGroup9 = []fixtureType{
+	{"wire.CreatePrimitiveArgs", reflect.TypeFor[wire.CreatePrimitiveArgs]()},
 	{"wire.CreateSketch3DArgs", reflect.TypeFor[wire.CreateSketch3DArgs]()},
 	{"wire.CreateSketch3DResult", reflect.TypeFor[wire.CreateSketch3DResult]()},
 	{"wire.CreateSketchArgs", reflect.TypeFor[wire.CreateSketchArgs]()},
@@ -20,6 +21,7 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.CreateWorkPointArgs", reflect.TypeFor[wire.CreateWorkPointArgs]()},
 	{"wire.CreateWorkPointResult", reflect.TypeFor[wire.CreateWorkPointResult]()},
 	{"wire.CustomPropertyFormatInfo", reflect.TypeFor[wire.CustomPropertyFormatInfo]()},
+	{"wire.CustomTableSource", reflect.TypeFor[wire.CustomTableSource]()},
 	{"wire.DSDOFInfo", reflect.TypeFor[wire.DSDOFInfo]()},
 	{"wire.DSJointInfo", reflect.TypeFor[wire.DSJointInfo]()},
 	{"wire.DSJointResult", reflect.TypeFor[wire.DSJointResult]()},
@@ -49,6 +51,7 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.DeleteSketchDimensionArgs", reflect.TypeFor[wire.DeleteSketchDimensionArgs]()},
 	{"wire.DeleteSketchDimensionResult", reflect.TypeFor[wire.DeleteSketchDimensionResult]()},
 	{"wire.DeleteViewArgs", reflect.TypeFor[wire.DeleteViewArgs]()},
+	{"wire.DeleteViewBreakArgs", reflect.TypeFor[wire.DeleteViewBreakArgs]()},
 	{"wire.DeleteViewportLegendArgs", reflect.TypeFor[wire.DeleteViewportLegendArgs]()},
 	{"wire.DeleteWorkFeatureArgs", reflect.TypeFor[wire.DeleteWorkFeatureArgs]()},
 	{"wire.DeleteWorkFeatureResult", reflect.TypeFor[wire.DeleteWorkFeatureResult]()},
@@ -86,7 +89,4 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.DockableWindowSpec", reflect.TypeFor[wire.DockableWindowSpec]()},
 	{"wire.DocumentFileReferenceInfo", reflect.TypeFor[wire.DocumentFileReferenceInfo]()},
 	{"wire.DocumentInfo", reflect.TypeFor[wire.DocumentInfo]()},
-	{"wire.DocumentSubTypeInfo", reflect.TypeFor[wire.DocumentSubTypeInfo]()},
-	{"wire.DocumentUnitsInfo", reflect.TypeFor[wire.DocumentUnitsInfo]()},
-	{"wire.DragContext", reflect.TypeFor[wire.DragContext]()},
 }

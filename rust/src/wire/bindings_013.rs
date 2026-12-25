@@ -4,6 +4,48 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nListDimensions3DResult is the response of [MethodSketch3DDimensions].\n```"]
+pub struct ListDimensions3DResult {
+    pub dimensions: Option<Vec<crate::wire::Dimension3DInfo>> => required("dimensions");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDimensionsResult is the response of [MethodSketchDimensions].\n```"]
+pub struct ListDimensionsResult {
+    pub dimensions: Option<Vec<crate::wire::DimensionInfo>> => required("dimensions");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDisplayModesResult is the response of [MethodViewListDisplayModes].\n```"]
+pub struct ListDisplayModesResult {
+    pub modes: Option<Vec<crate::wire::DisplayModeInfo>> => required("modes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDockableWindowsResult is the response of [MethodDockableWindowsList], in\ncreation order.\n```"]
+pub struct ListDockableWindowsResult {
+    pub windows: Option<Vec<crate::wire::DockableWindowSpec>> => required("windows");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentFileReferencesArgs is the request of\n[MethodDocumentsListFileReferences]: the session id of the document whose\nfile references to enumerate.\n```"]
+pub struct ListDocumentFileReferencesArgs {
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentFileReferencesResult is the response of\n[MethodDocumentsListFileReferences].\n```"]
+pub struct ListDocumentFileReferencesResult {
+    pub references: Option<Vec<crate::wire::DocumentFileReferenceInfo>> => required("references");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nListDocumentInterestsArgs is the request of [MethodDocumentsListInterests].\n```"]
 pub struct ListDocumentInterestsArgs {
     pub document: u64 => required("document");
@@ -415,48 +457,5 @@ pub struct LogRecord {
     pub error: String => omitted("error", "crate::json::is_zero");
     pub panic: String => omitted("panic", "crate::json::is_zero");
     pub stack: String => omitted("stack", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogsResult is the response of [MethodLogsTail]: the matching records oldest-first, the\nnext cursor to poll with (the highest Seq seen, or SinceSeq when none matched), and\nDropped — how many records aged out of the ring buffer before this poll (a hint that the\ncaller polled too slowly to see everything).\n```"]
-pub struct LogsResult {
-    pub records: Option<Vec<crate::wire::LogRecord>> => required("records");
-    pub next_seq: u64 => required("nextSeq");
-    pub dropped: u64 => omitted("dropped", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogsTailArgs is the request of [MethodLogsTail]. SinceSeq returns only records with a\nsequence strictly greater than it (0 ⇒ from the oldest retained record); Level filters to\nrecords at or above a minimum severity (\"debug\"|\"info\"|\"warn\"|\"error\", empty ⇒ all); Max\ncaps how many records are returned (0 ⇒ a server default).\n```"]
-pub struct LogsTailArgs {
-    pub since_seq: u64 => omitted("sinceSeq", "crate::json::is_zero");
-    pub level: String => omitted("level", "crate::json::is_zero");
-    pub max: i64 => omitted("max", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nManipulatorDragEvent is the push event (type [EventManipulatorDrag]) streaming a\nhandle gesture: Phase is \"start\", \"move\" or \"end\"; Position is the handle's\ndragged world position (on the view plane through its start, snapped per the\ncontext's inference).\n```"]
-pub struct ManipulatorDragEvent {
-#[doc = "```text\nalways EventManipulatorDrag\n```"]
-    pub type_: String => required("type");
-    pub gizmo: String => required("gizmo");
-    pub handle: String => required("handle");
-    pub phase: String => required("phase");
-    pub position: crate::types::Point => raw(rename = "position");
-    pub context: crate::wire::DragContext => required("context");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nManipulatorHandleSpec is one add-in drag handle: a world-space hotspot of\nRadiusPx pixels, typically placed over the add-in's client graphics — the\ncustom-gizmo building block (ManipulatorEvents).\n```"]
-pub struct ManipulatorHandleSpec {
-    pub id: String => required("id");
-    pub position: crate::types::Point => raw(rename = "position");
-    pub direction: Option<std::boxed::Box<crate::types::UnitVector>> => omitted("direction", "Option::is_none");
-    pub label: String => omitted("label", "crate::json::is_zero");
-    pub color_role: crate::types::OverlayColorRole => omitted("colorRole", "crate::json::is_zero");
-    pub radius_px: f64 => omitted_finite("radiusPx", "crate::json::is_zero");
 }
 }

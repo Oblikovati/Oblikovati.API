@@ -4,6 +4,30 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDeviationSample is one evaluated deviation station. Point, Distance, and\nSignedDistance are in database units (cm).\n```"]
+pub struct DeviationSample {
+    pub point: [f64; 3] => finite("point");
+    pub distance: f64 => finite("distance");
+    pub signed_distance: f64 => omitted_finite("signedDistance", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDiagnosticShadingArgs is the request of [MethodInspectSetDiagnosticShading].\nMode is \"off\" | \"zebra\" | \"isophotes\" | \"gaussianCurvature\" | \"meanCurvature\" |\n\"minRadius\" | \"draft\". BodyKeys/FaceKeys optionally scope shading to a subset\nof geometry (empty applies to all visible bodies).\n```"]
+pub struct DiagnosticShadingArgs {
+    pub mode: String => required("mode");
+    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+    pub face_keys: Option<Vec<String>> => omitted("faceKeys", "crate::json::slice_is_empty");
+    pub stripe_count: i64 => omitted("stripeCount", "crate::json::is_zero");
+    pub stripe_direction: Option<Vec<f64>> => omitted_finite("stripeDirection", "crate::json::slice_is_empty");
+    pub pull_direction: Option<Vec<f64>> => omitted_finite("pullDirection", "crate::json::slice_is_empty");
+    pub draft_angle_deg: f64 => omitted_finite("draftAngleDeg", "crate::json::is_zero");
+    pub min_value: Option<std::boxed::Box<f64>> => omitted_finite("minValue", "Option::is_none");
+    pub max_value: Option<std::boxed::Box<f64>> => omitted_finite("maxValue", "Option::is_none");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDiagnosticShadingResult is the response of [MethodInspectSetDiagnosticShading].\n```"]
 pub struct DiagnosticShadingResult {
     pub mode: String => required("mode");
@@ -314,6 +338,9 @@ pub struct DrawingDimensionInfo {
 #[doc = "```text\nRetrieved reports whether the dimension was retrieved from a model (parametric) dimension, and\nRetrievedFrom names that source parameter — the model↔drawing association (#1991).\n```"]
     pub retrieved: bool => omitted("retrieved", "crate::json::is_zero");
     pub retrieved_from: String => omitted("retrievedFrom", "crate::json::is_zero");
+#[doc = "```text\nEdgeLost reports that the model does not have an edge of this dimension now, and EdgeLostCause\ntells why. The dimension then keeps its last value and position, and does not follow the model.\n```"]
+    pub edge_lost: bool => omitted("edgeLost", "crate::json::is_zero");
+    pub edge_lost_cause: String => omitted("edgeLostCause", "crate::json::is_zero");
 }
 }
 
@@ -377,6 +404,10 @@ pub struct DrawingViewInfo {
     pub aligned_to: String => omitted("alignedTo", "crate::json::is_zero");
     pub alignment: String => omitted("alignment", "crate::json::is_zero");
     pub justification: String => omitted("justification", "crate::json::is_zero");
+#[doc = "```text\nLetter identifies a section or a detail view (\"A\") on its parent and in its caption; empty for\nthe other view types.\n```"]
+    pub letter: String => omitted("letter", "crate::json::is_zero");
+#[doc = "```text\nBreakNames are the breaks that shorten this view, in creation order. [MethodDrawingViewsDeleteBreak]\ntakes one of these names.\n```"]
+    pub break_names: Option<Vec<String>> => omitted("breakNames", "crate::json::slice_is_empty");
 }
 }
 
@@ -425,40 +456,5 @@ generated_dto! {
 pub struct DrivePlacement {
     pub occurrence: u64 => required("occurrence");
     pub transform: crate::types::Matrix => raw(rename = "transform");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDriveResult is the response of a drive preview: the frames in play order, and — when\ncollision detection halted the sweep — the flag, the index of the last (collided) frame, and the\nCollision that halted it (the same pair as on that frame).\n```"]
-pub struct DriveResult {
-    pub frames: Option<Vec<crate::wire::DriveFrame>> => required("frames");
-    pub stopped_by_collision: bool => omitted("stoppedByCollision", "crate::json::is_zero");
-    pub stopped_at_step: i64 => omitted("stoppedAtStep", "crate::json::is_zero");
-    pub collision: Option<std::boxed::Box<crate::wire::DriveCollision>> => omitted("collision", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDriveSettingsDTO describes a sweep: which variable, the value range and (positive) step,\nrepetitions, ping-pong, and the collision-stop flag. Units follow the variable — radians\nfor angular, centimetres for linear.\n```"]
-pub struct DriveSettingsDTO {
-#[doc = "```text\nnatural (default) | angular | linear\n```"]
-    pub variable: String => omitted("variable", "crate::json::is_zero");
-    pub start: f64 => finite("start");
-    pub end: f64 => finite("end");
-    pub step: f64 => finite("step");
-    pub repetition_count: i64 => omitted("repetitionCount", "crate::json::is_zero");
-    pub repetition_start_end_start: bool => omitted("repetitionStartEndStart", "crate::json::is_zero");
-    pub collision_detection: bool => omitted("collisionDetection", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDriveSketch3DDimensionArgs is the request of [MethodSketch3DDriveDimension]: which\ndimension to edit, an optional new value expression, and an optional driving/driven\ntoggle (SetDriven gates whether Driven is applied).\n```"]
-pub struct DriveSketch3DDimensionArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub dimension_index: i64 => required("dimensionIndex");
-    pub expression: String => omitted("expression", "crate::json::is_zero");
-    pub set_driven: bool => omitted("setDriven", "crate::json::is_zero");
-    pub driven: bool => omitted("driven", "crate::json::is_zero");
 }
 }
