@@ -9,6 +9,7 @@
 //! assert_eq!(oblikovati_api::API_MAJOR, 0);
 //! ```
 
+mod addin_automation;
 #[macro_use]
 mod generated_scalar;
 #[macro_use]

@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup12 = []fixtureType{
+	{"wire.JointEventPayload", reflect.TypeFor[wire.JointEventPayload]()},
+	{"wire.JointInfo", reflect.TypeFor[wire.JointInfo]()},
+	{"wire.JointLimits", reflect.TypeFor[wire.JointLimits]()},
+	{"wire.KeyedObjectRef", reflect.TypeFor[wire.KeyedObjectRef]()},
 	{"wire.KeyedObjectRefList", reflect.TypeFor[wire.KeyedObjectRefList]()},
 	{"wire.KeymapExport", reflect.TypeFor[wire.KeymapExport]()},
 	{"wire.LODInfo", reflect.TypeFor[wire.LODInfo]()},
@@ -85,8 +89,4 @@ var fixtureGroup12 = []fixtureType{
 	{"wire.ListViewportLegendsResult", reflect.TypeFor[wire.ListViewportLegendsResult]()},
 	{"wire.ListViewsArgs", reflect.TypeFor[wire.ListViewsArgs]()},
 	{"wire.ListViewsResult", reflect.TypeFor[wire.ListViewsResult]()},
-	{"wire.ListWebViewsResult", reflect.TypeFor[wire.ListWebViewsResult]()},
-	{"wire.ListWorkAxesArgs", reflect.TypeFor[wire.ListWorkAxesArgs]()},
-	{"wire.ListWorkAxesResult", reflect.TypeFor[wire.ListWorkAxesResult]()},
-	{"wire.ListWorkPlanesArgs", reflect.TypeFor[wire.ListWorkPlanesArgs]()},
 }

@@ -3,6 +3,19 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const BREAK_VERTICAL: crate::types::BreakOrientation = crate::types::BreakOrientation(1);
+
+generated_dto! {
+#[doc = "```text\nBrepBodyDefinition is the whole bottom-up graph.\n```"]
+pub struct BrepBodyDefinition {
+    pub solid: bool => omitted("solid", "crate::json::is_zero");
+    pub vertices: Option<Vec<crate::types::BrepVertexDef>> => omitted("vertices", "crate::json::slice_is_empty");
+    pub edges: Option<Vec<crate::types::BrepEdgeDef>> => omitted("edges", "crate::json::slice_is_empty");
+    pub faces: Option<Vec<crate::types::BrepFaceDef>> => omitted("faces", "crate::json::slice_is_empty");
+    pub lumps: Option<Vec<crate::types::BrepLumpDef>> => omitted("lumps", "crate::json::slice_is_empty");
+}
+}
+
 generated_dto! {
 #[doc = "```text\nBrepCurveDef is one edge's model-space curve in database units (cm), tagged by Kind.\n```"]
 pub struct BrepCurveDef {
@@ -449,15 +462,3 @@ pub struct ConstraintStatus(pub std::borrow::Cow<'static, str>);
 
 pub const CONSTRAINT_SYMMETRY: crate::types::AssemblyConstraintType =
     crate::types::AssemblyConstraintType(6);
-
-pub const CONSTRAINT_TANGENT: crate::types::AssemblyConstraintType =
-    crate::types::AssemblyConstraintType(4);
-
-pub const CONSTRAINT_TRANSITIONAL: crate::types::AssemblyConstraintType =
-    crate::types::AssemblyConstraintType(10);
-
-pub const CONSTRAINT_TRANSLATE_TRANSLATE: crate::types::AssemblyConstraintType =
-    crate::types::AssemblyConstraintType(9);
-
-pub const CONSTRAINT_UNDER: crate::types::ConstraintStatus =
-    crate::types::ConstraintStatus(std::borrow::Cow::Borrowed("under"));

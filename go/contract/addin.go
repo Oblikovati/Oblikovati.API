@@ -27,7 +27,8 @@ type AddInRegistry interface {
 // other add-ins implements it (a shared-library add-in via the optional
 // ObkAddInAutomation export, a first-party in-process add-in directly); the host
 // routes addins.callAutomation to it. Method and the byte payloads are the target's
-// own contract — the host passes them through opaquely.
+// own contract — the host passes them through opaquely. The one reserved method is
+// [oblikovati.org/api/wire.AutomationDescribe], which lists the methods of the add-in.
 //
 // An automation handler runs on the host's session goroutine: it must return
 // promptly and must NOT make synchronous host calls (they would wait on the very

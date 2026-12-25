@@ -226,6 +226,23 @@ pub const ATTACHMENT_LINKED: crate::types::AttachmentKind = crate::types::Attach
 pub const AUTOMATIC_COLOR_SOURCE: crate::types::ColorSourceTypeEnum =
     crate::types::ColorSourceTypeEnum(79106);
 
+pub const AUTOMATION_ADDITIVE: crate::types::AutomationEffect =
+    crate::types::AutomationEffect(std::borrow::Cow::Borrowed("additive"));
+
+pub const AUTOMATION_DESTRUCTIVE: crate::types::AutomationEffect =
+    crate::types::AutomationEffect(std::borrow::Cow::Borrowed("destructive"));
+
+generated_scalar! { string,
+#[doc = "```text\nAutomationEffect tells what an automation method of an add-in can do to the documents, the files,\nand the state of the add-in. A client uses it to decide if it must ask the user before the call.\n```"]
+pub struct AutomationEffect(pub std::borrow::Cow<'static, str>);
+}
+
+pub const AUTOMATION_EFFECT_UNSPECIFIED: crate::types::AutomationEffect =
+    crate::types::AutomationEffect(std::borrow::Cow::Borrowed(""));
+
+pub const AUTOMATION_READ_ONLY: crate::types::AutomationEffect =
+    crate::types::AutomationEffect(std::borrow::Cow::Borrowed("readOnly"));
+
 generated_dto! {
 #[doc = "```text\nAvailableUpdateInfo summarizes a cryptographically verified release available for installation.\nExample: `info := types.AvailableUpdateInfo{ProductVersion: \"0.0017000.1.0\", Channel: types.UpdateChannelStable}`.\n```"]
 pub struct AvailableUpdateInfo {
@@ -444,17 +461,4 @@ pub const BREAK_HORIZONTAL: crate::types::BreakOrientation = crate::types::Break
 generated_scalar! { integer,
 #[doc = "```text\nBreakOrientation is the axis along which a break view compresses: a horizontal break removes\na vertical band (shortening a wide part), a vertical break removes a horizontal band. The zero\nvalue is BreakHorizontal.\n```"]
 pub struct BreakOrientation(pub i32);
-}
-
-pub const BREAK_VERTICAL: crate::types::BreakOrientation = crate::types::BreakOrientation(1);
-
-generated_dto! {
-#[doc = "```text\nBrepBodyDefinition is the whole bottom-up graph.\n```"]
-pub struct BrepBodyDefinition {
-    pub solid: bool => omitted("solid", "crate::json::is_zero");
-    pub vertices: Option<Vec<crate::types::BrepVertexDef>> => omitted("vertices", "crate::json::slice_is_empty");
-    pub edges: Option<Vec<crate::types::BrepEdgeDef>> => omitted("edges", "crate::json::slice_is_empty");
-    pub faces: Option<Vec<crate::types::BrepFaceDef>> => omitted("faces", "crate::json::slice_is_empty");
-    pub lumps: Option<Vec<crate::types::BrepLumpDef>> => omitted("lumps", "crate::json::slice_is_empty");
-}
 }

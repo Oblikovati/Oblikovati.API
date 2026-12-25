@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup19 = []fixtureType{
+	{"wire.WorkPlaneRefSlot", reflect.TypeFor[wire.WorkPlaneRefSlot]()},
+	{"wire.WorkPlaneScalar", reflect.TypeFor[wire.WorkPlaneScalar]()},
+	{"wire.WorkPointInfo", reflect.TypeFor[wire.WorkPointInfo]()},
+	{"wire.WorkSurfaceDetailResult", reflect.TypeFor[wire.WorkSurfaceDetailResult]()},
 	{"wire.WorkSurfaceInfo", reflect.TypeFor[wire.WorkSurfaceInfo]()},
 	{"wire.WorkSurfaceRefArgs", reflect.TypeFor[wire.WorkSurfaceRefArgs]()},
 	{"wire.WorkspaceLayoutSpec", reflect.TypeFor[wire.WorkspaceLayoutSpec]()},

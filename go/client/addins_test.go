@@ -4,6 +4,8 @@ package client
 
 import (
 	"encoding/json"
+	"errors"
+	"strings"
 	"testing"
 
 	"oblikovati.org/api/types"
@@ -92,6 +94,40 @@ func TestAddInsCallAutomationPassesPayloadThrough(t *testing.T) {
 	}
 	if string(out) != `{"sum":7}` {
 		t.Errorf("result = %s, want {\"sum\":7}", out)
+	}
+}
+
+func TestAddInsDescribeAutomationAsksTheReservedMethod(t *testing.T) {
+	ft := &fakeTransport{reply: []byte(
+		`{"result":{"methods":[{"name":"calc.add","summary":"Adds.","effect":"readOnly"}]}}`)}
+
+	got, err := New(ft).AddIns().DescribeAutomation("com.x.calc")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ft.gotMethod != wire.MethodAddInsCallAutomation ||
+		string(ft.gotReq) != `{"id":"com.x.calc","method":"automation.describe"}` {
+		t.Errorf("sent %s %s, want automation.describe for com.x.calc", ft.gotMethod, ft.gotReq)
+	}
+	if len(got.Methods) != 1 || got.Methods[0].Name != "calc.add" || got.Methods[0].Effect != types.AutomationReadOnly {
+		t.Errorf("description = %+v, want the read-only method calc.add", got)
+	}
+}
+
+func TestAddInsDescribeAutomationReturnsTheRefusalOfAnAddInWithoutIt(t *testing.T) {
+	refusal := errors.New(`unknown automation method "automation.describe"`)
+	got, err := New(&fakeTransport{err: refusal}).AddIns().DescribeAutomation("com.x.old")
+	if !errors.Is(err, refusal) || got.Methods != nil {
+		t.Errorf("got %+v and %v, want no description and the refusal", got, err)
+	}
+}
+
+func TestAddInsDescribeAutomationReportsABadReply(t *testing.T) {
+	for _, reply := range []string{`{"result":["calc.add"]}`, `{"result":null}`, `{"result":{"calls":[]}}`, `{}`} {
+		_, err := New(&fakeTransport{reply: []byte(reply)}).AddIns().DescribeAutomation("com.x.calc")
+		if err == nil || !strings.Contains(err.Error(), "com.x.calc") {
+			t.Errorf("reply %s: error = %v, want one that names the add-in", reply, err)
+		}
 	}
 }
 

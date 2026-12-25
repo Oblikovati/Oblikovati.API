@@ -4,6 +4,13 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nAssemblyFeatureResult is the reply of the single-feature mutators (add,\nsetParticipants): the affected feature's refreshed info.\n```"]
+pub struct AssemblyFeatureResult {
+    pub feature: crate::wire::AssemblyFeatureInfo => required("feature");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nAssemblyFeaturesChangedEvent is the JSON shape of [EventAssemblyFeaturesChanged]:\nthe assembly document's id and each feature's resulting health, in program order.\n```"]
 pub struct AssemblyFeaturesChangedEvent {
     pub type_: String => required("type");
@@ -147,6 +154,25 @@ generated_dto! {
 pub struct AutoDimensionResult {
     pub added: i64 => required("added");
     pub dof: i64 => required("dof");
+}
+}
+
+pub const AUTOMATION_DESCRIBE: &str = "automation.describe";
+
+generated_dto! {
+#[doc = "```text\nAutomationDescription is the result of [AutomationDescribe]: the automation methods that a client\ncan call now, without [AutomationDescribe] itself. The add-in must answer from its own memory and\nwithout a host call, because the call has the limits of each automation call.\n```"]
+pub struct AutomationDescription {
+    pub methods: Option<Vec<crate::wire::AutomationMethodInfo>> => required("methods");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nAutomationMethodInfo describes one automation method. Name is the exact Method for\n[CallAddInAutomationArgs]; start it with the name of the add-in (\"tfstudio.create_design\"), because\na client can show the methods of many add-ins together. Summary tells a person or an LLM what the\nmethod does and what it returns, with the units. Schema is the JSON Schema of Args with the type\n\"object\"; absent ⇒ the add-in does not tell which arguments the method has. Effect tells what the\nmethod can change; absent ⇒ a client must expect the worst.\n```"]
+pub struct AutomationMethodInfo {
+    pub name: String => required("name");
+    pub summary: String => required("summary");
+    pub schema: crate::json::JsonValue => raw(rename = "schema", skip_serializing_if = "crate::json::JsonValue::is_empty");
+    pub effect: crate::types::AutomationEffect => omitted("effect", "crate::json::is_zero");
 }
 }
 
@@ -435,21 +461,5 @@ pub struct BodyFaceGeometryArgs {
     pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
     pub face_key: String => required("faceKey");
     pub as_nurbs: bool => omitted("asNurbs", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyFaceGeometryResult is the response of [MethodBodyFaceGeometry]. Surface\ncoordinates and poles are in database units (cm). Trimmed reports whether the\nface is bounded by explicit trim loops rather than its natural UV domain.\n```"]
-pub struct BodyFaceGeometryResult {
-    pub surface: crate::types::BrepSurfaceDef => required("surface");
-    pub trimmed: bool => required("trimmed");
-    pub loops: Option<Vec<crate::types::BrepLoopDef>> => omitted("loops", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyIndexArgs addresses one body of the active part.\n```"]
-pub struct BodyIndexArgs {
-    pub body_index: i64 => required("bodyIndex");
 }
 }

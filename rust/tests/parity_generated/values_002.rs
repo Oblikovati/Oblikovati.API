@@ -34,6 +34,11 @@ fn types_attachment_kind() {
 }
 
 #[test]
+fn types_automation_effect() {
+    super::check::<oblikovati_api::types::AutomationEffect>("types.AutomationEffect");
+}
+
+#[test]
 fn types_available_update_info() {
     super::check::<oblikovati_api::types::AvailableUpdateInfo>("types.AvailableUpdateInfo");
 }
@@ -302,9 +307,4 @@ fn types_crop_break_mark_line_type() {
 #[test]
 fn types_curve2d_type() {
     super::check::<oblikovati_api::types::Curve2dType>("types.Curve2dType");
-}
-
-#[test]
-fn types_curve_geometry_form() {
-    super::check::<oblikovati_api::types::CurveGeometryForm>("types.CurveGeometryForm");
 }

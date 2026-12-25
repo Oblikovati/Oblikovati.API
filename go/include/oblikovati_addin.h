@@ -102,6 +102,10 @@ extern void ObkFree(uint8_t *p);
  * ownership). Constraints: the call arrives on the host's session goroutine, so the
  * handler must return promptly and must NOT call ObkHostCall synchronously — the
  * dispatcher that would run it is the one waiting on this very call.
+ *
+ * One method name is reserved: "automation.describe", without a request. An add-in that
+ * supports it replies with the JSON list of its methods (wire.AutomationDescription), so
+ * that clients such as the MCP bridge can offer them. Any other add-in returns OBK_ERR.
  */
 extern int ObkAddInAutomation(const char *method,
                               const uint8_t *req, int reqLen,

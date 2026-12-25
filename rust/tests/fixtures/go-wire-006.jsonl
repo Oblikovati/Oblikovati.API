@@ -1,3 +1,6 @@
+{"Name":"types.OrientedBox","Case":"zero","Payload":{"corner":[0,0,0],"xAxis":[0,0,0],"yAxis":[0,0,0],"zAxis":[0,0,0],"extents":[0,0,0]},"Canonical":null,"Error":"types: cannot normalize the near-zero vector (0, 0, 0)"}
+{"Name":"types.OrientedBox","Case":"filled","Payload":{"corner":[1.25,1.25,1.25],"xAxis":[1,0,0],"yAxis":[1,0,0],"zAxis":[1,0,0],"extents":[1.25,1.25,1.25]},"Canonical":{"corner":[1.25,1.25,1.25],"xAxis":[1,0,0],"yAxis":[1,0,0],"zAxis":[1,0,0],"extents":[1.25,1.25,1.25]},"Error":""}
+{"Name":"types.OrientedBox","Case":"empty","Payload":{"corner":[1.25,1.25,1.25],"xAxis":[1,0,0],"yAxis":[1,0,0],"zAxis":[1,0,0],"extents":[1.25,1.25,1.25]},"Canonical":{"corner":[1.25,1.25,1.25],"xAxis":[1,0,0],"yAxis":[1,0,0],"zAxis":[1,0,0],"extents":[1.25,1.25,1.25]},"Error":""}
 {"Name":"types.OverConstrainedDimensionBehavior","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.OverConstrainedDimensionBehavior","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.OverConstrainedDimensionBehavior","Case":"empty","Payload":7,"Canonical":7,"Error":""}
@@ -145,6 +148,3 @@
 {"Name":"types.SketchInferenceTypes","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.SketchInferenceTypes","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.SketchInferenceTypes","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SketchLineType","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.SketchLineType","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.SketchLineType","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}

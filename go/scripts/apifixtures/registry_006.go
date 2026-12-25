@@ -9,6 +9,8 @@ import (
 )
 
 var fixtureGroup6 = []fixtureType{
+	{"wire.AddProxyCutFeatureArgs", reflect.TypeFor[wire.AddProxyCutFeatureArgs]()},
+	{"wire.AddRadialDimensionArgs", reflect.TypeFor[wire.AddRadialDimensionArgs]()},
 	{"wire.AddRevisionCloudArgs", reflect.TypeFor[wire.AddRevisionCloudArgs]()},
 	{"wire.AddRevisionTableArgs", reflect.TypeFor[wire.AddRevisionTableArgs]()},
 	{"wire.AddRevisionTagArgs", reflect.TypeFor[wire.AddRevisionTagArgs]()},
@@ -78,6 +80,8 @@ var fixtureGroup6 = []fixtureType{
 	{"wire.AttributeMatch", reflect.TypeFor[wire.AttributeMatch]()},
 	{"wire.AttributeResult", reflect.TypeFor[wire.AttributeResult]()},
 	{"wire.AutoDimensionResult", reflect.TypeFor[wire.AutoDimensionResult]()},
+	{"wire.AutomationDescription", reflect.TypeFor[wire.AutomationDescription]()},
+	{"wire.AutomationMethodInfo", reflect.TypeFor[wire.AutomationMethodInfo]()},
 	{"wire.BOMExportArgs", reflect.TypeFor[wire.BOMExportArgs]()},
 	{"wire.BOMExportResult", reflect.TypeFor[wire.BOMExportResult]()},
 	{"wire.BOMRowInfo", reflect.TypeFor[wire.BOMRowInfo]()},
@@ -85,8 +89,4 @@ var fixtureGroup6 = []fixtureType{
 	{"wire.BOMViewResult", reflect.TypeFor[wire.BOMViewResult]()},
 	{"wire.BalloonTipClickedEvent", reflect.TypeFor[wire.BalloonTipClickedEvent]()},
 	{"wire.BatchPlacement", reflect.TypeFor[wire.BatchPlacement]()},
-	{"wire.BatchSaveArgs", reflect.TypeFor[wire.BatchSaveArgs]()},
-	{"wire.BatchSaveItem", reflect.TypeFor[wire.BatchSaveItem]()},
-	{"wire.BatchSaveItemResult", reflect.TypeFor[wire.BatchSaveItemResult]()},
-	{"wire.BatchSaveResult", reflect.TypeFor[wire.BatchSaveResult]()},
 }

@@ -323,6 +323,8 @@ pub struct EnvironmentView {
 }
 }
 
+pub const EVENT_ADD_INS_CHANGED: &str = "addins.changed";
+
 pub const EVENT_ASSEMBLY_CONSTRAINT_ADDED: &str = "assemblyConstraints.added";
 
 pub const EVENT_ASSEMBLY_CONSTRAINT_DELETED: &str = "assemblyConstraints.deleted";
@@ -460,5 +462,3 @@ pub const EVENT_TRANSACTION_REDONE: &str = "transaction.redone";
 pub const EVENT_TRANSACTION_UNDONE: &str = "transaction.undone";
 
 pub const EVENT_TRIAD_DRAG: &str = "triad.drag";
-
-pub const EVENT_TRIAD_SEGMENT: &str = "triad.segment";

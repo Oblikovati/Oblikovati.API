@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup8 = []fixtureType{
+	{"wire.CaptureViewportArgs", reflect.TypeFor[wire.CaptureViewportArgs]()},
+	{"wire.CaptureViewportResult", reflect.TypeFor[wire.CaptureViewportResult]()},
+	{"wire.CaptureWindowArgs", reflect.TypeFor[wire.CaptureWindowArgs]()},
+	{"wire.CaptureWindowResult", reflect.TypeFor[wire.CaptureWindowResult]()},
 	{"wire.CenterMarksResult", reflect.TypeFor[wire.CenterMarksResult]()},
 	{"wire.CenterlineInfo", reflect.TypeFor[wire.CenterlineInfo]()},
 	{"wire.CenterlinesResult", reflect.TypeFor[wire.CenterlinesResult]()},
@@ -85,8 +89,4 @@ var fixtureGroup8 = []fixtureType{
 	{"wire.CreateCommandArgs", reflect.TypeFor[wire.CreateCommandArgs]()},
 	{"wire.CreateContactSetArgs", reflect.TypeFor[wire.CreateContactSetArgs]()},
 	{"wire.CreateDocumentArgs", reflect.TypeFor[wire.CreateDocumentArgs]()},
-	{"wire.CreateHighlightSetArgs", reflect.TypeFor[wire.CreateHighlightSetArgs]()},
-	{"wire.CreateModelStateArgs", reflect.TypeFor[wire.CreateModelStateArgs]()},
-	{"wire.CreatePatternArgs", reflect.TypeFor[wire.CreatePatternArgs]()},
-	{"wire.CreatePatternResult", reflect.TypeFor[wire.CreatePatternResult]()},
 }

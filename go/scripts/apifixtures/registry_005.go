@@ -10,6 +10,7 @@ import (
 )
 
 var fixtureGroup5 = []fixtureType{
+	{"types.Vector2d", reflect.TypeFor[types.Vector2d]()},
 	{"types.ViewJustification", reflect.TypeFor[types.ViewJustification]()},
 	{"types.ViewLayout", reflect.TypeFor[types.ViewLayout]()},
 	{"types.ViewOperationTypeEnum", reflect.TypeFor[types.ViewOperationTypeEnum]()},
@@ -78,6 +79,7 @@ var fixtureGroup5 = []fixtureType{
 	{"wire.AddInInfo", reflect.TypeFor[wire.AddInInfo]()},
 	{"wire.AddInManifest", reflect.TypeFor[wire.AddInManifest]()},
 	{"wire.AddInRefArgs", reflect.TypeFor[wire.AddInRefArgs]()},
+	{"wire.AddInsChangedEvent", reflect.TypeFor[wire.AddInsChangedEvent]()},
 	{"wire.AddInsertArgs", reflect.TypeFor[wire.AddInsertArgs]()},
 	{"wire.AddJointArgs", reflect.TypeFor[wire.AddJointArgs]()},
 	{"wire.AddLightArgs", reflect.TypeFor[wire.AddLightArgs]()},
@@ -88,6 +90,4 @@ var fixtureGroup5 = []fixtureType{
 	{"wire.AddPartsListArgs", reflect.TypeFor[wire.AddPartsListArgs]()},
 	{"wire.AddPointCloudCropArgs", reflect.TypeFor[wire.AddPointCloudCropArgs]()},
 	{"wire.AddProjectedViewArgs", reflect.TypeFor[wire.AddProjectedViewArgs]()},
-	{"wire.AddProxyCutFeatureArgs", reflect.TypeFor[wire.AddProxyCutFeatureArgs]()},
-	{"wire.AddRadialDimensionArgs", reflect.TypeFor[wire.AddRadialDimensionArgs]()},
 }

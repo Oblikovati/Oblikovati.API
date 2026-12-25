@@ -4,6 +4,7 @@ package client
 
 import (
 	"encoding/json"
+	"fmt"
 
 	"oblikovati.org/api/types"
 	"oblikovati.org/api/wire"
@@ -67,7 +68,7 @@ func (a AddIns) SetLoadBehavior(id string, b types.AddInLoadBehavior) (wire.OKRe
 //	out, _ := client.AddIns().CallAutomation("com.example.solver", "solve", json.RawMessage(`{"n":3}`))
 //
 // mcp:tool addins_call_automation
-// mcp:summary Invokes a method on another add-in's automation surface (ApplicationAddIn.Automation) and returns its opaque JSON reply.
+// mcp:summary Call an automation method of another add-in (id from addins_list, with hasAutomation true) and return its JSON reply. Call the method "automation.describe" without args first: it lists the methods of the add-in with a summary and a JSON Schema of the args. An add-in without it returns an error.
 func (a AddIns) CallAutomation(id, method string, args json.RawMessage) (json.RawMessage, error) {
 	req := wire.CallAddInAutomationArgs{ID: id, Method: method, Args: args}
 	r, err := call[wire.CallAddInAutomationResult](a.c, wire.MethodAddInsCallAutomation, req)
@@ -75,4 +76,21 @@ func (a AddIns) CallAutomation(id, method string, args json.RawMessage) (json.Ra
 		return nil, err
 	}
 	return r.Result, nil
+}
+
+// DescribeAutomation returns the automation methods that an add-in offers, for [AddIns.CallAutomation].
+// It fails for an add-in that has no [wire.AutomationDescribe]. The add-in made the reply, so check
+// each method with [wire.AutomationMethodInfo.Validate] before you use it.
+//
+//	offered, err := client.AddIns().DescribeAutomation("com.example.solver")
+func (a AddIns) DescribeAutomation(id string) (wire.AutomationDescription, error) {
+	reply, err := a.CallAutomation(id, wire.AutomationDescribe, nil)
+	if err != nil {
+		return wire.AutomationDescription{}, err
+	}
+	var description wire.AutomationDescription
+	if err := json.Unmarshal(reply, &description); err != nil || description.Methods == nil {
+		return wire.AutomationDescription{}, fmt.Errorf("add-in %q: %s replied %q, expected an object with a list of methods", id, wire.AutomationDescribe, reply)
+	}
+	return description, nil
 }

@@ -1,3 +1,6 @@
+{"Name":"types.BrepLumpDef","Case":"zero","Payload":{},"Canonical":{},"Error":""}
+{"Name":"types.BrepLumpDef","Case":"filled","Payload":{"shells":[{"faces":[7]}],"wires":[{"edges":[7]}]},"Canonical":{"shells":[{"faces":[7]}],"wires":[{"edges":[7]}]},"Error":""}
+{"Name":"types.BrepLumpDef","Case":"empty","Payload":{},"Canonical":{},"Error":""}
 {"Name":"types.BrepShellDef","Case":"zero","Payload":{"faces":null},"Canonical":{"faces":null},"Error":""}
 {"Name":"types.BrepShellDef","Case":"filled","Payload":{"faces":[7]},"Canonical":{"faces":[7]},"Error":""}
 {"Name":"types.BrepShellDef","Case":"empty","Payload":{"faces":[]},"Canonical":{"faces":[]},"Error":""}
@@ -145,6 +148,3 @@
 {"Name":"types.DisplayTransformBehaviorEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.DisplayTransformBehaviorEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.DisplayTransformBehaviorEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DockMergeMode","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.DockMergeMode","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DockMergeMode","Case":"empty","Payload":7,"Canonical":7,"Error":""}

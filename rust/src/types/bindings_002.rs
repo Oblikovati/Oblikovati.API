@@ -3,6 +3,18 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const CONSTRAINT_TANGENT: crate::types::AssemblyConstraintType =
+    crate::types::AssemblyConstraintType(4);
+
+pub const CONSTRAINT_TRANSITIONAL: crate::types::AssemblyConstraintType =
+    crate::types::AssemblyConstraintType(10);
+
+pub const CONSTRAINT_TRANSLATE_TRANSLATE: crate::types::AssemblyConstraintType =
+    crate::types::AssemblyConstraintType(9);
+
+pub const CONSTRAINT_UNDER: crate::types::ConstraintStatus =
+    crate::types::ConstraintStatus(std::borrow::Cow::Borrowed("under"));
+
 pub const CONSTRAINT_UNKNOWN: crate::types::AssemblyConstraintType =
     crate::types::AssemblyConstraintType(0);
 

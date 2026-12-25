@@ -1,3 +1,6 @@
+{"Name":"types.DockMergeMode","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.DockMergeMode","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.DockMergeMode","Case":"empty","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.DockingState","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.DockingState","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.DockingState","Case":"empty","Payload":7,"Canonical":7,"Error":""}
@@ -145,6 +148,3 @@
 {"Name":"types.HelixEndKind","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.HelixEndKind","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.HelixEndKind","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.HoleNoteQuantity","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.HoleNoteQuantity","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.HoleNoteQuantity","Case":"empty","Payload":7,"Canonical":7,"Error":""}

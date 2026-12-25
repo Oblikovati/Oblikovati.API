@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup11 = []fixtureType{
+	{"wire.FeatureOutputs", reflect.TypeFor[wire.FeatureOutputs]()},
+	{"wire.FeatureRefArgs", reflect.TypeFor[wire.FeatureRefArgs]()},
+	{"wire.FeatureRepick", reflect.TypeFor[wire.FeatureRepick]()},
+	{"wire.FeatureScalar", reflect.TypeFor[wire.FeatureScalar]()},
 	{"wire.FeatureSlot", reflect.TypeFor[wire.FeatureSlot]()},
 	{"wire.FileDialogChosenEvent", reflect.TypeFor[wire.FileDialogChosenEvent]()},
 	{"wire.FileDialogHookPayload", reflect.TypeFor[wire.FileDialogHookPayload]()},
@@ -85,8 +89,4 @@ var fixtureGroup11 = []fixtureType{
 	{"wire.InterferenceResultsResult", reflect.TypeFor[wire.InterferenceResultsResult]()},
 	{"wire.IsPointInsideArgs", reflect.TypeFor[wire.IsPointInsideArgs]()},
 	{"wire.IsPointInsideResult", reflect.TypeFor[wire.IsPointInsideResult]()},
-	{"wire.JointEventPayload", reflect.TypeFor[wire.JointEventPayload]()},
-	{"wire.JointInfo", reflect.TypeFor[wire.JointInfo]()},
-	{"wire.JointLimits", reflect.TypeFor[wire.JointLimits]()},
-	{"wire.KeyedObjectRef", reflect.TypeFor[wire.KeyedObjectRef]()},
 }

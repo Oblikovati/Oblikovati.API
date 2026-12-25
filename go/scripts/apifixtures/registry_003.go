@@ -9,6 +9,7 @@ import (
 )
 
 var fixtureGroup3 = []fixtureType{
+	{"types.GraphicsVisibilityEnum", reflect.TypeFor[types.GraphicsVisibilityEnum]()},
 	{"types.GridCell", reflect.TypeFor[types.GridCell]()},
 	{"types.GridTrack", reflect.TypeFor[types.GridTrack]()},
 	{"types.GridTrackKind", reflect.TypeFor[types.GridTrackKind]()},
@@ -88,5 +89,4 @@ var fixtureGroup3 = []fixtureType{
 	{"types.PlotAxisScale", reflect.TypeFor[types.PlotAxisScale]()},
 	{"types.PlotSeriesKind", reflect.TypeFor[types.PlotSeriesKind]()},
 	{"types.Point", reflect.TypeFor[types.Point]()},
-	{"types.Point2d", reflect.TypeFor[types.Point2d]()},
 }

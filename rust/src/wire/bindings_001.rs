@@ -137,6 +137,16 @@ pub struct AddInRefArgs {
 }
 
 generated_dto! {
+#[doc = "```text\nAddInsChangedEvent is the [EventAddInsChanged] push payload: the add-in ID started (Activated true)\nor stopped. The host sends it when the change is complete, so the automation of a started add-in\ncan be called. A receiver must not call the host before its notification returns.\n```"]
+pub struct AddInsChangedEvent {
+#[doc = "```text\nalways EventAddInsChanged\n```"]
+    pub type_: String => required("type");
+    pub id: String => required("id");
+    pub activated: bool => required("activated");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nAddInsertArgs is the request of [MethodAssemblyConstraintsAddInsert]: an insert combines\nan axis mate (A's axis collinear with B's) and a plane mate at Offset — a bolt into a\nhole. Opposed selects the opposed (default) plane sense; false ⇒ aligned.\n```"]
 pub struct AddInsertArgs {
     pub a: crate::wire::ConstraintGeomRef => required("a");
@@ -447,14 +457,5 @@ pub struct AddSketch3DEntityArgs {
     pub rows: Option<Vec<crate::wire::HelixShapeRow>> => omitted("rows", "crate::json::slice_is_empty");
     pub start: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("start", "Option::is_none");
     pub end: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("end", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAddSketch3DEntityResult is the response of [MethodSketch3DAddEntity]: the created\nentity's session id, its base kind, and the session ids of its defining points.\n```"]
-pub struct AddSketch3DEntityResult {
-    pub entity_id: u64 => required("entityId");
-    pub kind: String => required("kind");
-    pub point_i_ds: Option<Vec<u64>> => omitted("pointIds", "crate::json::slice_is_empty");
 }
 }
