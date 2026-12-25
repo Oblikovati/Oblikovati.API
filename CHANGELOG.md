@@ -8,6 +8,16 @@ not part of the semver string). See [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+## [0.172.0] - 2026-12-25
+
+### Added
+
+- feat(addins): let an add-in describe its automation methods (#333)
+- feat(assembly): edit a component in place through the API (#331)
+- feat(drawing): sheet editing, break deletion, stepped sections, and dimension edges (#331)
+- feat(assembly): name colliding components, set a constraint value, and copy options (#329)
+- feat(panel): add keys to the points of a plot series (#330)
+
 ## [0.171.0] - 2026-12-20
 
 ### Added
@@ -1548,7 +1558,8 @@ release (semver §4); there is no backward-compatibility guarantee yet.
 - `api.Version` — the module's semantic-version constant, the single source of
   truth a release is tagged from.
 
-[Unreleased]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.171.0...HEAD
+[Unreleased]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.172.0...HEAD
+[0.172.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.171.0...v0.172.0
 [0.171.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.170.0...v0.171.0
 [0.170.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.169.0...v0.170.0
 [0.169.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.168.0...v0.169.0
