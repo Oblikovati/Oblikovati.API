@@ -62,7 +62,9 @@ const (
 	PanelCallout PanelControlKind = 17
 	// PanelReadout is a read-only 40/60 row displaying a live derived metric and Unit.
 	PanelReadout PanelControlKind = 18
-	// PanelPlot is a host-rendered 2D scientific chart (line/scatter/step/bar/errorBand).
+	// PanelPlot is a host-rendered 2D scientific chart (line/scatter/step/bar/errorBand). Clicking a
+	// point that has a key pushes a [PanelValueChangedEvent] with Value = that key; a click on an
+	// empty area or on a point without a key pushes no event.
 	PanelPlot PanelControlKind = 19
 	// PanelCanvas2D is a 2D colormapped scalar grid or dual-theme SVG parametric schematic.
 	PanelCanvas2D PanelControlKind = 20

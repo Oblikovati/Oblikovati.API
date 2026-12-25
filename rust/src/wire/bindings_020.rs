@@ -85,7 +85,7 @@ pub struct PlotReferenceLine {
 }
 
 generated_dto! {
-#[doc = "```text\nPlotSeriesSpec is one 2D data series inside a [PanelPlotSpec]. YLow and YHigh supply the\nlower and upper bounds when Kind is [types.PlotSeriesErrorBand] (e.g. UQ confidence bands).\n```"]
+#[doc = "```text\nPlotSeriesSpec is one 2D data series inside a [PanelPlotSpec]. YLow and YHigh supply the\nlower and upper bounds when Kind is [types.PlotSeriesErrorBand] (e.g. UQ confidence bands).\n\nKeys makes the points selectable (Oblikovati/Oblikovati#4412). It has one stable identifier for\neach point of X, or it is empty. A click on a point with a key pushes a [PanelValueChangedEvent]\nwhose Value is that key, as for a table row. A point with an empty key, or a series without Keys,\nis not selectable. The same key in two series names the same item, and the host shows both points\nas selected. The host refuses a series that [PlotSeriesSpec.Validate] refuses.\n```"]
 pub struct PlotSeriesSpec {
     pub id: String => required("id");
     pub label: String => omitted("label", "crate::json::is_zero");
@@ -94,6 +94,7 @@ pub struct PlotSeriesSpec {
     pub y: Option<Vec<f64>> => omitted_finite("y", "crate::json::slice_is_empty");
     pub y_low: Option<Vec<f64>> => omitted_finite("yLow", "crate::json::slice_is_empty");
     pub y_high: Option<Vec<f64>> => omitted_finite("yHigh", "crate::json::slice_is_empty");
+    pub keys: Option<Vec<String>> => omitted("keys", "crate::json::slice_is_empty");
 }
 }
 

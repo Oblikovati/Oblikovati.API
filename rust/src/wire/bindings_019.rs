@@ -10,7 +10,7 @@ pub struct PanelControlSpec {
     pub id: String => omitted("id", "crate::json::is_zero");
     pub text: String => omitted("text", "crate::json::is_zero");
     pub command_id: String => omitted("commandId", "crate::json::is_zero");
-#[doc = "```text\ncurrent value of an editable control\n```"]
+#[doc = "```text\ncurrent value of an editable control; tree/table/plot: the selected node ID, row key, or point key\n```"]
     pub value: String => omitted("value", "crate::json::is_zero");
 #[doc = "```text\nchoices for dropdown/comboBox\n```"]
     pub options: Option<Vec<String>> => omitted("options", "crate::json::slice_is_empty");
@@ -85,7 +85,7 @@ pub struct PanelFooterSpec {
 }
 
 generated_dto! {
-#[doc = "```text\nPanelPlotSpec declares a host-rendered 2D scientific chart ([types.PanelPlot]) for\nsolver convergence histories, frequency responses, RF waveforms, B-H curves, and sweeps.\n```"]
+#[doc = "```text\nPanelPlotSpec declares a host-rendered 2D scientific chart ([types.PanelPlot]) for\nsolver convergence histories, frequency responses, RF waveforms, B-H curves, and sweeps.\nThe Value of the plot control is the key of the selected point (\"\" ⇒ no selection); see\n[PlotSeriesSpec] for the keys.\n```"]
 pub struct PanelPlotSpec {
     pub title: String => omitted("title", "crate::json::is_zero");
     pub x_axis: crate::wire::PlotAxisSpec => required("xAxis");
@@ -118,7 +118,7 @@ pub struct PanelReferencesChangedEvent {
 }
 
 generated_dto! {
-#[doc = "```text\nPanelValueChangedEvent is the push event (type [EventPanelValueChanged]) fired when the\nuser edits an editable control of an add-in dockable window (M05-F03). It carries the\nowning window's id, the control's id, and the control's new Value — the add-in updates its\nmodel from it (and may re-Set the window to refresh derived labels). This is the editable-\npanel counterpart of CommandStartedEvent (which still observes button clicks).\n```"]
+#[doc = "```text\nPanelValueChangedEvent is the push event (type [EventPanelValueChanged]) fired when the\nuser edits an editable control of an add-in dockable window (M05-F03). It carries the\nowning window's id, the control's id, and the control's new Value — the add-in updates its\nmodel from it (and may re-Set the window to refresh derived labels). This is the editable-\npanel counterpart of CommandStartedEvent (which still observes button clicks). A click on a\ntree node, a table row, or a plot point pushes it too, with Value = the node's ID, the row's Key,\nor the point's key. A value that the add-in sets itself pushes no event.\n```"]
 pub struct PanelValueChangedEvent {
 #[doc = "```text\nalways EventPanelValueChanged\n```"]
     pub type_: String => required("type");
