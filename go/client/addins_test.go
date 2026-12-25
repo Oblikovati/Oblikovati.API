@@ -4,6 +4,7 @@ package client
 
 import (
 	"encoding/json"
+	"errors"
 	"strings"
 	"testing"
 
@@ -110,6 +111,14 @@ func TestAddInsDescribeAutomationAsksTheReservedMethod(t *testing.T) {
 	}
 	if len(got.Methods) != 1 || got.Methods[0].Name != "calc.add" || got.Methods[0].Effect != types.AutomationReadOnly {
 		t.Errorf("description = %+v, want the read-only method calc.add", got)
+	}
+}
+
+func TestAddInsDescribeAutomationReturnsTheRefusalOfAnAddInWithoutIt(t *testing.T) {
+	refusal := errors.New(`unknown automation method "automation.describe"`)
+	got, err := New(&fakeTransport{err: refusal}).AddIns().DescribeAutomation("com.x.old")
+	if !errors.Is(err, refusal) || got.Methods != nil {
+		t.Errorf("got %+v and %v, want no description and the refusal", got, err)
 	}
 }
 
