@@ -4,6 +4,34 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFileReferenceInfo is one persisted file-to-file reference record of\n[MethodFilesListReferences] — the as-saved logical name (relative + library),\nwhere it resolved this session, and the broken-reference detail flags that\nexplain a non-upToDate status.\n```"]
+pub struct FileReferenceInfo {
+    pub full_file_name: String => required("fullFileName");
+    pub relative_file_name: String => omitted("relativeFileName", "crate::json::is_zero");
+    pub library_name: String => omitted("libraryName", "crate::json::is_zero");
+    pub location_type: crate::types::FileLocationType => required("locationType");
+    pub resolved_file_name: String => omitted("resolvedFileName", "crate::json::is_zero");
+    pub referenced_internal_name: String => omitted("referencedInternalName", "crate::json::is_zero");
+    pub save_counter: i64 => omitted("saveCounter", "crate::json::is_zero");
+    pub status: crate::types::ReferenceStatus => required("status");
+    pub missing: bool => omitted("missing", "crate::json::is_zero");
+    pub replaced: bool => omitted("replaced", "crate::json::is_zero");
+    pub location_different: bool => omitted("locationDifferent", "crate::json::is_zero");
+    pub internal_name_different: bool => omitted("internalNameDifferent", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFileResolutionEventPayload is the JSON shape of [EventFileResolution]: a\nreferenced document name failed to resolve. ResolvedName is the substitute a\nsubscriber supplied (\"\" when nothing resolved it and the open failed).\n```"]
+pub struct FileResolutionEventPayload {
+#[doc = "```text\nalways EventFileResolution\n```"]
+    pub type_: String => required("type");
+    pub requested_name: String => required("requestedName");
+    pub resolved_name: String => omitted("resolvedName", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nFindByAttributeArgs is the request of [MethodAttributesFind]: locate the open documents carrying\nan attribute in Set; restrict to a given Name when it is non-empty.\n```"]
 pub struct FindByAttributeArgs {
     pub set: String => required("set");
@@ -427,32 +455,5 @@ pub struct HelixEndCondition {
     pub kind: String => omitted("kind", "crate::json::is_zero");
     pub transition_angle: String => omitted("transitionAngle", "crate::json::is_zero");
     pub flat_angle: String => omitted("flatAngle", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nHelixShapeRow is one station of a variable-shape helix. Diameter and Pitch\nare unit-bearing lengths; exactly one of Height (unit-bearing length from\nthe helix base) or Revolution (turn count from the start) positions the\nstation, matching the definition's shape kind. Empty fields interpolate\nbetween neighboring rows.\n```"]
-pub struct HelixShapeRow {
-    pub diameter: String => omitted("diameter", "crate::json::is_zero");
-    pub pitch: String => omitted("pitch", "crate::json::is_zero");
-    pub height: String => omitted("height", "crate::json::is_zero");
-    pub revolution: f64 => omitted_finite("revolution", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nHelpPathResult is the response of [MethodHelpPath]: a source's registered base.\n```"]
-pub struct HelpPathResult {
-    pub source: String => omitted("source", "crate::json::is_zero");
-    pub base: String => required("base");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nHighlightSetInfo is one highlight set's summary: its name, \"#rrggbb\" colour, and how many\nreferences it holds. The response of create/addItems/setColor and a row of the list.\n```"]
-pub struct HighlightSetInfo {
-    pub name: String => required("name");
-    pub color: String => required("color");
-    pub count: i64 => required("count");
 }
 }

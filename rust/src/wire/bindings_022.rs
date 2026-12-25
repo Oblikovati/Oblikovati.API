@@ -4,6 +4,40 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nScriptRunResult is the response of [MethodScriptRun]. The method succeeds at the\ntransport level even when the *script* fails: a syntax/runtime error, quota breach, or\ncancellation is reported in Error (empty on success) alongside whatever Output the\nscript printed before it stopped — so a caller always gets both the output and the\nfailure reason rather than an opaque transport error.\n```"]
+pub struct ScriptRunResult {
+#[doc = "```text\ncaptured print() output\n```"]
+    pub output: String => required("output");
+#[doc = "```text\nscript failure message; empty on success\n```"]
+    pub error: String => omitted("error", "crate::json::is_zero");
+#[doc = "```text\nwall-clock spent running\n```"]
+    pub duration_ms: i64 => required("durationMs");
+#[doc = "```text\nopcodes executed (best-effort; metrics)\n```"]
+    pub ops: u64 => omitted("ops", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nScrollViewportArgs is the request of [MethodViewportScroll]: a mouse-wheel tick at a viewport\npixel, in notches (a wheel detent is one notch; fractional for high-resolution wheels). DY is the\nvertical axis (positive scrolls up — the zoom-in direction the host has always used). DX is the\nhorizontal axis a two-axis wheel or thumbwheel reports (#1822); it is delivered but carries no\ndefault binding, so it changes nothing until a tool or add-in reads it. X/Y locate the cursor so\nthe host can zoom toward it, defaulting to the viewport centre when omitted.\n```"]
+pub struct ScrollViewportArgs {
+    pub dx: f64 => omitted_finite("dx", "crate::json::is_zero");
+    pub dy: f64 => omitted_finite("dy", "crate::json::is_zero");
+    pub x: f64 => omitted_finite("x", "crate::json::is_zero");
+    pub y: f64 => omitted_finite("y", "crate::json::is_zero");
+    pub shift: bool => omitted("shift", "crate::json::is_zero");
+    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
+    pub alt: bool => omitted("alt", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nScrollViewportResult is the response of [MethodViewportScroll]: the command still running after\nthe scroll (empty once none is), mirroring the click/key results.\n```"]
+pub struct ScrollViewportResult {
+    pub active_tool: String => required("activeTool");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSearchCommandsArgs is the request of [MethodUISearch]: find registered commands\nwhose display name, id, or alias matches the query (case-insensitive substring).\n```"]
 pub struct SearchCommandsArgs {
     pub query: String => required("query");
@@ -169,9 +203,12 @@ generated_dto! {
 pub struct SetCameraArgs {
 #[doc = "```text\n0 ⇒ active document; applies to that document's active view\n```"]
     pub document: u64 => omitted("document", "crate::json::is_zero");
+#[doc = "```text\ncm, also when the document shows another unit\n```"]
     pub eye: crate::types::Point => raw(rename = "eye");
+#[doc = "```text\ncm, also when the document shows another unit\n```"]
     pub target: crate::types::Point => raw(rename = "target");
     pub up: crate::types::Vector => raw(rename = "up");
+#[doc = "```text\nvertical field of view, radians\n```"]
     pub fov: f64 => finite("fov");
 #[doc = "```text\nProjection changes how the view projects. Omit (0) to leave it as it is — a caller moving\nthe camera should not have to restate the projection to keep it.\n```"]
     pub projection: crate::types::ProjectionTypeEnum => omitted("projection", "crate::json::is_zero");
@@ -423,31 +460,5 @@ generated_dto! {
 pub struct SetHighlightSetColorArgs {
     pub name: String => required("name");
     pub color: String => required("color");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetImposedMotionArgs is the request of [MethodDSJointsSetImposedMotion]: set the imposed\nmotion (free/driven/locked) and value of the DS joint's DOF at index DOFIndex.\n```"]
-pub struct SetImposedMotionArgs {
-    pub id: u64 => required("id");
-    pub dof_index: i64 => required("dofIndex");
-    pub imposed_motion: String => required("imposedMotion");
-    pub value: f64 => omitted_finite("value", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetJointFlipArgs is the request of [MethodAssemblyJointsSetFlip]: set the flip sense of the\njoint with id ID.\n```"]
-pub struct SetJointFlipArgs {
-    pub id: u64 => required("id");
-    pub flip: bool => required("flip");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetJointLimitsArgs is the request of [MethodAssemblyJointsSetLimits]: set the linear/angular\nbounds of the joint with id ID.\n```"]
-pub struct SetJointLimitsArgs {
-    pub id: u64 => required("id");
-    pub limits: crate::wire::JointLimits => required("limits");
 }
 }

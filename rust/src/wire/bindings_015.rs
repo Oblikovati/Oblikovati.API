@@ -3,6 +3,38 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_ASSEMBLY_SET_VISIBLE: &str = "assembly.setVisible";
+
+pub const METHOD_ASSEMBLY_SHRINKWRAP_CREATE: &str = "assembly.shrinkwrapCreate";
+
+pub const METHOD_ASSEMBLY_SUBSTITUTE: &str = "assembly.substitute";
+
+pub const METHOD_ASSEMBLY_SUPPRESS: &str = "assembly.suppress";
+
+pub const METHOD_ASSEMBLY_TRANSFORM: &str = "assembly.transform";
+
+pub const METHOD_ATTRIBUTES_DELETE: &str = "attributes.delete";
+
+pub const METHOD_ATTRIBUTES_FIND: &str = "attributes.find";
+
+pub const METHOD_ATTRIBUTES_GET: &str = "attributes.get";
+
+pub const METHOD_ATTRIBUTES_LIST: &str = "attributes.list";
+
+pub const METHOD_ATTRIBUTES_LIST_SETS: &str = "attributes.listSets";
+
+pub const METHOD_ATTRIBUTES_SET: &str = "attributes.set";
+
+pub const METHOD_BALLOON_TIP_REGISTER: &str = "balloonTip.register";
+
+pub const METHOD_BALLOON_TIP_SHOW: &str = "balloonTip.show";
+
+pub const METHOD_BODY_BIND_TRANSIENT_KEY: &str = "body.bindTransientKey";
+
+pub const METHOD_BODY_CALCULATE_FACETS: &str = "body.calculateFacets";
+
+pub const METHOD_BODY_CALCULATE_STROKES: &str = "body.calculateStrokes";
+
 pub const METHOD_BODY_CONVEXITY_EDGES: &str = "body.convexityEdges";
 
 pub const METHOD_BODY_DELETE: &str = "body.delete";
@@ -430,35 +462,3 @@ pub const METHOD_DRAWING_VIEWS_DELETE_BREAK: &str = "drawingViews.deleteBreak";
 pub const METHOD_DRAWING_VIEWS_LIST: &str = "drawingViews.list";
 
 pub const METHOD_DRAWING_VIEWS_REMOVE_CROP: &str = "drawingViews.removeCrop";
-
-pub const METHOD_DRAWING_VIEWS_ROTATE: &str = "drawingViews.rotate";
-
-pub const METHOD_DRAWING_VIEWS_SET_DISPLAY: &str = "drawingViews.setDisplay";
-
-pub const METHOD_DRAWING_VIEWS_SET_LABEL: &str = "drawingViews.setLabel";
-
-pub const METHOD_ENVIRONMENT_GET: &str = "environment.get";
-
-pub const METHOD_ENVIRONMENT_LIST_PRESETS: &str = "environment.listPresets";
-
-pub const METHOD_ENVIRONMENT_LOAD_IMAGE: &str = "environment.loadImage";
-
-pub const METHOD_ENVIRONMENT_SET: &str = "environment.set";
-
-pub const METHOD_ERRORS_ADD_MESSAGE: &str = "errors.addMessage";
-
-pub const METHOD_ERRORS_BEGIN_SECTION: &str = "errors.beginSection";
-
-pub const METHOD_ERRORS_CLEAR: &str = "errors.clear";
-
-pub const METHOD_ERRORS_END_SECTION: &str = "errors.endSection";
-
-pub const METHOD_ERRORS_LIST: &str = "errors.list";
-
-pub const METHOD_ERRORS_SHOW: &str = "errors.show";
-
-pub const METHOD_EXPORT_DXF: &str = "export.dxf";
-
-pub const METHOD_FACE_CALCULATE_FACETS: &str = "face.calculateFacets";
-
-pub const METHOD_FACE_CALCULATE_STROKES: &str = "face.calculateStrokes";

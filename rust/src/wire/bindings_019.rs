@@ -4,6 +4,47 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nOffsetPlanarWireArgs is the request of [MethodWireOffsetPlanar]. Positive\ndistance offsets toward normal × tangent (the left of travel about the\nplane normal); CornerClosure is a\n[oblikovati.org/api/types.OffsetCornerClosureType] wire spelling. The wire\nlives either on a document body (BodyIndex) or on a transient body\n(Handle > 0 — sections and silhouettes produce those).\n```"]
+pub struct OffsetPlanarWireArgs {
+    pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
+    pub handle: i64 => omitted("handle", "crate::json::is_zero");
+    pub wire_index: i64 => required("wireIndex");
+    pub normal: Option<Vec<f64>> => finite("normal");
+    pub distance: f64 => finite("distance");
+    pub corner_closure: String => omitted("cornerClosure", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOffsetPlanarWireResult is the response of [MethodWireOffsetPlanar]: the\noffset wires land on a transient body (addressable via the brep.* methods)\nand are also returned sampled for immediate consumption.\n```"]
+pub struct OffsetPlanarWireResult {
+    pub handle: i64 => required("handle");
+    pub wires: Option<Vec<crate::wire::WirePolyline>> => omitted("wires", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOffsetSketchArgs is the request of [MethodSketchOffset]: offset Entity (a line/circle/arc\nid) by the unit-bearing Distance (signed — a parallel line to the left of A→B, or a\nconcentric circle/arc of radius r+d, for a positive distance). When Entities (a chain of\nconnected line ids, in order) is set instead, the whole chain is offset and mitred. When\nProfileIndex is set, the whole CLOSED region of that profile is offset (OpenSCAD offset(r):\nDistance>0 grows, <0 shrinks; convex corners rounded with arcs of radius |Distance|, sampled\ninto ArcSegments spans per corner, default 8).\n```"]
+pub struct OffsetSketchArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub entity: u64 => omitted("entity", "crate::json::is_zero");
+    pub entities: Option<Vec<u64>> => omitted("entities", "crate::json::slice_is_empty");
+    pub profile_index: Option<std::boxed::Box<i64>> => omitted("profileIndex", "Option::is_none");
+    pub arc_segments: i64 => omitted("arcSegments", "crate::json::is_zero");
+    pub distance: String => required("distance");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOffsetSketchResult is the response of [MethodSketchOffset]: the primary new entity's id\nand kind, plus all created entity ids (more than one for a chain offset).\n```"]
+pub struct OffsetSketchResult {
+    pub entity_id: u64 => required("entityId");
+    pub kind: String => required("kind");
+    pub created: Option<Vec<u64>> => omitted("created", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nOpenDocumentArgs is the request of [MethodDocumentsOpen]: the typed open\noptions (replacing the reference API's untyped name-value bag). DeferContent\nopens a reference stub — identity registered, content not paged in.\n```"]
 pub struct OpenDocumentArgs {
     pub full_document_name: String => required("fullDocumentName");
@@ -416,47 +457,5 @@ pub struct ParameterToleranceArgs {
     pub lower: String => omitted("lower", "crate::json::is_zero");
     pub hole: String => omitted("hole", "crate::json::is_zero");
     pub shaft: String => omitted("shaft", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterUpdateArgs is the request of [MethodParametersUpdate]: presentation\nand exposure mutations for one parameter. Nil fields are left unchanged.\nDisplayFormat and ModelValueType take wire spellings; CustomPropertyFormat\nreplaces the whole format when present. DisabledActionTypes, when present,\nreplaces the whole disabled-action mask with the given list of action\nspellings (types.ActionType.Names(); an empty list clears it) — #1853.\n```"]
-pub struct ParameterUpdateArgs {
-    pub name: String => required("name");
-    pub comment: Option<std::boxed::Box<String>> => omitted("comment", "Option::is_none");
-    pub is_key: Option<std::boxed::Box<bool>> => omitted("isKey", "Option::is_none");
-    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
-    pub precision: Option<std::boxed::Box<i64>> => omitted("precision", "Option::is_none");
-    pub display_format: Option<std::boxed::Box<String>> => omitted("displayFormat", "Option::is_none");
-    pub exposed_as_property: Option<std::boxed::Box<bool>> => omitted("exposedAsProperty", "Option::is_none");
-    pub model_value_type: Option<std::boxed::Box<String>> => omitted("modelValueType", "Option::is_none");
-    pub disabled_action_types: Option<std::boxed::Box<Option<Vec<String>>>> => omitted("disabledActionTypes", "Option::is_none");
-    pub custom_property_format: Option<std::boxed::Box<crate::wire::CustomPropertyFormatInfo>> => omitted("customPropertyFormat", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPartDesignViewInfo describes one persisted part view. IDs are nonzero, unique\nwithin the part and stable across save and reopen. Primary is the built-in view\nand remains present. A new part lists Primary, Isometric, Front, Top and Right\nin that order. BuiltIn marks those initial entries. Exactly one view is active.\nNames are nonempty, contain no NUL, and are unique by exact spelling within the part; case differences remain\ndistinct. Camera is absent until one is captured. Body visibility is addressed\nby sorted, distinct persistent body keys; an empty set is encoded as an empty\narray. Origin datum visibility is not a body override. HiddenCollectionIDs\nlists sorted, distinct Browser Collection IDs hidden in this view and is\nomitted when empty.\nStandardOrientation identifies a standard orientation when no camera has been\ncaptured; zero means no standard orientation. A captured camera takes precedence.\nActivating a view applies its stored camera, body visibility, and collection\nvisibility together; an unresolved reference is an error and does not change\nthe active view.\nExample: `view := wire.PartDesignViewInfo{ID: 1, Name: \"Primary\", Primary: true, Active: true}`.\n```"]
-pub struct PartDesignViewInfo {
-    pub id: u64 => required("id");
-    pub name: String => required("name");
-    pub built_in: bool => required("builtIn");
-    pub primary: bool => required("primary");
-    pub active: bool => required("active");
-    pub locked: bool => required("locked");
-    pub published: bool => required("published");
-    pub autosave_camera: bool => required("autosaveCamera");
-    pub annotation_scale: crate::types::PartAnnotationScale => required("annotationScale");
-    pub standard_orientation: crate::types::ViewOrientationTypeEnum => omitted("standardOrientation", "crate::json::is_zero");
-    pub camera: Option<std::boxed::Box<crate::types::PartDesignViewCamera>> => omitted("camera", "Option::is_none");
-    pub hidden_body_keys: Option<Vec<String>> => required("hiddenBodyKeys");
-    pub hidden_collection_i_ds: Option<Vec<String>> => omitted("hiddenCollectionIds", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPartDesignViewRef selects one view in the active part document.\nExample: `ref := wire.PartDesignViewRef{ID: 1}`.\n```"]
-pub struct PartDesignViewRef {
-    pub id: u64 => required("id");
 }
 }

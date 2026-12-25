@@ -50,18 +50,18 @@ func (v View) ListDisplayModes() (wire.ListDisplayModesResult, error) {
 //	// follow a presenter: lerp eye/target toward cam, then SetCamera.
 //
 // mcp:tool get_camera
-// mcp:summary Read a document's active-view camera as a look-at frame (eye, target, up, fov); document 0 = active.
+// mcp:summary Read a document's active-view camera as a look-at frame (eye and target in cm, up, fov in radians); document 0 = active.
 func (v View) Camera() (wire.CameraView, error) {
 	return call[wire.CameraView](v.c, wire.MethodViewGetCamera, nil)
 }
 
 // SetCamera moves the viewport camera to the given look-at frame and returns the
-// resulting camera (the host may normalize Up or clamp FOV).
+// resulting camera (the host may normalize Up or clamp FOV). Eye and Target are in centimetres.
 //
 //	client.View().SetCamera(wire.SetCameraArgs{Eye: e, Target: t, Up: u, FOV: f})
 //
 // mcp:tool set_camera
-// mcp:summary Move a document's active-view camera to a look-at frame (eye, target, up in model units; fov radians); document 0 = active. Returns the resulting camera.
+// mcp:summary Move a document's active-view camera to a look-at frame (eye and target in cm, whatever the document unit is; up is a direction; fov in radians); document 0 = active. Returns the resulting camera.
 // mcp:input setCameraArg
 func (v View) SetCamera(a wire.SetCameraArgs) (wire.CameraView, error) {
 	return call[wire.CameraView](v.c, wire.MethodViewSetCamera, a)

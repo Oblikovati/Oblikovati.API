@@ -4,6 +4,34 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nListBlockInstancesResult is the response of [MethodSketchListBlockInstances].\n```"]
+pub struct ListBlockInstancesResult {
+    pub instances: Option<Vec<crate::wire::SketchBlockInfo>> => required("instances");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListBrowserPanesResult is the response of [MethodBrowserListPanes]: every add-in\npane in creation order (the built-in Model pane is not listed — it is the\ndocument tree, served by model.tree).\n```"]
+pub struct ListBrowserPanesResult {
+    pub panes: Option<Vec<crate::wire::BrowserPaneSpec>> => required("panes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListClientApplicationsResult is the response of [MethodClientAppsList], in\nregistration order.\n```"]
+pub struct ListClientApplicationsResult {
+    pub clients: Option<Vec<crate::wire::ClientApplicationInfo>> => required("clients");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListClientGraphicsResult is the response of [MethodClientGraphicsList].\n```"]
+pub struct ListClientGraphicsResult {
+    pub groups: Option<Vec<crate::wire::ClientGraphicsInfo>> => required("groups");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nListCommandsResult is the response of [MethodCommandsList].\n```"]
 pub struct ListCommandsResult {
     pub commands: Option<Vec<crate::wire::CommandInfo>> => required("commands");
@@ -425,38 +453,5 @@ generated_dto! {
 #[doc = "```text\nLoadFullDocumentArgs identifies an express assembly to load with its components.\n```"]
 pub struct LoadFullDocumentArgs {
     pub id: u64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocateUsingPointArgs is the request of [MethodBodyLocateUsingPoint].\n```"]
-pub struct LocateUsingPointArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub point: Option<Vec<f64>> => finite("point");
-#[doc = "```text\nEntityKind filters the search (\"vertex\"/\"edge\"/\"face\"; empty = any).\n```"]
-    pub entity_kind: String => omitted("entityKind", "crate::json::is_zero");
-#[doc = "```text\nProximityTolerance bounds the accepted distance (cm).\n```"]
-    pub proximity_tolerance: f64 => finite("proximityTolerance");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocateUsingPointResult is the response of [MethodBodyLocateUsingPoint].\n```"]
-pub struct LocateUsingPointResult {
-    pub found: bool => required("found");
-    pub entity: crate::wire::LocatedEntityInfo => required("entity");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocatedEntityInfo describes one located/hit entity.\n```"]
-pub struct LocatedEntityInfo {
-    pub kind: String => required("kind");
-#[doc = "```text\nKey is the persistent reference key; TransientKey the session id.\n```"]
-    pub key: String => required("key");
-    pub transient_key: u64 => required("transientKey");
-#[doc = "```text\nPoint is the closest/hit point on the entity; Distance from the query\npoint (or along the ray for [MethodBodyFindUsingRay]).\n```"]
-    pub point: Option<Vec<f64>> => omitted_finite("point", "crate::json::slice_is_empty");
-    pub distance: f64 => finite("distance");
 }
 }

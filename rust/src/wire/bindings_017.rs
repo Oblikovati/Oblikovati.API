@@ -3,6 +3,38 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_SKETCH_ADD_PATTERN: &str = "sketch.addPattern";
+
+pub const METHOD_SKETCH_ADD_TEXT: &str = "sketch.addText";
+
+pub const METHOD_SKETCH_AUTO_DIMENSION: &str = "sketch.autoDimension";
+
+pub const METHOD_SKETCH_BLOCK_DEFINITION_CREATE: &str = "sketch.blockDefinitions.create";
+
+pub const METHOD_SKETCH_BLOCK_DEFINITION_DELETE: &str = "sketch.blockDefinitions.delete";
+
+pub const METHOD_SKETCH_BLOCK_DEFINITION_LIST: &str = "sketch.blockDefinitions.list";
+
+pub const METHOD_SKETCH_COMMIT_MOVE: &str = "sketch.commitMove";
+
+pub const METHOD_SKETCH_CONSTRAINT_GLYPH_VISIBILITY: &str = "sketch.constraintGlyphVisibility";
+
+pub const METHOD_SKETCH_CONSTRAINT_STATUS: &str = "sketch.constraintStatus";
+
+pub const METHOD_SKETCH_CONSTRAINTS: &str = "sketch.constraints";
+
+pub const METHOD_SKETCH_COPY_TO: &str = "sketch.copyTo";
+
+pub const METHOD_SKETCH_CREATE: &str = "sketch.create";
+
+pub const METHOD_SKETCH_DELETE: &str = "sketch.delete";
+
+pub const METHOD_SKETCH_DELETE_CONSTRAINT: &str = "sketch.deleteConstraint";
+
+pub const METHOD_SKETCH_DELETE_DIMENSION: &str = "sketch.deleteDimension";
+
+pub const METHOD_SKETCH_DEPENDENTS: &str = "sketch.dependents";
+
 pub const METHOD_SKETCH_DIMENSIONS: &str = "sketch.dimensions";
 
 pub const METHOD_SKETCH_DRIVE_DIMENSION: &str = "sketch.driveDimension";
@@ -417,45 +449,5 @@ pub struct ModalDialogClosedEvent {
     pub type_: String => required("type");
     pub id: String => required("id");
     pub accepted: bool => required("accepted");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModalDialogSpec declares a centered, workspace-blocking modal dialog ([MethodDialogsShowModal])\nrendered natively by the host at z.modal (radius.lg 8px, Dark/Light/High-Contrast parity,\nsingle pinned 48px footer). Like TaskPanelSpec and ShowFileDialogArgs, showing is asynchronous:\nthe wire call returns immediately, field edits push [PanelValueChangedEvent] keyed on ID, and\ncompletion arrives via [ModalDialogClosedEvent] / [ModalDialogActionEvent].\n```"]
-pub struct ModalDialogSpec {
-    pub id: String => required("id");
-    pub title: String => required("title");
-    pub navigation: crate::types::ModalNavigationKind => omitted("navigation", "crate::json::is_zero");
-    pub active_page_id: String => omitted("activePageId", "crate::json::is_zero");
-    pub pages: Option<Vec<crate::wire::ModalPageSpec>> => omitted("pages", "crate::json::slice_is_empty");
-    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
-    pub ok_label: String => omitted("okLabel", "crate::json::is_zero");
-    pub apply_label: String => omitted("applyLabel", "crate::json::is_zero");
-    pub cancel_label: String => omitted("cancelLabel", "crate::json::is_zero");
-    pub reset_label: String => omitted("resetLabel", "crate::json::is_zero");
-    pub help_context_id: String => omitted("helpContextId", "crate::json::is_zero");
-    pub ok_disabled: bool => omitted("okDisabled", "crate::json::is_zero");
-    pub width_px: i64 => omitted("widthPx", "crate::json::is_zero");
-    pub height_px: i64 => omitted("heightPx", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModalPageSpec is one category pane, tab pane, or wizard step inside a [ModalDialogSpec].\n```"]
-pub struct ModalPageSpec {
-    pub id: String => required("id");
-    pub title: String => required("title");
-    pub completed: bool => omitted("completed", "crate::json::is_zero");
-    pub next_enabled: Option<std::boxed::Box<bool>> => omitted("nextEnabled", "Option::is_none");
-    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelChangedEvent is the [EventModelChanged] push payload (#148): a committed batch of\nmodel changes on a document — feature/sketch/parameter mutations the engine just applied.\nDocument is the affected document's display name; Changes is how many changes were in the\nbatch. An add-in matches on Type and re-queries the document's state.\n```"]
-pub struct ModelChangedEvent {
-    pub type_: String => required("type");
-    pub document: String => omitted("document", "crate::json::is_zero");
-    pub changes: i64 => omitted("changes", "crate::json::is_zero");
 }
 }

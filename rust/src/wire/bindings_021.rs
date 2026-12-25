@@ -4,6 +4,43 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nRedefineWorkPlaneResult is the response of [MethodWorkPlanesRedefine]: the plane's refreshed\ninfo (new geometry/health and its still-editable scalars/slots). An unsatisfiable edit\nreports healthy=false rather than failing the call.\n```"]
+pub struct RedefineWorkPlaneResult {
+    pub plane: crate::wire::WorkPlaneInfo => required("plane");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nReferenceKeysResult is the response of [MethodModelReferenceKeys]: the active part's\ntopology per body, each entity carrying the persistent reference key consumed by the key\nconsumers (include, addSurfaceCurve, project geometry, attributes). It is how an add-in\nobtains a face/edge/vertex key without a viewport pick.\n```"]
+pub struct ReferenceKeysResult {
+    pub bodies: Option<Vec<crate::wire::BodyTopology>> => required("bodies");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRegionPropertiesArgs is the request of [MethodSketchRegionProperties] and\n[MethodSketch3DRegionProperties]: which sketch, which profile (the index\nfrom [MethodSketchProfiles] / [MethodSketch3DProfiles]; the profile must be\nclosed — and planar, for the 3D method), and the desired computational\naccuracy ([oblikovati.org/api/types.Accuracy] wire spelling; empty ⇒ \"high\").\n```"]
+pub struct RegionPropertiesArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub profile_index: i64 => required("profileIndex");
+    pub accuracy: String => omitted("accuracy", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRegionPropertiesResult is the response of [MethodSketchRegionProperties] and\n[MethodSketch3DRegionProperties]. All values are in database units (cm) on\nthe profile's plane, about the sketch origin unless stated otherwise:\n  - Area (cm², holes subtracted) and Perimeter (cm, holes' rims included);\n  - Centroid [x,y] (cm, in sketch-plane coordinates);\n  - MomentsOfInertia [Ixx, Iyy, Ixy] (cm⁴) about the centroid;\n  - PrincipalMoments [I1, I2] (cm⁴) and RotationAngle (radians CCW from the\n    sketch X axis to the first principal axis);\n  - PrincipalAxes the two unit axes [[x1,y1],[x2,y2]];\n  - Accuracy the wire spelling actually used.\n```"]
+pub struct RegionPropertiesResult {
+    pub area: f64 => finite("area");
+    pub perimeter: f64 => finite("perimeter");
+    pub centroid: Option<Vec<f64>> => finite("centroid");
+    pub moments_of_inertia: Option<Vec<f64>> => finite("momentsOfInertia");
+    pub principal_moments: Option<Vec<f64>> => finite("principalMoments");
+    pub rotation_angle: f64 => finite("rotationAngle");
+    pub principal_axes: Option<Vec<Option<Vec<f64>>>> => finite("principalAxes");
+    pub accuracy: String => required("accuracy");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nRegisterBalloonTipArgs is the request of [MethodBalloonTipRegister]: declare a\nnamed notification balloon. Registration is separate from showing so the per-user\n\"don't show again\" suppression has a stable id to remember.\n```"]
 pub struct RegisterBalloonTipArgs {
     pub id: String => required("id");
@@ -423,39 +460,5 @@ generated_dto! {
 pub struct ScriptRunArgs {
     pub source: String => required("source");
     pub wall_ms: i64 => omitted("wallMs", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nScriptRunResult is the response of [MethodScriptRun]. The method succeeds at the\ntransport level even when the *script* fails: a syntax/runtime error, quota breach, or\ncancellation is reported in Error (empty on success) alongside whatever Output the\nscript printed before it stopped — so a caller always gets both the output and the\nfailure reason rather than an opaque transport error.\n```"]
-pub struct ScriptRunResult {
-#[doc = "```text\ncaptured print() output\n```"]
-    pub output: String => required("output");
-#[doc = "```text\nscript failure message; empty on success\n```"]
-    pub error: String => omitted("error", "crate::json::is_zero");
-#[doc = "```text\nwall-clock spent running\n```"]
-    pub duration_ms: i64 => required("durationMs");
-#[doc = "```text\nopcodes executed (best-effort; metrics)\n```"]
-    pub ops: u64 => omitted("ops", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nScrollViewportArgs is the request of [MethodViewportScroll]: a mouse-wheel tick at a viewport\npixel, in notches (a wheel detent is one notch; fractional for high-resolution wheels). DY is the\nvertical axis (positive scrolls up — the zoom-in direction the host has always used). DX is the\nhorizontal axis a two-axis wheel or thumbwheel reports (#1822); it is delivered but carries no\ndefault binding, so it changes nothing until a tool or add-in reads it. X/Y locate the cursor so\nthe host can zoom toward it, defaulting to the viewport centre when omitted.\n```"]
-pub struct ScrollViewportArgs {
-    pub dx: f64 => omitted_finite("dx", "crate::json::is_zero");
-    pub dy: f64 => omitted_finite("dy", "crate::json::is_zero");
-    pub x: f64 => omitted_finite("x", "crate::json::is_zero");
-    pub y: f64 => omitted_finite("y", "crate::json::is_zero");
-    pub shift: bool => omitted("shift", "crate::json::is_zero");
-    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
-    pub alt: bool => omitted("alt", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nScrollViewportResult is the response of [MethodViewportScroll]: the command still running after\nthe scroll (empty once none is), mirroring the click/key results.\n```"]
-pub struct ScrollViewportResult {
-    pub active_tool: String => required("activeTool");
 }
 }

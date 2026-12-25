@@ -3,6 +3,32 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const EVENT_VIEWPORT_PICKED: &str = "viewport.picked";
+
+pub const EVENT_WEB_DIALOG_CHANGED: &str = "webDialog.changed";
+
+generated_dto! {
+#[doc = "```text\nExecuteCommandArgs is the request of [MethodCommandsExecute]: the id of the\ncommand to run.\n```"]
+pub struct ExecuteCommandArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExplodeSketchBlockArgs identifies one placed instance in its owning sketch.\nThe host applies its placement to the independent geometry in one undoable\nedit. Failure must leave the sketch and instance unchanged.\nThe instance color override is removed. Member overrides remain; a member\nwithout one retains the definition color when it has an override.\nExample: ExplodeSketchBlockArgs{SketchIndex: 0, InstanceID: 42}.\n```"]
+pub struct ExplodeSketchBlockArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub instance_id: u64 => required("instanceId");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExplodeSketchBlockResult identifies the newly independent sketch entities in\ncreation order. The definition and other instances remain. Example:\nExplodeSketchBlockResult{EntityRefs: []uint64{7, 8}}.\n```"]
+pub struct ExplodeSketchBlockResult {
+    pub entity_refs: Option<Vec<u64>> => required("entityRefs");
+}
+}
+
 generated_dto! {
 #[doc = "```text\nExportDXFArgs is the request of [MethodExportDXF]: the host-side path to write and the DXF\nversion to target. The active 2D sketch is exported. Version is a types.DXFVersion string\n(\"r2000\" or \"r2018\"); empty defaults to r2000.\n```"]
 pub struct ExportDXFArgs {
@@ -426,33 +452,5 @@ generated_dto! {
 pub struct FileMetadataEntry {
     pub name: String => required("name");
     pub value: String => required("value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFileReferenceInfo is one persisted file-to-file reference record of\n[MethodFilesListReferences] — the as-saved logical name (relative + library),\nwhere it resolved this session, and the broken-reference detail flags that\nexplain a non-upToDate status.\n```"]
-pub struct FileReferenceInfo {
-    pub full_file_name: String => required("fullFileName");
-    pub relative_file_name: String => omitted("relativeFileName", "crate::json::is_zero");
-    pub library_name: String => omitted("libraryName", "crate::json::is_zero");
-    pub location_type: crate::types::FileLocationType => required("locationType");
-    pub resolved_file_name: String => omitted("resolvedFileName", "crate::json::is_zero");
-    pub referenced_internal_name: String => omitted("referencedInternalName", "crate::json::is_zero");
-    pub save_counter: i64 => omitted("saveCounter", "crate::json::is_zero");
-    pub status: crate::types::ReferenceStatus => required("status");
-    pub missing: bool => omitted("missing", "crate::json::is_zero");
-    pub replaced: bool => omitted("replaced", "crate::json::is_zero");
-    pub location_different: bool => omitted("locationDifferent", "crate::json::is_zero");
-    pub internal_name_different: bool => omitted("internalNameDifferent", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFileResolutionEventPayload is the JSON shape of [EventFileResolution]: a\nreferenced document name failed to resolve. ResolvedName is the substitute a\nsubscriber supplied (\"\" when nothing resolved it and the open failed).\n```"]
-pub struct FileResolutionEventPayload {
-#[doc = "```text\nalways EventFileResolution\n```"]
-    pub type_: String => required("type");
-    pub requested_name: String => required("requestedName");
-    pub resolved_name: String => omitted("resolvedName", "crate::json::is_zero");
 }
 }

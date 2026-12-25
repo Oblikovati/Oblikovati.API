@@ -4,6 +4,19 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nWireInfo is one wire in [MethodBodyWires]'s result.\n```"]
+pub struct WireInfo {
+    pub index: i64 => required("index");
+    pub closed: bool => required("closed");
+    pub planar: bool => required("planar");
+    pub edges: i64 => required("edges");
+#[doc = "```text\nKey is the persistent reference key; TransientKey the session id.\n```"]
+    pub key: String => required("key");
+    pub transient_key: u64 => required("transientKey");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nWirePolyline is one wire's sampled polyline: flattened xyz triplets.\n```"]
 pub struct WirePolyline {
     pub points: Option<Vec<f64>> => finite("points");

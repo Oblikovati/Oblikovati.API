@@ -4,6 +4,39 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nLocateUsingPointArgs is the request of [MethodBodyLocateUsingPoint].\n```"]
+pub struct LocateUsingPointArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub point: Option<Vec<f64>> => finite("point");
+#[doc = "```text\nEntityKind filters the search (\"vertex\"/\"edge\"/\"face\"; empty = any).\n```"]
+    pub entity_kind: String => omitted("entityKind", "crate::json::is_zero");
+#[doc = "```text\nProximityTolerance bounds the accepted distance (cm).\n```"]
+    pub proximity_tolerance: f64 => finite("proximityTolerance");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocateUsingPointResult is the response of [MethodBodyLocateUsingPoint].\n```"]
+pub struct LocateUsingPointResult {
+    pub found: bool => required("found");
+    pub entity: crate::wire::LocatedEntityInfo => required("entity");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatedEntityInfo describes one located/hit entity.\n```"]
+pub struct LocatedEntityInfo {
+    pub kind: String => required("kind");
+#[doc = "```text\nKey is the persistent reference key; TransientKey the session id.\n```"]
+    pub key: String => required("key");
+    pub transient_key: u64 => required("transientKey");
+#[doc = "```text\nPoint is the closest/hit point on the entity; Distance from the query\npoint (or along the ray for [MethodBodyFindUsingRay]).\n```"]
+    pub point: Option<Vec<f64>> => omitted_finite("point", "crate::json::slice_is_empty");
+    pub distance: f64 => finite("distance");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nLogLineSpec is one structured entry in a PanelLogView streaming solver console.\n```"]
 pub struct LogLineSpec {
     pub text: String => required("text");
@@ -430,35 +463,3 @@ pub const METHOD_ASSEMBLY_SET_FLEXIBLE: &str = "assembly.setFlexible";
 pub const METHOD_ASSEMBLY_SET_FLEXIBLE_CHILD: &str = "assembly.setFlexibleChild";
 
 pub const METHOD_ASSEMBLY_SET_OCCURRENCE_STATE: &str = "assembly.setOccurrenceState";
-
-pub const METHOD_ASSEMBLY_SET_VISIBLE: &str = "assembly.setVisible";
-
-pub const METHOD_ASSEMBLY_SHRINKWRAP_CREATE: &str = "assembly.shrinkwrapCreate";
-
-pub const METHOD_ASSEMBLY_SUBSTITUTE: &str = "assembly.substitute";
-
-pub const METHOD_ASSEMBLY_SUPPRESS: &str = "assembly.suppress";
-
-pub const METHOD_ASSEMBLY_TRANSFORM: &str = "assembly.transform";
-
-pub const METHOD_ATTRIBUTES_DELETE: &str = "attributes.delete";
-
-pub const METHOD_ATTRIBUTES_FIND: &str = "attributes.find";
-
-pub const METHOD_ATTRIBUTES_GET: &str = "attributes.get";
-
-pub const METHOD_ATTRIBUTES_LIST: &str = "attributes.list";
-
-pub const METHOD_ATTRIBUTES_LIST_SETS: &str = "attributes.listSets";
-
-pub const METHOD_ATTRIBUTES_SET: &str = "attributes.set";
-
-pub const METHOD_BALLOON_TIP_REGISTER: &str = "balloonTip.register";
-
-pub const METHOD_BALLOON_TIP_SHOW: &str = "balloonTip.show";
-
-pub const METHOD_BODY_BIND_TRANSIENT_KEY: &str = "body.bindTransientKey";
-
-pub const METHOD_BODY_CALCULATE_FACETS: &str = "body.calculateFacets";
-
-pub const METHOD_BODY_CALCULATE_STROKES: &str = "body.calculateStrokes";

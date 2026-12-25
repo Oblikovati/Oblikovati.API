@@ -4,6 +4,31 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDeviationMapArgs is the request of [MethodInspectDeviationMap]: measure\nsurface/face deviation between Source and Target geometry. MaxDisplayDistance\nis in database units (cm).\n```"]
+pub struct DeviationMapArgs {
+    pub source_body_key: String => omitted("sourceBodyKey", "crate::json::is_zero");
+    pub source_face_keys: Option<Vec<String>> => omitted("sourceFaceKeys", "crate::json::slice_is_empty");
+    pub target_body_key: String => omitted("targetBodyKey", "crate::json::is_zero");
+    pub target_face_keys: Option<Vec<String>> => omitted("targetFaceKeys", "crate::json::slice_is_empty");
+    pub sample_density: i64 => omitted("sampleDensity", "crate::json::is_zero");
+    pub max_display_distance: f64 => omitted_finite("maxDisplayDistance", "crate::json::is_zero");
+    pub show_overlay: bool => omitted("showOverlay", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeviationMapResult is the response of [MethodInspectDeviationMap]. Unit is\nexplicitly reported (\"cm\"); MaxDeviation, MeanDeviation, RmsDeviation, and\nsample points/distances are in that unit.\n```"]
+pub struct DeviationMapResult {
+    pub unit: String => required("unit");
+    pub max_deviation: f64 => finite("maxDeviation");
+    pub mean_deviation: f64 => finite("meanDeviation");
+    pub rms_deviation: f64 => finite("rmsDeviation");
+    pub sample_count: i64 => required("sampleCount");
+    pub samples: Option<Vec<crate::wire::DeviationSample>> => omitted("samples", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDeviationSample is one evaluated deviation station. Point, Distance, and\nSignedDistance are in database units (cm).\n```"]
 pub struct DeviationSample {
     pub point: [f64; 3] => finite("point");
@@ -430,31 +455,5 @@ pub struct DriveDimensionArgs {
     pub set_limits: bool => omitted("setLimits", "crate::json::is_zero");
     pub min: f64 => omitted_finite("min", "crate::json::is_zero");
     pub max: f64 => omitted_finite("max", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDriveFrame is one step of a drive: the driven value and the occurrence placements the\nassembly solved to there. Collided marks the frame at which interference was detected, and\nCollision names the first pair of components found there (nil ⇒ no collision, or a host that\ndoes not report the pair).\n```"]
-pub struct DriveFrame {
-    pub value: f64 => finite("value");
-    pub placements: Option<Vec<crate::wire::DrivePlacement>> => required("placements");
-    pub collided: bool => omitted("collided", "crate::json::is_zero");
-    pub collision: Option<std::boxed::Box<crate::wire::DriveCollision>> => omitted("collision", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDriveJointArgs is the request of [MethodAssemblyDrivePreview]: sweep the joint with the\ngiven id through Settings and return the resulting frames.\n```"]
-pub struct DriveJointArgs {
-    pub joint: u64 => required("joint");
-    pub settings: crate::wire::DriveSettingsDTO => required("settings");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrivePlacement is one occurrence's resulting transform at a drive frame (row-major, in the\nassembly's space).\n```"]
-pub struct DrivePlacement {
-    pub occurrence: u64 => required("occurrence");
-    pub transform: crate::types::Matrix => raw(rename = "transform");
 }
 }

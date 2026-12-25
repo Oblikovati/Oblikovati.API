@@ -3,6 +3,38 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_DRAWING_VIEWS_ROTATE: &str = "drawingViews.rotate";
+
+pub const METHOD_DRAWING_VIEWS_SET_DISPLAY: &str = "drawingViews.setDisplay";
+
+pub const METHOD_DRAWING_VIEWS_SET_LABEL: &str = "drawingViews.setLabel";
+
+pub const METHOD_ENVIRONMENT_GET: &str = "environment.get";
+
+pub const METHOD_ENVIRONMENT_LIST_PRESETS: &str = "environment.listPresets";
+
+pub const METHOD_ENVIRONMENT_LOAD_IMAGE: &str = "environment.loadImage";
+
+pub const METHOD_ENVIRONMENT_SET: &str = "environment.set";
+
+pub const METHOD_ERRORS_ADD_MESSAGE: &str = "errors.addMessage";
+
+pub const METHOD_ERRORS_BEGIN_SECTION: &str = "errors.beginSection";
+
+pub const METHOD_ERRORS_CLEAR: &str = "errors.clear";
+
+pub const METHOD_ERRORS_END_SECTION: &str = "errors.endSection";
+
+pub const METHOD_ERRORS_LIST: &str = "errors.list";
+
+pub const METHOD_ERRORS_SHOW: &str = "errors.show";
+
+pub const METHOD_EXPORT_DXF: &str = "export.dxf";
+
+pub const METHOD_FACE_CALCULATE_FACETS: &str = "face.calculateFacets";
+
+pub const METHOD_FACE_CALCULATE_STROKES: &str = "face.calculateStrokes";
+
 pub const METHOD_FEATURES_ADD: &str = "features.add";
 
 pub const METHOD_FEATURES_DELETE: &str = "features.delete";
@@ -431,35 +463,3 @@ pub const METHOD_SKETCH_ADD_ENTITY: &str = "sketch.addEntity";
 pub const METHOD_SKETCH_ADD_FILL_REGION: &str = "sketch.addFillRegion";
 
 pub const METHOD_SKETCH_ADD_IMAGE: &str = "sketch.addImage";
-
-pub const METHOD_SKETCH_ADD_PATTERN: &str = "sketch.addPattern";
-
-pub const METHOD_SKETCH_ADD_TEXT: &str = "sketch.addText";
-
-pub const METHOD_SKETCH_AUTO_DIMENSION: &str = "sketch.autoDimension";
-
-pub const METHOD_SKETCH_BLOCK_DEFINITION_CREATE: &str = "sketch.blockDefinitions.create";
-
-pub const METHOD_SKETCH_BLOCK_DEFINITION_DELETE: &str = "sketch.blockDefinitions.delete";
-
-pub const METHOD_SKETCH_BLOCK_DEFINITION_LIST: &str = "sketch.blockDefinitions.list";
-
-pub const METHOD_SKETCH_COMMIT_MOVE: &str = "sketch.commitMove";
-
-pub const METHOD_SKETCH_CONSTRAINT_GLYPH_VISIBILITY: &str = "sketch.constraintGlyphVisibility";
-
-pub const METHOD_SKETCH_CONSTRAINT_STATUS: &str = "sketch.constraintStatus";
-
-pub const METHOD_SKETCH_CONSTRAINTS: &str = "sketch.constraints";
-
-pub const METHOD_SKETCH_COPY_TO: &str = "sketch.copyTo";
-
-pub const METHOD_SKETCH_CREATE: &str = "sketch.create";
-
-pub const METHOD_SKETCH_DELETE: &str = "sketch.delete";
-
-pub const METHOD_SKETCH_DELETE_CONSTRAINT: &str = "sketch.deleteConstraint";
-
-pub const METHOD_SKETCH_DELETE_DIMENSION: &str = "sketch.deleteDimension";
-
-pub const METHOD_SKETCH_DEPENDENTS: &str = "sketch.dependents";

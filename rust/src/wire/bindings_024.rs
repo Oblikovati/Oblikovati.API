@@ -4,6 +4,34 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetUpdateChannelArgs selects the release channel for [MethodApplicationSetUpdateChannel]\n(Oblikovati/Oblikovati#4315).\nExample: `wire.SetUpdateChannelArgs{Channel: types.UpdateChannelNightly}`.\n```"]
+pub struct SetUpdateChannelArgs {
+    pub channel: crate::types::UpdateChannel => required("channel");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetViewDisplayArgs is the request of [MethodDrawingViewsSetDisplay]: change a view's edge-display\ntoggles (#1984). Each pointer field is applied only when present. DisplayTangentEdges=false drops\nthe smooth tangent edges (fillet/blend transitions) from the projection.\n```"]
+pub struct SetViewDisplayArgs {
+    pub name: String => required("name");
+    pub display_tangent_edges: Option<std::boxed::Box<bool>> => omitted("displayTangentEdges", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetViewLabelArgs is the request of [MethodDrawingViewsSetLabel]: change any subset of the named\nview's label (#1983). Each pointer field is applied only when present; Text=\"\" restores the\ndefault caption. LabelXMM and LabelYMM must both be set to reposition the caption.\n```"]
+pub struct SetViewLabelArgs {
+    pub name: String => required("name");
+    pub text: Option<std::boxed::Box<String>> => omitted("text", "Option::is_none");
+    pub show_label: Option<std::boxed::Box<bool>> => omitted("showLabel", "Option::is_none");
+    pub show_name: Option<std::boxed::Box<bool>> => omitted("showName", "Option::is_none");
+    pub show_scale: Option<std::boxed::Box<bool>> => omitted("showScale", "Option::is_none");
+    pub label_xmm: Option<std::boxed::Box<f64>> => omitted_finite("labelXmm", "Option::is_none");
+    pub label_ymm: Option<std::boxed::Box<f64>> => omitted_finite("labelYmm", "Option::is_none");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetViewportLegendArgs is the request of [MethodClientGraphicsSetLegend].\n```"]
 pub struct SetViewportLegendArgs {
     pub legend: crate::wire::ViewportLegendSpec => required("legend");
@@ -431,14 +459,5 @@ generated_dto! {
 #[doc = "```text\nSketchInferenceScopeArgs identifies a 2D sketch by its zero-based index in\nthe current part. It is the request of\n[MethodSketchGetInferenceScope].\nExample: `args := wire.SketchInferenceScopeArgs{SketchIndex: 0}`.\n```"]
 pub struct SketchInferenceScopeArgs {
     pub sketch_index: i64 => required("sketchIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchInferenceScopeView is the applied inference scope for a 2D sketch in\nthe current document session. Entities are nonzero, distinct entity IDs owned by that sketch and\nare valid for that sketch session. SelectedGeometry requires at least one\neligible entity; the other modes require an empty list. Selection is a set,\nand hosts return it in ascending ID order. A set request replaces the entire\nscope atomically; invalid references leave the prior scope unchanged.\nThe scope is retained during the active sketch session. No default, disk\npersistence, or cross-session retention is implied. Preview and commit use\nthe same applied scope. Canceling a UI draft does not set this value.\nExample: `wire.SketchInferenceScopeView{SketchIndex: 0, Scope: types.InferenceScopeAllGeometry}`.\n```"]
-pub struct SketchInferenceScopeView {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub scope: crate::types::SketchInferenceScope => required("scope");
-    pub entities: Option<Vec<u64>> => required("entities");
 }
 }

@@ -4,6 +4,14 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nTitleBlockFieldsResult is the response of [MethodDrawingTitleBlockFields]: the title\nblock's definition name and its resolved fields. Fields is empty when the sheet has\nno title block.\n```"]
+pub struct TitleBlockFieldsResult {
+    pub definition_name: String => required("definitionName");
+    pub fields: Option<Vec<crate::wire::TitleBlockField>> => required("fields");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nToleranceInfo is the JSON shape of a parameter's engineering tolerance: its\ntype spelling (types.ToleranceType.String()) and the deviation band from the\nnominal value, in database units. HoleTolerance/ShaftTolerance carry the ISO\nlimits-and-fits class strings (e.g. \"H7\"/\"g6\") for a fits tolerance, empty\notherwise (#1848).\n```"]
 pub struct ToleranceInfo {
     pub type_: String => required("type");
@@ -446,18 +454,5 @@ pub struct WebDialogSpec {
     pub modal: bool => omitted("modal", "crate::json::is_zero");
     pub dock: crate::types::DockingState => omitted("dock", "crate::json::is_zero");
     pub visible: bool => required("visible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nWireInfo is one wire in [MethodBodyWires]'s result.\n```"]
-pub struct WireInfo {
-    pub index: i64 => required("index");
-    pub closed: bool => required("closed");
-    pub planar: bool => required("planar");
-    pub edges: i64 => required("edges");
-#[doc = "```text\nKey is the persistent reference key; TransientKey the session id.\n```"]
-    pub key: String => required("key");
-    pub transient_key: u64 => required("transientKey");
 }
 }

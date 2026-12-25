@@ -4,6 +4,46 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nModalDialogSpec declares a centered, workspace-blocking modal dialog ([MethodDialogsShowModal])\nrendered natively by the host at z.modal (radius.lg 8px, Dark/Light/High-Contrast parity,\nsingle pinned 48px footer). Like TaskPanelSpec and ShowFileDialogArgs, showing is asynchronous:\nthe wire call returns immediately, field edits push [PanelValueChangedEvent] keyed on ID, and\ncompletion arrives via [ModalDialogClosedEvent] / [ModalDialogActionEvent].\n```"]
+pub struct ModalDialogSpec {
+    pub id: String => required("id");
+    pub title: String => required("title");
+    pub navigation: crate::types::ModalNavigationKind => omitted("navigation", "crate::json::is_zero");
+    pub active_page_id: String => omitted("activePageId", "crate::json::is_zero");
+    pub pages: Option<Vec<crate::wire::ModalPageSpec>> => omitted("pages", "crate::json::slice_is_empty");
+    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
+    pub ok_label: String => omitted("okLabel", "crate::json::is_zero");
+    pub apply_label: String => omitted("applyLabel", "crate::json::is_zero");
+    pub cancel_label: String => omitted("cancelLabel", "crate::json::is_zero");
+    pub reset_label: String => omitted("resetLabel", "crate::json::is_zero");
+    pub help_context_id: String => omitted("helpContextId", "crate::json::is_zero");
+    pub ok_disabled: bool => omitted("okDisabled", "crate::json::is_zero");
+    pub width_px: i64 => omitted("widthPx", "crate::json::is_zero");
+    pub height_px: i64 => omitted("heightPx", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModalPageSpec is one category pane, tab pane, or wizard step inside a [ModalDialogSpec].\n```"]
+pub struct ModalPageSpec {
+    pub id: String => required("id");
+    pub title: String => required("title");
+    pub completed: bool => omitted("completed", "crate::json::is_zero");
+    pub next_enabled: Option<std::boxed::Box<bool>> => omitted("nextEnabled", "Option::is_none");
+    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelChangedEvent is the [EventModelChanged] push payload (#148): a committed batch of\nmodel changes on a document — feature/sketch/parameter mutations the engine just applied.\nDocument is the affected document's display name; Changes is how many changes were in the\nbatch. An add-in matches on Type and re-queries the document's state.\n```"]
+pub struct ModelChangedEvent {
+    pub type_: String => required("type");
+    pub document: String => omitted("document", "crate::json::is_zero");
+    pub changes: i64 => omitted("changes", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nModelHealthArgs is the request of [MethodAnalysisModelHealth]: aggregate the active part's\nfeature health. It has no fields — it inspects the active document.\n```"]
 pub struct ModelHealthArgs {
 
@@ -414,46 +454,5 @@ generated_dto! {
 #[doc = "```text\nOccurrencesResult is the reply of [MethodAssemblyOccurrences] and of [MethodAssemblyRemove]:\nthe active assembly's occurrence tree (top-level occurrences, each with nested children).\n```"]
 pub struct OccurrencesResult {
     pub occurrences: Option<Vec<crate::wire::OccurrenceInfo>> => required("occurrences");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nOffsetPlanarWireArgs is the request of [MethodWireOffsetPlanar]. Positive\ndistance offsets toward normal × tangent (the left of travel about the\nplane normal); CornerClosure is a\n[oblikovati.org/api/types.OffsetCornerClosureType] wire spelling. The wire\nlives either on a document body (BodyIndex) or on a transient body\n(Handle > 0 — sections and silhouettes produce those).\n```"]
-pub struct OffsetPlanarWireArgs {
-    pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
-    pub handle: i64 => omitted("handle", "crate::json::is_zero");
-    pub wire_index: i64 => required("wireIndex");
-    pub normal: Option<Vec<f64>> => finite("normal");
-    pub distance: f64 => finite("distance");
-    pub corner_closure: String => omitted("cornerClosure", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nOffsetPlanarWireResult is the response of [MethodWireOffsetPlanar]: the\noffset wires land on a transient body (addressable via the brep.* methods)\nand are also returned sampled for immediate consumption.\n```"]
-pub struct OffsetPlanarWireResult {
-    pub handle: i64 => required("handle");
-    pub wires: Option<Vec<crate::wire::WirePolyline>> => omitted("wires", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nOffsetSketchArgs is the request of [MethodSketchOffset]: offset Entity (a line/circle/arc\nid) by the unit-bearing Distance (signed — a parallel line to the left of A→B, or a\nconcentric circle/arc of radius r+d, for a positive distance). When Entities (a chain of\nconnected line ids, in order) is set instead, the whole chain is offset and mitred. When\nProfileIndex is set, the whole CLOSED region of that profile is offset (OpenSCAD offset(r):\nDistance>0 grows, <0 shrinks; convex corners rounded with arcs of radius |Distance|, sampled\ninto ArcSegments spans per corner, default 8).\n```"]
-pub struct OffsetSketchArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub entity: u64 => omitted("entity", "crate::json::is_zero");
-    pub entities: Option<Vec<u64>> => omitted("entities", "crate::json::slice_is_empty");
-    pub profile_index: Option<std::boxed::Box<i64>> => omitted("profileIndex", "Option::is_none");
-    pub arc_segments: i64 => omitted("arcSegments", "crate::json::is_zero");
-    pub distance: String => required("distance");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nOffsetSketchResult is the response of [MethodSketchOffset]: the primary new entity's id\nand kind, plus all created entity ids (more than one for a chain offset).\n```"]
-pub struct OffsetSketchResult {
-    pub entity_id: u64 => required("entityId");
-    pub kind: String => required("kind");
-    pub created: Option<Vec<u64>> => omitted("created", "crate::json::slice_is_empty");
 }
 }

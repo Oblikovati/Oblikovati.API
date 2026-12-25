@@ -4,6 +4,33 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nHelixShapeRow is one station of a variable-shape helix. Diameter and Pitch\nare unit-bearing lengths; exactly one of Height (unit-bearing length from\nthe helix base) or Revolution (turn count from the start) positions the\nstation, matching the definition's shape kind. Empty fields interpolate\nbetween neighboring rows.\n```"]
+pub struct HelixShapeRow {
+    pub diameter: String => omitted("diameter", "crate::json::is_zero");
+    pub pitch: String => omitted("pitch", "crate::json::is_zero");
+    pub height: String => omitted("height", "crate::json::is_zero");
+    pub revolution: f64 => omitted_finite("revolution", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHelpPathResult is the response of [MethodHelpPath]: a source's registered base.\n```"]
+pub struct HelpPathResult {
+    pub source: String => omitted("source", "crate::json::is_zero");
+    pub base: String => required("base");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHighlightSetInfo is one highlight set's summary: its name, \"#rrggbb\" colour, and how many\nreferences it holds. The response of create/addItems/setColor and a row of the list.\n```"]
+pub struct HighlightSetInfo {
+    pub name: String => required("name");
+    pub color: String => required("color");
+    pub count: i64 => required("count");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nHighlightSetItemsArgs is the request of [MethodModelHighlightSetAddItems]: add the given\nmodel references (from model.referenceKeys) to the named set.\n```"]
 pub struct HighlightSetItemsArgs {
     pub name: String => required("name");
@@ -433,33 +460,5 @@ generated_dto! {
 #[doc = "```text\nListBlockDefinitionsResult is the response of [MethodSketchBlockDefinitionList]:\nevery block definition of the active part's component definition.\n```"]
 pub struct ListBlockDefinitionsResult {
     pub definitions: Option<Vec<crate::wire::SketchBlockDefinitionInfo>> => required("definitions");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListBlockInstancesResult is the response of [MethodSketchListBlockInstances].\n```"]
-pub struct ListBlockInstancesResult {
-    pub instances: Option<Vec<crate::wire::SketchBlockInfo>> => required("instances");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListBrowserPanesResult is the response of [MethodBrowserListPanes]: every add-in\npane in creation order (the built-in Model pane is not listed — it is the\ndocument tree, served by model.tree).\n```"]
-pub struct ListBrowserPanesResult {
-    pub panes: Option<Vec<crate::wire::BrowserPaneSpec>> => required("panes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListClientApplicationsResult is the response of [MethodClientAppsList], in\nregistration order.\n```"]
-pub struct ListClientApplicationsResult {
-    pub clients: Option<Vec<crate::wire::ClientApplicationInfo>> => required("clients");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListClientGraphicsResult is the response of [MethodClientGraphicsList].\n```"]
-pub struct ListClientGraphicsResult {
-    pub groups: Option<Vec<crate::wire::ClientGraphicsInfo>> => required("groups");
 }
 }

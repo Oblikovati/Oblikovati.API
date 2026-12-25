@@ -4,6 +4,32 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDriveFrame is one step of a drive: the driven value and the occurrence placements the\nassembly solved to there. Collided marks the frame at which interference was detected, and\nCollision names the first pair of components found there (nil ⇒ no collision, or a host that\ndoes not report the pair).\n```"]
+pub struct DriveFrame {
+    pub value: f64 => finite("value");
+    pub placements: Option<Vec<crate::wire::DrivePlacement>> => required("placements");
+    pub collided: bool => omitted("collided", "crate::json::is_zero");
+    pub collision: Option<std::boxed::Box<crate::wire::DriveCollision>> => omitted("collision", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDriveJointArgs is the request of [MethodAssemblyDrivePreview]: sweep the joint with the\ngiven id through Settings and return the resulting frames.\n```"]
+pub struct DriveJointArgs {
+    pub joint: u64 => required("joint");
+    pub settings: crate::wire::DriveSettingsDTO => required("settings");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDrivePlacement is one occurrence's resulting transform at a drive frame (row-major, in the\nassembly's space).\n```"]
+pub struct DrivePlacement {
+    pub occurrence: u64 => required("occurrence");
+    pub transform: crate::types::Matrix => raw(rename = "transform");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDriveResult is the response of a drive preview: the frames in play order, and — when\ncollision detection halted the sweep — the flag, the index of the last (collided) frame, and the\nCollision that halted it (the same pair as on that frame).\n```"]
 pub struct DriveResult {
     pub frames: Option<Vec<crate::wire::DriveFrame>> => required("frames");
@@ -436,29 +462,3 @@ pub const EVENT_TRANSACTION_UNDONE: &str = "transaction.undone";
 pub const EVENT_TRIAD_DRAG: &str = "triad.drag";
 
 pub const EVENT_TRIAD_SEGMENT: &str = "triad.segment";
-
-pub const EVENT_VIEWPORT_PICKED: &str = "viewport.picked";
-
-pub const EVENT_WEB_DIALOG_CHANGED: &str = "webDialog.changed";
-
-generated_dto! {
-#[doc = "```text\nExecuteCommandArgs is the request of [MethodCommandsExecute]: the id of the\ncommand to run.\n```"]
-pub struct ExecuteCommandArgs {
-    pub id: String => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExplodeSketchBlockArgs identifies one placed instance in its owning sketch.\nThe host applies its placement to the independent geometry in one undoable\nedit. Failure must leave the sketch and instance unchanged.\nThe instance color override is removed. Member overrides remain; a member\nwithout one retains the definition color when it has an override.\nExample: ExplodeSketchBlockArgs{SketchIndex: 0, InstanceID: 42}.\n```"]
-pub struct ExplodeSketchBlockArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub instance_id: u64 => required("instanceId");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExplodeSketchBlockResult identifies the newly independent sketch entities in\ncreation order. The definition and other instances remain. Example:\nExplodeSketchBlockResult{EntityRefs: []uint64{7, 8}}.\n```"]
-pub struct ExplodeSketchBlockResult {
-    pub entity_refs: Option<Vec<u64>> => required("entityRefs");
-}
-}

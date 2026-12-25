@@ -13,14 +13,18 @@ import "oblikovati.org/api/types"
 // (e.g. for slerp during presenter-follow, see the oblikovati-meeting ADR-0003)
 // derives the rotation from eye→target and up on its own side.
 //
+// Eye and Target are in centimetres, the database unit, whatever the length unit
+// of the document is: a point that is 100 mm from the origin has the coordinate 10.
+// Up is a direction and has no unit.
+//
 // Eye and Target are positions, Up a direction — the M01-F05 geometry value
 // types, whose [x, y, z] JSON form is identical to the [3]float64 encoding this
 // type used before they existed.
 type CameraView struct {
-	Eye    types.Point  `json:"eye"`
-	Target types.Point  `json:"target"`
+	Eye    types.Point  `json:"eye"`    // cm
+	Target types.Point  `json:"target"` // cm
 	Up     types.Vector `json:"up"`
-	FOV    float64      `json:"fov"`
+	FOV    float64      `json:"fov"` // vertical field of view, radians
 	// Projection is how the view projects: orthographic (parallel), perspective, or perspective
 	// with orthographic view-cube faces. It is a property of the VIEW, not of the look-at frame,
 	// and was previously reachable only as the global new-window default — so a client could not
@@ -38,10 +42,10 @@ type CameraView struct {
 type SetCameraArgs struct {
 	Document uint64 `json:"document,omitempty"` // 0 ⇒ active document; applies to that document's active view
 
-	Eye    types.Point  `json:"eye"`
-	Target types.Point  `json:"target"`
+	Eye    types.Point  `json:"eye"`    // cm, also when the document shows another unit
+	Target types.Point  `json:"target"` // cm, also when the document shows another unit
 	Up     types.Vector `json:"up"`
-	FOV    float64      `json:"fov"`
+	FOV    float64      `json:"fov"` // vertical field of view, radians
 	// Projection changes how the view projects. Omit (0) to leave it as it is — a caller moving
 	// the camera should not have to restate the projection to keep it.
 	Projection types.ProjectionTypeEnum `json:"projection,omitempty"`
