@@ -8,7 +8,7 @@ overwritten on the next publish).
 ## Pages
 
 | File | Wiki page |
-|---|---|
+| --- | --- |
 | `Home.md` | Home (landing + navigation) |
 | `Oblikovati-Architecture.md` | Oblikovati Architecture |
 | `First-Steps.md` | First Steps |

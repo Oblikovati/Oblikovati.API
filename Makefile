@@ -51,7 +51,7 @@ docs:
 	cargo doc --manifest-path rust/Cargo.toml --locked --no-deps
 
 docs-lint:
-	npx --yes markdownlint-cli2@0.18.1 README.md RELEASING.md 'docs/wiki/*.md'
+	npx --yes markdownlint-cli2@0.25.0 README.md RELEASING.md 'docs/wiki/*.md'
 	python3 scripts/wiki-examples.py --check
 
 abi-test:
