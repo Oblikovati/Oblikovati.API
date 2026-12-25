@@ -114,6 +114,11 @@ func TestRustParityAssemblyDrivePreview(t *testing.T) {
 	checkGoGroup(t, c, "AssemblyDrive", "Preview")
 }
 
+func TestRustParityAssemblyEditInPlace(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyEditInPlace})
+	checkGoGroup(t, c, "Assembly", "EditInPlace")
+}
+
 func TestRustParityAssemblyFeaturesAdd(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesAdd})
 	checkGoGroup(t, c, "AssemblyFeatures", "Add")
@@ -152,9 +157,4 @@ func TestRustParityAssemblyFeaturesAddProxyCut(t *testing.T) {
 func TestRustParityAssemblyFeaturesAddRevolve(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesAddRevolve})
 	checkGoGroup(t, c, "AssemblyFeatures", "AddRevolve")
-}
-
-func TestRustParityAssemblyFeaturesAddSweep(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesAddSweep})
-	checkGoGroup(t, c, "AssemblyFeatures", "AddSweep")
 }

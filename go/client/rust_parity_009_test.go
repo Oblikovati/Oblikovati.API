@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingAnnotationsAddRevisionTag(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddRevTag})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddRevisionTag")
+}
+
+func TestRustParityDrawingAnnotationsAddSurfaceTexture(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddSurfaceText})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddSurfaceTexture")
+}
+
+func TestRustParityDrawingAnnotationsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsDelete})
+	checkGoGroup(t, c, "DrawingAnnotations", "Delete")
+}
+
+func TestRustParityDrawingAnnotationsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsList})
+	checkGoGroup(t, c, "DrawingAnnotations", "List")
+}
+
 func TestRustParityDrawingCopySheet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingCopySheet})
 	checkGoGroup(t, c, "Drawing", "CopySheet")
@@ -137,24 +157,4 @@ func TestRustParityDrawingSetTitleBlock(t *testing.T) {
 func TestRustParityDrawingSketchesAdd(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingSketchesAdd})
 	checkGoGroup(t, c, "DrawingSketches", "Add")
-}
-
-func TestRustParityDrawingSketchesAddEntity(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingSketchesAddEntity})
-	checkGoGroup(t, c, "DrawingSketches", "AddEntity")
-}
-
-func TestRustParityDrawingSketchesAddHatchRegion(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingSketchesAddHatch})
-	checkGoGroup(t, c, "DrawingSketches", "AddHatchRegion")
-}
-
-func TestRustParityDrawingSketchesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingSketchesList})
-	checkGoGroup(t, c, "DrawingSketches", "List")
-}
-
-func TestRustParityDrawingStylesGetActiveStyle(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingStylesGetActiveStyle})
-	checkGoGroup(t, c, "DrawingStyles", "GetActiveStyle")
 }

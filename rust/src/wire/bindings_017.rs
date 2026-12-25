@@ -3,6 +3,42 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_SKETCH_DIMENSIONS: &str = "sketch.dimensions";
+
+pub const METHOD_SKETCH_DRIVE_DIMENSION: &str = "sketch.driveDimension";
+
+pub const METHOD_SKETCH_EDIT: &str = "sketch.edit";
+
+pub const METHOD_SKETCH_EDIT_TEXT: &str = "sketch.editText";
+
+pub const METHOD_SKETCH_ENTITIES: &str = "sketch.entities";
+
+pub const METHOD_SKETCH_EXIT_EDIT: &str = "sketch.exitEdit";
+
+pub const METHOD_SKETCH_EXPLODE_BLOCK_INSTANCE: &str = "sketch.explodeBlockInstance";
+
+pub const METHOD_SKETCH_GET: &str = "sketch.get";
+
+pub const METHOD_SKETCH_GET_COORDINATE_FRAME: &str = "sketch.getCoordinateFrame";
+
+pub const METHOD_SKETCH_GET_CUSTOM_LINE_TYPE: &str = "sketch.getCustomLineType";
+
+pub const METHOD_SKETCH_GET_ENTITY_FORMAT: &str = "sketch.getEntityFormat";
+
+pub const METHOD_SKETCH_GET_FORMAT_MODES: &str = "sketch.getFormatModes";
+
+pub const METHOD_SKETCH_GET_INFERENCE_OPTIONS: &str = "sketch.getInferenceOptions";
+
+pub const METHOD_SKETCH_GET_INFERENCE_SCOPE: &str = "sketch.getInferenceScope";
+
+pub const METHOD_SKETCH_GET_TEXT: &str = "sketch.getText";
+
+pub const METHOD_SKETCH_LIST: &str = "sketch.list";
+
+pub const METHOD_SKETCH_LIST_BLOCK_INSTANCES: &str = "sketch.blockInstances";
+
+pub const METHOD_SKETCH_MOVE_DIMENSION: &str = "sketch.moveDimension";
+
 pub const METHOD_SKETCH_OFFSET: &str = "sketch.offset";
 
 pub const METHOD_SKETCH_PLAN_MOVE: &str = "sketch.planMove";
@@ -421,43 +457,5 @@ pub struct ModelChangedEvent {
     pub type_: String => required("type");
     pub document: String => omitted("document", "crate::json::is_zero");
     pub changes: i64 => omitted("changes", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelHealthArgs is the request of [MethodAnalysisModelHealth]: aggregate the active part's\nfeature health. It has no fields — it inspects the active document.\n```"]
-pub struct ModelHealthArgs {
-
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelHealthResult is the response of [MethodAnalysisModelHealth]: the overall (worst) status\nacross the part's features, the count of sick features, and every feature that is not OK so the\nUI can list them for repair.\n```"]
-pub struct ModelHealthResult {
-    pub overall: String => required("overall");
-    pub sick_count: i64 => required("sickCount");
-    pub unhealthy: Option<Vec<crate::wire::FeatureHealth>> => omitted("unhealthy", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateInfo identifies a part or assembly member. Assembly family names select the\nrepresentation to activate; an empty family name leaves that family unchanged.\n```"]
-pub struct ModelStateInfo {
-    pub id: u64 => required("id");
-    pub name: String => required("name");
-    pub design_view: String => omitted("designView", "crate::json::is_zero");
-    pub positional: String => omitted("positional", "crate::json::is_zero");
-    pub level_of_detail: String => omitted("levelOfDetail", "crate::json::is_zero");
-    pub active: bool => omitted("active", "crate::json::is_zero");
-#[doc = "```text\nPrimary marks the built-in member; its identity is not inferred from Name.\n```"]
-    pub primary: bool => omitted("primary", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateNameArgs selects an existing member and requests a name for rename or copy.\nRename requires a nonempty unique name. Copy may omit Name to request a generated name.\n```"]
-pub struct ModelStateNameArgs {
-    pub id: u64 => required("id");
-    pub name: String => omitted("name", "crate::json::is_zero");
 }
 }

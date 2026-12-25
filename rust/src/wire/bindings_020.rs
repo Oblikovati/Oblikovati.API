@@ -4,6 +4,48 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nPartDesignViewResult returns one view after an operation.\nExample: `result := wire.PartDesignViewResult{View: wire.PartDesignViewInfo{ID: 1}}`.\n```"]
+pub struct PartDesignViewResult {
+    pub view: crate::wire::PartDesignViewInfo => required("view");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPartDesignViewsResult lists the views in creation order.\nExample: `result := wire.PartDesignViewsResult{Views: []wire.PartDesignViewInfo{}}`.\n```"]
+pub struct PartDesignViewsResult {
+    pub views: Option<Vec<crate::wire::PartDesignViewInfo>> => required("views");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPartOptionsView is the \"part\" group: part-modeling defaults.\n```"]
+pub struct PartOptionsView {
+    pub chamfer_flat_corners: bool => required("chamferFlatCorners");
+#[doc = "```text\nStartupSketchPlane selects the sketch created for a new part. Nil leaves\nthe current value unchanged on write and means unavailable on read.\n```"]
+    pub startup_sketch_plane: Option<std::boxed::Box<crate::types::StartupSketchPlane>> => omitted("startupSketchPlane", "Option::is_none");
+#[doc = "```text\nLookAtSketchPlane controls whether entering a sketch faces its support plane.\nNil means unavailable on read and leaves the current setting unchanged on write.\n```"]
+    pub look_at_sketch_plane: Option<std::boxed::Box<bool>> => omitted("lookAtSketchPlane", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPatchDockableWindowControlsArgs is the request of [MethodDockableWindowsPatchControls]:\nmerge updated control specs into WindowId by Control.ID anywhere in its nested tree\n(updating values, readouts, plots, validation messages, or visibility without resending\nthe whole window).\n```"]
+pub struct PatchDockableWindowControlsArgs {
+    pub window_id: String => required("windowId");
+    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => required("controls");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPath3DInfo is one enumerated path from [MethodSketch3DPaths]: a maximal connected chain\nof line/arc segments — a sweep/loft rail. Index identifies it; Closed reports whether\nit forms a loop; Points is the number of ordered vertices.\n```"]
+pub struct Path3DInfo {
+    pub index: i64 => required("index");
+    pub closed: bool => required("closed");
+    pub points: i64 => required("points");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nPatternElementInfo is one element of a persistent occurrence pattern (#1976): its position\nin arrangement order, whether it is suppressed, and whether its placement was individually\nrepositioned off the regular grid. Element 0 is the seed.\n```"]
 pub struct PatternElementInfo {
     pub index: i64 => required("index");
@@ -414,46 +456,5 @@ pub struct RegionPropertiesResult {
     pub rotation_angle: f64 => finite("rotationAngle");
     pub principal_axes: Option<Vec<Option<Vec<f64>>>> => finite("principalAxes");
     pub accuracy: String => required("accuracy");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterBalloonTipArgs is the request of [MethodBalloonTipRegister]: declare a\nnamed notification balloon. Registration is separate from showing so the per-user\n\"don't show again\" suppression has a stable id to remember.\n```"]
-pub struct RegisterBalloonTipArgs {
-    pub id: String => required("id");
-    pub title: String => required("title");
-    pub text: String => required("text");
-    pub icon: String => omitted("icon", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterClientApplicationArgs is the request of [MethodClientAppsRegister].\n```"]
-pub struct RegisterClientApplicationArgs {
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterClientApplicationResult is the response of [MethodClientAppsRegister]: the\nsession-unique id the client passes to [MethodClientAppsUnregister] when it\ndisconnects.\n```"]
-pub struct RegisterClientApplicationResult {
-    pub id: i64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterColorMapperArgs is the request of [MethodClientGraphicsRegisterMapper]: store a named,\nreusable color mapper that primitives reference by Name (via GraphicsPrimitive.MapperName)\ninstead of carrying an inline copy of the legend.\n```"]
-pub struct RegisterColorMapperArgs {
-    pub name: String => required("name");
-    pub mapper: crate::wire::GraphicsColorMapper => required("mapper");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterDocumentSubTypeArgs is the request of [MethodDocumentsRegisterSubType]:\nan add-in declaring a flavored document type over a base type (\"part\", …). The\nflavor's lifecycle reaches the add-in as client.operation push events\n(M05-F15, the DocumentSubTypeHandler + ClientOperationEvents equivalent).\n```"]
-pub struct RegisterDocumentSubTypeArgs {
-    pub id: String => required("id");
-    pub base_type: String => required("baseType");
-    pub display_name: String => omitted("displayName", "crate::json::is_zero");
 }
 }

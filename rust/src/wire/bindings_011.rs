@@ -4,6 +4,21 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFindByAttributeArgs is the request of [MethodAttributesFind]: locate the open documents carrying\nan attribute in Set; restrict to a given Name when it is non-empty.\n```"]
+pub struct FindByAttributeArgs {
+    pub set: String => required("set");
+    pub name: String => omitted("name", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFindByAttributeResult is the response of [MethodAttributesFind]: every match across open documents.\n```"]
+pub struct FindByAttributeResult {
+    pub matches: Option<Vec<crate::wire::AttributeMatch>> => required("matches");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nFindUsingRayArgs is the request of [MethodBodyFindUsingRay].\n```"]
 pub struct FindUsingRayArgs {
     pub body_index: i64 => required("bodyIndex");
@@ -439,20 +454,5 @@ pub struct HighlightSetInfo {
     pub name: String => required("name");
     pub color: String => required("color");
     pub count: i64 => required("count");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nHighlightSetItemsArgs is the request of [MethodModelHighlightSetAddItems]: add the given\nmodel references (from model.referenceKeys) to the named set.\n```"]
-pub struct HighlightSetItemsArgs {
-    pub name: String => required("name");
-    pub refs: Option<Vec<String>> => required("refs");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nHighlightSetRefArgs addresses a highlight set by Name ([MethodModelHighlightSetDelete]).\n```"]
-pub struct HighlightSetRefArgs {
-    pub name: String => required("name");
 }
 }

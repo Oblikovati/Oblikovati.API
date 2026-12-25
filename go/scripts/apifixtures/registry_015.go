@@ -9,6 +9,9 @@ import (
 )
 
 var fixtureGroup15 = []fixtureType{
+	{"wire.ProfileInfo", reflect.TypeFor[wire.ProfileInfo]()},
+	{"wire.ProgressCancelledEvent", reflect.TypeFor[wire.ProgressCancelledEvent]()},
+	{"wire.ProjectCutEdgesArgs", reflect.TypeFor[wire.ProjectCutEdgesArgs]()},
 	{"wire.ProjectGeometryArgs", reflect.TypeFor[wire.ProjectGeometryArgs]()},
 	{"wire.ProjectGeometryResult", reflect.TypeFor[wire.ProjectGeometryResult]()},
 	{"wire.ProjectSilhouetteArgs", reflect.TypeFor[wire.ProjectSilhouetteArgs]()},
@@ -86,7 +89,4 @@ var fixtureGroup15 = []fixtureType{
 	{"wire.SetAliasArgs", reflect.TypeFor[wire.SetAliasArgs]()},
 	{"wire.SetAppearanceArgs", reflect.TypeFor[wire.SetAppearanceArgs]()},
 	{"wire.SetAssemblyFeaturesSuppressedArgs", reflect.TypeFor[wire.SetAssemblyFeaturesSuppressedArgs]()},
-	{"wire.SetAssemblyOptionsArgs", reflect.TypeFor[wire.SetAssemblyOptionsArgs]()},
-	{"wire.SetAssemblyParticipantPathsArgs", reflect.TypeFor[wire.SetAssemblyParticipantPathsArgs]()},
-	{"wire.SetAssemblyParticipantsArgs", reflect.TypeFor[wire.SetAssemblyParticipantsArgs]()},
 }

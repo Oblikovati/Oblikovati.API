@@ -1,3 +1,6 @@
+{"Name":"wire.FlatPunchInfo","Case":"zero","Payload":{"id":"","position":[0,0],"angle":0,"directionUp":false},"Canonical":{"id":"","position":[0,0],"angle":0,"directionUp":false},"Error":""}
+{"Name":"wire.FlatPunchInfo","Case":"filled","Payload":{"id":"example \u003c\u0026\u003e 日本語","position":[1.25,1.25],"angle":1.25,"directionUp":true,"hasDepth":true,"depth":1.25,"outline":[[1.25,1.25]],"representationType":"example \u003c\u0026\u003e 日本語"},"Canonical":{"id":"example \u003c\u0026\u003e 日本語","position":[1.25,1.25],"angle":1.25,"directionUp":true,"hasDepth":true,"depth":1.25,"outline":[[1.25,1.25]],"representationType":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.FlatPunchInfo","Case":"empty","Payload":{"id":"example \u003c\u0026\u003e 日本語","position":[1.25,1.25],"angle":1.25,"directionUp":true,"hasDepth":true,"depth":1.25,"representationType":"example \u003c\u0026\u003e 日本語"},"Canonical":{"id":"example \u003c\u0026\u003e 日本語","position":[1.25,1.25],"angle":1.25,"directionUp":true,"hasDepth":true,"depth":1.25,"representationType":"example \u003c\u0026\u003e 日本語"},"Error":""}
 {"Name":"wire.FlipWorkPlaneArgs","Case":"zero","Payload":{"index":0},"Canonical":{"index":0},"Error":""}
 {"Name":"wire.FlipWorkPlaneArgs","Case":"filled","Payload":{"index":7},"Canonical":{"index":7},"Error":""}
 {"Name":"wire.FlipWorkPlaneArgs","Case":"empty","Payload":{"index":7},"Canonical":{"index":7},"Error":""}
@@ -130,6 +133,12 @@
 {"Name":"wire.ImportStyleLibraryArgs","Case":"zero","Payload":{"path":""},"Canonical":{"path":""},"Error":""}
 {"Name":"wire.ImportStyleLibraryArgs","Case":"filled","Payload":{"path":"example \u003c\u0026\u003e 日本語"},"Canonical":{"path":"example \u003c\u0026\u003e 日本語"},"Error":""}
 {"Name":"wire.ImportStyleLibraryArgs","Case":"empty","Payload":{"path":"example \u003c\u0026\u003e 日本語"},"Canonical":{"path":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.InPlaceEditLevel","Case":"zero","Payload":{"assembly":0,"occurrence":0,"name":"","document":0},"Canonical":{"assembly":0,"occurrence":0,"name":"","document":0},"Error":""}
+{"Name":"wire.InPlaceEditLevel","Case":"filled","Payload":{"assembly":7,"occurrence":7,"name":"example \u003c\u0026\u003e 日本語","document":7},"Canonical":{"assembly":7,"occurrence":7,"name":"example \u003c\u0026\u003e 日本語","document":7},"Error":""}
+{"Name":"wire.InPlaceEditLevel","Case":"empty","Payload":{"assembly":7,"occurrence":7,"name":"example \u003c\u0026\u003e 日本語","document":7},"Canonical":{"assembly":7,"occurrence":7,"name":"example \u003c\u0026\u003e 日本語","document":7},"Error":""}
+{"Name":"wire.InPlaceEditState","Case":"zero","Payload":{"levels":null},"Canonical":{"levels":null},"Error":""}
+{"Name":"wire.InPlaceEditState","Case":"filled","Payload":{"levels":[{"assembly":7,"occurrence":7,"name":"example \u003c\u0026\u003e 日本語","document":7}]},"Canonical":{"levels":[{"assembly":7,"occurrence":7,"name":"example \u003c\u0026\u003e 日本語","document":7}]},"Error":""}
+{"Name":"wire.InPlaceEditState","Case":"empty","Payload":{"levels":[]},"Canonical":{"levels":[]},"Error":""}
 {"Name":"wire.IncludeSketch2DArgs","Case":"zero","Payload":{"sketchIndex":0,"sourceSketchIndex":0,"entityIDs":null},"Canonical":{"sketchIndex":0,"sourceSketchIndex":0,"entityIDs":null},"Error":""}
 {"Name":"wire.IncludeSketch2DArgs","Case":"filled","Payload":{"sketchIndex":7,"sourceSketchIndex":7,"entityIDs":[7]},"Canonical":{"sketchIndex":7,"sourceSketchIndex":7,"entityIDs":[7]},"Error":""}
 {"Name":"wire.IncludeSketch2DArgs","Case":"empty","Payload":{"sketchIndex":7,"sourceSketchIndex":7,"entityIDs":[]},"Canonical":{"sketchIndex":7,"sourceSketchIndex":7,"entityIDs":[]},"Error":""}
@@ -139,12 +148,3 @@
 {"Name":"wire.IncludeSketch3DResult","Case":"zero","Payload":{"healthy":false},"Canonical":{"healthy":false},"Error":""}
 {"Name":"wire.IncludeSketch3DResult","Case":"filled","Payload":{"created":[7],"healthy":true},"Canonical":{"created":[7],"healthy":true},"Error":""}
 {"Name":"wire.IncludeSketch3DResult","Case":"empty","Payload":{"healthy":true},"Canonical":{"healthy":true},"Error":""}
-{"Name":"wire.InferenceOptionsView","Case":"zero","Payload":{"inferEnabled":false,"constrainEnabled":false},"Canonical":{"inferEnabled":false,"constrainEnabled":false},"Error":""}
-{"Name":"wire.InferenceOptionsView","Case":"filled","Payload":{"inferEnabled":true,"constrainEnabled":true,"priority":"example \u003c\u0026\u003e 日本語"},"Canonical":{"inferEnabled":true,"constrainEnabled":true,"priority":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"wire.InferenceOptionsView","Case":"empty","Payload":{"inferEnabled":true,"constrainEnabled":true,"priority":"example \u003c\u0026\u003e 日本語"},"Canonical":{"inferEnabled":true,"constrainEnabled":true,"priority":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"wire.InteractionState","Case":"zero","Payload":{"busy":false,"inTransaction":false},"Canonical":{"busy":false,"inTransaction":false},"Error":""}
-{"Name":"wire.InteractionState","Case":"filled","Payload":{"busy":true,"activeCommand":"example \u003c\u0026\u003e 日本語","activeTool":"example \u003c\u0026\u003e 日本語","inTransaction":true},"Canonical":{"busy":true,"activeCommand":"example \u003c\u0026\u003e 日本語","activeTool":"example \u003c\u0026\u003e 日本語","inTransaction":true},"Error":""}
-{"Name":"wire.InteractionState","Case":"empty","Payload":{"busy":true,"activeCommand":"example \u003c\u0026\u003e 日本語","activeTool":"example \u003c\u0026\u003e 日本語","inTransaction":true},"Canonical":{"busy":true,"activeCommand":"example \u003c\u0026\u003e 日本語","activeTool":"example \u003c\u0026\u003e 日本語","inTransaction":true},"Error":""}
-{"Name":"wire.InterferenceResultInfo","Case":"zero","Payload":{"occurrenceA":0,"occurrenceB":0,"volume":0,"center":[0,0,0]},"Canonical":{"occurrenceA":0,"occurrenceB":0,"volume":0,"center":[0,0,0]},"Error":""}
-{"Name":"wire.InterferenceResultInfo","Case":"filled","Payload":{"occurrenceA":7,"occurrenceB":7,"volume":1.25,"center":[1.25,1.25,1.25]},"Canonical":{"occurrenceA":7,"occurrenceB":7,"volume":1.25,"center":[1.25,1.25,1.25]},"Error":""}
-{"Name":"wire.InterferenceResultInfo","Case":"empty","Payload":{"occurrenceA":7,"occurrenceB":7,"volume":1.25,"center":[1.25,1.25,1.25]},"Canonical":{"occurrenceA":7,"occurrenceB":7,"volume":1.25,"center":[1.25,1.25,1.25]},"Error":""}

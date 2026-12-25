@@ -4,6 +4,46 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSearchCommandsArgs is the request of [MethodUISearch]: find registered commands\nwhose display name, id, or alias matches the query (case-insensitive substring).\n```"]
+pub struct SearchCommandsArgs {
+    pub query: String => required("query");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSearchCommandsResult is the response of [MethodUISearch].\n```"]
+pub struct SearchCommandsResult {
+    pub commands: Option<Vec<crate::wire::CommandInfo>> => required("commands");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectArgs is the request of [MethodModelSelect] (#157): select the entities named by Refs —\nreference strings as returned in a [SelectionResult] (face/vertex/body, #1492). Mode \"add\"\nextends the current selection; any other value (or empty) replaces it. The reply is the new\nselection.\n```"]
+pub struct SelectArgs {
+    pub refs: Option<Vec<String>> => required("refs");
+    pub mode: String => omitted("mode", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectionChangedEvent is the push event (type [EventSelectionChanged]) fired\nwhen the selection set changes — the app-level OnSelect/OnUnSelect observation.\n```"]
+pub struct SelectionChangedEvent {
+#[doc = "```text\nalways EventSelectionChanged\n```"]
+    pub type_: String => required("type");
+    pub count: i64 => required("count");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectionResult is the response of [MethodModelSelection]: how many entities are\nselected, their selection kinds, and — parallel to Kinds — each entity's work-feature\nreference for entities that have one, empty otherwise. A reference is one of:\n  - a datum plane/axis/point key (a work-feature key);\n  - \"face/<url-base64(key)>\"   — a picked B-rep face;\n  - \"vertex/<url-base64(key)>\" — a picked B-rep vertex;\n  - \"body/<url-base64(key)>\"   — a picked whole body, the same recompute-stable key as\n    [BodyInfo.Key] (#1492), so an add-in can tell which body was selected.\n\nA client reads Refs to feed a selected face/point/plane into [MethodWorkPlanesCreate], or a\nselected body into a body-scoped operation; all forms round-trip through [MethodModelSelect].\n```"]
+pub struct SelectionResult {
+    pub count: i64 => required("count");
+    pub kinds: Option<Vec<i64>> => required("kinds");
+    pub refs: Option<Vec<String>> => required("refs");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetActiveSheetArgs is the request of [MethodDrawingSetActiveSheet]: the sheet to\nmake active.\n```"]
 pub struct SetActiveSheetArgs {
     pub name: String => required("name");
@@ -409,53 +449,5 @@ generated_dto! {
 pub struct SetJointLimitsArgs {
     pub id: u64 => required("id");
     pub limits: crate::wire::JointLimits => required("limits");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetJointOriginArgs is the request of [MethodAssemblyJointsSetOrigin]: define one of a joint's two\norigins (#1973). Which is 1 or 2 (origin one or two). Mode is the types.AssemblyJointOriginMode\nspelling: \"infer\" (on the picked geometry), \"offset\" (shift by XOffset/YOffset in the frame's\nplane), or \"betweenTwoFaces\" (project to the midplane between FaceA and FaceB).\n```"]
-pub struct SetJointOriginArgs {
-    pub id: u64 => required("id");
-    pub which: i64 => required("which");
-    pub mode: String => required("mode");
-    pub x_offset: f64 => omitted_finite("xOffset", "crate::json::is_zero");
-    pub y_offset: f64 => omitted_finite("yOffset", "crate::json::is_zero");
-    pub face_a: crate::wire::ConstraintGeomRef => required("faceA");
-    pub face_b: crate::wire::ConstraintGeomRef => required("faceB");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetJointStateArgs is the request of [MethodAssemblyJointsSetState]: change any subset of the\njoint's seating and state (#1970/#1974). Each pointer field is applied only when present.\n```"]
-pub struct SetJointStateArgs {
-    pub id: u64 => required("id");
-    pub gap: Option<std::boxed::Box<f64>> => omitted_finite("gap", "Option::is_none");
-    pub linear_position: Option<std::boxed::Box<f64>> => omitted_finite("linearPosition", "Option::is_none");
-    pub angular_position: Option<std::boxed::Box<f64>> => omitted_finite("angularPosition", "Option::is_none");
-    pub locked: Option<std::boxed::Box<bool>> => omitted("locked", "Option::is_none");
-    pub protected: Option<std::boxed::Box<bool>> => omitted("protected", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetLayoutArgs is the request of [MethodViewsSetLayout]: how to tile the document's views.\n```"]
-pub struct SetLayoutArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-    pub layout: crate::types::ViewLayout => required("layout");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetLightArgs is the request of [MethodLightingSetLight]: the index of the light to update\nand its new full state.\n```"]
-pub struct SetLightArgs {
-    pub index: i64 => required("index");
-    pub light: crate::wire::LightInfo => required("light");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetLightingStyleArgs is the request of [MethodLightingSetStyle]: the style to activate, by\nname (lighting styles are identified by name, not by an enum).\n```"]
-pub struct SetLightingStyleArgs {
-    pub name: String => required("name");
 }
 }

@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityPointCloudsSetVisible(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsSetVisible})
+	checkGoGroup(t, c, "PointClouds", "SetVisible")
+}
+
+func TestRustParityPointCloudsToModelSpace(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsToModelSpace})
+	checkGoGroup(t, c, "PointClouds", "ToModelSpace")
+}
+
+func TestRustParityPositionalRepsActivate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPositionalRepsActivate})
+	checkGoGroup(t, c, "PositionalReps", "Activate")
+}
+
+func TestRustParityPositionalRepsCapture(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPositionalRepsCapture})
+	checkGoGroup(t, c, "PositionalReps", "Capture")
+}
+
 func TestRustParityPositionalRepsDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPositionalRepsDelete})
 	checkGoGroup(t, c, "PositionalReps", "Delete")
@@ -137,24 +157,4 @@ func TestRustParitySketch3DDimensions(t *testing.T) {
 func TestRustParitySketch3DDriveDimension(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketch3DDriveDimension})
 	checkGoGroup(t, c, "Sketch3D", "DriveDimension")
-}
-
-func TestRustParitySketch3DEdit(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DEdit})
-	checkGoGroup(t, c, "Sketch3D", "Edit")
-}
-
-func TestRustParitySketch3DEditHelixDefinition(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DEditHelix})
-	checkGoGroup(t, c, "Sketch3D", "EditHelixDefinition")
-}
-
-func TestRustParitySketch3DEntities(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DEntities})
-	checkGoGroup(t, c, "Sketch3D", "Entities")
-}
-
-func TestRustParitySketch3DExitEdit(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DExitEdit})
-	checkGoGroup(t, c, "Sketch3D", "ExitEdit")
 }

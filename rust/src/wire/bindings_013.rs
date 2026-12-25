@@ -4,6 +4,34 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nListCommandsResult is the response of [MethodCommandsList].\n```"]
+pub struct ListCommandsResult {
+    pub commands: Option<Vec<crate::wire::CommandInfo>> => required("commands");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListConstraints3DResult is the response of [MethodSketch3DConstraints].\n```"]
+pub struct ListConstraints3DResult {
+    pub constraints: Option<Vec<crate::wire::Constraint3DInfo>> => required("constraints");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListConstraintsResult is the response of [MethodSketchConstraints].\n```"]
+pub struct ListConstraintsResult {
+    pub constraints: Option<Vec<crate::wire::ConstraintInfo>> => required("constraints");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDerivedParameterTablesResult is the response of\n[MethodParametersDerivedTablesList].\n```"]
+pub struct ListDerivedParameterTablesResult {
+    pub tables: Option<Vec<crate::wire::DerivedParameterTableInfo>> => omitted("tables", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nListDimensions3DResult is the response of [MethodSketch3DDimensions].\n```"]
 pub struct ListDimensions3DResult {
     pub dimensions: Option<Vec<crate::wire::Dimension3DInfo>> => required("dimensions");
@@ -430,32 +458,5 @@ pub struct LocatedEntityInfo {
 #[doc = "```text\nPoint is the closest/hit point on the entity; Distance from the query\npoint (or along the ray for [MethodBodyFindUsingRay]).\n```"]
     pub point: Option<Vec<f64>> => omitted_finite("point", "crate::json::slice_is_empty");
     pub distance: f64 => finite("distance");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogLineSpec is one structured entry in a PanelLogView streaming solver console.\n```"]
-pub struct LogLineSpec {
-    pub text: String => required("text");
-    pub severity: crate::types::MessageSeverity => omitted("severity", "crate::json::is_zero");
-    pub timestamp: String => omitted("timestamp", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogRecord is one entry of the host operation trace. A record is either an operation entry\n(Method set — a router call, with DurationMicros and OK/Error/Panic) or a structured log\nentry (Method empty — a captured slog record with Message). Panic carries the recovered\nvalue and Stack the goroutine stack when a handler panicked (the kernel-bug signal).\n```"]
-pub struct LogRecord {
-    pub seq: u64 => required("seq");
-#[doc = "```text\nUnix ms when the record was created\n```"]
-    pub time_millis: i64 => required("timeMillis");
-#[doc = "```text\ndebug|info|warn|error\n```"]
-    pub level: String => required("level");
-    pub method: String => omitted("method", "crate::json::is_zero");
-    pub duration_micros: i64 => omitted("durationMicros", "crate::json::is_zero");
-    pub ok: bool => omitted("ok", "crate::json::is_zero");
-    pub message: String => omitted("message", "crate::json::is_zero");
-    pub error: String => omitted("error", "crate::json::is_zero");
-    pub panic: String => omitted("panic", "crate::json::is_zero");
-    pub stack: String => omitted("stack", "crate::json::is_zero");
 }
 }

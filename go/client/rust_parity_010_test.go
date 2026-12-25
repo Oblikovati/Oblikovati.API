@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingSketchesAddEntity(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSketchesAddEntity})
+	checkGoGroup(t, c, "DrawingSketches", "AddEntity")
+}
+
+func TestRustParityDrawingSketchesAddHatchRegion(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSketchesAddHatch})
+	checkGoGroup(t, c, "DrawingSketches", "AddHatchRegion")
+}
+
+func TestRustParityDrawingSketchesList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSketchesList})
+	checkGoGroup(t, c, "DrawingSketches", "List")
+}
+
+func TestRustParityDrawingStylesGetActiveStyle(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingStylesGetActiveStyle})
+	checkGoGroup(t, c, "DrawingStyles", "GetActiveStyle")
+}
+
 func TestRustParityDrawingStylesListStandards(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingStylesListStandards})
 	checkGoGroup(t, c, "DrawingStyles", "ListStandards")
@@ -137,24 +157,4 @@ func TestRustParityEnvironmentLoadImage(t *testing.T) {
 func TestRustParityEnvironmentSet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodEnvironmentSet})
 	checkGoGroup(t, c, "Environment", "Set")
-}
-
-func TestRustParityFeaturesAdd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesAdd})
-	checkGoGroup(t, c, "Features", "Add")
-}
-
-func TestRustParityFeaturesDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesDelete})
-	checkGoGroup(t, c, "Features", "Delete")
-}
-
-func TestRustParityFeaturesDependencies(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesDependencies})
-	checkGoGroup(t, c, "Features", "Dependencies")
-}
-
-func TestRustParityFeaturesEdit(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesEdit})
-	checkGoGroup(t, c, "Features", "Edit")
 }

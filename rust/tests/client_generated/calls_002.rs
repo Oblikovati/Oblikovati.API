@@ -161,6 +161,20 @@ fn assembly_drive_preview() {
 }
 
 #[test]
+fn assembly_edit_in_place() {
+    let args: oblikovati_api::wire::EditInPlaceArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_ASSEMBLY_EDIT_IN_PLACE,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.assembly().edit_in_place(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
 fn assembly_features_add() {
     let args: oblikovati_api::wire::AddAssemblyFeatureArgs = Default::default();
     let fake = super::super::RecordingCaller::new(
@@ -276,20 +290,6 @@ fn assembly_features_add_revolve() {
     let client = oblikovati_api::client::Client::new(fake);
     assert_eq!(
         client.assembly_features().add_revolve(&args).unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn assembly_features_add_sweep() {
-    let args: oblikovati_api::wire::AddAssemblySweepArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_ASSEMBLY_FEATURES_ADD_SWEEP,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.assembly_features().add_sweep(&args).unwrap_err().0,
         "recorded"
     );
 }

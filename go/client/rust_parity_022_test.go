@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityTriadShow(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTriadShow})
+	checkGoGroup(t, c, "Triad", "Show")
+}
+
+func TestRustParityTriadUpdate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTriadUpdate})
+	checkGoGroup(t, c, "Triad", "Update")
+}
+
+func TestRustParityUIActivateEnvironment(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIActivateEnvironment})
+	checkGoGroup(t, c, "UI", "ActivateEnvironment")
+}
+
+func TestRustParityUIActivateParallelEnvironment(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIActivateParallelEnvironment})
+	checkGoGroup(t, c, "UI", "ActivateParallelEnvironment")
+}
+
 func TestRustParityUIExitParallelEnvironment(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUIExitParallelEnvironment})
 	checkGoGroup(t, c, "UI", "ExitParallelEnvironment")
@@ -137,24 +157,4 @@ func TestRustParityViewCaptureWindow(t *testing.T) {
 func TestRustParityViewClick(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodViewportClick})
 	checkGoGroup(t, c, "View", "Click")
-}
-
-func TestRustParityViewClippingPlanes(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewGetClippingPlanes})
-	checkGoGroup(t, c, "View", "ClippingPlanes")
-}
-
-func TestRustParityViewDisplayMode(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewGetDisplayMode})
-	checkGoGroup(t, c, "View", "DisplayMode")
-}
-
-func TestRustParityViewListDisplayModes(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewListDisplayModes})
-	checkGoGroup(t, c, "View", "ListDisplayModes")
-}
-
-func TestRustParityViewPressKey(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewportKey})
-	checkGoGroup(t, c, "View", "PressKey")
 }

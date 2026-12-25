@@ -531,6 +531,13 @@ const (
 	MethodAssemblyPatternElementReposition = "assembly.patternElementReposition"
 	MethodAssemblyPatternDelete            = "assembly.patternDelete"
 
+	// Edit in place (Oblikovati#4438): edit a component in its assembly, on one or more levels, and
+	// return to the assembly around it.
+	MethodAssemblyEditInPlace    = "assembly.editInPlace"
+	MethodAssemblyReturnToParent = "assembly.returnToParent"
+	MethodAssemblyReturnToTop    = "assembly.returnToTop"
+	MethodAssemblyInPlaceState   = "assembly.inPlaceState"
+
 	// Assembly editing options (#1981): read/write the assembly-modeling option set.
 	MethodAssemblyOptionsGet = "assembly.optionsGet"
 	MethodAssemblyOptionsSet = "assembly.optionsSet"

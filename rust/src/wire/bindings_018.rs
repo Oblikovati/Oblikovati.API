@@ -4,6 +4,44 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nModelHealthArgs is the request of [MethodAnalysisModelHealth]: aggregate the active part's\nfeature health. It has no fields — it inspects the active document.\n```"]
+pub struct ModelHealthArgs {
+
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelHealthResult is the response of [MethodAnalysisModelHealth]: the overall (worst) status\nacross the part's features, the count of sick features, and every feature that is not OK so the\nUI can list them for repair.\n```"]
+pub struct ModelHealthResult {
+    pub overall: String => required("overall");
+    pub sick_count: i64 => required("sickCount");
+    pub unhealthy: Option<Vec<crate::wire::FeatureHealth>> => omitted("unhealthy", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateInfo identifies a part or assembly member. Assembly family names select the\nrepresentation to activate; an empty family name leaves that family unchanged.\n```"]
+pub struct ModelStateInfo {
+    pub id: u64 => required("id");
+    pub name: String => required("name");
+    pub design_view: String => omitted("designView", "crate::json::is_zero");
+    pub positional: String => omitted("positional", "crate::json::is_zero");
+    pub level_of_detail: String => omitted("levelOfDetail", "crate::json::is_zero");
+    pub active: bool => omitted("active", "crate::json::is_zero");
+#[doc = "```text\nPrimary marks the built-in member; its identity is not inferred from Name.\n```"]
+    pub primary: bool => omitted("primary", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateNameArgs selects an existing member and requests a name for rename or copy.\nRename requires a nonempty unique name. Copy may omit Name to request a generated name.\n```"]
+pub struct ModelStateNameArgs {
+    pub id: u64 => required("id");
+    pub name: String => omitted("name", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nResult envelopes.\n```"]
 pub struct ModelStateResult {
     pub model_state: crate::wire::ModelStateInfo => required("modelState");
@@ -417,45 +455,5 @@ pub struct OffsetSketchResult {
     pub entity_id: u64 => required("entityId");
     pub kind: String => required("kind");
     pub created: Option<Vec<u64>> => omitted("created", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nOpenDocumentArgs is the request of [MethodDocumentsOpen]: the typed open\noptions (replacing the reference API's untyped name-value bag). DeferContent\nopens a reference stub — identity registered, content not paged in.\n```"]
-pub struct OpenDocumentArgs {
-    pub full_document_name: String => required("fullDocumentName");
-    pub visible: bool => required("visible");
-    pub defer_content: bool => omitted("deferContent", "crate::json::is_zero");
-#[doc = "```text\nExpress requests a validated saved presentation without loading assembly components.\nThe host rejects a missing or stale cache and the combination with DeferContent.\n```"]
-    pub express: bool => omitted("express", "crate::json::is_zero");
-}
-}
-
-pub const OPTION_GROUP_DISPLAY: &str = "display";
-
-pub const OPTION_GROUP_GENERAL: &str = "general";
-
-pub const OPTION_GROUP_PART: &str = "part";
-
-pub const OPTION_GROUP_SAVE: &str = "save";
-
-pub const OPTION_GROUP_SKETCH: &str = "sketch";
-
-generated_dto! {
-#[doc = "```text\nOptionGroupView is the response of [MethodOptionsGetGroup] and the request of\n[MethodOptionsSetGroup]: exactly one of the group fields is set, matching Group.\n```"]
-pub struct OptionGroupView {
-    pub group: String => required("group");
-    pub general: Option<std::boxed::Box<crate::wire::GeneralOptionsView>> => omitted("general", "Option::is_none");
-    pub display: Option<std::boxed::Box<crate::wire::DisplayOptionsView>> => omitted("display", "Option::is_none");
-    pub sketch: Option<std::boxed::Box<crate::wire::SketchOptionsView>> => omitted("sketch", "Option::is_none");
-    pub part: Option<std::boxed::Box<crate::wire::PartOptionsView>> => omitted("part", "Option::is_none");
-    pub save: Option<std::boxed::Box<crate::wire::SaveOptionsView>> => omitted("save", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nOrientationResult is the reply of addOrientation/activateOrientation: the affected\norientation after the call.\n```"]
-pub struct OrientationResult {
-    pub orientation: crate::wire::FlatPatternOrientationInfo => required("orientation");
 }
 }

@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchRegionProperties(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchRegionProperties})
+	checkGoGroup(t, c, "Sketch", "RegionProperties")
+}
+
+func TestRustParitySketchResolveReference(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchResolveReference})
+	checkGoGroup(t, c, "Sketch", "ResolveReference")
+}
+
+func TestRustParitySketchSetBlockDefinitionColor(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetBlockDefinitionColor})
+	checkGoGroup(t, c, "Sketch", "SetBlockDefinitionColor")
+}
+
+func TestRustParitySketchSetBlockInstanceColor(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetBlockInstanceColor})
+	checkGoGroup(t, c, "Sketch", "SetBlockInstanceColor")
+}
+
 func TestRustParitySketchSetCoordinateFrame(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchSetCoordinateFrame})
 	checkGoGroup(t, c, "Sketch", "SetCoordinateFrame")
@@ -137,24 +157,4 @@ func TestRustParityThemeActive(t *testing.T) {
 func TestRustParityThemeList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodThemeList})
 	checkGoGroup(t, c, "Theme", "List")
-}
-
-func TestRustParityThreadsResolve(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodThreadsResolve})
-	checkGoGroup(t, c, "Threads", "Resolve")
-}
-
-func TestRustParityThreadsTableQuery(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodThreadsTableQuery})
-	checkGoGroup(t, c, "Threads", "TableQuery")
-}
-
-func TestRustParityTransactionsAbort(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionAbort})
-	checkGoGroup(t, c, "Transactions", "Abort")
-}
-
-func TestRustParityTransactionsBegin(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTransactionBegin})
-	checkGoGroup(t, c, "Transactions", "Begin")
 }

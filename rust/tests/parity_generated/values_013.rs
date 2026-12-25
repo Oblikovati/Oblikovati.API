@@ -233,6 +233,11 @@ fn wire_edit_helix_args() {
 }
 
 #[test]
+fn wire_edit_in_place_args() {
+    super::check::<oblikovati_api::wire::EditInPlaceArgs>("wire.EditInPlaceArgs");
+}
+
+#[test]
 fn wire_edit_sheet_args() {
     super::check::<oblikovati_api::wire::EditSheetArgs>("wire.EditSheetArgs");
 }
@@ -302,11 +307,4 @@ fn wire_environment_info() {
 #[test]
 fn wire_environment_preset_info() {
     super::check::<oblikovati_api::wire::EnvironmentPresetInfo>("wire.EnvironmentPresetInfo");
-}
-
-#[test]
-fn wire_environment_preset_list_result() {
-    super::check::<oblikovati_api::wire::EnvironmentPresetListResult>(
-        "wire.EnvironmentPresetListResult",
-    );
 }

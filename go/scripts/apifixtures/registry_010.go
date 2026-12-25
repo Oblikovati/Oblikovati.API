@@ -34,6 +34,7 @@ var fixtureGroup10 = []fixtureType{
 	{"wire.EditCommittedEvent", reflect.TypeFor[wire.EditCommittedEvent]()},
 	{"wire.EditFeatureArgs", reflect.TypeFor[wire.EditFeatureArgs]()},
 	{"wire.EditHelixArgs", reflect.TypeFor[wire.EditHelixArgs]()},
+	{"wire.EditInPlaceArgs", reflect.TypeFor[wire.EditInPlaceArgs]()},
 	{"wire.EditSheetArgs", reflect.TypeFor[wire.EditSheetArgs]()},
 	{"wire.EditSketch3DResult", reflect.TypeFor[wire.EditSketch3DResult]()},
 	{"wire.EditSketchResult", reflect.TypeFor[wire.EditSketchResult]()},
@@ -88,5 +89,4 @@ var fixtureGroup10 = []fixtureType{
 	{"wire.FeatureRefArgs", reflect.TypeFor[wire.FeatureRefArgs]()},
 	{"wire.FeatureRepick", reflect.TypeFor[wire.FeatureRepick]()},
 	{"wire.FeatureScalar", reflect.TypeFor[wire.FeatureScalar]()},
-	{"wire.FeatureSlot", reflect.TypeFor[wire.FeatureSlot]()},
 }

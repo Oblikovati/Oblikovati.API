@@ -4,6 +4,46 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nOpenDocumentArgs is the request of [MethodDocumentsOpen]: the typed open\noptions (replacing the reference API's untyped name-value bag). DeferContent\nopens a reference stub — identity registered, content not paged in.\n```"]
+pub struct OpenDocumentArgs {
+    pub full_document_name: String => required("fullDocumentName");
+    pub visible: bool => required("visible");
+    pub defer_content: bool => omitted("deferContent", "crate::json::is_zero");
+#[doc = "```text\nExpress requests a validated saved presentation without loading assembly components.\nThe host rejects a missing or stale cache and the combination with DeferContent.\n```"]
+    pub express: bool => omitted("express", "crate::json::is_zero");
+}
+}
+
+pub const OPTION_GROUP_DISPLAY: &str = "display";
+
+pub const OPTION_GROUP_GENERAL: &str = "general";
+
+pub const OPTION_GROUP_PART: &str = "part";
+
+pub const OPTION_GROUP_SAVE: &str = "save";
+
+pub const OPTION_GROUP_SKETCH: &str = "sketch";
+
+generated_dto! {
+#[doc = "```text\nOptionGroupView is the response of [MethodOptionsGetGroup] and the request of\n[MethodOptionsSetGroup]: exactly one of the group fields is set, matching Group.\n```"]
+pub struct OptionGroupView {
+    pub group: String => required("group");
+    pub general: Option<std::boxed::Box<crate::wire::GeneralOptionsView>> => omitted("general", "Option::is_none");
+    pub display: Option<std::boxed::Box<crate::wire::DisplayOptionsView>> => omitted("display", "Option::is_none");
+    pub sketch: Option<std::boxed::Box<crate::wire::SketchOptionsView>> => omitted("sketch", "Option::is_none");
+    pub part: Option<std::boxed::Box<crate::wire::PartOptionsView>> => omitted("part", "Option::is_none");
+    pub save: Option<std::boxed::Box<crate::wire::SaveOptionsView>> => omitted("save", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOrientationResult is the reply of addOrientation/activateOrientation: the affected\norientation after the call.\n```"]
+pub struct OrientationResult {
+    pub orientation: crate::wire::FlatPatternOrientationInfo => required("orientation");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nOrientationsResult is the reply of listOrientations: every orientation in creation order\n(the active one flagged).\n```"]
 pub struct OrientationsResult {
     pub orientations: Option<Vec<crate::wire::FlatPatternOrientationInfo>> => required("orientations");
@@ -418,47 +458,5 @@ generated_dto! {
 #[doc = "```text\nPartDesignViewRef selects one view in the active part document.\nExample: `ref := wire.PartDesignViewRef{ID: 1}`.\n```"]
 pub struct PartDesignViewRef {
     pub id: u64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPartDesignViewResult returns one view after an operation.\nExample: `result := wire.PartDesignViewResult{View: wire.PartDesignViewInfo{ID: 1}}`.\n```"]
-pub struct PartDesignViewResult {
-    pub view: crate::wire::PartDesignViewInfo => required("view");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPartDesignViewsResult lists the views in creation order.\nExample: `result := wire.PartDesignViewsResult{Views: []wire.PartDesignViewInfo{}}`.\n```"]
-pub struct PartDesignViewsResult {
-    pub views: Option<Vec<crate::wire::PartDesignViewInfo>> => required("views");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPartOptionsView is the \"part\" group: part-modeling defaults.\n```"]
-pub struct PartOptionsView {
-    pub chamfer_flat_corners: bool => required("chamferFlatCorners");
-#[doc = "```text\nStartupSketchPlane selects the sketch created for a new part. Nil leaves\nthe current value unchanged on write and means unavailable on read.\n```"]
-    pub startup_sketch_plane: Option<std::boxed::Box<crate::types::StartupSketchPlane>> => omitted("startupSketchPlane", "Option::is_none");
-#[doc = "```text\nLookAtSketchPlane controls whether entering a sketch faces its support plane.\nNil means unavailable on read and leaves the current setting unchanged on write.\n```"]
-    pub look_at_sketch_plane: Option<std::boxed::Box<bool>> => omitted("lookAtSketchPlane", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPatchDockableWindowControlsArgs is the request of [MethodDockableWindowsPatchControls]:\nmerge updated control specs into WindowId by Control.ID anywhere in its nested tree\n(updating values, readouts, plots, validation messages, or visibility without resending\nthe whole window).\n```"]
-pub struct PatchDockableWindowControlsArgs {
-    pub window_id: String => required("windowId");
-    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => required("controls");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPath3DInfo is one enumerated path from [MethodSketch3DPaths]: a maximal connected chain\nof line/arc segments — a sweep/loft rail. Index identifies it; Closed reports whether\nit forms a loop; Points is the number of ordered vertices.\n```"]
-pub struct Path3DInfo {
-    pub index: i64 => required("index");
-    pub closed: bool => required("closed");
-    pub points: i64 => required("points");
 }
 }

@@ -4,6 +4,42 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nWirePolyline is one wire's sampled polyline: flattened xyz triplets.\n```"]
+pub struct WirePolyline {
+    pub points: Option<Vec<f64>> => finite("points");
+    pub closed: bool => omitted("closed", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nWireframeDisplayModeOptionsView is the JSON shape of the wireframe-mode sub-options — a member\nof [DisplayModeOptionsView].\n```"]
+pub struct WireframeDisplayModeOptionsView {
+    pub depth_dimming: bool => required("depthDimming");
+    pub silhouettes: bool => required("silhouettes");
+    pub dimmed_hidden_edges: bool => required("dimmedHiddenEdges");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nWorkAxisInfo is one row of [MethodWorkAxesList]: a datum axis's identity and current\ngeometry (Origin point and unit Direction, in database units), whether it is one of the\norigin coordinate-system axes, its health, and its constructor Kind. Origin axes report\nIsOrigin=true.\n```"]
+pub struct WorkAxisInfo {
+    pub index: i64 => required("index");
+    pub name: String => required("name");
+    pub ref_: String => required("ref");
+#[doc = "```text\na types.WorkAxisKind value\n```"]
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+    pub origin: Option<Vec<f64>> => finite("origin");
+    pub direction: Option<Vec<f64>> => finite("direction");
+    pub is_origin: bool => required("isOrigin");
+#[doc = "```text\nhidden, consumer-tied datum (#1849)\n```"]
+    pub construction: bool => omitted("construction", "crate::json::is_zero");
+    pub healthy: bool => required("healthy");
+#[doc = "```text\nwhy Healthy is false (empty when healthy)\n```"]
+    pub reason: String => omitted("reason", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nWorkPlaneInfo is one row of [MethodWorkPlanesList]: a datum plane's identity and\ncurrent geometry (origin and unit normal, in model units), whether it is one of the\norigin coordinate-system planes, its health, its constructor Kind, and — for a user\nplane — the editable inputs [MethodWorkPlanesRedefine] accepts (its scalars and its\nre-pickable reference slots). Origin planes report no scalars/slots (not redefinable).\n```"]
 pub struct WorkPlaneInfo {
     pub index: i64 => required("index");

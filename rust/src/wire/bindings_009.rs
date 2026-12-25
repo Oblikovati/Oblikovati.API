@@ -124,6 +124,13 @@ pub struct EditHelixArgs {
 }
 
 generated_dto! {
+#[doc = "```text\nEditInPlaceArgs is the request of [MethodAssemblyEditInPlace]: edit the component at Path. Path has\nthe occurrence session id at each level, from the active assembly down to the component, so [4]\nedits a component of the active assembly and [4,9] a component of its subassembly 4. When a\nsubassembly is edited in place already, Path starts there and adds levels. The host refuses an\nempty Path, a suppressed or virtual component, and a component that is not a loaded part or assembly.\n```"]
+pub struct EditInPlaceArgs {
+    pub path: Option<Vec<u64>> => required("path");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nEditSheetArgs is the request of [MethodDrawingEditSheet]: change any subset of the name and the\npaper of a sheet. Sheet names the target (\"\" ⇒ active). Each pointer field is applied only when\npresent. Name must be unique in the drawing. Size and Orientation are types.SheetSize and\ntypes.SheetOrientation spellings. WidthMM and HeightMM apply only to the size \"custom\".\n```"]
 pub struct EditSheetArgs {
     pub sheet: String => omitted("sheet", "crate::json::is_zero");
@@ -453,13 +460,5 @@ generated_dto! {
 #[doc = "```text\nExplodeSketchBlockResult identifies the newly independent sketch entities in\ncreation order. The definition and other instances remain. Example:\nExplodeSketchBlockResult{EntityRefs: []uint64{7, 8}}.\n```"]
 pub struct ExplodeSketchBlockResult {
     pub entity_refs: Option<Vec<u64>> => required("entityRefs");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExportDXFArgs is the request of [MethodExportDXF]: the host-side path to write and the DXF\nversion to target. The active 2D sketch is exported. Version is a types.DXFVersion string\n(\"r2000\" or \"r2018\"); empty defaults to r2000.\n```"]
-pub struct ExportDXFArgs {
-    pub path: String => required("path");
-    pub version: String => omitted("version", "crate::json::is_zero");
 }
 }

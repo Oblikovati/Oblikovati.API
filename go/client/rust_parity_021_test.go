@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityThreadsResolve(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodThreadsResolve})
+	checkGoGroup(t, c, "Threads", "Resolve")
+}
+
+func TestRustParityThreadsTableQuery(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodThreadsTableQuery})
+	checkGoGroup(t, c, "Threads", "TableQuery")
+}
+
+func TestRustParityTransactionsAbort(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionAbort})
+	checkGoGroup(t, c, "Transactions", "Abort")
+}
+
+func TestRustParityTransactionsBegin(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionBegin})
+	checkGoGroup(t, c, "Transactions", "Begin")
+}
+
 func TestRustParityTransactionsEnd(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodTransactionEnd})
 	checkGoGroup(t, c, "Transactions", "End")
@@ -137,24 +157,4 @@ func TestRustParityTriadGet(t *testing.T) {
 func TestRustParityTriadHide(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodTriadHide})
 	checkGoGroup(t, c, "Triad", "Hide")
-}
-
-func TestRustParityTriadShow(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTriadShow})
-	checkGoGroup(t, c, "Triad", "Show")
-}
-
-func TestRustParityTriadUpdate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTriadUpdate})
-	checkGoGroup(t, c, "Triad", "Update")
-}
-
-func TestRustParityUIActivateEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIActivateEnvironment})
-	checkGoGroup(t, c, "UI", "ActivateEnvironment")
-}
-
-func TestRustParityUIActivateParallelEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIActivateParallelEnvironment})
-	checkGoGroup(t, c, "UI", "ActivateParallelEnvironment")
 }

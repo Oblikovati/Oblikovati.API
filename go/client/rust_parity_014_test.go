@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityMessagesList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodErrorsList})
+	checkGoGroup(t, c, "Messages", "List")
+}
+
+func TestRustParityMessagesRegisterBalloonTip(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBalloonTipRegister})
+	checkGoGroup(t, c, "Messages", "RegisterBalloonTip")
+}
+
+func TestRustParityMessagesShow(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodErrorsShow})
+	checkGoGroup(t, c, "Messages", "Show")
+}
+
+func TestRustParityMessagesShowBalloonTip(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBalloonTipShow})
+	checkGoGroup(t, c, "Messages", "ShowBalloonTip")
+}
+
 func TestRustParityMessagesShowPrompt(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPromptsShow})
 	checkGoGroup(t, c, "Messages", "ShowPrompt")
@@ -137,24 +157,4 @@ func TestRustParityModelTree(t *testing.T) {
 func TestRustParityOptionsGroups(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodOptionsListGroups})
 	checkGoGroup(t, c, "Options", "Groups")
-}
-
-func TestRustParityOptionsSetDisplay(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
-	checkGoGroup(t, c, "Options", "SetDisplay")
-}
-
-func TestRustParityOptionsSetGeneral(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
-	checkGoGroup(t, c, "Options", "SetGeneral")
-}
-
-func TestRustParityOptionsSetPart(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
-	checkGoGroup(t, c, "Options", "SetPart")
-}
-
-func TestRustParityOptionsSetSave(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
-	checkGoGroup(t, c, "Options", "SetSave")
 }

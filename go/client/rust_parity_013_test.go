@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityKeymapExport(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodKeymapExport})
+	checkGoGroup(t, c, "Keymap", "Export")
+}
+
+func TestRustParityKeymapImport(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodKeymapImport})
+	checkGoGroup(t, c, "Keymap", "Import")
+}
+
+func TestRustParityKeymapList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodKeymapList})
+	checkGoGroup(t, c, "Keymap", "List")
+}
+
+func TestRustParityKeymapReset(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodKeymapReset})
+	checkGoGroup(t, c, "Keymap", "Reset")
+}
+
 func TestRustParityKeymapResetAll(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodKeymapResetAll})
 	checkGoGroup(t, c, "Keymap", "ResetAll")
@@ -137,24 +157,4 @@ func TestRustParityMessagesClear(t *testing.T) {
 func TestRustParityMessagesEndSection(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodErrorsEndSection})
 	checkGoGroup(t, c, "Messages", "EndSection")
-}
-
-func TestRustParityMessagesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodErrorsList})
-	checkGoGroup(t, c, "Messages", "List")
-}
-
-func TestRustParityMessagesRegisterBalloonTip(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBalloonTipRegister})
-	checkGoGroup(t, c, "Messages", "RegisterBalloonTip")
-}
-
-func TestRustParityMessagesShow(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodErrorsShow})
-	checkGoGroup(t, c, "Messages", "Show")
-}
-
-func TestRustParityMessagesShowBalloonTip(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBalloonTipShow})
-	checkGoGroup(t, c, "Messages", "ShowBalloonTip")
 }

@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityDocumentsRemoveAttachment(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsRemoveAttachment})
+	checkGoGroup(t, c, "Documents", "RemoveAttachment")
+}
+
+func TestRustParityDocumentsRemoveInterest(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsRemoveInterest})
+	checkGoGroup(t, c, "Documents", "RemoveInterest")
+}
+
+func TestRustParityDocumentsRequiresUpdate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsRequiresUpdate})
+	checkGoGroup(t, c, "Documents", "RequiresUpdate")
+}
+
+func TestRustParityDocumentsSave(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsSave})
+	checkGoGroup(t, c, "Documents", "Save")
+}
+
 func TestRustParityDocumentsSaveAs(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsSaveAs})
 	checkGoGroup(t, c, "Documents", "SaveAs")
@@ -137,24 +157,4 @@ func TestRustParityDrawingAnnotationsAddRevisionCloud(t *testing.T) {
 func TestRustParityDrawingAnnotationsAddRevisionTable(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddRevTable})
 	checkGoGroup(t, c, "DrawingAnnotations", "AddRevisionTable")
-}
-
-func TestRustParityDrawingAnnotationsAddRevisionTag(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddRevTag})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddRevisionTag")
-}
-
-func TestRustParityDrawingAnnotationsAddSurfaceTexture(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddSurfaceText})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddSurfaceTexture")
-}
-
-func TestRustParityDrawingAnnotationsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsDelete})
-	checkGoGroup(t, c, "DrawingAnnotations", "Delete")
-}
-
-func TestRustParityDrawingAnnotationsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsList})
-	checkGoGroup(t, c, "DrawingAnnotations", "List")
 }

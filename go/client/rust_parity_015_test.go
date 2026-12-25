@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityOptionsSetDisplay(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
+	checkGoGroup(t, c, "Options", "SetDisplay")
+}
+
+func TestRustParityOptionsSetGeneral(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
+	checkGoGroup(t, c, "Options", "SetGeneral")
+}
+
+func TestRustParityOptionsSetPart(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
+	checkGoGroup(t, c, "Options", "SetPart")
+}
+
+func TestRustParityOptionsSetSave(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
+	checkGoGroup(t, c, "Options", "SetSave")
+}
+
 func TestRustParityOptionsSetSketch(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
 	checkGoGroup(t, c, "Options", "SetSketch")
@@ -137,24 +157,4 @@ func TestRustParityParametersSetExpressionList(t *testing.T) {
 func TestRustParityParametersSetGroupDisplayName(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodParametersGroupsSetDisplayName})
 	checkGoGroup(t, c, "Parameters", "SetGroupDisplayName")
-}
-
-func TestRustParityParametersSetSettings(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersSetSettings})
-	checkGoGroup(t, c, "Parameters", "SetSettings")
-}
-
-func TestRustParityParametersSetTolerance(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersSetTolerance})
-	checkGoGroup(t, c, "Parameters", "SetTolerance")
-}
-
-func TestRustParityParametersUpdate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersUpdate})
-	checkGoGroup(t, c, "Parameters", "Update")
-}
-
-func TestRustParityPartDesignViewsActivate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPartDesignViewsActivate})
-	checkGoGroup(t, c, "PartDesignViews", "Activate")
 }

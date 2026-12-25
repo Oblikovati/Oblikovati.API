@@ -4,6 +4,54 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetJointOriginArgs is the request of [MethodAssemblyJointsSetOrigin]: define one of a joint's two\norigins (#1973). Which is 1 or 2 (origin one or two). Mode is the types.AssemblyJointOriginMode\nspelling: \"infer\" (on the picked geometry), \"offset\" (shift by XOffset/YOffset in the frame's\nplane), or \"betweenTwoFaces\" (project to the midplane between FaceA and FaceB).\n```"]
+pub struct SetJointOriginArgs {
+    pub id: u64 => required("id");
+    pub which: i64 => required("which");
+    pub mode: String => required("mode");
+    pub x_offset: f64 => omitted_finite("xOffset", "crate::json::is_zero");
+    pub y_offset: f64 => omitted_finite("yOffset", "crate::json::is_zero");
+    pub face_a: crate::wire::ConstraintGeomRef => required("faceA");
+    pub face_b: crate::wire::ConstraintGeomRef => required("faceB");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetJointStateArgs is the request of [MethodAssemblyJointsSetState]: change any subset of the\njoint's seating and state (#1970/#1974). Each pointer field is applied only when present.\n```"]
+pub struct SetJointStateArgs {
+    pub id: u64 => required("id");
+    pub gap: Option<std::boxed::Box<f64>> => omitted_finite("gap", "Option::is_none");
+    pub linear_position: Option<std::boxed::Box<f64>> => omitted_finite("linearPosition", "Option::is_none");
+    pub angular_position: Option<std::boxed::Box<f64>> => omitted_finite("angularPosition", "Option::is_none");
+    pub locked: Option<std::boxed::Box<bool>> => omitted("locked", "Option::is_none");
+    pub protected: Option<std::boxed::Box<bool>> => omitted("protected", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetLayoutArgs is the request of [MethodViewsSetLayout]: how to tile the document's views.\n```"]
+pub struct SetLayoutArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub layout: crate::types::ViewLayout => required("layout");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetLightArgs is the request of [MethodLightingSetLight]: the index of the light to update\nand its new full state.\n```"]
+pub struct SetLightArgs {
+    pub index: i64 => required("index");
+    pub light: crate::wire::LightInfo => required("light");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetLightingStyleArgs is the request of [MethodLightingSetStyle]: the style to activate, by\nname (lighting styles are identified by name, not by an enum).\n```"]
+pub struct SetLightingStyleArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetManipulatorsArgs is the request of [MethodManipulatorsSet]: replace one\nadd-in gizmo's handle set (the declared-bulk precedent).\n```"]
 pub struct SetManipulatorsArgs {
     pub id: String => required("id");
@@ -413,52 +461,5 @@ pub struct SetViewLabelArgs {
     pub show_scale: Option<std::boxed::Box<bool>> => omitted("showScale", "Option::is_none");
     pub label_xmm: Option<std::boxed::Box<f64>> => omitted_finite("labelXmm", "Option::is_none");
     pub label_ymm: Option<std::boxed::Box<f64>> => omitted_finite("labelYmm", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetViewportLegendArgs is the request of [MethodClientGraphicsSetLegend].\n```"]
-pub struct SetViewportLegendArgs {
-    pub legend: crate::wire::ViewportLegendSpec => required("legend");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetVisibilityArgs hides or shows an occurrence within a design-view representation.\n```"]
-pub struct SetVisibilityArgs {
-    pub rep: u64 => required("rep");
-    pub occurrence: u64 => required("occurrence");
-    pub visible: bool => required("visible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetVisibleOccurrenceArgs is the request of [MethodAssemblySetVisible]: show (Visible=true) or\nhide the occurrence with id ID — a display override independent of any representation (#1975).\n```"]
-pub struct SetVisibleOccurrenceArgs {
-    pub id: u64 => required("id");
-    pub visible: bool => required("visible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetWorkFeatureVisibleArgs is the request of [MethodWorkFeaturesSetVisible]: show or hide the\ndatum work plane, axis, or point named by Ref (a \"plane/N\" / \"axis/N\" / \"point/N\" reference, or\nan origin-frame ref like \"origin/plane/xy\"). Visible=false hides it in the viewport. #1856.\n```"]
-pub struct SetWorkFeatureVisibleArgs {
-    pub ref_: String => required("ref");
-    pub visible: bool => required("visible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetWorkSurfaceVisibleArgs is the request of [MethodWorkSurfacesSetVisible]: set (not\ntoggle) the surface's visibility, so the call is idempotent for replication.\n```"]
-pub struct SetWorkSurfaceVisibleArgs {
-    pub index: i64 => required("index");
-    pub visible: bool => required("visible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetWorkspaceLayoutArgs is the request of [MethodUISetWorkspaceLayout].\n```"]
-pub struct SetWorkspaceLayoutArgs {
-    pub layout: crate::wire::WorkspaceLayoutSpec => required("layout");
 }
 }

@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityFeaturesAdd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFeaturesAdd})
+	checkGoGroup(t, c, "Features", "Add")
+}
+
+func TestRustParityFeaturesDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFeaturesDelete})
+	checkGoGroup(t, c, "Features", "Delete")
+}
+
+func TestRustParityFeaturesDependencies(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFeaturesDependencies})
+	checkGoGroup(t, c, "Features", "Dependencies")
+}
+
+func TestRustParityFeaturesEdit(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFeaturesEdit})
+	checkGoGroup(t, c, "Features", "Edit")
+}
+
 func TestRustParityFeaturesGet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFeaturesGet})
 	checkGoGroup(t, c, "Features", "Get")
@@ -137,24 +157,4 @@ func TestRustParityFontsList(t *testing.T) {
 func TestRustParityFreeformConvertToNurbs(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFreeformConvertToNurbs})
 	checkGoGroup(t, c, "Freeform", "ConvertToNurbs")
-}
-
-func TestRustParityFreeformCreaseEdges(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFreeformCreaseEdges})
-	checkGoGroup(t, c, "Freeform", "CreaseEdges")
-}
-
-func TestRustParityFreeformGetCage(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFreeformGetCage})
-	checkGoGroup(t, c, "Freeform", "GetCage")
-}
-
-func TestRustParityFreeformMoveVertices(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFreeformMoveVertices})
-	checkGoGroup(t, c, "Freeform", "MoveVertices")
-}
-
-func TestRustParityFreeformSetLevel(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFreeformSetLevel})
-	checkGoGroup(t, c, "Freeform", "SetLevel")
 }

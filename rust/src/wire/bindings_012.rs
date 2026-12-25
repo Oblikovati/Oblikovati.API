@@ -4,6 +4,21 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nHighlightSetItemsArgs is the request of [MethodModelHighlightSetAddItems]: add the given\nmodel references (from model.referenceKeys) to the named set.\n```"]
+pub struct HighlightSetItemsArgs {
+    pub name: String => required("name");
+    pub refs: Option<Vec<String>> => required("refs");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHighlightSetRefArgs addresses a highlight set by Name ([MethodModelHighlightSetDelete]).\n```"]
+pub struct HighlightSetRefArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nImportDWGArgs is the request of [MethodImportDWG]: the host-side path of a .dwg\nfile and the target work plane for a 2D drawing. Plane names a plane from\nlist_work_planes (e.g. \"XY Plane\", or a user work plane); empty defaults to the\nfirst origin plane. A non-planar drawing imports into a 3D sketch and ignores\nPlane. The DWG world origin maps onto the chosen plane's origin.\n```"]
 pub struct ImportDWGArgs {
     pub path: String => required("path");
@@ -76,6 +91,23 @@ generated_dto! {
 #[doc = "```text\nImportStyleLibraryArgs is the request of [MethodStylesImportLibrary]: the path to a style\nlibrary file to load into the cascade.\n```"]
 pub struct ImportStyleLibraryArgs {
     pub path: String => required("path");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nInPlaceEditLevel is one step from the top assembly to the edited component: the document id of the\nAssembly that contains the component, the component's Occurrence session id and Name there, and the\nDocument id of the component itself.\n```"]
+pub struct InPlaceEditLevel {
+    pub assembly: u64 => required("assembly");
+    pub occurrence: u64 => required("occurrence");
+    pub name: String => required("name");
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nInPlaceEditState is the reply of the edit-in-place methods: the Levels from the top assembly to the\nedited component, which is the last one. Levels is empty when the active document is not edited in\nplace. [MethodAssemblyReturnToParent] needs one level or more, and [MethodAssemblyReturnToTop] needs\ntwo or more, because the parent of the first level is the top.\n```"]
+pub struct InPlaceEditState {
+    pub levels: Option<Vec<crate::wire::InPlaceEditLevel>> => required("levels");
 }
 }
 
@@ -429,33 +461,5 @@ generated_dto! {
 #[doc = "```text\nListClientGraphicsResult is the response of [MethodClientGraphicsList].\n```"]
 pub struct ListClientGraphicsResult {
     pub groups: Option<Vec<crate::wire::ClientGraphicsInfo>> => required("groups");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListCommandsResult is the response of [MethodCommandsList].\n```"]
-pub struct ListCommandsResult {
-    pub commands: Option<Vec<crate::wire::CommandInfo>> => required("commands");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListConstraints3DResult is the response of [MethodSketch3DConstraints].\n```"]
-pub struct ListConstraints3DResult {
-    pub constraints: Option<Vec<crate::wire::Constraint3DInfo>> => required("constraints");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListConstraintsResult is the response of [MethodSketchConstraints].\n```"]
-pub struct ListConstraintsResult {
-    pub constraints: Option<Vec<crate::wire::ConstraintInfo>> => required("constraints");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDerivedParameterTablesResult is the response of\n[MethodParametersDerivedTablesList].\n```"]
-pub struct ListDerivedParameterTablesResult {
-    pub tables: Option<Vec<crate::wire::DerivedParameterTableInfo>> => omitted("tables", "crate::json::slice_is_empty");
 }
 }

@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityContactSolverSetEnabled(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodContactSolverSetEnabled})
+	checkGoGroup(t, c, "ContactSolver", "SetEnabled")
+}
+
+func TestRustParityContactSolverStatus(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodContactSolverStatus})
+	checkGoGroup(t, c, "ContactSolver", "Status")
+}
+
+func TestRustParityDSJointsAdd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDSJointsAdd})
+	checkGoGroup(t, c, "DSJoints", "Add")
+}
+
+func TestRustParityDSJointsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDSJointsDelete})
+	checkGoGroup(t, c, "DSJoints", "Delete")
+}
+
 func TestRustParityDSJointsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDSJointsList})
 	checkGoGroup(t, c, "DSJoints", "List")
@@ -137,24 +157,4 @@ func TestRustParityDisplaySettings(t *testing.T) {
 func TestRustParityDockableWindowsAppendLog(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDockableWindowsAppendLog})
 	checkGoGroup(t, c, "DockableWindows", "AppendLog")
-}
-
-func TestRustParityDockableWindowsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDockableWindowsDelete})
-	checkGoGroup(t, c, "DockableWindows", "Delete")
-}
-
-func TestRustParityDockableWindowsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDockableWindowsList})
-	checkGoGroup(t, c, "DockableWindows", "List")
-}
-
-func TestRustParityDockableWindowsPatchControls(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDockableWindowsPatchControls})
-	checkGoGroup(t, c, "DockableWindows", "PatchControls")
-}
-
-func TestRustParityDockableWindowsSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDockableWindowsSet})
-	checkGoGroup(t, c, "DockableWindows", "Set")
 }

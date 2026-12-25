@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityBodyConvexityEdges(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyConvexityEdges})
+	checkGoGroup(t, c, "Body", "ConvexityEdges")
+}
+
+func TestRustParityBodyDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyDelete})
+	checkGoGroup(t, c, "Body", "Delete")
+}
+
+func TestRustParityBodyEdgeEvaluate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyEdgeEvaluate})
+	checkGoGroup(t, c, "Body", "EdgeEvaluate")
+}
+
+func TestRustParityBodyEdgeGeometry(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyEdgeGeometry})
+	checkGoGroup(t, c, "Body", "EdgeGeometry")
+}
+
 func TestRustParityBodyExistingFacets(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBodyExistingFacets})
 	checkGoGroup(t, c, "Body", "ExistingFacets")
@@ -137,24 +157,4 @@ func TestRustParityClientApplicationsList(t *testing.T) {
 func TestRustParityClientApplicationsRegister(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodClientAppsRegister})
 	checkGoGroup(t, c, "ClientApplications", "Register")
-}
-
-func TestRustParityClientApplicationsUnregister(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodClientAppsUnregister})
-	checkGoGroup(t, c, "ClientApplications", "Unregister")
-}
-
-func TestRustParityClientExportDXF(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodExportDXF})
-	checkGoGroup(t, c, "Client", "ExportDXF")
-}
-
-func TestRustParityClientImportDWG(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodImportDWG})
-	checkGoGroup(t, c, "Client", "ImportDWG")
-}
-
-func TestRustParityClientImportDXF(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodImportDXF})
-	checkGoGroup(t, c, "Client", "ImportDXF")
 }

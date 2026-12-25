@@ -9,6 +9,9 @@ import (
 )
 
 var fixtureGroup16 = []fixtureType{
+	{"wire.SetAssemblyOptionsArgs", reflect.TypeFor[wire.SetAssemblyOptionsArgs]()},
+	{"wire.SetAssemblyParticipantPathsArgs", reflect.TypeFor[wire.SetAssemblyParticipantPathsArgs]()},
+	{"wire.SetAssemblyParticipantsArgs", reflect.TypeFor[wire.SetAssemblyParticipantsArgs]()},
 	{"wire.SetAttributeArgs", reflect.TypeFor[wire.SetAttributeArgs]()},
 	{"wire.SetBOMStructureArgs", reflect.TypeFor[wire.SetBOMStructureArgs]()},
 	{"wire.SetBOMStructureResult", reflect.TypeFor[wire.SetBOMStructureResult]()},
@@ -86,7 +89,4 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.SetSheetMetalStyleArgs", reflect.TypeFor[wire.SetSheetMetalStyleArgs]()},
 	{"wire.SetSheetRevisionArgs", reflect.TypeFor[wire.SetSheetRevisionArgs]()},
 	{"wire.SetSketch3DPropertyArgs", reflect.TypeFor[wire.SetSketch3DPropertyArgs]()},
-	{"wire.SetSketchCustomLineTypeArgs", reflect.TypeFor[wire.SetSketchCustomLineTypeArgs]()},
-	{"wire.SetSketchEntityFormatArgs", reflect.TypeFor[wire.SetSketchEntityFormatArgs]()},
-	{"wire.SetSketchPropertyArgs", reflect.TypeFor[wire.SetSketchPropertyArgs]()},
 }

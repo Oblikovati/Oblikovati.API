@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityDockableWindowsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDockableWindowsDelete})
+	checkGoGroup(t, c, "DockableWindows", "Delete")
+}
+
+func TestRustParityDockableWindowsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDockableWindowsList})
+	checkGoGroup(t, c, "DockableWindows", "List")
+}
+
+func TestRustParityDockableWindowsPatchControls(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDockableWindowsPatchControls})
+	checkGoGroup(t, c, "DockableWindows", "PatchControls")
+}
+
+func TestRustParityDockableWindowsSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDockableWindowsSet})
+	checkGoGroup(t, c, "DockableWindows", "Set")
+}
+
 func TestRustParityDockableWindowsSetReferences(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDockableWindowsSetReferences})
 	checkGoGroup(t, c, "DockableWindows", "SetReferences")
@@ -137,24 +157,4 @@ func TestRustParityDocumentsRebuild(t *testing.T) {
 func TestRustParityDocumentsRegisterSubType(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsRegisterSubType})
 	checkGoGroup(t, c, "Documents", "RegisterSubType")
-}
-
-func TestRustParityDocumentsRemoveAttachment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsRemoveAttachment})
-	checkGoGroup(t, c, "Documents", "RemoveAttachment")
-}
-
-func TestRustParityDocumentsRemoveInterest(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsRemoveInterest})
-	checkGoGroup(t, c, "Documents", "RemoveInterest")
-}
-
-func TestRustParityDocumentsRequiresUpdate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsRequiresUpdate})
-	checkGoGroup(t, c, "Documents", "RequiresUpdate")
-}
-
-func TestRustParityDocumentsSave(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsSave})
-	checkGoGroup(t, c, "Documents", "Save")
 }

@@ -9,6 +9,7 @@ import (
 )
 
 var fixtureGroup11 = []fixtureType{
+	{"wire.FeatureSlot", reflect.TypeFor[wire.FeatureSlot]()},
 	{"wire.FileDialogChosenEvent", reflect.TypeFor[wire.FileDialogChosenEvent]()},
 	{"wire.FileDialogHookPayload", reflect.TypeFor[wire.FileDialogHookPayload]()},
 	{"wire.FileDirtyEventPayload", reflect.TypeFor[wire.FileDirtyEventPayload]()},
@@ -73,6 +74,8 @@ var fixtureGroup11 = []fixtureType{
 	{"wire.ImportRequest", reflect.TypeFor[wire.ImportRequest]()},
 	{"wire.ImportResponse", reflect.TypeFor[wire.ImportResponse]()},
 	{"wire.ImportStyleLibraryArgs", reflect.TypeFor[wire.ImportStyleLibraryArgs]()},
+	{"wire.InPlaceEditLevel", reflect.TypeFor[wire.InPlaceEditLevel]()},
+	{"wire.InPlaceEditState", reflect.TypeFor[wire.InPlaceEditState]()},
 	{"wire.IncludeSketch2DArgs", reflect.TypeFor[wire.IncludeSketch2DArgs]()},
 	{"wire.IncludeSketch3DArgs", reflect.TypeFor[wire.IncludeSketch3DArgs]()},
 	{"wire.IncludeSketch3DResult", reflect.TypeFor[wire.IncludeSketch3DResult]()},
@@ -86,7 +89,4 @@ var fixtureGroup11 = []fixtureType{
 	{"wire.JointInfo", reflect.TypeFor[wire.JointInfo]()},
 	{"wire.JointLimits", reflect.TypeFor[wire.JointLimits]()},
 	{"wire.KeyedObjectRef", reflect.TypeFor[wire.KeyedObjectRef]()},
-	{"wire.KeyedObjectRefList", reflect.TypeFor[wire.KeyedObjectRefList]()},
-	{"wire.KeymapExport", reflect.TypeFor[wire.KeymapExport]()},
-	{"wire.LODInfo", reflect.TypeFor[wire.LODInfo]()},
 }

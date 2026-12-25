@@ -4,6 +4,53 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetViewportLegendArgs is the request of [MethodClientGraphicsSetLegend].\n```"]
+pub struct SetViewportLegendArgs {
+    pub legend: crate::wire::ViewportLegendSpec => required("legend");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetVisibilityArgs hides or shows an occurrence within a design-view representation.\n```"]
+pub struct SetVisibilityArgs {
+    pub rep: u64 => required("rep");
+    pub occurrence: u64 => required("occurrence");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetVisibleOccurrenceArgs is the request of [MethodAssemblySetVisible]: show (Visible=true) or\nhide the occurrence with id ID — a display override independent of any representation (#1975).\n```"]
+pub struct SetVisibleOccurrenceArgs {
+    pub id: u64 => required("id");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetWorkFeatureVisibleArgs is the request of [MethodWorkFeaturesSetVisible]: show or hide the\ndatum work plane, axis, or point named by Ref (a \"plane/N\" / \"axis/N\" / \"point/N\" reference, or\nan origin-frame ref like \"origin/plane/xy\"). Visible=false hides it in the viewport. #1856.\n```"]
+pub struct SetWorkFeatureVisibleArgs {
+    pub ref_: String => required("ref");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetWorkSurfaceVisibleArgs is the request of [MethodWorkSurfacesSetVisible]: set (not\ntoggle) the surface's visibility, so the call is idempotent for replication.\n```"]
+pub struct SetWorkSurfaceVisibleArgs {
+    pub index: i64 => required("index");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetWorkspaceLayoutArgs is the request of [MethodUISetWorkspaceLayout].\n```"]
+pub struct SetWorkspaceLayoutArgs {
+    pub layout: crate::wire::WorkspaceLayoutSpec => required("layout");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSettingsResult is the reply of getSettings/setSettings: the settings after the call.\n```"]
 pub struct SettingsResult {
     pub settings: crate::wire::FlatPatternSettings => required("settings");
@@ -393,60 +440,5 @@ pub struct SketchInferenceScopeView {
     pub sketch_index: i64 => required("sketchIndex");
     pub scope: crate::types::SketchInferenceScope => required("scope");
     pub entities: Option<Vec<u64>> => required("entities");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchInfo is one row of [MethodSketchList] and the result of [MethodSketchGet]: a\nsketch's identity, host plane label, visibility, entity count, remaining DOF, edit\nstate, health, and the display/solve overrides (color, line type/weight, defer).\n```"]
-pub struct SketchInfo {
-    pub index: i64 => required("index");
-    pub name: String => required("name");
-    pub plane: String => required("plane");
-    pub visible: bool => required("visible");
-    pub entity_count: i64 => required("entityCount");
-    pub dof: i64 => required("dof");
-    pub editing: bool => required("editing");
-    pub healthy: bool => required("healthy");
-#[doc = "```text\nConsumed reports whether a feature has consumed this sketch (drives browser nesting and\nthe delete guard); OwnedBy names the consuming feature (\"\" when not consumed); Shared\nreports the \"share sketch\" flag (a shared sketch stays top-level and reusable by\nseveral features). Enumerate the full dependent set with [MethodSketchDependents].\n```"]
-    pub consumed: bool => omitted("consumed", "crate::json::is_zero");
-    pub owned_by: String => omitted("ownedBy", "crate::json::is_zero");
-    pub shared: bool => omitted("shared", "crate::json::is_zero");
-    pub color: String => omitted("color", "crate::json::is_zero");
-    pub line_type: String => omitted("lineType", "crate::json::is_zero");
-    pub line_weight: f64 => omitted_finite("lineWeight", "crate::json::is_zero");
-    pub defer_updates: bool => omitted("deferUpdates", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchMoveDimensionChange describes a dimension in the exact planned revision.\nIndex is the index returned by sketch.dimensions for that same revision.\n```"]
-pub struct SketchMoveDimensionChange {
-    pub index: i64 => required("index");
-    pub before_expression: String => required("beforeExpression");
-    pub after_expression: String => required("afterExpression");
-    pub approval_required: bool => required("approvalRequired");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchMoveGeometricChange describes a relation proposed for removal.\nIndex is the index returned by sketch.constraints for that same revision.\n```"]
-pub struct SketchMoveGeometricChange {
-    pub index: i64 => required("index");
-    pub kind: String => required("kind");
-    pub entities: Option<Vec<u64>> => required("entities");
-    pub approval_required: bool => required("approvalRequired");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchOptionsView is the \"sketch\" group: the grid and click snapping. Spacing is\nin model/database units (cm) — unit-independent, like the stored preference.\n\nA setGroup write replaces only the fields carried here; the sketch options the host\nkeeps but does not expose (the heads-up display flags) survive it unchanged.\n```"]
-pub struct SketchOptionsView {
-    pub grid_spacing_cm: f64 => finite("gridSpacingCm");
-    pub grid_visible: bool => required("gridVisible");
-    pub grid_major_every: i64 => required("gridMajorEvery");
-    pub snap_to_points: bool => required("snapToPoints");
-    pub snap_to_grid: bool => required("snapToGrid");
-#[doc = "```text\nAutoProjectOrigin projects the part's origin centre point into every newly created\nsketch, giving it an anchor to constrain against at (0,0). On by default, so a client\nthat means to leave it alone must round-trip the value it read from getGroup rather\nthan send a zero SketchOptionsView (#2016).\n```"]
-    pub auto_project_origin: bool => required("autoProjectOrigin");
 }
 }

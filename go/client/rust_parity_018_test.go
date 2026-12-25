@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParitySketch3DEdit(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DEdit})
+	checkGoGroup(t, c, "Sketch3D", "Edit")
+}
+
+func TestRustParitySketch3DEditHelixDefinition(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DEditHelix})
+	checkGoGroup(t, c, "Sketch3D", "EditHelixDefinition")
+}
+
+func TestRustParitySketch3DEntities(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DEntities})
+	checkGoGroup(t, c, "Sketch3D", "Entities")
+}
+
+func TestRustParitySketch3DExitEdit(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DExitEdit})
+	checkGoGroup(t, c, "Sketch3D", "ExitEdit")
+}
+
 func TestRustParitySketch3DGet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketch3DGet})
 	checkGoGroup(t, c, "Sketch3D", "Get")
@@ -137,24 +157,4 @@ func TestRustParitySketchConstraints(t *testing.T) {
 func TestRustParitySketchCoordinateFrame(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchGetCoordinateFrame})
 	checkGoGroup(t, c, "Sketch", "CoordinateFrame")
-}
-
-func TestRustParitySketchCopyTo(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchCopyTo})
-	checkGoGroup(t, c, "Sketch", "CopyTo")
-}
-
-func TestRustParitySketchCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchCreate})
-	checkGoGroup(t, c, "Sketch", "Create")
-}
-
-func TestRustParitySketchCreateBlockDefinition(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchBlockDefinitionCreate})
-	checkGoGroup(t, c, "Sketch", "CreateBlockDefinition")
-}
-
-func TestRustParitySketchDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchDelete})
-	checkGoGroup(t, c, "Sketch", "Delete")
 }

@@ -3,6 +3,42 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_FEATURES_ADD: &str = "features.add";
+
+pub const METHOD_FEATURES_DELETE: &str = "features.delete";
+
+pub const METHOD_FEATURES_DEPENDENCIES: &str = "features.dependencies";
+
+pub const METHOD_FEATURES_EDIT: &str = "features.edit";
+
+pub const METHOD_FEATURES_GET: &str = "features.get";
+
+pub const METHOD_FEATURES_LIST: &str = "features.list";
+
+pub const METHOD_FEATURES_RENAME: &str = "features.rename";
+
+pub const METHOD_FEATURES_REORDER: &str = "features.reorder";
+
+pub const METHOD_FEATURES_SET_SUPPRESSED: &str = "features.setSuppressed";
+
+pub const METHOD_FILES_GET: &str = "files.get";
+
+pub const METHOD_FILES_LIST_REFERENCES: &str = "files.listReferences";
+
+pub const METHOD_FILES_REPLACE_REFERENCE: &str = "files.replaceReference";
+
+pub const METHOD_FLAT_PATTERN_ACTIVATE_ORIENTATION: &str = "flatPattern.activateOrientation";
+
+pub const METHOD_FLAT_PATTERN_ADD_CENTERLINE: &str = "flatPattern.addCenterline";
+
+pub const METHOD_FLAT_PATTERN_ADD_ORIENTATION: &str = "flatPattern.addOrientation";
+
+pub const METHOD_FLAT_PATTERN_DELETE_CENTERLINE: &str = "flatPattern.deleteCenterline";
+
+pub const METHOD_FLAT_PATTERN_DELETE_ORIENTATION: &str = "flatPattern.deleteOrientation";
+
+pub const METHOD_FLAT_PATTERN_EDGES_OF_TYPE: &str = "flatPattern.edgesOfType";
+
 pub const METHOD_FLAT_PATTERN_FACES: &str = "flatPattern.faces";
 
 pub const METHOD_FLAT_PATTERN_GET_SETTINGS: &str = "flatPattern.getSettings";
@@ -427,39 +463,3 @@ pub const METHOD_SKETCH_DELETE_CONSTRAINT: &str = "sketch.deleteConstraint";
 pub const METHOD_SKETCH_DELETE_DIMENSION: &str = "sketch.deleteDimension";
 
 pub const METHOD_SKETCH_DEPENDENTS: &str = "sketch.dependents";
-
-pub const METHOD_SKETCH_DIMENSIONS: &str = "sketch.dimensions";
-
-pub const METHOD_SKETCH_DRIVE_DIMENSION: &str = "sketch.driveDimension";
-
-pub const METHOD_SKETCH_EDIT: &str = "sketch.edit";
-
-pub const METHOD_SKETCH_EDIT_TEXT: &str = "sketch.editText";
-
-pub const METHOD_SKETCH_ENTITIES: &str = "sketch.entities";
-
-pub const METHOD_SKETCH_EXIT_EDIT: &str = "sketch.exitEdit";
-
-pub const METHOD_SKETCH_EXPLODE_BLOCK_INSTANCE: &str = "sketch.explodeBlockInstance";
-
-pub const METHOD_SKETCH_GET: &str = "sketch.get";
-
-pub const METHOD_SKETCH_GET_COORDINATE_FRAME: &str = "sketch.getCoordinateFrame";
-
-pub const METHOD_SKETCH_GET_CUSTOM_LINE_TYPE: &str = "sketch.getCustomLineType";
-
-pub const METHOD_SKETCH_GET_ENTITY_FORMAT: &str = "sketch.getEntityFormat";
-
-pub const METHOD_SKETCH_GET_FORMAT_MODES: &str = "sketch.getFormatModes";
-
-pub const METHOD_SKETCH_GET_INFERENCE_OPTIONS: &str = "sketch.getInferenceOptions";
-
-pub const METHOD_SKETCH_GET_INFERENCE_SCOPE: &str = "sketch.getInferenceScope";
-
-pub const METHOD_SKETCH_GET_TEXT: &str = "sketch.getText";
-
-pub const METHOD_SKETCH_LIST: &str = "sketch.list";
-
-pub const METHOD_SKETCH_LIST_BLOCK_INSTANCES: &str = "sketch.blockInstances";
-
-pub const METHOD_SKETCH_MOVE_DIMENSION: &str = "sketch.moveDimension";

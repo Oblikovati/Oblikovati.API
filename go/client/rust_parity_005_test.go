@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityClientApplicationsUnregister(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientAppsUnregister})
+	checkGoGroup(t, c, "ClientApplications", "Unregister")
+}
+
+func TestRustParityClientExportDXF(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodExportDXF})
+	checkGoGroup(t, c, "Client", "ExportDXF")
+}
+
+func TestRustParityClientImportDWG(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodImportDWG})
+	checkGoGroup(t, c, "Client", "ImportDWG")
+}
+
+func TestRustParityClientImportDXF(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodImportDXF})
+	checkGoGroup(t, c, "Client", "ImportDXF")
+}
+
 func TestRustParityClientImportPDF(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodImportPDF})
 	checkGoGroup(t, c, "Client", "ImportPDF")
@@ -137,24 +157,4 @@ func TestRustParityContactSetsList(t *testing.T) {
 func TestRustParityContactSetsRemoveMember(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodContactSetsRemoveMember})
 	checkGoGroup(t, c, "ContactSets", "RemoveMember")
-}
-
-func TestRustParityContactSolverSetEnabled(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodContactSolverSetEnabled})
-	checkGoGroup(t, c, "ContactSolver", "SetEnabled")
-}
-
-func TestRustParityContactSolverStatus(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodContactSolverStatus})
-	checkGoGroup(t, c, "ContactSolver", "Status")
-}
-
-func TestRustParityDSJointsAdd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDSJointsAdd})
-	checkGoGroup(t, c, "DSJoints", "Add")
-}
-
-func TestRustParityDSJointsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDSJointsDelete})
-	checkGoGroup(t, c, "DSJoints", "Delete")
 }

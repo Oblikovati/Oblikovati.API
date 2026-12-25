@@ -4,6 +4,33 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nLogLineSpec is one structured entry in a PanelLogView streaming solver console.\n```"]
+pub struct LogLineSpec {
+    pub text: String => required("text");
+    pub severity: crate::types::MessageSeverity => omitted("severity", "crate::json::is_zero");
+    pub timestamp: String => omitted("timestamp", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLogRecord is one entry of the host operation trace. A record is either an operation entry\n(Method set — a router call, with DurationMicros and OK/Error/Panic) or a structured log\nentry (Method empty — a captured slog record with Message). Panic carries the recovered\nvalue and Stack the goroutine stack when a handler panicked (the kernel-bug signal).\n```"]
+pub struct LogRecord {
+    pub seq: u64 => required("seq");
+#[doc = "```text\nUnix ms when the record was created\n```"]
+    pub time_millis: i64 => required("timeMillis");
+#[doc = "```text\ndebug|info|warn|error\n```"]
+    pub level: String => required("level");
+    pub method: String => omitted("method", "crate::json::is_zero");
+    pub duration_micros: i64 => omitted("durationMicros", "crate::json::is_zero");
+    pub ok: bool => omitted("ok", "crate::json::is_zero");
+    pub message: String => omitted("message", "crate::json::is_zero");
+    pub error: String => omitted("error", "crate::json::is_zero");
+    pub panic: String => omitted("panic", "crate::json::is_zero");
+    pub stack: String => omitted("stack", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nLogsResult is the response of [MethodLogsTail]: the matching records oldest-first, the\nnext cursor to poll with (the highest Seq seen, or SinceSeq when none matched), and\nDropped — how many records aged out of the ring buffer before this poll (a hint that the\ncaller polled too slowly to see everything).\n```"]
 pub struct LogsResult {
     pub records: Option<Vec<crate::wire::LogRecord>> => required("records");
@@ -297,6 +324,8 @@ pub const METHOD_ASSEMBLY_DERIVE_UPDATE: &str = "assembly.deriveUpdate";
 
 pub const METHOD_ASSEMBLY_DRIVE_PREVIEW: &str = "assemblyDrive.preview";
 
+pub const METHOD_ASSEMBLY_EDIT_IN_PLACE: &str = "assembly.editInPlace";
+
 pub const METHOD_ASSEMBLY_FEATURES_ADD: &str = "assemblyFeatures.add";
 
 pub const METHOD_ASSEMBLY_FEATURES_ADD_CHAMFER: &str = "assemblyFeatures.addChamfer";
@@ -329,6 +358,8 @@ pub const METHOD_ASSEMBLY_FEATURES_SET_SUPPRESSED: &str = "assemblyFeatures.setS
 pub const METHOD_ASSEMBLY_GET_END_OF_FEATURES: &str = "assembly.getEndOfFeatures";
 
 pub const METHOD_ASSEMBLY_GROUND: &str = "assembly.ground";
+
+pub const METHOD_ASSEMBLY_IN_PLACE_STATE: &str = "assembly.inPlaceState";
 
 pub const METHOD_ASSEMBLY_JOINTS_ADD_BALL: &str = "assemblyJoints.addBall";
 
@@ -386,6 +417,10 @@ pub const METHOD_ASSEMBLY_REMOVE: &str = "assembly.remove";
 
 pub const METHOD_ASSEMBLY_REPLACE: &str = "assembly.replace";
 
+pub const METHOD_ASSEMBLY_RETURN_TO_PARENT: &str = "assembly.returnToParent";
+
+pub const METHOD_ASSEMBLY_RETURN_TO_TOP: &str = "assembly.returnToTop";
+
 pub const METHOD_ASSEMBLY_SET_BOM_STRUCTURE: &str = "assembly.setBOMStructure";
 
 pub const METHOD_ASSEMBLY_SET_END_OF_FEATURES: &str = "assembly.setEndOfFeatures";
@@ -427,39 +462,3 @@ pub const METHOD_BODY_BIND_TRANSIENT_KEY: &str = "body.bindTransientKey";
 pub const METHOD_BODY_CALCULATE_FACETS: &str = "body.calculateFacets";
 
 pub const METHOD_BODY_CALCULATE_STROKES: &str = "body.calculateStrokes";
-
-pub const METHOD_BODY_CONVEXITY_EDGES: &str = "body.convexityEdges";
-
-pub const METHOD_BODY_DELETE: &str = "body.delete";
-
-pub const METHOD_BODY_EDGE_EVALUATE: &str = "body.edgeEvaluate";
-
-pub const METHOD_BODY_EDGE_GEOMETRY: &str = "body.edgeGeometry";
-
-pub const METHOD_BODY_EXISTING_FACETS: &str = "body.existingFacets";
-
-pub const METHOD_BODY_EXISTING_STROKES: &str = "body.existingStrokes";
-
-pub const METHOD_BODY_FACE_EVALUATE: &str = "body.faceEvaluate";
-
-pub const METHOD_BODY_FACE_GEOMETRY: &str = "body.faceGeometry";
-
-pub const METHOD_BODY_FACET_TOLERANCES: &str = "body.facetTolerances";
-
-pub const METHOD_BODY_FIND_USING_RAY: &str = "body.findUsingRay";
-
-pub const METHOD_BODY_IS_POINT_INSIDE: &str = "body.isPointInside";
-
-pub const METHOD_BODY_LIST: &str = "body.list";
-
-pub const METHOD_BODY_LOCATE_USING_POINT: &str = "body.locateUsingPoint";
-
-pub const METHOD_BODY_MINIMUM_DISTANCE: &str = "body.minimumDistance";
-
-pub const METHOD_BODY_PHYSICAL_PROPS: &str = "body.physicalProperties";
-
-pub const METHOD_BODY_RANGE_BOX: &str = "body.rangeBox";
-
-pub const METHOD_BODY_RENAME: &str = "body.rename";
-
-pub const METHOD_BODY_SET_VISIBLE: &str = "body.setVisible";

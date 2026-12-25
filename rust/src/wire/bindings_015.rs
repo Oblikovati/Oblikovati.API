@@ -3,6 +3,42 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_BODY_CONVEXITY_EDGES: &str = "body.convexityEdges";
+
+pub const METHOD_BODY_DELETE: &str = "body.delete";
+
+pub const METHOD_BODY_EDGE_EVALUATE: &str = "body.edgeEvaluate";
+
+pub const METHOD_BODY_EDGE_GEOMETRY: &str = "body.edgeGeometry";
+
+pub const METHOD_BODY_EXISTING_FACETS: &str = "body.existingFacets";
+
+pub const METHOD_BODY_EXISTING_STROKES: &str = "body.existingStrokes";
+
+pub const METHOD_BODY_FACE_EVALUATE: &str = "body.faceEvaluate";
+
+pub const METHOD_BODY_FACE_GEOMETRY: &str = "body.faceGeometry";
+
+pub const METHOD_BODY_FACET_TOLERANCES: &str = "body.facetTolerances";
+
+pub const METHOD_BODY_FIND_USING_RAY: &str = "body.findUsingRay";
+
+pub const METHOD_BODY_IS_POINT_INSIDE: &str = "body.isPointInside";
+
+pub const METHOD_BODY_LIST: &str = "body.list";
+
+pub const METHOD_BODY_LOCATE_USING_POINT: &str = "body.locateUsingPoint";
+
+pub const METHOD_BODY_MINIMUM_DISTANCE: &str = "body.minimumDistance";
+
+pub const METHOD_BODY_PHYSICAL_PROPS: &str = "body.physicalProperties";
+
+pub const METHOD_BODY_RANGE_BOX: &str = "body.rangeBox";
+
+pub const METHOD_BODY_RENAME: &str = "body.rename";
+
+pub const METHOD_BODY_SET_VISIBLE: &str = "body.setVisible";
+
 pub const METHOD_BODY_SHELLS: &str = "body.shells";
 
 pub const METHOD_BODY_STROKE_TOLERANCES: &str = "body.strokeTolerances";
@@ -426,39 +462,3 @@ pub const METHOD_EXPORT_DXF: &str = "export.dxf";
 pub const METHOD_FACE_CALCULATE_FACETS: &str = "face.calculateFacets";
 
 pub const METHOD_FACE_CALCULATE_STROKES: &str = "face.calculateStrokes";
-
-pub const METHOD_FEATURES_ADD: &str = "features.add";
-
-pub const METHOD_FEATURES_DELETE: &str = "features.delete";
-
-pub const METHOD_FEATURES_DEPENDENCIES: &str = "features.dependencies";
-
-pub const METHOD_FEATURES_EDIT: &str = "features.edit";
-
-pub const METHOD_FEATURES_GET: &str = "features.get";
-
-pub const METHOD_FEATURES_LIST: &str = "features.list";
-
-pub const METHOD_FEATURES_RENAME: &str = "features.rename";
-
-pub const METHOD_FEATURES_REORDER: &str = "features.reorder";
-
-pub const METHOD_FEATURES_SET_SUPPRESSED: &str = "features.setSuppressed";
-
-pub const METHOD_FILES_GET: &str = "files.get";
-
-pub const METHOD_FILES_LIST_REFERENCES: &str = "files.listReferences";
-
-pub const METHOD_FILES_REPLACE_REFERENCE: &str = "files.replaceReference";
-
-pub const METHOD_FLAT_PATTERN_ACTIVATE_ORIENTATION: &str = "flatPattern.activateOrientation";
-
-pub const METHOD_FLAT_PATTERN_ADD_CENTERLINE: &str = "flatPattern.addCenterline";
-
-pub const METHOD_FLAT_PATTERN_ADD_ORIENTATION: &str = "flatPattern.addOrientation";
-
-pub const METHOD_FLAT_PATTERN_DELETE_CENTERLINE: &str = "flatPattern.deleteCenterline";
-
-pub const METHOD_FLAT_PATTERN_DELETE_ORIENTATION: &str = "flatPattern.deleteOrientation";
-
-pub const METHOD_FLAT_PATTERN_EDGES_OF_TYPE: &str = "flatPattern.edgesOfType";

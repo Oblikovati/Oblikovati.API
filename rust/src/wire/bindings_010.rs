@@ -4,6 +4,14 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nExportDXFArgs is the request of [MethodExportDXF]: the host-side path to write and the DXF\nversion to target. The active 2D sketch is exported. Version is a types.DXFVersion string\n(\"r2000\" or \"r2018\"); empty defaults to r2000.\n```"]
+pub struct ExportDXFArgs {
+    pub path: String => required("path");
+    pub version: String => omitted("version", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nExportDXFResult is the response of [MethodExportDXF]: how many sketch curves were written.\n```"]
 pub struct ExportDXFResult {
     pub entity_count: i64 => required("entityCount");
@@ -446,20 +454,5 @@ pub struct FileResolutionEventPayload {
     pub type_: String => required("type");
     pub requested_name: String => required("requestedName");
     pub resolved_name: String => omitted("resolvedName", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFindByAttributeArgs is the request of [MethodAttributesFind]: locate the open documents carrying\nan attribute in Set; restrict to a given Name when it is non-empty.\n```"]
-pub struct FindByAttributeArgs {
-    pub set: String => required("set");
-    pub name: String => omitted("name", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFindByAttributeResult is the response of [MethodAttributesFind]: every match across open documents.\n```"]
-pub struct FindByAttributeResult {
-    pub matches: Option<Vec<crate::wire::AttributeMatch>> => required("matches");
 }
 }

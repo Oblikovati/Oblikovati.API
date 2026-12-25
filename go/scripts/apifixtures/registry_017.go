@@ -9,6 +9,9 @@ import (
 )
 
 var fixtureGroup17 = []fixtureType{
+	{"wire.SetSketchCustomLineTypeArgs", reflect.TypeFor[wire.SetSketchCustomLineTypeArgs]()},
+	{"wire.SetSketchEntityFormatArgs", reflect.TypeFor[wire.SetSketchEntityFormatArgs]()},
+	{"wire.SetSketchPropertyArgs", reflect.TypeFor[wire.SetSketchPropertyArgs]()},
 	{"wire.SetSketchSettingsArgs", reflect.TypeFor[wire.SetSketchSettingsArgs]()},
 	{"wire.SetSplineHandleArgs", reflect.TypeFor[wire.SetSplineHandleArgs]()},
 	{"wire.SetStandardArgs", reflect.TypeFor[wire.SetStandardArgs]()},
@@ -86,7 +89,4 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.StringResult", reflect.TypeFor[wire.StringResult]()},
 	{"wire.StrokeSetResult", reflect.TypeFor[wire.StrokeSetResult]()},
 	{"wire.StyleChangedEvent", reflect.TypeFor[wire.StyleChangedEvent]()},
-	{"wire.StyleLibrariesResult", reflect.TypeFor[wire.StyleLibrariesResult]()},
-	{"wire.StyleLibraryInfo", reflect.TypeFor[wire.StyleLibraryInfo]()},
-	{"wire.SubmitCommandLineArgs", reflect.TypeFor[wire.SubmitCommandLineArgs]()},
 }

@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityFreeformCreaseEdges(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFreeformCreaseEdges})
+	checkGoGroup(t, c, "Freeform", "CreaseEdges")
+}
+
+func TestRustParityFreeformGetCage(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFreeformGetCage})
+	checkGoGroup(t, c, "Freeform", "GetCage")
+}
+
+func TestRustParityFreeformMoveVertices(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFreeformMoveVertices})
+	checkGoGroup(t, c, "Freeform", "MoveVertices")
+}
+
+func TestRustParityFreeformSetLevel(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFreeformSetLevel})
+	checkGoGroup(t, c, "Freeform", "SetLevel")
+}
+
 func TestRustParityGraphicsColorMappers(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodClientGraphicsListMappers})
 	checkGoGroup(t, c, "Graphics", "ColorMappers")
@@ -137,24 +157,4 @@ func TestRustParityInteractionState(t *testing.T) {
 func TestRustParityInterferenceAnalyze(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodInterferenceAnalyze})
 	checkGoGroup(t, c, "Interference", "Analyze")
-}
-
-func TestRustParityKeymapExport(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodKeymapExport})
-	checkGoGroup(t, c, "Keymap", "Export")
-}
-
-func TestRustParityKeymapImport(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodKeymapImport})
-	checkGoGroup(t, c, "Keymap", "Import")
-}
-
-func TestRustParityKeymapList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodKeymapList})
-	checkGoGroup(t, c, "Keymap", "List")
-}
-
-func TestRustParityKeymapReset(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodKeymapReset})
-	checkGoGroup(t, c, "Keymap", "Reset")
 }
