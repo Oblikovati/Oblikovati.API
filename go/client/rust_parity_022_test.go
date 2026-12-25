@@ -9,6 +9,56 @@ import (
 	"testing"
 )
 
+func TestRustParityTriadShow(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTriadShow})
+	checkGoGroup(t, c, "Triad", "Show")
+}
+
+func TestRustParityTriadUpdate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTriadUpdate})
+	checkGoGroup(t, c, "Triad", "Update")
+}
+
+func TestRustParityUIActivateEnvironment(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIActivateEnvironment})
+	checkGoGroup(t, c, "UI", "ActivateEnvironment")
+}
+
+func TestRustParityUIActivateParallelEnvironment(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIActivateParallelEnvironment})
+	checkGoGroup(t, c, "UI", "ActivateParallelEnvironment")
+}
+
+func TestRustParityUIExitParallelEnvironment(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIExitParallelEnvironment})
+	checkGoGroup(t, c, "UI", "ExitParallelEnvironment")
+}
+
+func TestRustParityUIMarkingMenu(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIGetMarkingMenu})
+	checkGoGroup(t, c, "UI", "MarkingMenu")
+}
+
+func TestRustParityUIObjectVisibility(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIGetObjectVisibility})
+	checkGoGroup(t, c, "UI", "ObjectVisibility")
+}
+
+func TestRustParityUIRegisterEnvironment(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIRegisterEnvironment})
+	checkGoGroup(t, c, "UI", "RegisterEnvironment")
+}
+
+func TestRustParityUIRegisterParallelEnvironment(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIRegisterParallelEnvironment})
+	checkGoGroup(t, c, "UI", "RegisterParallelEnvironment")
+}
+
+func TestRustParityUISearch(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUISearch})
+	checkGoGroup(t, c, "UI", "Search")
+}
+
 func TestRustParityUISetContextMenu(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUISetContextMenu})
 	checkGoGroup(t, c, "UI", "SetContextMenu")
@@ -107,54 +157,4 @@ func TestRustParityViewCaptureWindow(t *testing.T) {
 func TestRustParityViewClick(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodViewportClick})
 	checkGoGroup(t, c, "View", "Click")
-}
-
-func TestRustParityViewClippingPlanes(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewGetClippingPlanes})
-	checkGoGroup(t, c, "View", "ClippingPlanes")
-}
-
-func TestRustParityViewDisplayMode(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewGetDisplayMode})
-	checkGoGroup(t, c, "View", "DisplayMode")
-}
-
-func TestRustParityViewListDisplayModes(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewListDisplayModes})
-	checkGoGroup(t, c, "View", "ListDisplayModes")
-}
-
-func TestRustParityViewPressKey(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewportKey})
-	checkGoGroup(t, c, "View", "PressKey")
-}
-
-func TestRustParityViewScroll(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewportScroll})
-	checkGoGroup(t, c, "View", "Scroll")
-}
-
-func TestRustParityViewSetCamera(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewSetCamera})
-	checkGoGroup(t, c, "View", "SetCamera")
-}
-
-func TestRustParityViewSetClippingPlanes(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewSetClippingPlanes})
-	checkGoGroup(t, c, "View", "SetClippingPlanes")
-}
-
-func TestRustParityViewSetDisplayMode(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewSetDisplayMode})
-	checkGoGroup(t, c, "View", "SetDisplayMode")
-}
-
-func TestRustParityViewSetMeshColors(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewportSetMeshColors})
-	checkGoGroup(t, c, "View", "SetMeshColors")
-}
-
-func TestRustParityViewSetNormalDebug(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewportSetNormalDebug})
-	checkGoGroup(t, c, "View", "SetNormalDebug")
 }

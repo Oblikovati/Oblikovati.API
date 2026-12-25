@@ -4,6 +4,99 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nHelixShapeRow is one station of a variable-shape helix. Diameter and Pitch\nare unit-bearing lengths; exactly one of Height (unit-bearing length from\nthe helix base) or Revolution (turn count from the start) positions the\nstation, matching the definition's shape kind. Empty fields interpolate\nbetween neighboring rows.\n```"]
+pub struct HelixShapeRow {
+    pub diameter: String => omitted("diameter", "crate::json::is_zero");
+    pub pitch: String => omitted("pitch", "crate::json::is_zero");
+    pub height: String => omitted("height", "crate::json::is_zero");
+    pub revolution: f64 => omitted_finite("revolution", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHelpPathResult is the response of [MethodHelpPath]: a source's registered base.\n```"]
+pub struct HelpPathResult {
+    pub source: String => omitted("source", "crate::json::is_zero");
+    pub base: String => required("base");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHighlightSetInfo is one highlight set's summary: its name, \"#rrggbb\" colour, and how many\nreferences it holds. The response of create/addItems/setColor and a row of the list.\n```"]
+pub struct HighlightSetInfo {
+    pub name: String => required("name");
+    pub color: String => required("color");
+    pub count: i64 => required("count");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHighlightSetItemsArgs is the request of [MethodModelHighlightSetAddItems]: add the given\nmodel references (from model.referenceKeys) to the named set.\n```"]
+pub struct HighlightSetItemsArgs {
+    pub name: String => required("name");
+    pub refs: Option<Vec<String>> => required("refs");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHighlightSetRefArgs addresses a highlight set by Name ([MethodModelHighlightSetDelete]).\n```"]
+pub struct HighlightSetRefArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nImportDWGArgs is the request of [MethodImportDWG]: the host-side path of a .dwg\nfile and the target work plane for a 2D drawing. Plane names a plane from\nlist_work_planes (e.g. \"XY Plane\", or a user work plane); empty defaults to the\nfirst origin plane. A non-planar drawing imports into a 3D sketch and ignores\nPlane. The DWG world origin maps onto the chosen plane's origin.\n```"]
+pub struct ImportDWGArgs {
+    pub path: String => required("path");
+    pub plane: String => omitted("plane", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nImportDWGResult is the response of [MethodImportDWG]: whether the drawing landed\nin a 3D sketch (vs a 2D sketch on the chosen plane), how many curve entities were\nadded, and any per-entity warnings (unmapped/undecodable objects that were\nskipped).\n```"]
+pub struct ImportDWGResult {
+    pub is3_d: bool => required("is3D");
+    pub entity_count: i64 => required("entityCount");
+    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nImportDXFArgs is the request of [MethodImportDXF]: the host-side path of a .dxf file and\nthe target work plane for a 2D drawing. Plane names a plane from list_work_planes (e.g.\n\"XY Plane\", or a user work plane); empty defaults to the first origin plane. A non-planar\ndrawing imports into a 3D sketch and ignores Plane. The DXF world origin maps onto the\nchosen plane's origin. (DXF is DWG's open text sibling; the import behaves identically.)\n```"]
+pub struct ImportDXFArgs {
+    pub path: String => required("path");
+    pub plane: String => omitted("plane", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nImportDXFResult is the response of [MethodImportDXF]: whether the drawing landed in a 3D\nsketch (vs a 2D sketch on the chosen plane), how many curve entities were added, and any\nper-entity warnings (unmapped/undecodable objects that were skipped).\n```"]
+pub struct ImportDXFResult {
+    pub is3_d: bool => required("is3D");
+    pub entity_count: i64 => required("entityCount");
+    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nImportPDFArgs is the request of [MethodImportPDF]: the host-side path of a vector\n.pdf file and the target work plane for its 2D geometry. Plane names a plane from\nlist_work_planes (e.g. \"XY Plane\", or a user work plane); empty defaults to the\nfirst origin plane. Every page imports onto the same plane (one 2D sketch per page),\nthe PDF page origin mapping onto the plane origin.\n```"]
+pub struct ImportPDFArgs {
+    pub path: String => required("path");
+    pub plane: String => omitted("plane", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nImportPDFResult is the response of [MethodImportPDF]: whether any page landed in a 3D\nsketch (always false for the page-flat PDFs this importer targets, but kept parallel\nto the DWG/DXF results), how many curve entities were added across all pages, and any\nper-page warnings (unsupported operators, skipped text/raster content, or pages that\ncould not be decoded).\n```"]
+pub struct ImportPDFResult {
+    pub is3_d: bool => required("is3D");
+    pub entity_count: i64 => required("entityCount");
+    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nImportRequest is the request of [MethodDocumentsImport]: read the file at Path\n(interpreted as Format — an [oblikovati.org/api/types.ExchangeFormat] string) into the\nactive part as an imported-body feature. Options carries free-form translator knobs\n(e.g. \"weldTolerance\"); unknown keys are ignored.\n```"]
 pub struct ImportRequest {
     pub path: String => required("path");
@@ -25,6 +118,23 @@ generated_dto! {
 #[doc = "```text\nImportStyleLibraryArgs is the request of [MethodStylesImportLibrary]: the path to a style\nlibrary file to load into the cascade.\n```"]
 pub struct ImportStyleLibraryArgs {
     pub path: String => required("path");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nInPlaceEditLevel is one step from the top assembly to the edited component: the document id of the\nAssembly that contains the component, the component's Occurrence session id and Name there, and the\nDocument id of the component itself.\n```"]
+pub struct InPlaceEditLevel {
+    pub assembly: u64 => required("assembly");
+    pub occurrence: u64 => required("occurrence");
+    pub name: String => required("name");
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nInPlaceEditState is the reply of the edit-in-place methods: the Levels from the top assembly to the\nedited component, which is the last one. Levels is empty when the active document is not edited in\nplace. [MethodAssemblyReturnToParent] needs one level or more, and [MethodAssemblyReturnToTop] needs\ntwo or more, because the parent of the first level is the top.\n```"]
+pub struct InPlaceEditState {
+    pub levels: Option<Vec<crate::wire::InPlaceEditLevel>> => required("levels");
 }
 }
 
@@ -350,110 +460,5 @@ generated_dto! {
 #[doc = "```text\nListBlockDefinitionsResult is the response of [MethodSketchBlockDefinitionList]:\nevery block definition of the active part's component definition.\n```"]
 pub struct ListBlockDefinitionsResult {
     pub definitions: Option<Vec<crate::wire::SketchBlockDefinitionInfo>> => required("definitions");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListBlockInstancesResult is the response of [MethodSketchListBlockInstances].\n```"]
-pub struct ListBlockInstancesResult {
-    pub instances: Option<Vec<crate::wire::SketchBlockInfo>> => required("instances");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListBrowserPanesResult is the response of [MethodBrowserListPanes]: every add-in\npane in creation order (the built-in Model pane is not listed — it is the\ndocument tree, served by model.tree).\n```"]
-pub struct ListBrowserPanesResult {
-    pub panes: Option<Vec<crate::wire::BrowserPaneSpec>> => required("panes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListClientApplicationsResult is the response of [MethodClientAppsList], in\nregistration order.\n```"]
-pub struct ListClientApplicationsResult {
-    pub clients: Option<Vec<crate::wire::ClientApplicationInfo>> => required("clients");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListClientGraphicsResult is the response of [MethodClientGraphicsList].\n```"]
-pub struct ListClientGraphicsResult {
-    pub groups: Option<Vec<crate::wire::ClientGraphicsInfo>> => required("groups");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListCommandsResult is the response of [MethodCommandsList].\n```"]
-pub struct ListCommandsResult {
-    pub commands: Option<Vec<crate::wire::CommandInfo>> => required("commands");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListConstraints3DResult is the response of [MethodSketch3DConstraints].\n```"]
-pub struct ListConstraints3DResult {
-    pub constraints: Option<Vec<crate::wire::Constraint3DInfo>> => required("constraints");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListConstraintsResult is the response of [MethodSketchConstraints].\n```"]
-pub struct ListConstraintsResult {
-    pub constraints: Option<Vec<crate::wire::ConstraintInfo>> => required("constraints");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDerivedParameterTablesResult is the response of\n[MethodParametersDerivedTablesList].\n```"]
-pub struct ListDerivedParameterTablesResult {
-    pub tables: Option<Vec<crate::wire::DerivedParameterTableInfo>> => omitted("tables", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDimensions3DResult is the response of [MethodSketch3DDimensions].\n```"]
-pub struct ListDimensions3DResult {
-    pub dimensions: Option<Vec<crate::wire::Dimension3DInfo>> => required("dimensions");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDimensionsResult is the response of [MethodSketchDimensions].\n```"]
-pub struct ListDimensionsResult {
-    pub dimensions: Option<Vec<crate::wire::DimensionInfo>> => required("dimensions");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDisplayModesResult is the response of [MethodViewListDisplayModes].\n```"]
-pub struct ListDisplayModesResult {
-    pub modes: Option<Vec<crate::wire::DisplayModeInfo>> => required("modes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDockableWindowsResult is the response of [MethodDockableWindowsList], in\ncreation order.\n```"]
-pub struct ListDockableWindowsResult {
-    pub windows: Option<Vec<crate::wire::DockableWindowSpec>> => required("windows");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDocumentFileReferencesArgs is the request of\n[MethodDocumentsListFileReferences]: the session id of the document whose\nfile references to enumerate.\n```"]
-pub struct ListDocumentFileReferencesArgs {
-    pub document: u64 => required("document");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDocumentFileReferencesResult is the response of\n[MethodDocumentsListFileReferences].\n```"]
-pub struct ListDocumentFileReferencesResult {
-    pub references: Option<Vec<crate::wire::DocumentFileReferenceInfo>> => required("references");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDocumentInterestsArgs is the request of [MethodDocumentsListInterests].\n```"]
-pub struct ListDocumentInterestsArgs {
-    pub document: u64 => required("document");
 }
 }

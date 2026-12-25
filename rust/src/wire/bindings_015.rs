@@ -3,6 +3,126 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_ASSEMBLY_SET_VISIBLE: &str = "assembly.setVisible";
+
+pub const METHOD_ASSEMBLY_SHRINKWRAP_CREATE: &str = "assembly.shrinkwrapCreate";
+
+pub const METHOD_ASSEMBLY_SUBSTITUTE: &str = "assembly.substitute";
+
+pub const METHOD_ASSEMBLY_SUPPRESS: &str = "assembly.suppress";
+
+pub const METHOD_ASSEMBLY_TRANSFORM: &str = "assembly.transform";
+
+pub const METHOD_ATTRIBUTES_DELETE: &str = "attributes.delete";
+
+pub const METHOD_ATTRIBUTES_FIND: &str = "attributes.find";
+
+pub const METHOD_ATTRIBUTES_GET: &str = "attributes.get";
+
+pub const METHOD_ATTRIBUTES_LIST: &str = "attributes.list";
+
+pub const METHOD_ATTRIBUTES_LIST_SETS: &str = "attributes.listSets";
+
+pub const METHOD_ATTRIBUTES_SET: &str = "attributes.set";
+
+pub const METHOD_BALLOON_TIP_REGISTER: &str = "balloonTip.register";
+
+pub const METHOD_BALLOON_TIP_SHOW: &str = "balloonTip.show";
+
+pub const METHOD_BODY_BIND_TRANSIENT_KEY: &str = "body.bindTransientKey";
+
+pub const METHOD_BODY_CALCULATE_FACETS: &str = "body.calculateFacets";
+
+pub const METHOD_BODY_CALCULATE_STROKES: &str = "body.calculateStrokes";
+
+pub const METHOD_BODY_CONVEXITY_EDGES: &str = "body.convexityEdges";
+
+pub const METHOD_BODY_DELETE: &str = "body.delete";
+
+pub const METHOD_BODY_EDGE_EVALUATE: &str = "body.edgeEvaluate";
+
+pub const METHOD_BODY_EDGE_GEOMETRY: &str = "body.edgeGeometry";
+
+pub const METHOD_BODY_EXISTING_FACETS: &str = "body.existingFacets";
+
+pub const METHOD_BODY_EXISTING_STROKES: &str = "body.existingStrokes";
+
+pub const METHOD_BODY_FACE_EVALUATE: &str = "body.faceEvaluate";
+
+pub const METHOD_BODY_FACE_GEOMETRY: &str = "body.faceGeometry";
+
+pub const METHOD_BODY_FACET_TOLERANCES: &str = "body.facetTolerances";
+
+pub const METHOD_BODY_FIND_USING_RAY: &str = "body.findUsingRay";
+
+pub const METHOD_BODY_IS_POINT_INSIDE: &str = "body.isPointInside";
+
+pub const METHOD_BODY_LIST: &str = "body.list";
+
+pub const METHOD_BODY_LOCATE_USING_POINT: &str = "body.locateUsingPoint";
+
+pub const METHOD_BODY_MINIMUM_DISTANCE: &str = "body.minimumDistance";
+
+pub const METHOD_BODY_PHYSICAL_PROPS: &str = "body.physicalProperties";
+
+pub const METHOD_BODY_RANGE_BOX: &str = "body.rangeBox";
+
+pub const METHOD_BODY_RENAME: &str = "body.rename";
+
+pub const METHOD_BODY_SET_VISIBLE: &str = "body.setVisible";
+
+pub const METHOD_BODY_SHELLS: &str = "body.shells";
+
+pub const METHOD_BODY_STROKE_TOLERANCES: &str = "body.strokeTolerances";
+
+pub const METHOD_BODY_VALIDATE: &str = "body.validate";
+
+pub const METHOD_BODY_WIRES: &str = "body.wires";
+
+pub const METHOD_BREP_BOOLEAN: &str = "brep.boolean";
+
+pub const METHOD_BREP_COPY: &str = "brep.copy";
+
+pub const METHOD_BREP_CREATE_FROM_DEFINITION: &str = "brep.createFromDefinition";
+
+pub const METHOD_BREP_CREATE_PRIMITIVE: &str = "brep.createPrimitive";
+
+pub const METHOD_BREP_DELETE: &str = "brep.delete";
+
+pub const METHOD_BREP_DELETE_FACES: &str = "brep.deleteFaces";
+
+pub const METHOD_BREP_DESCRIBE: &str = "brep.describe";
+
+pub const METHOD_BREP_IDENTICAL_BODIES: &str = "brep.identicalBodies";
+
+pub const METHOD_BREP_IMPRINT: &str = "brep.imprint";
+
+pub const METHOD_BREP_LIST: &str = "brep.list";
+
+pub const METHOD_BREP_OFFSET_FACES: &str = "brep.offsetFaces";
+
+pub const METHOD_BREP_RULED_SURFACE: &str = "brep.ruledSurface";
+
+pub const METHOD_BREP_SECTION_WITH_PLANE: &str = "brep.sectionWithPlane";
+
+pub const METHOD_BREP_SILHOUETTE: &str = "brep.silhouette";
+
+pub const METHOD_BREP_SPLIT_FACES: &str = "brep.splitFaces";
+
+pub const METHOD_BREP_STITCH: &str = "brep.stitch";
+
+pub const METHOD_BREP_TO_DEFINITION: &str = "brep.toDefinition";
+
+pub const METHOD_BREP_TRANSFORM: &str = "brep.transform";
+
+pub const METHOD_BROWSER_DELETE_PANE: &str = "browser.deletePane";
+
+pub const METHOD_BROWSER_LIST_PANES: &str = "browser.listPanes";
+
+pub const METHOD_BROWSER_SET_PANE: &str = "browser.setPane";
+
+pub const METHOD_CLIENT_APPS_LIST: &str = "clientApps.list";
+
 pub const METHOD_CLIENT_APPS_REGISTER: &str = "clientApps.register";
 
 pub const METHOD_CLIENT_APPS_UNREGISTER: &str = "clientApps.unregister";
@@ -245,6 +365,8 @@ pub const METHOD_DRAWING_ANNOTATIONS_DELETE: &str = "drawingAnnotations.delete";
 
 pub const METHOD_DRAWING_ANNOTATIONS_LIST: &str = "drawingAnnotations.list";
 
+pub const METHOD_DRAWING_COPY_SHEET: &str = "drawing.copySheet";
+
 pub const METHOD_DRAWING_DEFINE_SHEET_FORMAT: &str = "drawing.defineSheetFormat";
 
 pub const METHOD_DRAWING_DIMENSIONS_ADD_ANGULAR: &str = "drawingDimensions.addAngular";
@@ -275,9 +397,13 @@ pub const METHOD_DRAWING_DIMENSIONS_SET_TEXT_STYLE: &str = "drawingDimensions.se
 
 pub const METHOD_DRAWING_DIMENSIONS_SET_TOLERANCE: &str = "drawingDimensions.setTolerance";
 
+pub const METHOD_DRAWING_EDIT_SHEET: &str = "drawing.editSheet";
+
 pub const METHOD_DRAWING_EXPORT_DXF: &str = "drawing.exportDXF";
 
 pub const METHOD_DRAWING_LIST_SHEETS: &str = "drawing.listSheets";
+
+pub const METHOD_DRAWING_PASTE_SHEET: &str = "drawing.pasteSheet";
 
 pub const METHOD_DRAWING_REMOVE_SHEET: &str = "drawing.removeSheet";
 
@@ -331,134 +457,8 @@ pub const METHOD_DRAWING_VIEWS_CURVES: &str = "drawingViews.curves";
 
 pub const METHOD_DRAWING_VIEWS_DELETE: &str = "drawingViews.delete";
 
+pub const METHOD_DRAWING_VIEWS_DELETE_BREAK: &str = "drawingViews.deleteBreak";
+
 pub const METHOD_DRAWING_VIEWS_LIST: &str = "drawingViews.list";
 
 pub const METHOD_DRAWING_VIEWS_REMOVE_CROP: &str = "drawingViews.removeCrop";
-
-pub const METHOD_DRAWING_VIEWS_ROTATE: &str = "drawingViews.rotate";
-
-pub const METHOD_DRAWING_VIEWS_SET_DISPLAY: &str = "drawingViews.setDisplay";
-
-pub const METHOD_DRAWING_VIEWS_SET_LABEL: &str = "drawingViews.setLabel";
-
-pub const METHOD_ENVIRONMENT_GET: &str = "environment.get";
-
-pub const METHOD_ENVIRONMENT_LIST_PRESETS: &str = "environment.listPresets";
-
-pub const METHOD_ENVIRONMENT_LOAD_IMAGE: &str = "environment.loadImage";
-
-pub const METHOD_ENVIRONMENT_SET: &str = "environment.set";
-
-pub const METHOD_ERRORS_ADD_MESSAGE: &str = "errors.addMessage";
-
-pub const METHOD_ERRORS_BEGIN_SECTION: &str = "errors.beginSection";
-
-pub const METHOD_ERRORS_CLEAR: &str = "errors.clear";
-
-pub const METHOD_ERRORS_END_SECTION: &str = "errors.endSection";
-
-pub const METHOD_ERRORS_LIST: &str = "errors.list";
-
-pub const METHOD_ERRORS_SHOW: &str = "errors.show";
-
-pub const METHOD_EXPORT_DXF: &str = "export.dxf";
-
-pub const METHOD_FACE_CALCULATE_FACETS: &str = "face.calculateFacets";
-
-pub const METHOD_FACE_CALCULATE_STROKES: &str = "face.calculateStrokes";
-
-pub const METHOD_FEATURES_ADD: &str = "features.add";
-
-pub const METHOD_FEATURES_DELETE: &str = "features.delete";
-
-pub const METHOD_FEATURES_DEPENDENCIES: &str = "features.dependencies";
-
-pub const METHOD_FEATURES_EDIT: &str = "features.edit";
-
-pub const METHOD_FEATURES_GET: &str = "features.get";
-
-pub const METHOD_FEATURES_LIST: &str = "features.list";
-
-pub const METHOD_FEATURES_RENAME: &str = "features.rename";
-
-pub const METHOD_FEATURES_REORDER: &str = "features.reorder";
-
-pub const METHOD_FEATURES_SET_SUPPRESSED: &str = "features.setSuppressed";
-
-pub const METHOD_FILES_GET: &str = "files.get";
-
-pub const METHOD_FILES_LIST_REFERENCES: &str = "files.listReferences";
-
-pub const METHOD_FILES_REPLACE_REFERENCE: &str = "files.replaceReference";
-
-pub const METHOD_FLAT_PATTERN_ACTIVATE_ORIENTATION: &str = "flatPattern.activateOrientation";
-
-pub const METHOD_FLAT_PATTERN_ADD_CENTERLINE: &str = "flatPattern.addCenterline";
-
-pub const METHOD_FLAT_PATTERN_ADD_ORIENTATION: &str = "flatPattern.addOrientation";
-
-pub const METHOD_FLAT_PATTERN_DELETE_CENTERLINE: &str = "flatPattern.deleteCenterline";
-
-pub const METHOD_FLAT_PATTERN_DELETE_ORIENTATION: &str = "flatPattern.deleteOrientation";
-
-pub const METHOD_FLAT_PATTERN_EDGES_OF_TYPE: &str = "flatPattern.edgesOfType";
-
-pub const METHOD_FLAT_PATTERN_FACES: &str = "flatPattern.faces";
-
-pub const METHOD_FLAT_PATTERN_GET_SETTINGS: &str = "flatPattern.getSettings";
-
-pub const METHOD_FLAT_PATTERN_LIST_BEND_ORDER: &str = "flatPattern.listBendOrder";
-
-pub const METHOD_FLAT_PATTERN_LIST_CENTERLINES: &str = "flatPattern.listCenterlines";
-
-pub const METHOD_FLAT_PATTERN_LIST_ORIENTATIONS: &str = "flatPattern.listOrientations";
-
-pub const METHOD_FLAT_PATTERN_LIST_PLATES: &str = "flatPattern.listPlates";
-
-pub const METHOD_FLAT_PATTERN_LIST_PUNCHES: &str = "flatPattern.listPunches";
-
-pub const METHOD_FLAT_PATTERN_MAP_ENTITY: &str = "flatPattern.mapEntity";
-
-pub const METHOD_FLAT_PATTERN_SET_BEND_ORDER: &str = "flatPattern.setBendOrder";
-
-pub const METHOD_FLAT_PATTERN_SET_SETTINGS: &str = "flatPattern.setSettings";
-
-pub const METHOD_FONTS_LIST: &str = "fonts.list";
-
-pub const METHOD_FREEFORM_CONVERT_TO_NURBS: &str = "freeform.convertToNurbs";
-
-pub const METHOD_FREEFORM_CREASE_EDGES: &str = "freeform.creaseEdges";
-
-pub const METHOD_FREEFORM_GET_CAGE: &str = "freeform.getCage";
-
-pub const METHOD_FREEFORM_MOVE_VERTICES: &str = "freeform.moveVertices";
-
-pub const METHOD_FREEFORM_SET_LEVEL: &str = "freeform.setLevel";
-
-pub const METHOD_GRAPHICS_NODE_SET_SELECTABLE: &str = "graphicsNode.setSelectable";
-
-pub const METHOD_GRAPHICS_NODE_SET_TRANSFORM: &str = "graphicsNode.setTransform";
-
-pub const METHOD_GRAPHICS_NODE_SET_VISIBLE: &str = "graphicsNode.setVisible";
-
-pub const METHOD_HELP_DISPLAY: &str = "help.display";
-
-pub const METHOD_HELP_PATH: &str = "help.path";
-
-pub const METHOD_HELP_REGISTER_CONTEXT: &str = "help.registerContext";
-
-pub const METHOD_IMPORT_DWG: &str = "import.dwg";
-
-pub const METHOD_IMPORT_DXF: &str = "import.dxf";
-
-pub const METHOD_IMPORT_PDF: &str = "import.pdf";
-
-pub const METHOD_INSPECT_DEVIATION_MAP: &str = "inspect.deviationMap";
-
-pub const METHOD_INSPECT_SET_DIAGNOSTIC_SHADING: &str = "inspect.setDiagnosticShading";
-
-pub const METHOD_INTERACTION_BEGIN_PICK: &str = "interaction.beginPick";
-
-pub const METHOD_INTERACTION_CANCEL_PICK: &str = "interaction.cancelPick";
-
-pub const METHOD_INTERACTION_GRAPHICS_CLEAR: &str = "interactionGraphics.clear";

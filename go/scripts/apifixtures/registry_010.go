@@ -9,12 +9,16 @@ import (
 )
 
 var fixtureGroup10 = []fixtureType{
+	{"wire.DocumentSubTypeInfo", reflect.TypeFor[wire.DocumentSubTypeInfo]()},
+	{"wire.DocumentUnitsInfo", reflect.TypeFor[wire.DocumentUnitsInfo]()},
+	{"wire.DragContext", reflect.TypeFor[wire.DragContext]()},
 	{"wire.DrawingAnnotationInfo", reflect.TypeFor[wire.DrawingAnnotationInfo]()},
 	{"wire.DrawingCurveSegment", reflect.TypeFor[wire.DrawingCurveSegment]()},
 	{"wire.DrawingDimensionInfo", reflect.TypeFor[wire.DrawingDimensionInfo]()},
 	{"wire.DrawingSketchInfo", reflect.TypeFor[wire.DrawingSketchInfo]()},
 	{"wire.DrawingSketchResult", reflect.TypeFor[wire.DrawingSketchResult]()},
 	{"wire.DrawingViewInfo", reflect.TypeFor[wire.DrawingViewInfo]()},
+	{"wire.DriveCollision", reflect.TypeFor[wire.DriveCollision]()},
 	{"wire.DriveDimensionArgs", reflect.TypeFor[wire.DriveDimensionArgs]()},
 	{"wire.DriveFrame", reflect.TypeFor[wire.DriveFrame]()},
 	{"wire.DriveJointArgs", reflect.TypeFor[wire.DriveJointArgs]()},
@@ -30,6 +34,8 @@ var fixtureGroup10 = []fixtureType{
 	{"wire.EditCommittedEvent", reflect.TypeFor[wire.EditCommittedEvent]()},
 	{"wire.EditFeatureArgs", reflect.TypeFor[wire.EditFeatureArgs]()},
 	{"wire.EditHelixArgs", reflect.TypeFor[wire.EditHelixArgs]()},
+	{"wire.EditInPlaceArgs", reflect.TypeFor[wire.EditInPlaceArgs]()},
+	{"wire.EditSheetArgs", reflect.TypeFor[wire.EditSheetArgs]()},
 	{"wire.EditSketch3DResult", reflect.TypeFor[wire.EditSketch3DResult]()},
 	{"wire.EditSketchResult", reflect.TypeFor[wire.EditSketchResult]()},
 	{"wire.EditTextArgs", reflect.TypeFor[wire.EditTextArgs]()},
@@ -83,10 +89,4 @@ var fixtureGroup10 = []fixtureType{
 	{"wire.FeatureRefArgs", reflect.TypeFor[wire.FeatureRefArgs]()},
 	{"wire.FeatureRepick", reflect.TypeFor[wire.FeatureRepick]()},
 	{"wire.FeatureScalar", reflect.TypeFor[wire.FeatureScalar]()},
-	{"wire.FeatureSlot", reflect.TypeFor[wire.FeatureSlot]()},
-	{"wire.FileDialogChosenEvent", reflect.TypeFor[wire.FileDialogChosenEvent]()},
-	{"wire.FileDialogHookPayload", reflect.TypeFor[wire.FileDialogHookPayload]()},
-	{"wire.FileDirtyEventPayload", reflect.TypeFor[wire.FileDirtyEventPayload]()},
-	{"wire.FileInfo", reflect.TypeFor[wire.FileInfo]()},
-	{"wire.FileMetadataEntry", reflect.TypeFor[wire.FileMetadataEntry]()},
 }

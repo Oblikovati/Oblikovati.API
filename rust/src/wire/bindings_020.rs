@@ -4,6 +4,126 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nParameterUpdateArgs is the request of [MethodParametersUpdate]: presentation\nand exposure mutations for one parameter. Nil fields are left unchanged.\nDisplayFormat and ModelValueType take wire spellings; CustomPropertyFormat\nreplaces the whole format when present. DisabledActionTypes, when present,\nreplaces the whole disabled-action mask with the given list of action\nspellings (types.ActionType.Names(); an empty list clears it) — #1853.\n```"]
+pub struct ParameterUpdateArgs {
+    pub name: String => required("name");
+    pub comment: Option<std::boxed::Box<String>> => omitted("comment", "Option::is_none");
+    pub is_key: Option<std::boxed::Box<bool>> => omitted("isKey", "Option::is_none");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+    pub precision: Option<std::boxed::Box<i64>> => omitted("precision", "Option::is_none");
+    pub display_format: Option<std::boxed::Box<String>> => omitted("displayFormat", "Option::is_none");
+    pub exposed_as_property: Option<std::boxed::Box<bool>> => omitted("exposedAsProperty", "Option::is_none");
+    pub model_value_type: Option<std::boxed::Box<String>> => omitted("modelValueType", "Option::is_none");
+    pub disabled_action_types: Option<std::boxed::Box<Option<Vec<String>>>> => omitted("disabledActionTypes", "Option::is_none");
+    pub custom_property_format: Option<std::boxed::Box<crate::wire::CustomPropertyFormatInfo>> => omitted("customPropertyFormat", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPartDesignViewInfo describes one persisted part view. IDs are nonzero, unique\nwithin the part and stable across save and reopen. Primary is the built-in view\nand remains present. A new part lists Primary, Isometric, Front, Top and Right\nin that order. BuiltIn marks those initial entries. Exactly one view is active.\nNames are nonempty, contain no NUL, and are unique by exact spelling within the part; case differences remain\ndistinct. Camera is absent until one is captured. Body visibility is addressed\nby sorted, distinct persistent body keys; an empty set is encoded as an empty\narray. Origin datum visibility is not a body override. HiddenCollectionIDs\nlists sorted, distinct Browser Collection IDs hidden in this view and is\nomitted when empty.\nStandardOrientation identifies a standard orientation when no camera has been\ncaptured; zero means no standard orientation. A captured camera takes precedence.\nActivating a view applies its stored camera, body visibility, and collection\nvisibility together; an unresolved reference is an error and does not change\nthe active view.\nExample: `view := wire.PartDesignViewInfo{ID: 1, Name: \"Primary\", Primary: true, Active: true}`.\n```"]
+pub struct PartDesignViewInfo {
+    pub id: u64 => required("id");
+    pub name: String => required("name");
+    pub built_in: bool => required("builtIn");
+    pub primary: bool => required("primary");
+    pub active: bool => required("active");
+    pub locked: bool => required("locked");
+    pub published: bool => required("published");
+    pub autosave_camera: bool => required("autosaveCamera");
+    pub annotation_scale: crate::types::PartAnnotationScale => required("annotationScale");
+    pub standard_orientation: crate::types::ViewOrientationTypeEnum => omitted("standardOrientation", "crate::json::is_zero");
+    pub camera: Option<std::boxed::Box<crate::types::PartDesignViewCamera>> => omitted("camera", "Option::is_none");
+    pub hidden_body_keys: Option<Vec<String>> => required("hiddenBodyKeys");
+    pub hidden_collection_i_ds: Option<Vec<String>> => omitted("hiddenCollectionIds", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPartDesignViewRef selects one view in the active part document.\nExample: `ref := wire.PartDesignViewRef{ID: 1}`.\n```"]
+pub struct PartDesignViewRef {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPartDesignViewResult returns one view after an operation.\nExample: `result := wire.PartDesignViewResult{View: wire.PartDesignViewInfo{ID: 1}}`.\n```"]
+pub struct PartDesignViewResult {
+    pub view: crate::wire::PartDesignViewInfo => required("view");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPartDesignViewsResult lists the views in creation order.\nExample: `result := wire.PartDesignViewsResult{Views: []wire.PartDesignViewInfo{}}`.\n```"]
+pub struct PartDesignViewsResult {
+    pub views: Option<Vec<crate::wire::PartDesignViewInfo>> => required("views");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPartOptionsView is the \"part\" group: part-modeling defaults.\n```"]
+pub struct PartOptionsView {
+    pub chamfer_flat_corners: bool => required("chamferFlatCorners");
+#[doc = "```text\nStartupSketchPlane selects the sketch created for a new part. Nil leaves\nthe current value unchanged on write and means unavailable on read.\n```"]
+    pub startup_sketch_plane: Option<std::boxed::Box<crate::types::StartupSketchPlane>> => omitted("startupSketchPlane", "Option::is_none");
+#[doc = "```text\nLookAtSketchPlane controls whether entering a sketch faces its support plane.\nNil means unavailable on read and leaves the current setting unchanged on write.\n```"]
+    pub look_at_sketch_plane: Option<std::boxed::Box<bool>> => omitted("lookAtSketchPlane", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPatchDockableWindowControlsArgs is the request of [MethodDockableWindowsPatchControls]:\nmerge updated control specs into WindowId by Control.ID anywhere in its nested tree\n(updating values, readouts, plots, validation messages, or visibility without resending\nthe whole window).\n```"]
+pub struct PatchDockableWindowControlsArgs {
+    pub window_id: String => required("windowId");
+    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => required("controls");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPath3DInfo is one enumerated path from [MethodSketch3DPaths]: a maximal connected chain\nof line/arc segments — a sweep/loft rail. Index identifies it; Closed reports whether\nit forms a loop; Points is the number of ordered vertices.\n```"]
+pub struct Path3DInfo {
+    pub index: i64 => required("index");
+    pub closed: bool => required("closed");
+    pub points: i64 => required("points");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPatternElementInfo is one element of a persistent occurrence pattern (#1976): its position\nin arrangement order, whether it is suppressed, and whether its placement was individually\nrepositioned off the regular grid. Element 0 is the seed.\n```"]
+pub struct PatternElementInfo {
+    pub index: i64 => required("index");
+    pub suppressed: bool => required("suppressed");
+    pub repositioned: bool => required("repositioned");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPatternInfo is a persistent occurrence pattern (#1976): its session id, name, arrangement\nkind (\"circular\"/\"rectangular\"), the whole-pattern suppression state (\"all\"/\"none\"/\"some\"),\nand its elements. It is returned by patternCreate and the edit ops, and listed by patternList.\n```"]
+pub struct PatternInfo {
+    pub id: u64 => required("id");
+    pub name: String => required("name");
+    pub kind: String => required("kind");
+    pub suppression: String => required("suppression");
+    pub elements: Option<Vec<crate::wire::PatternElementInfo>> => required("elements");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPatternListResult is the reply of [MethodAssemblyPatternList]: every persistent pattern in\nthe active assembly.\n```"]
+pub struct PatternListResult {
+    pub patterns: Option<Vec<crate::wire::PatternInfo>> => required("patterns");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPlaceByDefinitionArgs is the request of [MethodAssemblyPlaceByDefinition]: place another\ninstance of the component that occurrence Source (by session id) already instances, under\nName at Transform — reusing the shared definition without re-resolving a document.\n```"]
+pub struct PlaceByDefinitionArgs {
+    pub source: u64 => required("source");
+    pub name: String => required("name");
+    pub transform: crate::types::Matrix => raw(rename = "transform");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nPlaceByDefinitionBatchArgs is the request of [MethodAssemblyPlaceByDefinitionBatch]: place MANY\ninstances of the component Source already instances, in one call. Placing copies one at a time\nbumps the assembly's geometry version per call, so a live host recomputes/re-tessellates per\nplacement — batching collapses that to a single recompute, the difference between minutes and\nseconds for a large (e.g. 10k-fastener) assembly.\n```"]
 pub struct PlaceByDefinitionBatchArgs {
     pub source: u64 => required("source");
@@ -85,7 +205,7 @@ pub struct PlotReferenceLine {
 }
 
 generated_dto! {
-#[doc = "```text\nPlotSeriesSpec is one 2D data series inside a [PanelPlotSpec]. YLow and YHigh supply the\nlower and upper bounds when Kind is [types.PlotSeriesErrorBand] (e.g. UQ confidence bands).\n```"]
+#[doc = "```text\nPlotSeriesSpec is one 2D data series inside a [PanelPlotSpec]. YLow and YHigh supply the\nlower and upper bounds when Kind is [types.PlotSeriesErrorBand] (e.g. UQ confidence bands).\n\nKeys makes the points selectable (Oblikovati/Oblikovati#4412). It has one stable identifier for\neach point of X, or it is empty. A click on a point with a key pushes a [PanelValueChangedEvent]\nwhose Value is that key, as for a table row. A point with an empty key, or a series without Keys,\nis not selectable. The same key in two series names the same item, and the host shows both points\nas selected. The host refuses a series that [PlotSeriesSpec.Validate] refuses.\n```"]
 pub struct PlotSeriesSpec {
     pub id: String => required("id");
     pub label: String => omitted("label", "crate::json::is_zero");
@@ -94,6 +214,7 @@ pub struct PlotSeriesSpec {
     pub y: Option<Vec<f64>> => omitted_finite("y", "crate::json::slice_is_empty");
     pub y_low: Option<Vec<f64>> => omitted_finite("yLow", "crate::json::slice_is_empty");
     pub y_high: Option<Vec<f64>> => omitted_finite("yHigh", "crate::json::slice_is_empty");
+    pub keys: Option<Vec<String>> => omitted("keys", "crate::json::slice_is_empty");
 }
 }
 
@@ -340,123 +461,5 @@ pub struct RedefineWorkPlaneArgs {
     pub grounded: Option<std::boxed::Box<bool>> => omitted("grounded", "Option::is_none");
 #[doc = "```text\ntwo corners [x,y,z] cm (#1851)\n```"]
     pub size: Option<Vec<Option<Vec<f64>>>> => omitted_finite("size", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRedefineWorkPlaneResult is the response of [MethodWorkPlanesRedefine]: the plane's refreshed\ninfo (new geometry/health and its still-editable scalars/slots). An unsatisfiable edit\nreports healthy=false rather than failing the call.\n```"]
-pub struct RedefineWorkPlaneResult {
-    pub plane: crate::wire::WorkPlaneInfo => required("plane");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nReferenceKeysResult is the response of [MethodModelReferenceKeys]: the active part's\ntopology per body, each entity carrying the persistent reference key consumed by the key\nconsumers (include, addSurfaceCurve, project geometry, attributes). It is how an add-in\nobtains a face/edge/vertex key without a viewport pick.\n```"]
-pub struct ReferenceKeysResult {
-    pub bodies: Option<Vec<crate::wire::BodyTopology>> => required("bodies");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegionPropertiesArgs is the request of [MethodSketchRegionProperties] and\n[MethodSketch3DRegionProperties]: which sketch, which profile (the index\nfrom [MethodSketchProfiles] / [MethodSketch3DProfiles]; the profile must be\nclosed — and planar, for the 3D method), and the desired computational\naccuracy ([oblikovati.org/api/types.Accuracy] wire spelling; empty ⇒ \"high\").\n```"]
-pub struct RegionPropertiesArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub profile_index: i64 => required("profileIndex");
-    pub accuracy: String => omitted("accuracy", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegionPropertiesResult is the response of [MethodSketchRegionProperties] and\n[MethodSketch3DRegionProperties]. All values are in database units (cm) on\nthe profile's plane, about the sketch origin unless stated otherwise:\n  - Area (cm², holes subtracted) and Perimeter (cm, holes' rims included);\n  - Centroid [x,y] (cm, in sketch-plane coordinates);\n  - MomentsOfInertia [Ixx, Iyy, Ixy] (cm⁴) about the centroid;\n  - PrincipalMoments [I1, I2] (cm⁴) and RotationAngle (radians CCW from the\n    sketch X axis to the first principal axis);\n  - PrincipalAxes the two unit axes [[x1,y1],[x2,y2]];\n  - Accuracy the wire spelling actually used.\n```"]
-pub struct RegionPropertiesResult {
-    pub area: f64 => finite("area");
-    pub perimeter: f64 => finite("perimeter");
-    pub centroid: Option<Vec<f64>> => finite("centroid");
-    pub moments_of_inertia: Option<Vec<f64>> => finite("momentsOfInertia");
-    pub principal_moments: Option<Vec<f64>> => finite("principalMoments");
-    pub rotation_angle: f64 => finite("rotationAngle");
-    pub principal_axes: Option<Vec<Option<Vec<f64>>>> => finite("principalAxes");
-    pub accuracy: String => required("accuracy");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterBalloonTipArgs is the request of [MethodBalloonTipRegister]: declare a\nnamed notification balloon. Registration is separate from showing so the per-user\n\"don't show again\" suppression has a stable id to remember.\n```"]
-pub struct RegisterBalloonTipArgs {
-    pub id: String => required("id");
-    pub title: String => required("title");
-    pub text: String => required("text");
-    pub icon: String => omitted("icon", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterClientApplicationArgs is the request of [MethodClientAppsRegister].\n```"]
-pub struct RegisterClientApplicationArgs {
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterClientApplicationResult is the response of [MethodClientAppsRegister]: the\nsession-unique id the client passes to [MethodClientAppsUnregister] when it\ndisconnects.\n```"]
-pub struct RegisterClientApplicationResult {
-    pub id: i64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterColorMapperArgs is the request of [MethodClientGraphicsRegisterMapper]: store a named,\nreusable color mapper that primitives reference by Name (via GraphicsPrimitive.MapperName)\ninstead of carrying an inline copy of the legend.\n```"]
-pub struct RegisterColorMapperArgs {
-    pub name: String => required("name");
-    pub mapper: crate::wire::GraphicsColorMapper => required("mapper");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterDocumentSubTypeArgs is the request of [MethodDocumentsRegisterSubType]:\nan add-in declaring a flavored document type over a base type (\"part\", …). The\nflavor's lifecycle reaches the add-in as client.operation push events\n(M05-F15, the DocumentSubTypeHandler + ClientOperationEvents equivalent).\n```"]
-pub struct RegisterDocumentSubTypeArgs {
-    pub id: String => required("id");
-    pub base_type: String => required("baseType");
-    pub display_name: String => omitted("displayName", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterEnvironmentArgs is the request of [MethodUIRegisterEnvironment]: an\nadd-in declaring its own contextual UI environment (M05-F16, Oblikovati#667).\nEnvironment must be ≥ 2 (0 and 1 are the built-in base/sketch); commands\nregistered with the value form the environment's contextual tabs.\n```"]
-pub struct RegisterEnvironmentArgs {
-    pub environment: crate::types::Environment => required("environment");
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterHelpContextArgs is the request of [MethodHelpRegisterContext]: declare a\nhelp source — Base is a URL prefix (https://…) or a local directory; topics\nresolve against it.\n```"]
-pub struct RegisterHelpContextArgs {
-    pub source: String => required("source");
-    pub base: String => required("base");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRegisterParallelEnvironmentArgs is the request of [MethodUIRegisterParallelEnvironment].\n```"]
-pub struct RegisterParallelEnvironmentArgs {
-    pub environment: crate::wire::EnvironmentSpec => required("environment");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRemoveAttachmentArgs is the request of [MethodDocumentsRemoveAttachment]:\ndelete the named attachment record (and an embedded payload with it).\n```"]
-pub struct RemoveAttachmentArgs {
-    pub document: u64 => required("document");
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRemoveDocumentInterestArgs is the request of [MethodDocumentsRemoveInterest]:\ndelete the record identified by (ClientID, Name).\n```"]
-pub struct RemoveDocumentInterestArgs {
-    pub document: u64 => required("document");
-    pub client_id: String => required("clientId");
-    pub name: String => required("name");
 }
 }

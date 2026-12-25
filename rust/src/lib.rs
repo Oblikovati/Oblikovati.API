@@ -18,6 +18,7 @@ pub mod contract;
 mod error;
 pub mod ffi;
 pub mod json;
+mod plot_series;
 mod startup_sketch_plane;
 pub mod types;
 pub mod wire;

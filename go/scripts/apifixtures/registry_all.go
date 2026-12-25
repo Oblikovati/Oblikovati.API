@@ -23,4 +23,5 @@ var fixtureRegistry = [][]fixtureType{
 	fixtureGroup16,
 	fixtureGroup17,
 	fixtureGroup18,
+	fixtureGroup19,
 }

@@ -3,6 +3,66 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+/// Typed `Freeform` calls over the shared API transport.
+pub struct Freeform<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `Freeform` API. Example: `client.freeform()`.
+    pub fn freeform(&self) -> Freeform<'_, T> {
+        Freeform(self)
+    }
+}
+impl<T: super::Caller> Freeform<'_, T> {
+    /// Call `MethodFreeformConvertToNurbs` with the canonical request and response types.
+    /// Example: `client.freeform().convert_to_nurbs(&args)`.
+    pub fn convert_to_nurbs(
+        &self,
+        args: &crate::wire::FreeformConvertToNurbsArgs,
+    ) -> Result<crate::wire::FreeformConvertToNurbsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_FREEFORM_CONVERT_TO_NURBS, Some(args))
+    }
+
+    /// Call `MethodFreeformCreaseEdges` with the canonical request and response types.
+    /// Example: `client.freeform().crease_edges(&args)`.
+    pub fn crease_edges(
+        &self,
+        args: &crate::wire::CreaseFreeformEdgesArgs,
+    ) -> Result<crate::wire::FeatureDetailResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_FREEFORM_CREASE_EDGES, Some(args))
+    }
+
+    /// Call `MethodFreeformGetCage` with the canonical request and response types.
+    /// Example: `client.freeform().get_cage(&args)`.
+    pub fn get_cage(
+        &self,
+        args: &crate::wire::FreeformGetCageArgs,
+    ) -> Result<crate::wire::FreeformGetCageResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_FREEFORM_GET_CAGE, Some(args))
+    }
+
+    /// Call `MethodFreeformMoveVertices` with the canonical request and response types.
+    /// Example: `client.freeform().move_vertices(&args)`.
+    pub fn move_vertices(
+        &self,
+        args: &crate::wire::MoveFreeformVerticesArgs,
+    ) -> Result<crate::wire::FeatureDetailResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_FREEFORM_MOVE_VERTICES, Some(args))
+    }
+
+    /// Call `MethodFreeformSetLevel` with the canonical request and response types.
+    /// Example: `client.freeform().set_level(&args)`.
+    pub fn set_level(
+        &self,
+        args: &crate::wire::SetFreeformLevelArgs,
+    ) -> Result<crate::wire::FeatureDetailResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_FREEFORM_SET_LEVEL, Some(args))
+    }
+}
+
 /// Typed `Graphics` calls over the shared API transport.
 pub struct Graphics<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {
@@ -377,64 +437,5 @@ impl<T: super::Caller> Keymap<'_, T> {
     ) -> Result<crate::wire::OKResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_KEYMAP_SET_CHORD, Some(args))
-    }
-}
-
-/// Typed `LODReps` calls over the shared API transport.
-pub struct LODReps<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `LODReps` API. Example: `client.lod_reps()`.
-    pub fn lod_reps(&self) -> LODReps<'_, T> {
-        LODReps(self)
-    }
-}
-impl<T: super::Caller> LODReps<'_, T> {
-    /// Call `MethodLODRepsActivate` with the canonical request and response types.
-    /// Example: `client.lod_reps().activate(&args)`.
-    pub fn activate(
-        &self,
-        args: &crate::wire::RepRef,
-    ) -> Result<crate::wire::LODResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_LOD_REPS_ACTIVATE, Some(args))
-    }
-
-    /// Call `MethodLODRepsCapture` with the canonical request and response types.
-    /// Example: `client.lod_reps().capture(&args)`.
-    pub fn capture(
-        &self,
-        args: &crate::wire::CaptureRepArgs,
-    ) -> Result<crate::wire::LODResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_LOD_REPS_CAPTURE, Some(args))
-    }
-
-    /// Call `MethodLODRepsDelete` with the canonical request and response types.
-    /// Example: `client.lod_reps().delete(&args)`.
-    pub fn delete(
-        &self,
-        args: &crate::wire::RepRef,
-    ) -> Result<crate::wire::LODsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_LOD_REPS_DELETE, Some(args))
-    }
-
-    /// Call `MethodLODRepsList` with the canonical request and response types.
-    /// Example: `client.lod_reps().list(&args)`.
-    pub fn list(
-        &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::LODsResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_LOD_REPS_LIST, Some(args))
-    }
-
-    /// Call `MethodLODRepsSetSuppressed` with the canonical request and response types.
-    /// Example: `client.lod_reps().set_suppressed(&args)`.
-    pub fn set_suppressed(
-        &self,
-        args: &crate::wire::SetSuppressedArgs,
-    ) -> Result<crate::wire::LODResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_LOD_REPS_SET_SUPPRESSED, Some(args))
     }
 }

@@ -20,6 +20,24 @@ fn assembly_constraints_set_limits() {
 }
 
 #[test]
+fn assembly_constraints_set_value() {
+    let args: oblikovati_api::wire::SetConstraintValueArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_ASSEMBLY_CONSTRAINTS_SET_VALUE,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client
+            .assembly_constraints()
+            .set_value(&args)
+            .unwrap_err()
+            .0,
+        "recorded"
+    );
+}
+
+#[test]
 fn assembly_constraints_snap() {
     let args: oblikovati_api::wire::SnapConstraintArgs = Default::default();
     let fake = super::super::RecordingCaller::new(
@@ -56,6 +74,20 @@ fn assembly_copy() {
     );
     let client = oblikovati_api::client::Client::new(fake);
     assert_eq!(client.assembly().copy(&args).unwrap_err().0, "recorded");
+}
+
+#[test]
+fn assembly_copy_components() {
+    let args: oblikovati_api::wire::CopyComponentsArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_ASSEMBLY_COPY,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.assembly().copy_components(&args).unwrap_err().0,
+        "recorded"
+    );
 }
 
 #[test]
@@ -124,6 +156,20 @@ fn assembly_drive_preview() {
     let client = oblikovati_api::client::Client::new(fake);
     assert_eq!(
         client.assembly_drive().preview(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
+fn assembly_edit_in_place() {
+    let args: oblikovati_api::wire::EditInPlaceArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_ASSEMBLY_EDIT_IN_PLACE,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.assembly().edit_in_place(&args).unwrap_err().0,
         "recorded"
     );
 }
@@ -244,52 +290,6 @@ fn assembly_features_add_revolve() {
     let client = oblikovati_api::client::Client::new(fake);
     assert_eq!(
         client.assembly_features().add_revolve(&args).unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn assembly_features_add_sweep() {
-    let args: oblikovati_api::wire::AddAssemblySweepArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_ASSEMBLY_FEATURES_ADD_SWEEP,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.assembly_features().add_sweep(&args).unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn assembly_features_edit() {
-    let args: oblikovati_api::wire::EditAssemblyFeatureArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_ASSEMBLY_FEATURES_EDIT,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.assembly_features().edit(&args).unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn assembly_features_get_end_of_features() {
-    let args: oblikovati_api::json::EmptyObject = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_ASSEMBLY_GET_END_OF_FEATURES,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client
-            .assembly_features()
-            .get_end_of_features(&args)
-            .unwrap_err()
-            .0,
         "recorded"
     );
 }

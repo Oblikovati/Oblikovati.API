@@ -3,6 +3,38 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+impl<T: super::Caller> super::DrawingViews<'_, T> {
+    /// Call `MethodDrawingViewsRotate` with the canonical request and response types.
+    /// Example: `client.drawing_views().rotate(&args)`.
+    pub fn rotate(
+        &self,
+        args: &crate::wire::RotateViewArgs,
+    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_ROTATE, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsSetDisplay` with the canonical request and response types.
+    /// Example: `client.drawing_views().set_display(&args)`.
+    pub fn set_display(
+        &self,
+        args: &crate::wire::SetViewDisplayArgs,
+    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_SET_DISPLAY, Some(args))
+    }
+
+    /// Call `MethodDrawingViewsSetLabel` with the canonical request and response types.
+    /// Example: `client.drawing_views().set_label(&args)`.
+    pub fn set_label(
+        &self,
+        args: &crate::wire::SetViewLabelArgs,
+    ) -> Result<crate::wire::ListDrawingViewsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DRAWING_VIEWS_SET_LABEL, Some(args))
+    }
+}
+
 /// Typed `Environment` calls over the shared API transport.
 pub struct Environment<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {
@@ -373,65 +405,5 @@ impl<T: super::Caller> Fonts<'_, T> {
     /// Example: `client.fonts().list()`.
     pub fn list(&self) -> Result<crate::wire::ListFontsResult, crate::Error> {
         self.0.invoke(crate::wire::METHOD_FONTS_LIST, None::<&()>)
-    }
-}
-
-/// Typed `Freeform` calls over the shared API transport.
-pub struct Freeform<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `Freeform` API. Example: `client.freeform()`.
-    pub fn freeform(&self) -> Freeform<'_, T> {
-        Freeform(self)
-    }
-}
-impl<T: super::Caller> Freeform<'_, T> {
-    /// Call `MethodFreeformConvertToNurbs` with the canonical request and response types.
-    /// Example: `client.freeform().convert_to_nurbs(&args)`.
-    pub fn convert_to_nurbs(
-        &self,
-        args: &crate::wire::FreeformConvertToNurbsArgs,
-    ) -> Result<crate::wire::FreeformConvertToNurbsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FREEFORM_CONVERT_TO_NURBS, Some(args))
-    }
-
-    /// Call `MethodFreeformCreaseEdges` with the canonical request and response types.
-    /// Example: `client.freeform().crease_edges(&args)`.
-    pub fn crease_edges(
-        &self,
-        args: &crate::wire::CreaseFreeformEdgesArgs,
-    ) -> Result<crate::wire::FeatureDetailResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FREEFORM_CREASE_EDGES, Some(args))
-    }
-
-    /// Call `MethodFreeformGetCage` with the canonical request and response types.
-    /// Example: `client.freeform().get_cage(&args)`.
-    pub fn get_cage(
-        &self,
-        args: &crate::wire::FreeformGetCageArgs,
-    ) -> Result<crate::wire::FreeformGetCageResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FREEFORM_GET_CAGE, Some(args))
-    }
-
-    /// Call `MethodFreeformMoveVertices` with the canonical request and response types.
-    /// Example: `client.freeform().move_vertices(&args)`.
-    pub fn move_vertices(
-        &self,
-        args: &crate::wire::MoveFreeformVerticesArgs,
-    ) -> Result<crate::wire::FeatureDetailResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FREEFORM_MOVE_VERTICES, Some(args))
-    }
-
-    /// Call `MethodFreeformSetLevel` with the canonical request and response types.
-    /// Example: `client.freeform().set_level(&args)`.
-    pub fn set_level(
-        &self,
-        args: &crate::wire::SetFreeformLevelArgs,
-    ) -> Result<crate::wire::FeatureDetailResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_FREEFORM_SET_LEVEL, Some(args))
     }
 }

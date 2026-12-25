@@ -4,6 +4,36 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nCreateWorkPlaneArgs is the request of [MethodWorkPlanesCreate]: which constructor\n(Kind, a [oblikovati.org/api/types.WorkPlaneKind] value) and its inputs.\n\n  - Refs are work-feature references the plane is built on — origin constants\n    (types.WorkRefXYPlane …), refs returned by [MethodWorkPlanesList], or a face\n    reference for the tangent kinds. Each kind expects a fixed count/order (e.g.\n    \"plane-offset\" wants one plane ref; \"three-points\" wants three point refs).\n  - Offset and Angle are unit-bearing expressions (\"10 mm\", \"45 deg\") for the\n    offset and line-plane-angle kinds.\n  - Origin, XAxis, YAxis give the AddFixed frame: the origin point [x,y,z] (model\n    units) and two in-plane axis direction components.\n  - Visible, when non-nil, sets the new plane's viewport visibility (nil ⇒ the model\n    default, visible). This toggles only viewport display — it is orthogonal to Construction.\n  - Construction, when true, creates the plane as a construction (hidden, consumer-tied) work\n    feature: excluded from the browser and with a lifecycle tied to its consuming feature\n    (the reference CAD API's WorkPlanes.Add* Construction parameter). It is a lifecycle/browser concept\n    distinct from Visible; the two are independent (settable in any combination). #1849.\n  - Proximity is the solution-selection point [x,y,z] (cm) for the tangent kinds\n    (\"plane-tangent\", \"line-tangent\"): a surface has two tangent solutions and the plane lands on\n    whichever side is nearer this point. Quadrant is the same for \"two-planes\" — it picks which of\n    the two bisector solutions. Both are the reference CAD API's ProximityPoint/QuadrantPoint; the choice is\n    recorded on the definition so it survives recompute. Omitting them keeps a deterministic\n    default. #1844.\n```"]
+pub struct CreateWorkPlaneArgs {
+    pub kind: String => required("kind");
+    pub refs: Option<Vec<String>> => omitted("refs", "crate::json::slice_is_empty");
+    pub offset: String => omitted("offset", "crate::json::is_zero");
+    pub angle: String => omitted("angle", "crate::json::is_zero");
+    pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
+    pub x_axis: Option<Vec<f64>> => omitted_finite("xaxis", "crate::json::slice_is_empty");
+    pub y_axis: Option<Vec<f64>> => omitted_finite("yaxis", "crate::json::slice_is_empty");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+#[doc = "```text\n#1849\n```"]
+    pub construction: bool => omitted("construction", "crate::json::is_zero");
+#[doc = "```text\ntangent-kind solution point [x,y,z] cm (#1844)\n```"]
+    pub proximity: Option<Vec<f64>> => omitted_finite("proximity", "crate::json::slice_is_empty");
+#[doc = "```text\ntwo-planes bisector solution point [x,y,z] cm (#1844)\n```"]
+    pub quadrant: Option<Vec<f64>> => omitted_finite("quadrant", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreateWorkPlaneResult is the response of [MethodWorkPlanesCreate]: the new plane's\nindex in the work-planes collection, its stable reference (for building further\ndatums), its name, and whether it resolved (an unsatisfiable definition reports\nhealthy=false rather than failing the call).\n```"]
+pub struct CreateWorkPlaneResult {
+    pub index: i64 => required("index");
+    pub ref_: String => required("ref");
+    pub name: String => required("name");
+    pub healthy: bool => required("healthy");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nCreateWorkPointArgs is the request of [MethodWorkPointsCreate]: which constructor (Kind, a\n[oblikovati.org/api/types.WorkPointKind] value) and its inputs. An empty Kind means the\nposition constructor, so the original position-only request (just At) is unchanged.\n\n  - position (default): At is the point [x, y, z] in model units.\n  - plane-axis-intersection: Refs = [plane, axis] — the point where the axis pierces the\n    plane. At is ignored.\n  - curve-and-entity: Refs = [curve, entity]; Proximity [x,y,z] cm picks the nearest\n    intersection when the curve crosses the entity more than once.\n  - centroid: Refs = [edge, edge, …] — the length-weighted centroid of the edges.\n  - cloud-point: Refs = [cloudID]; At is the frozen [x,y,z] captured from that cloud.\n```"]
 pub struct CreateWorkPointArgs {
 #[doc = "```text\nposition kind: [x, y, z] in model units\n```"]
@@ -46,6 +76,14 @@ pub struct CustomPropertyFormatInfo {
     pub show_leading_zeros: bool => omitted("showLeadingZeros", "crate::json::is_zero");
     pub show_trailing_zeros: bool => omitted("showTrailingZeros", "crate::json::is_zero");
     pub show_units_string: bool => omitted("showUnitsString", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCustomTableSource is the CSV file that a custom table is linked to, by its Path on the host.\nFirstRowHeaders uses the first row of the file as the column headers; false ⇒ the headers are empty\nand each row of the file is a data row.\n```"]
+pub struct CustomTableSource {
+    pub path: String => required("path");
+    pub first_row_headers: bool => omitted("firstRowHeaders", "crate::json::is_zero");
 }
 }
 
@@ -278,6 +316,14 @@ pub struct DeleteViewArgs {
 }
 
 generated_dto! {
+#[doc = "```text\nDeleteViewBreakArgs is the request of [MethodDrawingViewsDeleteBreak]: remove the break named Break\nfrom View, which then shows the removed band again. Break is one of the view's BreakNames.\n```"]
+pub struct DeleteViewBreakArgs {
+    pub view: String => required("view");
+    pub break_: String => required("break");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDeleteViewportLegendArgs is the request of [MethodClientGraphicsDeleteLegend].\n```"]
 pub struct DeleteViewportLegendArgs {
     pub id: String => required("id");
@@ -409,54 +455,5 @@ generated_dto! {
 #[doc = "```text\nResult envelopes.\n```"]
 pub struct DesignViewsResult {
     pub representations: Option<Vec<crate::wire::DesignViewInfo>> => required("representations");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeviationMapArgs is the request of [MethodInspectDeviationMap]: measure\nsurface/face deviation between Source and Target geometry. MaxDisplayDistance\nis in database units (cm).\n```"]
-pub struct DeviationMapArgs {
-    pub source_body_key: String => omitted("sourceBodyKey", "crate::json::is_zero");
-    pub source_face_keys: Option<Vec<String>> => omitted("sourceFaceKeys", "crate::json::slice_is_empty");
-    pub target_body_key: String => omitted("targetBodyKey", "crate::json::is_zero");
-    pub target_face_keys: Option<Vec<String>> => omitted("targetFaceKeys", "crate::json::slice_is_empty");
-    pub sample_density: i64 => omitted("sampleDensity", "crate::json::is_zero");
-    pub max_display_distance: f64 => omitted_finite("maxDisplayDistance", "crate::json::is_zero");
-    pub show_overlay: bool => omitted("showOverlay", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeviationMapResult is the response of [MethodInspectDeviationMap]. Unit is\nexplicitly reported (\"cm\"); MaxDeviation, MeanDeviation, RmsDeviation, and\nsample points/distances are in that unit.\n```"]
-pub struct DeviationMapResult {
-    pub unit: String => required("unit");
-    pub max_deviation: f64 => finite("maxDeviation");
-    pub mean_deviation: f64 => finite("meanDeviation");
-    pub rms_deviation: f64 => finite("rmsDeviation");
-    pub sample_count: i64 => required("sampleCount");
-    pub samples: Option<Vec<crate::wire::DeviationSample>> => omitted("samples", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeviationSample is one evaluated deviation station. Point, Distance, and\nSignedDistance are in database units (cm).\n```"]
-pub struct DeviationSample {
-    pub point: [f64; 3] => finite("point");
-    pub distance: f64 => finite("distance");
-    pub signed_distance: f64 => omitted_finite("signedDistance", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDiagnosticShadingArgs is the request of [MethodInspectSetDiagnosticShading].\nMode is \"off\" | \"zebra\" | \"isophotes\" | \"gaussianCurvature\" | \"meanCurvature\" |\n\"minRadius\" | \"draft\". BodyKeys/FaceKeys optionally scope shading to a subset\nof geometry (empty applies to all visible bodies).\n```"]
-pub struct DiagnosticShadingArgs {
-    pub mode: String => required("mode");
-    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
-    pub face_keys: Option<Vec<String>> => omitted("faceKeys", "crate::json::slice_is_empty");
-    pub stripe_count: i64 => omitted("stripeCount", "crate::json::is_zero");
-    pub stripe_direction: Option<Vec<f64>> => omitted_finite("stripeDirection", "crate::json::slice_is_empty");
-    pub pull_direction: Option<Vec<f64>> => omitted_finite("pullDirection", "crate::json::slice_is_empty");
-    pub draft_angle_deg: f64 => omitted_finite("draftAngleDeg", "crate::json::is_zero");
-    pub min_value: Option<std::boxed::Box<f64>> => omitted_finite("minValue", "Option::is_none");
-    pub max_value: Option<std::boxed::Box<f64>> => omitted_finite("maxValue", "Option::is_none");
 }
 }

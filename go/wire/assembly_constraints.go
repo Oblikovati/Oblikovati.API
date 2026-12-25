@@ -220,6 +220,16 @@ type ConstraintEventPayload struct {
 	Kind       string `json:"kind,omitempty"`
 }
 
+// SetConstraintValueArgs is the request of [MethodAssemblyConstraintsSetValue]: change the driven
+// Value of the constraint with id ID and re-solve. The constraint keeps its id, name, geometry, and
+// limits, so references to it stay valid. Value has the unit of the kind: an offset or a distance
+// per revolution in cm, an angle in radians, or a ratio. The host refuses a constraint kind that has
+// no driven value. Value is always sent, because 0 is a usual target.
+type SetConstraintValueArgs struct {
+	ID    uint64  `json:"id"`
+	Value float64 `json:"value"`
+}
+
 // SetConstraintLimitsArgs is the request of [MethodAssemblyConstraintsSetLimits]: set (or
 // clear) the driven-value Limits of the constraint with id ID.
 type SetConstraintLimitsArgs struct {

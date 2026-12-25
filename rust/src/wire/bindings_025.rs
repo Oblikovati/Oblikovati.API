@@ -4,6 +4,108 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSketchInferenceScopeView is the applied inference scope for a 2D sketch in\nthe current document session. Entities are nonzero, distinct entity IDs owned by that sketch and\nare valid for that sketch session. SelectedGeometry requires at least one\neligible entity; the other modes require an empty list. Selection is a set,\nand hosts return it in ascending ID order. A set request replaces the entire\nscope atomically; invalid references leave the prior scope unchanged.\nThe scope is retained during the active sketch session. No default, disk\npersistence, or cross-session retention is implied. Preview and commit use\nthe same applied scope. Canceling a UI draft does not set this value.\nExample: `wire.SketchInferenceScopeView{SketchIndex: 0, Scope: types.InferenceScopeAllGeometry}`.\n```"]
+pub struct SketchInferenceScopeView {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub scope: crate::types::SketchInferenceScope => required("scope");
+    pub entities: Option<Vec<u64>> => required("entities");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchInfo is one row of [MethodSketchList] and the result of [MethodSketchGet]: a\nsketch's identity, host plane label, visibility, entity count, remaining DOF, edit\nstate, health, and the display/solve overrides (color, line type/weight, defer).\n```"]
+pub struct SketchInfo {
+    pub index: i64 => required("index");
+    pub name: String => required("name");
+    pub plane: String => required("plane");
+    pub visible: bool => required("visible");
+    pub entity_count: i64 => required("entityCount");
+    pub dof: i64 => required("dof");
+    pub editing: bool => required("editing");
+    pub healthy: bool => required("healthy");
+#[doc = "```text\nConsumed reports whether a feature has consumed this sketch (drives browser nesting and\nthe delete guard); OwnedBy names the consuming feature (\"\" when not consumed); Shared\nreports the \"share sketch\" flag (a shared sketch stays top-level and reusable by\nseveral features). Enumerate the full dependent set with [MethodSketchDependents].\n```"]
+    pub consumed: bool => omitted("consumed", "crate::json::is_zero");
+    pub owned_by: String => omitted("ownedBy", "crate::json::is_zero");
+    pub shared: bool => omitted("shared", "crate::json::is_zero");
+    pub color: String => omitted("color", "crate::json::is_zero");
+    pub line_type: String => omitted("lineType", "crate::json::is_zero");
+    pub line_weight: f64 => omitted_finite("lineWeight", "crate::json::is_zero");
+    pub defer_updates: bool => omitted("deferUpdates", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchMoveDimensionChange describes a dimension in the exact planned revision.\nIndex is the index returned by sketch.dimensions for that same revision.\n```"]
+pub struct SketchMoveDimensionChange {
+    pub index: i64 => required("index");
+    pub before_expression: String => required("beforeExpression");
+    pub after_expression: String => required("afterExpression");
+    pub approval_required: bool => required("approvalRequired");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchMoveGeometricChange describes a relation proposed for removal.\nIndex is the index returned by sketch.constraints for that same revision.\n```"]
+pub struct SketchMoveGeometricChange {
+    pub index: i64 => required("index");
+    pub kind: String => required("kind");
+    pub entities: Option<Vec<u64>> => required("entities");
+    pub approval_required: bool => required("approvalRequired");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchOptionsView is the \"sketch\" group: the grid and click snapping. Spacing is\nin model/database units (cm) — unit-independent, like the stored preference.\n\nA setGroup write replaces only the fields carried here; the sketch options the host\nkeeps but does not expose (the heads-up display flags) survive it unchanged.\n```"]
+pub struct SketchOptionsView {
+    pub grid_spacing_cm: f64 => finite("gridSpacingCm");
+    pub grid_visible: bool => required("gridVisible");
+    pub grid_major_every: i64 => required("gridMajorEvery");
+    pub snap_to_points: bool => required("snapToPoints");
+    pub snap_to_grid: bool => required("snapToGrid");
+#[doc = "```text\nAutoProjectOrigin projects the part's origin centre point into every newly created\nsketch, giving it an anchor to constrain against at (0,0). On by default, so a client\nthat means to leave it alone must round-trip the value it read from getGroup rather\nthan send a zero SketchOptionsView (#2016).\n```"]
+    pub auto_project_origin: bool => required("autoProjectOrigin");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchOrientation fixes a new sketch's in-plane coordinate frame to a reference axis —\nthe reference CAD API's PlanarSketches.AddWithOrientation(AxisEntity, NaturalAxisDirection, AxisIsX,\nOrigin). Axis is the reference whose direction, projected into the sketch plane, becomes\none of the sketch axes; the other is the plane normal crossed with it (right-handed). The\nprojection must be non-degenerate — the axis may not be perpendicular to the plane.\n\nExample: to sketch a meridian on a plane built through the Z axis at an angle, set\nAxis:\"origin/axis/z\", AxisIsX:false — the sketch's Y then runs along +Z (axial) and X\nruns radially, so the same (radius, axial) profile drawn on XZ works unchanged.\n```"]
+pub struct SketchOrientation {
+#[doc = "```text\nAxis is the reference axis whose in-plane projection fixes a sketch axis: an origin\naxis constant (types.WorkRefZAxis …), a work-axis ref, or a linear-edge ref.\n```"]
+    pub axis: String => required("axis");
+#[doc = "```text\nAxisIsX selects which sketch axis the projected reference becomes: X (true) or Y\n(false). The reference CAD API's AxisIsX.\n```"]
+    pub axis_is_x: bool => omitted("axisIsX", "crate::json::is_zero");
+#[doc = "```text\nReverse uses the reference direction reversed (the reference CAD API's NaturalAxisDirection=false).\n```"]
+    pub reverse: bool => omitted("reverse", "crate::json::is_zero");
+#[doc = "```text\nOrigin optionally sets the sketch origin [x,y,z] in cm; empty keeps the plane origin.\n```"]
+    pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchRectangleArgs is the request of [MethodSketchRectangle]: a closed rectangle\nfrom the sketch origin to (Width, Height), each a unit-bearing expression\n(e.g. \"40 mm\").\n```"]
+pub struct SketchRectangleArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub width: String => required("width");
+    pub height: String => required("height");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchRectangleResult is the response of [MethodSketchRectangle]: the sketch index\nand its resulting profile count.\n```"]
+pub struct SketchRectangleResult {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub profiles: i64 => required("profiles");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchReferenceKeyResult is the response of [MethodSketchReferenceKey]: the persistent\nreference key of the sketch addressed by [SketchArgs.SketchIndex].\n```"]
+pub struct SketchReferenceKeyResult {
+    pub reference_key: String => required("referenceKey");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSketchSettingsResult is the response of [MethodDocumentGetSketchSettings] and\n[MethodDocumentSetSketchSettings]: the document's current sketch settings.\n```"]
 pub struct SketchSettingsResult {
     pub settings: crate::types::SketchSettings => required("settings");
@@ -355,104 +457,5 @@ generated_dto! {
 #[doc = "```text\nTitleBlockFieldsArgs is the request of [MethodDrawingTitleBlockFields]: the sheet\nwhose title-block fields to resolve. An empty Sheet uses the active sheet.\n```"]
 pub struct TitleBlockFieldsArgs {
     pub sheet: String => omitted("sheet", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nTitleBlockFieldsResult is the response of [MethodDrawingTitleBlockFields]: the title\nblock's definition name and its resolved fields. Fields is empty when the sheet has\nno title block.\n```"]
-pub struct TitleBlockFieldsResult {
-    pub definition_name: String => required("definitionName");
-    pub fields: Option<Vec<crate::wire::TitleBlockField>> => required("fields");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nToleranceInfo is the JSON shape of a parameter's engineering tolerance: its\ntype spelling (types.ToleranceType.String()) and the deviation band from the\nnominal value, in database units. HoleTolerance/ShaftTolerance carry the ISO\nlimits-and-fits class strings (e.g. \"H7\"/\"g6\") for a fits tolerance, empty\notherwise (#1848).\n```"]
-pub struct ToleranceInfo {
-    pub type_: String => required("type");
-    pub upper: f64 => omitted_finite("upper", "crate::json::is_zero");
-    pub lower: f64 => omitted_finite("lower", "crate::json::is_zero");
-    pub hole_tolerance: String => omitted("holeTolerance", "crate::json::is_zero");
-    pub shaft_tolerance: String => omitted("shaftTolerance", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nTopologyRef identifies one piece of part topology by its persistent reference key, with a\nrepresentative point [x,y,z] (a face's range-box centre, an edge's midpoint, a vertex's\nposition) so a caller can recognise which entity it is. Kind is the geometry classification\nfor faces — \"plane\" | \"cylinder\" | \"cone\" | \"sphere\" | \"torus\" | \"spline\" — so a caller can\npick, say, the cylindrical face to thread (empty for edges/vertices).\n```"]
-pub struct TopologyRef {
-    pub key: String => required("key");
-    pub point: Option<Vec<f64>> => finite("point");
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nTransactionBeginArgs is the request of [MethodTransactionBegin]: open a bounded\ntransaction that coalesces every edit recorded until the matching [MethodTransactionEnd]\ninto a single undo step. Label names that step (for the undo menu/tooltip). Begin/End\nnest; only the outermost End commits the group. Begin returns [OKResult]; End returns\nthe resulting [UndoState].\n\nA collaboration add-in drains its buffer of remote operations inside one Begin/End so\nthe whole batch is one team-shared undo step (oblikovati-meeting ADR-0005).\n```"]
-pub struct TransactionBeginArgs {
-    pub label: String => omitted("label", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nTransactionEventPayload is the JSON shape of the five transaction push events\n([EventTransactionCommitted], [EventTransactionUndone],\n[EventTransactionRedone], [EventTransactionAborted],\n[EventTransactionDeleted]). Document is the affected document's id, Label the\ndisplay name of the undo step acted on (\"\" when the event has no single step,\ne.g. a deleted stream), and Point locates that step relative to the stream's\ncursor: a commit acts on the current point, undo on the previous, redo on the\nnext, a deleted stream on no point at all.\n```"]
-pub struct TransactionEventPayload {
-    pub type_: String => required("type");
-    pub document: u64 => required("document");
-    pub label: String => omitted("label", "crate::json::is_zero");
-    pub point: crate::types::TransactionPoint => omitted("point", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nTransactionHistory is the response of [MethodTransactionHistory] and [MethodTransactionJumpTo]:\none open document's whole undo stream for a history browser. Entries lists every committed\nstep oldest-first; Position is the cursor — how many steps are currently applied, so\nEntries[:Position] are undoable past and Entries[Position:] are redoable future, and\nPosition 0 is the document's open/baseline state. Saving does not truncate the stream, so a\nbrowser shows every event since the document was opened, with the save points flagged.\n```"]
-pub struct TransactionHistory {
-    pub document: u64 => required("document");
-    pub name: String => required("name");
-    pub position: i64 => required("position");
-    pub entries: Option<Vec<crate::wire::TransactionHistoryEntry>> => required("entries");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nTransactionHistoryArgs is the request of [MethodTransactionHistory]: read the full undo\nstream of one open document for a history browser. Document is the document's id (from\ndocuments.list); 0 (or omitted) means the active document. Reading another document's\nhistory does not activate it — a history browser can show several documents' timelines\nside by side.\n```"]
-pub struct TransactionHistoryArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nTransactionHistoryEntry is one committed step in a document's undo stream, oldest first.\nSaved marks the steps after which the document was written to disk (a save checkpoint), so\na browser can show which edits are persisted versus only in memory.\n```"]
-pub struct TransactionHistoryEntry {
-    pub label: String => required("label");
-    pub saved: bool => omitted("saved", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nTransactionJumpToArgs is the request of [MethodTransactionJumpTo]: move one document's undo\ncursor to an absolute Position (0 = open state, len(Entries) = latest), undoing or redoing\nas many steps as needed in one call — the click-to-jump a history browser needs for a long\nstream. Document is the document's id; 0 (or omitted) means the active document.\n```"]
-pub struct TransactionJumpToArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-    pub position: i64 => required("position");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nTransform3DArgs is the request of [MethodSketch3DTransform]: an editing operation over a\nselection of 3D entities. Op is \"move\" | \"copy\" (translate by Vector [x,y,z] cm),\n\"rotate\" (by the unit-bearing Angle about the axis through Center [x,y,z] in direction\nAxis [x,y,z], default +Z), or \"delete\" (remove the entities). Entities are the session\nids of the selection.\n```"]
-pub struct Transform3DArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub op: String => required("op");
-    pub entities: Option<Vec<u64>> => required("entities");
-    pub vector: Option<Vec<f64>> => omitted_finite("vector", "crate::json::slice_is_empty");
-    pub center: Option<Vec<f64>> => omitted_finite("center", "crate::json::slice_is_empty");
-    pub axis: Option<Vec<f64>> => omitted_finite("axis", "crate::json::slice_is_empty");
-    pub angle: String => omitted("angle", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nTransform3DResult is the response of [MethodSketch3DTransform]: the session ids created\nby a copy (empty otherwise) and the sketch's resulting entity count.\n```"]
-pub struct Transform3DResult {
-    pub created: Option<Vec<u64>> => omitted("created", "crate::json::slice_is_empty");
-    pub entity_count: i64 => required("entityCount");
 }
 }

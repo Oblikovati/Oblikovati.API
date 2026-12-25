@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup18 = []fixtureType{
+	{"wire.StyleLibrariesResult", reflect.TypeFor[wire.StyleLibrariesResult]()},
+	{"wire.StyleLibraryInfo", reflect.TypeFor[wire.StyleLibraryInfo]()},
+	{"wire.SubmitCommandLineArgs", reflect.TypeFor[wire.SubmitCommandLineArgs]()},
+	{"wire.SubstituteComponentsArgs", reflect.TypeFor[wire.SubstituteComponentsArgs]()},
+	{"wire.SuppressOccurrenceArgs", reflect.TypeFor[wire.SuppressOccurrenceArgs]()},
+	{"wire.SymmetryGetArgs", reflect.TypeFor[wire.SymmetryGetArgs]()},
+	{"wire.SymmetryRealizeArgs", reflect.TypeFor[wire.SymmetryRealizeArgs]()},
+	{"wire.SymmetryRealizeResult", reflect.TypeFor[wire.SymmetryRealizeResult]()},
+	{"wire.SymmetrySetArgs", reflect.TypeFor[wire.SymmetrySetArgs]()},
 	{"wire.SymmetryState", reflect.TypeFor[wire.SymmetryState]()},
 	{"wire.TableRow", reflect.TypeFor[wire.TableRow]()},
 	{"wire.TaskPanelAppliedEvent", reflect.TypeFor[wire.TaskPanelAppliedEvent]()},
@@ -80,7 +89,4 @@ var fixtureGroup18 = []fixtureType{
 	{"wire.WorkPlaneScalar", reflect.TypeFor[wire.WorkPlaneScalar]()},
 	{"wire.WorkPointInfo", reflect.TypeFor[wire.WorkPointInfo]()},
 	{"wire.WorkSurfaceDetailResult", reflect.TypeFor[wire.WorkSurfaceDetailResult]()},
-	{"wire.WorkSurfaceInfo", reflect.TypeFor[wire.WorkSurfaceInfo]()},
-	{"wire.WorkSurfaceRefArgs", reflect.TypeFor[wire.WorkSurfaceRefArgs]()},
-	{"wire.WorkspaceLayoutSpec", reflect.TypeFor[wire.WorkspaceLayoutSpec]()},
 }

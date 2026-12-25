@@ -4,6 +4,74 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDriveFrame is one step of a drive: the driven value and the occurrence placements the\nassembly solved to there. Collided marks the frame at which interference was detected, and\nCollision names the first pair of components found there (nil ⇒ no collision, or a host that\ndoes not report the pair).\n```"]
+pub struct DriveFrame {
+    pub value: f64 => finite("value");
+    pub placements: Option<Vec<crate::wire::DrivePlacement>> => required("placements");
+    pub collided: bool => omitted("collided", "crate::json::is_zero");
+    pub collision: Option<std::boxed::Box<crate::wire::DriveCollision>> => omitted("collision", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDriveJointArgs is the request of [MethodAssemblyDrivePreview]: sweep the joint with the\ngiven id through Settings and return the resulting frames.\n```"]
+pub struct DriveJointArgs {
+    pub joint: u64 => required("joint");
+    pub settings: crate::wire::DriveSettingsDTO => required("settings");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDrivePlacement is one occurrence's resulting transform at a drive frame (row-major, in the\nassembly's space).\n```"]
+pub struct DrivePlacement {
+    pub occurrence: u64 => required("occurrence");
+    pub transform: crate::types::Matrix => raw(rename = "transform");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDriveResult is the response of a drive preview: the frames in play order, and — when\ncollision detection halted the sweep — the flag, the index of the last (collided) frame, and the\nCollision that halted it (the same pair as on that frame).\n```"]
+pub struct DriveResult {
+    pub frames: Option<Vec<crate::wire::DriveFrame>> => required("frames");
+    pub stopped_by_collision: bool => omitted("stoppedByCollision", "crate::json::is_zero");
+    pub stopped_at_step: i64 => omitted("stoppedAtStep", "crate::json::is_zero");
+    pub collision: Option<std::boxed::Box<crate::wire::DriveCollision>> => omitted("collision", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDriveSettingsDTO describes a sweep: which variable, the value range and (positive) step,\nrepetitions, ping-pong, and the collision-stop flag. Units follow the variable — radians\nfor angular, centimetres for linear.\n```"]
+pub struct DriveSettingsDTO {
+#[doc = "```text\nnatural (default) | angular | linear\n```"]
+    pub variable: String => omitted("variable", "crate::json::is_zero");
+    pub start: f64 => finite("start");
+    pub end: f64 => finite("end");
+    pub step: f64 => finite("step");
+    pub repetition_count: i64 => omitted("repetitionCount", "crate::json::is_zero");
+    pub repetition_start_end_start: bool => omitted("repetitionStartEndStart", "crate::json::is_zero");
+    pub collision_detection: bool => omitted("collisionDetection", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDriveSketch3DDimensionArgs is the request of [MethodSketch3DDriveDimension]: which\ndimension to edit, an optional new value expression, and an optional driving/driven\ntoggle (SetDriven gates whether Driven is applied).\n```"]
+pub struct DriveSketch3DDimensionArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub dimension_index: i64 => required("dimensionIndex");
+    pub expression: String => omitted("expression", "crate::json::is_zero");
+    pub set_driven: bool => omitted("setDriven", "crate::json::is_zero");
+    pub driven: bool => omitted("driven", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDrivingParametersResult lists the parameter names an expression references\n(response of [MethodUnitsGetDrivingParameters]).\n```"]
+pub struct DrivingParametersResult {
+    pub names: Option<Vec<String>> => required("names");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDuplicateAssetArgs creates a custom asset by copying an existing one under a new name\n([MethodAppearancesCreate]/[MethodMaterialsCreate]).\n```"]
 pub struct DuplicateAssetArgs {
     pub base_id: String => required("baseId");
@@ -78,6 +146,25 @@ pub struct EditHelixArgs {
     pub rows: Option<Vec<crate::wire::HelixShapeRow>> => omitted("rows", "crate::json::slice_is_empty");
     pub start: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("start", "Option::is_none");
     pub end: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("end", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEditInPlaceArgs is the request of [MethodAssemblyEditInPlace]: edit the component at Path. Path has\nthe occurrence session id at each level, from the active assembly down to the component, so [4]\nedits a component of the active assembly and [4,9] a component of its subassembly 4. When a\nsubassembly is edited in place already, Path starts there and adds levels. The host refuses an\nempty Path, a suppressed or virtual component, and a component that is not a loaded part or assembly.\n```"]
+pub struct EditInPlaceArgs {
+    pub path: Option<Vec<u64>> => required("path");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEditSheetArgs is the request of [MethodDrawingEditSheet]: change any subset of the name and the\npaper of a sheet. Sheet names the target (\"\" ⇒ active). Each pointer field is applied only when\npresent. Name must be unique in the drawing. Size and Orientation are types.SheetSize and\ntypes.SheetOrientation spellings. WidthMM and HeightMM apply only to the size \"custom\".\n```"]
+pub struct EditSheetArgs {
+    pub sheet: String => omitted("sheet", "crate::json::is_zero");
+    pub name: Option<std::boxed::Box<String>> => omitted("name", "Option::is_none");
+    pub size: Option<std::boxed::Box<String>> => omitted("size", "Option::is_none");
+    pub orientation: Option<std::boxed::Box<String>> => omitted("orientation", "Option::is_none");
+    pub width_mm: Option<std::boxed::Box<f64>> => omitted_finite("widthMm", "Option::is_none");
+    pub height_mm: Option<std::boxed::Box<f64>> => omitted_finite("heightMm", "Option::is_none");
 }
 }
 
@@ -375,87 +462,3 @@ pub const EVENT_TRANSACTION_UNDONE: &str = "transaction.undone";
 pub const EVENT_TRIAD_DRAG: &str = "triad.drag";
 
 pub const EVENT_TRIAD_SEGMENT: &str = "triad.segment";
-
-pub const EVENT_VIEWPORT_PICKED: &str = "viewport.picked";
-
-pub const EVENT_WEB_DIALOG_CHANGED: &str = "webDialog.changed";
-
-generated_dto! {
-#[doc = "```text\nExecuteCommandArgs is the request of [MethodCommandsExecute]: the id of the\ncommand to run.\n```"]
-pub struct ExecuteCommandArgs {
-    pub id: String => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExplodeSketchBlockArgs identifies one placed instance in its owning sketch.\nThe host applies its placement to the independent geometry in one undoable\nedit. Failure must leave the sketch and instance unchanged.\nThe instance color override is removed. Member overrides remain; a member\nwithout one retains the definition color when it has an override.\nExample: ExplodeSketchBlockArgs{SketchIndex: 0, InstanceID: 42}.\n```"]
-pub struct ExplodeSketchBlockArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub instance_id: u64 => required("instanceId");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExplodeSketchBlockResult identifies the newly independent sketch entities in\ncreation order. The definition and other instances remain. Example:\nExplodeSketchBlockResult{EntityRefs: []uint64{7, 8}}.\n```"]
-pub struct ExplodeSketchBlockResult {
-    pub entity_refs: Option<Vec<u64>> => required("entityRefs");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExportDXFArgs is the request of [MethodExportDXF]: the host-side path to write and the DXF\nversion to target. The active 2D sketch is exported. Version is a types.DXFVersion string\n(\"r2000\" or \"r2018\"); empty defaults to r2000.\n```"]
-pub struct ExportDXFArgs {
-    pub path: String => required("path");
-    pub version: String => omitted("version", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExportDXFResult is the response of [MethodExportDXF]: how many sketch curves were written.\n```"]
-pub struct ExportDXFResult {
-    pub entity_count: i64 => required("entityCount");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExportDrawingDXFArgs is the request of [MethodDrawingExportDXF]: write the active sheet to\nthe DXF file at Path. Version is a types.DXFVersion spelling (\"r2000\"/\"r2018\"; \"\" ⇒ r2000).\n```"]
-pub struct ExportDrawingDXFArgs {
-    pub path: String => required("path");
-    pub version: String => omitted("version", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExportDrawingDXFResult is the response of [MethodDrawingExportDXF]: the file written and the\nnumber of DXF entities (view edges, border and title-block lines/text) in it.\n```"]
-pub struct ExportDrawingDXFResult {
-    pub path: String => required("path");
-    pub entities: i64 => required("entities");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExportRequest is the request of [MethodDocumentsExport]: write the active (or\nspecified Document's) bodies to Path in Format at the given tessellation Resolution\n(an [oblikovati.org/api/types.MeshResolution] string; \"\" ⇒ medium). BodyKeys scopes\nexport to specific bodies (empty ⇒ all bodies); Options carries translator knobs.\n```"]
-pub struct ExportRequest {
-    pub path: String => required("path");
-    pub format: String => required("format");
-    pub resolution: String => omitted("resolution", "crate::json::is_zero");
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
-    pub options: Option<std::collections::BTreeMap<String, String>> => omitted("options", "crate::json::map_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExportResponse is the reply of [MethodDocumentsExport]: the total triangle count\nwritten and any non-fatal warnings.\n```"]
-pub struct ExportResponse {
-    pub triangle_count: i64 => required("triangleCount");
-    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExpressionArgs is the request of the expression methods that auto-detect the\nunit: [MethodUnitsGetDatabaseUnitsFromExpression],\n[MethodUnitsGetLocaleCorrectedExpression], and\n[MethodUnitsGetDrivingParameters].\n```"]
-pub struct ExpressionArgs {
-    pub expression: String => required("expression");
-}
-}

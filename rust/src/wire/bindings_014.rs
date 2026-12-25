@@ -4,6 +4,117 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nLocateUsingPointArgs is the request of [MethodBodyLocateUsingPoint].\n```"]
+pub struct LocateUsingPointArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub point: Option<Vec<f64>> => finite("point");
+#[doc = "```text\nEntityKind filters the search (\"vertex\"/\"edge\"/\"face\"; empty = any).\n```"]
+    pub entity_kind: String => omitted("entityKind", "crate::json::is_zero");
+#[doc = "```text\nProximityTolerance bounds the accepted distance (cm).\n```"]
+    pub proximity_tolerance: f64 => finite("proximityTolerance");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocateUsingPointResult is the response of [MethodBodyLocateUsingPoint].\n```"]
+pub struct LocateUsingPointResult {
+    pub found: bool => required("found");
+    pub entity: crate::wire::LocatedEntityInfo => required("entity");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatedEntityInfo describes one located/hit entity.\n```"]
+pub struct LocatedEntityInfo {
+    pub kind: String => required("kind");
+#[doc = "```text\nKey is the persistent reference key; TransientKey the session id.\n```"]
+    pub key: String => required("key");
+    pub transient_key: u64 => required("transientKey");
+#[doc = "```text\nPoint is the closest/hit point on the entity; Distance from the query\npoint (or along the ray for [MethodBodyFindUsingRay]).\n```"]
+    pub point: Option<Vec<f64>> => omitted_finite("point", "crate::json::slice_is_empty");
+    pub distance: f64 => finite("distance");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLogLineSpec is one structured entry in a PanelLogView streaming solver console.\n```"]
+pub struct LogLineSpec {
+    pub text: String => required("text");
+    pub severity: crate::types::MessageSeverity => omitted("severity", "crate::json::is_zero");
+    pub timestamp: String => omitted("timestamp", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLogRecord is one entry of the host operation trace. A record is either an operation entry\n(Method set — a router call, with DurationMicros and OK/Error/Panic) or a structured log\nentry (Method empty — a captured slog record with Message). Panic carries the recovered\nvalue and Stack the goroutine stack when a handler panicked (the kernel-bug signal).\n```"]
+pub struct LogRecord {
+    pub seq: u64 => required("seq");
+#[doc = "```text\nUnix ms when the record was created\n```"]
+    pub time_millis: i64 => required("timeMillis");
+#[doc = "```text\ndebug|info|warn|error\n```"]
+    pub level: String => required("level");
+    pub method: String => omitted("method", "crate::json::is_zero");
+    pub duration_micros: i64 => omitted("durationMicros", "crate::json::is_zero");
+    pub ok: bool => omitted("ok", "crate::json::is_zero");
+    pub message: String => omitted("message", "crate::json::is_zero");
+    pub error: String => omitted("error", "crate::json::is_zero");
+    pub panic: String => omitted("panic", "crate::json::is_zero");
+    pub stack: String => omitted("stack", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLogsResult is the response of [MethodLogsTail]: the matching records oldest-first, the\nnext cursor to poll with (the highest Seq seen, or SinceSeq when none matched), and\nDropped — how many records aged out of the ring buffer before this poll (a hint that the\ncaller polled too slowly to see everything).\n```"]
+pub struct LogsResult {
+    pub records: Option<Vec<crate::wire::LogRecord>> => required("records");
+    pub next_seq: u64 => required("nextSeq");
+    pub dropped: u64 => omitted("dropped", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLogsTailArgs is the request of [MethodLogsTail]. SinceSeq returns only records with a\nsequence strictly greater than it (0 ⇒ from the oldest retained record); Level filters to\nrecords at or above a minimum severity (\"debug\"|\"info\"|\"warn\"|\"error\", empty ⇒ all); Max\ncaps how many records are returned (0 ⇒ a server default).\n```"]
+pub struct LogsTailArgs {
+    pub since_seq: u64 => omitted("sinceSeq", "crate::json::is_zero");
+    pub level: String => omitted("level", "crate::json::is_zero");
+    pub max: i64 => omitted("max", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nManipulatorDragEvent is the push event (type [EventManipulatorDrag]) streaming a\nhandle gesture: Phase is \"start\", \"move\" or \"end\"; Position is the handle's\ndragged world position (on the view plane through its start, snapped per the\ncontext's inference).\n```"]
+pub struct ManipulatorDragEvent {
+#[doc = "```text\nalways EventManipulatorDrag\n```"]
+    pub type_: String => required("type");
+    pub gizmo: String => required("gizmo");
+    pub handle: String => required("handle");
+    pub phase: String => required("phase");
+    pub position: crate::types::Point => raw(rename = "position");
+    pub context: crate::wire::DragContext => required("context");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nManipulatorHandleSpec is one add-in drag handle: a world-space hotspot of\nRadiusPx pixels, typically placed over the add-in's client graphics — the\ncustom-gizmo building block (ManipulatorEvents).\n```"]
+pub struct ManipulatorHandleSpec {
+    pub id: String => required("id");
+    pub position: crate::types::Point => raw(rename = "position");
+    pub direction: Option<std::boxed::Box<crate::types::UnitVector>> => omitted("direction", "Option::is_none");
+    pub label: String => omitted("label", "crate::json::is_zero");
+    pub color_role: crate::types::OverlayColorRole => omitted("colorRole", "crate::json::is_zero");
+    pub radius_px: f64 => omitted_finite("radiusPx", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMapEntityArgs maps one topology entity between the folded model and the developed flat by\nreference key. Key is a topology reference key as model.referenceKeys reports it (so a key\ncan be fed straight back in); ToFlat maps folded→flat (false maps flat→folded). The mapping\nis face-level: a folded top/bottom face maps to the flat front/back face and back.\n```"]
+pub struct MapEntityArgs {
+    pub key: String => required("key");
+    pub to_flat: bool => omitted("toFlat", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nMapEntityResult is the reply of mapEntity: the corresponding entity's reference key, its\nkind (\"face\"), and whether a counterpart was found.\n```"]
 pub struct MapEntityResult {
     pub key: String => omitted("key", "crate::json::is_zero");
@@ -228,6 +339,8 @@ pub const METHOD_ASSEMBLY_CONSTRAINTS_LIST: &str = "assemblyConstraints.list";
 
 pub const METHOD_ASSEMBLY_CONSTRAINTS_SET_LIMITS: &str = "assemblyConstraints.setLimits";
 
+pub const METHOD_ASSEMBLY_CONSTRAINTS_SET_VALUE: &str = "assemblyConstraints.setValue";
+
 pub const METHOD_ASSEMBLY_CONSTRAINTS_SNAP: &str = "assemblyConstraints.snap";
 
 pub const METHOD_ASSEMBLY_CONSTRAINTS_SOLVE: &str = "assemblyConstraints.solve";
@@ -243,6 +356,8 @@ pub const METHOD_ASSEMBLY_DERIVE_STATUS: &str = "assembly.deriveStatus";
 pub const METHOD_ASSEMBLY_DERIVE_UPDATE: &str = "assembly.deriveUpdate";
 
 pub const METHOD_ASSEMBLY_DRIVE_PREVIEW: &str = "assemblyDrive.preview";
+
+pub const METHOD_ASSEMBLY_EDIT_IN_PLACE: &str = "assembly.editInPlace";
 
 pub const METHOD_ASSEMBLY_FEATURES_ADD: &str = "assemblyFeatures.add";
 
@@ -276,6 +391,8 @@ pub const METHOD_ASSEMBLY_FEATURES_SET_SUPPRESSED: &str = "assemblyFeatures.setS
 pub const METHOD_ASSEMBLY_GET_END_OF_FEATURES: &str = "assembly.getEndOfFeatures";
 
 pub const METHOD_ASSEMBLY_GROUND: &str = "assembly.ground";
+
+pub const METHOD_ASSEMBLY_IN_PLACE_STATE: &str = "assembly.inPlaceState";
 
 pub const METHOD_ASSEMBLY_JOINTS_ADD_BALL: &str = "assemblyJoints.addBall";
 
@@ -333,6 +450,10 @@ pub const METHOD_ASSEMBLY_REMOVE: &str = "assembly.remove";
 
 pub const METHOD_ASSEMBLY_REPLACE: &str = "assembly.replace";
 
+pub const METHOD_ASSEMBLY_RETURN_TO_PARENT: &str = "assembly.returnToParent";
+
+pub const METHOD_ASSEMBLY_RETURN_TO_TOP: &str = "assembly.returnToTop";
+
 pub const METHOD_ASSEMBLY_SET_BOM_STRUCTURE: &str = "assembly.setBOMStructure";
 
 pub const METHOD_ASSEMBLY_SET_END_OF_FEATURES: &str = "assembly.setEndOfFeatures";
@@ -342,123 +463,3 @@ pub const METHOD_ASSEMBLY_SET_FLEXIBLE: &str = "assembly.setFlexible";
 pub const METHOD_ASSEMBLY_SET_FLEXIBLE_CHILD: &str = "assembly.setFlexibleChild";
 
 pub const METHOD_ASSEMBLY_SET_OCCURRENCE_STATE: &str = "assembly.setOccurrenceState";
-
-pub const METHOD_ASSEMBLY_SET_VISIBLE: &str = "assembly.setVisible";
-
-pub const METHOD_ASSEMBLY_SHRINKWRAP_CREATE: &str = "assembly.shrinkwrapCreate";
-
-pub const METHOD_ASSEMBLY_SUBSTITUTE: &str = "assembly.substitute";
-
-pub const METHOD_ASSEMBLY_SUPPRESS: &str = "assembly.suppress";
-
-pub const METHOD_ASSEMBLY_TRANSFORM: &str = "assembly.transform";
-
-pub const METHOD_ATTRIBUTES_DELETE: &str = "attributes.delete";
-
-pub const METHOD_ATTRIBUTES_FIND: &str = "attributes.find";
-
-pub const METHOD_ATTRIBUTES_GET: &str = "attributes.get";
-
-pub const METHOD_ATTRIBUTES_LIST: &str = "attributes.list";
-
-pub const METHOD_ATTRIBUTES_LIST_SETS: &str = "attributes.listSets";
-
-pub const METHOD_ATTRIBUTES_SET: &str = "attributes.set";
-
-pub const METHOD_BALLOON_TIP_REGISTER: &str = "balloonTip.register";
-
-pub const METHOD_BALLOON_TIP_SHOW: &str = "balloonTip.show";
-
-pub const METHOD_BODY_BIND_TRANSIENT_KEY: &str = "body.bindTransientKey";
-
-pub const METHOD_BODY_CALCULATE_FACETS: &str = "body.calculateFacets";
-
-pub const METHOD_BODY_CALCULATE_STROKES: &str = "body.calculateStrokes";
-
-pub const METHOD_BODY_CONVEXITY_EDGES: &str = "body.convexityEdges";
-
-pub const METHOD_BODY_DELETE: &str = "body.delete";
-
-pub const METHOD_BODY_EDGE_EVALUATE: &str = "body.edgeEvaluate";
-
-pub const METHOD_BODY_EDGE_GEOMETRY: &str = "body.edgeGeometry";
-
-pub const METHOD_BODY_EXISTING_FACETS: &str = "body.existingFacets";
-
-pub const METHOD_BODY_EXISTING_STROKES: &str = "body.existingStrokes";
-
-pub const METHOD_BODY_FACE_EVALUATE: &str = "body.faceEvaluate";
-
-pub const METHOD_BODY_FACE_GEOMETRY: &str = "body.faceGeometry";
-
-pub const METHOD_BODY_FACET_TOLERANCES: &str = "body.facetTolerances";
-
-pub const METHOD_BODY_FIND_USING_RAY: &str = "body.findUsingRay";
-
-pub const METHOD_BODY_IS_POINT_INSIDE: &str = "body.isPointInside";
-
-pub const METHOD_BODY_LIST: &str = "body.list";
-
-pub const METHOD_BODY_LOCATE_USING_POINT: &str = "body.locateUsingPoint";
-
-pub const METHOD_BODY_MINIMUM_DISTANCE: &str = "body.minimumDistance";
-
-pub const METHOD_BODY_PHYSICAL_PROPS: &str = "body.physicalProperties";
-
-pub const METHOD_BODY_RANGE_BOX: &str = "body.rangeBox";
-
-pub const METHOD_BODY_RENAME: &str = "body.rename";
-
-pub const METHOD_BODY_SET_VISIBLE: &str = "body.setVisible";
-
-pub const METHOD_BODY_SHELLS: &str = "body.shells";
-
-pub const METHOD_BODY_STROKE_TOLERANCES: &str = "body.strokeTolerances";
-
-pub const METHOD_BODY_VALIDATE: &str = "body.validate";
-
-pub const METHOD_BODY_WIRES: &str = "body.wires";
-
-pub const METHOD_BREP_BOOLEAN: &str = "brep.boolean";
-
-pub const METHOD_BREP_COPY: &str = "brep.copy";
-
-pub const METHOD_BREP_CREATE_FROM_DEFINITION: &str = "brep.createFromDefinition";
-
-pub const METHOD_BREP_CREATE_PRIMITIVE: &str = "brep.createPrimitive";
-
-pub const METHOD_BREP_DELETE: &str = "brep.delete";
-
-pub const METHOD_BREP_DELETE_FACES: &str = "brep.deleteFaces";
-
-pub const METHOD_BREP_DESCRIBE: &str = "brep.describe";
-
-pub const METHOD_BREP_IDENTICAL_BODIES: &str = "brep.identicalBodies";
-
-pub const METHOD_BREP_IMPRINT: &str = "brep.imprint";
-
-pub const METHOD_BREP_LIST: &str = "brep.list";
-
-pub const METHOD_BREP_OFFSET_FACES: &str = "brep.offsetFaces";
-
-pub const METHOD_BREP_RULED_SURFACE: &str = "brep.ruledSurface";
-
-pub const METHOD_BREP_SECTION_WITH_PLANE: &str = "brep.sectionWithPlane";
-
-pub const METHOD_BREP_SILHOUETTE: &str = "brep.silhouette";
-
-pub const METHOD_BREP_SPLIT_FACES: &str = "brep.splitFaces";
-
-pub const METHOD_BREP_STITCH: &str = "brep.stitch";
-
-pub const METHOD_BREP_TO_DEFINITION: &str = "brep.toDefinition";
-
-pub const METHOD_BREP_TRANSFORM: &str = "brep.transform";
-
-pub const METHOD_BROWSER_DELETE_PANE: &str = "browser.deletePane";
-
-pub const METHOD_BROWSER_LIST_PANES: &str = "browser.listPanes";
-
-pub const METHOD_BROWSER_SET_PANE: &str = "browser.setPane";
-
-pub const METHOD_CLIENT_APPS_LIST: &str = "clientApps.list";

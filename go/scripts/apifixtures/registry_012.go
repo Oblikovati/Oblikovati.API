@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup12 = []fixtureType{
+	{"wire.KeyedObjectRefList", reflect.TypeFor[wire.KeyedObjectRefList]()},
+	{"wire.KeymapExport", reflect.TypeFor[wire.KeymapExport]()},
+	{"wire.LODInfo", reflect.TypeFor[wire.LODInfo]()},
+	{"wire.LODResult", reflect.TypeFor[wire.LODResult]()},
+	{"wire.LODsResult", reflect.TypeFor[wire.LODsResult]()},
+	{"wire.LanguageInfoResult", reflect.TypeFor[wire.LanguageInfoResult]()},
+	{"wire.LayoutResult", reflect.TypeFor[wire.LayoutResult]()},
+	{"wire.LightInfo", reflect.TypeFor[wire.LightInfo]()},
 	{"wire.LightListResult", reflect.TypeFor[wire.LightListResult]()},
 	{"wire.LightingStyleInfo", reflect.TypeFor[wire.LightingStyleInfo]()},
 	{"wire.LightingStyleListResult", reflect.TypeFor[wire.LightingStyleListResult]()},
@@ -81,12 +89,4 @@ var fixtureGroup12 = []fixtureType{
 	{"wire.ListWorkAxesArgs", reflect.TypeFor[wire.ListWorkAxesArgs]()},
 	{"wire.ListWorkAxesResult", reflect.TypeFor[wire.ListWorkAxesResult]()},
 	{"wire.ListWorkPlanesArgs", reflect.TypeFor[wire.ListWorkPlanesArgs]()},
-	{"wire.ListWorkPlanesResult", reflect.TypeFor[wire.ListWorkPlanesResult]()},
-	{"wire.ListWorkPointsArgs", reflect.TypeFor[wire.ListWorkPointsArgs]()},
-	{"wire.ListWorkPointsResult", reflect.TypeFor[wire.ListWorkPointsResult]()},
-	{"wire.ListWorkSurfacesResult", reflect.TypeFor[wire.ListWorkSurfacesResult]()},
-	{"wire.LoadEnvironmentImageArgs", reflect.TypeFor[wire.LoadEnvironmentImageArgs]()},
-	{"wire.LoadFullDocumentArgs", reflect.TypeFor[wire.LoadFullDocumentArgs]()},
-	{"wire.LocateUsingPointArgs", reflect.TypeFor[wire.LocateUsingPointArgs]()},
-	{"wire.LocateUsingPointResult", reflect.TypeFor[wire.LocateUsingPointResult]()},
 }

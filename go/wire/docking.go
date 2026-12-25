@@ -24,7 +24,7 @@ type PanelControlSpec struct {
 	ID        string                 `json:"id,omitempty"`
 	Text      string                 `json:"text,omitempty"`
 	CommandID string                 `json:"commandId,omitempty"`
-	Value     string                 `json:"value,omitempty"`   // current value of an editable control
+	Value     string                 `json:"value,omitempty"`   // current value of an editable control; tree/table/plot: the selected node ID, row key, or point key
 	Options   []string               `json:"options,omitempty"` // choices for dropdown/comboBox
 	Min       float64                `json:"min,omitempty"`     // slider/valueEditor lower bound
 	Max       float64                `json:"max,omitempty"`     // slider/valueEditor upper bound

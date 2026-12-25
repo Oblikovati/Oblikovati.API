@@ -4,6 +4,120 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nScriptRunResult is the response of [MethodScriptRun]. The method succeeds at the\ntransport level even when the *script* fails: a syntax/runtime error, quota breach, or\ncancellation is reported in Error (empty on success) alongside whatever Output the\nscript printed before it stopped — so a caller always gets both the output and the\nfailure reason rather than an opaque transport error.\n```"]
+pub struct ScriptRunResult {
+#[doc = "```text\ncaptured print() output\n```"]
+    pub output: String => required("output");
+#[doc = "```text\nscript failure message; empty on success\n```"]
+    pub error: String => omitted("error", "crate::json::is_zero");
+#[doc = "```text\nwall-clock spent running\n```"]
+    pub duration_ms: i64 => required("durationMs");
+#[doc = "```text\nopcodes executed (best-effort; metrics)\n```"]
+    pub ops: u64 => omitted("ops", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nScrollViewportArgs is the request of [MethodViewportScroll]: a mouse-wheel tick at a viewport\npixel, in notches (a wheel detent is one notch; fractional for high-resolution wheels). DY is the\nvertical axis (positive scrolls up — the zoom-in direction the host has always used). DX is the\nhorizontal axis a two-axis wheel or thumbwheel reports (#1822); it is delivered but carries no\ndefault binding, so it changes nothing until a tool or add-in reads it. X/Y locate the cursor so\nthe host can zoom toward it, defaulting to the viewport centre when omitted.\n```"]
+pub struct ScrollViewportArgs {
+    pub dx: f64 => omitted_finite("dx", "crate::json::is_zero");
+    pub dy: f64 => omitted_finite("dy", "crate::json::is_zero");
+    pub x: f64 => omitted_finite("x", "crate::json::is_zero");
+    pub y: f64 => omitted_finite("y", "crate::json::is_zero");
+    pub shift: bool => omitted("shift", "crate::json::is_zero");
+    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
+    pub alt: bool => omitted("alt", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nScrollViewportResult is the response of [MethodViewportScroll]: the command still running after\nthe scroll (empty once none is), mirroring the click/key results.\n```"]
+pub struct ScrollViewportResult {
+    pub active_tool: String => required("activeTool");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSearchCommandsArgs is the request of [MethodUISearch]: find registered commands\nwhose display name, id, or alias matches the query (case-insensitive substring).\n```"]
+pub struct SearchCommandsArgs {
+    pub query: String => required("query");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSearchCommandsResult is the response of [MethodUISearch].\n```"]
+pub struct SearchCommandsResult {
+    pub commands: Option<Vec<crate::wire::CommandInfo>> => required("commands");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectArgs is the request of [MethodModelSelect] (#157): select the entities named by Refs —\nreference strings as returned in a [SelectionResult] (face/vertex/body, #1492). Mode \"add\"\nextends the current selection; any other value (or empty) replaces it. The reply is the new\nselection.\n```"]
+pub struct SelectArgs {
+    pub refs: Option<Vec<String>> => required("refs");
+    pub mode: String => omitted("mode", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectionChangedEvent is the push event (type [EventSelectionChanged]) fired\nwhen the selection set changes — the app-level OnSelect/OnUnSelect observation.\n```"]
+pub struct SelectionChangedEvent {
+#[doc = "```text\nalways EventSelectionChanged\n```"]
+    pub type_: String => required("type");
+    pub count: i64 => required("count");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectionResult is the response of [MethodModelSelection]: how many entities are\nselected, their selection kinds, and — parallel to Kinds — each entity's work-feature\nreference for entities that have one, empty otherwise. A reference is one of:\n  - a datum plane/axis/point key (a work-feature key);\n  - \"face/<url-base64(key)>\"   — a picked B-rep face;\n  - \"vertex/<url-base64(key)>\" — a picked B-rep vertex;\n  - \"body/<url-base64(key)>\"   — a picked whole body, the same recompute-stable key as\n    [BodyInfo.Key] (#1492), so an add-in can tell which body was selected.\n\nA client reads Refs to feed a selected face/point/plane into [MethodWorkPlanesCreate], or a\nselected body into a body-scoped operation; all forms round-trip through [MethodModelSelect].\n```"]
+pub struct SelectionResult {
+    pub count: i64 => required("count");
+    pub kinds: Option<Vec<i64>> => required("kinds");
+    pub refs: Option<Vec<String>> => required("refs");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetActiveSheetArgs is the request of [MethodDrawingSetActiveSheet]: the sheet to\nmake active.\n```"]
+pub struct SetActiveSheetArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetAddInLoadBehaviorArgs is the request of [MethodAddInsSetLoadBehavior]: persist\nwhen the host should activate the add-in on future startups. Setting LoadDisabled\ndoes not deactivate a running add-in — call [MethodAddInsDeactivate] for that.\n```"]
+pub struct SetAddInLoadBehaviorArgs {
+    pub id: String => required("id");
+    pub load_behavior: crate::types::AddInLoadBehavior => required("loadBehavior");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetAliasArgs is the request of [MethodKeymapSetAlias]: set one action's typed command\nalias. An empty Alias clears it. The host rejects an alias already bound to another\naction.\n```"]
+pub struct SetAliasArgs {
+    pub action_id: String => required("actionId");
+    pub alias: String => required("alias");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetAppearanceArgs overrides an occurrence's appearance within a design-view representation\n(an empty AppearanceID clears the override).\n```"]
+pub struct SetAppearanceArgs {
+    pub rep: u64 => required("rep");
+    pub occurrence: u64 => required("occurrence");
+    pub appearance_id: String => omitted("appearanceId", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetAssemblyFeaturesSuppressedArgs is the request of\n[MethodAssemblyFeaturesSetSuppressed]: suppress or unsuppress every named feature in\none batch.\n```"]
+pub struct SetAssemblyFeaturesSuppressedArgs {
+    pub i_ds: Option<Vec<u64>> => required("ids");
+    pub suppressed: bool => required("suppressed");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetAssemblyOptionsArgs is the request of [MethodAssemblyOptionsSet]: replace the assembly's editing\noptions. Clearing DeferUpdate flushes any recompute deferred while it was set.\n```"]
 pub struct SetAssemblyOptionsArgs {
     pub options: crate::wire::AssemblyOptions => required("options");
@@ -89,9 +203,12 @@ generated_dto! {
 pub struct SetCameraArgs {
 #[doc = "```text\n0 ⇒ active document; applies to that document's active view\n```"]
     pub document: u64 => omitted("document", "crate::json::is_zero");
+#[doc = "```text\ncm, also when the document shows another unit\n```"]
     pub eye: crate::types::Point => raw(rename = "eye");
+#[doc = "```text\ncm, also when the document shows another unit\n```"]
     pub target: crate::types::Point => raw(rename = "target");
     pub up: crate::types::Vector => raw(rename = "up");
+#[doc = "```text\nvertical field of view, radians\n```"]
     pub fov: f64 => finite("fov");
 #[doc = "```text\nProjection changes how the view projects. Omit (0) to leave it as it is — a caller moving\nthe camera should not have to restate the projection to keep it.\n```"]
     pub projection: crate::types::ProjectionTypeEnum => omitted("projection", "crate::json::is_zero");
@@ -163,6 +280,14 @@ generated_dto! {
 pub struct SetConstraintLimitsArgs {
     pub id: u64 => required("id");
     pub limits: crate::wire::ConstraintLimits => required("limits");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetConstraintValueArgs is the request of [MethodAssemblyConstraintsSetValue]: change the driven\nValue of the constraint with id ID and re-solve. The constraint keeps its id, name, geometry, and\nlimits, so references to it stay valid. Value has the unit of the kind: an offset or a distance\nper revolution in cm, an angle in radians, or a ratio. The host refuses a constraint kind that has\nno driven value. Value is always sent, because 0 is a usual target.\n```"]
+pub struct SetConstraintValueArgs {
+    pub id: u64 => required("id");
+    pub value: f64 => finite("value");
 }
 }
 
@@ -335,124 +460,5 @@ generated_dto! {
 pub struct SetHighlightSetColorArgs {
     pub name: String => required("name");
     pub color: String => required("color");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetImposedMotionArgs is the request of [MethodDSJointsSetImposedMotion]: set the imposed\nmotion (free/driven/locked) and value of the DS joint's DOF at index DOFIndex.\n```"]
-pub struct SetImposedMotionArgs {
-    pub id: u64 => required("id");
-    pub dof_index: i64 => required("dofIndex");
-    pub imposed_motion: String => required("imposedMotion");
-    pub value: f64 => omitted_finite("value", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetJointFlipArgs is the request of [MethodAssemblyJointsSetFlip]: set the flip sense of the\njoint with id ID.\n```"]
-pub struct SetJointFlipArgs {
-    pub id: u64 => required("id");
-    pub flip: bool => required("flip");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetJointLimitsArgs is the request of [MethodAssemblyJointsSetLimits]: set the linear/angular\nbounds of the joint with id ID.\n```"]
-pub struct SetJointLimitsArgs {
-    pub id: u64 => required("id");
-    pub limits: crate::wire::JointLimits => required("limits");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetJointOriginArgs is the request of [MethodAssemblyJointsSetOrigin]: define one of a joint's two\norigins (#1973). Which is 1 or 2 (origin one or two). Mode is the types.AssemblyJointOriginMode\nspelling: \"infer\" (on the picked geometry), \"offset\" (shift by XOffset/YOffset in the frame's\nplane), or \"betweenTwoFaces\" (project to the midplane between FaceA and FaceB).\n```"]
-pub struct SetJointOriginArgs {
-    pub id: u64 => required("id");
-    pub which: i64 => required("which");
-    pub mode: String => required("mode");
-    pub x_offset: f64 => omitted_finite("xOffset", "crate::json::is_zero");
-    pub y_offset: f64 => omitted_finite("yOffset", "crate::json::is_zero");
-    pub face_a: crate::wire::ConstraintGeomRef => required("faceA");
-    pub face_b: crate::wire::ConstraintGeomRef => required("faceB");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetJointStateArgs is the request of [MethodAssemblyJointsSetState]: change any subset of the\njoint's seating and state (#1970/#1974). Each pointer field is applied only when present.\n```"]
-pub struct SetJointStateArgs {
-    pub id: u64 => required("id");
-    pub gap: Option<std::boxed::Box<f64>> => omitted_finite("gap", "Option::is_none");
-    pub linear_position: Option<std::boxed::Box<f64>> => omitted_finite("linearPosition", "Option::is_none");
-    pub angular_position: Option<std::boxed::Box<f64>> => omitted_finite("angularPosition", "Option::is_none");
-    pub locked: Option<std::boxed::Box<bool>> => omitted("locked", "Option::is_none");
-    pub protected: Option<std::boxed::Box<bool>> => omitted("protected", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetLayoutArgs is the request of [MethodViewsSetLayout]: how to tile the document's views.\n```"]
-pub struct SetLayoutArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-    pub layout: crate::types::ViewLayout => required("layout");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetLightArgs is the request of [MethodLightingSetLight]: the index of the light to update\nand its new full state.\n```"]
-pub struct SetLightArgs {
-    pub index: i64 => required("index");
-    pub light: crate::wire::LightInfo => required("light");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetLightingStyleArgs is the request of [MethodLightingSetStyle]: the style to activate, by\nname (lighting styles are identified by name, not by an enum).\n```"]
-pub struct SetLightingStyleArgs {
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetManipulatorsArgs is the request of [MethodManipulatorsSet]: replace one\nadd-in gizmo's handle set (the declared-bulk precedent).\n```"]
-pub struct SetManipulatorsArgs {
-    pub id: String => required("id");
-    pub handles: Option<Vec<crate::wire::ManipulatorHandleSpec>> => required("handles");
-    pub command: String => omitted("command", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetMarkingMenuArgs is the request of [MethodUISetMarkingMenu]: replace one\nenvironment's radial menu (the customization hook behind OnRadialMarkingMenu).\n```"]
-pub struct SetMarkingMenuArgs {
-    pub menu: crate::wire::MarkingMenuView => required("menu");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetMeshColorsArgs is the request of [MethodViewportSetMeshColors]: turn the mesh-debug-colors render\nOn or off — every B-rep face (or every TRIANGLE when PerTriangle) is painted a distinct, index-\nderived color, so a captured region maps back to a face/triangle index in the mesh data.\n```"]
-pub struct SetMeshColorsArgs {
-    pub on: bool => required("on");
-    pub per_triangle: bool => omitted("perTriangle", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetMiniToolbarArgs is the request of [MethodMiniToolbarSet]: create the toolbar\nor replace it entirely.\n```"]
-pub struct SetMiniToolbarArgs {
-    pub toolbar: crate::wire::MiniToolbarSpec => required("toolbar");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetModelReferenceArgs is the request of [MethodDrawingSetModelReference]: the full\ndocument name of the model the drawing documents (its title-block fields resolve\nagainst this model's iProperties). An empty name clears the reference.\n```"]
-pub struct SetModelReferenceArgs {
-    pub full_document_name: String => required("fullDocumentName");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetModelReferenceResult is the response of [MethodDrawingSetModelReference]: the\nreference as stored (empty when cleared).\n```"]
-pub struct SetModelReferenceResult {
-    pub model_reference: String => required("modelReference");
 }
 }

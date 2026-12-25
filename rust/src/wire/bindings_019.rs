@@ -4,13 +4,130 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nOffsetPlanarWireArgs is the request of [MethodWireOffsetPlanar]. Positive\ndistance offsets toward normal × tangent (the left of travel about the\nplane normal); CornerClosure is a\n[oblikovati.org/api/types.OffsetCornerClosureType] wire spelling. The wire\nlives either on a document body (BodyIndex) or on a transient body\n(Handle > 0 — sections and silhouettes produce those).\n```"]
+pub struct OffsetPlanarWireArgs {
+    pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
+    pub handle: i64 => omitted("handle", "crate::json::is_zero");
+    pub wire_index: i64 => required("wireIndex");
+    pub normal: Option<Vec<f64>> => finite("normal");
+    pub distance: f64 => finite("distance");
+    pub corner_closure: String => omitted("cornerClosure", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOffsetPlanarWireResult is the response of [MethodWireOffsetPlanar]: the\noffset wires land on a transient body (addressable via the brep.* methods)\nand are also returned sampled for immediate consumption.\n```"]
+pub struct OffsetPlanarWireResult {
+    pub handle: i64 => required("handle");
+    pub wires: Option<Vec<crate::wire::WirePolyline>> => omitted("wires", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOffsetSketchArgs is the request of [MethodSketchOffset]: offset Entity (a line/circle/arc\nid) by the unit-bearing Distance (signed — a parallel line to the left of A→B, or a\nconcentric circle/arc of radius r+d, for a positive distance). When Entities (a chain of\nconnected line ids, in order) is set instead, the whole chain is offset and mitred. When\nProfileIndex is set, the whole CLOSED region of that profile is offset (OpenSCAD offset(r):\nDistance>0 grows, <0 shrinks; convex corners rounded with arcs of radius |Distance|, sampled\ninto ArcSegments spans per corner, default 8).\n```"]
+pub struct OffsetSketchArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub entity: u64 => omitted("entity", "crate::json::is_zero");
+    pub entities: Option<Vec<u64>> => omitted("entities", "crate::json::slice_is_empty");
+    pub profile_index: Option<std::boxed::Box<i64>> => omitted("profileIndex", "Option::is_none");
+    pub arc_segments: i64 => omitted("arcSegments", "crate::json::is_zero");
+    pub distance: String => required("distance");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOffsetSketchResult is the response of [MethodSketchOffset]: the primary new entity's id\nand kind, plus all created entity ids (more than one for a chain offset).\n```"]
+pub struct OffsetSketchResult {
+    pub entity_id: u64 => required("entityId");
+    pub kind: String => required("kind");
+    pub created: Option<Vec<u64>> => omitted("created", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOpenDocumentArgs is the request of [MethodDocumentsOpen]: the typed open\noptions (replacing the reference API's untyped name-value bag). DeferContent\nopens a reference stub — identity registered, content not paged in.\n```"]
+pub struct OpenDocumentArgs {
+    pub full_document_name: String => required("fullDocumentName");
+    pub visible: bool => required("visible");
+    pub defer_content: bool => omitted("deferContent", "crate::json::is_zero");
+#[doc = "```text\nExpress requests a validated saved presentation without loading assembly components.\nThe host rejects a missing or stale cache and the combination with DeferContent.\n```"]
+    pub express: bool => omitted("express", "crate::json::is_zero");
+}
+}
+
+pub const OPTION_GROUP_DISPLAY: &str = "display";
+
+pub const OPTION_GROUP_GENERAL: &str = "general";
+
+pub const OPTION_GROUP_PART: &str = "part";
+
+pub const OPTION_GROUP_SAVE: &str = "save";
+
+pub const OPTION_GROUP_SKETCH: &str = "sketch";
+
+generated_dto! {
+#[doc = "```text\nOptionGroupView is the response of [MethodOptionsGetGroup] and the request of\n[MethodOptionsSetGroup]: exactly one of the group fields is set, matching Group.\n```"]
+pub struct OptionGroupView {
+    pub group: String => required("group");
+    pub general: Option<std::boxed::Box<crate::wire::GeneralOptionsView>> => omitted("general", "Option::is_none");
+    pub display: Option<std::boxed::Box<crate::wire::DisplayOptionsView>> => omitted("display", "Option::is_none");
+    pub sketch: Option<std::boxed::Box<crate::wire::SketchOptionsView>> => omitted("sketch", "Option::is_none");
+    pub part: Option<std::boxed::Box<crate::wire::PartOptionsView>> => omitted("part", "Option::is_none");
+    pub save: Option<std::boxed::Box<crate::wire::SaveOptionsView>> => omitted("save", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOrientationResult is the reply of addOrientation/activateOrientation: the affected\norientation after the call.\n```"]
+pub struct OrientationResult {
+    pub orientation: crate::wire::FlatPatternOrientationInfo => required("orientation");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOrientationsResult is the reply of listOrientations: every orientation in creation order\n(the active one flagged).\n```"]
+pub struct OrientationsResult {
+    pub orientations: Option<Vec<crate::wire::FlatPatternOrientationInfo>> => required("orientations");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPanelBreadcrumbClickedEvent is the push event (type [EventPanelBreadcrumbClicked])\nfired when the user clicks an ancestor segment in a dockable window's breadcrumb bar.\n```"]
+pub struct PanelBreadcrumbClickedEvent {
+#[doc = "```text\nalways EventPanelBreadcrumbClicked\n```"]
+    pub type_: String => required("type");
+    pub window_id: String => required("windowId");
+    pub breadcrumb_id: String => required("breadcrumbId");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPanelCanvas2DSpec declares a 2D field or schematic view ([types.PanelCanvas2D]): either a\ncolormapped WxH float32 scalar grid (tomograms, sinograms, 2D field slices) or a dual-theme\nPure SVG 1.1 parametric callout diagram.\n```"]
+pub struct PanelCanvas2DSpec {
+    pub kind: crate::types::Canvas2DKind => required("kind");
+    pub title: String => omitted("title", "crate::json::is_zero");
+    pub width: i64 => omitted("width", "crate::json::is_zero");
+    pub height: i64 => omitted("height", "crate::json::is_zero");
+    pub scalars: Option<Vec<f32>> => omitted_finite("scalars", "crate::json::slice_is_empty");
+    pub mapper_name: String => omitted("mapperName", "crate::json::is_zero");
+    pub min: Option<std::boxed::Box<f64>> => omitted_finite("min", "Option::is_none");
+    pub max: Option<std::boxed::Box<f64>> => omitted_finite("max", "Option::is_none");
+    pub unit: String => omitted("unit", "crate::json::is_zero");
+    pub lock_aspect: bool => omitted("lockAspect", "crate::json::is_zero");
+    pub svg: String => omitted("svg", "crate::json::is_zero");
+    pub hotspots: Option<Vec<crate::wire::CanvasCalloutHotspot>> => omitted("hotspots", "crate::json::slice_is_empty");
+    pub height_px: i64 => omitted("heightPx", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nPanelControlSpec is one declarative control of a dockable window's content. A\nPanelButton executes CommandID when clicked, so the add-in observes it through\nthe ordinary command-ended event — no separate click plumbing. Text is the\nlabel/button caption (or the field label for editable controls); ID names the\ncontrol. Editable controls (textBox/valueEditor/checkBox/dropdown/comboBox/slider)\ncarry their current Value; dropdown/comboBox list their choices in Options; slider\nand valueEditor bound the input with Min/Max/Step. When the user edits an editable\ncontrol the host pushes a [PanelValueChangedEvent] carrying the control's ID + new Value.\n\nContainer kinds (grid/group/tabs, ADR-0019) nest: they own Children and are laid out\nrather than drawn. A grid declares its column tracks in Columns with ColumnGap/RowGap\nspacing, and each child may carry a Cell placement (nil = auto-flow). A group is a\ntitled vertical stack (Title is its caption). Tabs treats each child as one tab whose\nTitle is the caption. All these fields are omitempty, so a leaf control marshals exactly\nas before — older hosts ignore the unknown fields and degrade an unknown kind to its Text.\n```"]
 pub struct PanelControlSpec {
     pub kind: crate::types::PanelControlKind => omitted("kind", "crate::json::is_zero");
     pub id: String => omitted("id", "crate::json::is_zero");
     pub text: String => omitted("text", "crate::json::is_zero");
     pub command_id: String => omitted("commandId", "crate::json::is_zero");
-#[doc = "```text\ncurrent value of an editable control\n```"]
+#[doc = "```text\ncurrent value of an editable control; tree/table/plot: the selected node ID, row key, or point key\n```"]
     pub value: String => omitted("value", "crate::json::is_zero");
 #[doc = "```text\nchoices for dropdown/comboBox\n```"]
     pub options: Option<Vec<String>> => omitted("options", "crate::json::slice_is_empty");
@@ -85,7 +202,7 @@ pub struct PanelFooterSpec {
 }
 
 generated_dto! {
-#[doc = "```text\nPanelPlotSpec declares a host-rendered 2D scientific chart ([types.PanelPlot]) for\nsolver convergence histories, frequency responses, RF waveforms, B-H curves, and sweeps.\n```"]
+#[doc = "```text\nPanelPlotSpec declares a host-rendered 2D scientific chart ([types.PanelPlot]) for\nsolver convergence histories, frequency responses, RF waveforms, B-H curves, and sweeps.\nThe Value of the plot control is the key of the selected point (\"\" ⇒ no selection); see\n[PlotSeriesSpec] for the keys.\n```"]
 pub struct PanelPlotSpec {
     pub title: String => omitted("title", "crate::json::is_zero");
     pub x_axis: crate::wire::PlotAxisSpec => required("xAxis");
@@ -118,7 +235,7 @@ pub struct PanelReferencesChangedEvent {
 }
 
 generated_dto! {
-#[doc = "```text\nPanelValueChangedEvent is the push event (type [EventPanelValueChanged]) fired when the\nuser edits an editable control of an add-in dockable window (M05-F03). It carries the\nowning window's id, the control's id, and the control's new Value — the add-in updates its\nmodel from it (and may re-Set the window to refresh derived labels). This is the editable-\npanel counterpart of CommandStartedEvent (which still observes button clicks).\n```"]
+#[doc = "```text\nPanelValueChangedEvent is the push event (type [EventPanelValueChanged]) fired when the\nuser edits an editable control of an add-in dockable window (M05-F03). It carries the\nowning window's id, the control's id, and the control's new Value — the add-in updates its\nmodel from it (and may re-Set the window to refresh derived labels). This is the editable-\npanel counterpart of CommandStartedEvent (which still observes button clicks). A click on a\ntree node, a table row, or a plot point pushes it too, with Value = the node's ID, the row's Key,\nor the point's key. A value that the add-in sets itself pushes no event.\n```"]
 pub struct PanelValueChangedEvent {
 #[doc = "```text\nalways EventPanelValueChanged\n```"]
     pub type_: String => required("type");
@@ -340,125 +457,5 @@ pub struct ParameterToleranceArgs {
     pub lower: String => omitted("lower", "crate::json::is_zero");
     pub hole: String => omitted("hole", "crate::json::is_zero");
     pub shaft: String => omitted("shaft", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterUpdateArgs is the request of [MethodParametersUpdate]: presentation\nand exposure mutations for one parameter. Nil fields are left unchanged.\nDisplayFormat and ModelValueType take wire spellings; CustomPropertyFormat\nreplaces the whole format when present. DisabledActionTypes, when present,\nreplaces the whole disabled-action mask with the given list of action\nspellings (types.ActionType.Names(); an empty list clears it) — #1853.\n```"]
-pub struct ParameterUpdateArgs {
-    pub name: String => required("name");
-    pub comment: Option<std::boxed::Box<String>> => omitted("comment", "Option::is_none");
-    pub is_key: Option<std::boxed::Box<bool>> => omitted("isKey", "Option::is_none");
-    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
-    pub precision: Option<std::boxed::Box<i64>> => omitted("precision", "Option::is_none");
-    pub display_format: Option<std::boxed::Box<String>> => omitted("displayFormat", "Option::is_none");
-    pub exposed_as_property: Option<std::boxed::Box<bool>> => omitted("exposedAsProperty", "Option::is_none");
-    pub model_value_type: Option<std::boxed::Box<String>> => omitted("modelValueType", "Option::is_none");
-    pub disabled_action_types: Option<std::boxed::Box<Option<Vec<String>>>> => omitted("disabledActionTypes", "Option::is_none");
-    pub custom_property_format: Option<std::boxed::Box<crate::wire::CustomPropertyFormatInfo>> => omitted("customPropertyFormat", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPartDesignViewInfo describes one persisted part view. IDs are nonzero, unique\nwithin the part and stable across save and reopen. Primary is the built-in view\nand remains present. A new part lists Primary, Isometric, Front, Top and Right\nin that order. BuiltIn marks those initial entries. Exactly one view is active.\nNames are nonempty, contain no NUL, and are unique by exact spelling within the part; case differences remain\ndistinct. Camera is absent until one is captured. Body visibility is addressed\nby sorted, distinct persistent body keys; an empty set is encoded as an empty\narray. Origin datum visibility is not a body override. HiddenCollectionIDs\nlists sorted, distinct Browser Collection IDs hidden in this view and is\nomitted when empty.\nStandardOrientation identifies a standard orientation when no camera has been\ncaptured; zero means no standard orientation. A captured camera takes precedence.\nActivating a view applies its stored camera, body visibility, and collection\nvisibility together; an unresolved reference is an error and does not change\nthe active view.\nExample: `view := wire.PartDesignViewInfo{ID: 1, Name: \"Primary\", Primary: true, Active: true}`.\n```"]
-pub struct PartDesignViewInfo {
-    pub id: u64 => required("id");
-    pub name: String => required("name");
-    pub built_in: bool => required("builtIn");
-    pub primary: bool => required("primary");
-    pub active: bool => required("active");
-    pub locked: bool => required("locked");
-    pub published: bool => required("published");
-    pub autosave_camera: bool => required("autosaveCamera");
-    pub annotation_scale: crate::types::PartAnnotationScale => required("annotationScale");
-    pub standard_orientation: crate::types::ViewOrientationTypeEnum => omitted("standardOrientation", "crate::json::is_zero");
-    pub camera: Option<std::boxed::Box<crate::types::PartDesignViewCamera>> => omitted("camera", "Option::is_none");
-    pub hidden_body_keys: Option<Vec<String>> => required("hiddenBodyKeys");
-    pub hidden_collection_i_ds: Option<Vec<String>> => omitted("hiddenCollectionIds", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPartDesignViewRef selects one view in the active part document.\nExample: `ref := wire.PartDesignViewRef{ID: 1}`.\n```"]
-pub struct PartDesignViewRef {
-    pub id: u64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPartDesignViewResult returns one view after an operation.\nExample: `result := wire.PartDesignViewResult{View: wire.PartDesignViewInfo{ID: 1}}`.\n```"]
-pub struct PartDesignViewResult {
-    pub view: crate::wire::PartDesignViewInfo => required("view");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPartDesignViewsResult lists the views in creation order.\nExample: `result := wire.PartDesignViewsResult{Views: []wire.PartDesignViewInfo{}}`.\n```"]
-pub struct PartDesignViewsResult {
-    pub views: Option<Vec<crate::wire::PartDesignViewInfo>> => required("views");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPartOptionsView is the \"part\" group: part-modeling defaults.\n```"]
-pub struct PartOptionsView {
-    pub chamfer_flat_corners: bool => required("chamferFlatCorners");
-#[doc = "```text\nStartupSketchPlane selects the sketch created for a new part. Nil leaves\nthe current value unchanged on write and means unavailable on read.\n```"]
-    pub startup_sketch_plane: Option<std::boxed::Box<crate::types::StartupSketchPlane>> => omitted("startupSketchPlane", "Option::is_none");
-#[doc = "```text\nLookAtSketchPlane controls whether entering a sketch faces its support plane.\nNil means unavailable on read and leaves the current setting unchanged on write.\n```"]
-    pub look_at_sketch_plane: Option<std::boxed::Box<bool>> => omitted("lookAtSketchPlane", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPatchDockableWindowControlsArgs is the request of [MethodDockableWindowsPatchControls]:\nmerge updated control specs into WindowId by Control.ID anywhere in its nested tree\n(updating values, readouts, plots, validation messages, or visibility without resending\nthe whole window).\n```"]
-pub struct PatchDockableWindowControlsArgs {
-    pub window_id: String => required("windowId");
-    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => required("controls");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPath3DInfo is one enumerated path from [MethodSketch3DPaths]: a maximal connected chain\nof line/arc segments — a sweep/loft rail. Index identifies it; Closed reports whether\nit forms a loop; Points is the number of ordered vertices.\n```"]
-pub struct Path3DInfo {
-    pub index: i64 => required("index");
-    pub closed: bool => required("closed");
-    pub points: i64 => required("points");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPatternElementInfo is one element of a persistent occurrence pattern (#1976): its position\nin arrangement order, whether it is suppressed, and whether its placement was individually\nrepositioned off the regular grid. Element 0 is the seed.\n```"]
-pub struct PatternElementInfo {
-    pub index: i64 => required("index");
-    pub suppressed: bool => required("suppressed");
-    pub repositioned: bool => required("repositioned");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPatternInfo is a persistent occurrence pattern (#1976): its session id, name, arrangement\nkind (\"circular\"/\"rectangular\"), the whole-pattern suppression state (\"all\"/\"none\"/\"some\"),\nand its elements. It is returned by patternCreate and the edit ops, and listed by patternList.\n```"]
-pub struct PatternInfo {
-    pub id: u64 => required("id");
-    pub name: String => required("name");
-    pub kind: String => required("kind");
-    pub suppression: String => required("suppression");
-    pub elements: Option<Vec<crate::wire::PatternElementInfo>> => required("elements");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPatternListResult is the reply of [MethodAssemblyPatternList]: every persistent pattern in\nthe active assembly.\n```"]
-pub struct PatternListResult {
-    pub patterns: Option<Vec<crate::wire::PatternInfo>> => required("patterns");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPlaceByDefinitionArgs is the request of [MethodAssemblyPlaceByDefinition]: place another\ninstance of the component that occurrence Source (by session id) already instances, under\nName at Transform — reusing the shared definition without re-resolving a document.\n```"]
-pub struct PlaceByDefinitionArgs {
-    pub source: u64 => required("source");
-    pub name: String => required("name");
-    pub transform: crate::types::Matrix => raw(rename = "transform");
 }
 }

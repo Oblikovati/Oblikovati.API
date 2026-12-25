@@ -3,6 +3,65 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+/// Typed `LODReps` calls over the shared API transport.
+pub struct LODReps<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `LODReps` API. Example: `client.lod_reps()`.
+    pub fn lod_reps(&self) -> LODReps<'_, T> {
+        LODReps(self)
+    }
+}
+impl<T: super::Caller> LODReps<'_, T> {
+    /// Call `MethodLODRepsActivate` with the canonical request and response types.
+    /// Example: `client.lod_reps().activate(&args)`.
+    pub fn activate(
+        &self,
+        args: &crate::wire::RepRef,
+    ) -> Result<crate::wire::LODResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_LOD_REPS_ACTIVATE, Some(args))
+    }
+
+    /// Call `MethodLODRepsCapture` with the canonical request and response types.
+    /// Example: `client.lod_reps().capture(&args)`.
+    pub fn capture(
+        &self,
+        args: &crate::wire::CaptureRepArgs,
+    ) -> Result<crate::wire::LODResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_LOD_REPS_CAPTURE, Some(args))
+    }
+
+    /// Call `MethodLODRepsDelete` with the canonical request and response types.
+    /// Example: `client.lod_reps().delete(&args)`.
+    pub fn delete(
+        &self,
+        args: &crate::wire::RepRef,
+    ) -> Result<crate::wire::LODsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_LOD_REPS_DELETE, Some(args))
+    }
+
+    /// Call `MethodLODRepsList` with the canonical request and response types.
+    /// Example: `client.lod_reps().list(&args)`.
+    pub fn list(
+        &self,
+        args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::LODsResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_LOD_REPS_LIST, Some(args))
+    }
+
+    /// Call `MethodLODRepsSetSuppressed` with the canonical request and response types.
+    /// Example: `client.lod_reps().set_suppressed(&args)`.
+    pub fn set_suppressed(
+        &self,
+        args: &crate::wire::SetSuppressedArgs,
+    ) -> Result<crate::wire::LODResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_LOD_REPS_SET_SUPPRESSED, Some(args))
+    }
+}
+
 /// Typed `Lighting` calls over the shared API transport.
 pub struct Lighting<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {

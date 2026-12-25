@@ -9,6 +9,56 @@ import (
 	"testing"
 )
 
+func TestRustParityOptionsSetDisplay(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
+	checkGoGroup(t, c, "Options", "SetDisplay")
+}
+
+func TestRustParityOptionsSetGeneral(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
+	checkGoGroup(t, c, "Options", "SetGeneral")
+}
+
+func TestRustParityOptionsSetPart(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
+	checkGoGroup(t, c, "Options", "SetPart")
+}
+
+func TestRustParityOptionsSetSave(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
+	checkGoGroup(t, c, "Options", "SetSave")
+}
+
+func TestRustParityOptionsSetSketch(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
+	checkGoGroup(t, c, "Options", "SetSketch")
+}
+
+func TestRustParityParametersAdd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersAdd})
+	checkGoGroup(t, c, "Parameters", "Add")
+}
+
+func TestRustParityParametersAddDerivedTable(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersDerivedTablesAdd})
+	checkGoGroup(t, c, "Parameters", "AddDerivedTable")
+}
+
+func TestRustParityParametersAddGroup(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersGroupsAdd})
+	checkGoGroup(t, c, "Parameters", "AddGroup")
+}
+
+func TestRustParityParametersAddGroupMember(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersGroupsAddMember})
+	checkGoGroup(t, c, "Parameters", "AddGroupMember")
+}
+
+func TestRustParityParametersConvert(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersConvert})
+	checkGoGroup(t, c, "Parameters", "Convert")
+}
+
 func TestRustParityParametersDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodParametersDelete})
 	checkGoGroup(t, c, "Parameters", "Delete")
@@ -107,54 +157,4 @@ func TestRustParityParametersSetExpressionList(t *testing.T) {
 func TestRustParityParametersSetGroupDisplayName(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodParametersGroupsSetDisplayName})
 	checkGoGroup(t, c, "Parameters", "SetGroupDisplayName")
-}
-
-func TestRustParityParametersSetSettings(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersSetSettings})
-	checkGoGroup(t, c, "Parameters", "SetSettings")
-}
-
-func TestRustParityParametersSetTolerance(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersSetTolerance})
-	checkGoGroup(t, c, "Parameters", "SetTolerance")
-}
-
-func TestRustParityParametersUpdate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersUpdate})
-	checkGoGroup(t, c, "Parameters", "Update")
-}
-
-func TestRustParityPartDesignViewsActivate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPartDesignViewsActivate})
-	checkGoGroup(t, c, "PartDesignViews", "Activate")
-}
-
-func TestRustParityPartDesignViewsCamera(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPartDesignViewsGetCamera})
-	checkGoGroup(t, c, "PartDesignViews", "Camera")
-}
-
-func TestRustParityPartDesignViewsCaptureCamera(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPartDesignViewsCaptureCamera})
-	checkGoGroup(t, c, "PartDesignViews", "CaptureCamera")
-}
-
-func TestRustParityPartDesignViewsCopy(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPartDesignViewsCopy})
-	checkGoGroup(t, c, "PartDesignViews", "Copy")
-}
-
-func TestRustParityPartDesignViewsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPartDesignViewsDelete})
-	checkGoGroup(t, c, "PartDesignViews", "Delete")
-}
-
-func TestRustParityPartDesignViewsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPartDesignViewsList})
-	checkGoGroup(t, c, "PartDesignViews", "List")
-}
-
-func TestRustParityPartDesignViewsRename(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPartDesignViewsRename})
-	checkGoGroup(t, c, "PartDesignViews", "Rename")
 }

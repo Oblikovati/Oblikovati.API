@@ -87,7 +87,9 @@ type CommandStartedEvent struct {
 // user edits an editable control of an add-in dockable window (M05-F03). It carries the
 // owning window's id, the control's id, and the control's new Value — the add-in updates its
 // model from it (and may re-Set the window to refresh derived labels). This is the editable-
-// panel counterpart of CommandStartedEvent (which still observes button clicks).
+// panel counterpart of CommandStartedEvent (which still observes button clicks). A click on a
+// tree node, a table row, or a plot point pushes it too, with Value = the node's ID, the row's Key,
+// or the point's key. A value that the add-in sets itself pushes no event.
 type PanelValueChangedEvent struct {
 	Type      string `json:"type"` // always EventPanelValueChanged
 	WindowId  string `json:"windowId"`

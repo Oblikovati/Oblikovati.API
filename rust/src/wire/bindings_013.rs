@@ -4,6 +4,111 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nListBlockInstancesResult is the response of [MethodSketchListBlockInstances].\n```"]
+pub struct ListBlockInstancesResult {
+    pub instances: Option<Vec<crate::wire::SketchBlockInfo>> => required("instances");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListBrowserPanesResult is the response of [MethodBrowserListPanes]: every add-in\npane in creation order (the built-in Model pane is not listed — it is the\ndocument tree, served by model.tree).\n```"]
+pub struct ListBrowserPanesResult {
+    pub panes: Option<Vec<crate::wire::BrowserPaneSpec>> => required("panes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListClientApplicationsResult is the response of [MethodClientAppsList], in\nregistration order.\n```"]
+pub struct ListClientApplicationsResult {
+    pub clients: Option<Vec<crate::wire::ClientApplicationInfo>> => required("clients");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListClientGraphicsResult is the response of [MethodClientGraphicsList].\n```"]
+pub struct ListClientGraphicsResult {
+    pub groups: Option<Vec<crate::wire::ClientGraphicsInfo>> => required("groups");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListCommandsResult is the response of [MethodCommandsList].\n```"]
+pub struct ListCommandsResult {
+    pub commands: Option<Vec<crate::wire::CommandInfo>> => required("commands");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListConstraints3DResult is the response of [MethodSketch3DConstraints].\n```"]
+pub struct ListConstraints3DResult {
+    pub constraints: Option<Vec<crate::wire::Constraint3DInfo>> => required("constraints");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListConstraintsResult is the response of [MethodSketchConstraints].\n```"]
+pub struct ListConstraintsResult {
+    pub constraints: Option<Vec<crate::wire::ConstraintInfo>> => required("constraints");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDerivedParameterTablesResult is the response of\n[MethodParametersDerivedTablesList].\n```"]
+pub struct ListDerivedParameterTablesResult {
+    pub tables: Option<Vec<crate::wire::DerivedParameterTableInfo>> => omitted("tables", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDimensions3DResult is the response of [MethodSketch3DDimensions].\n```"]
+pub struct ListDimensions3DResult {
+    pub dimensions: Option<Vec<crate::wire::Dimension3DInfo>> => required("dimensions");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDimensionsResult is the response of [MethodSketchDimensions].\n```"]
+pub struct ListDimensionsResult {
+    pub dimensions: Option<Vec<crate::wire::DimensionInfo>> => required("dimensions");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDisplayModesResult is the response of [MethodViewListDisplayModes].\n```"]
+pub struct ListDisplayModesResult {
+    pub modes: Option<Vec<crate::wire::DisplayModeInfo>> => required("modes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDockableWindowsResult is the response of [MethodDockableWindowsList], in\ncreation order.\n```"]
+pub struct ListDockableWindowsResult {
+    pub windows: Option<Vec<crate::wire::DockableWindowSpec>> => required("windows");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentFileReferencesArgs is the request of\n[MethodDocumentsListFileReferences]: the session id of the document whose\nfile references to enumerate.\n```"]
+pub struct ListDocumentFileReferencesArgs {
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentFileReferencesResult is the response of\n[MethodDocumentsListFileReferences].\n```"]
+pub struct ListDocumentFileReferencesResult {
+    pub references: Option<Vec<crate::wire::DocumentFileReferenceInfo>> => required("references");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentInterestsArgs is the request of [MethodDocumentsListInterests].\n```"]
+pub struct ListDocumentInterestsArgs {
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nListDocumentInterestsResult is the response of [MethodDocumentsListInterests].\n```"]
 pub struct ListDocumentInterestsResult {
     pub interests: Option<Vec<crate::types::DocumentInterestRecord>> => required("interests");
@@ -348,116 +453,5 @@ generated_dto! {
 #[doc = "```text\nLoadFullDocumentArgs identifies an express assembly to load with its components.\n```"]
 pub struct LoadFullDocumentArgs {
     pub id: u64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocateUsingPointArgs is the request of [MethodBodyLocateUsingPoint].\n```"]
-pub struct LocateUsingPointArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub point: Option<Vec<f64>> => finite("point");
-#[doc = "```text\nEntityKind filters the search (\"vertex\"/\"edge\"/\"face\"; empty = any).\n```"]
-    pub entity_kind: String => omitted("entityKind", "crate::json::is_zero");
-#[doc = "```text\nProximityTolerance bounds the accepted distance (cm).\n```"]
-    pub proximity_tolerance: f64 => finite("proximityTolerance");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocateUsingPointResult is the response of [MethodBodyLocateUsingPoint].\n```"]
-pub struct LocateUsingPointResult {
-    pub found: bool => required("found");
-    pub entity: crate::wire::LocatedEntityInfo => required("entity");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocatedEntityInfo describes one located/hit entity.\n```"]
-pub struct LocatedEntityInfo {
-    pub kind: String => required("kind");
-#[doc = "```text\nKey is the persistent reference key; TransientKey the session id.\n```"]
-    pub key: String => required("key");
-    pub transient_key: u64 => required("transientKey");
-#[doc = "```text\nPoint is the closest/hit point on the entity; Distance from the query\npoint (or along the ray for [MethodBodyFindUsingRay]).\n```"]
-    pub point: Option<Vec<f64>> => omitted_finite("point", "crate::json::slice_is_empty");
-    pub distance: f64 => finite("distance");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogLineSpec is one structured entry in a PanelLogView streaming solver console.\n```"]
-pub struct LogLineSpec {
-    pub text: String => required("text");
-    pub severity: crate::types::MessageSeverity => omitted("severity", "crate::json::is_zero");
-    pub timestamp: String => omitted("timestamp", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogRecord is one entry of the host operation trace. A record is either an operation entry\n(Method set — a router call, with DurationMicros and OK/Error/Panic) or a structured log\nentry (Method empty — a captured slog record with Message). Panic carries the recovered\nvalue and Stack the goroutine stack when a handler panicked (the kernel-bug signal).\n```"]
-pub struct LogRecord {
-    pub seq: u64 => required("seq");
-#[doc = "```text\nUnix ms when the record was created\n```"]
-    pub time_millis: i64 => required("timeMillis");
-#[doc = "```text\ndebug|info|warn|error\n```"]
-    pub level: String => required("level");
-    pub method: String => omitted("method", "crate::json::is_zero");
-    pub duration_micros: i64 => omitted("durationMicros", "crate::json::is_zero");
-    pub ok: bool => omitted("ok", "crate::json::is_zero");
-    pub message: String => omitted("message", "crate::json::is_zero");
-    pub error: String => omitted("error", "crate::json::is_zero");
-    pub panic: String => omitted("panic", "crate::json::is_zero");
-    pub stack: String => omitted("stack", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogsResult is the response of [MethodLogsTail]: the matching records oldest-first, the\nnext cursor to poll with (the highest Seq seen, or SinceSeq when none matched), and\nDropped — how many records aged out of the ring buffer before this poll (a hint that the\ncaller polled too slowly to see everything).\n```"]
-pub struct LogsResult {
-    pub records: Option<Vec<crate::wire::LogRecord>> => required("records");
-    pub next_seq: u64 => required("nextSeq");
-    pub dropped: u64 => omitted("dropped", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogsTailArgs is the request of [MethodLogsTail]. SinceSeq returns only records with a\nsequence strictly greater than it (0 ⇒ from the oldest retained record); Level filters to\nrecords at or above a minimum severity (\"debug\"|\"info\"|\"warn\"|\"error\", empty ⇒ all); Max\ncaps how many records are returned (0 ⇒ a server default).\n```"]
-pub struct LogsTailArgs {
-    pub since_seq: u64 => omitted("sinceSeq", "crate::json::is_zero");
-    pub level: String => omitted("level", "crate::json::is_zero");
-    pub max: i64 => omitted("max", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nManipulatorDragEvent is the push event (type [EventManipulatorDrag]) streaming a\nhandle gesture: Phase is \"start\", \"move\" or \"end\"; Position is the handle's\ndragged world position (on the view plane through its start, snapped per the\ncontext's inference).\n```"]
-pub struct ManipulatorDragEvent {
-#[doc = "```text\nalways EventManipulatorDrag\n```"]
-    pub type_: String => required("type");
-    pub gizmo: String => required("gizmo");
-    pub handle: String => required("handle");
-    pub phase: String => required("phase");
-    pub position: crate::types::Point => raw(rename = "position");
-    pub context: crate::wire::DragContext => required("context");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nManipulatorHandleSpec is one add-in drag handle: a world-space hotspot of\nRadiusPx pixels, typically placed over the add-in's client graphics — the\ncustom-gizmo building block (ManipulatorEvents).\n```"]
-pub struct ManipulatorHandleSpec {
-    pub id: String => required("id");
-    pub position: crate::types::Point => raw(rename = "position");
-    pub direction: Option<std::boxed::Box<crate::types::UnitVector>> => omitted("direction", "Option::is_none");
-    pub label: String => omitted("label", "crate::json::is_zero");
-    pub color_role: crate::types::OverlayColorRole => omitted("colorRole", "crate::json::is_zero");
-    pub radius_px: f64 => omitted_finite("radiusPx", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMapEntityArgs maps one topology entity between the folded model and the developed flat by\nreference key. Key is a topology reference key as model.referenceKeys reports it (so a key\ncan be fed straight back in); ToFlat maps folded→flat (false maps flat→folded). The mapping\nis face-level: a folded top/bottom face maps to the flat front/back face and back.\n```"]
-pub struct MapEntityArgs {
-    pub key: String => required("key");
-    pub to_flat: bool => omitted("toFlat", "crate::json::is_zero");
 }
 }

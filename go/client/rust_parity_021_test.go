@@ -9,6 +9,56 @@ import (
 	"testing"
 )
 
+func TestRustParityThreadsResolve(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodThreadsResolve})
+	checkGoGroup(t, c, "Threads", "Resolve")
+}
+
+func TestRustParityThreadsTableQuery(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodThreadsTableQuery})
+	checkGoGroup(t, c, "Threads", "TableQuery")
+}
+
+func TestRustParityTransactionsAbort(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionAbort})
+	checkGoGroup(t, c, "Transactions", "Abort")
+}
+
+func TestRustParityTransactionsBegin(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionBegin})
+	checkGoGroup(t, c, "Transactions", "Begin")
+}
+
+func TestRustParityTransactionsEnd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionEnd})
+	checkGoGroup(t, c, "Transactions", "End")
+}
+
+func TestRustParityTransactionsHistory(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionHistory})
+	checkGoGroup(t, c, "Transactions", "History")
+}
+
+func TestRustParityTransactionsJumpTo(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionJumpTo})
+	checkGoGroup(t, c, "Transactions", "JumpTo")
+}
+
+func TestRustParityTransactionsRedo(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionRedo})
+	checkGoGroup(t, c, "Transactions", "Redo")
+}
+
+func TestRustParityTransactionsState(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionState})
+	checkGoGroup(t, c, "Transactions", "State")
+}
+
+func TestRustParityTransactionsUndo(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionUndo})
+	checkGoGroup(t, c, "Transactions", "Undo")
+}
+
 func TestRustParityTransientBRepCopy(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepCopy})
 	checkGoGroup(t, c, "TransientBRep", "Copy")
@@ -107,54 +157,4 @@ func TestRustParityTriadGet(t *testing.T) {
 func TestRustParityTriadHide(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodTriadHide})
 	checkGoGroup(t, c, "Triad", "Hide")
-}
-
-func TestRustParityTriadShow(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTriadShow})
-	checkGoGroup(t, c, "Triad", "Show")
-}
-
-func TestRustParityTriadUpdate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTriadUpdate})
-	checkGoGroup(t, c, "Triad", "Update")
-}
-
-func TestRustParityUIActivateEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIActivateEnvironment})
-	checkGoGroup(t, c, "UI", "ActivateEnvironment")
-}
-
-func TestRustParityUIActivateParallelEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIActivateParallelEnvironment})
-	checkGoGroup(t, c, "UI", "ActivateParallelEnvironment")
-}
-
-func TestRustParityUIExitParallelEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIExitParallelEnvironment})
-	checkGoGroup(t, c, "UI", "ExitParallelEnvironment")
-}
-
-func TestRustParityUIMarkingMenu(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIGetMarkingMenu})
-	checkGoGroup(t, c, "UI", "MarkingMenu")
-}
-
-func TestRustParityUIObjectVisibility(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIGetObjectVisibility})
-	checkGoGroup(t, c, "UI", "ObjectVisibility")
-}
-
-func TestRustParityUIRegisterEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIRegisterEnvironment})
-	checkGoGroup(t, c, "UI", "RegisterEnvironment")
-}
-
-func TestRustParityUIRegisterParallelEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIRegisterParallelEnvironment})
-	checkGoGroup(t, c, "UI", "RegisterParallelEnvironment")
-}
-
-func TestRustParityUISearch(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISearch})
-	checkGoGroup(t, c, "UI", "Search")
 }

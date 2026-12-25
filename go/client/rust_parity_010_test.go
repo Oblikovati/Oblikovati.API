@@ -9,6 +9,51 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingSketchesAddEntity(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSketchesAddEntity})
+	checkGoGroup(t, c, "DrawingSketches", "AddEntity")
+}
+
+func TestRustParityDrawingSketchesAddHatchRegion(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSketchesAddHatch})
+	checkGoGroup(t, c, "DrawingSketches", "AddHatchRegion")
+}
+
+func TestRustParityDrawingSketchesList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSketchesList})
+	checkGoGroup(t, c, "DrawingSketches", "List")
+}
+
+func TestRustParityDrawingStylesGetActiveStyle(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingStylesGetActiveStyle})
+	checkGoGroup(t, c, "DrawingStyles", "GetActiveStyle")
+}
+
+func TestRustParityDrawingStylesListStandards(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingStylesListStandards})
+	checkGoGroup(t, c, "DrawingStyles", "ListStandards")
+}
+
+func TestRustParityDrawingStylesSetStandard(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingStylesSetStandard})
+	checkGoGroup(t, c, "DrawingStyles", "SetStandard")
+}
+
+func TestRustParityDrawingTitleBlockFields(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingTitleBlockFields})
+	checkGoGroup(t, c, "Drawing", "TitleBlockFields")
+}
+
+func TestRustParityDrawingViewsAddAuxiliary(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingViewsAddAuxiliary})
+	checkGoGroup(t, c, "DrawingViews", "AddAuxiliary")
+}
+
+func TestRustParityDrawingViewsAddBase(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingViewsAddBase})
+	checkGoGroup(t, c, "DrawingViews", "AddBase")
+}
+
 func TestRustParityDrawingViewsAddBreak(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingViewsAddBreak})
 	checkGoGroup(t, c, "DrawingViews", "AddBreak")
@@ -64,6 +109,11 @@ func TestRustParityDrawingViewsDelete(t *testing.T) {
 	checkGoGroup(t, c, "DrawingViews", "Delete")
 }
 
+func TestRustParityDrawingViewsDeleteBreak(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingViewsDeleteBreak})
+	checkGoGroup(t, c, "DrawingViews", "DeleteBreak")
+}
+
 func TestRustParityDrawingViewsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingViewsList})
 	checkGoGroup(t, c, "DrawingViews", "List")
@@ -107,54 +157,4 @@ func TestRustParityEnvironmentLoadImage(t *testing.T) {
 func TestRustParityEnvironmentSet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodEnvironmentSet})
 	checkGoGroup(t, c, "Environment", "Set")
-}
-
-func TestRustParityFeaturesAdd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesAdd})
-	checkGoGroup(t, c, "Features", "Add")
-}
-
-func TestRustParityFeaturesDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesDelete})
-	checkGoGroup(t, c, "Features", "Delete")
-}
-
-func TestRustParityFeaturesDependencies(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesDependencies})
-	checkGoGroup(t, c, "Features", "Dependencies")
-}
-
-func TestRustParityFeaturesEdit(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesEdit})
-	checkGoGroup(t, c, "Features", "Edit")
-}
-
-func TestRustParityFeaturesGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesGet})
-	checkGoGroup(t, c, "Features", "Get")
-}
-
-func TestRustParityFeaturesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesList})
-	checkGoGroup(t, c, "Features", "List")
-}
-
-func TestRustParityFeaturesRename(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesRename})
-	checkGoGroup(t, c, "Features", "Rename")
-}
-
-func TestRustParityFeaturesReorder(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesReorder})
-	checkGoGroup(t, c, "Features", "Reorder")
-}
-
-func TestRustParityFeaturesSetSuppressed(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFeaturesSetSuppressed})
-	checkGoGroup(t, c, "Features", "SetSuppressed")
-}
-
-func TestRustParityFilesGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFilesGet})
-	checkGoGroup(t, c, "Files", "Get")
 }

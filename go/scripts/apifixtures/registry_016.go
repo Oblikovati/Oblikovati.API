@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup16 = []fixtureType{
+	{"wire.SetAssemblyOptionsArgs", reflect.TypeFor[wire.SetAssemblyOptionsArgs]()},
+	{"wire.SetAssemblyParticipantPathsArgs", reflect.TypeFor[wire.SetAssemblyParticipantPathsArgs]()},
+	{"wire.SetAssemblyParticipantsArgs", reflect.TypeFor[wire.SetAssemblyParticipantsArgs]()},
+	{"wire.SetAttributeArgs", reflect.TypeFor[wire.SetAttributeArgs]()},
+	{"wire.SetBOMStructureArgs", reflect.TypeFor[wire.SetBOMStructureArgs]()},
+	{"wire.SetBOMStructureResult", reflect.TypeFor[wire.SetBOMStructureResult]()},
+	{"wire.SetBendOrderArgs", reflect.TypeFor[wire.SetBendOrderArgs]()},
+	{"wire.SetBlockDefinitionColorArgs", reflect.TypeFor[wire.SetBlockDefinitionColorArgs]()},
 	{"wire.SetBlockInstanceColorArgs", reflect.TypeFor[wire.SetBlockInstanceColorArgs]()},
 	{"wire.SetBrowserPaneArgs", reflect.TypeFor[wire.SetBrowserPaneArgs]()},
 	{"wire.SetCameraArgs", reflect.TypeFor[wire.SetCameraArgs]()},
@@ -20,6 +28,7 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.SetColorSchemeArgs", reflect.TypeFor[wire.SetColorSchemeArgs]()},
 	{"wire.SetCommandStateArgs", reflect.TypeFor[wire.SetCommandStateArgs]()},
 	{"wire.SetConstraintLimitsArgs", reflect.TypeFor[wire.SetConstraintLimitsArgs]()},
+	{"wire.SetConstraintValueArgs", reflect.TypeFor[wire.SetConstraintValueArgs]()},
 	{"wire.SetContextMenuArgs", reflect.TypeFor[wire.SetContextMenuArgs]()},
 	{"wire.SetDimensionInspectionArgs", reflect.TypeFor[wire.SetDimensionInspectionArgs]()},
 	{"wire.SetDimensionTextStyleArgs", reflect.TypeFor[wire.SetDimensionTextStyleArgs]()},
@@ -80,13 +89,4 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.SetSheetMetalStyleArgs", reflect.TypeFor[wire.SetSheetMetalStyleArgs]()},
 	{"wire.SetSheetRevisionArgs", reflect.TypeFor[wire.SetSheetRevisionArgs]()},
 	{"wire.SetSketch3DPropertyArgs", reflect.TypeFor[wire.SetSketch3DPropertyArgs]()},
-	{"wire.SetSketchCustomLineTypeArgs", reflect.TypeFor[wire.SetSketchCustomLineTypeArgs]()},
-	{"wire.SetSketchEntityFormatArgs", reflect.TypeFor[wire.SetSketchEntityFormatArgs]()},
-	{"wire.SetSketchPropertyArgs", reflect.TypeFor[wire.SetSketchPropertyArgs]()},
-	{"wire.SetSketchSettingsArgs", reflect.TypeFor[wire.SetSketchSettingsArgs]()},
-	{"wire.SetSplineHandleArgs", reflect.TypeFor[wire.SetSplineHandleArgs]()},
-	{"wire.SetStandardArgs", reflect.TypeFor[wire.SetStandardArgs]()},
-	{"wire.SetStatusTextArgs", reflect.TypeFor[wire.SetStatusTextArgs]()},
-	{"wire.SetSuppressedArgs", reflect.TypeFor[wire.SetSuppressedArgs]()},
-	{"wire.SetTextFontArgs", reflect.TypeFor[wire.SetTextFontArgs]()},
 }

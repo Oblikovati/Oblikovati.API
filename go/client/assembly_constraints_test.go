@@ -54,6 +54,25 @@ func TestAssemblyConstraintsAddMateMarshalsArgs(t *testing.T) {
 	}
 }
 
+// The value 0 is a real target (a flush offset, a closed angle), so it must stay in the request.
+func TestAssemblyConstraintsSetValueKeepsTheIDAndSendsZero(t *testing.T) {
+	ft := &fakeTransport{reply: []byte(`{"constraint":{"id":7,"type":"mate","name":"Mate:1"}}`)}
+
+	r, err := New(ft).AssemblyConstraints().SetValue(7, 0)
+	if err != nil {
+		t.Fatalf("SetValue: %v", err)
+	}
+	if ft.gotMethod != "assemblyConstraints.setValue" {
+		t.Errorf("method = %q, want assemblyConstraints.setValue", ft.gotMethod)
+	}
+	if string(ft.gotReq) != `{"id":7,"value":0}` {
+		t.Errorf("request = %s, want id 7 and value 0", ft.gotReq)
+	}
+	if r.Constraint.ID != 7 {
+		t.Errorf("constraint = %+v, want the same id 7", r.Constraint)
+	}
+}
+
 func TestAssemblyConstraintsSolveDecodesHealth(t *testing.T) {
 	ft := &fakeTransport{reply: []byte(
 		`{"status":"under-constrained","constraints":2,"redundant":0,"degreesOfFreedom":3,"converged":true,"occurrences":[{"occurrence":2,"degreesOfFreedom":3}]}`)}

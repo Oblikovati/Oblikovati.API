@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup17 = []fixtureType{
+	{"wire.SetSketchCustomLineTypeArgs", reflect.TypeFor[wire.SetSketchCustomLineTypeArgs]()},
+	{"wire.SetSketchEntityFormatArgs", reflect.TypeFor[wire.SetSketchEntityFormatArgs]()},
+	{"wire.SetSketchPropertyArgs", reflect.TypeFor[wire.SetSketchPropertyArgs]()},
+	{"wire.SetSketchSettingsArgs", reflect.TypeFor[wire.SetSketchSettingsArgs]()},
+	{"wire.SetSplineHandleArgs", reflect.TypeFor[wire.SetSplineHandleArgs]()},
+	{"wire.SetStandardArgs", reflect.TypeFor[wire.SetStandardArgs]()},
+	{"wire.SetStatusTextArgs", reflect.TypeFor[wire.SetStatusTextArgs]()},
+	{"wire.SetSuppressedArgs", reflect.TypeFor[wire.SetSuppressedArgs]()},
+	{"wire.SetTextFontArgs", reflect.TypeFor[wire.SetTextFontArgs]()},
 	{"wire.SetTextFontResult", reflect.TypeFor[wire.SetTextFontResult]()},
 	{"wire.SetTitleBlockArgs", reflect.TypeFor[wire.SetTitleBlockArgs]()},
 	{"wire.SetUpdateChannelArgs", reflect.TypeFor[wire.SetUpdateChannelArgs]()},
@@ -80,13 +89,4 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.StringResult", reflect.TypeFor[wire.StringResult]()},
 	{"wire.StrokeSetResult", reflect.TypeFor[wire.StrokeSetResult]()},
 	{"wire.StyleChangedEvent", reflect.TypeFor[wire.StyleChangedEvent]()},
-	{"wire.StyleLibrariesResult", reflect.TypeFor[wire.StyleLibrariesResult]()},
-	{"wire.StyleLibraryInfo", reflect.TypeFor[wire.StyleLibraryInfo]()},
-	{"wire.SubmitCommandLineArgs", reflect.TypeFor[wire.SubmitCommandLineArgs]()},
-	{"wire.SubstituteComponentsArgs", reflect.TypeFor[wire.SubstituteComponentsArgs]()},
-	{"wire.SuppressOccurrenceArgs", reflect.TypeFor[wire.SuppressOccurrenceArgs]()},
-	{"wire.SymmetryGetArgs", reflect.TypeFor[wire.SymmetryGetArgs]()},
-	{"wire.SymmetryRealizeArgs", reflect.TypeFor[wire.SymmetryRealizeArgs]()},
-	{"wire.SymmetryRealizeResult", reflect.TypeFor[wire.SymmetryRealizeResult]()},
-	{"wire.SymmetrySetArgs", reflect.TypeFor[wire.SymmetrySetArgs]()},
 }

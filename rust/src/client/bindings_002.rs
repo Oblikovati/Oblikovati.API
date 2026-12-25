@@ -3,6 +3,48 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+impl<T: super::Caller> super::AssemblyConstraints<'_, T> {
+    /// Call `MethodAssemblyConstraintsSnap` with the canonical request and response types.
+    /// Example: `client.assembly_constraints().snap(&args)`.
+    pub fn snap(
+        &self,
+        args: &crate::wire::SnapConstraintArgs,
+    ) -> Result<crate::wire::ConstraintResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_ASSEMBLY_CONSTRAINTS_SNAP, Some(args))
+    }
+
+    /// Call `MethodAssemblyConstraintsSolve` with the canonical request and response types.
+    /// Example: `client.assembly_constraints().solve(&args)`.
+    pub fn solve(
+        &self,
+        args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::AssemblyHealthResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_ASSEMBLY_CONSTRAINTS_SOLVE, Some(args))
+    }
+}
+
+/// Typed `AssemblyDrive` calls over the shared API transport.
+pub struct AssemblyDrive<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `AssemblyDrive` API. Example: `client.assembly_drive()`.
+    pub fn assembly_drive(&self) -> AssemblyDrive<'_, T> {
+        AssemblyDrive(self)
+    }
+}
+impl<T: super::Caller> AssemblyDrive<'_, T> {
+    /// Call `MethodAssemblyDrivePreview` with the canonical request and response types.
+    /// Example: `client.assembly_drive().preview(&args)`.
+    pub fn preview(
+        &self,
+        args: &crate::wire::DriveJointArgs,
+    ) -> Result<crate::wire::DriveResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_ASSEMBLY_DRIVE_PREVIEW, Some(args))
+    }
+}
+
 /// Typed `AssemblyFeatures` calls over the shared API transport.
 pub struct AssemblyFeatures<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {

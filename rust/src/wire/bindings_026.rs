@@ -4,6 +4,105 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nTitleBlockFieldsResult is the response of [MethodDrawingTitleBlockFields]: the title\nblock's definition name and its resolved fields. Fields is empty when the sheet has\nno title block.\n```"]
+pub struct TitleBlockFieldsResult {
+    pub definition_name: String => required("definitionName");
+    pub fields: Option<Vec<crate::wire::TitleBlockField>> => required("fields");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nToleranceInfo is the JSON shape of a parameter's engineering tolerance: its\ntype spelling (types.ToleranceType.String()) and the deviation band from the\nnominal value, in database units. HoleTolerance/ShaftTolerance carry the ISO\nlimits-and-fits class strings (e.g. \"H7\"/\"g6\") for a fits tolerance, empty\notherwise (#1848).\n```"]
+pub struct ToleranceInfo {
+    pub type_: String => required("type");
+    pub upper: f64 => omitted_finite("upper", "crate::json::is_zero");
+    pub lower: f64 => omitted_finite("lower", "crate::json::is_zero");
+    pub hole_tolerance: String => omitted("holeTolerance", "crate::json::is_zero");
+    pub shaft_tolerance: String => omitted("shaftTolerance", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTopologyRef identifies one piece of part topology by its persistent reference key, with a\nrepresentative point [x,y,z] (a face's range-box centre, an edge's midpoint, a vertex's\nposition) so a caller can recognise which entity it is. Kind is the geometry classification\nfor faces — \"plane\" | \"cylinder\" | \"cone\" | \"sphere\" | \"torus\" | \"spline\" — so a caller can\npick, say, the cylindrical face to thread (empty for edges/vertices).\n```"]
+pub struct TopologyRef {
+    pub key: String => required("key");
+    pub point: Option<Vec<f64>> => finite("point");
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTransactionBeginArgs is the request of [MethodTransactionBegin]: open a bounded\ntransaction that coalesces every edit recorded until the matching [MethodTransactionEnd]\ninto a single undo step. Label names that step (for the undo menu/tooltip). Begin/End\nnest; only the outermost End commits the group. Begin returns [OKResult]; End returns\nthe resulting [UndoState].\n\nA collaboration add-in drains its buffer of remote operations inside one Begin/End so\nthe whole batch is one team-shared undo step (oblikovati-meeting ADR-0005).\n```"]
+pub struct TransactionBeginArgs {
+    pub label: String => omitted("label", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTransactionEventPayload is the JSON shape of the five transaction push events\n([EventTransactionCommitted], [EventTransactionUndone],\n[EventTransactionRedone], [EventTransactionAborted],\n[EventTransactionDeleted]). Document is the affected document's id, Label the\ndisplay name of the undo step acted on (\"\" when the event has no single step,\ne.g. a deleted stream), and Point locates that step relative to the stream's\ncursor: a commit acts on the current point, undo on the previous, redo on the\nnext, a deleted stream on no point at all.\n```"]
+pub struct TransactionEventPayload {
+    pub type_: String => required("type");
+    pub document: u64 => required("document");
+    pub label: String => omitted("label", "crate::json::is_zero");
+    pub point: crate::types::TransactionPoint => omitted("point", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTransactionHistory is the response of [MethodTransactionHistory] and [MethodTransactionJumpTo]:\none open document's whole undo stream for a history browser. Entries lists every committed\nstep oldest-first; Position is the cursor — how many steps are currently applied, so\nEntries[:Position] are undoable past and Entries[Position:] are redoable future, and\nPosition 0 is the document's open/baseline state. Saving does not truncate the stream, so a\nbrowser shows every event since the document was opened, with the save points flagged.\n```"]
+pub struct TransactionHistory {
+    pub document: u64 => required("document");
+    pub name: String => required("name");
+    pub position: i64 => required("position");
+    pub entries: Option<Vec<crate::wire::TransactionHistoryEntry>> => required("entries");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTransactionHistoryArgs is the request of [MethodTransactionHistory]: read the full undo\nstream of one open document for a history browser. Document is the document's id (from\ndocuments.list); 0 (or omitted) means the active document. Reading another document's\nhistory does not activate it — a history browser can show several documents' timelines\nside by side.\n```"]
+pub struct TransactionHistoryArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTransactionHistoryEntry is one committed step in a document's undo stream, oldest first.\nSaved marks the steps after which the document was written to disk (a save checkpoint), so\na browser can show which edits are persisted versus only in memory.\n```"]
+pub struct TransactionHistoryEntry {
+    pub label: String => required("label");
+    pub saved: bool => omitted("saved", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTransactionJumpToArgs is the request of [MethodTransactionJumpTo]: move one document's undo\ncursor to an absolute Position (0 = open state, len(Entries) = latest), undoing or redoing\nas many steps as needed in one call — the click-to-jump a history browser needs for a long\nstream. Document is the document's id; 0 (or omitted) means the active document.\n```"]
+pub struct TransactionJumpToArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub position: i64 => required("position");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTransform3DArgs is the request of [MethodSketch3DTransform]: an editing operation over a\nselection of 3D entities. Op is \"move\" | \"copy\" (translate by Vector [x,y,z] cm),\n\"rotate\" (by the unit-bearing Angle about the axis through Center [x,y,z] in direction\nAxis [x,y,z], default +Z), or \"delete\" (remove the entities). Entities are the session\nids of the selection.\n```"]
+pub struct Transform3DArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub op: String => required("op");
+    pub entities: Option<Vec<u64>> => required("entities");
+    pub vector: Option<Vec<f64>> => omitted_finite("vector", "crate::json::slice_is_empty");
+    pub center: Option<Vec<f64>> => omitted_finite("center", "crate::json::slice_is_empty");
+    pub axis: Option<Vec<f64>> => omitted_finite("axis", "crate::json::slice_is_empty");
+    pub angle: String => omitted("angle", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nTransform3DResult is the response of [MethodSketch3DTransform]: the session ids created\nby a copy (empty otherwise) and the sketch's resulting entity count.\n```"]
+pub struct Transform3DResult {
+    pub created: Option<Vec<u64>> => omitted("created", "crate::json::slice_is_empty");
+    pub entity_count: i64 => required("entityCount");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nTransformOccurrenceArgs is the request of [MethodAssemblyTransform]: reposition the\noccurrence with id ID to Transform (its placement in the assembly's space).\n```"]
 pub struct TransformOccurrenceArgs {
     pub id: u64 => required("id");
@@ -355,103 +454,5 @@ pub struct WebDialogSpec {
     pub modal: bool => omitted("modal", "crate::json::is_zero");
     pub dock: crate::types::DockingState => omitted("dock", "crate::json::is_zero");
     pub visible: bool => required("visible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nWireInfo is one wire in [MethodBodyWires]'s result.\n```"]
-pub struct WireInfo {
-    pub index: i64 => required("index");
-    pub closed: bool => required("closed");
-    pub planar: bool => required("planar");
-    pub edges: i64 => required("edges");
-#[doc = "```text\nKey is the persistent reference key; TransientKey the session id.\n```"]
-    pub key: String => required("key");
-    pub transient_key: u64 => required("transientKey");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nWirePolyline is one wire's sampled polyline: flattened xyz triplets.\n```"]
-pub struct WirePolyline {
-    pub points: Option<Vec<f64>> => finite("points");
-    pub closed: bool => omitted("closed", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nWireframeDisplayModeOptionsView is the JSON shape of the wireframe-mode sub-options — a member\nof [DisplayModeOptionsView].\n```"]
-pub struct WireframeDisplayModeOptionsView {
-    pub depth_dimming: bool => required("depthDimming");
-    pub silhouettes: bool => required("silhouettes");
-    pub dimmed_hidden_edges: bool => required("dimmedHiddenEdges");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nWorkAxisInfo is one row of [MethodWorkAxesList]: a datum axis's identity and current\ngeometry (Origin point and unit Direction, in database units), whether it is one of the\norigin coordinate-system axes, its health, and its constructor Kind. Origin axes report\nIsOrigin=true.\n```"]
-pub struct WorkAxisInfo {
-    pub index: i64 => required("index");
-    pub name: String => required("name");
-    pub ref_: String => required("ref");
-#[doc = "```text\na types.WorkAxisKind value\n```"]
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-    pub origin: Option<Vec<f64>> => finite("origin");
-    pub direction: Option<Vec<f64>> => finite("direction");
-    pub is_origin: bool => required("isOrigin");
-#[doc = "```text\nhidden, consumer-tied datum (#1849)\n```"]
-    pub construction: bool => omitted("construction", "crate::json::is_zero");
-    pub healthy: bool => required("healthy");
-#[doc = "```text\nwhy Healthy is false (empty when healthy)\n```"]
-    pub reason: String => omitted("reason", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nWorkPlaneInfo is one row of [MethodWorkPlanesList]: a datum plane's identity and\ncurrent geometry (origin and unit normal, in model units), whether it is one of the\norigin coordinate-system planes, its health, its constructor Kind, and — for a user\nplane — the editable inputs [MethodWorkPlanesRedefine] accepts (its scalars and its\nre-pickable reference slots). Origin planes report no scalars/slots (not redefinable).\n```"]
-pub struct WorkPlaneInfo {
-    pub index: i64 => required("index");
-    pub name: String => required("name");
-    pub ref_: String => required("ref");
-    pub origin: Option<Vec<f64>> => finite("origin");
-    pub normal: Option<Vec<f64>> => finite("normal");
-    pub is_origin: bool => required("isOrigin");
-    pub visible: bool => required("visible");
-#[doc = "```text\nhidden, consumer-tied datum (#1849)\n```"]
-    pub construction: bool => omitted("construction", "crate::json::is_zero");
-#[doc = "```text\ndisplayed size tracks the component box (#1851)\n```"]
-    pub auto_resize: bool => omitted("autoResize", "crate::json::is_zero");
-#[doc = "```text\ngrounded flag (#1851)\n```"]
-    pub grounded: bool => omitted("grounded", "crate::json::is_zero");
-#[doc = "```text\ndisplayed rectangle extents: two corners [x,y,z] cm (#1851)\n```"]
-    pub size: Option<Vec<Option<Vec<f64>>>> => omitted_finite("size", "crate::json::slice_is_empty");
-    pub healthy: bool => required("healthy");
-#[doc = "```text\nwhy Healthy is false (empty when healthy)\n```"]
-    pub reason: String => omitted("reason", "crate::json::is_zero");
-#[doc = "```text\na types.WorkPlaneKind value\n```"]
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-#[doc = "```text\neditable distance/angle inputs\n```"]
-    pub scalars: Option<Vec<crate::wire::WorkPlaneScalar>> => omitted("scalars", "crate::json::slice_is_empty");
-#[doc = "```text\nre-pickable reference inputs\n```"]
-    pub slots: Option<Vec<crate::wire::WorkPlaneRefSlot>> => omitted("slots", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nWorkPlaneRefSlot describes one re-pickable reference of a work plane: its slot Index, Label,\nand Kind — \"plane\" | \"axis\" | \"point\" | \"face\" — so a client knows what reference string a\n[SlotRepick] for this slot accepts (an origin constant, a List ref, or a face key).\n```"]
-pub struct WorkPlaneRefSlot {
-    pub index: i64 => required("index");
-    pub label: String => required("label");
-    pub kind: String => required("kind");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nWorkPlaneScalar describes one editable scalar of a work plane (offset distance, line-plane\nangle): its slot Index, Label, the Unit its value is shown in (\"mm\", \"deg\", …), and the\ncurrent Value in that unit. A redefine sets it via [ScalarEdit] keyed on Index.\n```"]
-pub struct WorkPlaneScalar {
-    pub index: i64 => required("index");
-    pub label: String => required("label");
-    pub unit: String => omitted("unit", "crate::json::is_zero");
-    pub value: f64 => finite("value");
 }
 }

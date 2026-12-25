@@ -4,11 +4,14 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
-#[doc = "```text\nCameraView is the JSON shape of the viewport's camera as a look-at frame: the eye\nposition, the target it looks at, the up vector, and the vertical field of view in\nradians. It is the response of [MethodViewGetCamera] and [MethodViewSetCamera].\n\nThe look-at form is the host-native representation (lossless round-trip with the\nrenderer's camera). A collaboration add-in that wants a position+orientation form\n(e.g. for slerp during presenter-follow, see the oblikovati-meeting ADR-0003)\nderives the rotation from eye→target and up on its own side.\n\nEye and Target are positions, Up a direction — the M01-F05 geometry value\ntypes, whose [x, y, z] JSON form is identical to the [3]float64 encoding this\ntype used before they existed.\n```"]
+#[doc = "```text\nCameraView is the JSON shape of the viewport's camera as a look-at frame: the eye\nposition, the target it looks at, the up vector, and the vertical field of view in\nradians. It is the response of [MethodViewGetCamera] and [MethodViewSetCamera].\n\nThe look-at form is the host-native representation (lossless round-trip with the\nrenderer's camera). A collaboration add-in that wants a position+orientation form\n(e.g. for slerp during presenter-follow, see the oblikovati-meeting ADR-0003)\nderives the rotation from eye→target and up on its own side.\n\nEye and Target are in centimetres, the database unit, whatever the length unit\nof the document is: a point that is 100 mm from the origin has the coordinate 10.\nUp is a direction and has no unit.\n\nEye and Target are positions, Up a direction — the M01-F05 geometry value\ntypes, whose [x, y, z] JSON form is identical to the [3]float64 encoding this\ntype used before they existed.\n```"]
 pub struct CameraView {
+#[doc = "```text\ncm\n```"]
     pub eye: crate::types::Point => raw(rename = "eye");
+#[doc = "```text\ncm\n```"]
     pub target: crate::types::Point => raw(rename = "target");
     pub up: crate::types::Vector => raw(rename = "up");
+#[doc = "```text\nvertical field of view, radians\n```"]
     pub fov: f64 => finite("fov");
 #[doc = "```text\nProjection is how the view projects: orthographic (parallel), perspective, or perspective\nwith orthographic view-cube faces. It is a property of the VIEW, not of the look-at frame,\nand was previously reachable only as the global new-window default — so a client could not\ntell whether what it captured was foreshortened.\n```"]
     pub projection: crate::types::ProjectionTypeEnum => omitted("projection", "crate::json::is_zero");
@@ -452,13 +455,5 @@ pub struct ConstraintEventPayload {
     pub document: u64 => required("document");
     pub constraint: u64 => omitted("constraint", "crate::json::is_zero");
     pub kind: String => omitted("kind", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConstraintGeomRef addresses one geometry input of a constraint: the Occurrence (session\nid) whose component carries the geometry, and the Entity's reference key on that\ncomponent (a face, edge, or vertex key). The solver resolves it to assembly-space\ngeometry through the occurrence's placement.\n```"]
-pub struct ConstraintGeomRef {
-    pub occurrence: u64 => required("occurrence");
-    pub entity: String => required("entity");
 }
 }

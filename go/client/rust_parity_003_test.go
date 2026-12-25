@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityAssemblyPatternList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyPatternList})
+	checkGoGroup(t, c, "Assembly", "PatternList")
+}
+
+func TestRustParityAssemblyPatternSetSuppressed(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyPatternSetSuppressed})
+	checkGoGroup(t, c, "Assembly", "PatternSetSuppressed")
+}
+
+func TestRustParityAssemblyPlace(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyPlace})
+	checkGoGroup(t, c, "Assembly", "Place")
+}
+
+func TestRustParityAssemblyPlaceByDefinition(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyPlaceByDefinition})
+	checkGoGroup(t, c, "Assembly", "PlaceByDefinition")
+}
+
 func TestRustParityAssemblyPlaceByDefinitionBatch(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyPlaceByDefinitionBatch})
 	checkGoGroup(t, c, "Assembly", "PlaceByDefinitionBatch")
@@ -22,6 +42,16 @@ func TestRustParityAssemblyRemove(t *testing.T) {
 func TestRustParityAssemblyReplace(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyReplace})
 	checkGoGroup(t, c, "Assembly", "Replace")
+}
+
+func TestRustParityAssemblyReturnToParent(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyReturnToParent})
+	checkGoGroup(t, c, "Assembly", "ReturnToParent")
+}
+
+func TestRustParityAssemblyReturnToTop(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyReturnToTop})
+	checkGoGroup(t, c, "Assembly", "ReturnToTop")
 }
 
 func TestRustParityAssemblySetBOMStructure(t *testing.T) {
@@ -127,34 +157,4 @@ func TestRustParityBodyCalculateFacets(t *testing.T) {
 func TestRustParityBodyCalculateStrokes(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBodyCalculateStrokes})
 	checkGoGroup(t, c, "Body", "CalculateStrokes")
-}
-
-func TestRustParityBodyConvexityEdges(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyConvexityEdges})
-	checkGoGroup(t, c, "Body", "ConvexityEdges")
-}
-
-func TestRustParityBodyDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyDelete})
-	checkGoGroup(t, c, "Body", "Delete")
-}
-
-func TestRustParityBodyEdgeEvaluate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyEdgeEvaluate})
-	checkGoGroup(t, c, "Body", "EdgeEvaluate")
-}
-
-func TestRustParityBodyEdgeGeometry(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyEdgeGeometry})
-	checkGoGroup(t, c, "Body", "EdgeGeometry")
-}
-
-func TestRustParityBodyExistingFacets(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyExistingFacets})
-	checkGoGroup(t, c, "Body", "ExistingFacets")
-}
-
-func TestRustParityBodyExistingStrokes(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyExistingStrokes})
-	checkGoGroup(t, c, "Body", "ExistingStrokes")
 }

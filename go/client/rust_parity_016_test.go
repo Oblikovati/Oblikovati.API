@@ -9,6 +9,56 @@ import (
 	"testing"
 )
 
+func TestRustParityParametersSetSettings(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersSetSettings})
+	checkGoGroup(t, c, "Parameters", "SetSettings")
+}
+
+func TestRustParityParametersSetTolerance(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersSetTolerance})
+	checkGoGroup(t, c, "Parameters", "SetTolerance")
+}
+
+func TestRustParityParametersUpdate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersUpdate})
+	checkGoGroup(t, c, "Parameters", "Update")
+}
+
+func TestRustParityPartDesignViewsActivate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsActivate})
+	checkGoGroup(t, c, "PartDesignViews", "Activate")
+}
+
+func TestRustParityPartDesignViewsCamera(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsGetCamera})
+	checkGoGroup(t, c, "PartDesignViews", "Camera")
+}
+
+func TestRustParityPartDesignViewsCaptureCamera(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsCaptureCamera})
+	checkGoGroup(t, c, "PartDesignViews", "CaptureCamera")
+}
+
+func TestRustParityPartDesignViewsCopy(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsCopy})
+	checkGoGroup(t, c, "PartDesignViews", "Copy")
+}
+
+func TestRustParityPartDesignViewsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsDelete})
+	checkGoGroup(t, c, "PartDesignViews", "Delete")
+}
+
+func TestRustParityPartDesignViewsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsList})
+	checkGoGroup(t, c, "PartDesignViews", "List")
+}
+
+func TestRustParityPartDesignViewsRename(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsRename})
+	checkGoGroup(t, c, "PartDesignViews", "Rename")
+}
+
 func TestRustParityPartDesignViewsSetBodyVisibility(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPartDesignViewsSetBodyVisibility})
 	checkGoGroup(t, c, "PartDesignViews", "SetBodyVisibility")
@@ -107,54 +157,4 @@ func TestRustParityPointCloudsSetScale(t *testing.T) {
 func TestRustParityPointCloudsSetTransform(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPointCloudsSetTransform})
 	checkGoGroup(t, c, "PointClouds", "SetTransform")
-}
-
-func TestRustParityPointCloudsSetVisible(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsSetVisible})
-	checkGoGroup(t, c, "PointClouds", "SetVisible")
-}
-
-func TestRustParityPointCloudsToModelSpace(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsToModelSpace})
-	checkGoGroup(t, c, "PointClouds", "ToModelSpace")
-}
-
-func TestRustParityPositionalRepsActivate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPositionalRepsActivate})
-	checkGoGroup(t, c, "PositionalReps", "Activate")
-}
-
-func TestRustParityPositionalRepsCapture(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPositionalRepsCapture})
-	checkGoGroup(t, c, "PositionalReps", "Capture")
-}
-
-func TestRustParityPositionalRepsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPositionalRepsDelete})
-	checkGoGroup(t, c, "PositionalReps", "Delete")
-}
-
-func TestRustParityPositionalRepsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPositionalRepsList})
-	checkGoGroup(t, c, "PositionalReps", "List")
-}
-
-func TestRustParityPositionalRepsSetFlexible(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPositionalRepsSetFlexible})
-	checkGoGroup(t, c, "PositionalReps", "SetFlexible")
-}
-
-func TestRustParityPositionalRepsSetOverride(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPositionalRepsSetOverride})
-	checkGoGroup(t, c, "PositionalReps", "SetOverride")
-}
-
-func TestRustParityProgressBegin(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodProgressBegin})
-	checkGoGroup(t, c, "Progress", "Begin")
-}
-
-func TestRustParityProgressEnd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodProgressEnd})
-	checkGoGroup(t, c, "Progress", "End")
 }

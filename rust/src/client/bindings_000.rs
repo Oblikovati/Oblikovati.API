@@ -300,6 +300,15 @@ impl<T: super::Caller> Assembly<'_, T> {
         self.0.invoke(crate::wire::METHOD_ASSEMBLY_COPY, Some(args))
     }
 
+    /// Call `MethodAssemblyCopy` with the canonical request and response types.
+    /// Example: `client.assembly().copy_components(&args)`.
+    pub fn copy_components(
+        &self,
+        args: &crate::wire::CopyComponentsArgs,
+    ) -> Result<crate::wire::NewOccurrencesResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_ASSEMBLY_COPY, Some(args))
+    }
+
     /// Call `MethodAssemblyDeriveBreakLink` with the canonical request and response types.
     /// Example: `client.assembly().derive_break_link(&args)`.
     pub fn derive_break_link(
@@ -340,6 +349,16 @@ impl<T: super::Caller> Assembly<'_, T> {
             .invoke(crate::wire::METHOD_ASSEMBLY_DERIVE_UPDATE, Some(args))
     }
 
+    /// Call `MethodAssemblyEditInPlace` with the canonical request and response types.
+    /// Example: `client.assembly().edit_in_place(&args)`.
+    pub fn edit_in_place(
+        &self,
+        args: &crate::wire::EditInPlaceArgs,
+    ) -> Result<crate::wire::InPlaceEditState, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_ASSEMBLY_EDIT_IN_PLACE, Some(args))
+    }
+
     /// Call `MethodAssemblyGround` with the canonical request and response types.
     /// Example: `client.assembly().ground(&args)`.
     pub fn ground(
@@ -348,6 +367,16 @@ impl<T: super::Caller> Assembly<'_, T> {
     ) -> Result<crate::wire::OccurrenceResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_ASSEMBLY_GROUND, Some(args))
+    }
+
+    /// Call `MethodAssemblyInPlaceState` with the canonical request and response types.
+    /// Example: `client.assembly().in_place_state(&args)`.
+    pub fn in_place_state(
+        &self,
+        args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::InPlaceEditState, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_ASSEMBLY_IN_PLACE_STATE, Some(args))
     }
 
     /// Call `MethodAssemblyMirror` with the canonical request and response types.
@@ -388,37 +417,5 @@ impl<T: super::Caller> Assembly<'_, T> {
     ) -> Result<crate::wire::AssemblyOptionsResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_ASSEMBLY_OPTIONS_GET, Some(args))
-    }
-
-    /// Call `MethodAssemblyPatternCreate` with the canonical request and response types.
-    /// Example: `client.assembly().pattern_create(&args)`.
-    pub fn pattern_create(
-        &self,
-        args: &crate::wire::CreatePatternArgs,
-    ) -> Result<crate::wire::CreatePatternResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_ASSEMBLY_PATTERN_CREATE, Some(args))
-    }
-
-    /// Call `MethodAssemblyPatternDelete` with the canonical request and response types.
-    /// Example: `client.assembly().pattern_delete(&args)`.
-    pub fn pattern_delete(
-        &self,
-        args: &crate::wire::DeletePatternArgs,
-    ) -> Result<crate::wire::DeletePatternResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_ASSEMBLY_PATTERN_DELETE, Some(args))
-    }
-
-    /// Call `MethodAssemblyPatternElementReposition` with the canonical request and response types.
-    /// Example: `client.assembly().pattern_element_reposition(&args)`.
-    pub fn pattern_element_reposition(
-        &self,
-        args: &crate::wire::RepositionPatternElementArgs,
-    ) -> Result<crate::wire::PatternInfo, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_ASSEMBLY_PATTERN_ELEMENT_REPOSITION,
-            Some(args),
-        )
     }
 }

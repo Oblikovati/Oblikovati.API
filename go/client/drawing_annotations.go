@@ -129,7 +129,7 @@ func (d DrawingAnnotations) AddNote(args wire.AddDrawingNoteArgs) (wire.Annotati
 // AddCustomTable adds a general-purpose table (arbitrary headers + rows) at a sheet point.
 //
 // mcp:tool drawing_add_custom_table
-// mcp:summary Add a general-purpose table at a sheet point (xmm/ymm = top-left) with the given column headers and rows (each row's cells align to the headers). The rowCount in the result is the data-row count.
+// mcp:summary Add a general-purpose table at a sheet point (xmm/ymm = top-left) with the given column headers and rows (each row's cells align to the headers) and an optional title. To link the table to a CSV file, give source {path, firstRowHeaders} in place of headers and rows. The rowCount in the result is the data-row count.
 func (d DrawingAnnotations) AddCustomTable(args wire.AddCustomTableArgs) (wire.AnnotationResult, error) {
 	return call[wire.AnnotationResult](d.c, wire.MethodDrawingAnnotationsAddCustomTable, args)
 }

@@ -76,6 +76,7 @@ var fixtureGroup8 = []fixtureType{
 	{"wire.ConvexityEdgesResult", reflect.TypeFor[wire.ConvexityEdgesResult]()},
 	{"wire.CopyComponentsArgs", reflect.TypeFor[wire.CopyComponentsArgs]()},
 	{"wire.CopyPartDesignViewArgs", reflect.TypeFor[wire.CopyPartDesignViewArgs]()},
+	{"wire.CopySheetArgs", reflect.TypeFor[wire.CopySheetArgs]()},
 	{"wire.CopySketchArgs", reflect.TypeFor[wire.CopySketchArgs]()},
 	{"wire.CopySketchResult", reflect.TypeFor[wire.CopySketchResult]()},
 	{"wire.CreaseFreeformEdgesArgs", reflect.TypeFor[wire.CreaseFreeformEdgesArgs]()},
@@ -88,5 +89,4 @@ var fixtureGroup8 = []fixtureType{
 	{"wire.CreateModelStateArgs", reflect.TypeFor[wire.CreateModelStateArgs]()},
 	{"wire.CreatePatternArgs", reflect.TypeFor[wire.CreatePatternArgs]()},
 	{"wire.CreatePatternResult", reflect.TypeFor[wire.CreatePatternResult]()},
-	{"wire.CreatePrimitiveArgs", reflect.TypeFor[wire.CreatePrimitiveArgs]()},
 }

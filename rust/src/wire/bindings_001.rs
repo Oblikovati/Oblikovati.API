@@ -4,6 +4,13 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nAddEntityIDResult is the trivial response carrying just a created entity's id (used by\n[MethodSketchAddFillRegion] and [MethodSketchAddText]).\n```"]
+pub struct AddEntityIDResult {
+    pub entity_id: u64 => required("entityId");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nAddErrorMessageArgs is the request of [MethodErrorsAddMessage]: report into the\nmessage center, under the innermost open section (or top-level).\n```"]
 pub struct AddErrorMessageArgs {
     pub text: String => required("text");
@@ -158,7 +165,7 @@ pub struct AddLightArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nAddLinearDimensionArgs is the request of [MethodDrawingDimensionsAddLinear]: a linear dimension\non ViewName between two pick points (sheet millimetres). Each pick is snapped to the nearest\nprojected model vertex, so the dimension re-measures when the model changes. Type selects the\nmeasured component (aligned = true distance, default; horizontal/vertical = the view-X/Y\ncomponent). OffsetMM stands the dimension line off the measured points (signed, sheet mm).\n```"]
+#[doc = "```text\nAddLinearDimensionArgs is the request of [MethodDrawingDimensionsAddLinear]: a linear dimension\non ViewName between two pick points (sheet millimetres). Each pick is snapped to the nearest\nprojected model vertex, so the dimension re-measures when the model changes. Type selects the\nmeasured component (aligned = true distance, default; horizontal/vertical = the view-X/Y\ncomponent). OffsetMM stands the dimension line off the measured points (signed, sheet mm).\nEdgeKey1 and EdgeKey2 optionally name the model edges of the two points.\n```"]
 pub struct AddLinearDimensionArgs {
     pub name: String => omitted("name", "crate::json::is_zero");
     pub view_name: String => required("viewName");
@@ -168,6 +175,8 @@ pub struct AddLinearDimensionArgs {
     pub x2: f64 => finite("x2");
     pub y2: f64 => finite("y2");
     pub offset_mm: f64 => omitted_finite("offsetMm", "crate::json::is_zero");
+    pub edge_key1: String => omitted("edgeKey1", "crate::json::is_zero");
+    pub edge_key2: String => omitted("edgeKey2", "crate::json::is_zero");
 }
 }
 
@@ -182,7 +191,7 @@ pub struct AddMateArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nAddOrdinateDimensionsArgs is the request of [MethodDrawingDimensionsAddOrdinate]: an ordinate\ndimension for each point in Points, each measuring that point's offset from the common Datum\n([x,y] sheet mm) along Axis. Datum and every point are snapped to the nearest projected model\nvertex, so the values stay associative. Axis is \"horizontal\" (the view-X offset) or \"vertical\"\n(the view-Y offset). Each ordinate is drawn as a leader to its value with no dimension line.\n```"]
+#[doc = "```text\nAddOrdinateDimensionsArgs is the request of [MethodDrawingDimensionsAddOrdinate]: an ordinate\ndimension for each point in Points, each measuring that point's offset from the common Datum\n([x,y] sheet mm) along Axis. Datum and every point are snapped to the nearest projected model\nvertex, so the values stay associative. Axis is \"horizontal\" (the view-X offset) or \"vertical\"\n(the view-Y offset). Each ordinate is drawn as a leader to its value with no dimension line.\nDatumEdgeKey and EdgeKeys optionally name the model edges of Datum and of each point.\n```"]
 pub struct AddOrdinateDimensionsArgs {
     pub view_name: String => required("viewName");
 #[doc = "```text\nhorizontal (default) | vertical\n```"]
@@ -191,6 +200,9 @@ pub struct AddOrdinateDimensionsArgs {
     pub datum: Option<Vec<f64>> => finite("datum");
 #[doc = "```text\neach [x,y] sheet mm\n```"]
     pub points: Option<Vec<Option<Vec<f64>>>> => finite("points");
+    pub datum_edge_key: String => omitted("datumEdgeKey", "crate::json::is_zero");
+#[doc = "```text\none for each point (\"\" ⇒ the nearest)\n```"]
+    pub edge_keys: Option<Vec<String>> => omitted("edgeKeys", "crate::json::slice_is_empty");
 }
 }
 
@@ -245,7 +257,7 @@ pub struct AddProxyCutFeatureArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nAddRadialDimensionArgs is the request of [MethodDrawingDimensionsAddRadial]: a radius or\ndiameter dimension on ViewName, attached to the circular model edge nearest the pick point\n(sheet mm). Type is \"radius\" or \"diameter\". The dimension re-measures when the model changes.\n```"]
+#[doc = "```text\nAddRadialDimensionArgs is the request of [MethodDrawingDimensionsAddRadial]: a radius or\ndiameter dimension on ViewName, attached to the circular model edge nearest the pick point\n(sheet mm). Type is \"radius\" or \"diameter\". The dimension re-measures when the model changes.\nEdgeKey optionally names the edge. TextXMM and TextYMM put the centre of the text at a sheet point;\nset both, or neither for the automatic position.\n```"]
 pub struct AddRadialDimensionArgs {
     pub name: String => omitted("name", "crate::json::is_zero");
     pub view_name: String => required("viewName");
@@ -253,6 +265,9 @@ pub struct AddRadialDimensionArgs {
     pub type_: String => omitted("type", "crate::json::is_zero");
     pub pick_xmm: f64 => finite("pickXmm");
     pub pick_ymm: f64 => finite("pickYmm");
+    pub edge_key: String => omitted("edgeKey", "crate::json::is_zero");
+    pub text_xmm: Option<std::boxed::Box<f64>> => omitted_finite("textXmm", "Option::is_none");
+    pub text_ymm: Option<std::boxed::Box<f64>> => omitted_finite("textYmm", "Option::is_none");
 }
 }
 
@@ -315,7 +330,7 @@ pub struct AddSectionArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nAddSectionViewArgs is the request of [MethodDrawingViewsAddSection]: a section view of the\nparent's model, cut by the plane through the section line (X1,Y1)-(X2,Y2) on the parent (sheet\nmillimetres), perpendicular to the parent. The near half is removed, the cut outline drawn\nbold and the exposed faces hatched; the view is placed at (CenterXMM, CenterYMM).\n\nThe retained material is tunable (#1982): FullDepth (the default) keeps everything behind the\nplane, or FullDepth=false limits it to a slab SectionDepthMM deep so only geometry within that\ndistance of the plane participates. Reverse keeps the opposite half. SectionType selects a\npartial cut (none/quarter/half/threeQuarter; \"\" ⇒ none, a plain full cut).\n```"]
+#[doc = "```text\nAddSectionViewArgs is the request of [MethodDrawingViewsAddSection]: a section view of the\nparent's model, cut by the plane through the section line (X1,Y1)-(X2,Y2) on the parent (sheet\nmillimetres), perpendicular to the parent. The near half is removed, the cut outline drawn\nbold and the exposed faces hatched; the view is placed at (CenterXMM, CenterYMM).\n\nThe retained material is tunable (#1982): FullDepth (the default) keeps everything behind the\nplane, or FullDepth=false limits it to a slab SectionDepthMM deep so only geometry within that\ndistance of the plane participates. Reverse keeps the opposite half. SectionType selects a\npartial cut (none/quarter/half/threeQuarter; \"\" ⇒ none, a plain full cut).\n\nPoints gives a stepped section line of two or more [x,y] points on the parent (sheet mm). When it\nis present, it replaces (X1,Y1)-(X2,Y2). The line cuts along the direction of its first segment;\neach other segment is parallel to that direction (a cut) or at a right angle to it (a step). The\nhost refuses other lines, because the view could not show them flat.\n```"]
 pub struct AddSectionViewArgs {
     pub name: String => omitted("name", "crate::json::is_zero");
     pub parent_view: String => required("parentView");
@@ -329,6 +344,7 @@ pub struct AddSectionViewArgs {
     pub section_depth_mm: f64 => omitted_finite("sectionDepthMm", "crate::json::is_zero");
     pub reverse: bool => omitted("reverse", "crate::json::is_zero");
     pub section_type: String => omitted("sectionType", "crate::json::is_zero");
+    pub points: Option<Vec<[f64; 2]>> => omitted_finite("points", "crate::json::slice_is_empty");
 }
 }
 

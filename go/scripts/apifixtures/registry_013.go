@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup13 = []fixtureType{
+	{"wire.ListWorkPlanesResult", reflect.TypeFor[wire.ListWorkPlanesResult]()},
+	{"wire.ListWorkPointsArgs", reflect.TypeFor[wire.ListWorkPointsArgs]()},
+	{"wire.ListWorkPointsResult", reflect.TypeFor[wire.ListWorkPointsResult]()},
+	{"wire.ListWorkSurfacesResult", reflect.TypeFor[wire.ListWorkSurfacesResult]()},
+	{"wire.LoadEnvironmentImageArgs", reflect.TypeFor[wire.LoadEnvironmentImageArgs]()},
+	{"wire.LoadFullDocumentArgs", reflect.TypeFor[wire.LoadFullDocumentArgs]()},
+	{"wire.LocateUsingPointArgs", reflect.TypeFor[wire.LocateUsingPointArgs]()},
+	{"wire.LocateUsingPointResult", reflect.TypeFor[wire.LocateUsingPointResult]()},
 	{"wire.LocatedEntityInfo", reflect.TypeFor[wire.LocatedEntityInfo]()},
 	{"wire.LogLineSpec", reflect.TypeFor[wire.LogLineSpec]()},
 	{"wire.LogRecord", reflect.TypeFor[wire.LogRecord]()},
@@ -81,12 +89,4 @@ var fixtureGroup13 = []fixtureType{
 	{"wire.NormalDebugResult", reflect.TypeFor[wire.NormalDebugResult]()},
 	{"wire.OKResult", reflect.TypeFor[wire.OKResult]()},
 	{"wire.ObjectRefList", reflect.TypeFor[wire.ObjectRefList]()},
-	{"wire.ObjectRenamedEvent", reflect.TypeFor[wire.ObjectRenamedEvent]()},
-	{"wire.ObjectVisibilityView", reflect.TypeFor[wire.ObjectVisibilityView]()},
-	{"wire.OccurrenceDOFInfo", reflect.TypeFor[wire.OccurrenceDOFInfo]()},
-	{"wire.OccurrenceEventPayload", reflect.TypeFor[wire.OccurrenceEventPayload]()},
-	{"wire.OccurrenceInfo", reflect.TypeFor[wire.OccurrenceInfo]()},
-	{"wire.OccurrenceResult", reflect.TypeFor[wire.OccurrenceResult]()},
-	{"wire.OccurrencesResult", reflect.TypeFor[wire.OccurrencesResult]()},
-	{"wire.OffsetPlanarWireArgs", reflect.TypeFor[wire.OffsetPlanarWireArgs]()},
 }

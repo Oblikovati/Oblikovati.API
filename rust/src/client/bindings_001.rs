@@ -4,6 +4,38 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 impl<T: super::Caller> super::Assembly<'_, T> {
+    /// Call `MethodAssemblyPatternCreate` with the canonical request and response types.
+    /// Example: `client.assembly().pattern_create(&args)`.
+    pub fn pattern_create(
+        &self,
+        args: &crate::wire::CreatePatternArgs,
+    ) -> Result<crate::wire::CreatePatternResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_ASSEMBLY_PATTERN_CREATE, Some(args))
+    }
+
+    /// Call `MethodAssemblyPatternDelete` with the canonical request and response types.
+    /// Example: `client.assembly().pattern_delete(&args)`.
+    pub fn pattern_delete(
+        &self,
+        args: &crate::wire::DeletePatternArgs,
+    ) -> Result<crate::wire::DeletePatternResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_ASSEMBLY_PATTERN_DELETE, Some(args))
+    }
+
+    /// Call `MethodAssemblyPatternElementReposition` with the canonical request and response types.
+    /// Example: `client.assembly().pattern_element_reposition(&args)`.
+    pub fn pattern_element_reposition(
+        &self,
+        args: &crate::wire::RepositionPatternElementArgs,
+    ) -> Result<crate::wire::PatternInfo, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_ASSEMBLY_PATTERN_ELEMENT_REPOSITION,
+            Some(args),
+        )
+    }
+
     /// Call `MethodAssemblyPatternElementSuppress` with the canonical request and response types.
     /// Example: `client.assembly().pattern_element_set_suppressed(&args)`.
     pub fn pattern_element_set_suppressed(
@@ -90,6 +122,26 @@ impl<T: super::Caller> super::Assembly<'_, T> {
             .invoke(crate::wire::METHOD_ASSEMBLY_REPLACE, Some(args))
     }
 
+    /// Call `MethodAssemblyReturnToParent` with the canonical request and response types.
+    /// Example: `client.assembly().return_to_parent(&args)`.
+    pub fn return_to_parent(
+        &self,
+        args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::InPlaceEditState, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_ASSEMBLY_RETURN_TO_PARENT, Some(args))
+    }
+
+    /// Call `MethodAssemblyReturnToTop` with the canonical request and response types.
+    /// Example: `client.assembly().return_to_top(&args)`.
+    pub fn return_to_top(
+        &self,
+        args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::InPlaceEditState, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_ASSEMBLY_RETURN_TO_TOP, Some(args))
+    }
+
     /// Call `MethodAssemblySetBOMStructure` with the canonical request and response types.
     /// Example: `client.assembly().set_bom_structure(&args)`.
     pub fn set_bom_structure(
@@ -119,7 +171,9 @@ impl<T: super::Caller> super::Assembly<'_, T> {
         self.0
             .invoke(crate::wire::METHOD_ASSEMBLY_SET_FLEXIBLE_CHILD, Some(args))
     }
+}
 
+impl<T: super::Caller> super::Assembly<'_, T> {
     /// Call `MethodAssemblySetOccurrenceState` with the canonical request and response types.
     /// Example: `client.assembly().set_occurrence_state(&args)`.
     pub fn set_occurrence_state(
@@ -171,9 +225,7 @@ impl<T: super::Caller> super::Assembly<'_, T> {
         self.0
             .invoke(crate::wire::METHOD_ASSEMBLY_SUBSTITUTE, Some(args))
     }
-}
 
-impl<T: super::Caller> super::Assembly<'_, T> {
     /// Call `MethodAssemblySuppress` with the canonical request and response types.
     /// Example: `client.assembly().suppress(&args)`.
     pub fn suppress(
@@ -378,45 +430,15 @@ impl<T: super::Caller> AssemblyConstraints<'_, T> {
         )
     }
 
-    /// Call `MethodAssemblyConstraintsSnap` with the canonical request and response types.
-    /// Example: `client.assembly_constraints().snap(&args)`.
-    pub fn snap(
+    /// Call `MethodAssemblyConstraintsSetValue` with the canonical request and response types.
+    /// Example: `client.assembly_constraints().set_value(&args)`.
+    pub fn set_value(
         &self,
-        args: &crate::wire::SnapConstraintArgs,
+        args: &crate::wire::SetConstraintValueArgs,
     ) -> Result<crate::wire::ConstraintResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_ASSEMBLY_CONSTRAINTS_SNAP, Some(args))
-    }
-}
-
-impl<T: super::Caller> super::AssemblyConstraints<'_, T> {
-    /// Call `MethodAssemblyConstraintsSolve` with the canonical request and response types.
-    /// Example: `client.assembly_constraints().solve(&args)`.
-    pub fn solve(
-        &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::AssemblyHealthResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_ASSEMBLY_CONSTRAINTS_SOLVE, Some(args))
-    }
-}
-
-/// Typed `AssemblyDrive` calls over the shared API transport.
-pub struct AssemblyDrive<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `AssemblyDrive` API. Example: `client.assembly_drive()`.
-    pub fn assembly_drive(&self) -> AssemblyDrive<'_, T> {
-        AssemblyDrive(self)
-    }
-}
-impl<T: super::Caller> AssemblyDrive<'_, T> {
-    /// Call `MethodAssemblyDrivePreview` with the canonical request and response types.
-    /// Example: `client.assembly_drive().preview(&args)`.
-    pub fn preview(
-        &self,
-        args: &crate::wire::DriveJointArgs,
-    ) -> Result<crate::wire::DriveResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_ASSEMBLY_DRIVE_PREVIEW, Some(args))
+        self.0.invoke(
+            crate::wire::METHOD_ASSEMBLY_CONSTRAINTS_SET_VALUE,
+            Some(args),
+        )
     }
 }

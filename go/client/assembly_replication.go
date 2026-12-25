@@ -81,12 +81,19 @@ func (a Assembly) MirrorIntoPart(args wire.MirrorIntoPartArgs) (wire.NewOccurren
 	return call[wire.NewOccurrencesResult](a.c, wire.MethodAssemblyMirrorIntoPart, args)
 }
 
-// Copy adds an independent copy of each source occurrence, e.g. Copy(id1, id2).
-//
-// mcp:tool assembly_copy
-// mcp:summary Adds an independent copy of each source occurrence, e.g.
+// Copy adds an independent copy of each source occurrence, e.g. Copy(id1, id2). Use
+// [Assembly.CopyComponents] to name the copies or to copy their relationships.
 func (a Assembly) Copy(sources ...uint64) (wire.NewOccurrencesResult, error) {
 	return call[wire.NewOccurrencesResult](a.c, wire.MethodAssemblyCopy, wire.CopyComponentsArgs{Sources: sources})
+}
+
+// CopyComponents adds an independent copy of each source occurrence with the given options, e.g.
+// CopyComponents(wire.CopyComponentsArgs{Sources: ids, NameSuffix: "_CPY", CopyRelationships: true}).
+//
+// mcp:tool assembly_copy
+// mcp:summary Add an independent copy of each source occurrence (sources: occurrence ids). Optional nameSuffix goes into the copy's name before its instance number; copyRelationships also copies the constraints and joints between the copied components.
+func (a Assembly) CopyComponents(args wire.CopyComponentsArgs) (wire.NewOccurrencesResult, error) {
+	return call[wire.NewOccurrencesResult](a.c, wire.MethodAssemblyCopy, args)
 }
 
 // Substitute suppresses the source occurrences and adds one occurrence instancing the

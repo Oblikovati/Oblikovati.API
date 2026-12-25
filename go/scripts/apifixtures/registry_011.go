@@ -9,6 +9,12 @@ import (
 )
 
 var fixtureGroup11 = []fixtureType{
+	{"wire.FeatureSlot", reflect.TypeFor[wire.FeatureSlot]()},
+	{"wire.FileDialogChosenEvent", reflect.TypeFor[wire.FileDialogChosenEvent]()},
+	{"wire.FileDialogHookPayload", reflect.TypeFor[wire.FileDialogHookPayload]()},
+	{"wire.FileDirtyEventPayload", reflect.TypeFor[wire.FileDirtyEventPayload]()},
+	{"wire.FileInfo", reflect.TypeFor[wire.FileInfo]()},
+	{"wire.FileMetadataEntry", reflect.TypeFor[wire.FileMetadataEntry]()},
 	{"wire.FileReferenceInfo", reflect.TypeFor[wire.FileReferenceInfo]()},
 	{"wire.FileResolutionEventPayload", reflect.TypeFor[wire.FileResolutionEventPayload]()},
 	{"wire.FindByAttributeArgs", reflect.TypeFor[wire.FindByAttributeArgs]()},
@@ -68,6 +74,8 @@ var fixtureGroup11 = []fixtureType{
 	{"wire.ImportRequest", reflect.TypeFor[wire.ImportRequest]()},
 	{"wire.ImportResponse", reflect.TypeFor[wire.ImportResponse]()},
 	{"wire.ImportStyleLibraryArgs", reflect.TypeFor[wire.ImportStyleLibraryArgs]()},
+	{"wire.InPlaceEditLevel", reflect.TypeFor[wire.InPlaceEditLevel]()},
+	{"wire.InPlaceEditState", reflect.TypeFor[wire.InPlaceEditState]()},
 	{"wire.IncludeSketch2DArgs", reflect.TypeFor[wire.IncludeSketch2DArgs]()},
 	{"wire.IncludeSketch3DArgs", reflect.TypeFor[wire.IncludeSketch3DArgs]()},
 	{"wire.IncludeSketch3DResult", reflect.TypeFor[wire.IncludeSketch3DResult]()},
@@ -81,12 +89,4 @@ var fixtureGroup11 = []fixtureType{
 	{"wire.JointInfo", reflect.TypeFor[wire.JointInfo]()},
 	{"wire.JointLimits", reflect.TypeFor[wire.JointLimits]()},
 	{"wire.KeyedObjectRef", reflect.TypeFor[wire.KeyedObjectRef]()},
-	{"wire.KeyedObjectRefList", reflect.TypeFor[wire.KeyedObjectRefList]()},
-	{"wire.KeymapExport", reflect.TypeFor[wire.KeymapExport]()},
-	{"wire.LODInfo", reflect.TypeFor[wire.LODInfo]()},
-	{"wire.LODResult", reflect.TypeFor[wire.LODResult]()},
-	{"wire.LODsResult", reflect.TypeFor[wire.LODsResult]()},
-	{"wire.LanguageInfoResult", reflect.TypeFor[wire.LanguageInfoResult]()},
-	{"wire.LayoutResult", reflect.TypeFor[wire.LayoutResult]()},
-	{"wire.LightInfo", reflect.TypeFor[wire.LightInfo]()},
 }

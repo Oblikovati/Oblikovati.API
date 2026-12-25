@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup15 = []fixtureType{
+	{"wire.ProfileInfo", reflect.TypeFor[wire.ProfileInfo]()},
+	{"wire.ProgressCancelledEvent", reflect.TypeFor[wire.ProgressCancelledEvent]()},
+	{"wire.ProjectCutEdgesArgs", reflect.TypeFor[wire.ProjectCutEdgesArgs]()},
+	{"wire.ProjectGeometryArgs", reflect.TypeFor[wire.ProjectGeometryArgs]()},
+	{"wire.ProjectGeometryResult", reflect.TypeFor[wire.ProjectGeometryResult]()},
+	{"wire.ProjectSilhouetteArgs", reflect.TypeFor[wire.ProjectSilhouetteArgs]()},
+	{"wire.PromptAnsweredEvent", reflect.TypeFor[wire.PromptAnsweredEvent]()},
+	{"wire.PropertyChangedEvent", reflect.TypeFor[wire.PropertyChangedEvent]()},
 	{"wire.PropertyInfo", reflect.TypeFor[wire.PropertyInfo]()},
 	{"wire.PropertyResult", reflect.TypeFor[wire.PropertyResult]()},
 	{"wire.PunchesResult", reflect.TypeFor[wire.PunchesResult]()},
@@ -81,12 +89,4 @@ var fixtureGroup15 = []fixtureType{
 	{"wire.SetAliasArgs", reflect.TypeFor[wire.SetAliasArgs]()},
 	{"wire.SetAppearanceArgs", reflect.TypeFor[wire.SetAppearanceArgs]()},
 	{"wire.SetAssemblyFeaturesSuppressedArgs", reflect.TypeFor[wire.SetAssemblyFeaturesSuppressedArgs]()},
-	{"wire.SetAssemblyOptionsArgs", reflect.TypeFor[wire.SetAssemblyOptionsArgs]()},
-	{"wire.SetAssemblyParticipantPathsArgs", reflect.TypeFor[wire.SetAssemblyParticipantPathsArgs]()},
-	{"wire.SetAssemblyParticipantsArgs", reflect.TypeFor[wire.SetAssemblyParticipantsArgs]()},
-	{"wire.SetAttributeArgs", reflect.TypeFor[wire.SetAttributeArgs]()},
-	{"wire.SetBOMStructureArgs", reflect.TypeFor[wire.SetBOMStructureArgs]()},
-	{"wire.SetBOMStructureResult", reflect.TypeFor[wire.SetBOMStructureResult]()},
-	{"wire.SetBendOrderArgs", reflect.TypeFor[wire.SetBendOrderArgs]()},
-	{"wire.SetBlockDefinitionColorArgs", reflect.TypeFor[wire.SetBlockDefinitionColorArgs]()},
 }
