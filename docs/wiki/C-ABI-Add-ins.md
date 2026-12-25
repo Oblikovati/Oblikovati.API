@@ -307,6 +307,45 @@ Do not unwind a Rust panic across a C entry point in an application add-in.
 - An automation callback must not make a synchronous host call while the
   host dispatcher is waiting for that callback.
 
+## Describe the automation methods
+
+An add-in with the optional export `ObkAddInAutomation` can answer calls from
+other add-ins, scripts and MCP clients. Answer the reserved method
+`automation.describe` to tell them which methods you have. The request is
+empty, and the reply is a `wire.AutomationDescription`:
+
+```json
+{
+  "methods": [
+    {
+      "name": "calc.add",
+      "summary": "Adds two lengths in mm and returns the sum in mm.",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "number" }, "b": { "type": "number" } },
+        "required": ["a", "b"]
+      },
+      "effect": "readOnly"
+    }
+  ]
+}
+```
+
+- Start each name with the name of the add-in, because a client can show the
+  methods of many add-ins together.
+- Write the summary for a reader who does not know the add-in. Give the units.
+- Set `effect` to `readOnly`, `additive` or `destructive`. A client uses the
+  rules for `destructive` when it is absent.
+- Reply from memory. All add-ins share one thread, so a slow method must start
+  a job and return at once.
+- Call `Validate` (Go) or `validate` (Rust) on the description in a test.
+
+A client reads the description with `AddIns().DescribeAutomation(id)` in Go and
+`add_ins().describe_automation(id)` in Rust. The event `addins.changed` tells
+when an add-in started or stopped.
+
+## Test
+
 Run the shared C test with `make abi-test` on Linux or macOS. It checks export
 names, version handshake, a typed call, host failures, malformed replies and
 exactly one buffer release on each allocated-response path. See

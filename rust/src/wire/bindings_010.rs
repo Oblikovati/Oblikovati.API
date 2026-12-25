@@ -3,6 +3,8 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const EVENT_TRIAD_SEGMENT: &str = "triad.segment";
+
 pub const EVENT_VIEWPORT_PICKED: &str = "viewport.picked";
 
 pub const EVENT_WEB_DIALOG_CHANGED: &str = "webDialog.changed";

@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup10 = []fixtureType{
+	{"wire.DockableWindowChangedEvent", reflect.TypeFor[wire.DockableWindowChangedEvent]()},
+	{"wire.DockableWindowSpec", reflect.TypeFor[wire.DockableWindowSpec]()},
+	{"wire.DocumentFileReferenceInfo", reflect.TypeFor[wire.DocumentFileReferenceInfo]()},
+	{"wire.DocumentInfo", reflect.TypeFor[wire.DocumentInfo]()},
 	{"wire.DocumentSubTypeInfo", reflect.TypeFor[wire.DocumentSubTypeInfo]()},
 	{"wire.DocumentUnitsInfo", reflect.TypeFor[wire.DocumentUnitsInfo]()},
 	{"wire.DragContext", reflect.TypeFor[wire.DragContext]()},
@@ -85,8 +89,4 @@ var fixtureGroup10 = []fixtureType{
 	{"wire.FeatureInputRef", reflect.TypeFor[wire.FeatureInputRef]()},
 	{"wire.FeatureKindInfo", reflect.TypeFor[wire.FeatureKindInfo]()},
 	{"wire.FeatureLifecycleEvent", reflect.TypeFor[wire.FeatureLifecycleEvent]()},
-	{"wire.FeatureOutputs", reflect.TypeFor[wire.FeatureOutputs]()},
-	{"wire.FeatureRefArgs", reflect.TypeFor[wire.FeatureRefArgs]()},
-	{"wire.FeatureRepick", reflect.TypeFor[wire.FeatureRepick]()},
-	{"wire.FeatureScalar", reflect.TypeFor[wire.FeatureScalar]()},
 }

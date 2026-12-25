@@ -4,6 +4,16 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nConstraintEventPayload is the body of the assembly relationship events\n([EventAssemblyConstraintAdded], [EventAssemblyConstraintDeleted], [EventAssemblyResolved]):\nwhich assembly (Document), and for add/delete the affected constraint's id and kind.\nThe resolved event carries no constraint (Constraint is 0, Kind empty).\n```"]
+pub struct ConstraintEventPayload {
+    pub type_: String => required("type");
+    pub document: u64 => required("document");
+    pub constraint: u64 => omitted("constraint", "crate::json::is_zero");
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nConstraintGeomRef addresses one geometry input of a constraint: the Occurrence (session\nid) whose component carries the geometry, and the Entity's reference key on that\ncomponent (a face, edge, or vertex key). The solver resolves it to assembly-space\ngeometry through the occurrence's placement.\n```"]
 pub struct ConstraintGeomRef {
     pub occurrence: u64 => required("occurrence");

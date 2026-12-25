@@ -4,6 +4,14 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nCameraChangedEvent is the payload of the [EventCameraChanged] push event: the document whose\nactive-view camera moved and the new frame.\n```"]
+pub struct CameraChangedEvent {
+    pub document: u64 => required("document");
+    pub camera: crate::wire::CameraView => required("camera");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nCameraView is the JSON shape of the viewport's camera as a look-at frame: the eye\nposition, the target it looks at, the up vector, and the vertical field of view in\nradians. It is the response of [MethodViewGetCamera] and [MethodViewSetCamera].\n\nThe look-at form is the host-native representation (lossless round-trip with the\nrenderer's camera). A collaboration add-in that wants a position+orientation form\n(e.g. for slerp during presenter-follow, see the oblikovati-meeting ADR-0003)\nderives the rotation from eye→target and up on its own side.\n\nEye and Target are in centimetres, the database unit, whatever the length unit\nof the document is: a point that is 100 mm from the origin has the coordinate 10.\nUp is a direction and has no unit.\n\nEye and Target are positions, Up a direction — the M01-F05 geometry value\ntypes, whose [x, y, z] JSON form is identical to the [3]float64 encoding this\ntype used before they existed.\n```"]
 pub struct CameraView {
 #[doc = "```text\ncm\n```"]
@@ -445,15 +453,5 @@ pub struct Constraint3DInfo {
     pub index: i64 => required("index");
     pub kind: String => required("kind");
     pub entities: Option<Vec<u64>> => omitted("entities", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConstraintEventPayload is the body of the assembly relationship events\n([EventAssemblyConstraintAdded], [EventAssemblyConstraintDeleted], [EventAssemblyResolved]):\nwhich assembly (Document), and for add/delete the affected constraint's id and kind.\nThe resolved event carries no constraint (Constraint is 0, Kind empty).\n```"]
-pub struct ConstraintEventPayload {
-    pub type_: String => required("type");
-    pub document: u64 => required("document");
-    pub constraint: u64 => omitted("constraint", "crate::json::is_zero");
-    pub kind: String => omitted("kind", "crate::json::is_zero");
 }
 }

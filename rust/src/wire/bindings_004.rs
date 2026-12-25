@@ -4,6 +4,22 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nBodyFaceGeometryResult is the response of [MethodBodyFaceGeometry]. Surface\ncoordinates and poles are in database units (cm). Trimmed reports whether the\nface is bounded by explicit trim loops rather than its natural UV domain.\n```"]
+pub struct BodyFaceGeometryResult {
+    pub surface: crate::types::BrepSurfaceDef => required("surface");
+    pub trimmed: bool => required("trimmed");
+    pub loops: Option<Vec<crate::types::BrepLoopDef>> => omitted("loops", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyIndexArgs addresses one body of the active part.\n```"]
+pub struct BodyIndexArgs {
+    pub body_index: i64 => required("bodyIndex");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nBodyInfo is one body's summary in [MethodBodyList]'s result (unified across\nwire, surface, solid, and composite bodies — G7). Name is the body's display\nname (\"Solid1\" / \"Srf1\" by default, overridable with [MethodBodyRename]);\nVisible reports whether it is shown, toggled with [MethodBodySetVisible].\nKey is the body's persistent reference key (stable across recompute).\nFeatureID and FeatureName identify the producer feature; Kind classifies the\nbody as \"wire\", \"surface\", \"solid\", or \"composite\"; FaceKeys and EdgeKeys\ncarry the body's persistent topology keys; CollectionID links to a browser\ncollection/layer when assigned. Coordinates on body queries are in cm.\n```"]
 pub struct BodyInfo {
     pub index: i64 => required("index");
@@ -444,13 +460,5 @@ generated_dto! {
 #[doc = "```text\nCallAddInAutomationResult is the response of [MethodAddInsCallAutomation]: the\ntarget add-in's reply, passed through opaquely.\n```"]
 pub struct CallAddInAutomationResult {
     pub result: crate::json::JsonValue => raw(rename = "result", skip_serializing_if = "crate::json::JsonValue::is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCameraChangedEvent is the payload of the [EventCameraChanged] push event: the document whose\nactive-view camera moved and the new frame.\n```"]
-pub struct CameraChangedEvent {
-    pub document: u64 => required("document");
-    pub camera: crate::wire::CameraView => required("camera");
 }
 }

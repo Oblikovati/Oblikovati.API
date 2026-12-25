@@ -56,6 +56,7 @@ var fixtureGroup1 = []fixtureType{
 	{"types.AssemblyJointType", reflect.TypeFor[types.AssemblyJointType]()},
 	{"types.AssetSource", reflect.TypeFor[types.AssetSource]()},
 	{"types.AttachmentKind", reflect.TypeFor[types.AttachmentKind]()},
+	{"types.AutomationEffect", reflect.TypeFor[types.AutomationEffect]()},
 	{"types.AvailableUpdateInfo", reflect.TypeFor[types.AvailableUpdateInfo]()},
 	{"types.BOMStructure", reflect.TypeFor[types.BOMStructure]()},
 	{"types.BOMViewKind", reflect.TypeFor[types.BOMViewKind]()},
@@ -89,5 +90,4 @@ var fixtureGroup1 = []fixtureType{
 	{"types.CachedGraphicsStatusEnum", reflect.TypeFor[types.CachedGraphicsStatusEnum]()},
 	{"types.CalloutSeverity", reflect.TypeFor[types.CalloutSeverity]()},
 	{"types.Canvas2DKind", reflect.TypeFor[types.Canvas2DKind]()},
-	{"types.ChamferConcaveStrategy", reflect.TypeFor[types.ChamferConcaveStrategy]()},
 }

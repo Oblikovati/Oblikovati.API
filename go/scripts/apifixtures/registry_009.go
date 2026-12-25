@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup9 = []fixtureType{
+	{"wire.CreateHighlightSetArgs", reflect.TypeFor[wire.CreateHighlightSetArgs]()},
+	{"wire.CreateModelStateArgs", reflect.TypeFor[wire.CreateModelStateArgs]()},
+	{"wire.CreatePatternArgs", reflect.TypeFor[wire.CreatePatternArgs]()},
+	{"wire.CreatePatternResult", reflect.TypeFor[wire.CreatePatternResult]()},
 	{"wire.CreatePrimitiveArgs", reflect.TypeFor[wire.CreatePrimitiveArgs]()},
 	{"wire.CreateSketch3DArgs", reflect.TypeFor[wire.CreateSketch3DArgs]()},
 	{"wire.CreateSketch3DResult", reflect.TypeFor[wire.CreateSketch3DResult]()},
@@ -85,8 +89,4 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.DisplayOptionsView", reflect.TypeFor[wire.DisplayOptionsView]()},
 	{"wire.DisplaySettingsView", reflect.TypeFor[wire.DisplaySettingsView]()},
 	{"wire.DockPlacementSpec", reflect.TypeFor[wire.DockPlacementSpec]()},
-	{"wire.DockableWindowChangedEvent", reflect.TypeFor[wire.DockableWindowChangedEvent]()},
-	{"wire.DockableWindowSpec", reflect.TypeFor[wire.DockableWindowSpec]()},
-	{"wire.DocumentFileReferenceInfo", reflect.TypeFor[wire.DocumentFileReferenceInfo]()},
-	{"wire.DocumentInfo", reflect.TypeFor[wire.DocumentInfo]()},
 }

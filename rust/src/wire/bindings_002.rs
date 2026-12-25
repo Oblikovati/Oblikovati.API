@@ -4,6 +4,15 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nAddSketch3DEntityResult is the response of [MethodSketch3DAddEntity]: the created\nentity's session id, its base kind, and the session ids of its defining points.\n```"]
+pub struct AddSketch3DEntityResult {
+    pub entity_id: u64 => required("entityId");
+    pub kind: String => required("kind");
+    pub point_i_ds: Option<Vec<u64>> => omitted("pointIds", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nAddSketch3DSurfaceCurveArgs is the request of [MethodSketch3DAddSurfaceCurve] — the\ndiscriminated surface-derived curve constructor. Kind is the curve\n([oblikovati.org/api/types.Sketch3DEntityKind]: intersection | silhouette).\nFaceRefs are the reference keys of the referenced part faces (intersection: two faces;\nsilhouette: one face; onFace: one face). ViewDir [x,y,z] is the silhouette view\ndirection. UV is the flat [u0,v0,u1,v1,…] parameter-space polyline for an onFace curve\n(mapped onto the referenced face's surface). The Grid* fields window the base surface's\nparameter domain for the tracer (required for an unbounded base such as a plane); zero\nvalues default to the surface's finite domain.\nSourceEntityID is the in-sketch source curve for a projectToSurface or offset curve\n(resolved to its kernel curve). OffsetDistance + Normal [x,y,z] parameterize an offset\ncurve (offset direction = normal × tangent). For projectToSurface, FaceRefs[0] is the\ntarget surface.\n```"]
 pub struct AddSketch3DSurfaceCurveArgs {
     pub sketch_index: i64 => required("sketchIndex");
@@ -447,12 +456,5 @@ pub struct AssemblyFeatureInfo {
     pub participant_paths: Option<Vec<Option<Vec<String>>>> => omitted("participantPaths", "crate::json::slice_is_empty");
 #[doc = "```text\nScalars are the editable scalar inputs [MethodAssemblyFeaturesEdit] accepts (the\nsame [FeatureScalar] shape the part features.* surface uses), in display order.\nEmpty for kinds whose tool is fixed at construction (e.g. the box cut and the\ndrilled hole), which expose nothing editable after placement.\n```"]
     pub scalars: Option<Vec<crate::wire::FeatureScalar>> => omitted("scalars", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nAssemblyFeatureResult is the reply of the single-feature mutators (add,\nsetParticipants): the affected feature's refreshed info.\n```"]
-pub struct AssemblyFeatureResult {
-    pub feature: crate::wire::AssemblyFeatureInfo => required("feature");
 }
 }

@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup17 = []fixtureType{
+	{"wire.SetSettingsArgs", reflect.TypeFor[wire.SetSettingsArgs]()},
+	{"wire.SetSheetMetalStyleArgs", reflect.TypeFor[wire.SetSheetMetalStyleArgs]()},
+	{"wire.SetSheetRevisionArgs", reflect.TypeFor[wire.SetSheetRevisionArgs]()},
+	{"wire.SetSketch3DPropertyArgs", reflect.TypeFor[wire.SetSketch3DPropertyArgs]()},
 	{"wire.SetSketchCustomLineTypeArgs", reflect.TypeFor[wire.SetSketchCustomLineTypeArgs]()},
 	{"wire.SetSketchEntityFormatArgs", reflect.TypeFor[wire.SetSketchEntityFormatArgs]()},
 	{"wire.SetSketchPropertyArgs", reflect.TypeFor[wire.SetSketchPropertyArgs]()},
@@ -85,8 +89,4 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.StandardStyleInfo", reflect.TypeFor[wire.StandardStyleInfo]()},
 	{"wire.StandardStyleResult", reflect.TypeFor[wire.StandardStyleResult]()},
 	{"wire.StatusTextResult", reflect.TypeFor[wire.StatusTextResult]()},
-	{"wire.StringFromValueArgs", reflect.TypeFor[wire.StringFromValueArgs]()},
-	{"wire.StringResult", reflect.TypeFor[wire.StringResult]()},
-	{"wire.StrokeSetResult", reflect.TypeFor[wire.StrokeSetResult]()},
-	{"wire.StyleChangedEvent", reflect.TypeFor[wire.StyleChangedEvent]()},
 }

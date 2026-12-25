@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup7 = []fixtureType{
+	{"wire.BatchSaveArgs", reflect.TypeFor[wire.BatchSaveArgs]()},
+	{"wire.BatchSaveItem", reflect.TypeFor[wire.BatchSaveItem]()},
+	{"wire.BatchSaveItemResult", reflect.TypeFor[wire.BatchSaveItemResult]()},
+	{"wire.BatchSaveResult", reflect.TypeFor[wire.BatchSaveResult]()},
 	{"wire.BeginMessageSectionArgs", reflect.TypeFor[wire.BeginMessageSectionArgs]()},
 	{"wire.BeginMessageSectionResult", reflect.TypeFor[wire.BeginMessageSectionResult]()},
 	{"wire.BeginPickArgs", reflect.TypeFor[wire.BeginPickArgs]()},
@@ -85,8 +89,4 @@ var fixtureGroup7 = []fixtureType{
 	{"wire.CaptureNamedViewArgs", reflect.TypeFor[wire.CaptureNamedViewArgs]()},
 	{"wire.CapturePartDesignViewCameraArgs", reflect.TypeFor[wire.CapturePartDesignViewCameraArgs]()},
 	{"wire.CaptureRepArgs", reflect.TypeFor[wire.CaptureRepArgs]()},
-	{"wire.CaptureViewportArgs", reflect.TypeFor[wire.CaptureViewportArgs]()},
-	{"wire.CaptureViewportResult", reflect.TypeFor[wire.CaptureViewportResult]()},
-	{"wire.CaptureWindowArgs", reflect.TypeFor[wire.CaptureWindowArgs]()},
-	{"wire.CaptureWindowResult", reflect.TypeFor[wire.CaptureWindowResult]()},
 }

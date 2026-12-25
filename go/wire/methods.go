@@ -1125,6 +1125,9 @@ const (
 	// EventClientOperation tells a subtype's owner its flavored document needs
 	// servicing (see [ClientOperationEvent], M05-F15 Oblikovati#665).
 	EventClientOperation = "client.operation"
+	// EventAddInsChanged reports that an add-in started or stopped
+	// (see [AddInsChangedEvent], Oblikovati.API#333).
+	EventAddInsChanged = "addins.changed"
 
 	// Transaction lifecycle events (see [TransactionEventPayload], M04-F05
 	// Oblikovati#613): every move of a document's transaction stream.

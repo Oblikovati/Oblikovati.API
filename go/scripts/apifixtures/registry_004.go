@@ -9,6 +9,7 @@ import (
 )
 
 var fixtureGroup4 = []fixtureType{
+	{"types.Point2d", reflect.TypeFor[types.Point2d]()},
 	{"types.PointCloudDisplayMode", reflect.TypeFor[types.PointCloudDisplayMode]()},
 	{"types.PointInferenceKind", reflect.TypeFor[types.PointInferenceKind]()},
 	{"types.PointRenderStyleEnum", reflect.TypeFor[types.PointRenderStyleEnum]()},
@@ -88,5 +89,4 @@ var fixtureGroup4 = []fixtureType{
 	{"types.ValueType", reflect.TypeFor[types.ValueType]()},
 	{"types.Variant", reflect.TypeFor[types.Variant]()},
 	{"types.Vector", reflect.TypeFor[types.Vector]()},
-	{"types.Vector2d", reflect.TypeFor[types.Vector2d]()},
 }

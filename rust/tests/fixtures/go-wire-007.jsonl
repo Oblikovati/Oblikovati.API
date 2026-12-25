@@ -1,3 +1,6 @@
+{"Name":"types.SketchLineType","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.SketchLineType","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.SketchLineType","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.SketchMoveDimensionPolicy","Case":"zero","Payload":"","Canonical":"","Error":""}
 {"Name":"types.SketchMoveDimensionPolicy","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.SketchMoveDimensionPolicy","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
@@ -145,6 +148,3 @@
 {"Name":"types.Vector","Case":"zero","Payload":[0,0,0],"Canonical":[0,0,0],"Error":""}
 {"Name":"types.Vector","Case":"filled","Payload":[1.25,1.25,1.25],"Canonical":[1.25,1.25,1.25],"Error":""}
 {"Name":"types.Vector","Case":"empty","Payload":[1.25,1.25,1.25],"Canonical":[1.25,1.25,1.25],"Error":""}
-{"Name":"types.Vector2d","Case":"zero","Payload":[0,0],"Canonical":[0,0],"Error":""}
-{"Name":"types.Vector2d","Case":"filled","Payload":[1.25,1.25],"Canonical":[1.25,1.25],"Error":""}
-{"Name":"types.Vector2d","Case":"empty","Payload":[1.25,1.25],"Canonical":[1.25,1.25],"Error":""}

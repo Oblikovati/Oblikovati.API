@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup13 = []fixtureType{
+	{"wire.ListWebViewsResult", reflect.TypeFor[wire.ListWebViewsResult]()},
+	{"wire.ListWorkAxesArgs", reflect.TypeFor[wire.ListWorkAxesArgs]()},
+	{"wire.ListWorkAxesResult", reflect.TypeFor[wire.ListWorkAxesResult]()},
+	{"wire.ListWorkPlanesArgs", reflect.TypeFor[wire.ListWorkPlanesArgs]()},
 	{"wire.ListWorkPlanesResult", reflect.TypeFor[wire.ListWorkPlanesResult]()},
 	{"wire.ListWorkPointsArgs", reflect.TypeFor[wire.ListWorkPointsArgs]()},
 	{"wire.ListWorkPointsResult", reflect.TypeFor[wire.ListWorkPointsResult]()},
@@ -85,8 +89,4 @@ var fixtureGroup13 = []fixtureType{
 	{"wire.NamedViewsResult", reflect.TypeFor[wire.NamedViewsResult]()},
 	{"wire.NearestPointArgs", reflect.TypeFor[wire.NearestPointArgs]()},
 	{"wire.NearestPointResult", reflect.TypeFor[wire.NearestPointResult]()},
-	{"wire.NewOccurrencesResult", reflect.TypeFor[wire.NewOccurrencesResult]()},
-	{"wire.NormalDebugResult", reflect.TypeFor[wire.NormalDebugResult]()},
-	{"wire.OKResult", reflect.TypeFor[wire.OKResult]()},
-	{"wire.ObjectRefList", reflect.TypeFor[wire.ObjectRefList]()},
 }

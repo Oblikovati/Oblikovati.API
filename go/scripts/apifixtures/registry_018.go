@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup18 = []fixtureType{
+	{"wire.StringFromValueArgs", reflect.TypeFor[wire.StringFromValueArgs]()},
+	{"wire.StringResult", reflect.TypeFor[wire.StringResult]()},
+	{"wire.StrokeSetResult", reflect.TypeFor[wire.StrokeSetResult]()},
+	{"wire.StyleChangedEvent", reflect.TypeFor[wire.StyleChangedEvent]()},
 	{"wire.StyleLibrariesResult", reflect.TypeFor[wire.StyleLibrariesResult]()},
 	{"wire.StyleLibraryInfo", reflect.TypeFor[wire.StyleLibraryInfo]()},
 	{"wire.SubmitCommandLineArgs", reflect.TypeFor[wire.SubmitCommandLineArgs]()},
@@ -85,8 +89,4 @@ var fixtureGroup18 = []fixtureType{
 	{"wire.WireframeDisplayModeOptionsView", reflect.TypeFor[wire.WireframeDisplayModeOptionsView]()},
 	{"wire.WorkAxisInfo", reflect.TypeFor[wire.WorkAxisInfo]()},
 	{"wire.WorkPlaneInfo", reflect.TypeFor[wire.WorkPlaneInfo]()},
-	{"wire.WorkPlaneRefSlot", reflect.TypeFor[wire.WorkPlaneRefSlot]()},
-	{"wire.WorkPlaneScalar", reflect.TypeFor[wire.WorkPlaneScalar]()},
-	{"wire.WorkPointInfo", reflect.TypeFor[wire.WorkPointInfo]()},
-	{"wire.WorkSurfaceDetailResult", reflect.TypeFor[wire.WorkSurfaceDetailResult]()},
 }

@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup14 = []fixtureType{
+	{"wire.NewOccurrencesResult", reflect.TypeFor[wire.NewOccurrencesResult]()},
+	{"wire.NormalDebugResult", reflect.TypeFor[wire.NormalDebugResult]()},
+	{"wire.OKResult", reflect.TypeFor[wire.OKResult]()},
+	{"wire.ObjectRefList", reflect.TypeFor[wire.ObjectRefList]()},
 	{"wire.ObjectRenamedEvent", reflect.TypeFor[wire.ObjectRenamedEvent]()},
 	{"wire.ObjectVisibilityView", reflect.TypeFor[wire.ObjectVisibilityView]()},
 	{"wire.OccurrenceDOFInfo", reflect.TypeFor[wire.OccurrenceDOFInfo]()},
@@ -85,8 +89,4 @@ var fixtureGroup14 = []fixtureType{
 	{"wire.PositionalInfo", reflect.TypeFor[wire.PositionalInfo]()},
 	{"wire.PositionalResult", reflect.TypeFor[wire.PositionalResult]()},
 	{"wire.PositionalsResult", reflect.TypeFor[wire.PositionalsResult]()},
-	{"wire.PressKeyArgs", reflect.TypeFor[wire.PressKeyArgs]()},
-	{"wire.PressKeyResult", reflect.TypeFor[wire.PressKeyResult]()},
-	{"wire.ProblemEntityInfo", reflect.TypeFor[wire.ProblemEntityInfo]()},
-	{"wire.Profile3DInfo", reflect.TypeFor[wire.Profile3DInfo]()},
 }

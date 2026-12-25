@@ -9,6 +9,10 @@ import (
 )
 
 var fixtureGroup16 = []fixtureType{
+	{"wire.SetAddInLoadBehaviorArgs", reflect.TypeFor[wire.SetAddInLoadBehaviorArgs]()},
+	{"wire.SetAliasArgs", reflect.TypeFor[wire.SetAliasArgs]()},
+	{"wire.SetAppearanceArgs", reflect.TypeFor[wire.SetAppearanceArgs]()},
+	{"wire.SetAssemblyFeaturesSuppressedArgs", reflect.TypeFor[wire.SetAssemblyFeaturesSuppressedArgs]()},
 	{"wire.SetAssemblyOptionsArgs", reflect.TypeFor[wire.SetAssemblyOptionsArgs]()},
 	{"wire.SetAssemblyParticipantPathsArgs", reflect.TypeFor[wire.SetAssemblyParticipantPathsArgs]()},
 	{"wire.SetAssemblyParticipantsArgs", reflect.TypeFor[wire.SetAssemblyParticipantsArgs]()},
@@ -85,8 +89,4 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.SetPointCloudVisibleArgs", reflect.TypeFor[wire.SetPointCloudVisibleArgs]()},
 	{"wire.SetPositionalOverrideArgs", reflect.TypeFor[wire.SetPositionalOverrideArgs]()},
 	{"wire.SetPropertyArgs", reflect.TypeFor[wire.SetPropertyArgs]()},
-	{"wire.SetSettingsArgs", reflect.TypeFor[wire.SetSettingsArgs]()},
-	{"wire.SetSheetMetalStyleArgs", reflect.TypeFor[wire.SetSheetMetalStyleArgs]()},
-	{"wire.SetSheetRevisionArgs", reflect.TypeFor[wire.SetSheetRevisionArgs]()},
-	{"wire.SetSketch3DPropertyArgs", reflect.TypeFor[wire.SetSketch3DPropertyArgs]()},
 }
