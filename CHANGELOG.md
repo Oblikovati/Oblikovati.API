@@ -8,6 +8,13 @@ not part of the semver string). See [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+## [0.173.0] - 2026-12-31
+
+### Added
+
+- feat(surfacing): contract for sections, direct edits, and measured results
+- feat(sketch3d): mirror 3D entities and loft through a loop of a 3D sketch
+
 ## [0.172.0] - 2026-12-25
 
 ### Added
@@ -1558,7 +1565,8 @@ release (semver §4); there is no backward-compatibility guarantee yet.
 - `api.Version` — the module's semantic-version constant, the single source of
   truth a release is tagged from.
 
-[Unreleased]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.172.0...HEAD
+[Unreleased]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.173.0...HEAD
+[0.173.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.172.0...v0.173.0
 [0.172.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.171.0...v0.172.0
 [0.171.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.170.0...v0.171.0
 [0.170.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.169.0...v0.170.0
