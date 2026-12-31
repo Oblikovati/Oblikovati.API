@@ -52,6 +52,9 @@ func All() []Arg {
 	args = append(args, sheetMetalArgs...)
 	args = append(args, nonParametricBaseArgs...)
 	args = append(args, unifiedSurfacingArgs...)
+	args = append(args, surfaceSectionArgs...)
+	args = append(args, surfaceDirectArgs...)
+	args = append(args, symmetricFilletArgs...)
 	return args
 }
 

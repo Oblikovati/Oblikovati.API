@@ -82,9 +82,18 @@ func (ConvertToBaseFeature) Kind() string { return KindConvertToBaseFeature }
 
 // SurfaceFillet constructs a Class-A rolling-ball, chordal, or G2/G3 fillet
 // between two sets of analytic or NURBS faces (KindSurfaceFillet).
-// SectionMode is "circular" | "chordal" | "g2Curvature" | "g3";
+// SectionMode is "circular" | "chordal" | "g0Chamfer" | "g1Tangent" | "g2Curvature" | "g3";
 // Continuity is "g1" | "g2" | "g3"; TrimType is "auto" | "curvesOnSurface" | "off".
 // Radius, ChordalWidth, and FormFactor accept ScalarParameter expressions.
+//
+// ConstructionType is "radius" (default) | "chord" (ChordMode "chordalDistance", default, or
+// "tangentLength"; ChordalWidth has the value) | "theoretical" (ContactWidth has the value).
+// CurvatureSide is "both" (default) | "side1" | "side2", for "g2Curvature" and "g3". CrownMode
+// "proportional" (default) | "absolute" and CrownValue are for "g0Chamfer". RadiusStations (2 or
+// more, in order of position) replace Radius. RangeStart and RangeEnd are fractions of the
+// length (default 0 and 1). MinimumRadius is off when empty. SpanRule is "" (automatic) |
+// "maximum" | "exact", with MaxSpans. ContactWidth, CrownValue, and MinimumRadius accept
+// ScalarParameter expressions.
 type SurfaceFillet struct {
 	SetA         []SurfacingEntityRef `json:"setA"`
 	SetB         []SurfacingEntityRef `json:"setB"`
@@ -96,6 +105,20 @@ type SurfaceFillet struct {
 	TrimType     string               `json:"trimType,omitempty"`
 	FlipNormalA  bool                 `json:"flipNormalA,omitempty"`
 	FlipNormalB  bool                 `json:"flipNormalB,omitempty"`
+
+	ConstructionType string                `json:"constructionType,omitempty"`
+	ContactWidth     string                `json:"contactWidth,omitempty"`
+	ChordMode        string                `json:"chordMode,omitempty"`
+	CurvatureSide    string                `json:"curvatureSide,omitempty"`
+	CrownMode        string                `json:"crownMode,omitempty"`
+	CrownValue       string                `json:"crownValue,omitempty"`
+	RadiusStations   []FilletRadiusStation `json:"radiusStations,omitempty"`
+	FlowControl      *FilletFlowControl    `json:"flowControl,omitempty"`
+	RangeStart       *float64              `json:"rangeStart,omitempty"`
+	RangeEnd         *float64              `json:"rangeEnd,omitempty"`
+	MinimumRadius    string                `json:"minimumRadius,omitempty"`
+	SpanRule         string                `json:"spanRule,omitempty"`
+	MaxSpans         int                   `json:"maxSpans,omitempty"`
 }
 
 // Kind reports the feature kind SurfaceFillet creates.
@@ -106,6 +129,16 @@ func (SurfaceFillet) Kind() string { return KindSurfaceFillet }
 // on demand. Continuity is "g0" | "g1" | "g2" | "g3"; ModifyMode is "edge" |
 // "project" | "interior"; TangentScale and CurvatureScale accept ScalarParameter
 // expressions.
+//
+// Modify is "slave" (default) | "master" | "both"; Intersection "fixed" (default) | "free" is for
+// "both". AlignmentType is "default" | "project" | "directional" | "colinear"; "project" and
+// "directional" read AlignmentVector. LockPositionRow and LockTangentRow keep CV rows.
+// PositionInfluence (0 to 1, "g0" only) moves the master by half of that part of the gap.
+// BlendRows spreads the change over more CV rows. PartialMode is "off" (default) | "tJoin" |
+// "general", with PartialStart and PartialEnd as fractions of the edge (default 0 and 1) and
+// InteriorAllowed "start" | "end" | "both" (default) for "general". TangentScaleStart and
+// TangentScaleEnd default to TangentScale. ExplicitDegree and ExplicitSpans are automatic at 0.
+// PositionInfluence, the skews, and the scales accept ScalarParameter expressions.
 type AlignSurface struct {
 	MasterFeatureID uint64 `json:"masterFeatureId,omitempty"`
 	MasterFaceKey   string `json:"masterFaceKey"`
@@ -117,6 +150,25 @@ type AlignSurface struct {
 	ModifyMode      string `json:"modifyMode,omitempty"`
 	TangentScale    string `json:"tangentScale,omitempty"`
 	CurvatureScale  string `json:"curvatureScale,omitempty"`
+
+	Modify            string    `json:"modify,omitempty"`
+	Intersection      string    `json:"intersection,omitempty"`
+	AlignmentType     string    `json:"alignmentType,omitempty"`
+	AlignmentVector   []float64 `json:"alignmentVector,omitempty"`
+	LockPositionRow   bool      `json:"lockPositionRow,omitempty"`
+	LockTangentRow    bool      `json:"lockTangentRow,omitempty"`
+	PositionInfluence string    `json:"positionInfluence,omitempty"`
+	BlendRows         int       `json:"blendRows,omitempty"`
+	PartialMode       string    `json:"partialMode,omitempty"`
+	PartialStart      *float64  `json:"partialStart,omitempty"`
+	PartialEnd        *float64  `json:"partialEnd,omitempty"`
+	InteriorAllowed   string    `json:"interiorAllowed,omitempty"`
+	StartSkew         string    `json:"startSkew,omitempty"`
+	EndSkew           string    `json:"endSkew,omitempty"`
+	TangentScaleStart string    `json:"tangentScaleStart,omitempty"`
+	TangentScaleEnd   string    `json:"tangentScaleEnd,omitempty"`
+	ExplicitDegree    int       `json:"explicitDegree,omitempty"`
+	ExplicitSpans     int       `json:"explicitSpans,omitempty"`
 }
 
 // Kind reports the feature kind AlignSurface creates.

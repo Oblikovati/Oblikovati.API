@@ -1,3 +1,36 @@
+{"Name":"types.ShadowDirectionEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.ShadowDirectionEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ShadowDirectionEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.SheetOrientation","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.SheetOrientation","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.SheetOrientation","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.SheetSize","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.SheetSize","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.SheetSize","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ShrinkwrapEnvelopeStyle","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.ShrinkwrapEnvelopeStyle","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ShrinkwrapEnvelopeStyle","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ShrinkwrapRemoveStyle","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.ShrinkwrapRemoveStyle","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ShrinkwrapRemoveStyle","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.Sketch3DEntityKind","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.Sketch3DEntityKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.Sketch3DEntityKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.SketchEntityFormat","Case":"zero","Payload":{"overrideColor":{"r":0,"g":0,"b":0,"opacity":0,"source":0}},"Canonical":{"overrideColor":{"r":0,"g":0,"b":0,"opacity":0,"source":0}},"Error":""}
+{"Name":"types.SketchEntityFormat","Case":"filled","Payload":{"lineType":"example \u003c\u0026\u003e 日本語","overrideColor":{"r":7,"g":7,"b":7,"opacity":1.25,"source":7},"lineWeight":1.25},"Canonical":{"lineType":"example \u003c\u0026\u003e 日本語","overrideColor":{"r":7,"g":7,"b":7,"opacity":1.25,"source":7},"lineWeight":1.25},"Error":""}
+{"Name":"types.SketchEntityFormat","Case":"empty","Payload":{"lineType":"example \u003c\u0026\u003e 日本語","overrideColor":{"r":7,"g":7,"b":7,"opacity":1.25,"source":7},"lineWeight":1.25},"Canonical":{"lineType":"example \u003c\u0026\u003e 日本語","overrideColor":{"r":7,"g":7,"b":7,"opacity":1.25,"source":7},"lineWeight":1.25},"Error":""}
+{"Name":"types.SketchEntityKind","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.SketchEntityKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.SketchEntityKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.SketchFormatModes","Case":"zero","Payload":{"construction":false,"centerline":false,"centerPoint":false,"drivenDimension":false,"suppressFormatOverrides":false},"Canonical":{"construction":false,"centerline":false,"centerPoint":false,"drivenDimension":false,"suppressFormatOverrides":false},"Error":""}
+{"Name":"types.SketchFormatModes","Case":"filled","Payload":{"construction":true,"centerline":true,"centerPoint":true,"drivenDimension":true,"suppressFormatOverrides":true},"Canonical":{"construction":true,"centerline":true,"centerPoint":true,"drivenDimension":true,"suppressFormatOverrides":true},"Error":""}
+{"Name":"types.SketchFormatModes","Case":"empty","Payload":{"construction":true,"centerline":true,"centerPoint":true,"drivenDimension":true,"suppressFormatOverrides":true},"Canonical":{"construction":true,"centerline":true,"centerPoint":true,"drivenDimension":true,"suppressFormatOverrides":true},"Error":""}
+{"Name":"types.SketchInferenceScope","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.SketchInferenceScope","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.SketchInferenceScope","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.SketchInferenceTypes","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.SketchInferenceTypes","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.SketchInferenceTypes","Case":"empty","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.SketchLineType","Case":"zero","Payload":"","Canonical":"","Error":""}
 {"Name":"types.SketchLineType","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.SketchLineType","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
@@ -115,36 +148,3 @@
 {"Name":"types.TriadMoveType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.TriadMoveType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.TriadMoveType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.TriadSegment","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.TriadSegment","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.TriadSegment","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.UnfoldMethodType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.UnfoldMethodType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.UnfoldMethodType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.UnitVector","Case":"zero","Payload":[0,0,0],"Canonical":null,"Error":"types: cannot normalize the near-zero vector (0, 0, 0)"}
-{"Name":"types.UnitVector","Case":"filled","Payload":[1,0,0],"Canonical":[1,0,0],"Error":""}
-{"Name":"types.UnitVector","Case":"empty","Payload":[1,0,0],"Canonical":[1,0,0],"Error":""}
-{"Name":"types.UnitVector2d","Case":"zero","Payload":[0,0],"Canonical":null,"Error":"types: cannot normalize the near-zero vector (0, 0)"}
-{"Name":"types.UnitVector2d","Case":"filled","Payload":[1,0],"Canonical":[1,0],"Error":""}
-{"Name":"types.UnitVector2d","Case":"empty","Payload":[1,0],"Canonical":[1,0],"Error":""}
-{"Name":"types.UnitsType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.UnitsType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.UnitsType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.UpdateChannel","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.UpdateChannel","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.UpdateChannel","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.UpdatePhase","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.UpdatePhase","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.UpdatePhase","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.UpdateStatusInfo","Case":"zero","Payload":{"currentVersion":"","channel":"","origin":"","phase":""},"Canonical":{"currentVersion":"","channel":"","origin":"","phase":""},"Error":""}
-{"Name":"types.UpdateStatusInfo","Case":"filled","Payload":{"currentVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","origin":"example \u003c\u0026\u003e 日本語","phase":"example \u003c\u0026\u003e 日本語","available":{"productVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","publishedAtUnix":7,"releaseNotesSha256":"example \u003c\u0026\u003e 日本語","packageManagerCommand":"example \u003c\u0026\u003e 日本語"},"stagedPath":"example \u003c\u0026\u003e 日本語","lastCheckedUnix":7,"lastError":"example \u003c\u0026\u003e 日本語"},"Canonical":{"currentVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","origin":"example \u003c\u0026\u003e 日本語","phase":"example \u003c\u0026\u003e 日本語","available":{"productVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","publishedAtUnix":7,"releaseNotesSha256":"example \u003c\u0026\u003e 日本語","packageManagerCommand":"example \u003c\u0026\u003e 日本語"},"stagedPath":"example \u003c\u0026\u003e 日本語","lastCheckedUnix":7,"lastError":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"types.UpdateStatusInfo","Case":"empty","Payload":{"currentVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","origin":"example \u003c\u0026\u003e 日本語","phase":"example \u003c\u0026\u003e 日本語","available":{"productVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","publishedAtUnix":7,"releaseNotesSha256":"example \u003c\u0026\u003e 日本語","packageManagerCommand":"example \u003c\u0026\u003e 日本語"},"stagedPath":"example \u003c\u0026\u003e 日本語","lastCheckedUnix":7,"lastError":"example \u003c\u0026\u003e 日本語"},"Canonical":{"currentVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","origin":"example \u003c\u0026\u003e 日本語","phase":"example \u003c\u0026\u003e 日本語","available":{"productVersion":"example \u003c\u0026\u003e 日本語","channel":"example \u003c\u0026\u003e 日本語","publishedAtUnix":7,"releaseNotesSha256":"example \u003c\u0026\u003e 日本語","packageManagerCommand":"example \u003c\u0026\u003e 日本語"},"stagedPath":"example \u003c\u0026\u003e 日本語","lastCheckedUnix":7,"lastError":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"types.ValueType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.ValueType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ValueType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.Variant","Case":"zero","Payload":{"type":"valueType(?)","value":false},"Canonical":null,"Error":"types: Variant type \"valueType(?)\" is not one of integer|double|string|bytes|boolean"}
-{"Name":"types.Variant","Case":"filled","Payload":{"type":"double","value":2.5,"unit":"mm"},"Canonical":{"type":"double","value":2.5,"unit":"mm"},"Error":""}
-{"Name":"types.Variant","Case":"empty","Payload":{"type":"double","value":2.5,"unit":"mm"},"Canonical":{"type":"double","value":2.5,"unit":"mm"},"Error":""}
-{"Name":"types.Vector","Case":"zero","Payload":[0,0,0],"Canonical":[0,0,0],"Error":""}
-{"Name":"types.Vector","Case":"filled","Payload":[1.25,1.25,1.25],"Canonical":[1.25,1.25,1.25],"Error":""}
-{"Name":"types.Vector","Case":"empty","Payload":[1.25,1.25,1.25],"Canonical":[1.25,1.25,1.25],"Error":""}

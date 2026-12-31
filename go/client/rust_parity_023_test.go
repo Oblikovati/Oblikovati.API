@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityViewCamera(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewGetCamera})
+	checkGoGroup(t, c, "View", "Camera")
+}
+
+func TestRustParityViewCapture(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewportCapture})
+	checkGoGroup(t, c, "View", "Capture")
+}
+
+func TestRustParityViewCaptureWindow(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewportCaptureWindow})
+	checkGoGroup(t, c, "View", "CaptureWindow")
+}
+
+func TestRustParityViewClick(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewportClick})
+	checkGoGroup(t, c, "View", "Click")
+}
+
 func TestRustParityViewClippingPlanes(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodViewGetClippingPlanes})
 	checkGoGroup(t, c, "View", "ClippingPlanes")
@@ -137,24 +157,4 @@ func TestRustParityWindowsActivateTab(t *testing.T) {
 func TestRustParityWindowsCloseTab(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodWindowsCloseTab})
 	checkGoGroup(t, c, "Windows", "CloseTab")
-}
-
-func TestRustParityWindowsFrames(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWindowsListFrames})
-	checkGoGroup(t, c, "Windows", "Frames")
-}
-
-func TestRustParityWindowsTabs(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWindowsListTabs})
-	checkGoGroup(t, c, "Windows", "Tabs")
-}
-
-func TestRustParityWorkAxesCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkAxesCreate})
-	checkGoGroup(t, c, "WorkAxes", "Create")
-}
-
-func TestRustParityWorkAxesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkAxesList})
-	checkGoGroup(t, c, "WorkAxes", "List")
 }

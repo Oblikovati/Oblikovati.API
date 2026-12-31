@@ -3,11 +3,83 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_DRAWING_EDIT_SHEET: &str = "drawing.editSheet";
+
+pub const METHOD_DRAWING_EXPORT_DXF: &str = "drawing.exportDXF";
+
+pub const METHOD_DRAWING_LIST_SHEETS: &str = "drawing.listSheets";
+
+pub const METHOD_DRAWING_PASTE_SHEET: &str = "drawing.pasteSheet";
+
+pub const METHOD_DRAWING_REMOVE_SHEET: &str = "drawing.removeSheet";
+
+pub const METHOD_DRAWING_SET_ACTIVE_SHEET: &str = "drawing.setActiveSheet";
+
+pub const METHOD_DRAWING_SET_MODEL_REFERENCE: &str = "drawing.setModelReference";
+
+pub const METHOD_DRAWING_SET_SHEET_REVISION: &str = "drawing.setSheetRevision";
+
+pub const METHOD_DRAWING_SET_TITLE_BLOCK: &str = "drawing.setTitleBlock";
+
+pub const METHOD_DRAWING_SKETCHES_ADD: &str = "drawingSketches.add";
+
+pub const METHOD_DRAWING_SKETCHES_ADD_ENTITY: &str = "drawingSketches.addEntity";
+
+pub const METHOD_DRAWING_SKETCHES_ADD_HATCH: &str = "drawingSketches.addHatchRegion";
+
+pub const METHOD_DRAWING_SKETCHES_LIST: &str = "drawingSketches.list";
+
+pub const METHOD_DRAWING_STYLES_GET_ACTIVE_STYLE: &str = "drawingStyles.getActiveStyle";
+
+pub const METHOD_DRAWING_STYLES_LIST_STANDARDS: &str = "drawingStyles.listStandards";
+
+pub const METHOD_DRAWING_STYLES_SET_STANDARD: &str = "drawingStyles.setStandard";
+
+pub const METHOD_DRAWING_TITLE_BLOCK_FIELDS: &str = "drawing.titleBlockFields";
+
+pub const METHOD_DRAWING_VIEWS_ADD_AUXILIARY: &str = "drawingViews.addAuxiliary";
+
+pub const METHOD_DRAWING_VIEWS_ADD_BASE: &str = "drawingViews.addBase";
+
+pub const METHOD_DRAWING_VIEWS_ADD_BREAK: &str = "drawingViews.addBreak";
+
+pub const METHOD_DRAWING_VIEWS_ADD_BREAKOUT: &str = "drawingViews.addBreakout";
+
+pub const METHOD_DRAWING_VIEWS_ADD_CROP: &str = "drawingViews.addCrop";
+
+pub const METHOD_DRAWING_VIEWS_ADD_DETAIL: &str = "drawingViews.addDetail";
+
+pub const METHOD_DRAWING_VIEWS_ADD_DRAFT: &str = "drawingViews.addDraft";
+
+pub const METHOD_DRAWING_VIEWS_ADD_PROJECTED: &str = "drawingViews.addProjected";
+
+pub const METHOD_DRAWING_VIEWS_ADD_SECTION: &str = "drawingViews.addSection";
+
+pub const METHOD_DRAWING_VIEWS_ADD_SLICE: &str = "drawingViews.addSlice";
+
+pub const METHOD_DRAWING_VIEWS_ALIGN: &str = "drawingViews.align";
+
+pub const METHOD_DRAWING_VIEWS_CURVES: &str = "drawingViews.curves";
+
+pub const METHOD_DRAWING_VIEWS_DELETE: &str = "drawingViews.delete";
+
+pub const METHOD_DRAWING_VIEWS_DELETE_BREAK: &str = "drawingViews.deleteBreak";
+
+pub const METHOD_DRAWING_VIEWS_LIST: &str = "drawingViews.list";
+
+pub const METHOD_DRAWING_VIEWS_REMOVE_CROP: &str = "drawingViews.removeCrop";
+
 pub const METHOD_DRAWING_VIEWS_ROTATE: &str = "drawingViews.rotate";
 
 pub const METHOD_DRAWING_VIEWS_SET_DISPLAY: &str = "drawingViews.setDisplay";
 
 pub const METHOD_DRAWING_VIEWS_SET_LABEL: &str = "drawingViews.setLabel";
+
+pub const METHOD_DYNAMIC_SECTION_CLEAR: &str = "dynamicSection.clear";
+
+pub const METHOD_DYNAMIC_SECTION_GET: &str = "dynamicSection.get";
+
+pub const METHOD_DYNAMIC_SECTION_SET: &str = "dynamicSection.set";
 
 pub const METHOD_ENVIRONMENT_GET: &str = "environment.get";
 
@@ -245,6 +317,8 @@ pub const METHOD_MODEL_STATES_VERIFY_TABLE: &str = "modelStates.verifyTable";
 
 pub const METHOD_MODEL_TREE: &str = "model.tree";
 
+pub const METHOD_OBJECT_TRANSFORMS_GET: &str = "objectTransforms.get";
+
 pub const METHOD_OPTIONS_GET_GROUP: &str = "options.getGroup";
 
 pub const METHOD_OPTIONS_LIST_GROUPS: &str = "options.listGroups";
@@ -389,77 +463,3 @@ pub const METHOD_SCRIPT_RUN: &str = "scripts.run";
 pub const METHOD_SHEET_METAL_BEND_ALLOWANCE: &str = "sheetMetal.bendAllowance";
 
 pub const METHOD_SHEET_METAL_BENDS: &str = "sheetMetal.bends";
-
-pub const METHOD_SHEET_METAL_GET_STYLE: &str = "sheetMetal.getStyle";
-
-pub const METHOD_SHEET_METAL_SET_STYLE: &str = "sheetMetal.setStyle";
-
-pub const METHOD_SHEET_METAL_UNFOLD: &str = "sheetMetal.unfold";
-
-pub const METHOD_SKETCH3_D_ADD_CONSTRAINT: &str = "sketch3d.addConstraint";
-
-pub const METHOD_SKETCH3_D_ADD_DIMENSION: &str = "sketch3d.addDimension";
-
-pub const METHOD_SKETCH3_D_ADD_ENTITY: &str = "sketch3d.addEntity";
-
-pub const METHOD_SKETCH3_D_ADD_SURFACE_CURVE: &str = "sketch3d.addSurfaceCurve";
-
-pub const METHOD_SKETCH3_D_CONSTRAINT_STATUS: &str = "sketch3d.constraintStatus";
-
-pub const METHOD_SKETCH3_D_CONSTRAINTS: &str = "sketch3d.constraints";
-
-pub const METHOD_SKETCH3_D_CREATE: &str = "sketch3d.create";
-
-pub const METHOD_SKETCH3_D_DELETE: &str = "sketch3d.delete";
-
-pub const METHOD_SKETCH3_D_DELETE_CONSTRAINT: &str = "sketch3d.deleteConstraint";
-
-pub const METHOD_SKETCH3_D_DIMENSIONS: &str = "sketch3d.dimensions";
-
-pub const METHOD_SKETCH3_D_DRIVE_DIMENSION: &str = "sketch3d.driveDimension";
-
-pub const METHOD_SKETCH3_D_EDIT: &str = "sketch3d.edit";
-
-pub const METHOD_SKETCH3_D_EDIT_HELIX: &str = "sketch3d.editHelix";
-
-pub const METHOD_SKETCH3_D_ENTITIES: &str = "sketch3d.entities";
-
-pub const METHOD_SKETCH3_D_EXIT_EDIT: &str = "sketch3d.exitEdit";
-
-pub const METHOD_SKETCH3_D_GET: &str = "sketch3d.get";
-
-pub const METHOD_SKETCH3_D_INCLUDE: &str = "sketch3d.include";
-
-pub const METHOD_SKETCH3_D_INCLUDE_SKETCH: &str = "sketch3d.includeSketch";
-
-pub const METHOD_SKETCH3_D_LIST: &str = "sketch3d.list";
-
-pub const METHOD_SKETCH3_D_PATHS: &str = "sketch3d.paths";
-
-pub const METHOD_SKETCH3_D_PROFILES: &str = "sketch3d.profiles";
-
-pub const METHOD_SKETCH3_D_REFERENCE_KEY: &str = "sketch3d.referenceKey";
-
-pub const METHOD_SKETCH3_D_REGION_PROPERTIES: &str = "sketch3d.regionProperties";
-
-pub const METHOD_SKETCH3_D_SET_PROPERTY: &str = "sketch3d.setProperty";
-
-pub const METHOD_SKETCH3_D_SET_SPLINE_HANDLE: &str = "sketch3d.setSplineHandle";
-
-pub const METHOD_SKETCH3_D_SOLVE: &str = "sketch3d.solve";
-
-pub const METHOD_SKETCH3_D_TRANSFORM: &str = "sketch3d.transform";
-
-pub const METHOD_SKETCH_ADD_ASSOCIATIVE_ENTITY: &str = "sketch.addAssociativeEntity";
-
-pub const METHOD_SKETCH_ADD_BLOCK_INSTANCE: &str = "sketch.addBlockInstance";
-
-pub const METHOD_SKETCH_ADD_CONSTRAINT: &str = "sketch.addConstraint";
-
-pub const METHOD_SKETCH_ADD_DIMENSION: &str = "sketch.addDimension";
-
-pub const METHOD_SKETCH_ADD_ENTITY: &str = "sketch.addEntity";
-
-pub const METHOD_SKETCH_ADD_FILL_REGION: &str = "sketch.addFillRegion";
-
-pub const METHOD_SKETCH_ADD_IMAGE: &str = "sketch.addImage";

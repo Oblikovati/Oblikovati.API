@@ -4,6 +4,91 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nProportionalCvModification moves or smooths a rectangular region of CVs, with a weight that\ndecreases with the number of rows from the primary CV (KindProportionalCvModification).\nOperation is \"move\" (default) or \"smooth\". RegionStart and RegionEnd are [u,v] indices, both\nincluded. MoveMode is \"nuv\" (default) or \"xyz\", and Delta has three length expressions in\nthat order.\n\nThe weight of a CV is w(FalloffU)·w(FalloffV) with w(f) = (1−f)·t + f·t²·(3−2t) and\nt = 1 − rows/(rows of the region on that side, with the primary). Falloff 0 is linear, and 1\n(the default) is smooth. SmoothingFactor (0 to 1, default 0.5) and Iterations (default 1) are\nfor \"smooth\" only.\n```"]
+pub struct ProportionalCvModification {
+    pub target: crate::wire::featureargs::SurfacingEntityRef => required("target");
+    pub operation: String => omitted("operation", "crate::json::is_zero");
+    pub primary_u: i64 => omitted("primaryU", "crate::json::is_zero");
+    pub primary_v: i64 => omitted("primaryV", "crate::json::is_zero");
+    pub region_start: [i64; 2] => required("regionStart");
+    pub region_end: [i64; 2] => required("regionEnd");
+    pub move_mode: String => omitted("moveMode", "crate::json::is_zero");
+    pub delta: Option<Vec<String>> => omitted("delta", "crate::json::slice_is_empty");
+    pub falloff_u: Option<std::boxed::Box<f64>> => omitted_finite("falloffU", "Option::is_none");
+    pub falloff_v: Option<std::boxed::Box<f64>> => omitted_finite("falloffV", "Option::is_none");
+    pub smoothing_factor: Option<std::boxed::Box<f64>> => omitted_finite("smoothingFactor", "Option::is_none");
+    pub iterations: Option<std::boxed::Box<i64>> => omitted("iterations", "Option::is_none");
+}
+}
+impl crate::wire::featureargs::Arg for ProportionalCvModification {
+    fn kind(&self) -> String {
+        "proportionalCvModification".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nRebuildSurface reparameterizes a target surface face to explicit NURBS degree\nand span counts while tracking MaxDeviation (ScalarParameter expression)\n(KindRebuildSurface).\n```"]
+pub struct RebuildSurface {
+    pub target_feature_id: u64 => omitted("targetFeatureId", "crate::json::is_zero");
+    pub target_face_key: String => required("targetFaceKey");
+    pub degree_u: i64 => omitted("degreeU", "crate::json::is_zero");
+    pub degree_v: i64 => omitted("degreeV", "crate::json::is_zero");
+    pub spans_u: i64 => omitted("spansU", "crate::json::is_zero");
+    pub spans_v: i64 => omitted("spansV", "crate::json::is_zero");
+    pub non_rational: bool => omitted("nonRational", "crate::json::is_zero");
+    pub max_deviation: String => omitted("maxDeviation", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for RebuildSurface {
+    fn kind(&self) -> String {
+        "rebuildSurface".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nReplaceFace replaces picked faces with new face geometry (KindReplaceFace). NewFaceRefs is the\n#1886 replacement set — each entry is a planar face key, a work plane (\"plane/N\",\n\"origin/plane/xy\"), and the faces may come from different bodies; each picked face is retrimmed\nonto its nearest new face. TargetRef is the legacy single same-body target (kept associative);\nNewFaceRefs takes precedence when present.\n```"]
+pub struct ReplaceFace {
+    pub face_refs: Option<Vec<String>> => required("faceRefs");
+    pub target_ref: String => omitted("targetRef", "crate::json::is_zero");
+    pub new_face_refs: Option<Vec<String>> => omitted("newFaceRefs", "crate::json::slice_is_empty");
+}
+}
+impl crate::wire::featureargs::Arg for ReplaceFace {
+    fn kind(&self) -> String {
+        "replaceFace".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nRest adds a raised (or recessed) rest pad bounded by a closed sketch profile (KindRest).\n```"]
+pub struct Rest {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub profile_indices: Option<Vec<i64>> => omitted("profileIndices", "crate::json::slice_is_empty");
+    pub profile_index: i64 => required("profileIndex");
+    pub depth: String => required("depth");
+    pub recessed: bool => omitted("recessed", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for Rest {
+    fn kind(&self) -> String {
+        "rest".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nReverseSurfaceUV changes the parameter directions of one surface (KindReverseSurfaceUV).\nOperation is \"reverseU\", \"reverseV\", or \"swapUv\". The shape and the trim loops do not move.\n```"]
+pub struct ReverseSurfaceUV {
+    pub target: crate::wire::featureargs::SurfacingEntityRef => required("target");
+    pub operation: String => required("operation");
+}
+}
+impl crate::wire::featureargs::Arg for ReverseSurfaceUV {
+    fn kind(&self) -> String {
+        "reverseSurfaceUv".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nRevolve sweeps a closed sketch profile about an axis (KindRevolve).\n```"]
 pub struct Revolve {
     pub sketch_index: i64 => required("sketchIndex");
@@ -370,91 +455,5 @@ pub struct SheetMetalLoftedFlange {
 impl crate::wire::featureargs::Arg for SheetMetalLoftedFlange {
     fn kind(&self) -> String {
         "sheetMetalLoftedFlange".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nSheetMetalPunch punches a sketch-driven tool into the wall to a depth (KindSheetMetalPunch,\n#1968).\n```"]
-pub struct SheetMetalPunch {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub depth: String => omitted("depth", "crate::json::is_zero");
-#[doc = "```text\nAngle rotates the punched profiles about their centroid (e.g. \"30 deg\") — the die's rotation.\n```"]
-    pub angle: String => omitted("angle", "crate::json::is_zero");
-#[doc = "```text\nAcrossBends lets the punch span a bent region; UnfoldInFlat controls whether it develops into\nthe flat pattern. RepresentationType and ToolID are die metadata carried into the flat/drawing.\n```"]
-    pub across_bends: bool => omitted("acrossBends", "crate::json::is_zero");
-    pub unfold_in_flat: bool => omitted("unfoldInFlat", "crate::json::is_zero");
-    pub representation_type: String => omitted("representationType", "crate::json::is_zero");
-    pub tool_id: String => omitted("toolId", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for SheetMetalPunch {
-    fn kind(&self) -> String {
-        "sheetMetalPunch".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nSheetMetalRefold re-folds the bends an earlier unfold flattened (KindSheetMetalRefold). It has\nno fields.\n```"]
-pub struct SheetMetalRefold {
-
-}
-}
-impl crate::wire::featureargs::Arg for SheetMetalRefold {
-    fn kind(&self) -> String {
-        "sheetMetalRefold".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nSheetMetalRip rips a wall open by a gap (KindSheetMetalRip, #1965). A rip has three forms —\nthe reference CAD API's RipTypeEnum — and they take different inputs:\n\n  - \"pointToPoint\" (default) rips between two points. Given a SketchIndex/LineIndex it rips\n    along that sketch line (the long-standing form); given FaceKey + Point + PointTwo it rips\n    between two vertices of that face.\n  - \"singlePoint\" rips the full extent of FaceKey through the one vertex Point.\n  - \"faceExtents\" rips the full extent of FaceKey and needs no point.\n\nGapSide places the removed material: \"symmetric\" (default) straddles the rip line, \"positive\"\n/ \"negative\" take it wholly to one side (the reference CAD API's PartFeatureExtentDirectionEnum).\n```"]
-pub struct SheetMetalRip {
-    pub sketch_index: i64 => omitted("sketchIndex", "crate::json::is_zero");
-    pub line_index: i64 => omitted("lineIndex", "crate::json::is_zero");
-    pub gap: String => omitted("gap", "crate::json::is_zero");
-#[doc = "```text\nType is the rip form: \"pointToPoint\" (default), \"singlePoint\" or \"faceExtents\" (RipType).\n```"]
-    pub type_: String => omitted("type", "crate::json::is_zero");
-#[doc = "```text\nFaceKey is the reference key of the face being ripped (the RipFace); required for the\nsinglePoint and faceExtents forms, and for a point-to-point rip defined by two face vertices.\n```"]
-    pub face_key: String => omitted("faceKey", "crate::json::is_zero");
-#[doc = "```text\nPoint / PointTwo are reference keys of the face vertices the rip runs through — Point for\nsinglePoint, both for a vertex-defined point-to-point rip.\n```"]
-    pub point: String => omitted("point", "crate::json::is_zero");
-    pub point_two: String => omitted("pointTwo", "crate::json::is_zero");
-#[doc = "```text\nGapSide is which side of the rip line the gap sits: \"positive\", \"negative\" or \"symmetric\"\n(default).\n```"]
-    pub gap_side: String => omitted("gapSide", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for SheetMetalRip {
-    fn kind(&self) -> String {
-        "sheetMetalRip".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nSheetMetalUnfold flattens every bend of the active sheet-metal part (KindSheetMetalUnfold). It\nhas no fields — it acts on the part's recorded bends.\n```"]
-pub struct SheetMetalUnfold {
-
-}
-}
-impl crate::wire::featureargs::Arg for SheetMetalUnfold {
-    fn kind(&self) -> String {
-        "sheetMetalUnfold".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nShell hollows a body to a wall thickness, removing the picked faces (KindShell).\n```"]
-pub struct Shell {
-    pub face_refs: Option<Vec<String>> => required("faceRefs");
-    pub thickness: String => omitted("thickness", "crate::json::is_zero");
-#[doc = "```text\nFacesGeom selects the removed faces by GEOMETRY (centroid + normal) instead of FaceRefs keys,\nso the binding survives recompute (see [Fillet.EdgesGeom]). When set, FaceRefs is optional.\n```"]
-    pub faces_geom: Option<Vec<crate::wire::featureargs::GeomFaceSel>> => omitted("facesGeom", "crate::json::slice_is_empty");
-#[doc = "```text\nDirection is which side of the original faces the wall grows onto — the reference CAD API's\nShellDirectionEnum: \"inside\" (default; outer skin kept), \"outside\" (outer dimensions grow by\nthickness), or \"both\" (wall centred on the faces). Empty ⇒ inside. #1864.\n```"]
-    pub direction: String => omitted("direction", "crate::json::is_zero");
-#[doc = "```text\nFaceThicknesses give named RETAINED faces their own wall thickness on top of Thickness —\nthe reference CAD API's SetFaceThickness (#1864). A thickened boss wall or a thin window in an otherwise\nuniform shell; a face that is being REMOVED is an opening and cannot carry one.\n```"]
-    pub face_thicknesses: Option<Vec<crate::wire::featureargs::ShellFaceThickness>> => omitted("faceThicknesses", "crate::json::slice_is_empty");
-}
-}
-impl crate::wire::featureargs::Arg for Shell {
-    fn kind(&self) -> String {
-        "shell".into()
     }
 }

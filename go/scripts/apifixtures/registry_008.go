@@ -9,6 +9,17 @@ import (
 )
 
 var fixtureGroup8 = []fixtureType{
+	{"wire.CalculateFacetsArgs", reflect.TypeFor[wire.CalculateFacetsArgs]()},
+	{"wire.CalculateStrokesArgs", reflect.TypeFor[wire.CalculateStrokesArgs]()},
+	{"wire.CallAddInAutomationArgs", reflect.TypeFor[wire.CallAddInAutomationArgs]()},
+	{"wire.CallAddInAutomationResult", reflect.TypeFor[wire.CallAddInAutomationResult]()},
+	{"wire.CameraChangedEvent", reflect.TypeFor[wire.CameraChangedEvent]()},
+	{"wire.CameraView", reflect.TypeFor[wire.CameraView]()},
+	{"wire.CancelPickArgs", reflect.TypeFor[wire.CancelPickArgs]()},
+	{"wire.CanvasCalloutHotspot", reflect.TypeFor[wire.CanvasCalloutHotspot]()},
+	{"wire.CaptureNamedViewArgs", reflect.TypeFor[wire.CaptureNamedViewArgs]()},
+	{"wire.CapturePartDesignViewCameraArgs", reflect.TypeFor[wire.CapturePartDesignViewCameraArgs]()},
+	{"wire.CaptureRepArgs", reflect.TypeFor[wire.CaptureRepArgs]()},
 	{"wire.CaptureViewportArgs", reflect.TypeFor[wire.CaptureViewportArgs]()},
 	{"wire.CaptureViewportResult", reflect.TypeFor[wire.CaptureViewportResult]()},
 	{"wire.CaptureWindowArgs", reflect.TypeFor[wire.CaptureWindowArgs]()},
@@ -78,15 +89,4 @@ var fixtureGroup8 = []fixtureType{
 	{"wire.ConvertUnitsResult", reflect.TypeFor[wire.ConvertUnitsResult]()},
 	{"wire.ConvexityEdgesArgs", reflect.TypeFor[wire.ConvexityEdgesArgs]()},
 	{"wire.ConvexityEdgesResult", reflect.TypeFor[wire.ConvexityEdgesResult]()},
-	{"wire.CopyComponentsArgs", reflect.TypeFor[wire.CopyComponentsArgs]()},
-	{"wire.CopyPartDesignViewArgs", reflect.TypeFor[wire.CopyPartDesignViewArgs]()},
-	{"wire.CopySheetArgs", reflect.TypeFor[wire.CopySheetArgs]()},
-	{"wire.CopySketchArgs", reflect.TypeFor[wire.CopySketchArgs]()},
-	{"wire.CopySketchResult", reflect.TypeFor[wire.CopySketchResult]()},
-	{"wire.CreaseFreeformEdgesArgs", reflect.TypeFor[wire.CreaseFreeformEdgesArgs]()},
-	{"wire.CreateAppearanceArgs", reflect.TypeFor[wire.CreateAppearanceArgs]()},
-	{"wire.CreateBlockDefinitionArgs", reflect.TypeFor[wire.CreateBlockDefinitionArgs]()},
-	{"wire.CreateCommandArgs", reflect.TypeFor[wire.CreateCommandArgs]()},
-	{"wire.CreateContactSetArgs", reflect.TypeFor[wire.CreateContactSetArgs]()},
-	{"wire.CreateDocumentArgs", reflect.TypeFor[wire.CreateDocumentArgs]()},
 }

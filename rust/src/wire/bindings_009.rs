@@ -4,6 +4,20 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDriveDimensionArgs is the request of [MethodSketchDriveDimension]: which dimension (by\ncollection index) to edit, an optional new value (a unit-bearing expression; empty\nleaves it), whether to set its driven flag (SetDriven + Driven), and optional limits.\n```"]
+pub struct DriveDimensionArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub dimension_index: i64 => required("dimensionIndex");
+    pub expression: String => omitted("expression", "crate::json::is_zero");
+    pub set_driven: bool => omitted("setDriven", "crate::json::is_zero");
+    pub driven: bool => omitted("driven", "crate::json::is_zero");
+    pub set_limits: bool => omitted("setLimits", "crate::json::is_zero");
+    pub min: f64 => omitted_finite("min", "crate::json::is_zero");
+    pub max: f64 => omitted_finite("max", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDriveFrame is one step of a drive: the driven value and the occurrence placements the\nassembly solved to there. Collided marks the frame at which interference was detected, and\nCollision names the first pair of components found there (nil ⇒ no collision, or a host that\ndoes not report the pair).\n```"]
 pub struct DriveFrame {
     pub value: f64 => finite("value");
@@ -76,6 +90,61 @@ generated_dto! {
 pub struct DuplicateAssetArgs {
     pub base_id: String => required("baseId");
     pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDynamicSectionArgs is the request of [MethodDynamicSectionGet] and\n[MethodDynamicSectionClear] (Document 0 ⇒ active).\n```"]
+pub struct DynamicSectionArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDynamicSectionConfig has the inputs of a dynamic section. The planes follow the rules of\n[featureargs.ContourSections]. CurvatureScale (default 1) and CurvatureSamples (2 to 1000 for\neach curve, default 50) form the curvature comb, which ShowComb (default true) shows.\nPersistentSections makes a contourSections feature when the tool ends. VisualClip hides one\nside of the plane; ClipFlip, ClipOffset (ScalarParameter expression), and PersistentClip are\nfor it.\n```"]
+pub struct DynamicSectionConfig {
+    pub surfaces: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => required("surfaces");
+    pub plane_ref: String => omitted("planeRef", "crate::json::is_zero");
+    pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
+    pub normal: Option<Vec<f64>> => omitted_finite("normal", "crate::json::slice_is_empty");
+    pub plane_count: Option<std::boxed::Box<i64>> => omitted("planeCount", "Option::is_none");
+    pub step_size: String => omitted("stepSize", "crate::json::is_zero");
+    pub curvature_scale: Option<std::boxed::Box<f64>> => omitted_finite("curvatureScale", "Option::is_none");
+    pub curvature_samples: Option<std::boxed::Box<i64>> => omitted("curvatureSamples", "Option::is_none");
+    pub show_comb: Option<std::boxed::Box<bool>> => omitted("showComb", "Option::is_none");
+    pub persistent_sections: bool => omitted("persistentSections", "crate::json::is_zero");
+    pub visual_clip: bool => omitted("visualClip", "crate::json::is_zero");
+    pub clip_flip: bool => omitted("clipFlip", "crate::json::is_zero");
+    pub clip_offset: String => omitted("clipOffset", "crate::json::is_zero");
+    pub persistent_clip: bool => omitted("persistentClip", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDynamicSectionCurve is one shown section curve: its plane and its surface (both from 0), its\nlength (cm), the number of comb lines, and the largest curvature (1/cm).\n```"]
+pub struct DynamicSectionCurve {
+    pub plane_index: i64 => required("planeIndex");
+    pub surface_index: i64 => required("surfaceIndex");
+    pub length: f64 => finite("length");
+    pub quill_count: i64 => required("quillCount");
+    pub max_curvature: f64 => finite("maxCurvature");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDynamicSectionSetArgs is the request of [MethodDynamicSectionSet] (Document 0 ⇒ active). It\nreplaces the full state.\n```"]
+pub struct DynamicSectionSetArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub dynamic_section_config: crate::wire::DynamicSectionConfig => raw(flatten, deserialize_with = "crate::json::null_default");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDynamicSectionState is the response of the three dynamic section methods. Active is false\nwhen the part has no dynamic section. Curves is empty when no plane cuts a surface.\n```"]
+pub struct DynamicSectionState {
+    pub active: bool => required("active");
+    pub dynamic_section_config: crate::wire::DynamicSectionConfig => raw(flatten, deserialize_with = "crate::json::null_default");
+    pub curves: Option<Vec<crate::wire::DynamicSectionCurve>> => omitted("curves", "crate::json::slice_is_empty");
 }
 }
 
@@ -394,71 +463,3 @@ pub const EVENT_MANIPULATOR_DRAG: &str = "manipulator.drag";
 pub const EVENT_MINI_TOOLBAR_CHANGED: &str = "miniToolbar.changed";
 
 pub const EVENT_MINI_TOOLBAR_COMMITTED: &str = "miniToolbar.committed";
-
-pub const EVENT_MODAL_DIALOG_ACTION: &str = "modalDialog.action";
-
-pub const EVENT_MODAL_DIALOG_CLOSED: &str = "modalDialog.closed";
-
-pub const EVENT_MODEL_CHANGED: &str = "model.changed";
-
-pub const EVENT_MODEL_STATE_ACTIVATED: &str = "modelStates.activated";
-
-pub const EVENT_OBJECT_RENAMED: &str = "object.renamed";
-
-pub const EVENT_OCCURRENCE_ADDED: &str = "occurrence.added";
-
-pub const EVENT_OCCURRENCE_DELETED: &str = "occurrence.deleted";
-
-pub const EVENT_OCCURRENCE_REPLACED: &str = "occurrence.replaced";
-
-pub const EVENT_OCCURRENCE_SUPPRESSED: &str = "occurrence.suppressed";
-
-pub const EVENT_OCCURRENCE_TRANSFORMED: &str = "occurrence.transformed";
-
-pub const EVENT_PANEL_BREADCRUMB_CLICKED: &str = "panel.breadcrumbClicked";
-
-pub const EVENT_PANEL_REFERENCES_CHANGED: &str = "panel.referencesChanged";
-
-pub const EVENT_PANEL_VALUE_CHANGED: &str = "panel.valueChanged";
-
-pub const EVENT_PARAMETER_CHANGED: &str = "parameters.changed";
-
-pub const EVENT_PROGRESS_CANCELLED: &str = "progress.cancelled";
-
-pub const EVENT_PROMPT_ANSWERED: &str = "prompt.answered";
-
-pub const EVENT_PROPERTY_CHANGED: &str = "property.changed";
-
-pub const EVENT_REPRESENTATION_ACTIVATED: &str = "representations.activated";
-
-pub const EVENT_REPRESENTATION_CAPTURED: &str = "representations.captured";
-
-pub const EVENT_SELECTION_CHANGED: &str = "selection.changed";
-
-pub const EVENT_SKETCH_EDIT_ENTERED: &str = "sketch.editEntered";
-
-pub const EVENT_SKETCH_EDIT_EXITED: &str = "sketch.editExited";
-
-pub const EVENT_STYLE_ADDED: &str = "style.added";
-
-pub const EVENT_STYLE_CHANGED: &str = "style.changed";
-
-pub const EVENT_STYLE_DELETED: &str = "style.deleted";
-
-pub const EVENT_TASK_PANEL_APPLIED: &str = "taskPanel.applied";
-
-pub const EVENT_TASK_PANEL_CLOSED: &str = "taskPanel.closed";
-
-pub const EVENT_THEME_CHANGED: &str = "theme.changed";
-
-pub const EVENT_TRANSACTION_ABORTED: &str = "transaction.aborted";
-
-pub const EVENT_TRANSACTION_COMMITTED: &str = "transaction.committed";
-
-pub const EVENT_TRANSACTION_DELETED: &str = "transaction.deleted";
-
-pub const EVENT_TRANSACTION_REDONE: &str = "transaction.redone";
-
-pub const EVENT_TRANSACTION_UNDONE: &str = "transaction.undone";
-
-pub const EVENT_TRIAD_DRAG: &str = "triad.drag";

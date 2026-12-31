@@ -85,6 +85,29 @@ func TestThreadSpanRoundTrip(t *testing.T) {
 	}
 }
 
+// TestLoftSectionSketch3DRoundTrip checks that a loop of the first 3D sketch (index 0) stays in
+// the JSON, and that a section of a 2D sketch has the same JSON as before the field existed.
+func TestLoftSectionSketch3DRoundTrip(t *testing.T) {
+	first := 0
+	s := LoftSection{Sketch3DIndex: &first, ProfileIndex: 2}
+	b, _ := json.Marshal(s)
+	if got, want := string(b), `{"sketchIndex":0,"profileIndex":2,"sketch3dIndex":0}`; got != want {
+		t.Errorf("3D loop section = %s, want %s", got, want)
+	}
+	var back LoftSection
+	if err := json.Unmarshal(b, &back); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(s, back) {
+		t.Errorf("3D loop section did not round-trip: sent %#v, got %#v", s, back)
+	}
+
+	bare, _ := json.Marshal(LoftSection{SketchIndex: 1})
+	if got, want := string(bare), `{"sketchIndex":1,"profileIndex":0}`; got != want {
+		t.Errorf("2D section = %s, want %s", got, want)
+	}
+}
+
 // contains reports whether s holds sub — a tiny local helper so these tests avoid a
 // strings import, matching the package's terse test style.
 func contains(s, sub string) bool {

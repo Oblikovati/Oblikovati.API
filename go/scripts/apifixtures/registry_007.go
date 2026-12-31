@@ -9,6 +9,17 @@ import (
 )
 
 var fixtureGroup7 = []fixtureType{
+	{"wire.AttributeResult", reflect.TypeFor[wire.AttributeResult]()},
+	{"wire.AutoDimensionResult", reflect.TypeFor[wire.AutoDimensionResult]()},
+	{"wire.AutomationDescription", reflect.TypeFor[wire.AutomationDescription]()},
+	{"wire.AutomationMethodInfo", reflect.TypeFor[wire.AutomationMethodInfo]()},
+	{"wire.BOMExportArgs", reflect.TypeFor[wire.BOMExportArgs]()},
+	{"wire.BOMExportResult", reflect.TypeFor[wire.BOMExportResult]()},
+	{"wire.BOMRowInfo", reflect.TypeFor[wire.BOMRowInfo]()},
+	{"wire.BOMViewArgs", reflect.TypeFor[wire.BOMViewArgs]()},
+	{"wire.BOMViewResult", reflect.TypeFor[wire.BOMViewResult]()},
+	{"wire.BalloonTipClickedEvent", reflect.TypeFor[wire.BalloonTipClickedEvent]()},
+	{"wire.BatchPlacement", reflect.TypeFor[wire.BatchPlacement]()},
 	{"wire.BatchSaveArgs", reflect.TypeFor[wire.BatchSaveArgs]()},
 	{"wire.BatchSaveItem", reflect.TypeFor[wire.BatchSaveItem]()},
 	{"wire.BatchSaveItemResult", reflect.TypeFor[wire.BatchSaveItemResult]()},
@@ -78,15 +89,4 @@ var fixtureGroup7 = []fixtureType{
 	{"wire.BrowserNodeEvent", reflect.TypeFor[wire.BrowserNodeEvent]()},
 	{"wire.BrowserNodeSpec", reflect.TypeFor[wire.BrowserNodeSpec]()},
 	{"wire.BrowserPaneSpec", reflect.TypeFor[wire.BrowserPaneSpec]()},
-	{"wire.CalculateFacetsArgs", reflect.TypeFor[wire.CalculateFacetsArgs]()},
-	{"wire.CalculateStrokesArgs", reflect.TypeFor[wire.CalculateStrokesArgs]()},
-	{"wire.CallAddInAutomationArgs", reflect.TypeFor[wire.CallAddInAutomationArgs]()},
-	{"wire.CallAddInAutomationResult", reflect.TypeFor[wire.CallAddInAutomationResult]()},
-	{"wire.CameraChangedEvent", reflect.TypeFor[wire.CameraChangedEvent]()},
-	{"wire.CameraView", reflect.TypeFor[wire.CameraView]()},
-	{"wire.CancelPickArgs", reflect.TypeFor[wire.CancelPickArgs]()},
-	{"wire.CanvasCalloutHotspot", reflect.TypeFor[wire.CanvasCalloutHotspot]()},
-	{"wire.CaptureNamedViewArgs", reflect.TypeFor[wire.CaptureNamedViewArgs]()},
-	{"wire.CapturePartDesignViewCameraArgs", reflect.TypeFor[wire.CapturePartDesignViewCameraArgs]()},
-	{"wire.CaptureRepArgs", reflect.TypeFor[wire.CaptureRepArgs]()},
 }

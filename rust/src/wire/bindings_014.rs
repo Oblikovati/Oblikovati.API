@@ -4,6 +4,72 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nListWorkAxesArgs is the (optional) request of [MethodWorkAxesList]. An empty request lists the\nactive part/assembly's own datum axes, hiding construction axes. Occurrence, when set, is an\nassembly occurrence path (instance names, top-down) whose component's datum axes are listed\ninstead, each returned as an occurrence-qualified ref (\"occ/<path>/axis/N\") resolved through\nthat occurrence's context transform (#1857). IncludeConstruction, when true, also lists\nconstruction (hidden, consumer-tied) axes (#1849).\n```"]
+pub struct ListWorkAxesArgs {
+    pub occurrence: Option<Vec<String>> => omitted("occurrence", "crate::json::slice_is_empty");
+    pub include_construction: bool => omitted("includeConstruction", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListWorkAxesResult is the response of [MethodWorkAxesList].\n```"]
+pub struct ListWorkAxesResult {
+    pub axes: Option<Vec<crate::wire::WorkAxisInfo>> => required("axes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListWorkPlanesArgs is the (optional) request of [MethodWorkPlanesList]. An empty request lists\nthe active part/assembly's own datum planes, hiding construction planes. Occurrence, when set,\nis an assembly occurrence path (instance names, top-down) whose component's datum planes are\nlisted instead, each returned as an occurrence-qualified ref (\"occ/<path>/plane/N\") resolved\nthrough that occurrence's context transform (#1857). IncludeConstruction, when true, also lists\nconstruction (hidden, consumer-tied) planes (#1849).\n```"]
+pub struct ListWorkPlanesArgs {
+    pub occurrence: Option<Vec<String>> => omitted("occurrence", "crate::json::slice_is_empty");
+    pub include_construction: bool => omitted("includeConstruction", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListWorkPlanesResult is the response of [MethodWorkPlanesList].\n```"]
+pub struct ListWorkPlanesResult {
+    pub planes: Option<Vec<crate::wire::WorkPlaneInfo>> => required("planes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListWorkPointsArgs is the (optional) request of [MethodWorkPointsList]. An empty request lists\nthe active part/assembly's own datum points, hiding construction points. Occurrence, when set,\nis an assembly occurrence path (instance names, top-down) whose component's datum points are\nlisted instead, each returned as an occurrence-qualified ref (\"occ/<path>/point/N\") resolved\nthrough that occurrence's context transform (#1857). IncludeConstruction, when true, also lists\nconstruction (hidden, consumer-tied) points (#1849).\n```"]
+pub struct ListWorkPointsArgs {
+    pub occurrence: Option<Vec<String>> => omitted("occurrence", "crate::json::slice_is_empty");
+    pub include_construction: bool => omitted("includeConstruction", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListWorkPointsResult is the response of [MethodWorkPointsList].\n```"]
+pub struct ListWorkPointsResult {
+    pub points: Option<Vec<crate::wire::WorkPointInfo>> => required("points");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListWorkSurfacesResult is the response of [MethodWorkSurfacesList].\n```"]
+pub struct ListWorkSurfacesResult {
+    pub surfaces: Option<Vec<crate::wire::WorkSurfaceInfo>> => required("surfaces");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLoadEnvironmentImageArgs is the request of [MethodEnvironmentLoadImage]: the path to an\nequirectangular HDR file (.hdr) to use as the environment.\n```"]
+pub struct LoadEnvironmentImageArgs {
+    pub file_path: String => required("filePath");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLoadFullDocumentArgs identifies an express assembly to load with its components.\n```"]
+pub struct LoadFullDocumentArgs {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nLocateUsingPointArgs is the request of [MethodBodyLocateUsingPoint].\n```"]
 pub struct LocateUsingPointArgs {
     pub body_index: i64 => required("bodyIndex");
@@ -397,69 +463,3 @@ pub const METHOD_ASSEMBLY_IN_PLACE_STATE: &str = "assembly.inPlaceState";
 pub const METHOD_ASSEMBLY_JOINTS_ADD_BALL: &str = "assemblyJoints.addBall";
 
 pub const METHOD_ASSEMBLY_JOINTS_ADD_CYLINDRICAL: &str = "assemblyJoints.addCylindrical";
-
-pub const METHOD_ASSEMBLY_JOINTS_ADD_PLANAR: &str = "assemblyJoints.addPlanar";
-
-pub const METHOD_ASSEMBLY_JOINTS_ADD_RIGID: &str = "assemblyJoints.addRigid";
-
-pub const METHOD_ASSEMBLY_JOINTS_ADD_ROTATIONAL: &str = "assemblyJoints.addRotational";
-
-pub const METHOD_ASSEMBLY_JOINTS_ADD_SLIDER: &str = "assemblyJoints.addSlider";
-
-pub const METHOD_ASSEMBLY_JOINTS_DELETE: &str = "assemblyJoints.delete";
-
-pub const METHOD_ASSEMBLY_JOINTS_LIST: &str = "assemblyJoints.list";
-
-pub const METHOD_ASSEMBLY_JOINTS_SET_FLIP: &str = "assemblyJoints.setFlip";
-
-pub const METHOD_ASSEMBLY_JOINTS_SET_LIMITS: &str = "assemblyJoints.setLimits";
-
-pub const METHOD_ASSEMBLY_JOINTS_SET_ORIGIN: &str = "assemblyJoints.setOrigin";
-
-pub const METHOD_ASSEMBLY_JOINTS_SET_STATE: &str = "assemblyJoints.setState";
-
-pub const METHOD_ASSEMBLY_MIRROR: &str = "assembly.mirror";
-
-pub const METHOD_ASSEMBLY_MIRROR_INTO_PART: &str = "assembly.mirrorIntoPart";
-
-pub const METHOD_ASSEMBLY_OCCURRENCES: &str = "assembly.occurrences";
-
-pub const METHOD_ASSEMBLY_OPTIONS_GET: &str = "assembly.optionsGet";
-
-pub const METHOD_ASSEMBLY_OPTIONS_SET: &str = "assembly.optionsSet";
-
-pub const METHOD_ASSEMBLY_PATTERN_CREATE: &str = "assembly.patternCreate";
-
-pub const METHOD_ASSEMBLY_PATTERN_DELETE: &str = "assembly.patternDelete";
-
-pub const METHOD_ASSEMBLY_PATTERN_ELEMENT_REPOSITION: &str = "assembly.patternElementReposition";
-
-pub const METHOD_ASSEMBLY_PATTERN_ELEMENT_SUPPRESS: &str = "assembly.patternElementSetSuppressed";
-
-pub const METHOD_ASSEMBLY_PATTERN_LIST: &str = "assembly.patternList";
-
-pub const METHOD_ASSEMBLY_PATTERN_SET_SUPPRESSED: &str = "assembly.patternSetSuppressed";
-
-pub const METHOD_ASSEMBLY_PLACE: &str = "assembly.place";
-
-pub const METHOD_ASSEMBLY_PLACE_BY_DEFINITION: &str = "assembly.placeByDefinition";
-
-pub const METHOD_ASSEMBLY_PLACE_BY_DEFINITION_BATCH: &str = "assembly.placeByDefinitionBatch";
-
-pub const METHOD_ASSEMBLY_REMOVE: &str = "assembly.remove";
-
-pub const METHOD_ASSEMBLY_REPLACE: &str = "assembly.replace";
-
-pub const METHOD_ASSEMBLY_RETURN_TO_PARENT: &str = "assembly.returnToParent";
-
-pub const METHOD_ASSEMBLY_RETURN_TO_TOP: &str = "assembly.returnToTop";
-
-pub const METHOD_ASSEMBLY_SET_BOM_STRUCTURE: &str = "assembly.setBOMStructure";
-
-pub const METHOD_ASSEMBLY_SET_END_OF_FEATURES: &str = "assembly.setEndOfFeatures";
-
-pub const METHOD_ASSEMBLY_SET_FLEXIBLE: &str = "assembly.setFlexible";
-
-pub const METHOD_ASSEMBLY_SET_FLEXIBLE_CHILD: &str = "assembly.setFlexibleChild";
-
-pub const METHOD_ASSEMBLY_SET_OCCURRENCE_STATE: &str = "assembly.setOccurrenceState";

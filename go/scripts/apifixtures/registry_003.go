@@ -9,6 +9,17 @@ import (
 )
 
 var fixtureGroup3 = []fixtureType{
+	{"types.GeometricCharacteristic", reflect.TypeFor[types.GeometricCharacteristic]()},
+	{"types.GeometricConstraintKind", reflect.TypeFor[types.GeometricConstraintKind]()},
+	{"types.GeometricEdgeRef", reflect.TypeFor[types.GeometricEdgeRef]()},
+	{"types.GeometryMoveableStatus", reflect.TypeFor[types.GeometryMoveableStatus]()},
+	{"types.GraphicsColorBinding", reflect.TypeFor[types.GraphicsColorBinding]()},
+	{"types.GraphicsLane", reflect.TypeFor[types.GraphicsLane]()},
+	{"types.GraphicsLineType", reflect.TypeFor[types.GraphicsLineType]()},
+	{"types.GraphicsNormalBinding", reflect.TypeFor[types.GraphicsNormalBinding]()},
+	{"types.GraphicsPointStyle", reflect.TypeFor[types.GraphicsPointStyle]()},
+	{"types.GraphicsPrimitiveKind", reflect.TypeFor[types.GraphicsPrimitiveKind]()},
+	{"types.GraphicsSelectabilityEnum", reflect.TypeFor[types.GraphicsSelectabilityEnum]()},
 	{"types.GraphicsVisibilityEnum", reflect.TypeFor[types.GraphicsVisibilityEnum]()},
 	{"types.GridCell", reflect.TypeFor[types.GridCell]()},
 	{"types.GridTrack", reflect.TypeFor[types.GridTrack]()},
@@ -78,15 +89,4 @@ var fixtureGroup3 = []fixtureType{
 	{"types.ParameterGroupKey", reflect.TypeFor[types.ParameterGroupKey]()},
 	{"types.ParameterKind", reflect.TypeFor[types.ParameterKind]()},
 	{"types.PartAnnotationScale", reflect.TypeFor[types.PartAnnotationScale]()},
-	{"types.PartAnnotationScaleMode", reflect.TypeFor[types.PartAnnotationScaleMode]()},
-	{"types.PartDesignViewCamera", reflect.TypeFor[types.PartDesignViewCamera]()},
-	{"types.PatternBoundaryInclusion", reflect.TypeFor[types.PatternBoundaryInclusion]()},
-	{"types.PatternComputeType", reflect.TypeFor[types.PatternComputeType]()},
-	{"types.PatternOrientation", reflect.TypeFor[types.PatternOrientation]()},
-	{"types.PatternPositioningMethod", reflect.TypeFor[types.PatternPositioningMethod]()},
-	{"types.PatternSpacingType", reflect.TypeFor[types.PatternSpacingType]()},
-	{"types.PhysicalProperties", reflect.TypeFor[types.PhysicalProperties]()},
-	{"types.PlotAxisScale", reflect.TypeFor[types.PlotAxisScale]()},
-	{"types.PlotSeriesKind", reflect.TypeFor[types.PlotSeriesKind]()},
-	{"types.Point", reflect.TypeFor[types.Point]()},
 }

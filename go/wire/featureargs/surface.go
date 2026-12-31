@@ -79,6 +79,8 @@ func (SurfaceOffset) Kind() string { return KindSurfaceOffset }
 // plane or planar face). ExtensionType natural|stretched selects the legacy continuity mode;
 // ExtendMode selects the unified Class-A extrapolation mode ("linear" | "extrapolate" | "circular" |
 // "alongEdge"); Merge merges the extended span back into the original NURBS surface when true.
+// Percent is a ScalarParameter expression that replaces Distance: 100 is the mean length of the
+// surface across the edge.
 type Extend struct {
 	EdgeRef       string   `json:"edgeRef,omitempty"`
 	EdgeRefs      []string `json:"edgeRefs,omitempty"`
@@ -88,6 +90,7 @@ type Extend struct {
 	ExtensionType string   `json:"extensionType,omitempty"`
 	ExtendMode    string   `json:"extendMode,omitempty"`
 	Merge         bool     `json:"merge,omitempty"`
+	Percent       string   `json:"percent,omitempty"`
 }
 
 // Kind reports the feature kind Extend creates.

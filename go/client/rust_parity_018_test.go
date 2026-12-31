@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParitySketch3DDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DDelete})
+	checkGoGroup(t, c, "Sketch3D", "Delete")
+}
+
+func TestRustParitySketch3DDeleteConstraint(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DDeleteConstraint})
+	checkGoGroup(t, c, "Sketch3D", "DeleteConstraint")
+}
+
+func TestRustParitySketch3DDimensions(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DDimensions})
+	checkGoGroup(t, c, "Sketch3D", "Dimensions")
+}
+
+func TestRustParitySketch3DDriveDimension(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DDriveDimension})
+	checkGoGroup(t, c, "Sketch3D", "DriveDimension")
+}
+
 func TestRustParitySketch3DEdit(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketch3DEdit})
 	checkGoGroup(t, c, "Sketch3D", "Edit")
@@ -137,24 +157,4 @@ func TestRustParitySketchBlockDefinitions(t *testing.T) {
 func TestRustParitySketchBlockInstances(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchListBlockInstances})
 	checkGoGroup(t, c, "Sketch", "BlockInstances")
-}
-
-func TestRustParitySketchCommitMove(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchCommitMove})
-	checkGoGroup(t, c, "Sketch", "CommitMove")
-}
-
-func TestRustParitySketchConstraintStatus(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchConstraintStatus})
-	checkGoGroup(t, c, "Sketch", "ConstraintStatus")
-}
-
-func TestRustParitySketchConstraints(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchConstraints})
-	checkGoGroup(t, c, "Sketch", "Constraints")
-}
-
-func TestRustParitySketchCoordinateFrame(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchGetCoordinateFrame})
-	checkGoGroup(t, c, "Sketch", "CoordinateFrame")
 }

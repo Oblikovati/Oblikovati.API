@@ -9,6 +9,17 @@ import (
 )
 
 var fixtureGroup4 = []fixtureType{
+	{"types.PartAnnotationScaleMode", reflect.TypeFor[types.PartAnnotationScaleMode]()},
+	{"types.PartDesignViewCamera", reflect.TypeFor[types.PartDesignViewCamera]()},
+	{"types.PatternBoundaryInclusion", reflect.TypeFor[types.PatternBoundaryInclusion]()},
+	{"types.PatternComputeType", reflect.TypeFor[types.PatternComputeType]()},
+	{"types.PatternOrientation", reflect.TypeFor[types.PatternOrientation]()},
+	{"types.PatternPositioningMethod", reflect.TypeFor[types.PatternPositioningMethod]()},
+	{"types.PatternSpacingType", reflect.TypeFor[types.PatternSpacingType]()},
+	{"types.PhysicalProperties", reflect.TypeFor[types.PhysicalProperties]()},
+	{"types.PlotAxisScale", reflect.TypeFor[types.PlotAxisScale]()},
+	{"types.PlotSeriesKind", reflect.TypeFor[types.PlotSeriesKind]()},
+	{"types.Point", reflect.TypeFor[types.Point]()},
 	{"types.Point2d", reflect.TypeFor[types.Point2d]()},
 	{"types.PointCloudDisplayMode", reflect.TypeFor[types.PointCloudDisplayMode]()},
 	{"types.PointInferenceKind", reflect.TypeFor[types.PointInferenceKind]()},
@@ -78,15 +89,4 @@ var fixtureGroup4 = []fixtureType{
 	{"types.TransactionPoint", reflect.TypeFor[types.TransactionPoint]()},
 	{"types.TransparencyTypeEnum", reflect.TypeFor[types.TransparencyTypeEnum]()},
 	{"types.TriadMoveType", reflect.TypeFor[types.TriadMoveType]()},
-	{"types.TriadSegment", reflect.TypeFor[types.TriadSegment]()},
-	{"types.UnfoldMethodType", reflect.TypeFor[types.UnfoldMethodType]()},
-	{"types.UnitVector", reflect.TypeFor[types.UnitVector]()},
-	{"types.UnitVector2d", reflect.TypeFor[types.UnitVector2d]()},
-	{"types.UnitsType", reflect.TypeFor[types.UnitsType]()},
-	{"types.UpdateChannel", reflect.TypeFor[types.UpdateChannel]()},
-	{"types.UpdatePhase", reflect.TypeFor[types.UpdatePhase]()},
-	{"types.UpdateStatusInfo", reflect.TypeFor[types.UpdateStatusInfo]()},
-	{"types.ValueType", reflect.TypeFor[types.ValueType]()},
-	{"types.Variant", reflect.TypeFor[types.Variant]()},
-	{"types.Vector", reflect.TypeFor[types.Vector]()},
 }

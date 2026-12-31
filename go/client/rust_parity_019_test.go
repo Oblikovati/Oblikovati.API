@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchCommitMove(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchCommitMove})
+	checkGoGroup(t, c, "Sketch", "CommitMove")
+}
+
+func TestRustParitySketchConstraintStatus(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchConstraintStatus})
+	checkGoGroup(t, c, "Sketch", "ConstraintStatus")
+}
+
+func TestRustParitySketchConstraints(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchConstraints})
+	checkGoGroup(t, c, "Sketch", "Constraints")
+}
+
+func TestRustParitySketchCoordinateFrame(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchGetCoordinateFrame})
+	checkGoGroup(t, c, "Sketch", "CoordinateFrame")
+}
+
 func TestRustParitySketchCopyTo(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchCopyTo})
 	checkGoGroup(t, c, "Sketch", "CopyTo")
@@ -137,24 +157,4 @@ func TestRustParitySketchProfiles(t *testing.T) {
 func TestRustParitySketchProject(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchProject})
 	checkGoGroup(t, c, "Sketch", "Project")
-}
-
-func TestRustParitySketchProjectCutEdges(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchProjectCutEdges})
-	checkGoGroup(t, c, "Sketch", "ProjectCutEdges")
-}
-
-func TestRustParitySketchProjectSilhouette(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchProjectSilhouette})
-	checkGoGroup(t, c, "Sketch", "ProjectSilhouette")
-}
-
-func TestRustParitySketchRectangle(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchRectangle})
-	checkGoGroup(t, c, "Sketch", "Rectangle")
-}
-
-func TestRustParitySketchReferenceKey(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchReferenceKey})
-	checkGoGroup(t, c, "Sketch", "ReferenceKey")
 }

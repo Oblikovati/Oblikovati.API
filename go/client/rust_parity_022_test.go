@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityTransientBRepToDefinition(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepToDefinition})
+	checkGoGroup(t, c, "TransientBRep", "ToDefinition")
+}
+
+func TestRustParityTransientBRepTransform(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepTransform})
+	checkGoGroup(t, c, "TransientBRep", "Transform")
+}
+
+func TestRustParityTriadGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTriadGet})
+	checkGoGroup(t, c, "Triad", "Get")
+}
+
+func TestRustParityTriadHide(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTriadHide})
+	checkGoGroup(t, c, "Triad", "Hide")
+}
+
 func TestRustParityTriadShow(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodTriadShow})
 	checkGoGroup(t, c, "Triad", "Show")
@@ -137,24 +157,4 @@ func TestRustParityUnitsGetValueFromExpression(t *testing.T) {
 func TestRustParityUnitsIsExpressionValid(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUnitsIsExpressionValid})
 	checkGoGroup(t, c, "Units", "IsExpressionValid")
-}
-
-func TestRustParityViewCamera(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewGetCamera})
-	checkGoGroup(t, c, "View", "Camera")
-}
-
-func TestRustParityViewCapture(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewportCapture})
-	checkGoGroup(t, c, "View", "Capture")
-}
-
-func TestRustParityViewCaptureWindow(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewportCaptureWindow})
-	checkGoGroup(t, c, "View", "CaptureWindow")
-}
-
-func TestRustParityViewClick(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewportClick})
-	checkGoGroup(t, c, "View", "Click")
 }

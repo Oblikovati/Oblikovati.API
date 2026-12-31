@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityTaskPanelsShow(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTaskPanelShow})
+	checkGoGroup(t, c, "TaskPanels", "Show")
+}
+
+func TestRustParityTaskPanelsUpdate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTaskPanelUpdate})
+	checkGoGroup(t, c, "TaskPanels", "Update")
+}
+
+func TestRustParityThemeActive(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodThemeActive})
+	checkGoGroup(t, c, "Theme", "Active")
+}
+
+func TestRustParityThemeList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodThemeList})
+	checkGoGroup(t, c, "Theme", "List")
+}
+
 func TestRustParityThreadsResolve(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodThreadsResolve})
 	checkGoGroup(t, c, "Threads", "Resolve")
@@ -137,24 +157,4 @@ func TestRustParityTransientBRepSplitFaces(t *testing.T) {
 func TestRustParityTransientBRepStitch(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepStitch})
 	checkGoGroup(t, c, "TransientBRep", "Stitch")
-}
-
-func TestRustParityTransientBRepToDefinition(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepToDefinition})
-	checkGoGroup(t, c, "TransientBRep", "ToDefinition")
-}
-
-func TestRustParityTransientBRepTransform(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepTransform})
-	checkGoGroup(t, c, "TransientBRep", "Transform")
-}
-
-func TestRustParityTriadGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTriadGet})
-	checkGoGroup(t, c, "Triad", "Get")
-}
-
-func TestRustParityTriadHide(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTriadHide})
-	checkGoGroup(t, c, "Triad", "Hide")
 }

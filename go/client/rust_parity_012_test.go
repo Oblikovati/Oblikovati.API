@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityFlatPatternSetSettings(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFlatPatternSetSettings})
+	checkGoGroup(t, c, "FlatPattern", "SetSettings")
+}
+
+func TestRustParityFontsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFontsList})
+	checkGoGroup(t, c, "Fonts", "List")
+}
+
+func TestRustParityFreeformConvertToNurbs(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFreeformConvertToNurbs})
+	checkGoGroup(t, c, "Freeform", "ConvertToNurbs")
+}
+
 func TestRustParityFreeformCreaseEdges(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFreeformCreaseEdges})
 	checkGoGroup(t, c, "Freeform", "CreaseEdges")
@@ -142,19 +157,4 @@ func TestRustParityInteractionGraphicsClear(t *testing.T) {
 func TestRustParityInteractionGraphicsUpdate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodInteractionGraphicsUpdate})
 	checkGoGroup(t, c, "InteractionGraphics", "Update")
-}
-
-func TestRustParityInteractionSetNotice(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodInteractionSetNotice})
-	checkGoGroup(t, c, "Interaction", "SetNotice")
-}
-
-func TestRustParityInteractionState(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodInteractionState})
-	checkGoGroup(t, c, "Interaction", "State")
-}
-
-func TestRustParityInterferenceAnalyze(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodInterferenceAnalyze})
-	checkGoGroup(t, c, "Interference", "Analyze")
 }

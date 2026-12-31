@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityPointCloudsSetDensity(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsSetDensity})
+	checkGoGroup(t, c, "PointClouds", "SetDensity")
+}
+
+func TestRustParityPointCloudsSetDisplayMode(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsSetDisplayMode})
+	checkGoGroup(t, c, "PointClouds", "SetDisplayMode")
+}
+
+func TestRustParityPointCloudsSetScale(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsSetScale})
+	checkGoGroup(t, c, "PointClouds", "SetScale")
+}
+
+func TestRustParityPointCloudsSetTransform(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsSetTransform})
+	checkGoGroup(t, c, "PointClouds", "SetTransform")
+}
+
 func TestRustParityPointCloudsSetVisible(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPointCloudsSetVisible})
 	checkGoGroup(t, c, "PointClouds", "SetVisible")
@@ -137,24 +157,4 @@ func TestRustParitySketch3DConstraints(t *testing.T) {
 func TestRustParitySketch3DCreate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketch3DCreate})
 	checkGoGroup(t, c, "Sketch3D", "Create")
-}
-
-func TestRustParitySketch3DDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DDelete})
-	checkGoGroup(t, c, "Sketch3D", "Delete")
-}
-
-func TestRustParitySketch3DDeleteConstraint(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DDeleteConstraint})
-	checkGoGroup(t, c, "Sketch3D", "DeleteConstraint")
-}
-
-func TestRustParitySketch3DDimensions(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DDimensions})
-	checkGoGroup(t, c, "Sketch3D", "Dimensions")
-}
-
-func TestRustParitySketch3DDriveDimension(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DDriveDimension})
-	checkGoGroup(t, c, "Sketch3D", "DriveDimension")
 }

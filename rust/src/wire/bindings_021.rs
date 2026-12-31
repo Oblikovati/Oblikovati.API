@@ -4,6 +4,125 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nProjectCutEdgesArgs is the request of [MethodSketchProjectCutEdges]: project the section\ncurves where the sketch plane cuts the part solid, as associative reference geometry — one\nprojected curve per section loop (the reference CAD API's PlanarSketch.ProjectedCuts, #1873).\n```"]
+pub struct ProjectCutEdgesArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nProjectGeometryArgs is the request of [MethodSketchProject]: project the part topology\nreferenced by Refs (edge/vertex reference-key strings) onto the sketch plane. Mode is\n\"reference\" (associative reference geometry, default) or \"include\" (projected as\nordinary sketch geometry). Each ref becomes a projected point (vertex) or curve (edge).\n```"]
+pub struct ProjectGeometryArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub refs: Option<Vec<String>> => required("refs");
+    pub mode: String => omitted("mode", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nProjectGeometryResult is the response of [MethodSketchProject]: the ids of the created\nprojected entities and whether every reference resolved. Shared by the cut-edge and\nsilhouette projection methods (#1873).\n```"]
+pub struct ProjectGeometryResult {
+    pub created: Option<Vec<u64>> => required("created");
+    pub healthy: bool => required("healthy");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nProjectSilhouetteArgs is the request of [MethodSketchProjectSilhouette]: project the\nsilhouette of the face with reference key FaceRef onto the sketch plane, viewed along the\nplane normal (the reference CAD API's PlanarSketch.AddBySilhouette, #1873). ProximityPoint ([x,y,z] model\ncm) selects which silhouette loop when a face has several — the one nearest the point.\nIncludeBoundary keeps silhouette runs that coincide with the face's own edges.\n```"]
+pub struct ProjectSilhouetteArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub face_ref: String => required("faceRef");
+    pub proximity_point: Option<Vec<f64>> => finite("proximityPoint");
+    pub include_boundary: bool => omitted("includeBoundary", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPromptAnsweredEvent is the push event (type [EventPromptAnswered]) fired when the\nuser answers a pending prompt; Remembered reports they chose to keep the answer.\n```"]
+pub struct PromptAnsweredEvent {
+#[doc = "```text\nalways EventPromptAnswered\n```"]
+    pub type_: String => required("type");
+    pub id: String => required("id");
+    pub answer: String => required("answer");
+    pub remembered: bool => omitted("remembered", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPropertyChangedEvent is the JSON shape of the [EventPropertyChanged] push event: a document\nobject's property changed (e.g. suppression toggled, a sketch setting edited). Kind and Key\nidentify the object as in [ObjectRenamedEvent]; Property names the property (e.g. \"suppressed\");\nOldValue/NewValue are its prior and new values rendered as strings (a bool as \"true\"/\"false\"), so\none generic event carries any property without a bespoke DTO per setting.\n```"]
+pub struct PropertyChangedEvent {
+#[doc = "```text\nalways EventPropertyChanged\n```"]
+    pub type_: String => required("type");
+    pub document: u64 => required("document");
+    pub kind: crate::types::ObjectKind => required("kind");
+    pub key: String => omitted("key", "crate::json::is_zero");
+    pub property: String => required("property");
+    pub old_value: String => omitted("oldValue", "crate::json::is_zero");
+    pub new_value: String => omitted("newValue", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPropertyInfo is the JSON shape of one document property: its set, name, and typed value.\nFromParameter names the model parameter a property was exposed from (the iProperty bridge),\nempty for a directly authored property.\n```"]
+pub struct PropertyInfo {
+    pub set: String => required("set");
+    pub name: String => required("name");
+    pub value: crate::types::Variant => raw(rename = "value");
+    pub from_parameter: String => omitted("fromParameter", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPropertyResult is the response of [MethodDocumentsGetProperty] / [MethodDocumentsSetProperty]:\nthe addressed property's current state.\n```"]
+pub struct PropertyResult {
+    pub property: crate::wire::PropertyInfo => required("property");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPunchesResult is the reply of listPunches: every punch instance developed into the flat.\n```"]
+pub struct PunchesResult {
+    pub punches: Option<Vec<crate::wire::FlatPunchInfo>> => required("punches");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRadiusStationReport is the radius (cm) at one Position, a fraction (0 to 1) of the length.\n```"]
+pub struct RadiusStationReport {
+    pub position: f64 => finite("position");
+    pub radius: f64 => finite("radius");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRectangularPatternFeatureArgs is the args object for a [FeatureKindPatternRectangular]\n[MethodFeaturesAdd] call: replicate SourceFeatures on a grid. CountX/CountY are the per-\ndirection counts; CountXExpr/CountYExpr are their parameter-expression forms (when set,\nthey supersede the numeric counts) (#189). StepX/StepY are the per-direction spacing\nvectors [x,y,z] in cm (StepY optional for a 1-D pattern).\n```"]
+pub struct RectangularPatternFeatureArgs {
+    pub source_features: Option<Vec<String>> => required("sourceFeatures");
+    pub count_x: i64 => omitted("countX", "crate::json::is_zero");
+    pub count_y: i64 => omitted("countY", "crate::json::is_zero");
+    pub count_x_expr: String => omitted("countXExpr", "crate::json::is_zero");
+    pub count_y_expr: String => omitted("countYExpr", "crate::json::is_zero");
+    pub step_x: Option<Vec<f64>> => omitted_finite("stepX", "crate::json::slice_is_empty");
+    pub step_y: Option<Vec<f64>> => omitted_finite("stepY", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRedefineWorkPlaneArgs is the request of [MethodWorkPlanesRedefine]: edit a placed user work\nplane in place. Index selects the plane (its position in List). Scalars sets editable\ndistances/angles; Repick re-points reference slots at new geometry. AutoResize and Grounded, when\nnon-nil, set those display/associativity flags; Size, when set, fixes the displayed rectangle\nextents (two corners [x,y,z] cm). All are optional and applied together, then the part recomputes\n(#1851).\n```"]
+pub struct RedefineWorkPlaneArgs {
+    pub index: i64 => required("index");
+    pub scalars: Option<Vec<crate::wire::ScalarEdit>> => omitted("scalars", "crate::json::slice_is_empty");
+    pub repick: Option<Vec<crate::wire::SlotRepick>> => omitted("repick", "crate::json::slice_is_empty");
+#[doc = "```text\n#1851\n```"]
+    pub auto_resize: Option<std::boxed::Box<bool>> => omitted("autoResize", "Option::is_none");
+#[doc = "```text\n#1851\n```"]
+    pub grounded: Option<std::boxed::Box<bool>> => omitted("grounded", "Option::is_none");
+#[doc = "```text\ntwo corners [x,y,z] cm (#1851)\n```"]
+    pub size: Option<Vec<Option<Vec<f64>>>> => omitted_finite("size", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nRedefineWorkPlaneResult is the response of [MethodWorkPlanesRedefine]: the plane's refreshed\ninfo (new geometry/health and its still-editable scalars/slots). An unsatisfiable edit\nreports healthy=false rather than failing the call.\n```"]
 pub struct RedefineWorkPlaneResult {
     pub plane: crate::wire::WorkPlaneInfo => required("plane");
@@ -330,135 +449,5 @@ pub struct RevisionTableRow {
     pub revision: String => required("revision");
     pub date: String => omitted("date", "crate::json::is_zero");
     pub description: String => omitted("description", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRibbonControlInfo is one command control on a panel: the typed ribbon object\nmodel's leaf (M05-F03, #247). Beyond the command id and display name (the\noriginal discovery surface), it carries the control kind, look, and live state,\nso an add-in can mirror or extend the ribbon without guessing. Items holds a\nsplit button's variants or a popup control's menu entries.\n```"]
-pub struct RibbonControlInfo {
-    pub command_id: String => required("commandId");
-    pub display_name: String => required("displayName");
-    pub kind: crate::types::ControlKind => omitted("kind", "crate::json::is_zero");
-    pub button_style: crate::types::ButtonStyle => omitted("buttonStyle", "crate::json::is_zero");
-    pub placement: crate::types::CommandPlacement => omitted("placement", "crate::json::is_zero");
-    pub icon: String => omitted("icon", "crate::json::is_zero");
-    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
-    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
-    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
-    pub alias: String => omitted("alias", "crate::json::is_zero");
-    pub enabled: bool => required("enabled");
-    pub active: bool => omitted("active", "crate::json::is_zero");
-    pub items: Option<Vec<crate::wire::RibbonItemInfo>> => omitted("items", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRibbonItemInfo is one entry of a control's dropdown — a split button's variant or\na popup control's menu item — with its live enabled state.\n```"]
-pub struct RibbonItemInfo {
-    pub command_id: String => required("commandId");
-    pub label: String => required("label");
-    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
-    pub enabled: bool => required("enabled");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRibbonPanelInfo is one panel within a tab and its controls. Selector is set\ninstead of Controls when the panel renders as a selection box.\n```"]
-pub struct RibbonPanelInfo {
-    pub name: String => required("name");
-    pub controls: Option<Vec<crate::wire::RibbonControlInfo>> => omitted("controls", "crate::json::slice_is_empty");
-    pub selector: Option<std::boxed::Box<crate::wire::RibbonSelectorInfo>> => omitted("selector", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRibbonSelectorInfo is a panel rendered as one drop-down selection box (a panel of\ncombo controls): its options and which is currently selected.\n```"]
-pub struct RibbonSelectorInfo {
-    pub options: Option<Vec<crate::wire::RibbonItemInfo>> => required("options");
-    pub selected_index: i64 => required("selectedIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRibbonTabInfo is one tab within a ribbon and its panels.\n```"]
-pub struct RibbonTabInfo {
-    pub name: String => required("name");
-    pub panels: Option<Vec<crate::wire::RibbonPanelInfo>> => omitted("panels", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRotateViewArgs is the request of [MethodDrawingViewsRotate]: set the named view's rotation about its\ncentre to AngleDeg degrees (CCW positive), rotating its curves (#1988).\n```"]
-pub struct RotateViewArgs {
-    pub name: String => required("name");
-    pub angle_deg: f64 => finite("angleDeg");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSaveCopyAsArgs is the request of [MethodDocumentsSaveCopyAs]: write a copy\nto TargetFileName without retargeting the in-memory document (the export/\narchival workhorse — the document keeps its current file binding and dirty\nstate). Metadata, when set, customizes the minted copy.\n```"]
-pub struct SaveCopyAsArgs {
-    pub document: u64 => required("document");
-    pub target_file_name: String => required("targetFileName");
-    pub metadata: Option<std::boxed::Box<crate::types::NewFileMetadata>> => omitted("metadata", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSaveDocumentArgs is the request of [MethodDocumentsSave]: save the document\nat its current file binding.\n```"]
-pub struct SaveDocumentArgs {
-    pub document: u64 => required("document");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSaveDocumentAsArgs is the request of [MethodDocumentsSaveAs]: save under a\nnew full document name, which becomes the document's identity.\n```"]
-pub struct SaveDocumentAsArgs {
-    pub document: u64 => required("document");
-    pub new_full_document_name: String => required("newFullDocumentName");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSaveDocumentResult is the response of [MethodDocumentsSave],\n[MethodDocumentsSaveAs] and [MethodDocumentsSaveCopyAs]: where the bytes\nlanded. Warnings report nonfatal outcomes after a successful save.\n```"]
-pub struct SaveDocumentResult {
-    pub full_document_name: String => required("fullDocumentName");
-    pub warnings: Option<Vec<crate::wire::SaveWarning>> => omitted("warnings", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSaveOptionsView is the \"save\" option group (M03-F09): application-level\nsave policy. Thumbnail support is host-dependent — writing an unsupported\ncapture mode errors rather than persisting a dead setting. OldVersionsToKeep\nmoves the prior file into an OldVersions sibling directory on save, pruned\nto the configured count; 0 disables retention.\n```"]
-pub struct SaveOptionsView {
-    pub thumbnail: crate::types::ThumbnailSaveOption => required("thumbnail");
-    pub save_dependents: bool => required("saveDependents");
-    pub old_versions_to_keep: i64 => required("oldVersionsToKeep");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSaveWarning reports a nonfatal outcome for a successfully saved document.\nCode identifies the condition and Detail explains the specific cause.\nDocument identifies the session that was saved, including during close-all.\n```"]
-pub struct SaveWarning {
-    pub document: u64 => required("document");
-    pub code: String => required("code");
-    pub detail: String => required("detail");
-}
-}
-
-pub const SAVE_WARNING_ASSEMBLY_CACHE_UNAVAILABLE: &str = "assemblyCacheUnavailable";
-
-generated_dto! {
-#[doc = "```text\nScalarEdit sets the work plane's scalar at slot Index to a unit-bearing Value (\"30 mm\",\n\"60 deg\") — the index comes from [WorkPlaneScalar].\n```"]
-pub struct ScalarEdit {
-    pub index: i64 => required("index");
-    pub value: String => required("value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nScriptRunArgs is the request of [MethodScriptRun]: a whole Lua program to run against\nthe live model in one call, instead of issuing N separate method calls. The host runs\nit in the same sandboxed runtime the GUI Script Console and the CLI use (ADR-0028), so\nthe script reaches the model only through this same wire surface.\n\nAn MCP/LLM client uses this to submit a complete automation program (build a sketch,\nextrude it, set parameters) atomically from its side, reading the script's print()\noutput and any error back in [ScriptRunResult].\n\nWallMs is an optional per-run wall-clock budget in milliseconds (0 ⇒ the host default);\nthe host caps it so a runaway script can never hang the session.\n```"]
-pub struct ScriptRunArgs {
-    pub source: String => required("source");
-    pub wall_ms: i64 => omitted("wallMs", "crate::json::is_zero");
 }
 }

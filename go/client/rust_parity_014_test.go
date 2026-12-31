@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityMessagesBeginSection(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodErrorsBeginSection})
+	checkGoGroup(t, c, "Messages", "BeginSection")
+}
+
+func TestRustParityMessagesClear(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodErrorsClear})
+	checkGoGroup(t, c, "Messages", "Clear")
+}
+
+func TestRustParityMessagesEndSection(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodErrorsEndSection})
+	checkGoGroup(t, c, "Messages", "EndSection")
+}
+
 func TestRustParityMessagesList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodErrorsList})
 	checkGoGroup(t, c, "Messages", "List")
@@ -142,19 +157,4 @@ func TestRustParityModelStatesRename(t *testing.T) {
 func TestRustParityModelStatesSetTable(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelStatesSetTable})
 	checkGoGroup(t, c, "ModelStates", "SetTable")
-}
-
-func TestRustParityModelStatesVerifyTable(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelStatesVerifyTable})
-	checkGoGroup(t, c, "ModelStates", "VerifyTable")
-}
-
-func TestRustParityModelTree(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelTree})
-	checkGoGroup(t, c, "Model", "Tree")
-}
-
-func TestRustParityOptionsGroups(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodOptionsListGroups})
-	checkGoGroup(t, c, "Options", "Groups")
 }

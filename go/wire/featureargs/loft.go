@@ -8,8 +8,10 @@ package featureargs
 const KindLoft = "loft"
 
 // LoftSection is one cross-section the loft blends through: a sketch profile, an apex point
-// ([x,y] on the sketch plane), a body-face section (FaceRef), or an open curve/edge addressed
-// by (FeatureID, EdgeRef).
+// ([x,y] on the sketch plane), a body-face section (FaceRef), an open curve/edge addressed
+// by (FeatureID, EdgeRef), or a closed loop of a 3D sketch. For the loop, Sketch3DIndex names
+// the 3D sketch, ProfileIndex is the index that sketch3d.profiles gives, and the host ignores
+// SketchIndex.
 type LoftSection struct {
 	SketchIndex  int       `json:"sketchIndex"`
 	ProfileIndex int       `json:"profileIndex"`
@@ -17,6 +19,8 @@ type LoftSection struct {
 	FaceRef      string    `json:"faceRef,omitempty"`   // a body-face reference key → a face section (Tangent/Smooth)
 	FeatureID    uint64    `json:"featureId,omitempty"` // optional producer feature id for open curve/edge sections
 	EdgeRef      string    `json:"edgeRef,omitempty"`   // optional B-Rep edge or 3D curve reference key
+	// Sketch3DIndex is a pointer because 0 is the first 3D sketch.
+	Sketch3DIndex *int `json:"sketch3dIndex,omitempty"`
 }
 
 // LoftEnd is a loft end-section condition: how the surface leaves the first (or arrives at the

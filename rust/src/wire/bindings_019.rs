@@ -4,6 +4,111 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nObjectTransformInfo is the stored transform of one body or curve since its zero position. A\nbody that did not move has the identity: zero translation and rotation, and a scale of 1.\nRotationDeg is in degrees about X, then Y, then Z; the lengths and the pivots are in cm.\n```"]
+pub struct ObjectTransformInfo {
+    pub body_key: String => required("bodyKey");
+    pub translation: [f64; 3] => finite("translation");
+    pub rotation_deg: [f64; 3] => finite("rotationDeg");
+    pub scale: [f64; 3] => finite("scale");
+    pub rotate_pivot: [f64; 3] => finite("rotatePivot");
+    pub scale_pivot: [f64; 3] => finite("scalePivot");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nObjectTransformsGetArgs is the request of [MethodObjectTransformsGet] (Document 0 ⇒ active).\nAn empty BodyKeys list means all bodies.\n```"]
+pub struct ObjectTransformsGetArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nObjectTransformsResult is the response of [MethodObjectTransformsGet].\n```"]
+pub struct ObjectTransformsResult {
+    pub transforms: Option<Vec<crate::wire::ObjectTransformInfo>> => required("transforms");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nObjectVisibilityView is the View ▸ Object-visibility toggle group: which datum\nand sketch overlays draw (hidden geometry is also not pickable).\n```"]
+pub struct ObjectVisibilityView {
+    pub work_planes: bool => required("workPlanes");
+    pub work_axes: bool => required("workAxes");
+    pub work_points: bool => required("workPoints");
+    pub sketches: bool => required("sketches");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOccurrenceDOFInfo reports one occurrence's remaining free degrees of freedom after a\nsolve — 0 when fully constrained (or grounded), up to 6 when free. It is the\n\"this part is under-constrained (N DOF remain)\" diagnostic (cross-ref #346).\n```"]
+pub struct OccurrenceDOFInfo {
+    pub occurrence: u64 => required("occurrence");
+    pub degrees_of_freedom: i64 => required("degreesOfFreedom");
+#[doc = "```text\nDOF split (#1980): the free DOF broken into translational and rotational counts (summing to\nDegreesOfFreedom), the DOF centre point, and the free translation/rotation axis directions —\nthe geometry a \"show degrees of freedom\" glyph draws.\n```"]
+    pub translation_count: i64 => omitted("translationCount", "crate::json::is_zero");
+    pub rotation_count: i64 => omitted("rotationCount", "crate::json::is_zero");
+    pub center: crate::types::Point => raw(rename = "center");
+    pub translation_axes: Option<Vec<crate::types::Vector>> => omitted("translationAxes", "crate::json::slice_is_empty");
+    pub rotation_axes: Option<Vec<crate::types::Vector>> => omitted("rotationAxes", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOccurrenceEventPayload is the JSON shape of the five occurrence push events\n([EventOccurrenceAdded], [EventOccurrenceDeleted], [EventOccurrenceReplaced],\n[EventOccurrenceTransformed], [EventOccurrenceSuppressed]). Document is the\nassembly document's id and Occurrence the affected occurrence's session id, with\nName its instance name (e.g. \"bracket:2\"). The remaining fields are populated only\nfor the events that carry them: Suppressed reports the new state on a suppressed\nevent; Transform and Previous carry the new and prior placements on a transformed\nevent (a coalesced solver drag reports the net move — Previous is the pre-drag\nplacement). Add/delete/replace carry identity alone.\n```"]
+pub struct OccurrenceEventPayload {
+    pub type_: String => required("type");
+    pub document: u64 => required("document");
+    pub occurrence: u64 => required("occurrence");
+    pub name: String => omitted("name", "crate::json::is_zero");
+    pub suppressed: bool => omitted("suppressed", "crate::json::is_zero");
+    pub transform: Option<std::boxed::Box<crate::types::Matrix>> => omitted("transform", "Option::is_none");
+    pub previous: Option<std::boxed::Box<crate::types::Matrix>> => omitted("previous", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOccurrenceInfo is one node of the assembly occurrence tree: a placed component, its\nper-instance state, and any nested sub-assembly occurrences. Default-false state flags\nand an empty child list are omitted.\n```"]
+pub struct OccurrenceInfo {
+    pub id: u64 => required("id");
+    pub name: String => required("name");
+    pub transform: crate::types::Matrix => raw(rename = "transform");
+    pub suppressed: bool => omitted("suppressed", "crate::json::is_zero");
+    pub grounded: bool => omitted("grounded", "crate::json::is_zero");
+    pub adaptive: bool => omitted("adaptive", "crate::json::is_zero");
+#[doc = "```text\nsubassembly solves independently per placement (M12-F06)\n```"]
+    pub flexible: bool => omitted("flexible", "crate::json::is_zero");
+    pub substitute: bool => omitted("substitute", "crate::json::is_zero");
+#[doc = "```text\nDisplay and state (#1975/#1977). Visible and Enabled report both senses (no omitempty) since\ntheir default is true; the rest default false. Opacity is a per-occurrence override (0 ⇒ the\nlane/node default). Excluded and Reference drop the occurrence from BOM and mass properties.\n```"]
+    pub visible: bool => required("visible");
+    pub transparent: bool => omitted("transparent", "crate::json::is_zero");
+    pub opacity: f64 => omitted_finite("opacity", "crate::json::is_zero");
+    pub enabled: bool => required("enabled");
+    pub excluded: bool => omitted("excluded", "crate::json::is_zero");
+    pub reference: bool => omitted("reference", "crate::json::is_zero");
+    pub contact_set: bool => omitted("contactSet", "crate::json::is_zero");
+#[doc = "```text\nVirtual marks a geometry-free, document-free BOM-only component; PartNumber is its part number\n(#1979). Both are empty/false for a normal placement.\n```"]
+    pub virtual_: bool => omitted("virtual", "crate::json::is_zero");
+    pub part_number: String => omitted("partNumber", "crate::json::is_zero");
+    pub children: Option<Vec<crate::wire::OccurrenceInfo>> => omitted("children", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOccurrenceResult is the reply of the single-occurrence operations (place, transform,\nground, suppress, replace): the affected occurrence's refreshed info.\n```"]
+pub struct OccurrenceResult {
+    pub occurrence: crate::wire::OccurrenceInfo => required("occurrence");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOccurrencesResult is the reply of [MethodAssemblyOccurrences] and of [MethodAssemblyRemove]:\nthe active assembly's occurrence tree (top-level occurrences, each with nested children).\n```"]
+pub struct OccurrencesResult {
+    pub occurrences: Option<Vec<crate::wire::OccurrenceInfo>> => required("occurrences");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nOffsetPlanarWireArgs is the request of [MethodWireOffsetPlanar]. Positive\ndistance offsets toward normal × tangent (the left of travel about the\nplane normal); CornerClosure is a\n[oblikovati.org/api/types.OffsetCornerClosureType] wire spelling. The wire\nlives either on a document body (BodyIndex) or on a transient body\n(Handle > 0 — sections and silhouettes produce those).\n```"]
 pub struct OffsetPlanarWireArgs {
     pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
@@ -352,110 +457,5 @@ generated_dto! {
 #[doc = "```text\nParameterImportArgs is the request of [MethodParametersImport]: a\nparameter-set XML document. Import validates names, expressions, and units\nbefore touching the model and rejects the whole set naming the offending\nentry.\n```"]
 pub struct ParameterImportArgs {
     pub xml: String => required("xml");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterImportResult reports what the import did: parameters newly created\nand existing parameters whose expression or metadata changed.\n```"]
-pub struct ParameterImportResult {
-    pub added: i64 => required("added");
-    pub updated: i64 => required("updated");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterInfo is the JSON shape of a parameter: its authored expression and its\nevaluated value formatted in the document's display units. Health is empty when\nthe parameter is healthy.\n```"]
-pub struct ParameterInfo {
-    pub name: String => required("name");
-    pub kind: String => required("kind");
-    pub expression: String => required("expression");
-    pub value: String => required("value");
-    pub health: String => omitted("health", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterNameArgs identifies a parameter by name (request of [MethodParametersGet]).\n```"]
-pub struct ParameterNameArgs {
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterNamesResult is the response of [MethodParametersDrivenBy] /\n[MethodParametersDependents]: the names of the directly linked parameters.\n```"]
-pub struct ParameterNamesResult {
-    pub names: Option<Vec<String>> => omitted("names", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterRenameArgs is the request of [MethodParametersRename]: rename the parameter\ncurrently called Name to NewName. The parameter keeps its identity and every expression\nreferencing it is rewritten to the new name. #1847.\n```"]
-pub struct ParameterRenameArgs {
-    pub name: String => required("name");
-    pub new_name: String => required("newName");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterSetArgs is the request of [MethodParametersAdd] / [MethodParametersSet]:\na parameter name and a unit-bearing expression (e.g. \"4 cm\").\n\nValueType and Kind apply to Add only (Set edits an existing parameter's expression and\nignores them), covering the reference CAD API's non-numeric and non-user parameter creation (#1845):\n  - ValueType: \"numeric\" (default) — Expression is a unit-bearing expression; \"text\" —\n    Expression is the literal string value; \"boolean\" — Expression is \"true\" or \"false\".\n  - Kind: \"user\" (default) or \"model\" — the parameter table it is added to. Text and boolean\n    parameters are always user parameters (Kind is ignored for them).\n```"]
-pub struct ParameterSetArgs {
-    pub name: String => required("name");
-    pub expression: String => required("expression");
-    pub value_type: String => omitted("valueType", "crate::json::is_zero");
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterSettingsInfo is the JSON shape of the document's parameter\nsettings (response of [MethodParametersGetSettings] and of\n[MethodParametersSetSettings]). The standard tolerances are unit-bearing\nexpressions applied to dimensions without an explicit tolerance when\nUseStandardTolerances is on; the precisions are decimal places for linear\nand angular dimension display; DimensionDisplayType carries the wire\nspelling of types.DimensionDisplayType.\n```"]
-pub struct ParameterSettingsInfo {
-    pub linear_standard_tolerance: String => omitted("linearStandardTolerance", "crate::json::is_zero");
-    pub angular_standard_tolerance: String => omitted("angularStandardTolerance", "crate::json::is_zero");
-    pub use_standard_tolerances: bool => omitted("useStandardTolerances", "crate::json::is_zero");
-    pub export_standard_tolerances: bool => omitted("exportStandardTolerances", "crate::json::is_zero");
-    pub linear_dimension_precision: i64 => required("linearDimensionPrecision");
-    pub angular_dimension_precision: i64 => required("angularDimensionPrecision");
-    pub dimension_display_type: String => required("dimensionDisplayType");
-    pub display_parameter_as_expression: bool => omitted("displayParameterAsExpression", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterSettingsUpdateArgs is the request of [MethodParametersSetSettings].\nNil fields are left unchanged (pointer fields distinguish unchanged from\nzero); DimensionDisplayType takes a wire spelling.\n```"]
-pub struct ParameterSettingsUpdateArgs {
-    pub linear_standard_tolerance: Option<std::boxed::Box<String>> => omitted("linearStandardTolerance", "Option::is_none");
-    pub angular_standard_tolerance: Option<std::boxed::Box<String>> => omitted("angularStandardTolerance", "Option::is_none");
-    pub use_standard_tolerances: Option<std::boxed::Box<bool>> => omitted("useStandardTolerances", "Option::is_none");
-    pub export_standard_tolerances: Option<std::boxed::Box<bool>> => omitted("exportStandardTolerances", "Option::is_none");
-    pub linear_dimension_precision: Option<std::boxed::Box<i64>> => omitted("linearDimensionPrecision", "Option::is_none");
-    pub angular_dimension_precision: Option<std::boxed::Box<i64>> => omitted("angularDimensionPrecision", "Option::is_none");
-    pub dimension_display_type: Option<std::boxed::Box<String>> => omitted("dimensionDisplayType", "Option::is_none");
-    pub display_parameter_as_expression: Option<std::boxed::Box<bool>> => omitted("displayParameterAsExpression", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterSweepArgs is the request of [MethodParametersSetAllModelValueType]:\ndrive every toleranced parameter's model-value selection to one bound\n(nominal/lower/upper/median wire spellings) for limit-stack studies.\n```"]
-pub struct ParameterSweepArgs {
-    pub model_value_type: String => required("modelValueType");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterSweepResult reports how many toleranced parameters the sweep moved.\n```"]
-pub struct ParameterSweepResult {
-    pub affected: i64 => required("affected");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterToleranceArgs is the request of [MethodParametersSetTolerance].\nMode is one of \"default\", \"deviation\", \"symmetric\", \"limits\", \"min\", \"max\",\n\"fits\", \"basic\", \"reference\". Upper/Lower are unit-bearing expressions in the\nparameter's unit (e.g. \"0.1 mm\"): deviation takes both as deviations from\nnominal, symmetric takes Upper as the ± band, limits takes both as absolute\nlimit values, and the remaining modes take none.\n\nHole/Shaft are ISO limits-and-fits class strings (e.g. \"H7\"/\"g6\") for the\n\"fits\" mode (#1848): at least one is required. The class matching the\ndimensioned feature drives the band — the Hole class when present, else the\nShaft class (hole-basis convention) — and both strings are recorded for the\nfit annotation. \"basic\" and \"reference\" take no operands (zero band).\n```"]
-pub struct ParameterToleranceArgs {
-    pub name: String => required("name");
-    pub mode: String => required("mode");
-    pub upper: String => omitted("upper", "crate::json::is_zero");
-    pub lower: String => omitted("lower", "crate::json::is_zero");
-    pub hole: String => omitted("hole", "crate::json::is_zero");
-    pub shaft: String => omitted("shaft", "crate::json::is_zero");
 }
 }

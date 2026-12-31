@@ -4,7 +4,7 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
-#[doc = "```text\nAlignSurface aligns a slave surface edge to a master surface edge with G0–G3\ncontinuity (KindAlignSurface). Analytic master faces are losslessly promoted\non demand. Continuity is \"g0\" | \"g1\" | \"g2\" | \"g3\"; ModifyMode is \"edge\" |\n\"project\" | \"interior\"; TangentScale and CurvatureScale accept ScalarParameter\nexpressions.\n```"]
+#[doc = "```text\nAlignSurface aligns a slave surface edge to a master surface edge with G0–G3\ncontinuity (KindAlignSurface). Analytic master faces are losslessly promoted\non demand. Continuity is \"g0\" | \"g1\" | \"g2\" | \"g3\"; ModifyMode is \"edge\" |\n\"project\" | \"interior\"; TangentScale and CurvatureScale accept ScalarParameter\nexpressions.\n\nModify is \"slave\" (default) | \"master\" | \"both\"; Intersection \"fixed\" (default) | \"free\" is for\n\"both\". AlignmentType is \"default\" | \"project\" | \"directional\" | \"colinear\"; \"project\" and\n\"directional\" read AlignmentVector. LockPositionRow and LockTangentRow keep CV rows.\nPositionInfluence (0 to 1, \"g0\" only) moves the master by half of that part of the gap.\nBlendRows spreads the change over more CV rows. PartialMode is \"off\" (default) | \"tJoin\" |\n\"general\", with PartialStart and PartialEnd as fractions of the edge (default 0 and 1) and\nInteriorAllowed \"start\" | \"end\" | \"both\" (default) for \"general\". TangentScaleStart and\nTangentScaleEnd default to TangentScale. ExplicitDegree and ExplicitSpans are automatic at 0.\nPositionInfluence, the skews, and the scales accept ScalarParameter expressions.\n```"]
 pub struct AlignSurface {
     pub master_feature_id: u64 => omitted("masterFeatureId", "crate::json::is_zero");
     pub master_face_key: String => required("masterFaceKey");
@@ -16,6 +16,24 @@ pub struct AlignSurface {
     pub modify_mode: String => omitted("modifyMode", "crate::json::is_zero");
     pub tangent_scale: String => omitted("tangentScale", "crate::json::is_zero");
     pub curvature_scale: String => omitted("curvatureScale", "crate::json::is_zero");
+    pub modify: String => omitted("modify", "crate::json::is_zero");
+    pub intersection: String => omitted("intersection", "crate::json::is_zero");
+    pub alignment_type: String => omitted("alignmentType", "crate::json::is_zero");
+    pub alignment_vector: Option<Vec<f64>> => omitted_finite("alignmentVector", "crate::json::slice_is_empty");
+    pub lock_position_row: bool => omitted("lockPositionRow", "crate::json::is_zero");
+    pub lock_tangent_row: bool => omitted("lockTangentRow", "crate::json::is_zero");
+    pub position_influence: String => omitted("positionInfluence", "crate::json::is_zero");
+    pub blend_rows: i64 => omitted("blendRows", "crate::json::is_zero");
+    pub partial_mode: String => omitted("partialMode", "crate::json::is_zero");
+    pub partial_start: Option<std::boxed::Box<f64>> => omitted_finite("partialStart", "Option::is_none");
+    pub partial_end: Option<std::boxed::Box<f64>> => omitted_finite("partialEnd", "Option::is_none");
+    pub interior_allowed: String => omitted("interiorAllowed", "crate::json::is_zero");
+    pub start_skew: String => omitted("startSkew", "crate::json::is_zero");
+    pub end_skew: String => omitted("endSkew", "crate::json::is_zero");
+    pub tangent_scale_start: String => omitted("tangentScaleStart", "crate::json::is_zero");
+    pub tangent_scale_end: String => omitted("tangentScaleEnd", "crate::json::is_zero");
+    pub explicit_degree: i64 => omitted("explicitDegree", "crate::json::is_zero");
+    pub explicit_spans: i64 => omitted("explicitSpans", "crate::json::is_zero");
 }
 }
 impl crate::wire::featureargs::Arg for AlignSurface {
@@ -207,6 +225,25 @@ impl crate::wire::featureargs::Arg for Combine {
 }
 
 generated_dto! {
+#[doc = "```text\nContourSections makes the section curves of surfaces at parallel planes as one feature\n(KindContourSections). The planes come from PlaneRef (a work plane or a planar face), or from\nOrigin [x,y,z] cm (default the origin) and Normal (default +Z); do not give both. The planes\nare StepSize (default \"10 mm\") apart along the normal. PlaneCount (default 1) starts at the\norigin; RangeStart with RangeEnd replaces it, and both ends of the range can have a plane.\nThe curves of each plane are in SurfaceReport.Sections of the outputs.\n```"]
+pub struct ContourSections {
+    pub surfaces: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => required("surfaces");
+    pub plane_ref: String => omitted("planeRef", "crate::json::is_zero");
+    pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
+    pub normal: Option<Vec<f64>> => omitted_finite("normal", "crate::json::slice_is_empty");
+    pub plane_count: Option<std::boxed::Box<i64>> => omitted("planeCount", "Option::is_none");
+    pub step_size: String => omitted("stepSize", "crate::json::is_zero");
+    pub range_start: String => omitted("rangeStart", "crate::json::is_zero");
+    pub range_end: String => omitted("rangeEnd", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for ContourSections {
+    fn kind(&self) -> String {
+        "contourSections".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nConvertToBaseFeature explicitly bakes a procedural body into a\nNonParametricBaseFeature (ADR-0044) when intentional history removal is\nrequested (KindConvertToBaseFeature).\n```"]
 pub struct ConvertToBaseFeature {
     pub body_key: String => required("bodyKey");
@@ -252,6 +289,24 @@ pub struct CurveEndpointSnap {
     pub scale: String => omitted("scale", "crate::json::is_zero");
     pub flip: bool => omitted("flip", "crate::json::is_zero");
 }
+}
+
+generated_dto! {
+#[doc = "```text\nCurveOnSurface draws a curve on one face (KindCurveOnSurface). Give UVPoints (surface\nparameters) or Points ([x,y,z] cm, on the surface), not both. Mode is \"editPoints\" (default,\nthe curve goes through the points) or \"controlPoints\". Degree is 1 to 9 (default 3). Usage is\n\"geometry\" (default) or \"visual\"; a visual curve cannot trim.\n```"]
+pub struct CurveOnSurface {
+    pub surface: crate::wire::featureargs::SurfacingEntityRef => required("surface");
+    pub uv_points: Option<Vec<Option<Vec<f64>>>> => omitted_finite("uvPoints", "crate::json::slice_is_empty");
+    pub points: Option<Vec<Option<Vec<f64>>>> => omitted_finite("points", "crate::json::slice_is_empty");
+    pub mode: String => omitted("mode", "crate::json::is_zero");
+    pub degree: Option<std::boxed::Box<i64>> => omitted("degree", "Option::is_none");
+    pub closed: bool => omitted("closed", "crate::json::is_zero");
+    pub usage: String => omitted("usage", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for CurveOnSurface {
+    fn kind(&self) -> String {
+        "curveOnSurface".into()
+    }
 }
 
 generated_dto! {
@@ -406,47 +461,5 @@ pub struct EditPointCurve {
 impl crate::wire::featureargs::Arg for EditPointCurve {
     fn kind(&self) -> String {
         "editPointCurve".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nEmboss raises or engraves a sketch profile (or text) on the model (KindEmboss).\n```"]
-pub struct Emboss {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub profile_indices: Option<Vec<i64>> => omitted("profileIndices", "crate::json::slice_is_empty");
-    pub profile_index: i64 => required("profileIndex");
-    pub text_entity: u64 => omitted("textEntity", "crate::json::is_zero");
-    pub depth: String => required("depth");
-    pub engrave: bool => omitted("engrave", "crate::json::is_zero");
-#[doc = "```text\nType is the emboss flavour (the reference CAD API's EmbossTypeEnum): \"fromFace\" (default) raises the\nprofile off the part, \"engraveFromFace\" cuts it in, and \"fromPlane\" does BOTH — it takes the\nprofile region to the sketch plane offset by Depth, adding material where the part falls\nshort of that surface and removing whatever stands above it, which is how a raised panel is\nlevelled on an uneven or curved wall. Engrave is the older two-valued spelling and still\nworks; setting both is refused when they disagree. #1893.\n```"]
-    pub type_: String => omitted("type", "crate::json::is_zero");
-#[doc = "```text\nWrapToFace wraps the profile ONTO a curved face (a face reference key) instead of projecting\nit flat, so text follows a shaft rather than cutting a chord through it. The reference CAD API limits the\nwrap to a single planar or conical face — never a spline, never a seamed face — and does not\noffer it for the fromPlane type, which has no face to wrap to. #1893.\n```"]
-    pub wrap_to_face: String => omitted("wrapToFace", "crate::json::is_zero");
-#[doc = "```text\nTaper draft-angles the emboss walls (a unit-bearing angle, e.g. \"10 deg\") so a moulded raise\nreleases from the tool. #1893.\n```"]
-    pub taper: String => omitted("taper", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for Emboss {
-    fn kind(&self) -> String {
-        "emboss".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nExtend extends a surface body past its boundary edges (KindExtend). EdgeRefs is the #1878\nmulti-edge set (EdgeRef is the legacy single edge, read when EdgeRefs is empty). ExtentType\ndistance grows by Distance; toPlane/toObject grows each edge until it reaches TargetRef (a work\nplane or planar face). ExtensionType natural|stretched selects the legacy continuity mode;\nExtendMode selects the unified Class-A extrapolation mode (\"linear\" | \"extrapolate\" | \"circular\" |\n\"alongEdge\"); Merge merges the extended span back into the original NURBS surface when true.\n```"]
-pub struct Extend {
-    pub edge_ref: String => omitted("edgeRef", "crate::json::is_zero");
-    pub edge_refs: Option<Vec<String>> => omitted("edgeRefs", "crate::json::slice_is_empty");
-    pub distance: String => omitted("distance", "crate::json::is_zero");
-    pub extent_type: String => omitted("extentType", "crate::json::is_zero");
-    pub target_ref: String => omitted("targetRef", "crate::json::is_zero");
-    pub extension_type: String => omitted("extensionType", "crate::json::is_zero");
-    pub extend_mode: String => omitted("extendMode", "crate::json::is_zero");
-    pub merge: bool => omitted("merge", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for Extend {
-    fn kind(&self) -> String {
-        "extend".into()
     }
 }

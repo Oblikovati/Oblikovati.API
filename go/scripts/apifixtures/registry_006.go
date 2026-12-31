@@ -9,6 +9,17 @@ import (
 )
 
 var fixtureGroup6 = []fixtureType{
+	{"wire.AddInsChangedEvent", reflect.TypeFor[wire.AddInsChangedEvent]()},
+	{"wire.AddInsertArgs", reflect.TypeFor[wire.AddInsertArgs]()},
+	{"wire.AddJointArgs", reflect.TypeFor[wire.AddJointArgs]()},
+	{"wire.AddLightArgs", reflect.TypeFor[wire.AddLightArgs]()},
+	{"wire.AddLinearDimensionArgs", reflect.TypeFor[wire.AddLinearDimensionArgs]()},
+	{"wire.AddMateArgs", reflect.TypeFor[wire.AddMateArgs]()},
+	{"wire.AddOrdinateDimensionsArgs", reflect.TypeFor[wire.AddOrdinateDimensionsArgs]()},
+	{"wire.AddOrientationArgs", reflect.TypeFor[wire.AddOrientationArgs]()},
+	{"wire.AddPartsListArgs", reflect.TypeFor[wire.AddPartsListArgs]()},
+	{"wire.AddPointCloudCropArgs", reflect.TypeFor[wire.AddPointCloudCropArgs]()},
+	{"wire.AddProjectedViewArgs", reflect.TypeFor[wire.AddProjectedViewArgs]()},
 	{"wire.AddProxyCutFeatureArgs", reflect.TypeFor[wire.AddProxyCutFeatureArgs]()},
 	{"wire.AddRadialDimensionArgs", reflect.TypeFor[wire.AddRadialDimensionArgs]()},
 	{"wire.AddRevisionCloudArgs", reflect.TypeFor[wire.AddRevisionCloudArgs]()},
@@ -78,15 +89,4 @@ var fixtureGroup6 = []fixtureType{
 	{"wire.AttachmentInfo", reflect.TypeFor[wire.AttachmentInfo]()},
 	{"wire.AttributeInfo", reflect.TypeFor[wire.AttributeInfo]()},
 	{"wire.AttributeMatch", reflect.TypeFor[wire.AttributeMatch]()},
-	{"wire.AttributeResult", reflect.TypeFor[wire.AttributeResult]()},
-	{"wire.AutoDimensionResult", reflect.TypeFor[wire.AutoDimensionResult]()},
-	{"wire.AutomationDescription", reflect.TypeFor[wire.AutomationDescription]()},
-	{"wire.AutomationMethodInfo", reflect.TypeFor[wire.AutomationMethodInfo]()},
-	{"wire.BOMExportArgs", reflect.TypeFor[wire.BOMExportArgs]()},
-	{"wire.BOMExportResult", reflect.TypeFor[wire.BOMExportResult]()},
-	{"wire.BOMRowInfo", reflect.TypeFor[wire.BOMRowInfo]()},
-	{"wire.BOMViewArgs", reflect.TypeFor[wire.BOMViewArgs]()},
-	{"wire.BOMViewResult", reflect.TypeFor[wire.BOMViewResult]()},
-	{"wire.BalloonTipClickedEvent", reflect.TypeFor[wire.BalloonTipClickedEvent]()},
-	{"wire.BatchPlacement", reflect.TypeFor[wire.BatchPlacement]()},
 }

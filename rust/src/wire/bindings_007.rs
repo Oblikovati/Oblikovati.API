@@ -68,6 +68,17 @@ pub const CURVATURE_NORM_RELATIVE: &str = "relative";
 pub const CURVATURE_NORM_SUM: &str = "sum";
 
 generated_dto! {
+#[doc = "```text\nCurveOnSurfaceReport tells the state of a curve on a surface. Usage is \"geometry\" or\n\"visual\", and MaxDistance (cm) is the largest distance between the curve and the surface.\n```"]
+pub struct CurveOnSurfaceReport {
+    pub surface_key: String => required("surfaceKey");
+    pub usage: String => required("usage");
+    pub visible: bool => required("visible");
+    pub used_by_trim: bool => required("usedByTrim");
+    pub max_distance: f64 => finite("maxDistance");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nCustomPropertyFormatInfo is the JSON shape of how a parameter value is\nformatted when exposed as a custom document property. PropertyType and\nPrecision carry the wire spellings of types.CustomPropertyType and\ntypes.CustomPropertyPrecision; Units empty means the document display unit.\n```"]
 pub struct CustomPropertyFormatInfo {
     pub property_type: String => required("propertyType");
@@ -448,12 +459,5 @@ generated_dto! {
 #[doc = "```text\nResult envelopes.\n```"]
 pub struct DesignViewResult {
     pub representation: crate::wire::DesignViewInfo => required("representation");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct DesignViewsResult {
-    pub representations: Option<Vec<crate::wire::DesignViewInfo>> => required("representations");
 }
 }

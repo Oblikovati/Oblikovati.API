@@ -3,6 +3,74 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const EVENT_MODAL_DIALOG_ACTION: &str = "modalDialog.action";
+
+pub const EVENT_MODAL_DIALOG_CLOSED: &str = "modalDialog.closed";
+
+pub const EVENT_MODEL_CHANGED: &str = "model.changed";
+
+pub const EVENT_MODEL_STATE_ACTIVATED: &str = "modelStates.activated";
+
+pub const EVENT_OBJECT_RENAMED: &str = "object.renamed";
+
+pub const EVENT_OCCURRENCE_ADDED: &str = "occurrence.added";
+
+pub const EVENT_OCCURRENCE_DELETED: &str = "occurrence.deleted";
+
+pub const EVENT_OCCURRENCE_REPLACED: &str = "occurrence.replaced";
+
+pub const EVENT_OCCURRENCE_SUPPRESSED: &str = "occurrence.suppressed";
+
+pub const EVENT_OCCURRENCE_TRANSFORMED: &str = "occurrence.transformed";
+
+pub const EVENT_PANEL_BREADCRUMB_CLICKED: &str = "panel.breadcrumbClicked";
+
+pub const EVENT_PANEL_REFERENCES_CHANGED: &str = "panel.referencesChanged";
+
+pub const EVENT_PANEL_VALUE_CHANGED: &str = "panel.valueChanged";
+
+pub const EVENT_PARAMETER_CHANGED: &str = "parameters.changed";
+
+pub const EVENT_PROGRESS_CANCELLED: &str = "progress.cancelled";
+
+pub const EVENT_PROMPT_ANSWERED: &str = "prompt.answered";
+
+pub const EVENT_PROPERTY_CHANGED: &str = "property.changed";
+
+pub const EVENT_REPRESENTATION_ACTIVATED: &str = "representations.activated";
+
+pub const EVENT_REPRESENTATION_CAPTURED: &str = "representations.captured";
+
+pub const EVENT_SELECTION_CHANGED: &str = "selection.changed";
+
+pub const EVENT_SKETCH_EDIT_ENTERED: &str = "sketch.editEntered";
+
+pub const EVENT_SKETCH_EDIT_EXITED: &str = "sketch.editExited";
+
+pub const EVENT_STYLE_ADDED: &str = "style.added";
+
+pub const EVENT_STYLE_CHANGED: &str = "style.changed";
+
+pub const EVENT_STYLE_DELETED: &str = "style.deleted";
+
+pub const EVENT_TASK_PANEL_APPLIED: &str = "taskPanel.applied";
+
+pub const EVENT_TASK_PANEL_CLOSED: &str = "taskPanel.closed";
+
+pub const EVENT_THEME_CHANGED: &str = "theme.changed";
+
+pub const EVENT_TRANSACTION_ABORTED: &str = "transaction.aborted";
+
+pub const EVENT_TRANSACTION_COMMITTED: &str = "transaction.committed";
+
+pub const EVENT_TRANSACTION_DELETED: &str = "transaction.deleted";
+
+pub const EVENT_TRANSACTION_REDONE: &str = "transaction.redone";
+
+pub const EVENT_TRANSACTION_UNDONE: &str = "transaction.undone";
+
+pub const EVENT_TRIAD_DRAG: &str = "triad.drag";
+
 pub const EVENT_TRIAD_SEGMENT: &str = "triad.segment";
 
 pub const EVENT_VIEWPORT_PICKED: &str = "viewport.picked";
@@ -355,6 +423,8 @@ pub struct FeatureOutputs {
     pub face_keys: Option<Vec<String>> => omitted("faceKeys", "crate::json::slice_is_empty");
     pub edge_keys: Option<Vec<String>> => omitted("edgeKeys", "crate::json::slice_is_empty");
     pub superseded_body_keys: Option<Vec<String>> => omitted("supersededBodyKeys", "crate::json::slice_is_empty");
+#[doc = "```text\nSurfaceReport has the values that a surface or curve feature measured on its result.\n```"]
+    pub surface_report: Option<std::boxed::Box<crate::wire::SurfaceReport>> => omitted("surfaceReport", "Option::is_none");
 }
 }
 
@@ -386,73 +456,5 @@ pub struct FeatureScalar {
     pub integer: bool => omitted("integer", "crate::json::is_zero");
     pub expression: String => omitted("expression", "crate::json::is_zero");
     pub parameter_id: u64 => omitted("parameterId", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFeatureSlot describes one re-pickable geometric input of a placed feature — the edges\nof a fillet, the removed faces of a shell, a hole's face, an extrude's profile, a\nmirror's plane. Index addresses it in a [FeatureRepick]; Kind (\"edges\"|\"faces\"|\"face\"|\n\"profile\"|\"plane\") says what reference it accepts; Multi marks a slot that accumulates\nseveral references (edges/faces) and can be cleared; Count is how many it currently holds.\n```"]
-pub struct FeatureSlot {
-    pub index: i64 => required("index");
-    pub label: String => required("label");
-    pub kind: String => required("kind");
-    pub multi: bool => omitted("multi", "crate::json::is_zero");
-    pub count: i64 => required("count");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFileDialogChosenEvent is the push event (type [EventFileDialogChosen]) that\ndelivers the user's choice; Cancelled true means they dismissed the dialog.\n```"]
-pub struct FileDialogChosenEvent {
-#[doc = "```text\nalways EventFileDialogChosen\n```"]
-    pub type_: String => required("type");
-    pub id: String => required("id");
-    pub paths: Option<Vec<String>> => omitted("paths", "crate::json::slice_is_empty");
-    pub cancelled: bool => omitted("cancelled", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFileDialogHookPayload is the JSON shape of the file-UI hook events\n([EventFileNew], [EventFileNewDialog], [EventFileOpenDialog],\n[EventFileSaveAsDialog], [EventFileOpenFromMRU],\n[EventFilePopulateMetadata]). Only the fields relevant to the hook are set:\nDocumentType for a new document, TemplateFile/FileName for the dialog flows\n(the path a subscriber pre-seeded, or the one the user chose), SaveCopyAs for\nthe save-as variant, Metadata for the populate-metadata collection.\n```"]
-pub struct FileDialogHookPayload {
-    pub type_: String => required("type");
-    pub document_type: crate::types::DocumentType => omitted("documentType", "crate::json::is_zero");
-    pub template_file: String => omitted("templateFile", "crate::json::is_zero");
-    pub file_name: String => omitted("fileName", "crate::json::is_zero");
-    pub save_copy_as: bool => omitted("saveCopyAs", "crate::json::is_zero");
-    pub metadata: Option<Vec<crate::wire::FileMetadataEntry>> => omitted("metadata", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFileDirtyEventPayload is the JSON shape of [EventFileDirty]: a document\ngained unsaved changes (the clean→dirty transition; further edits while\nalready dirty do not re-fire).\n```"]
-pub struct FileDirtyEventPayload {
-#[doc = "```text\nalways EventFileDirty\n```"]
-    pub type_: String => required("type");
-    pub document: u64 => required("document");
-    pub full_document_name: String => required("fullDocumentName");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFileInfo is the response of [MethodFilesGet]: one file's identity and load\nstate. InternalName is the stable GUID minted at creation; RevisionID stamps\nthe file's content as of its last save, DatabaseRevisionID stamps only the\nmodel (geometry/reference) content, so an unchanged model keeps its database\nrevision across property-only saves.\n```"]
-pub struct FileInfo {
-    pub full_file_name: String => required("fullFileName");
-    pub internal_name: String => required("internalName");
-    pub revision_id: String => required("revisionId");
-    pub database_revision_id: String => required("databaseRevisionId");
-    pub save_counter: i64 => required("saveCounter");
-    pub version_created: String => omitted("versionCreated", "crate::json::is_zero");
-    pub version_saved: String => omitted("versionSaved", "crate::json::is_zero");
-    pub loaded: bool => required("loaded");
-    pub referenced: bool => required("referenced");
-    pub documents: Option<Vec<u64>> => omitted("documents", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFileMetadataEntry is one name/value pair collected by the\n[EventFilePopulateMetadata] hook (file properties gathered around a save).\n```"]
-pub struct FileMetadataEntry {
-    pub name: String => required("name");
-    pub value: String => required("value");
 }
 }

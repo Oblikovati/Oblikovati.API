@@ -100,6 +100,48 @@ fn drawing_views_set_label() {
 }
 
 #[test]
+fn dynamic_section_clear() {
+    let args: oblikovati_api::wire::DynamicSectionArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_DYNAMIC_SECTION_CLEAR,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.dynamic_section().clear(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
+fn dynamic_section_get() {
+    let args: oblikovati_api::wire::DynamicSectionArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_DYNAMIC_SECTION_GET,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.dynamic_section().get(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
+fn dynamic_section_set() {
+    let args: oblikovati_api::wire::DynamicSectionSetArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_DYNAMIC_SECTION_SET,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.dynamic_section().set(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
 fn environment_get() {
     let fake = super::super::RecordingCaller::new(
         oblikovati_api::wire::METHOD_ENVIRONMENT_GET,
@@ -211,40 +253,4 @@ fn features_list() {
         super::super::RecordingCaller::new(oblikovati_api::wire::METHOD_FEATURES_LIST, Vec::new());
     let client = oblikovati_api::client::Client::new(fake);
     assert_eq!(client.features().list().unwrap_err().0, "recorded");
-}
-
-#[test]
-fn features_rename() {
-    let args: oblikovati_api::wire::RenameFeatureArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_FEATURES_RENAME,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(client.features().rename(&args).unwrap_err().0, "recorded");
-}
-
-#[test]
-fn features_reorder() {
-    let args: oblikovati_api::wire::ReorderFeatureArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_FEATURES_REORDER,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(client.features().reorder(&args).unwrap_err().0, "recorded");
-}
-
-#[test]
-fn features_set_suppressed() {
-    let args: oblikovati_api::wire::SetFeatureSuppressedArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_FEATURES_SET_SUPPRESSED,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.features().set_suppressed(&args).unwrap_err().0,
-        "recorded"
-    );
 }
