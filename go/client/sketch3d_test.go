@@ -297,6 +297,23 @@ func TestSketch3DMoveAndCopySendOp(t *testing.T) {
 	}
 }
 
+func TestSketch3DMirrorSendsThePlaneAsCenterAndAxis(t *testing.T) {
+	ft := &fakeTransport{reply: []byte(`{"created":[9],"entityCount":2}`)}
+	c := New(ft)
+
+	res, err := c.Sketch3D().Mirror(1, []uint64{3}, []float64{0, 0, 2}, []float64{0, 0, 1})
+	if err != nil {
+		t.Fatalf("Mirror: %v", err)
+	}
+	want := `{"sketchIndex":1,"op":"mirror","entities":[3],"center":[0,0,2],"axis":[0,0,1]}`
+	if string(ft.gotReq) != want {
+		t.Errorf("sent = %s, want %s", ft.gotReq, want)
+	}
+	if len(res.Created) != 1 || res.EntityCount != 2 {
+		t.Errorf("decoded = %+v, want 1 created / 2 entities", res)
+	}
+}
+
 func TestSketch3DDeleteEntitiesSendsOp(t *testing.T) {
 	ft := &fakeTransport{reply: []byte(`{"entityCount":0}`)}
 	c := New(ft)

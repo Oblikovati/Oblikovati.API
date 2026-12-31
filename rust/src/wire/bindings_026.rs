@@ -82,7 +82,7 @@ pub struct TransactionJumpToArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nTransform3DArgs is the request of [MethodSketch3DTransform]: an editing operation over a\nselection of 3D entities. Op is \"move\" | \"copy\" (translate by Vector [x,y,z] cm),\n\"rotate\" (by the unit-bearing Angle about the axis through Center [x,y,z] in direction\nAxis [x,y,z], default +Z), or \"delete\" (remove the entities). Entities are the session\nids of the selection.\n```"]
+#[doc = "```text\nTransform3DArgs is the request of [MethodSketch3DTransform]: an editing operation over a\nselection of 3D entities. Op is \"move\" | \"copy\" (translate by Vector [x,y,z] cm),\n\"rotate\" (by the unit-bearing Angle about the axis through Center [x,y,z] in direction\nAxis [x,y,z], default +Z), \"mirror\" (add a mirrored copy; the mirror plane goes through\nCenter and has the normal Axis, and both are necessary), or \"delete\" (remove the entities).\nEntities are the session ids of the selection.\n```"]
 pub struct Transform3DArgs {
     pub sketch_index: i64 => required("sketchIndex");
     pub op: String => required("op");
@@ -95,7 +95,7 @@ pub struct Transform3DArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nTransform3DResult is the response of [MethodSketch3DTransform]: the session ids created\nby a copy (empty otherwise) and the sketch's resulting entity count.\n```"]
+#[doc = "```text\nTransform3DResult is the response of [MethodSketch3DTransform]: the session ids created\nby a copy or a mirror (empty otherwise) and the sketch's resulting entity count.\n```"]
 pub struct Transform3DResult {
     pub created: Option<Vec<u64>> => omitted("created", "crate::json::slice_is_empty");
     pub entity_count: i64 => required("entityCount");

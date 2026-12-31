@@ -144,7 +144,7 @@ pub struct LoftRail {
 }
 
 generated_dto! {
-#[doc = "```text\nLoftSection is one cross-section the loft blends through: a sketch profile, an apex point\n([x,y] on the sketch plane), a body-face section (FaceRef), or an open curve/edge addressed\nby (FeatureID, EdgeRef).\n```"]
+#[doc = "```text\nLoftSection is one cross-section the loft blends through: a sketch profile, an apex point\n([x,y] on the sketch plane), a body-face section (FaceRef), an open curve/edge addressed\nby (FeatureID, EdgeRef), or a closed loop of a 3D sketch. For the loop, Sketch3DIndex names\nthe 3D sketch, ProfileIndex is the index that sketch3d.profiles gives, and the host ignores\nSketchIndex.\n```"]
 pub struct LoftSection {
     pub sketch_index: i64 => required("sketchIndex");
     pub profile_index: i64 => required("profileIndex");
@@ -156,6 +156,8 @@ pub struct LoftSection {
     pub feature_id: u64 => omitted("featureId", "crate::json::is_zero");
 #[doc = "```text\noptional B-Rep edge or 3D curve reference key\n```"]
     pub edge_ref: String => omitted("edgeRef", "crate::json::is_zero");
+#[doc = "```text\nSketch3DIndex is a pointer because 0 is the first 3D sketch.\n```"]
+    pub sketch3_d_index: Option<std::boxed::Box<i64>> => omitted("sketch3dIndex", "Option::is_none");
 }
 }
 
