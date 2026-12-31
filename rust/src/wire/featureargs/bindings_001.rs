@@ -4,6 +4,49 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nEmboss raises or engraves a sketch profile (or text) on the model (KindEmboss).\n```"]
+pub struct Emboss {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub profile_indices: Option<Vec<i64>> => omitted("profileIndices", "crate::json::slice_is_empty");
+    pub profile_index: i64 => required("profileIndex");
+    pub text_entity: u64 => omitted("textEntity", "crate::json::is_zero");
+    pub depth: String => required("depth");
+    pub engrave: bool => omitted("engrave", "crate::json::is_zero");
+#[doc = "```text\nType is the emboss flavour (the reference CAD API's EmbossTypeEnum): \"fromFace\" (default) raises the\nprofile off the part, \"engraveFromFace\" cuts it in, and \"fromPlane\" does BOTH — it takes the\nprofile region to the sketch plane offset by Depth, adding material where the part falls\nshort of that surface and removing whatever stands above it, which is how a raised panel is\nlevelled on an uneven or curved wall. Engrave is the older two-valued spelling and still\nworks; setting both is refused when they disagree. #1893.\n```"]
+    pub type_: String => omitted("type", "crate::json::is_zero");
+#[doc = "```text\nWrapToFace wraps the profile ONTO a curved face (a face reference key) instead of projecting\nit flat, so text follows a shaft rather than cutting a chord through it. The reference CAD API limits the\nwrap to a single planar or conical face — never a spline, never a seamed face — and does not\noffer it for the fromPlane type, which has no face to wrap to. #1893.\n```"]
+    pub wrap_to_face: String => omitted("wrapToFace", "crate::json::is_zero");
+#[doc = "```text\nTaper draft-angles the emboss walls (a unit-bearing angle, e.g. \"10 deg\") so a moulded raise\nreleases from the tool. #1893.\n```"]
+    pub taper: String => omitted("taper", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for Emboss {
+    fn kind(&self) -> String {
+        "emboss".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nExtend extends a surface body past its boundary edges (KindExtend). EdgeRefs is the #1878\nmulti-edge set (EdgeRef is the legacy single edge, read when EdgeRefs is empty). ExtentType\ndistance grows by Distance; toPlane/toObject grows each edge until it reaches TargetRef (a work\nplane or planar face). ExtensionType natural|stretched selects the legacy continuity mode;\nExtendMode selects the unified Class-A extrapolation mode (\"linear\" | \"extrapolate\" | \"circular\" |\n\"alongEdge\"); Merge merges the extended span back into the original NURBS surface when true.\nPercent is a ScalarParameter expression that replaces Distance: 100 is the mean length of the\nsurface across the edge.\n```"]
+pub struct Extend {
+    pub edge_ref: String => omitted("edgeRef", "crate::json::is_zero");
+    pub edge_refs: Option<Vec<String>> => omitted("edgeRefs", "crate::json::slice_is_empty");
+    pub distance: String => omitted("distance", "crate::json::is_zero");
+    pub extent_type: String => omitted("extentType", "crate::json::is_zero");
+    pub target_ref: String => omitted("targetRef", "crate::json::is_zero");
+    pub extension_type: String => omitted("extensionType", "crate::json::is_zero");
+    pub extend_mode: String => omitted("extendMode", "crate::json::is_zero");
+    pub merge: bool => omitted("merge", "crate::json::is_zero");
+    pub percent: String => omitted("percent", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for Extend {
+    fn kind(&self) -> String {
+        "extend".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nExtrude turns a closed sketch profile into a prism (KindExtrude).\n```"]
 pub struct Extrude {
     pub sketch_index: i64 => required("sketchIndex");
@@ -134,9 +177,26 @@ pub struct FilletEdgeSet {
 }
 
 generated_dto! {
+#[doc = "```text\nFilletFlowControl tells how the edges of a fillet surface flow into the neighbor surfaces.\nStart and End are \"free\" (default) | \"edgeAlign\" | \"extend\"; Interior is \"free\" (default) |\n\"edgeAlign\".\n```"]
+pub struct FilletFlowControl {
+    pub start: String => omitted("start", "crate::json::is_zero");
+    pub interior: String => omitted("interior", "crate::json::is_zero");
+    pub end: String => omitted("end", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nFilletRadiusPoint is one intermediate radius stop on a variable fillet edge (#695).\n```"]
 pub struct FilletRadiusPoint {
     pub t: f64 => finite("t");
+    pub radius: String => required("radius");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFilletRadiusStation is the radius (ScalarParameter expression) at one Position, a fraction\n(0 to 1) of the fillet length.\n```"]
+pub struct FilletRadiusStation {
+    pub position: f64 => finite("position");
     pub radius: String => required("radius");
 }
 }
@@ -364,9 +424,13 @@ pub const KIND_COIL: &str = "coil";
 
 pub const KIND_COMBINE: &str = "combine";
 
+pub const KIND_CONTOUR_SECTIONS: &str = "contourSections";
+
 pub const KIND_CONVERT_TO_BASE_FEATURE: &str = "convertToBaseFeature";
 
 pub const KIND_CORE_CAVITY: &str = "coreCavity";
+
+pub const KIND_CURVE_ON_SURFACE: &str = "curveOnSurface";
 
 pub const KIND_CV_CURVE: &str = "cvCurve";
 
@@ -399,67 +463,3 @@ pub const KIND_FILLET: &str = "fillet";
 pub const KIND_FIT_SURFACE: &str = "fitSurface";
 
 pub const KIND_FREEFORM_BOX: &str = "freeformBox";
-
-pub const KIND_FREEFORM_PLANE: &str = "freeformPlane";
-
-pub const KIND_FREEFORM_QUAD_BALL: &str = "freeformQuadBall";
-
-pub const KIND_FULL_ROUND_FILLET: &str = "fullRoundFillet";
-
-pub const KIND_GRILL: &str = "grill";
-
-pub const KIND_HOLE: &str = "hole";
-
-pub const KIND_HULL: &str = "hull";
-
-pub const KIND_LIP: &str = "lip";
-
-pub const KIND_LOFT: &str = "loft";
-
-pub const KIND_MESH: &str = "mesh";
-
-pub const KIND_MID_SURFACE: &str = "midSurface";
-
-pub const KIND_MIRROR: &str = "mirror";
-
-pub const KIND_MODEL_TOLERANCE: &str = "modelTolerance";
-
-pub const KIND_MOVE_BODY: &str = "moveBody";
-
-pub const KIND_MOVE_FACE: &str = "moveFace";
-
-pub const KIND_NETWORK_SURFACE: &str = "networkSurface";
-
-pub const KIND_NON_PARAMETRIC_BASE_FEATURE: &str = "nonParametricBaseFeature";
-
-pub const KIND_PATTERN_CIRCULAR: &str = "patternCircular";
-
-pub const KIND_PATTERN_RECTANGULAR: &str = "patternRectangular";
-
-pub const KIND_PATTERN_SKETCH_DRIVEN: &str = "patternSketchDriven";
-
-pub const KIND_REBUILD_SURFACE: &str = "rebuildSurface";
-
-pub const KIND_REPLACE_FACE: &str = "replaceFace";
-
-pub const KIND_REST: &str = "rest";
-
-pub const KIND_REVOLVE: &str = "revolve";
-
-pub const KIND_RIB: &str = "rib";
-
-pub const KIND_RULE_FILLET: &str = "ruleFillet";
-
-pub const KIND_RULED_SURFACE: &str = "ruledSurface";
-
-pub const KIND_SCULPT: &str = "sculpt";
-
-pub const KIND_SHEET_METAL_BEND: &str = "sheetMetalBend";
-
-pub const KIND_SHEET_METAL_CONTOUR_FLANGE: &str = "sheetMetalContourFlange";
-
-pub const KIND_SHEET_METAL_CONTOUR_ROLL: &str = "sheetMetalContourRoll";
-
-pub const KIND_SHEET_METAL_CORNER: &str = "sheetMetalCorner";
-
-pub const KIND_SHEET_METAL_CORNER_SEAM: &str = "sheetMetalCornerSeam";

@@ -103,6 +103,26 @@ impl<T: super::Caller> ModelStates<'_, T> {
     }
 }
 
+/// Typed `ObjectTransforms` calls over the shared API transport.
+pub struct ObjectTransforms<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `ObjectTransforms` API. Example: `client.object_transforms()`.
+    pub fn object_transforms(&self) -> ObjectTransforms<'_, T> {
+        ObjectTransforms(self)
+    }
+}
+impl<T: super::Caller> ObjectTransforms<'_, T> {
+    /// Call `MethodObjectTransformsGet` with the canonical request and response types.
+    /// Example: `client.object_transforms().get(&args)`.
+    pub fn get(
+        &self,
+        args: &crate::wire::ObjectTransformsGetArgs,
+    ) -> Result<crate::wire::ObjectTransformsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_OBJECT_TRANSFORMS_GET, Some(args))
+    }
+}
+
 /// Typed `Options` calls over the shared API transport.
 pub struct Options<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {

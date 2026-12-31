@@ -4,6 +4,80 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nGroundOccurrenceArgs is the request of [MethodAssemblyGround]: fix (Grounded=true) or\nrelease the occurrence with id ID in the assembly's space.\n```"]
+pub struct GroundOccurrenceArgs {
+    pub id: u64 => required("id");
+    pub grounded: bool => required("grounded");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGroundPlaneView is the JSON shape of a document's ground-plane settings — a member of\n[DisplaySettingsView]. Lengths are cm; Opacity/Reflectivity in [0,1].\n```"]
+pub struct GroundPlaneView {
+    pub visible: bool => required("visible");
+    pub color: crate::types::Color => required("color");
+    pub height_offset: f64 => finite("heightOffset");
+    pub display_grid_lines: bool => required("displayGridLines");
+    pub minor_grid_line_spacing: f64 => finite("minorGridLineSpacing");
+    pub minor_lines_per_major_grid_line: i64 => required("minorLinesPerMajorGridLine");
+    pub opacity: f64 => finite("opacity");
+    pub reflectivity: f64 => finite("reflectivity");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHasDocumentInterestArgs is the request of [MethodDocumentsHasInterest]:\nClient matches either a record's ClientID or its Name — the cheap discovery\nprobe (\"does anyone hold data here?\").\n```"]
+pub struct HasDocumentInterestArgs {
+    pub document: u64 => required("document");
+    pub client: String => required("client");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHasDocumentInterestResult is the response of [MethodDocumentsHasInterest].\n```"]
+pub struct HasDocumentInterestResult {
+    pub has_interest: bool => required("hasInterest");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHeadsUpDisplayOptionsView is the in-canvas sketch input configuration: the pointer-input boxes\nthat place a shape's first point, the dimension-input boxes that size it, and whether a typed\nvalue becomes a persistent driving dimension (Oblikovati/Oblikovati#2014).\n\nIt is the result of [MethodApplicationGetHUDOptions] and the request of\n[MethodApplicationSetHUDOptions]; a set replaces every field, so read-modify-write to change\none.\n```"]
+pub struct HeadsUpDisplayOptionsView {
+    pub enabled: bool => required("enabled");
+    pub pointer_input_enabled: bool => required("pointerInputEnabled");
+    pub pointer_input_in_cartesian_coordinates: bool => required("pointerInputInCartesianCoordinates");
+    pub dimension_input_enabled: bool => required("dimensionInputEnabled");
+    pub dimension_input_in_cartesian_coordinates: bool => required("dimensionInputInCartesianCoordinates");
+    pub create_dimensions_on_value_input: bool => required("createDimensionsOnValueInput");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHelixDefinitionView is the response of [MethodSketch3DEditHelix]: the\ndefinition as stored. ShapeKind is the\n[oblikovati.org/api/types.HelicalShapeDefinitionKind] wire spelling;\nVariable reports a row-table definition (Rows then carries the resolved\nstations with both height and revolution filled in, in database units —\ndiameter/pitch in cm). Start/End are always present with resolved angles in\nradians.\n```"]
+pub struct HelixDefinitionView {
+    pub shape_kind: String => required("shapeKind");
+    pub variable: bool => required("variable");
+    pub pitch: f64 => omitted_finite("pitch", "crate::json::is_zero");
+    pub height: f64 => omitted_finite("height", "crate::json::is_zero");
+    pub revolutions: f64 => omitted_finite("revolutions", "crate::json::is_zero");
+    pub taper: f64 => omitted_finite("taper", "crate::json::is_zero");
+    pub clockwise: bool => omitted("clockwise", "crate::json::is_zero");
+    pub rows: Option<Vec<crate::wire::HelixShapeRow>> => omitted("rows", "crate::json::slice_is_empty");
+    pub start: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("start", "Option::is_none");
+    pub end: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("end", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHelixEndCondition is the treatment of one helix end. Kind is the\n[oblikovati.org/api/types.HelixEndKind] wire spelling (empty ⇒ \"natural\");\nTransitionAngle and FlatAngle (unit-bearing angles) shape a flat end: the\ntransition sweep blends from the true helix pitch down to flat, then the\nflat sweep continues at zero pitch.\n```"]
+pub struct HelixEndCondition {
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+    pub transition_angle: String => omitted("transitionAngle", "crate::json::is_zero");
+    pub flat_angle: String => omitted("flatAngle", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nHelixShapeRow is one station of a variable-shape helix. Diameter and Pitch\nare unit-bearing lengths; exactly one of Height (unit-bearing length from\nthe helix base) or Revolution (turn count from the start) positions the\nstation, matching the definition's shape kind. Empty fields interpolate\nbetween neighboring rows.\n```"]
 pub struct HelixShapeRow {
     pub diameter: String => omitted("diameter", "crate::json::is_zero");
@@ -387,78 +461,5 @@ generated_dto! {
 pub struct LineStyleInfo {
     pub name: String => required("name");
     pub weight_mm: f64 => finite("weightMm");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListAddInsResult is the response of [MethodAddInsList], in registration order.\n```"]
-pub struct ListAddInsResult {
-    pub add_ins: Option<Vec<crate::wire::AddInInfo>> => required("addIns");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListAppearancesResult is the [MethodAppearancesList] response.\n```"]
-pub struct ListAppearancesResult {
-    pub appearances: Option<Vec<crate::wire::AppearanceInfo>> => required("appearances");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListAttachmentsArgs is the request of [MethodDocumentsListAttachments].\n```"]
-pub struct ListAttachmentsArgs {
-    pub document: u64 => required("document");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListAttachmentsResult is the response of [MethodDocumentsListAttachments].\n```"]
-pub struct ListAttachmentsResult {
-    pub attachments: Option<Vec<crate::wire::AttachmentInfo>> => required("attachments");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListAttributeSetsArgs is the request of [MethodAttributesListSets]: the document whose attribute\nset names to enumerate.\n```"]
-pub struct ListAttributeSetsArgs {
-    pub document: u64 => required("document");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListAttributeSetsResult is the response of [MethodAttributesListSets]: the set names, sorted.\n```"]
-pub struct ListAttributeSetsResult {
-    pub sets: Option<Vec<String>> => required("sets");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListAttributesArgs is the request of [MethodAttributesList]: every attribute on the document, or\nonly those in Set when it is non-empty. By default it lists the document-scoped attributes;\nset Target to list a specific entity's attributes, or set AllTargets to list every attribute on\nevery target (each carrying its Target in the result).\n```"]
-pub struct ListAttributesArgs {
-    pub document: u64 => required("document");
-    pub set: String => omitted("set", "crate::json::is_zero");
-    pub target: String => omitted("target", "crate::json::is_zero");
-    pub all_targets: bool => omitted("allTargets", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListAttributesResult is the response of [MethodAttributesList]: the matching attributes in set\nthen insertion order.\n```"]
-pub struct ListAttributesResult {
-    pub attributes: Option<Vec<crate::wire::AttributeInfo>> => required("attributes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListBindingsResult is the response of [MethodKeymapList]: the full catalog, in a\nstable display order (commands first in registration order, then built-ins).\n```"]
-pub struct ListBindingsResult {
-    pub bindings: Option<Vec<crate::wire::BindingInfo>> => required("bindings");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListBlockDefinitionsResult is the response of [MethodSketchBlockDefinitionList]:\nevery block definition of the active part's component definition.\n```"]
-pub struct ListBlockDefinitionsResult {
-    pub definitions: Option<Vec<crate::wire::SketchBlockDefinitionInfo>> => required("definitions");
 }
 }

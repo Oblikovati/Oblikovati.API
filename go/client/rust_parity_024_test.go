@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityWindowsFrames(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWindowsListFrames})
+	checkGoGroup(t, c, "Windows", "Frames")
+}
+
+func TestRustParityWindowsTabs(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWindowsListTabs})
+	checkGoGroup(t, c, "Windows", "Tabs")
+}
+
+func TestRustParityWorkAxesCreate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWorkAxesCreate})
+	checkGoGroup(t, c, "WorkAxes", "Create")
+}
+
+func TestRustParityWorkAxesList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWorkAxesList})
+	checkGoGroup(t, c, "WorkAxes", "List")
+}
+
 func TestRustParityWorkAxesListWithOptions(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodWorkAxesList})
 	checkGoGroup(t, c, "WorkAxes", "ListWithOptions")

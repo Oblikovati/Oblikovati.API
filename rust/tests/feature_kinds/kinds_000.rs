@@ -83,6 +83,15 @@ fn combine() {
 }
 
 #[test]
+fn contour_sections() {
+    use oblikovati_api::wire::featureargs::Arg;
+    assert_eq!(
+        oblikovati_api::wire::featureargs::ContourSections::default().kind(),
+        "contourSections"
+    );
+}
+
+#[test]
 fn convert_to_base_feature() {
     use oblikovati_api::wire::featureargs::Arg;
     assert_eq!(
@@ -97,6 +106,15 @@ fn core_cavity() {
     assert_eq!(
         oblikovati_api::wire::featureargs::CoreCavity::default().kind(),
         "coreCavity"
+    );
+}
+
+#[test]
+fn curve_on_surface() {
+    use oblikovati_api::wire::featureargs::Arg;
+    assert_eq!(
+        oblikovati_api::wire::featureargs::CurveOnSurface::default().kind(),
+        "curveOnSurface"
     );
 }
 
@@ -416,37 +434,19 @@ fn pattern_sketch_driven() {
 }
 
 #[test]
+fn proportional_cv_modification() {
+    use oblikovati_api::wire::featureargs::Arg;
+    assert_eq!(
+        oblikovati_api::wire::featureargs::ProportionalCvModification::default().kind(),
+        "proportionalCvModification"
+    );
+}
+
+#[test]
 fn rebuild_surface() {
     use oblikovati_api::wire::featureargs::Arg;
     assert_eq!(
         oblikovati_api::wire::featureargs::RebuildSurface::default().kind(),
         "rebuildSurface"
-    );
-}
-
-#[test]
-fn replace_face() {
-    use oblikovati_api::wire::featureargs::Arg;
-    assert_eq!(
-        oblikovati_api::wire::featureargs::ReplaceFace::default().kind(),
-        "replaceFace"
-    );
-}
-
-#[test]
-fn rest() {
-    use oblikovati_api::wire::featureargs::Arg;
-    assert_eq!(
-        oblikovati_api::wire::featureargs::Rest::default().kind(),
-        "rest"
-    );
-}
-
-#[test]
-fn revolve() {
-    use oblikovati_api::wire::featureargs::Arg;
-    assert_eq!(
-        oblikovati_api::wire::featureargs::Revolve::default().kind(),
-        "revolve"
     );
 }

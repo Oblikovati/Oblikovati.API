@@ -35,6 +35,46 @@ impl<T: super::Caller> super::DrawingViews<'_, T> {
     }
 }
 
+/// Typed `DynamicSection` calls over the shared API transport.
+pub struct DynamicSection<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `DynamicSection` API. Example: `client.dynamic_section()`.
+    pub fn dynamic_section(&self) -> DynamicSection<'_, T> {
+        DynamicSection(self)
+    }
+}
+impl<T: super::Caller> DynamicSection<'_, T> {
+    /// Call `MethodDynamicSectionClear` with the canonical request and response types.
+    /// Example: `client.dynamic_section().clear(&args)`.
+    pub fn clear(
+        &self,
+        args: &crate::wire::DynamicSectionArgs,
+    ) -> Result<crate::wire::DynamicSectionState, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DYNAMIC_SECTION_CLEAR, Some(args))
+    }
+
+    /// Call `MethodDynamicSectionGet` with the canonical request and response types.
+    /// Example: `client.dynamic_section().get(&args)`.
+    pub fn get(
+        &self,
+        args: &crate::wire::DynamicSectionArgs,
+    ) -> Result<crate::wire::DynamicSectionState, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DYNAMIC_SECTION_GET, Some(args))
+    }
+
+    /// Call `MethodDynamicSectionSet` with the canonical request and response types.
+    /// Example: `client.dynamic_section().set(&args)`.
+    pub fn set(
+        &self,
+        args: &crate::wire::DynamicSectionSetArgs,
+    ) -> Result<crate::wire::DynamicSectionState, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DYNAMIC_SECTION_SET, Some(args))
+    }
+}
+
 /// Typed `Environment` calls over the shared API transport.
 pub struct Environment<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {

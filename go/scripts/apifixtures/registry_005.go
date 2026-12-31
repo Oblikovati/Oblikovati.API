@@ -10,6 +10,17 @@ import (
 )
 
 var fixtureGroup5 = []fixtureType{
+	{"types.TriadSegment", reflect.TypeFor[types.TriadSegment]()},
+	{"types.UnfoldMethodType", reflect.TypeFor[types.UnfoldMethodType]()},
+	{"types.UnitVector", reflect.TypeFor[types.UnitVector]()},
+	{"types.UnitVector2d", reflect.TypeFor[types.UnitVector2d]()},
+	{"types.UnitsType", reflect.TypeFor[types.UnitsType]()},
+	{"types.UpdateChannel", reflect.TypeFor[types.UpdateChannel]()},
+	{"types.UpdatePhase", reflect.TypeFor[types.UpdatePhase]()},
+	{"types.UpdateStatusInfo", reflect.TypeFor[types.UpdateStatusInfo]()},
+	{"types.ValueType", reflect.TypeFor[types.ValueType]()},
+	{"types.Variant", reflect.TypeFor[types.Variant]()},
+	{"types.Vector", reflect.TypeFor[types.Vector]()},
 	{"types.Vector2d", reflect.TypeFor[types.Vector2d]()},
 	{"types.ViewJustification", reflect.TypeFor[types.ViewJustification]()},
 	{"types.ViewLayout", reflect.TypeFor[types.ViewLayout]()},
@@ -79,15 +90,4 @@ var fixtureGroup5 = []fixtureType{
 	{"wire.AddInInfo", reflect.TypeFor[wire.AddInInfo]()},
 	{"wire.AddInManifest", reflect.TypeFor[wire.AddInManifest]()},
 	{"wire.AddInRefArgs", reflect.TypeFor[wire.AddInRefArgs]()},
-	{"wire.AddInsChangedEvent", reflect.TypeFor[wire.AddInsChangedEvent]()},
-	{"wire.AddInsertArgs", reflect.TypeFor[wire.AddInsertArgs]()},
-	{"wire.AddJointArgs", reflect.TypeFor[wire.AddJointArgs]()},
-	{"wire.AddLightArgs", reflect.TypeFor[wire.AddLightArgs]()},
-	{"wire.AddLinearDimensionArgs", reflect.TypeFor[wire.AddLinearDimensionArgs]()},
-	{"wire.AddMateArgs", reflect.TypeFor[wire.AddMateArgs]()},
-	{"wire.AddOrdinateDimensionsArgs", reflect.TypeFor[wire.AddOrdinateDimensionsArgs]()},
-	{"wire.AddOrientationArgs", reflect.TypeFor[wire.AddOrientationArgs]()},
-	{"wire.AddPartsListArgs", reflect.TypeFor[wire.AddPartsListArgs]()},
-	{"wire.AddPointCloudCropArgs", reflect.TypeFor[wire.AddPointCloudCropArgs]()},
-	{"wire.AddProjectedViewArgs", reflect.TypeFor[wire.AddProjectedViewArgs]()},
 }

@@ -3,6 +3,74 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const KIND_FREEFORM_PLANE: &str = "freeformPlane";
+
+pub const KIND_FREEFORM_QUAD_BALL: &str = "freeformQuadBall";
+
+pub const KIND_FULL_ROUND_FILLET: &str = "fullRoundFillet";
+
+pub const KIND_GRILL: &str = "grill";
+
+pub const KIND_HOLE: &str = "hole";
+
+pub const KIND_HULL: &str = "hull";
+
+pub const KIND_LIP: &str = "lip";
+
+pub const KIND_LOFT: &str = "loft";
+
+pub const KIND_MESH: &str = "mesh";
+
+pub const KIND_MID_SURFACE: &str = "midSurface";
+
+pub const KIND_MIRROR: &str = "mirror";
+
+pub const KIND_MODEL_TOLERANCE: &str = "modelTolerance";
+
+pub const KIND_MOVE_BODY: &str = "moveBody";
+
+pub const KIND_MOVE_FACE: &str = "moveFace";
+
+pub const KIND_NETWORK_SURFACE: &str = "networkSurface";
+
+pub const KIND_NON_PARAMETRIC_BASE_FEATURE: &str = "nonParametricBaseFeature";
+
+pub const KIND_PATTERN_CIRCULAR: &str = "patternCircular";
+
+pub const KIND_PATTERN_RECTANGULAR: &str = "patternRectangular";
+
+pub const KIND_PATTERN_SKETCH_DRIVEN: &str = "patternSketchDriven";
+
+pub const KIND_PROPORTIONAL_CV_MODIFICATION: &str = "proportionalCvModification";
+
+pub const KIND_REBUILD_SURFACE: &str = "rebuildSurface";
+
+pub const KIND_REPLACE_FACE: &str = "replaceFace";
+
+pub const KIND_REST: &str = "rest";
+
+pub const KIND_REVERSE_SURFACE_UV: &str = "reverseSurfaceUv";
+
+pub const KIND_REVOLVE: &str = "revolve";
+
+pub const KIND_RIB: &str = "rib";
+
+pub const KIND_RULE_FILLET: &str = "ruleFillet";
+
+pub const KIND_RULED_SURFACE: &str = "ruledSurface";
+
+pub const KIND_SCULPT: &str = "sculpt";
+
+pub const KIND_SHEET_METAL_BEND: &str = "sheetMetalBend";
+
+pub const KIND_SHEET_METAL_CONTOUR_FLANGE: &str = "sheetMetalContourFlange";
+
+pub const KIND_SHEET_METAL_CONTOUR_ROLL: &str = "sheetMetalContourRoll";
+
+pub const KIND_SHEET_METAL_CORNER: &str = "sheetMetalCorner";
+
+pub const KIND_SHEET_METAL_CORNER_SEAM: &str = "sheetMetalCornerSeam";
+
 pub const KIND_SHEET_METAL_COSMETIC_BEND: &str = "sheetMetalCosmeticBend";
 
 pub const KIND_SHEET_METAL_CUT: &str = "sheetMetalCut";
@@ -33,6 +101,8 @@ pub const KIND_SIMPLIFY: &str = "simplify";
 
 pub const KIND_SNAP_FIT: &str = "snapFit";
 
+pub const KIND_SOFT_PROPORTIONAL_MODIFICATION: &str = "softProportionalModification";
+
 pub const KIND_SPLIT: &str = "split";
 
 pub const KIND_SPLIT_SOLID: &str = "splitSolid";
@@ -45,6 +115,10 @@ pub const KIND_SURFACE_OFFSET: &str = "surfaceOffset";
 
 pub const KIND_SWEEP: &str = "sweep";
 
+pub const KIND_SYMMETRIC_FILLET: &str = "symmetricFillet";
+
+pub const KIND_SYMMETRY_PLANE_ALIGN: &str = "symmetryPlaneAlign";
+
 pub const KIND_THICKEN: &str = "thicken";
 
 pub const KIND_THREAD: &str = "thread";
@@ -52,6 +126,8 @@ pub const KIND_THREAD: &str = "thread";
 pub const KIND_TRIM: &str = "trim";
 
 pub const KIND_UNWRAP: &str = "unwrap";
+
+pub const KIND_ZERO_TRANSFORMS: &str = "zeroTransforms";
 
 generated_dto! {
 #[doc = "```text\nLip runs a raised lip (or recessed groove, Groove=true) bead along picked edges (KindLip).\n```"]
@@ -382,54 +458,5 @@ pub struct PatternSketchDriven {
 impl crate::wire::featureargs::Arg for PatternSketchDriven {
     fn kind(&self) -> String {
         "patternSketchDriven".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nRebuildSurface reparameterizes a target surface face to explicit NURBS degree\nand span counts while tracking MaxDeviation (ScalarParameter expression)\n(KindRebuildSurface).\n```"]
-pub struct RebuildSurface {
-    pub target_feature_id: u64 => omitted("targetFeatureId", "crate::json::is_zero");
-    pub target_face_key: String => required("targetFaceKey");
-    pub degree_u: i64 => omitted("degreeU", "crate::json::is_zero");
-    pub degree_v: i64 => omitted("degreeV", "crate::json::is_zero");
-    pub spans_u: i64 => omitted("spansU", "crate::json::is_zero");
-    pub spans_v: i64 => omitted("spansV", "crate::json::is_zero");
-    pub non_rational: bool => omitted("nonRational", "crate::json::is_zero");
-    pub max_deviation: String => omitted("maxDeviation", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for RebuildSurface {
-    fn kind(&self) -> String {
-        "rebuildSurface".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nReplaceFace replaces picked faces with new face geometry (KindReplaceFace). NewFaceRefs is the\n#1886 replacement set — each entry is a planar face key, a work plane (\"plane/N\",\n\"origin/plane/xy\"), and the faces may come from different bodies; each picked face is retrimmed\nonto its nearest new face. TargetRef is the legacy single same-body target (kept associative);\nNewFaceRefs takes precedence when present.\n```"]
-pub struct ReplaceFace {
-    pub face_refs: Option<Vec<String>> => required("faceRefs");
-    pub target_ref: String => omitted("targetRef", "crate::json::is_zero");
-    pub new_face_refs: Option<Vec<String>> => omitted("newFaceRefs", "crate::json::slice_is_empty");
-}
-}
-impl crate::wire::featureargs::Arg for ReplaceFace {
-    fn kind(&self) -> String {
-        "replaceFace".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nRest adds a raised (or recessed) rest pad bounded by a closed sketch profile (KindRest).\n```"]
-pub struct Rest {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub profile_indices: Option<Vec<i64>> => omitted("profileIndices", "crate::json::slice_is_empty");
-    pub profile_index: i64 => required("profileIndex");
-    pub depth: String => required("depth");
-    pub recessed: bool => omitted("recessed", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for Rest {
-    fn kind(&self) -> String {
-        "rest".into()
     }
 }

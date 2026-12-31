@@ -4,6 +4,74 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFeatureSlot describes one re-pickable geometric input of a placed feature — the edges\nof a fillet, the removed faces of a shell, a hole's face, an extrude's profile, a\nmirror's plane. Index addresses it in a [FeatureRepick]; Kind (\"edges\"|\"faces\"|\"face\"|\n\"profile\"|\"plane\") says what reference it accepts; Multi marks a slot that accumulates\nseveral references (edges/faces) and can be cleared; Count is how many it currently holds.\n```"]
+pub struct FeatureSlot {
+    pub index: i64 => required("index");
+    pub label: String => required("label");
+    pub kind: String => required("kind");
+    pub multi: bool => omitted("multi", "crate::json::is_zero");
+    pub count: i64 => required("count");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFileDialogChosenEvent is the push event (type [EventFileDialogChosen]) that\ndelivers the user's choice; Cancelled true means they dismissed the dialog.\n```"]
+pub struct FileDialogChosenEvent {
+#[doc = "```text\nalways EventFileDialogChosen\n```"]
+    pub type_: String => required("type");
+    pub id: String => required("id");
+    pub paths: Option<Vec<String>> => omitted("paths", "crate::json::slice_is_empty");
+    pub cancelled: bool => omitted("cancelled", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFileDialogHookPayload is the JSON shape of the file-UI hook events\n([EventFileNew], [EventFileNewDialog], [EventFileOpenDialog],\n[EventFileSaveAsDialog], [EventFileOpenFromMRU],\n[EventFilePopulateMetadata]). Only the fields relevant to the hook are set:\nDocumentType for a new document, TemplateFile/FileName for the dialog flows\n(the path a subscriber pre-seeded, or the one the user chose), SaveCopyAs for\nthe save-as variant, Metadata for the populate-metadata collection.\n```"]
+pub struct FileDialogHookPayload {
+    pub type_: String => required("type");
+    pub document_type: crate::types::DocumentType => omitted("documentType", "crate::json::is_zero");
+    pub template_file: String => omitted("templateFile", "crate::json::is_zero");
+    pub file_name: String => omitted("fileName", "crate::json::is_zero");
+    pub save_copy_as: bool => omitted("saveCopyAs", "crate::json::is_zero");
+    pub metadata: Option<Vec<crate::wire::FileMetadataEntry>> => omitted("metadata", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFileDirtyEventPayload is the JSON shape of [EventFileDirty]: a document\ngained unsaved changes (the clean→dirty transition; further edits while\nalready dirty do not re-fire).\n```"]
+pub struct FileDirtyEventPayload {
+#[doc = "```text\nalways EventFileDirty\n```"]
+    pub type_: String => required("type");
+    pub document: u64 => required("document");
+    pub full_document_name: String => required("fullDocumentName");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFileInfo is the response of [MethodFilesGet]: one file's identity and load\nstate. InternalName is the stable GUID minted at creation; RevisionID stamps\nthe file's content as of its last save, DatabaseRevisionID stamps only the\nmodel (geometry/reference) content, so an unchanged model keeps its database\nrevision across property-only saves.\n```"]
+pub struct FileInfo {
+    pub full_file_name: String => required("fullFileName");
+    pub internal_name: String => required("internalName");
+    pub revision_id: String => required("revisionId");
+    pub database_revision_id: String => required("databaseRevisionId");
+    pub save_counter: i64 => required("saveCounter");
+    pub version_created: String => omitted("versionCreated", "crate::json::is_zero");
+    pub version_saved: String => omitted("versionSaved", "crate::json::is_zero");
+    pub loaded: bool => required("loaded");
+    pub referenced: bool => required("referenced");
+    pub documents: Option<Vec<u64>> => omitted("documents", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFileMetadataEntry is one name/value pair collected by the\n[EventFilePopulateMetadata] hook (file properties gathered around a save).\n```"]
+pub struct FileMetadataEntry {
+    pub name: String => required("name");
+    pub value: String => required("value");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nFileReferenceInfo is one persisted file-to-file reference record of\n[MethodFilesListReferences] — the as-saved logical name (relative + library),\nwhere it resolved this session, and the broken-reference detail flags that\nexplain a non-upToDate status.\n```"]
 pub struct FileReferenceInfo {
     pub full_file_name: String => required("fullFileName");
@@ -28,6 +96,17 @@ pub struct FileResolutionEventPayload {
     pub type_: String => required("type");
     pub requested_name: String => required("requestedName");
     pub resolved_name: String => omitted("resolvedName", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFilletSideReport is the continuity of a fillet at one surface set (Side 1 or 2).\n```"]
+pub struct FilletSideReport {
+    pub side: i64 => required("side");
+    pub requested: String => required("requested");
+    pub achieved: String => required("achieved");
+    pub max_g1_angle_deg: f64 => finite("maxG1AngleDeg");
+    pub max_g2_curv_diff: f64 => finite("maxG2CurvDiff");
 }
 }
 
@@ -381,79 +460,5 @@ pub struct GraphicsPrimitive {
     pub color_token: crate::types::ThemeToken => omitted("colorToken", "crate::json::is_zero");
     pub color_role: crate::types::OverlayColorRole => omitted("colorRole", "crate::json::is_zero");
     pub label_capsule: bool => omitted("labelCapsule", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGroundOccurrenceArgs is the request of [MethodAssemblyGround]: fix (Grounded=true) or\nrelease the occurrence with id ID in the assembly's space.\n```"]
-pub struct GroundOccurrenceArgs {
-    pub id: u64 => required("id");
-    pub grounded: bool => required("grounded");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGroundPlaneView is the JSON shape of a document's ground-plane settings — a member of\n[DisplaySettingsView]. Lengths are cm; Opacity/Reflectivity in [0,1].\n```"]
-pub struct GroundPlaneView {
-    pub visible: bool => required("visible");
-    pub color: crate::types::Color => required("color");
-    pub height_offset: f64 => finite("heightOffset");
-    pub display_grid_lines: bool => required("displayGridLines");
-    pub minor_grid_line_spacing: f64 => finite("minorGridLineSpacing");
-    pub minor_lines_per_major_grid_line: i64 => required("minorLinesPerMajorGridLine");
-    pub opacity: f64 => finite("opacity");
-    pub reflectivity: f64 => finite("reflectivity");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nHasDocumentInterestArgs is the request of [MethodDocumentsHasInterest]:\nClient matches either a record's ClientID or its Name — the cheap discovery\nprobe (\"does anyone hold data here?\").\n```"]
-pub struct HasDocumentInterestArgs {
-    pub document: u64 => required("document");
-    pub client: String => required("client");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nHasDocumentInterestResult is the response of [MethodDocumentsHasInterest].\n```"]
-pub struct HasDocumentInterestResult {
-    pub has_interest: bool => required("hasInterest");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nHeadsUpDisplayOptionsView is the in-canvas sketch input configuration: the pointer-input boxes\nthat place a shape's first point, the dimension-input boxes that size it, and whether a typed\nvalue becomes a persistent driving dimension (Oblikovati/Oblikovati#2014).\n\nIt is the result of [MethodApplicationGetHUDOptions] and the request of\n[MethodApplicationSetHUDOptions]; a set replaces every field, so read-modify-write to change\none.\n```"]
-pub struct HeadsUpDisplayOptionsView {
-    pub enabled: bool => required("enabled");
-    pub pointer_input_enabled: bool => required("pointerInputEnabled");
-    pub pointer_input_in_cartesian_coordinates: bool => required("pointerInputInCartesianCoordinates");
-    pub dimension_input_enabled: bool => required("dimensionInputEnabled");
-    pub dimension_input_in_cartesian_coordinates: bool => required("dimensionInputInCartesianCoordinates");
-    pub create_dimensions_on_value_input: bool => required("createDimensionsOnValueInput");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nHelixDefinitionView is the response of [MethodSketch3DEditHelix]: the\ndefinition as stored. ShapeKind is the\n[oblikovati.org/api/types.HelicalShapeDefinitionKind] wire spelling;\nVariable reports a row-table definition (Rows then carries the resolved\nstations with both height and revolution filled in, in database units —\ndiameter/pitch in cm). Start/End are always present with resolved angles in\nradians.\n```"]
-pub struct HelixDefinitionView {
-    pub shape_kind: String => required("shapeKind");
-    pub variable: bool => required("variable");
-    pub pitch: f64 => omitted_finite("pitch", "crate::json::is_zero");
-    pub height: f64 => omitted_finite("height", "crate::json::is_zero");
-    pub revolutions: f64 => omitted_finite("revolutions", "crate::json::is_zero");
-    pub taper: f64 => omitted_finite("taper", "crate::json::is_zero");
-    pub clockwise: bool => omitted("clockwise", "crate::json::is_zero");
-    pub rows: Option<Vec<crate::wire::HelixShapeRow>> => omitted("rows", "crate::json::slice_is_empty");
-    pub start: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("start", "Option::is_none");
-    pub end: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("end", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nHelixEndCondition is the treatment of one helix end. Kind is the\n[oblikovati.org/api/types.HelixEndKind] wire spelling (empty ⇒ \"natural\");\nTransitionAngle and FlatAngle (unit-bearing angles) shape a flat end: the\ntransition sweep blends from the true helix pitch down to flat, then the\nflat sweep continues at zero pitch.\n```"]
-pub struct HelixEndCondition {
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-    pub transition_angle: String => omitted("transitionAngle", "crate::json::is_zero");
-    pub flat_angle: String => omitted("flatAngle", "crate::json::is_zero");
 }
 }

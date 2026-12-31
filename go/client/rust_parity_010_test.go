@@ -139,22 +139,22 @@ func TestRustParityDrawingViewsSetLabel(t *testing.T) {
 	checkGoGroup(t, c, "DrawingViews", "SetLabel")
 }
 
+func TestRustParityDynamicSectionClear(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDynamicSectionClear})
+	checkGoGroup(t, c, "DynamicSection", "Clear")
+}
+
+func TestRustParityDynamicSectionGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDynamicSectionGet})
+	checkGoGroup(t, c, "DynamicSection", "Get")
+}
+
+func TestRustParityDynamicSectionSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDynamicSectionSet})
+	checkGoGroup(t, c, "DynamicSection", "Set")
+}
+
 func TestRustParityEnvironmentGet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodEnvironmentGet})
 	checkGoGroup(t, c, "Environment", "Get")
-}
-
-func TestRustParityEnvironmentListPresets(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodEnvironmentListPresets})
-	checkGoGroup(t, c, "Environment", "ListPresets")
-}
-
-func TestRustParityEnvironmentLoadImage(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodEnvironmentLoadImage})
-	checkGoGroup(t, c, "Environment", "LoadImage")
-}
-
-func TestRustParityEnvironmentSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodEnvironmentSet})
-	checkGoGroup(t, c, "Environment", "Set")
 }

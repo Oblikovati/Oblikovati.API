@@ -4,6 +4,13 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nResult envelopes.\n```"]
+pub struct DesignViewsResult {
+    pub representations: Option<Vec<crate::wire::DesignViewInfo>> => required("representations");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDeviationMapArgs is the request of [MethodInspectDeviationMap]: measure\nsurface/face deviation between Source and Target geometry. MaxDisplayDistance\nis in database units (cm).\n```"]
 pub struct DeviationMapArgs {
     pub source_body_key: String => omitted("sourceBodyKey", "crate::json::is_zero");
@@ -441,19 +448,5 @@ generated_dto! {
 pub struct DriveCollision {
     pub occurrence_a: u64 => required("occurrenceA");
     pub occurrence_b: u64 => required("occurrenceB");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDriveDimensionArgs is the request of [MethodSketchDriveDimension]: which dimension (by\ncollection index) to edit, an optional new value (a unit-bearing expression; empty\nleaves it), whether to set its driven flag (SetDriven + Driven), and optional limits.\n```"]
-pub struct DriveDimensionArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub dimension_index: i64 => required("dimensionIndex");
-    pub expression: String => omitted("expression", "crate::json::is_zero");
-    pub set_driven: bool => omitted("setDriven", "crate::json::is_zero");
-    pub driven: bool => omitted("driven", "crate::json::is_zero");
-    pub set_limits: bool => omitted("setLimits", "crate::json::is_zero");
-    pub min: f64 => omitted_finite("min", "crate::json::is_zero");
-    pub max: f64 => omitted_finite("max", "crate::json::is_zero");
 }
 }

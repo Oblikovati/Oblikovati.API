@@ -52,6 +52,13 @@ fn featureargs_combine() {
 }
 
 #[test]
+fn featureargs_contour_sections() {
+    super::check::<oblikovati_api::wire::featureargs::ContourSections>(
+        "featureargs.ContourSections",
+    );
+}
+
+#[test]
 fn featureargs_convert_to_base_feature() {
     super::check::<oblikovati_api::wire::featureargs::ConvertToBaseFeature>(
         "featureargs.ConvertToBaseFeature",
@@ -75,6 +82,11 @@ fn featureargs_curve_endpoint_snap() {
     super::check::<oblikovati_api::wire::featureargs::CurveEndpointSnap>(
         "featureargs.CurveEndpointSnap",
     );
+}
+
+#[test]
+fn featureargs_curve_on_surface() {
+    super::check::<oblikovati_api::wire::featureargs::CurveOnSurface>("featureargs.CurveOnSurface");
 }
 
 #[test]
@@ -175,9 +187,23 @@ fn featureargs_fillet_edge_set() {
 }
 
 #[test]
+fn featureargs_fillet_flow_control() {
+    super::check::<oblikovati_api::wire::featureargs::FilletFlowControl>(
+        "featureargs.FilletFlowControl",
+    );
+}
+
+#[test]
 fn featureargs_fillet_radius_point() {
     super::check::<oblikovati_api::wire::featureargs::FilletRadiusPoint>(
         "featureargs.FilletRadiusPoint",
+    );
+}
+
+#[test]
+fn featureargs_fillet_radius_station() {
+    super::check::<oblikovati_api::wire::featureargs::FilletRadiusStation>(
+        "featureargs.FilletRadiusStation",
     );
 }
 
@@ -295,24 +321,4 @@ fn featureargs_mid_surface() {
 #[test]
 fn featureargs_mirror() {
     super::check::<oblikovati_api::wire::featureargs::Mirror>("featureargs.Mirror");
-}
-
-#[test]
-fn featureargs_model_tolerance() {
-    super::check::<oblikovati_api::wire::featureargs::ModelTolerance>("featureargs.ModelTolerance");
-}
-
-#[test]
-fn featureargs_move_body() {
-    super::check::<oblikovati_api::wire::featureargs::MoveBody>("featureargs.MoveBody");
-}
-
-#[test]
-fn featureargs_move_body_op() {
-    super::check::<oblikovati_api::wire::featureargs::MoveBodyOp>("featureargs.MoveBodyOp");
-}
-
-#[test]
-fn featureargs_move_face() {
-    super::check::<oblikovati_api::wire::featureargs::MoveFace>("featureargs.MoveFace");
 }

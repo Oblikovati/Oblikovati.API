@@ -4,6 +4,111 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nParameterImportResult reports what the import did: parameters newly created\nand existing parameters whose expression or metadata changed.\n```"]
+pub struct ParameterImportResult {
+    pub added: i64 => required("added");
+    pub updated: i64 => required("updated");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterInfo is the JSON shape of a parameter: its authored expression and its\nevaluated value formatted in the document's display units. Health is empty when\nthe parameter is healthy.\n```"]
+pub struct ParameterInfo {
+    pub name: String => required("name");
+    pub kind: String => required("kind");
+    pub expression: String => required("expression");
+    pub value: String => required("value");
+    pub health: String => omitted("health", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterNameArgs identifies a parameter by name (request of [MethodParametersGet]).\n```"]
+pub struct ParameterNameArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterNamesResult is the response of [MethodParametersDrivenBy] /\n[MethodParametersDependents]: the names of the directly linked parameters.\n```"]
+pub struct ParameterNamesResult {
+    pub names: Option<Vec<String>> => omitted("names", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterRenameArgs is the request of [MethodParametersRename]: rename the parameter\ncurrently called Name to NewName. The parameter keeps its identity and every expression\nreferencing it is rewritten to the new name. #1847.\n```"]
+pub struct ParameterRenameArgs {
+    pub name: String => required("name");
+    pub new_name: String => required("newName");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterSetArgs is the request of [MethodParametersAdd] / [MethodParametersSet]:\na parameter name and a unit-bearing expression (e.g. \"4 cm\").\n\nValueType and Kind apply to Add only (Set edits an existing parameter's expression and\nignores them), covering the reference CAD API's non-numeric and non-user parameter creation (#1845):\n  - ValueType: \"numeric\" (default) — Expression is a unit-bearing expression; \"text\" —\n    Expression is the literal string value; \"boolean\" — Expression is \"true\" or \"false\".\n  - Kind: \"user\" (default) or \"model\" — the parameter table it is added to. Text and boolean\n    parameters are always user parameters (Kind is ignored for them).\n```"]
+pub struct ParameterSetArgs {
+    pub name: String => required("name");
+    pub expression: String => required("expression");
+    pub value_type: String => omitted("valueType", "crate::json::is_zero");
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterSettingsInfo is the JSON shape of the document's parameter\nsettings (response of [MethodParametersGetSettings] and of\n[MethodParametersSetSettings]). The standard tolerances are unit-bearing\nexpressions applied to dimensions without an explicit tolerance when\nUseStandardTolerances is on; the precisions are decimal places for linear\nand angular dimension display; DimensionDisplayType carries the wire\nspelling of types.DimensionDisplayType.\n```"]
+pub struct ParameterSettingsInfo {
+    pub linear_standard_tolerance: String => omitted("linearStandardTolerance", "crate::json::is_zero");
+    pub angular_standard_tolerance: String => omitted("angularStandardTolerance", "crate::json::is_zero");
+    pub use_standard_tolerances: bool => omitted("useStandardTolerances", "crate::json::is_zero");
+    pub export_standard_tolerances: bool => omitted("exportStandardTolerances", "crate::json::is_zero");
+    pub linear_dimension_precision: i64 => required("linearDimensionPrecision");
+    pub angular_dimension_precision: i64 => required("angularDimensionPrecision");
+    pub dimension_display_type: String => required("dimensionDisplayType");
+    pub display_parameter_as_expression: bool => omitted("displayParameterAsExpression", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterSettingsUpdateArgs is the request of [MethodParametersSetSettings].\nNil fields are left unchanged (pointer fields distinguish unchanged from\nzero); DimensionDisplayType takes a wire spelling.\n```"]
+pub struct ParameterSettingsUpdateArgs {
+    pub linear_standard_tolerance: Option<std::boxed::Box<String>> => omitted("linearStandardTolerance", "Option::is_none");
+    pub angular_standard_tolerance: Option<std::boxed::Box<String>> => omitted("angularStandardTolerance", "Option::is_none");
+    pub use_standard_tolerances: Option<std::boxed::Box<bool>> => omitted("useStandardTolerances", "Option::is_none");
+    pub export_standard_tolerances: Option<std::boxed::Box<bool>> => omitted("exportStandardTolerances", "Option::is_none");
+    pub linear_dimension_precision: Option<std::boxed::Box<i64>> => omitted("linearDimensionPrecision", "Option::is_none");
+    pub angular_dimension_precision: Option<std::boxed::Box<i64>> => omitted("angularDimensionPrecision", "Option::is_none");
+    pub dimension_display_type: Option<std::boxed::Box<String>> => omitted("dimensionDisplayType", "Option::is_none");
+    pub display_parameter_as_expression: Option<std::boxed::Box<bool>> => omitted("displayParameterAsExpression", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterSweepArgs is the request of [MethodParametersSetAllModelValueType]:\ndrive every toleranced parameter's model-value selection to one bound\n(nominal/lower/upper/median wire spellings) for limit-stack studies.\n```"]
+pub struct ParameterSweepArgs {
+    pub model_value_type: String => required("modelValueType");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterSweepResult reports how many toleranced parameters the sweep moved.\n```"]
+pub struct ParameterSweepResult {
+    pub affected: i64 => required("affected");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterToleranceArgs is the request of [MethodParametersSetTolerance].\nMode is one of \"default\", \"deviation\", \"symmetric\", \"limits\", \"min\", \"max\",\n\"fits\", \"basic\", \"reference\". Upper/Lower are unit-bearing expressions in the\nparameter's unit (e.g. \"0.1 mm\"): deviation takes both as deviations from\nnominal, symmetric takes Upper as the ± band, limits takes both as absolute\nlimit values, and the remaining modes take none.\n\nHole/Shaft are ISO limits-and-fits class strings (e.g. \"H7\"/\"g6\") for the\n\"fits\" mode (#1848): at least one is required. The class matching the\ndimensioned feature drives the band — the Hole class when present, else the\nShaft class (hole-basis convention) — and both strings are recorded for the\nfit annotation. \"basic\" and \"reference\" take no operands (zero band).\n```"]
+pub struct ParameterToleranceArgs {
+    pub name: String => required("name");
+    pub mode: String => required("mode");
+    pub upper: String => omitted("upper", "crate::json::is_zero");
+    pub lower: String => omitted("lower", "crate::json::is_zero");
+    pub hole: String => omitted("hole", "crate::json::is_zero");
+    pub shaft: String => omitted("shaft", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nParameterUpdateArgs is the request of [MethodParametersUpdate]: presentation\nand exposure mutations for one parameter. Nil fields are left unchanged.\nDisplayFormat and ModelValueType take wire spellings; CustomPropertyFormat\nreplaces the whole format when present. DisabledActionTypes, when present,\nreplaces the whole disabled-action mask with the given list of action\nspellings (types.ActionType.Names(); an empty list clears it) — #1853.\n```"]
 pub struct ParameterUpdateArgs {
     pub name: String => required("name");
@@ -350,116 +455,5 @@ pub struct ProgressCancelledEvent {
 #[doc = "```text\nalways EventProgressCancelled\n```"]
     pub type_: String => required("type");
     pub id: i64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProjectCutEdgesArgs is the request of [MethodSketchProjectCutEdges]: project the section\ncurves where the sketch plane cuts the part solid, as associative reference geometry — one\nprojected curve per section loop (the reference CAD API's PlanarSketch.ProjectedCuts, #1873).\n```"]
-pub struct ProjectCutEdgesArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProjectGeometryArgs is the request of [MethodSketchProject]: project the part topology\nreferenced by Refs (edge/vertex reference-key strings) onto the sketch plane. Mode is\n\"reference\" (associative reference geometry, default) or \"include\" (projected as\nordinary sketch geometry). Each ref becomes a projected point (vertex) or curve (edge).\n```"]
-pub struct ProjectGeometryArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub refs: Option<Vec<String>> => required("refs");
-    pub mode: String => omitted("mode", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProjectGeometryResult is the response of [MethodSketchProject]: the ids of the created\nprojected entities and whether every reference resolved. Shared by the cut-edge and\nsilhouette projection methods (#1873).\n```"]
-pub struct ProjectGeometryResult {
-    pub created: Option<Vec<u64>> => required("created");
-    pub healthy: bool => required("healthy");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProjectSilhouetteArgs is the request of [MethodSketchProjectSilhouette]: project the\nsilhouette of the face with reference key FaceRef onto the sketch plane, viewed along the\nplane normal (the reference CAD API's PlanarSketch.AddBySilhouette, #1873). ProximityPoint ([x,y,z] model\ncm) selects which silhouette loop when a face has several — the one nearest the point.\nIncludeBoundary keeps silhouette runs that coincide with the face's own edges.\n```"]
-pub struct ProjectSilhouetteArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub face_ref: String => required("faceRef");
-    pub proximity_point: Option<Vec<f64>> => finite("proximityPoint");
-    pub include_boundary: bool => omitted("includeBoundary", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPromptAnsweredEvent is the push event (type [EventPromptAnswered]) fired when the\nuser answers a pending prompt; Remembered reports they chose to keep the answer.\n```"]
-pub struct PromptAnsweredEvent {
-#[doc = "```text\nalways EventPromptAnswered\n```"]
-    pub type_: String => required("type");
-    pub id: String => required("id");
-    pub answer: String => required("answer");
-    pub remembered: bool => omitted("remembered", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPropertyChangedEvent is the JSON shape of the [EventPropertyChanged] push event: a document\nobject's property changed (e.g. suppression toggled, a sketch setting edited). Kind and Key\nidentify the object as in [ObjectRenamedEvent]; Property names the property (e.g. \"suppressed\");\nOldValue/NewValue are its prior and new values rendered as strings (a bool as \"true\"/\"false\"), so\none generic event carries any property without a bespoke DTO per setting.\n```"]
-pub struct PropertyChangedEvent {
-#[doc = "```text\nalways EventPropertyChanged\n```"]
-    pub type_: String => required("type");
-    pub document: u64 => required("document");
-    pub kind: crate::types::ObjectKind => required("kind");
-    pub key: String => omitted("key", "crate::json::is_zero");
-    pub property: String => required("property");
-    pub old_value: String => omitted("oldValue", "crate::json::is_zero");
-    pub new_value: String => omitted("newValue", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPropertyInfo is the JSON shape of one document property: its set, name, and typed value.\nFromParameter names the model parameter a property was exposed from (the iProperty bridge),\nempty for a directly authored property.\n```"]
-pub struct PropertyInfo {
-    pub set: String => required("set");
-    pub name: String => required("name");
-    pub value: crate::types::Variant => raw(rename = "value");
-    pub from_parameter: String => omitted("fromParameter", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPropertyResult is the response of [MethodDocumentsGetProperty] / [MethodDocumentsSetProperty]:\nthe addressed property's current state.\n```"]
-pub struct PropertyResult {
-    pub property: crate::wire::PropertyInfo => required("property");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPunchesResult is the reply of listPunches: every punch instance developed into the flat.\n```"]
-pub struct PunchesResult {
-    pub punches: Option<Vec<crate::wire::FlatPunchInfo>> => required("punches");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRectangularPatternFeatureArgs is the args object for a [FeatureKindPatternRectangular]\n[MethodFeaturesAdd] call: replicate SourceFeatures on a grid. CountX/CountY are the per-\ndirection counts; CountXExpr/CountYExpr are their parameter-expression forms (when set,\nthey supersede the numeric counts) (#189). StepX/StepY are the per-direction spacing\nvectors [x,y,z] in cm (StepY optional for a 1-D pattern).\n```"]
-pub struct RectangularPatternFeatureArgs {
-    pub source_features: Option<Vec<String>> => required("sourceFeatures");
-    pub count_x: i64 => omitted("countX", "crate::json::is_zero");
-    pub count_y: i64 => omitted("countY", "crate::json::is_zero");
-    pub count_x_expr: String => omitted("countXExpr", "crate::json::is_zero");
-    pub count_y_expr: String => omitted("countYExpr", "crate::json::is_zero");
-    pub step_x: Option<Vec<f64>> => omitted_finite("stepX", "crate::json::slice_is_empty");
-    pub step_y: Option<Vec<f64>> => omitted_finite("stepY", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRedefineWorkPlaneArgs is the request of [MethodWorkPlanesRedefine]: edit a placed user work\nplane in place. Index selects the plane (its position in List). Scalars sets editable\ndistances/angles; Repick re-points reference slots at new geometry. AutoResize and Grounded, when\nnon-nil, set those display/associativity flags; Size, when set, fixes the displayed rectangle\nextents (two corners [x,y,z] cm). All are optional and applied together, then the part recomputes\n(#1851).\n```"]
-pub struct RedefineWorkPlaneArgs {
-    pub index: i64 => required("index");
-    pub scalars: Option<Vec<crate::wire::ScalarEdit>> => omitted("scalars", "crate::json::slice_is_empty");
-    pub repick: Option<Vec<crate::wire::SlotRepick>> => omitted("repick", "crate::json::slice_is_empty");
-#[doc = "```text\n#1851\n```"]
-    pub auto_resize: Option<std::boxed::Box<bool>> => omitted("autoResize", "Option::is_none");
-#[doc = "```text\n#1851\n```"]
-    pub grounded: Option<std::boxed::Box<bool>> => omitted("grounded", "Option::is_none");
-#[doc = "```text\ntwo corners [x,y,z] cm (#1851)\n```"]
-    pub size: Option<Vec<Option<Vec<f64>>>> => omitted_finite("size", "crate::json::slice_is_empty");
 }
 }

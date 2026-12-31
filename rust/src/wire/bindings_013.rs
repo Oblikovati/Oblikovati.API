@@ -4,6 +4,79 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nListAddInsResult is the response of [MethodAddInsList], in registration order.\n```"]
+pub struct ListAddInsResult {
+    pub add_ins: Option<Vec<crate::wire::AddInInfo>> => required("addIns");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListAppearancesResult is the [MethodAppearancesList] response.\n```"]
+pub struct ListAppearancesResult {
+    pub appearances: Option<Vec<crate::wire::AppearanceInfo>> => required("appearances");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListAttachmentsArgs is the request of [MethodDocumentsListAttachments].\n```"]
+pub struct ListAttachmentsArgs {
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListAttachmentsResult is the response of [MethodDocumentsListAttachments].\n```"]
+pub struct ListAttachmentsResult {
+    pub attachments: Option<Vec<crate::wire::AttachmentInfo>> => required("attachments");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListAttributeSetsArgs is the request of [MethodAttributesListSets]: the document whose attribute\nset names to enumerate.\n```"]
+pub struct ListAttributeSetsArgs {
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListAttributeSetsResult is the response of [MethodAttributesListSets]: the set names, sorted.\n```"]
+pub struct ListAttributeSetsResult {
+    pub sets: Option<Vec<String>> => required("sets");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListAttributesArgs is the request of [MethodAttributesList]: every attribute on the document, or\nonly those in Set when it is non-empty. By default it lists the document-scoped attributes;\nset Target to list a specific entity's attributes, or set AllTargets to list every attribute on\nevery target (each carrying its Target in the result).\n```"]
+pub struct ListAttributesArgs {
+    pub document: u64 => required("document");
+    pub set: String => omitted("set", "crate::json::is_zero");
+    pub target: String => omitted("target", "crate::json::is_zero");
+    pub all_targets: bool => omitted("allTargets", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListAttributesResult is the response of [MethodAttributesList]: the matching attributes in set\nthen insertion order.\n```"]
+pub struct ListAttributesResult {
+    pub attributes: Option<Vec<crate::wire::AttributeInfo>> => required("attributes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListBindingsResult is the response of [MethodKeymapList]: the full catalog, in a\nstable display order (commands first in registration order, then built-ins).\n```"]
+pub struct ListBindingsResult {
+    pub bindings: Option<Vec<crate::wire::BindingInfo>> => required("bindings");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListBlockDefinitionsResult is the response of [MethodSketchBlockDefinitionList]:\nevery block definition of the active part's component definition.\n```"]
+pub struct ListBlockDefinitionsResult {
+    pub definitions: Option<Vec<crate::wire::SketchBlockDefinitionInfo>> => required("definitions");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nListBlockInstancesResult is the response of [MethodSketchListBlockInstances].\n```"]
 pub struct ListBlockInstancesResult {
     pub instances: Option<Vec<crate::wire::SketchBlockInfo>> => required("instances");
@@ -387,71 +460,5 @@ generated_dto! {
 #[doc = "```text\nListWebViewsResult is the response of [MethodDialogsListWebViews], in creation\norder — the WebView(s) enumeration.\n```"]
 pub struct ListWebViewsResult {
     pub views: Option<Vec<crate::wire::WebDialogSpec>> => required("views");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWorkAxesArgs is the (optional) request of [MethodWorkAxesList]. An empty request lists the\nactive part/assembly's own datum axes, hiding construction axes. Occurrence, when set, is an\nassembly occurrence path (instance names, top-down) whose component's datum axes are listed\ninstead, each returned as an occurrence-qualified ref (\"occ/<path>/axis/N\") resolved through\nthat occurrence's context transform (#1857). IncludeConstruction, when true, also lists\nconstruction (hidden, consumer-tied) axes (#1849).\n```"]
-pub struct ListWorkAxesArgs {
-    pub occurrence: Option<Vec<String>> => omitted("occurrence", "crate::json::slice_is_empty");
-    pub include_construction: bool => omitted("includeConstruction", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWorkAxesResult is the response of [MethodWorkAxesList].\n```"]
-pub struct ListWorkAxesResult {
-    pub axes: Option<Vec<crate::wire::WorkAxisInfo>> => required("axes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWorkPlanesArgs is the (optional) request of [MethodWorkPlanesList]. An empty request lists\nthe active part/assembly's own datum planes, hiding construction planes. Occurrence, when set,\nis an assembly occurrence path (instance names, top-down) whose component's datum planes are\nlisted instead, each returned as an occurrence-qualified ref (\"occ/<path>/plane/N\") resolved\nthrough that occurrence's context transform (#1857). IncludeConstruction, when true, also lists\nconstruction (hidden, consumer-tied) planes (#1849).\n```"]
-pub struct ListWorkPlanesArgs {
-    pub occurrence: Option<Vec<String>> => omitted("occurrence", "crate::json::slice_is_empty");
-    pub include_construction: bool => omitted("includeConstruction", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWorkPlanesResult is the response of [MethodWorkPlanesList].\n```"]
-pub struct ListWorkPlanesResult {
-    pub planes: Option<Vec<crate::wire::WorkPlaneInfo>> => required("planes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWorkPointsArgs is the (optional) request of [MethodWorkPointsList]. An empty request lists\nthe active part/assembly's own datum points, hiding construction points. Occurrence, when set,\nis an assembly occurrence path (instance names, top-down) whose component's datum points are\nlisted instead, each returned as an occurrence-qualified ref (\"occ/<path>/point/N\") resolved\nthrough that occurrence's context transform (#1857). IncludeConstruction, when true, also lists\nconstruction (hidden, consumer-tied) points (#1849).\n```"]
-pub struct ListWorkPointsArgs {
-    pub occurrence: Option<Vec<String>> => omitted("occurrence", "crate::json::slice_is_empty");
-    pub include_construction: bool => omitted("includeConstruction", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWorkPointsResult is the response of [MethodWorkPointsList].\n```"]
-pub struct ListWorkPointsResult {
-    pub points: Option<Vec<crate::wire::WorkPointInfo>> => required("points");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWorkSurfacesResult is the response of [MethodWorkSurfacesList].\n```"]
-pub struct ListWorkSurfacesResult {
-    pub surfaces: Option<Vec<crate::wire::WorkSurfaceInfo>> => required("surfaces");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLoadEnvironmentImageArgs is the request of [MethodEnvironmentLoadImage]: the path to an\nequirectangular HDR file (.hdr) to use as the environment.\n```"]
-pub struct LoadEnvironmentImageArgs {
-    pub file_path: String => required("filePath");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLoadFullDocumentArgs identifies an express assembly to load with its components.\n```"]
-pub struct LoadFullDocumentArgs {
-    pub id: u64 => required("id");
 }
 }

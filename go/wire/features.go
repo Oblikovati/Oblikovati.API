@@ -69,6 +69,8 @@ type FeatureOutputs struct {
 	FaceKeys           []string `json:"faceKeys,omitempty"`
 	EdgeKeys           []string `json:"edgeKeys,omitempty"`
 	SupersededBodyKeys []string `json:"supersededBodyKeys,omitempty"`
+	// SurfaceReport has the values that a surface or curve feature measured on its result.
+	SurfaceReport *SurfaceReport `json:"surfaceReport,omitempty"`
 }
 
 // FeatureSlot describes one re-pickable geometric input of a placed feature — the edges

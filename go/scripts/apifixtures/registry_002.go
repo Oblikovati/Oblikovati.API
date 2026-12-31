@@ -9,6 +9,17 @@ import (
 )
 
 var fixtureGroup2 = []fixtureType{
+	{"types.BrepLoopDef", reflect.TypeFor[types.BrepLoopDef]()},
+	{"types.BrepLumpDef", reflect.TypeFor[types.BrepLumpDef]()},
+	{"types.BrepShellDef", reflect.TypeFor[types.BrepShellDef]()},
+	{"types.BrepSurfaceDef", reflect.TypeFor[types.BrepSurfaceDef]()},
+	{"types.BrepVertexDef", reflect.TypeFor[types.BrepVertexDef]()},
+	{"types.BrepWireDef", reflect.TypeFor[types.BrepWireDef]()},
+	{"types.BrowserNodeStatus", reflect.TypeFor[types.BrowserNodeStatus]()},
+	{"types.ButtonStyle", reflect.TypeFor[types.ButtonStyle]()},
+	{"types.CachedGraphicsStatusEnum", reflect.TypeFor[types.CachedGraphicsStatusEnum]()},
+	{"types.CalloutSeverity", reflect.TypeFor[types.CalloutSeverity]()},
+	{"types.Canvas2DKind", reflect.TypeFor[types.Canvas2DKind]()},
 	{"types.ChamferConcaveStrategy", reflect.TypeFor[types.ChamferConcaveStrategy]()},
 	{"types.ChamferType", reflect.TypeFor[types.ChamferType]()},
 	{"types.ClientGraphicsTypeEnum", reflect.TypeFor[types.ClientGraphicsTypeEnum]()},
@@ -78,15 +89,4 @@ var fixtureGroup2 = []fixtureType{
 	{"types.FlatPatternEdgeType", reflect.TypeFor[types.FlatPatternEdgeType]()},
 	{"types.FlatPatternFaceType", reflect.TypeFor[types.FlatPatternFaceType]()},
 	{"types.Geometric3DConstraintKind", reflect.TypeFor[types.Geometric3DConstraintKind]()},
-	{"types.GeometricCharacteristic", reflect.TypeFor[types.GeometricCharacteristic]()},
-	{"types.GeometricConstraintKind", reflect.TypeFor[types.GeometricConstraintKind]()},
-	{"types.GeometricEdgeRef", reflect.TypeFor[types.GeometricEdgeRef]()},
-	{"types.GeometryMoveableStatus", reflect.TypeFor[types.GeometryMoveableStatus]()},
-	{"types.GraphicsColorBinding", reflect.TypeFor[types.GraphicsColorBinding]()},
-	{"types.GraphicsLane", reflect.TypeFor[types.GraphicsLane]()},
-	{"types.GraphicsLineType", reflect.TypeFor[types.GraphicsLineType]()},
-	{"types.GraphicsNormalBinding", reflect.TypeFor[types.GraphicsNormalBinding]()},
-	{"types.GraphicsPointStyle", reflect.TypeFor[types.GraphicsPointStyle]()},
-	{"types.GraphicsPrimitiveKind", reflect.TypeFor[types.GraphicsPrimitiveKind]()},
-	{"types.GraphicsSelectabilityEnum", reflect.TypeFor[types.GraphicsSelectabilityEnum]()},
 }

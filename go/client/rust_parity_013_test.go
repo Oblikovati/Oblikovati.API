@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityInteractionSetNotice(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInteractionSetNotice})
+	checkGoGroup(t, c, "Interaction", "SetNotice")
+}
+
+func TestRustParityInteractionState(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInteractionState})
+	checkGoGroup(t, c, "Interaction", "State")
+}
+
+func TestRustParityInterferenceAnalyze(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInterferenceAnalyze})
+	checkGoGroup(t, c, "Interference", "Analyze")
+}
+
 func TestRustParityKeymapExport(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodKeymapExport})
 	checkGoGroup(t, c, "Keymap", "Export")
@@ -142,19 +157,4 @@ func TestRustParityMaterialsUpdate(t *testing.T) {
 func TestRustParityMessagesAddMessage(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodErrorsAddMessage})
 	checkGoGroup(t, c, "Messages", "AddMessage")
-}
-
-func TestRustParityMessagesBeginSection(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodErrorsBeginSection})
-	checkGoGroup(t, c, "Messages", "BeginSection")
-}
-
-func TestRustParityMessagesClear(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodErrorsClear})
-	checkGoGroup(t, c, "Messages", "Clear")
-}
-
-func TestRustParityMessagesEndSection(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodErrorsEndSection})
-	checkGoGroup(t, c, "Messages", "EndSection")
 }

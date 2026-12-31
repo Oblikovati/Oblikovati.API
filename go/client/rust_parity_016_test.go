@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityParametersSetAllModelValueType(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersSetAllModelValueType})
+	checkGoGroup(t, c, "Parameters", "SetAllModelValueType")
+}
+
+func TestRustParityParametersSetDerivedTableLinked(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersDerivedTablesSetLinked})
+	checkGoGroup(t, c, "Parameters", "SetDerivedTableLinked")
+}
+
+func TestRustParityParametersSetExpressionList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersSetExpressionList})
+	checkGoGroup(t, c, "Parameters", "SetExpressionList")
+}
+
+func TestRustParityParametersSetGroupDisplayName(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersGroupsSetDisplayName})
+	checkGoGroup(t, c, "Parameters", "SetGroupDisplayName")
+}
+
 func TestRustParityParametersSetSettings(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodParametersSetSettings})
 	checkGoGroup(t, c, "Parameters", "SetSettings")
@@ -137,24 +157,4 @@ func TestRustParityPointCloudsNearestPoint(t *testing.T) {
 func TestRustParityPointCloudsSetCropActive(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPointCloudsSetCropActive})
 	checkGoGroup(t, c, "PointClouds", "SetCropActive")
-}
-
-func TestRustParityPointCloudsSetDensity(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsSetDensity})
-	checkGoGroup(t, c, "PointClouds", "SetDensity")
-}
-
-func TestRustParityPointCloudsSetDisplayMode(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsSetDisplayMode})
-	checkGoGroup(t, c, "PointClouds", "SetDisplayMode")
-}
-
-func TestRustParityPointCloudsSetScale(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsSetScale})
-	checkGoGroup(t, c, "PointClouds", "SetScale")
-}
-
-func TestRustParityPointCloudsSetTransform(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsSetTransform})
-	checkGoGroup(t, c, "PointClouds", "SetTransform")
 }
