@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityParametersRename(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersRename})
+	checkGoGroup(t, c, "Parameters", "Rename")
+}
+
+func TestRustParityParametersSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersSet})
+	checkGoGroup(t, c, "Parameters", "Set")
+}
+
 func TestRustParityParametersSetAllModelValueType(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodParametersSetAllModelValueType})
 	checkGoGroup(t, c, "Parameters", "SetAllModelValueType")
@@ -147,14 +157,4 @@ func TestRustParityPointCloudsList(t *testing.T) {
 func TestRustParityPointCloudsListCrops(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPointCloudsListCrops})
 	checkGoGroup(t, c, "PointClouds", "ListCrops")
-}
-
-func TestRustParityPointCloudsNearestPoint(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsNearestPoint})
-	checkGoGroup(t, c, "PointClouds", "NearestPoint")
-}
-
-func TestRustParityPointCloudsSetCropActive(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsSetCropActive})
-	checkGoGroup(t, c, "PointClouds", "SetCropActive")
 }

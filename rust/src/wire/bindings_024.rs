@@ -4,6 +4,57 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetPointCloudScaleArgs is the request of [MethodPointCloudsSetScale]: the new uniform\ncloud→model scale, which must be positive.\n```"]
+pub struct SetPointCloudScaleArgs {
+    pub name: String => required("name");
+    pub scale: f64 => finite("scale");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetPointCloudTransformArgs is the request of [MethodPointCloudsSetTransform]: the new\ncloud→model placement.\n```"]
+pub struct SetPointCloudTransformArgs {
+    pub name: String => required("name");
+    pub transform: crate::types::Matrix => raw(rename = "transform");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetPointCloudVisibleArgs is the request of [MethodPointCloudsSetVisible].\n```"]
+pub struct SetPointCloudVisibleArgs {
+    pub name: String => required("name");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetPositionalOverrideArgs overrides a constraint's or joint's value within a positional\nrepresentation (IsJoint selects which relationship id space the id is in).\n```"]
+pub struct SetPositionalOverrideArgs {
+    pub rep: u64 => required("rep");
+    pub relationship: u64 => required("relationship");
+    pub is_joint: bool => omitted("isJoint", "crate::json::is_zero");
+    pub value: f64 => finite("value");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetPropertyArgs is the request of [MethodDocumentsSetProperty]: create or replace the named\nproperty in the set with the typed value (the set is created if it is a custom set name not\namong the standard sets). Address by document session id.\n```"]
+pub struct SetPropertyArgs {
+    pub document: u64 => required("document");
+    pub set: String => required("set");
+    pub name: String => required("name");
+    pub value: crate::types::Variant => raw(rename = "value");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetSettingsArgs edits the flat-pattern settings.\n```"]
+pub struct SetSettingsArgs {
+    pub defer_update: bool => omitted("deferUpdate", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetSheetMetalStyleArgs edits the active rule. Every field is optional: an empty length\nexpression (or zero KFactor) leaves that property unchanged, so a caller can nudge a\nsingle property without restating the whole rule.\n```"]
 pub struct SetSheetMetalStyleArgs {
     pub thickness: String => omitted("thickness", "crate::json::is_zero");
@@ -395,67 +446,5 @@ generated_dto! {
 #[doc = "```text\nSketch3DArgs is the request of the per-3D-sketch methods that take only a target:\n[MethodSketch3DGet], [MethodSketch3DEdit], [MethodSketch3DExitEdit],\n[MethodSketch3DSolve], [MethodSketch3DDelete], [MethodSketch3DEntities],\n[MethodSketch3DConstraints], [MethodSketch3DDimensions],\n[MethodSketch3DConstraintStatus]. SketchIndex is the sketch's index in the active\npart's 3D-sketch collection (as returned by [MethodSketch3DCreate]/[MethodSketch3DList]).\n```"]
 pub struct Sketch3DArgs {
     pub sketch_index: i64 => required("sketchIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketch3DEntityInfo is one enumerated entity from [MethodSketch3DEntities]: its index,\nsession id, kind ([oblikovati.org/api/types.Sketch3DEntityKind]), construction\nflag, the defining points (each [x,y,z] in model database units, cm), and a radius for\ncircular kinds (0 otherwise). MoveableStatus answers whether interactive tools may\ndrag the entity ([oblikovati.org/api/types.GeometryMoveableStatus] wire spelling —\nM06-F11, Oblikovati/Oblikovati#626).\n```"]
-pub struct Sketch3DEntityInfo {
-    pub index: i64 => required("index");
-    pub id: u64 => required("id");
-    pub kind: String => required("kind");
-    pub construction: bool => omitted("construction", "crate::json::is_zero");
-    pub points: Option<Vec<Option<Vec<f64>>>> => omitted_finite("points", "crate::json::slice_is_empty");
-    pub radius: f64 => omitted_finite("radius", "crate::json::is_zero");
-#[doc = "```text\nReferenceKey is the entity's persistent reference key (Oblikovati/Oblikovati#153): a\ndocument-scoped UUID stable across save/load and edits, unlike the session ID. Store\nit to refer to this entity durably; rebind it with [MethodSketchResolveReference].\n```"]
-    pub reference_key: String => omitted("referenceKey", "crate::json::is_zero");
-    pub moveable_status: String => omitted("moveableStatus", "crate::json::is_zero");
-#[doc = "```text\nCoordinateSystem reports an equation curve's coordinate system (cylindrical/spherical),\nabsent for a Cartesian curve and every other kind, so a round-trip preserves it (#1846).\n```"]
-    pub coordinate_system: String => omitted("coordinateSystem", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketch3DInfo is one row of [MethodSketch3DList] and the result of [MethodSketch3DGet]:\na 3D sketch's identity, visibility, entity count, remaining DOF, edit state, health,\nand the display/solve overrides (dimensions-visible, color, defer).\n```"]
-pub struct Sketch3DInfo {
-    pub index: i64 => required("index");
-    pub name: String => required("name");
-    pub visible: bool => required("visible");
-    pub dimensions_visible: bool => required("dimensionsVisible");
-    pub entity_count: i64 => required("entityCount");
-    pub dof: i64 => required("dof");
-    pub editing: bool => required("editing");
-    pub healthy: bool => required("healthy");
-#[doc = "```text\nShared reports the \"share sketch\" flag. (A 3D sketch's consumed/ownedBy state\nawaits the 3D path→sketch dependency link; see the 2D [SketchInfo] for those notions.)\n```"]
-    pub shared: bool => omitted("shared", "crate::json::is_zero");
-    pub color: String => omitted("color", "crate::json::is_zero");
-    pub defer_updates: bool => omitted("deferUpdates", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchArgs is the request of the per-sketch methods that take only a target:\n[MethodSketchGet], [MethodSketchEdit], [MethodSketchExitEdit], [MethodSketchSolve],\n[MethodSketchDelete], [MethodSketchEntities], [MethodSketchConstraints],\n[MethodSketchDimensions]. SketchIndex is the sketch's index in the active part's\nsketch collection (as returned by [MethodSketchCreate] / [MethodSketchList]).\n```"]
-pub struct SketchArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchAxisAlignment assigns the in-plane projection of a referenced axis to\neither sketch X or sketch Y. Axis uses the same reference keys as\n[SketchOrientation], or a persistent sketch-line reference key. Reverse\nchanges the chosen direction. A reference whose\nprojection cannot define an in-plane direction is rejected.\nExample: `wire.SketchAxisAlignment{Axis: \"origin/axis/x\", AxisIsX: true}`.\n```"]
-pub struct SketchAxisAlignment {
-    pub axis: String => required("axis");
-    pub axis_is_x: bool => required("axisIsX");
-    pub reverse: bool => required("reverse");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchBlockDefinitionInfo is one row of [MethodSketchBlockDefinitionList] and\nthe result of [MethodSketchBlockDefinitionCreate]: the definition's identity\nplus how much geometry it holds and how widely it is instanced.\n```"]
-pub struct SketchBlockDefinitionInfo {
-    pub index: i64 => required("index");
-    pub name: String => required("name");
-    pub entity_count: i64 => required("entityCount");
-    pub instance_count: i64 => required("instanceCount");
-    pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
 }
 }

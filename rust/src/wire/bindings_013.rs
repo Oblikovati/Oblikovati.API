@@ -4,6 +4,69 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nLightInfo is the JSON shape of one scene light — the element of [LightListResult] and the\npayload of [MethodLightingAddLight] / [MethodLightingSetLight]. Direction/Position are\nworld-space (cm); Color is the light color and Intensity scales it.\n```"]
+pub struct LightInfo {
+    pub index: i64 => required("index");
+    pub light_type: crate::types::LightTypeEnum => required("lightType");
+    pub light_definition_type: crate::types::LightDefinitionTypeEnum => required("definitionType");
+    pub on: bool => required("on");
+    pub color: crate::types::Rgba => required("color");
+    pub intensity: f64 => finite("intensity");
+    pub direction: crate::types::Vector => raw(rename = "direction");
+    pub position: crate::types::Point => raw(rename = "position");
+    pub spot_inner_angle: f64 => finite("spotInnerAngle");
+    pub spot_outer_angle: f64 => finite("spotOuterAngle");
+    pub attenuation: [f64; 3] => finite("attenuation");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLightListResult is the response of [MethodLightingListLights].\n```"]
+pub struct LightListResult {
+    pub lights: Option<Vec<crate::wire::LightInfo>> => required("lights");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLightingStyleInfo is one entry of [LightingStyleListResult]: a selectable style and whether\nit is the active one.\n```"]
+pub struct LightingStyleInfo {
+    pub name: String => required("name");
+    pub active: bool => required("active");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLightingStyleListResult is the response of [MethodLightingListStyles].\n```"]
+pub struct LightingStyleListResult {
+    pub styles: Option<Vec<crate::wire::LightingStyleInfo>> => required("styles");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLightingStyleView is the JSON shape of the active lighting style — the response of\n[MethodLightingGetStyle] and [MethodLightingSetStyle].\n```"]
+pub struct LightingStyleView {
+    pub name: String => required("name");
+    pub style_type: crate::types::LightingStyleTypeEnum => required("styleType");
+    pub ambience: f64 => finite("ambience");
+    pub brightness: f64 => finite("brightness");
+    pub exposure: f64 => finite("exposure");
+    pub ibl_brightness: f64 => finite("iblBrightness");
+    pub ibl_rotation: f64 => finite("iblRotation");
+    pub shadow_density: f64 => finite("shadowDensity");
+    pub shadow_softness: f64 => finite("shadowSoftness");
+    pub shadow_dir: crate::types::ShadowDirectionEnum => required("shadowDirection");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLineStyleInfo is the JSON shape of a drawing line style.\n```"]
+pub struct LineStyleInfo {
+    pub name: String => required("name");
+    pub weight_mm: f64 => finite("weightMm");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nListAddInsResult is the response of [MethodAddInsList], in registration order.\n```"]
 pub struct ListAddInsResult {
     pub add_ins: Option<Vec<crate::wire::AddInInfo>> => required("addIns");
@@ -393,72 +456,5 @@ generated_dto! {
 #[doc = "```text\nListSketches3DResult is the response of [MethodSketch3DList].\n```"]
 pub struct ListSketches3DResult {
     pub sketches: Option<Vec<crate::wire::Sketch3DInfo>> => required("sketches");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListSketchesResult is the response of [MethodSketchList].\n```"]
-pub struct ListSketchesResult {
-    pub sketches: Option<Vec<crate::wire::SketchInfo>> => required("sketches");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListStandardsResult is the response of [MethodDrawingStylesListStandards]: the available\ndrafting standards and the active one.\n```"]
-pub struct ListStandardsResult {
-    pub standards: Option<Vec<String>> => required("standards");
-    pub active: String => required("active");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListThemesResult is the response of [MethodThemeList].\n```"]
-pub struct ListThemesResult {
-    pub themes: Option<Vec<crate::wire::ThemeSummary>> => required("themes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListViewFramesResult is the response of [MethodWindowsListFrames].\n```"]
-pub struct ListViewFramesResult {
-    pub frames: Option<Vec<crate::wire::ViewFrameInfo>> => required("frames");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListViewTabsResult is the response of [MethodWindowsListTabs], in strip order.\n```"]
-pub struct ListViewTabsResult {
-    pub tabs: Option<Vec<crate::wire::ViewTabInfo>> => required("tabs");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListViewportLegendsResult is the response of [MethodClientGraphicsListLegends].\n```"]
-pub struct ListViewportLegendsResult {
-    pub legends: Option<Vec<crate::wire::ViewportLegendSpec>> => required("legends");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListViewsArgs is the request of [MethodViewsList]: which document to enumerate.\n```"]
-pub struct ListViewsArgs {
-#[doc = "```text\n0 ⇒ active document\n```"]
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListViewsResult is the response of [MethodViewsList]: every view of a document, which\none is active, and the current tiling layout.\n```"]
-pub struct ListViewsResult {
-    pub views: Option<Vec<crate::wire::ViewInfo>> => required("views");
-    pub active_index: i64 => required("activeIndex");
-    pub layout: crate::types::ViewLayout => required("layout");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListWebViewsResult is the response of [MethodDialogsListWebViews], in creation\norder — the WebView(s) enumeration.\n```"]
-pub struct ListWebViewsResult {
-    pub views: Option<Vec<crate::wire::WebDialogSpec>> => required("views");
 }
 }

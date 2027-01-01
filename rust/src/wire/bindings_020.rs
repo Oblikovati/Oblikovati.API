@@ -4,6 +4,66 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nParameterExpressionListArgs is the request of [MethodParametersSetExpressionList].\nAn empty Expressions clears the list, returning the parameter to single-valued.\n```"]
+pub struct ParameterExpressionListArgs {
+    pub name: String => required("name");
+    pub expressions: Option<Vec<String>> => omitted("expressions", "crate::json::slice_is_empty");
+    pub allow_custom_values: bool => omitted("allowCustomValues", "crate::json::is_zero");
+    pub custom_order: bool => omitted("customOrder", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterGroupAddArgs is the request of [MethodParametersGroupsAdd]. An empty\nDisplayName defaults to the internal name.\n```"]
+pub struct ParameterGroupAddArgs {
+    pub internal_name: String => required("internalName");
+    pub display_name: String => omitted("displayName", "crate::json::is_zero");
+    pub client_id: String => omitted("clientId", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterGroupDeleteArgs is the request of [MethodParametersGroupsDelete].\nDeleteParameters opts into the cascade that also deletes the member\nparameters; without it only the group goes, the members stay.\n```"]
+pub struct ParameterGroupDeleteArgs {
+    pub internal_name: String => required("internalName");
+    pub delete_parameters: bool => omitted("deleteParameters", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterGroupDisplayNameArgs is the request of\n[MethodParametersGroupsSetDisplayName]: the group's editable display name.\nThe internal name can never change.\n```"]
+pub struct ParameterGroupDisplayNameArgs {
+    pub internal_name: String => required("internalName");
+    pub display_name: String => required("displayName");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterGroupInfo is the JSON shape of one custom parameter group: the\nimmutable internal name that identifies it, the editable display name, the\nowning client id (add-in provenance, empty for user-created groups), and the\nmember parameter names in collection order.\n```"]
+pub struct ParameterGroupInfo {
+    pub internal_name: String => required("internalName");
+    pub display_name: String => required("displayName");
+    pub client_id: String => omitted("clientId", "crate::json::is_zero");
+    pub members: Option<Vec<String>> => omitted("members", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterGroupMemberArgs is the request of [MethodParametersGroupsAddMember]\n/ [MethodParametersGroupsRemoveMember]: one parameter (by name) and the group\nit joins or leaves.\n```"]
+pub struct ParameterGroupMemberArgs {
+    pub internal_name: String => required("internalName");
+    pub parameter: String => required("parameter");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterImportArgs is the request of [MethodParametersImport]: a\nparameter-set XML document. Import validates names, expressions, and units\nbefore touching the model and rejects the whole set naming the offending\nentry.\n```"]
+pub struct ParameterImportArgs {
+    pub xml: String => required("xml");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nParameterImportResult reports what the import did: parameters newly created\nand existing parameters whose expression or metadata changed.\n```"]
 pub struct ParameterImportResult {
     pub added: i64 => required("added");
@@ -399,61 +459,5 @@ generated_dto! {
 #[doc = "```text\nResult envelopes.\n```"]
 pub struct PositionalsResult {
     pub representations: Option<Vec<crate::wire::PositionalInfo>> => required("representations");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPressKeyArgs is the request of [MethodViewportKey]: a key to deliver to the running command.\n\nKey is the key's name — \"Escape\", \"Enter\", \"Delete\" — matching what the host's own input layer\nreports. Escape and Enter are the two that matter most: they are how a variable-length command\n(a continuous line chain, a spline) says it is finished.\n```"]
-pub struct PressKeyArgs {
-    pub key: String => required("key");
-    pub shift: bool => omitted("shift", "crate::json::is_zero");
-    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
-    pub alt: bool => omitted("alt", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPressKeyResult is the response of [MethodViewportKey]: the command still running after the key,\nempty when the key ended it.\n```"]
-pub struct PressKeyResult {
-    pub active_tool: String => required("activeTool");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProblemEntityInfo is one offending entity of a failed validity check.\n```"]
-pub struct ProblemEntityInfo {
-    pub kind: String => required("kind");
-    pub key: String => required("key");
-    pub transient_key: u64 => required("transientKey");
-    pub issue: String => required("issue");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProfile3DInfo is one enumerated profile from [MethodSketch3DProfiles]: a closed, planar\nloop of the 3D sketch. Index feeds a planar-section feature; Area is the enclosed area\n(model cm²); Normal is the loop plane's unit normal [x,y,z]; Vertices is the number of\nloop vertices.\n```"]
-pub struct Profile3DInfo {
-    pub index: i64 => required("index");
-    pub area: f64 => finite("area");
-    pub normal: Option<Vec<f64>> => finite("normal");
-    pub vertices: i64 => required("vertices");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProfileInfo is one enumerated profile from [MethodSketchProfiles]: its index, enclosed\narea (sketch-plane cm², holes subtracted), whether it is closed (a solid-extrudable\nregion), and the number of hole loops it contains. The Index feeds features.add's\nprofileIndex.\n```"]
-pub struct ProfileInfo {
-    pub index: i64 => required("index");
-    pub area: f64 => finite("area");
-    pub closed: bool => required("closed");
-    pub holes: i64 => required("holes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProgressCancelledEvent is the push event (type [EventProgressCancelled]) fired\nwhen the user cancels a progress bar.\n```"]
-pub struct ProgressCancelledEvent {
-#[doc = "```text\nalways EventProgressCancelled\n```"]
-    pub type_: String => required("type");
-    pub id: i64 => required("id");
 }
 }

@@ -4,6 +4,62 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nPressKeyArgs is the request of [MethodViewportKey]: a key to deliver to the running command.\n\nKey is the key's name — \"Escape\", \"Enter\", \"Delete\" — matching what the host's own input layer\nreports. Escape and Enter are the two that matter most: they are how a variable-length command\n(a continuous line chain, a spline) says it is finished.\n```"]
+pub struct PressKeyArgs {
+    pub key: String => required("key");
+    pub shift: bool => omitted("shift", "crate::json::is_zero");
+    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
+    pub alt: bool => omitted("alt", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPressKeyResult is the response of [MethodViewportKey]: the command still running after the key,\nempty when the key ended it.\n```"]
+pub struct PressKeyResult {
+    pub active_tool: String => required("activeTool");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nProblemEntityInfo is one offending entity of a failed validity check.\n```"]
+pub struct ProblemEntityInfo {
+    pub kind: String => required("kind");
+    pub key: String => required("key");
+    pub transient_key: u64 => required("transientKey");
+    pub issue: String => required("issue");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nProfile3DInfo is one enumerated profile from [MethodSketch3DProfiles]: a closed, planar\nloop of the 3D sketch. Index feeds a planar-section feature; Area is the enclosed area\n(model cm²); Normal is the loop plane's unit normal [x,y,z]; Vertices is the number of\nloop vertices.\n```"]
+pub struct Profile3DInfo {
+    pub index: i64 => required("index");
+    pub area: f64 => finite("area");
+    pub normal: Option<Vec<f64>> => finite("normal");
+    pub vertices: i64 => required("vertices");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nProfileInfo is one enumerated profile from [MethodSketchProfiles]: its index, enclosed\narea (sketch-plane cm², holes subtracted), whether it is closed (a solid-extrudable\nregion), and the number of hole loops it contains. The Index feeds features.add's\nprofileIndex.\n```"]
+pub struct ProfileInfo {
+    pub index: i64 => required("index");
+    pub area: f64 => finite("area");
+    pub closed: bool => required("closed");
+    pub holes: i64 => required("holes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nProgressCancelledEvent is the push event (type [EventProgressCancelled]) fired\nwhen the user cancels a progress bar.\n```"]
+pub struct ProgressCancelledEvent {
+#[doc = "```text\nalways EventProgressCancelled\n```"]
+    pub type_: String => required("type");
+    pub id: i64 => required("id");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nProjectCutEdgesArgs is the request of [MethodSketchProjectCutEdges]: project the section\ncurves where the sketch plane cuts the part solid, as associative reference geometry — one\nprojected curve per section loop (the reference CAD API's PlanarSketch.ProjectedCuts, #1873).\n```"]
 pub struct ProjectCutEdgesArgs {
     pub sketch_index: i64 => required("sketchIndex");
@@ -396,58 +452,5 @@ pub struct ResolveSketchReferenceResult {
     pub kind: String => omitted("kind", "crate::json::is_zero");
     pub sketch_index: i64 => required("sketchIndex");
     pub entity_id: u64 => omitted("entityId", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResolveThreadArgs is the request of [MethodThreadsResolve]: a designation\n(e.g. \"M8x1.25\", \"1/4-20\") with the optional tolerance class, handedness,\ninternal/external side, and the tapered (pipe thread) flag carried per the\nreference's StandardThreadInfo/TaperedThreadInfo split.\n```"]
-pub struct ResolveThreadArgs {
-    pub designation: String => required("designation");
-    pub class: String => omitted("class", "crate::json::is_zero");
-    pub internal: bool => omitted("internal", "crate::json::is_zero");
-    pub left_handed: bool => omitted("leftHanded", "crate::json::is_zero");
-    pub tapered: bool => omitted("tapered", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRetrievableDimensionInfo is one candidate model dimension a view can retrieve: its source parameter\nname, current value (mm) and the sheet position of its midpoint (#1991).\n```"]
-pub struct RetrievableDimensionInfo {
-    pub name: String => required("name");
-    pub value_mm: f64 => finite("valueMm");
-    pub sheet_x: f64 => finite("sheetX");
-    pub sheet_y: f64 => finite("sheetY");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRetrievableDimensionsResult is the reply of [MethodDrawingDimensionsListRetrievable]: the model's\nretrievable dimensions projected onto the view.\n```"]
-pub struct RetrievableDimensionsResult {
-    pub dimensions: Option<Vec<crate::wire::RetrievableDimensionInfo>> => required("dimensions");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRetrieveDimensionsArgs is the request of [MethodDrawingDimensionsRetrieve]: materialise the named\nmodel dimensions on the base view ViewName as retrieved drawing dimensions; an empty Names retrieves\nevery model dimension. OffsetMM stands the dimension lines off the geometry (#1991).\n```"]
-pub struct RetrieveDimensionsArgs {
-    pub view_name: String => required("viewName");
-    pub names: Option<Vec<String>> => omitted("names", "crate::json::slice_is_empty");
-    pub offset_mm: f64 => omitted_finite("offsetMm", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRetrievedDimensionsResult is the reply of [MethodDrawingDimensionsRetrieve]: the drawing dimensions\ncreated, each flagged Retrieved with its RetrievedFrom back-reference.\n```"]
-pub struct RetrievedDimensionsResult {
-    pub dimensions: Option<Vec<crate::wire::DrawingDimensionInfo>> => required("dimensions");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRevisionTableRow is one row of a revision table: a revision identifier, its date, and a\ndescription of the change.\n```"]
-pub struct RevisionTableRow {
-    pub revision: String => required("revision");
-    pub date: String => omitted("date", "crate::json::is_zero");
-    pub description: String => omitted("description", "crate::json::is_zero");
 }
 }

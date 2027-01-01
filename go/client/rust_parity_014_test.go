@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityMaterialsUpdate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodMaterialsUpdate})
+	checkGoGroup(t, c, "Materials", "Update")
+}
+
+func TestRustParityMessagesAddMessage(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodErrorsAddMessage})
+	checkGoGroup(t, c, "Messages", "AddMessage")
+}
+
 func TestRustParityMessagesBeginSection(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodErrorsBeginSection})
 	checkGoGroup(t, c, "Messages", "BeginSection")
@@ -147,14 +157,4 @@ func TestRustParityModelStatesGetTable(t *testing.T) {
 func TestRustParityModelStatesList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelStatesList})
 	checkGoGroup(t, c, "ModelStates", "List")
-}
-
-func TestRustParityModelStatesRename(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelStatesRename})
-	checkGoGroup(t, c, "ModelStates", "Rename")
-}
-
-func TestRustParityModelStatesSetTable(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelStatesSetTable})
-	checkGoGroup(t, c, "ModelStates", "SetTable")
 }

@@ -9,6 +9,9 @@ import (
 )
 
 var fixtureGroup11 = []fixtureType{
+	{"wire.DynamicSectionSetArgs", reflect.TypeFor[wire.DynamicSectionSetArgs]()},
+	{"wire.DynamicSectionState", reflect.TypeFor[wire.DynamicSectionState]()},
+	{"wire.EdgesOfTypeArgs", reflect.TypeFor[wire.EdgesOfTypeArgs]()},
 	{"wire.EdgesResult", reflect.TypeFor[wire.EdgesResult]()},
 	{"wire.EditAssemblyFeatureArgs", reflect.TypeFor[wire.EditAssemblyFeatureArgs]()},
 	{"wire.EditCommittedEvent", reflect.TypeFor[wire.EditCommittedEvent]()},
@@ -86,7 +89,4 @@ var fixtureGroup11 = []fixtureType{
 	{"wire.FitPointCloudPlaneResult", reflect.TypeFor[wire.FitPointCloudPlaneResult]()},
 	{"wire.FlatBendLineInfo", reflect.TypeFor[wire.FlatBendLineInfo]()},
 	{"wire.FlatEdgeInfo", reflect.TypeFor[wire.FlatEdgeInfo]()},
-	{"wire.FlatFaceInfo", reflect.TypeFor[wire.FlatFaceInfo]()},
-	{"wire.FlatPatternInfo", reflect.TypeFor[wire.FlatPatternInfo]()},
-	{"wire.FlatPatternOrientationInfo", reflect.TypeFor[wire.FlatPatternOrientationInfo]()},
 }

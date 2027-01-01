@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchBlockDefinitions(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchBlockDefinitionList})
+	checkGoGroup(t, c, "Sketch", "BlockDefinitions")
+}
+
+func TestRustParitySketchBlockInstances(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchListBlockInstances})
+	checkGoGroup(t, c, "Sketch", "BlockInstances")
+}
+
 func TestRustParitySketchCommitMove(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchCommitMove})
 	checkGoGroup(t, c, "Sketch", "CommitMove")
@@ -147,14 +157,4 @@ func TestRustParitySketchPlanMove(t *testing.T) {
 func TestRustParitySketchPreviewCoordinateFrame(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchPreviewCoordinateFrame})
 	checkGoGroup(t, c, "Sketch", "PreviewCoordinateFrame")
-}
-
-func TestRustParitySketchProfiles(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchProfiles})
-	checkGoGroup(t, c, "Sketch", "Profiles")
-}
-
-func TestRustParitySketchProject(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchProject})
-	checkGoGroup(t, c, "Sketch", "Project")
 }

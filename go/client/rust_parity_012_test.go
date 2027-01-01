@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityFlatPatternMapEntity(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFlatPatternMapEntity})
+	checkGoGroup(t, c, "FlatPattern", "MapEntity")
+}
+
+func TestRustParityFlatPatternSetBendOrder(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFlatPatternSetBendOrder})
+	checkGoGroup(t, c, "FlatPattern", "SetBendOrder")
+}
+
 func TestRustParityFlatPatternSetSettings(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFlatPatternSetSettings})
 	checkGoGroup(t, c, "FlatPattern", "SetSettings")
@@ -147,14 +157,4 @@ func TestRustParityInteractionBeginPick(t *testing.T) {
 func TestRustParityInteractionCancelPick(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodInteractionCancelPick})
 	checkGoGroup(t, c, "Interaction", "CancelPick")
-}
-
-func TestRustParityInteractionGraphicsClear(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodInteractionGraphicsClear})
-	checkGoGroup(t, c, "InteractionGraphics", "Clear")
-}
-
-func TestRustParityInteractionGraphicsUpdate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodInteractionGraphicsUpdate})
-	checkGoGroup(t, c, "InteractionGraphics", "Update")
 }

@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParitySketch3DConstraints(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DConstraints})
+	checkGoGroup(t, c, "Sketch3D", "Constraints")
+}
+
+func TestRustParitySketch3DCreate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DCreate})
+	checkGoGroup(t, c, "Sketch3D", "Create")
+}
+
 func TestRustParitySketch3DDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketch3DDelete})
 	checkGoGroup(t, c, "Sketch3D", "Delete")
@@ -147,14 +157,4 @@ func TestRustParitySketchAddTextWith(t *testing.T) {
 func TestRustParitySketchAutoDimension(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchAutoDimension})
 	checkGoGroup(t, c, "Sketch", "AutoDimension")
-}
-
-func TestRustParitySketchBlockDefinitions(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchBlockDefinitionList})
-	checkGoGroup(t, c, "Sketch", "BlockDefinitions")
-}
-
-func TestRustParitySketchBlockInstances(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchListBlockInstances})
-	checkGoGroup(t, c, "Sketch", "BlockInstances")
 }

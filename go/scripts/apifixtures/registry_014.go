@@ -9,6 +9,9 @@ import (
 )
 
 var fixtureGroup14 = []fixtureType{
+	{"wire.MapEntityResult", reflect.TypeFor[wire.MapEntityResult]()},
+	{"wire.MarkingMenuItem", reflect.TypeFor[wire.MarkingMenuItem]()},
+	{"wire.MarkingMenuView", reflect.TypeFor[wire.MarkingMenuView]()},
 	{"wire.MassOverride", reflect.TypeFor[wire.MassOverride]()},
 	{"wire.MassPropertiesArgs", reflect.TypeFor[wire.MassPropertiesArgs]()},
 	{"wire.MassPropertiesResult", reflect.TypeFor[wire.MassPropertiesResult]()},
@@ -86,7 +89,4 @@ var fixtureGroup14 = []fixtureType{
 	{"wire.OffsetSketchArgs", reflect.TypeFor[wire.OffsetSketchArgs]()},
 	{"wire.OffsetSketchResult", reflect.TypeFor[wire.OffsetSketchResult]()},
 	{"wire.OpenDocumentArgs", reflect.TypeFor[wire.OpenDocumentArgs]()},
-	{"wire.OptionGroupView", reflect.TypeFor[wire.OptionGroupView]()},
-	{"wire.OrientationResult", reflect.TypeFor[wire.OrientationResult]()},
-	{"wire.OrientationsResult", reflect.TypeFor[wire.OrientationsResult]()},
 }

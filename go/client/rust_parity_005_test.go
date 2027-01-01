@@ -134,6 +134,16 @@ func TestRustParityConstrainSetGlyphVisible(t *testing.T) {
 	checkGoGroup(t, c, "Constrain", "SetGlyphVisible")
 }
 
+func TestRustParityConstructionPlaneGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodConstructionPlaneGet})
+	checkGoGroup(t, c, "ConstructionPlane", "Get")
+}
+
+func TestRustParityConstructionPlaneSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodConstructionPlaneSet})
+	checkGoGroup(t, c, "ConstructionPlane", "Set")
+}
+
 func TestRustParityContactSetsAddMember(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodContactSetsAddMember})
 	checkGoGroup(t, c, "ContactSets", "AddMember")
@@ -147,14 +157,4 @@ func TestRustParityContactSetsCreate(t *testing.T) {
 func TestRustParityContactSetsDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodContactSetsDelete})
 	checkGoGroup(t, c, "ContactSets", "Delete")
-}
-
-func TestRustParityContactSetsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodContactSetsList})
-	checkGoGroup(t, c, "ContactSets", "List")
-}
-
-func TestRustParityContactSetsRemoveMember(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodContactSetsRemoveMember})
-	checkGoGroup(t, c, "ContactSets", "RemoveMember")
 }

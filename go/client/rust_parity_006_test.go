@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityContactSetsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodContactSetsList})
+	checkGoGroup(t, c, "ContactSets", "List")
+}
+
+func TestRustParityContactSetsRemoveMember(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodContactSetsRemoveMember})
+	checkGoGroup(t, c, "ContactSets", "RemoveMember")
+}
+
 func TestRustParityContactSolverSetEnabled(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodContactSolverSetEnabled})
 	checkGoGroup(t, c, "ContactSolver", "SetEnabled")
@@ -147,14 +157,4 @@ func TestRustParityDisplaySetOptions(t *testing.T) {
 func TestRustParityDisplaySetSettings(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentSetDisplaySettings})
 	checkGoGroup(t, c, "Display", "SetSettings")
-}
-
-func TestRustParityDisplaySettings(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentGetDisplaySettings})
-	checkGoGroup(t, c, "Display", "Settings")
-}
-
-func TestRustParityDockableWindowsAppendLog(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDockableWindowsAppendLog})
-	checkGoGroup(t, c, "DockableWindows", "AppendLog")
 }

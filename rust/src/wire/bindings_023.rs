@@ -4,6 +4,59 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetConstraintLimitsArgs is the request of [MethodAssemblyConstraintsSetLimits]: set (or\nclear) the driven-value Limits of the constraint with id ID.\n```"]
+pub struct SetConstraintLimitsArgs {
+    pub id: u64 => required("id");
+    pub limits: crate::wire::ConstraintLimits => required("limits");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetConstraintValueArgs is the request of [MethodAssemblyConstraintsSetValue]: change the driven\nValue of the constraint with id ID and re-solve. The constraint keeps its id, name, geometry, and\nlimits, so references to it stay valid. Value has the unit of the kind: an offset or a distance\nper revolution in cm, an angle in radians, or a ratio. The host refuses a constraint kind that has\nno driven value. Value is always sent, because 0 is a usual target.\n```"]
+pub struct SetConstraintValueArgs {
+    pub id: u64 => required("id");
+    pub value: f64 => finite("value");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetContextMenuArgs is the request of [MethodUISetContextMenu]: replace an\nadd-in's injected entries for one browser node kind (e.g. \"feature\", \"sketch\",\n\"body\"; \"\" injects into every node's menu) — the OnContextMenu equivalent,\ndeclarative so no round-trip happens while the menu is open.\n```"]
+pub struct SetContextMenuArgs {
+    pub add_in: String => required("addin");
+    pub kind: String => required("kind");
+    pub items: Option<Vec<crate::wire::ContextMenuItemSpec>> => required("items");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetDimensionInspectionArgs is the request of [MethodDrawingDimensionsSetInspection]: flag the\nnamed dimension as an inspection dimension with a border shape, label and sampling rate (#1996).\nA NoInspectionBorder shape clears the inspection annotation.\n```"]
+pub struct SetDimensionInspectionArgs {
+    pub name: String => required("name");
+    pub inspection: crate::types::InspectionDimension => required("inspection");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetDimensionTextStyleArgs is the request of [MethodDrawingDimensionsSetTextStyle]: change any\nsubset of the named dimension's text overrides (#1992/#1993). Each pointer field is applied only\nwhen present, so one call can set a prefix without clearing an override.\n```"]
+pub struct SetDimensionTextStyleArgs {
+    pub name: String => required("name");
+    pub prefix: Option<std::boxed::Box<String>> => omitted("prefix", "Option::is_none");
+    pub suffix: Option<std::boxed::Box<String>> => omitted("suffix", "Option::is_none");
+    pub override_text: Option<std::boxed::Box<String>> => omitted("overrideText", "Option::is_none");
+    pub hide_value: Option<std::boxed::Box<bool>> => omitted("hideValue", "Option::is_none");
+    pub dual_unit: Option<std::boxed::Box<bool>> => omitted("dualUnit", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetDimensionToleranceArgs is the request of [MethodDrawingDimensionsSetTolerance]: set the named\ndimension's engineering tolerance (#1990). A zero-value (none) Tolerance clears it.\n```"]
+pub struct SetDimensionToleranceArgs {
+    pub name: String => required("name");
+    pub tolerance: crate::types::DimensionTolerance => required("tolerance");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetDisplayModeArgs is the request of [MethodViewSetDisplayMode]: the mode to switch the\nviewport to.\n```"]
 pub struct SetDisplayModeArgs {
     pub mode: crate::types::DisplayModeEnum => required("mode");
@@ -407,56 +460,5 @@ generated_dto! {
 pub struct SetPointCloudDisplayModeArgs {
     pub name: String => required("name");
     pub display_mode: crate::types::PointCloudDisplayMode => required("displayMode");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPointCloudScaleArgs is the request of [MethodPointCloudsSetScale]: the new uniform\ncloud→model scale, which must be positive.\n```"]
-pub struct SetPointCloudScaleArgs {
-    pub name: String => required("name");
-    pub scale: f64 => finite("scale");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPointCloudTransformArgs is the request of [MethodPointCloudsSetTransform]: the new\ncloud→model placement.\n```"]
-pub struct SetPointCloudTransformArgs {
-    pub name: String => required("name");
-    pub transform: crate::types::Matrix => raw(rename = "transform");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPointCloudVisibleArgs is the request of [MethodPointCloudsSetVisible].\n```"]
-pub struct SetPointCloudVisibleArgs {
-    pub name: String => required("name");
-    pub visible: bool => required("visible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPositionalOverrideArgs overrides a constraint's or joint's value within a positional\nrepresentation (IsJoint selects which relationship id space the id is in).\n```"]
-pub struct SetPositionalOverrideArgs {
-    pub rep: u64 => required("rep");
-    pub relationship: u64 => required("relationship");
-    pub is_joint: bool => omitted("isJoint", "crate::json::is_zero");
-    pub value: f64 => finite("value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPropertyArgs is the request of [MethodDocumentsSetProperty]: create or replace the named\nproperty in the set with the typed value (the set is created if it is a custom set name not\namong the standard sets). Address by document session id.\n```"]
-pub struct SetPropertyArgs {
-    pub document: u64 => required("document");
-    pub set: String => required("set");
-    pub name: String => required("name");
-    pub value: crate::types::Variant => raw(rename = "value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetSettingsArgs edits the flat-pattern settings.\n```"]
-pub struct SetSettingsArgs {
-    pub defer_update: bool => omitted("deferUpdate", "crate::json::is_zero");
 }
 }

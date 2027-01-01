@@ -9,6 +9,9 @@ import (
 )
 
 var fixtureGroup13 = []fixtureType{
+	{"wire.ListAttachmentsResult", reflect.TypeFor[wire.ListAttachmentsResult]()},
+	{"wire.ListAttributeSetsArgs", reflect.TypeFor[wire.ListAttributeSetsArgs]()},
+	{"wire.ListAttributeSetsResult", reflect.TypeFor[wire.ListAttributeSetsResult]()},
 	{"wire.ListAttributesArgs", reflect.TypeFor[wire.ListAttributesArgs]()},
 	{"wire.ListAttributesResult", reflect.TypeFor[wire.ListAttributesResult]()},
 	{"wire.ListBindingsResult", reflect.TypeFor[wire.ListBindingsResult]()},
@@ -86,7 +89,4 @@ var fixtureGroup13 = []fixtureType{
 	{"wire.ManipulatorDragEvent", reflect.TypeFor[wire.ManipulatorDragEvent]()},
 	{"wire.ManipulatorHandleSpec", reflect.TypeFor[wire.ManipulatorHandleSpec]()},
 	{"wire.MapEntityArgs", reflect.TypeFor[wire.MapEntityArgs]()},
-	{"wire.MapEntityResult", reflect.TypeFor[wire.MapEntityResult]()},
-	{"wire.MarkingMenuItem", reflect.TypeFor[wire.MarkingMenuItem]()},
-	{"wire.MarkingMenuView", reflect.TypeFor[wire.MarkingMenuView]()},
 }

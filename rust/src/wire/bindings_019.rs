@@ -4,6 +4,67 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nNamedViewsResult is the response of [MethodViewsListNamed]: every saved named view of a\ndocument.\n```"]
+pub struct NamedViewsResult {
+    pub views: Option<Vec<crate::wire::NamedViewInfo>> => required("views");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nNearestPointArgs is the request of [MethodPointCloudsNearestPoint]: snap the model-space query\nPoint onto the named cloud — find its scan point nearest the query. The whole cloud is searched\n(placement-transformed but not crop-limited), so a snap finds a point even outside an active crop.\n```"]
+pub struct NearestPointArgs {
+    pub cloud: String => required("cloud");
+    pub point: crate::types::Point => raw(rename = "point");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nNearestPointResult is the response of [MethodPointCloudsNearestPoint]: the nearest scan point in\nmodel space and the distance to the query. Found is false only for an empty cloud.\n```"]
+pub struct NearestPointResult {
+    pub point: crate::types::Point => raw(rename = "point");
+    pub distance: f64 => finite("distance");
+    pub found: bool => required("found");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nNewOccurrencesResult is the reply of the additive replication ops (pattern, mirror,\ncopy): the occurrences they added, in element/source order.\n```"]
+pub struct NewOccurrencesResult {
+    pub created: Option<Vec<crate::wire::OccurrenceInfo>> => required("created");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nNormalDebugResult is the reply of [MethodViewportSetNormalDebug]: the resulting state.\n```"]
+pub struct NormalDebugResult {
+    pub on: bool => required("on");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nOKResult is the trivial success payload for mutating methods with no return value.\n```"]
+pub struct OKResult {
+    pub ok: bool => required("ok");
+}
+}
+
+#[doc = "```text\nObjectRefList is the ordered object-reference list accepted wherever the\nreference API takes an ObjectCollection (feature inputs, pattern element\nlists, graphics inputs).\n```"]
+pub type ObjectRefList = Option<Vec<crate::types::ObjectRef>>;
+
+generated_dto! {
+#[doc = "```text\nObjectRenamedEvent is the JSON shape of the [EventObjectRenamed] push event: a document object's\nname changed. Kind is the object kind (body/sketch/feature/occurrence/document); Key is the\nobject's stable reference key (empty for the document itself); OldName/NewName are the prior and\nnew names.\n```"]
+pub struct ObjectRenamedEvent {
+#[doc = "```text\nalways EventObjectRenamed\n```"]
+    pub type_: String => required("type");
+    pub document: u64 => required("document");
+    pub kind: crate::types::ObjectKind => required("kind");
+    pub key: String => omitted("key", "crate::json::is_zero");
+    pub old_name: String => omitted("oldName", "crate::json::is_zero");
+    pub new_name: String => required("newName");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nObjectTransformInfo is the stored transform of one body or curve since its zero position. A\nbody that did not move has the identity: zero translation and rotation, and a scale of 1.\nRotationDeg is in degrees about X, then Y, then Z; the lengths and the pivots are in cm.\n```"]
 pub struct ObjectTransformInfo {
     pub body_key: String => required("bodyKey");
@@ -396,66 +457,6 @@ pub struct ParameterDetail {
 generated_dto! {
 #[doc = "```text\nParameterExportResult is the response of [MethodParametersExport]: the\ndocument's user parameters as the documented parameter-set XML.\n```"]
 pub struct ParameterExportResult {
-    pub xml: String => required("xml");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterExpressionListArgs is the request of [MethodParametersSetExpressionList].\nAn empty Expressions clears the list, returning the parameter to single-valued.\n```"]
-pub struct ParameterExpressionListArgs {
-    pub name: String => required("name");
-    pub expressions: Option<Vec<String>> => omitted("expressions", "crate::json::slice_is_empty");
-    pub allow_custom_values: bool => omitted("allowCustomValues", "crate::json::is_zero");
-    pub custom_order: bool => omitted("customOrder", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterGroupAddArgs is the request of [MethodParametersGroupsAdd]. An empty\nDisplayName defaults to the internal name.\n```"]
-pub struct ParameterGroupAddArgs {
-    pub internal_name: String => required("internalName");
-    pub display_name: String => omitted("displayName", "crate::json::is_zero");
-    pub client_id: String => omitted("clientId", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterGroupDeleteArgs is the request of [MethodParametersGroupsDelete].\nDeleteParameters opts into the cascade that also deletes the member\nparameters; without it only the group goes, the members stay.\n```"]
-pub struct ParameterGroupDeleteArgs {
-    pub internal_name: String => required("internalName");
-    pub delete_parameters: bool => omitted("deleteParameters", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterGroupDisplayNameArgs is the request of\n[MethodParametersGroupsSetDisplayName]: the group's editable display name.\nThe internal name can never change.\n```"]
-pub struct ParameterGroupDisplayNameArgs {
-    pub internal_name: String => required("internalName");
-    pub display_name: String => required("displayName");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterGroupInfo is the JSON shape of one custom parameter group: the\nimmutable internal name that identifies it, the editable display name, the\nowning client id (add-in provenance, empty for user-created groups), and the\nmember parameter names in collection order.\n```"]
-pub struct ParameterGroupInfo {
-    pub internal_name: String => required("internalName");
-    pub display_name: String => required("displayName");
-    pub client_id: String => omitted("clientId", "crate::json::is_zero");
-    pub members: Option<Vec<String>> => omitted("members", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterGroupMemberArgs is the request of [MethodParametersGroupsAddMember]\n/ [MethodParametersGroupsRemoveMember]: one parameter (by name) and the group\nit joins or leaves.\n```"]
-pub struct ParameterGroupMemberArgs {
-    pub internal_name: String => required("internalName");
-    pub parameter: String => required("parameter");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterImportArgs is the request of [MethodParametersImport]: a\nparameter-set XML document. Import validates names, expressions, and units\nbefore touching the model and rejects the whole set naming the offending\nentry.\n```"]
-pub struct ParameterImportArgs {
     pub xml: String => required("xml");
 }
 }

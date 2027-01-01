@@ -4,6 +4,64 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nGraphicsNode groups primitives under one transform and visibility/opacity.\nTransform (optional 16-element row-major matrix) places the node's\ngeometry; Visible nil means \"inherit the group's visibility\".\n```"]
+pub struct GraphicsNode {
+    pub id: String => omitted("id", "crate::json::is_zero");
+    pub transform: Option<Vec<f64>> => omitted_finite("transform", "crate::json::slice_is_empty");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+    pub opacity: f32 => omitted_finite("opacity", "crate::json::is_zero");
+    pub primitives: Option<Vec<crate::wire::GraphicsPrimitive>> => required("primitives");
+#[doc = "```text\nSelectable makes the node's primitives pickable (default false: overlay graphics do not\nintercept picks). ComponentKey anchors the node to a component/feature by reference key so\nit transforms with that owner rather than the document root (the ComponentGraphics case).\n```"]
+    pub selectable: bool => omitted("selectable", "crate::json::is_zero");
+    pub component_key: String => omitted("componentKey", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGraphicsPrimitive is one drawable primitive in a node (a line, point, triangle, or\ntext primitive). Geometry travels inline as flat arrays.\n\n  - Kind is a [oblikovati.org/api/types.GraphicsPrimitiveKind] value.\n  - Coordinates/Indices define the vertices and topology.\n  - Per-vertex color is resolved in priority order: Colors (rgba quads) if present;\n    else Scalars+ColorMapper; else the overall Color broadcast to every vertex.\n  - ColorBinding/NormalBinding are the binding modes (types.GraphicsColorBinding/…).\n  - Text/Anchor/FontSize apply to the \"text\" kind (Anchor is the xyz world anchor).\n  - OnTop draws the primitive ignoring the depth test (always visible, drawn through\n    occluders); Opacity 0..1 (0 = use the lane/node default, i.e. opaque).\n```"]
+pub struct GraphicsPrimitive {
+    pub kind: String => required("kind");
+    pub coordinates: Option<Vec<f64>> => omitted_finite("coordinates", "crate::json::slice_is_empty");
+    pub indices: Option<Vec<i64>> => omitted("indices", "crate::json::slice_is_empty");
+    pub colors: Option<Vec<f32>> => omitted_finite("colors", "crate::json::slice_is_empty");
+    pub normals: Option<Vec<f64>> => omitted_finite("normals", "crate::json::slice_is_empty");
+    pub scalars: Option<Vec<f64>> => omitted_finite("scalars", "crate::json::slice_is_empty");
+    pub color_mapper: Option<std::boxed::Box<crate::wire::GraphicsColorMapper>> => omitted("colorMapper", "Option::is_none");
+    pub color: Option<Vec<f32>> => omitted_finite("color", "crate::json::slice_is_empty");
+    pub color_binding: String => omitted("colorBinding", "crate::json::is_zero");
+    pub normal_binding: String => omitted("normalBinding", "crate::json::is_zero");
+    pub line_type: String => omitted("lineType", "crate::json::is_zero");
+    pub line_weight: f64 => omitted_finite("lineWeight", "crate::json::is_zero");
+    pub point_style: String => omitted("pointStyle", "crate::json::is_zero");
+    pub point_size: f64 => omitted_finite("pointSize", "crate::json::is_zero");
+    pub text: String => omitted("text", "crate::json::is_zero");
+    pub anchor: Option<Vec<f64>> => omitted_finite("anchor", "crate::json::slice_is_empty");
+    pub font_size: f64 => omitted_finite("fontSize", "crate::json::is_zero");
+    pub opacity: f32 => omitted_finite("opacity", "crate::json::is_zero");
+    pub on_top: bool => omitted("onTop", "crate::json::is_zero");
+    pub depth_priority: i64 => omitted("depthPriority", "crate::json::is_zero");
+#[doc = "```text\nBody-derived primitives (\"surface\"/\"curve\"): render an existing B-rep body/face/edge by\nits persistent reference key (BodyKey) or transient handle (TransientKey) with the override\nColor/Transform — the geometry stays host-side (no mesh shipped over the wire).\n```"]
+    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
+    pub transient_key: u64 => omitted("transientKey", "crate::json::is_zero");
+#[doc = "```text\nImage billboards (\"image\"): ImagePath is the source image; ImageWidth/ImageHeight size the\nquad (model units, or pixels when Behavior is pixel-scaling); Anchor is its world point.\n```"]
+    pub image_path: String => omitted("imagePath", "crate::json::is_zero");
+    pub image_width: f64 => omitted_finite("imageWidth", "crate::json::is_zero");
+    pub image_height: f64 => omitted_finite("imageHeight", "crate::json::is_zero");
+#[doc = "```text\nTextureCoords are uv pairs (len%2==0, one per vertex) for an image-mapped overlay mesh.\n```"]
+    pub texture_coords: Option<Vec<f64>> => omitted_finite("textureCoords", "crate::json::slice_is_empty");
+#[doc = "```text\nMapperName references a color mapper registered via [MethodClientGraphicsRegisterMapper]\n(an alternative to the inline ColorMapper) so a legend is shared across primitives.\n```"]
+    pub mapper_name: String => omitted("mapperName", "crate::json::is_zero");
+#[doc = "```text\nSelectable makes this primitive participate in picking (nil = inherit the node default);\nBehavior is the view-relative behavior of an image/text billboard (front-facing / pixel\nscaling); LineSpace is the coordinate space a line's width/pattern is defined in.\n```"]
+    pub selectable: Option<std::boxed::Box<bool>> => omitted("selectable", "Option::is_none");
+    pub behavior: crate::types::DisplayTransformBehaviorEnum => omitted("behavior", "crate::json::is_zero");
+    pub line_space: crate::types::LineDefinitionSpaceEnum => omitted("lineSpace", "crate::json::is_zero");
+    pub color_token: crate::types::ThemeToken => omitted("colorToken", "crate::json::is_zero");
+    pub color_role: crate::types::OverlayColorRole => omitted("colorRole", "crate::json::is_zero");
+    pub label_capsule: bool => omitted("labelCapsule", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nGroundOccurrenceArgs is the request of [MethodAssemblyGround]: fix (Grounded=true) or\nrelease the occurrence with id ID in the assembly's space.\n```"]
 pub struct GroundOccurrenceArgs {
     pub id: u64 => required("id");
@@ -398,68 +456,5 @@ generated_dto! {
 pub struct LayoutResult {
     pub document: u64 => omitted("document", "crate::json::is_zero");
     pub layout: crate::types::ViewLayout => required("layout");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLightInfo is the JSON shape of one scene light — the element of [LightListResult] and the\npayload of [MethodLightingAddLight] / [MethodLightingSetLight]. Direction/Position are\nworld-space (cm); Color is the light color and Intensity scales it.\n```"]
-pub struct LightInfo {
-    pub index: i64 => required("index");
-    pub light_type: crate::types::LightTypeEnum => required("lightType");
-    pub light_definition_type: crate::types::LightDefinitionTypeEnum => required("definitionType");
-    pub on: bool => required("on");
-    pub color: crate::types::Rgba => required("color");
-    pub intensity: f64 => finite("intensity");
-    pub direction: crate::types::Vector => raw(rename = "direction");
-    pub position: crate::types::Point => raw(rename = "position");
-    pub spot_inner_angle: f64 => finite("spotInnerAngle");
-    pub spot_outer_angle: f64 => finite("spotOuterAngle");
-    pub attenuation: [f64; 3] => finite("attenuation");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLightListResult is the response of [MethodLightingListLights].\n```"]
-pub struct LightListResult {
-    pub lights: Option<Vec<crate::wire::LightInfo>> => required("lights");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLightingStyleInfo is one entry of [LightingStyleListResult]: a selectable style and whether\nit is the active one.\n```"]
-pub struct LightingStyleInfo {
-    pub name: String => required("name");
-    pub active: bool => required("active");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLightingStyleListResult is the response of [MethodLightingListStyles].\n```"]
-pub struct LightingStyleListResult {
-    pub styles: Option<Vec<crate::wire::LightingStyleInfo>> => required("styles");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLightingStyleView is the JSON shape of the active lighting style — the response of\n[MethodLightingGetStyle] and [MethodLightingSetStyle].\n```"]
-pub struct LightingStyleView {
-    pub name: String => required("name");
-    pub style_type: crate::types::LightingStyleTypeEnum => required("styleType");
-    pub ambience: f64 => finite("ambience");
-    pub brightness: f64 => finite("brightness");
-    pub exposure: f64 => finite("exposure");
-    pub ibl_brightness: f64 => finite("iblBrightness");
-    pub ibl_rotation: f64 => finite("iblRotation");
-    pub shadow_density: f64 => finite("shadowDensity");
-    pub shadow_softness: f64 => finite("shadowSoftness");
-    pub shadow_dir: crate::types::ShadowDirectionEnum => required("shadowDirection");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLineStyleInfo is the JSON shape of a drawing line style.\n```"]
-pub struct LineStyleInfo {
-    pub name: String => required("name");
-    pub weight_mm: f64 => finite("weightMm");
 }
 }

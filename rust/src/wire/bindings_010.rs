@@ -3,6 +3,66 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const EVENT_ASSEMBLY_RESOLVED: &str = "assembly.resolved";
+
+pub const EVENT_BALLOON_TIP_CLICKED: &str = "balloonTip.clicked";
+
+pub const EVENT_BROWSER_NODE: &str = "browser.node";
+
+pub const EVENT_CAMERA_CHANGED: &str = "camera.changed";
+
+pub const EVENT_CLIENT_OPERATION: &str = "client.operation";
+
+pub const EVENT_COMMAND_ENDED: &str = "command.ended";
+
+pub const EVENT_COMMAND_STARTED: &str = "command.started";
+
+pub const EVENT_DOCKABLE_WINDOW_CHANGED: &str = "dockableWindow.changed";
+
+pub const EVENT_DOCUMENT_ACTIVATED: &str = "document.activated";
+
+pub const EVENT_DOCUMENT_CLOSED: &str = "document.closed";
+
+pub const EVENT_DOCUMENT_CREATED: &str = "document.created";
+
+pub const EVENT_DOCUMENT_OPENED: &str = "document.opened";
+
+pub const EVENT_DOCUMENT_SAVED: &str = "document.saved";
+
+pub const EVENT_EDIT_COMMITTED: &str = "edit.committed";
+
+pub const EVENT_ENVIRONMENT_CHANGED: &str = "ui.environmentChanged";
+
+pub const EVENT_FEATURE_ADDED: &str = "feature.added";
+
+pub const EVENT_FEATURE_DELETED: &str = "feature.deleted";
+
+pub const EVENT_FEATURE_EDITED: &str = "feature.edited";
+
+pub const EVENT_FILE_DIALOG_CHOSEN: &str = "dialog.fileChosen";
+
+pub const EVENT_FILE_DIRTY: &str = "file.dirty";
+
+pub const EVENT_FILE_NEW: &str = "file.new";
+
+pub const EVENT_FILE_NEW_DIALOG: &str = "file.newDialog";
+
+pub const EVENT_FILE_OPEN_DIALOG: &str = "file.openDialog";
+
+pub const EVENT_FILE_OPEN_FROM_MRU: &str = "file.openFromMRU";
+
+pub const EVENT_FILE_POPULATE_METADATA: &str = "file.populateMetadata";
+
+pub const EVENT_FILE_RESOLUTION: &str = "file.resolution";
+
+pub const EVENT_FILE_SAVE_AS_DIALOG: &str = "file.saveAsDialog";
+
+pub const EVENT_MANIPULATOR_DRAG: &str = "manipulator.drag";
+
+pub const EVENT_MINI_TOOLBAR_CHANGED: &str = "miniToolbar.changed";
+
+pub const EVENT_MINI_TOOLBAR_COMMITTED: &str = "miniToolbar.committed";
+
 pub const EVENT_MODAL_DIALOG_ACTION: &str = "modalDialog.action";
 
 pub const EVENT_MODAL_DIALOG_CLOSED: &str = "modalDialog.closed";
@@ -402,59 +462,3 @@ pub const FEATURE_KIND_MIRROR: &str = "mirror";
 pub const FEATURE_KIND_PATTERN_CIRCULAR: &str = "patternCircular";
 
 pub const FEATURE_KIND_PATTERN_RECTANGULAR: &str = "patternRectangular";
-
-generated_dto! {
-#[doc = "```text\nFeatureLifecycleEvent is the JSON shape of the [EventFeatureAdded] / [EventFeatureEdited] /\n[EventFeatureDeleted] push events (#148): a feature was created, modified, or removed on a\ndocument. Delivered to an add-in's Notify entry point (ADR-0016) with no request/response —\nan add-in matches on Type and reads the affected feature's identity from the payload (so it\nneed not diff model.tree). Kind is the feature's operation kind (e.g. \"extrude\", \"circular-\npattern\"); Name is its tree name. The Feature id is stable across rename/reorder.\n\nFires for both UI-driven and add-in-driven feature creation, editing, and deletion — the host\nemits at its session-level feature seams, so an interactive extrude and a features.add call alike\nreach the add-in (Oblikovati/Oblikovati#1085, lifting #148's router-only v1 scope). The batched\n[ModelChangedEvent] remains the coarse signal that also covers other model paths.\n```"]
-pub struct FeatureLifecycleEvent {
-#[doc = "```text\nEventFeatureAdded, EventFeatureEdited, or EventFeatureDeleted\n```"]
-    pub type_: String => required("type");
-    pub document: u64 => required("document");
-    pub feature: u64 => required("feature");
-    pub name: String => omitted("name", "crate::json::is_zero");
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFeatureOutputs summarizes the topology keys produced (and superseded) by a\nplaced feature so callers do not have to re-list bodies after add/edit (G4).\n```"]
-pub struct FeatureOutputs {
-    pub body_index: Option<std::boxed::Box<i64>> => omitted("bodyIndex", "Option::is_none");
-    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
-    pub face_keys: Option<Vec<String>> => omitted("faceKeys", "crate::json::slice_is_empty");
-    pub edge_keys: Option<Vec<String>> => omitted("edgeKeys", "crate::json::slice_is_empty");
-    pub superseded_body_keys: Option<Vec<String>> => omitted("supersededBodyKeys", "crate::json::slice_is_empty");
-#[doc = "```text\nSurfaceReport has the values that a surface or curve feature measured on its result.\n```"]
-    pub surface_report: Option<std::boxed::Box<crate::wire::SurfaceReport>> => omitted("surfaceReport", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFeatureRefArgs is the request of [MethodFeaturesGet] and [MethodFeaturesDelete]:\none placed feature, addressed by the stable id from [FeatureInfo] (model.tree).\nThe id survives rename and reorder; an index does not, so the wire never uses one\nto address a feature.\n```"]
-pub struct FeatureRefArgs {
-    pub id: u64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFeatureRepick re-points one geometric Slot (a [FeatureSlot] index) of a placed feature.\nThe fields read by the slot's Kind:\n  - edges/faces/face: Ref is a topology reference key from [MethodModelReferenceKeys].\n  - profile: SketchIndex + ProfileIndex name a sketch region (from model.tree / sketch.profiles).\n  - plane: Ref is a planar-face key, a work-plane ref (\"plane/N\"), or an origin plane (\"origin/plane/xy\").\n\nClear empties a clearable multi-slot (edges/faces) and ignores the other fields.\n```"]
-pub struct FeatureRepick {
-    pub slot: i64 => required("slot");
-    pub ref_: String => omitted("ref", "crate::json::is_zero");
-    pub sketch_index: i64 => omitted("sketchIndex", "crate::json::is_zero");
-    pub profile_index: i64 => omitted("profileIndex", "crate::json::is_zero");
-    pub clear: bool => omitted("clear", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFeatureScalar describes one editable scalar of a placed feature — a distance,\nradius, angle, or pattern count — mirroring [WorkPlaneScalar]: its slot Index,\nLabel, the Unit its value is shown in (\"mm\", \"deg\", …), the current Value in\nthat unit, and optional Expression / ParameterID linking it to the part\nParameters table. Integer marks a whole-number input (a pattern count). An edit\nsets it via [ScalarEdit] keyed on Index.\n```"]
-pub struct FeatureScalar {
-    pub index: i64 => required("index");
-    pub label: String => required("label");
-    pub unit: String => omitted("unit", "crate::json::is_zero");
-    pub value: f64 => finite("value");
-    pub integer: bool => omitted("integer", "crate::json::is_zero");
-    pub expression: String => omitted("expression", "crate::json::is_zero");
-    pub parameter_id: u64 => omitted("parameterId", "crate::json::is_zero");
-}
-}

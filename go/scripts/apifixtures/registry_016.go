@@ -9,6 +9,9 @@ import (
 )
 
 var fixtureGroup16 = []fixtureType{
+	{"wire.RectangularPatternFeatureArgs", reflect.TypeFor[wire.RectangularPatternFeatureArgs]()},
+	{"wire.RedefineWorkPlaneArgs", reflect.TypeFor[wire.RedefineWorkPlaneArgs]()},
+	{"wire.RedefineWorkPlaneResult", reflect.TypeFor[wire.RedefineWorkPlaneResult]()},
 	{"wire.ReferenceKeysResult", reflect.TypeFor[wire.ReferenceKeysResult]()},
 	{"wire.RegionPropertiesArgs", reflect.TypeFor[wire.RegionPropertiesArgs]()},
 	{"wire.RegionPropertiesResult", reflect.TypeFor[wire.RegionPropertiesResult]()},
@@ -86,7 +89,4 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.SetBlockInstanceColorArgs", reflect.TypeFor[wire.SetBlockInstanceColorArgs]()},
 	{"wire.SetBrowserPaneArgs", reflect.TypeFor[wire.SetBrowserPaneArgs]()},
 	{"wire.SetCameraArgs", reflect.TypeFor[wire.SetCameraArgs]()},
-	{"wire.SetChordArgs", reflect.TypeFor[wire.SetChordArgs]()},
-	{"wire.SetClientGraphicsArgs", reflect.TypeFor[wire.SetClientGraphicsArgs]()},
-	{"wire.SetClientGraphicsResult", reflect.TypeFor[wire.SetClientGraphicsResult]()},
 }

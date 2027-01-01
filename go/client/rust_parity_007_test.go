@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityDisplaySettings(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentGetDisplaySettings})
+	checkGoGroup(t, c, "Display", "Settings")
+}
+
+func TestRustParityDockableWindowsAppendLog(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDockableWindowsAppendLog})
+	checkGoGroup(t, c, "DockableWindows", "AppendLog")
+}
+
 func TestRustParityDockableWindowsDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDockableWindowsDelete})
 	checkGoGroup(t, c, "DockableWindows", "Delete")
@@ -147,14 +157,4 @@ func TestRustParityDocumentsLoadFull(t *testing.T) {
 func TestRustParityDocumentsOpen(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsOpen})
 	checkGoGroup(t, c, "Documents", "Open")
-}
-
-func TestRustParityDocumentsRebuild(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsRebuild})
-	checkGoGroup(t, c, "Documents", "Rebuild")
-}
-
-func TestRustParityDocumentsRegisterSubType(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsRegisterSubType})
-	checkGoGroup(t, c, "Documents", "RegisterSubType")
 }

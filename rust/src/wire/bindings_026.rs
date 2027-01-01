@@ -4,6 +4,62 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSuppressOccurrenceArgs is the request of [MethodAssemblySuppress]: exclude\n(Suppressed=true) or restore the occurrence with id ID from/to the model.\n```"]
+pub struct SuppressOccurrenceArgs {
+    pub id: u64 => required("id");
+    pub suppressed: bool => required("suppressed");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSurfaceAlignmentReport compares the requested continuity of an aligned edge with the achieved\none (\"none\" | \"g0\" | \"g1\" | \"g2\" | \"g3\"). The measured values have the names and the units of\n[AnalysisContinuityResult]. UsedEdgeKey and UsedCurveEnd tell what the host selected.\n```"]
+pub struct SurfaceAlignmentReport {
+    pub requested: String => required("requested");
+    pub achieved: String => required("achieved");
+    pub max_g0_gap: f64 => finite("maxG0Gap");
+    pub max_g1_angle_deg: f64 => finite("maxG1AngleDeg");
+    pub max_g2_curv_diff: f64 => finite("maxG2CurvDiff");
+#[doc = "```text\nMaxG3RateDiff is absent when the host did not measure the curvature rate.\n```"]
+    pub max_g3_rate_diff: Option<std::boxed::Box<f64>> => omitted_finite("maxG3RateDiff", "Option::is_none");
+    pub used_edge_key: String => omitted("usedEdgeKey", "crate::json::is_zero");
+    pub used_curve_end: String => omitted("usedCurveEnd", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSurfaceReport has the values that a surface or curve feature measured on its own result. A\nfield is absent when the feature did not measure it; absent is not zero. Lengths are in cm.\n```"]
+pub struct SurfaceReport {
+#[doc = "```text\nMaxDeviation is the largest distance (cm) between the result and its source.\n```"]
+    pub max_deviation: Option<std::boxed::Box<f64>> => omitted_finite("maxDeviation", "Option::is_none");
+    pub alignment: Option<std::boxed::Box<crate::wire::SurfaceAlignmentReport>> => omitted("alignment", "Option::is_none");
+    pub sides: Option<Vec<crate::wire::FilletSideReport>> => omitted("sides", "crate::json::slice_is_empty");
+    pub radius_stations: Option<Vec<crate::wire::RadiusStationReport>> => omitted("radiusStations", "crate::json::slice_is_empty");
+    pub sections: Option<Vec<crate::wire::SurfaceSectionReport>> => omitted("sections", "crate::json::slice_is_empty");
+    pub curve_on_surface: Option<std::boxed::Box<crate::wire::CurveOnSurfaceReport>> => omitted("curveOnSurface", "Option::is_none");
+    pub uv_directions: Option<std::boxed::Box<crate::wire::UVDirectionsReport>> => omitted("uvDirections", "Option::is_none");
+    pub object_transforms: Option<Vec<crate::wire::ObjectTransformInfo>> => omitted("objectTransforms", "crate::json::slice_is_empty");
+    pub moved_vertices: Option<Vec<crate::wire::MovedVertexReport>> => omitted("movedVertices", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSurfaceSectionReport has the curves of one plane on one surface. PlaneIndex starts at 0,\nOffset (cm) is the distance of the plane along the normal, and SurfaceIndex is the place in\nthe request. CurveKeys is empty when the plane does not cut the surface.\n```"]
+pub struct SurfaceSectionReport {
+    pub plane_index: i64 => required("planeIndex");
+    pub offset: f64 => finite("offset");
+    pub surface_index: i64 => required("surfaceIndex");
+    pub curve_keys: Option<Vec<String>> => omitted("curveKeys", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSymmetryGetArgs is the request of [MethodSymmetryGet] (Document 0 ⇒ active).\n```"]
+pub struct SymmetryGetArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSymmetryRealizeArgs is the request of [MethodSymmetryRealize]: commit an\nundoable Mirror (and optional Stitch) feature bound to WorkPlaneRef (defaults\nto the active symmetry state when omitted). StitchTolerance accepts a\nScalarParameter expression (e.g. \"0.01 mm\").\n```"]
 pub struct SymmetryRealizeArgs {
     pub work_plane_ref: String => omitted("workPlaneRef", "crate::json::is_zero");
@@ -405,55 +461,5 @@ generated_dto! {
 #[doc = "```text\nUnitsTypeResult is a single category spelling (response of\n[MethodUnitsGetTypeFromString]).\n```"]
 pub struct UnitsTypeResult {
     pub units_type: String => required("unitsType");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUnregisterClientApplicationArgs is the request of [MethodClientAppsUnregister].\n```"]
-pub struct UnregisterClientApplicationArgs {
-    pub id: i64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateAppearanceArgs replaces the display name and every group of an existing,\neditable appearance ([MethodAppearancesUpdate]).\n```"]
-pub struct UpdateAppearanceArgs {
-    pub id: String => required("id");
-    pub display_name: String => required("displayName");
-    pub base: crate::types::OpenPBRBase => required("base");
-    pub specular: crate::types::OpenPBRSpecular => required("specular");
-    pub transmission: crate::types::OpenPBRTransmission => required("transmission");
-    pub subsurface: crate::types::OpenPBRSubsurface => required("subsurface");
-    pub coat: crate::types::OpenPBRCoat => required("coat");
-    pub fuzz: crate::types::OpenPBRFuzz => required("fuzz");
-    pub thin_film: crate::types::OpenPBRThinFilm => required("thinFilm");
-    pub emission: crate::types::OpenPBREmission => required("emission");
-    pub geometry: crate::types::OpenPBRGeometry => required("geometry");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateClientGraphicsScalarsArgs is the request of [MethodClientGraphicsUpdateScalars]:\nreplace a primitive's per-vertex scalar array (and optionally MapperName) for fast time-step,\neigenmode, or wavefield scrubbing without resending mesh coordinates or indices.\n```"]
-pub struct UpdateClientGraphicsScalarsArgs {
-    pub client_id: String => required("clientId");
-    pub node_id: String => omitted("nodeId", "crate::json::is_zero");
-    pub primitive_index: i64 => omitted("primitiveIndex", "crate::json::is_zero");
-    pub scalars: Option<Vec<f64>> => finite("scalars");
-    pub mapper_name: String => omitted("mapperName", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateDocumentArgs is the request of [MethodDocumentsUpdate] and [MethodDocumentsRebuild].\nAcceptErrorsAndContinue mirrors Update2/Rebuild2: when true the call succeeds and reports any\nsick features in [UpdateDocumentResult.Errors]; when false (the default) a sick feature makes\nthe call fail instead.\n```"]
-pub struct UpdateDocumentArgs {
-    pub accept_errors_and_continue: bool => omitted("acceptErrorsAndContinue", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateDocumentResult is the response of [MethodDocumentsUpdate] and [MethodDocumentsRebuild]:\nwhether the document still requires an update (false after a successful recompute) and the\nfeatures that ended up sick (only populated when AcceptErrorsAndContinue was set).\n```"]
-pub struct UpdateDocumentResult {
-    pub requires_update: bool => required("requiresUpdate");
-    pub errors: Option<Vec<crate::wire::FeatureError>> => omitted("errors", "crate::json::slice_is_empty");
 }
 }

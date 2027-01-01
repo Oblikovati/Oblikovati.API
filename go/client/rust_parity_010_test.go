@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingSetTitleBlock(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSetTitleBlock})
+	checkGoGroup(t, c, "Drawing", "SetTitleBlock")
+}
+
+func TestRustParityDrawingSketchesAdd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSketchesAdd})
+	checkGoGroup(t, c, "DrawingSketches", "Add")
+}
+
 func TestRustParityDrawingSketchesAddEntity(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingSketchesAddEntity})
 	checkGoGroup(t, c, "DrawingSketches", "AddEntity")
@@ -147,14 +157,4 @@ func TestRustParityDynamicSectionClear(t *testing.T) {
 func TestRustParityDynamicSectionGet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDynamicSectionGet})
 	checkGoGroup(t, c, "DynamicSection", "Get")
-}
-
-func TestRustParityDynamicSectionSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDynamicSectionSet})
-	checkGoGroup(t, c, "DynamicSection", "Set")
-}
-
-func TestRustParityEnvironmentGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodEnvironmentGet})
-	checkGoGroup(t, c, "Environment", "Get")
 }

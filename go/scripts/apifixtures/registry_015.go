@@ -9,6 +9,9 @@ import (
 )
 
 var fixtureGroup15 = []fixtureType{
+	{"wire.OptionGroupView", reflect.TypeFor[wire.OptionGroupView]()},
+	{"wire.OrientationResult", reflect.TypeFor[wire.OrientationResult]()},
+	{"wire.OrientationsResult", reflect.TypeFor[wire.OrientationsResult]()},
 	{"wire.PanelBreadcrumbClickedEvent", reflect.TypeFor[wire.PanelBreadcrumbClickedEvent]()},
 	{"wire.PanelCanvas2DSpec", reflect.TypeFor[wire.PanelCanvas2DSpec]()},
 	{"wire.PanelControlSpec", reflect.TypeFor[wire.PanelControlSpec]()},
@@ -86,7 +89,4 @@ var fixtureGroup15 = []fixtureType{
 	{"wire.PropertyResult", reflect.TypeFor[wire.PropertyResult]()},
 	{"wire.PunchesResult", reflect.TypeFor[wire.PunchesResult]()},
 	{"wire.RadiusStationReport", reflect.TypeFor[wire.RadiusStationReport]()},
-	{"wire.RectangularPatternFeatureArgs", reflect.TypeFor[wire.RectangularPatternFeatureArgs]()},
-	{"wire.RedefineWorkPlaneArgs", reflect.TypeFor[wire.RedefineWorkPlaneArgs]()},
-	{"wire.RedefineWorkPlaneResult", reflect.TypeFor[wire.RedefineWorkPlaneResult]()},
 }

@@ -9,6 +9,9 @@ import (
 )
 
 var fixtureGroup18 = []fixtureType{
+	{"wire.SetUpdateChannelArgs", reflect.TypeFor[wire.SetUpdateChannelArgs]()},
+	{"wire.SetViewDisplayArgs", reflect.TypeFor[wire.SetViewDisplayArgs]()},
+	{"wire.SetViewLabelArgs", reflect.TypeFor[wire.SetViewLabelArgs]()},
 	{"wire.SetViewportLegendArgs", reflect.TypeFor[wire.SetViewportLegendArgs]()},
 	{"wire.SetVisibilityArgs", reflect.TypeFor[wire.SetVisibilityArgs]()},
 	{"wire.SetVisibleOccurrenceArgs", reflect.TypeFor[wire.SetVisibleOccurrenceArgs]()},
@@ -86,7 +89,4 @@ var fixtureGroup18 = []fixtureType{
 	{"wire.SymmetryGetArgs", reflect.TypeFor[wire.SymmetryGetArgs]()},
 	{"wire.SymmetryRealizeArgs", reflect.TypeFor[wire.SymmetryRealizeArgs]()},
 	{"wire.SymmetryRealizeResult", reflect.TypeFor[wire.SymmetryRealizeResult]()},
-	{"wire.SymmetrySetArgs", reflect.TypeFor[wire.SymmetrySetArgs]()},
-	{"wire.SymmetryState", reflect.TypeFor[wire.SymmetryState]()},
-	{"wire.TableRow", reflect.TypeFor[wire.TableRow]()},
 }

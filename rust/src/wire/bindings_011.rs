@@ -4,6 +4,62 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFeatureLifecycleEvent is the JSON shape of the [EventFeatureAdded] / [EventFeatureEdited] /\n[EventFeatureDeleted] push events (#148): a feature was created, modified, or removed on a\ndocument. Delivered to an add-in's Notify entry point (ADR-0016) with no request/response —\nan add-in matches on Type and reads the affected feature's identity from the payload (so it\nneed not diff model.tree). Kind is the feature's operation kind (e.g. \"extrude\", \"circular-\npattern\"); Name is its tree name. The Feature id is stable across rename/reorder.\n\nFires for both UI-driven and add-in-driven feature creation, editing, and deletion — the host\nemits at its session-level feature seams, so an interactive extrude and a features.add call alike\nreach the add-in (Oblikovati/Oblikovati#1085, lifting #148's router-only v1 scope). The batched\n[ModelChangedEvent] remains the coarse signal that also covers other model paths.\n```"]
+pub struct FeatureLifecycleEvent {
+#[doc = "```text\nEventFeatureAdded, EventFeatureEdited, or EventFeatureDeleted\n```"]
+    pub type_: String => required("type");
+    pub document: u64 => required("document");
+    pub feature: u64 => required("feature");
+    pub name: String => omitted("name", "crate::json::is_zero");
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFeatureOutputs summarizes the topology keys produced (and superseded) by a\nplaced feature so callers do not have to re-list bodies after add/edit (G4).\n```"]
+pub struct FeatureOutputs {
+    pub body_index: Option<std::boxed::Box<i64>> => omitted("bodyIndex", "Option::is_none");
+    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
+    pub face_keys: Option<Vec<String>> => omitted("faceKeys", "crate::json::slice_is_empty");
+    pub edge_keys: Option<Vec<String>> => omitted("edgeKeys", "crate::json::slice_is_empty");
+    pub superseded_body_keys: Option<Vec<String>> => omitted("supersededBodyKeys", "crate::json::slice_is_empty");
+#[doc = "```text\nSurfaceReport has the values that a surface or curve feature measured on its result.\n```"]
+    pub surface_report: Option<std::boxed::Box<crate::wire::SurfaceReport>> => omitted("surfaceReport", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFeatureRefArgs is the request of [MethodFeaturesGet] and [MethodFeaturesDelete]:\none placed feature, addressed by the stable id from [FeatureInfo] (model.tree).\nThe id survives rename and reorder; an index does not, so the wire never uses one\nto address a feature.\n```"]
+pub struct FeatureRefArgs {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFeatureRepick re-points one geometric Slot (a [FeatureSlot] index) of a placed feature.\nThe fields read by the slot's Kind:\n  - edges/faces/face: Ref is a topology reference key from [MethodModelReferenceKeys].\n  - profile: SketchIndex + ProfileIndex name a sketch region (from model.tree / sketch.profiles).\n  - plane: Ref is a planar-face key, a work-plane ref (\"plane/N\"), or an origin plane (\"origin/plane/xy\").\n\nClear empties a clearable multi-slot (edges/faces) and ignores the other fields.\n```"]
+pub struct FeatureRepick {
+    pub slot: i64 => required("slot");
+    pub ref_: String => omitted("ref", "crate::json::is_zero");
+    pub sketch_index: i64 => omitted("sketchIndex", "crate::json::is_zero");
+    pub profile_index: i64 => omitted("profileIndex", "crate::json::is_zero");
+    pub clear: bool => omitted("clear", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFeatureScalar describes one editable scalar of a placed feature — a distance,\nradius, angle, or pattern count — mirroring [WorkPlaneScalar]: its slot Index,\nLabel, the Unit its value is shown in (\"mm\", \"deg\", …), the current Value in\nthat unit, and optional Expression / ParameterID linking it to the part\nParameters table. Integer marks a whole-number input (a pattern count). An edit\nsets it via [ScalarEdit] keyed on Index.\n```"]
+pub struct FeatureScalar {
+    pub index: i64 => required("index");
+    pub label: String => required("label");
+    pub unit: String => omitted("unit", "crate::json::is_zero");
+    pub value: f64 => finite("value");
+    pub integer: bool => omitted("integer", "crate::json::is_zero");
+    pub expression: String => omitted("expression", "crate::json::is_zero");
+    pub parameter_id: u64 => omitted("parameterId", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nFeatureSlot describes one re-pickable geometric input of a placed feature — the edges\nof a fillet, the removed faces of a shell, a hole's face, an extrude's profile, a\nmirror's plane. Index addresses it in a [FeatureRepick]; Kind (\"edges\"|\"faces\"|\"face\"|\n\"profile\"|\"plane\") says what reference it accepts; Multi marks a slot that accumulates\nseveral references (edges/faces) and can be cleared; Count is how many it currently holds.\n```"]
 pub struct FeatureSlot {
     pub index: i64 => required("index");
@@ -402,63 +458,5 @@ generated_dto! {
 pub struct GraphicsColorMapper {
     pub values: Option<Vec<f64>> => finite("values");
     pub colors: Option<Vec<f32>> => finite("colors");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGraphicsNode groups primitives under one transform and visibility/opacity.\nTransform (optional 16-element row-major matrix) places the node's\ngeometry; Visible nil means \"inherit the group's visibility\".\n```"]
-pub struct GraphicsNode {
-    pub id: String => omitted("id", "crate::json::is_zero");
-    pub transform: Option<Vec<f64>> => omitted_finite("transform", "crate::json::slice_is_empty");
-    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
-    pub opacity: f32 => omitted_finite("opacity", "crate::json::is_zero");
-    pub primitives: Option<Vec<crate::wire::GraphicsPrimitive>> => required("primitives");
-#[doc = "```text\nSelectable makes the node's primitives pickable (default false: overlay graphics do not\nintercept picks). ComponentKey anchors the node to a component/feature by reference key so\nit transforms with that owner rather than the document root (the ComponentGraphics case).\n```"]
-    pub selectable: bool => omitted("selectable", "crate::json::is_zero");
-    pub component_key: String => omitted("componentKey", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGraphicsPrimitive is one drawable primitive in a node (a line, point, triangle, or\ntext primitive). Geometry travels inline as flat arrays.\n\n  - Kind is a [oblikovati.org/api/types.GraphicsPrimitiveKind] value.\n  - Coordinates/Indices define the vertices and topology.\n  - Per-vertex color is resolved in priority order: Colors (rgba quads) if present;\n    else Scalars+ColorMapper; else the overall Color broadcast to every vertex.\n  - ColorBinding/NormalBinding are the binding modes (types.GraphicsColorBinding/…).\n  - Text/Anchor/FontSize apply to the \"text\" kind (Anchor is the xyz world anchor).\n  - OnTop draws the primitive ignoring the depth test (always visible, drawn through\n    occluders); Opacity 0..1 (0 = use the lane/node default, i.e. opaque).\n```"]
-pub struct GraphicsPrimitive {
-    pub kind: String => required("kind");
-    pub coordinates: Option<Vec<f64>> => omitted_finite("coordinates", "crate::json::slice_is_empty");
-    pub indices: Option<Vec<i64>> => omitted("indices", "crate::json::slice_is_empty");
-    pub colors: Option<Vec<f32>> => omitted_finite("colors", "crate::json::slice_is_empty");
-    pub normals: Option<Vec<f64>> => omitted_finite("normals", "crate::json::slice_is_empty");
-    pub scalars: Option<Vec<f64>> => omitted_finite("scalars", "crate::json::slice_is_empty");
-    pub color_mapper: Option<std::boxed::Box<crate::wire::GraphicsColorMapper>> => omitted("colorMapper", "Option::is_none");
-    pub color: Option<Vec<f32>> => omitted_finite("color", "crate::json::slice_is_empty");
-    pub color_binding: String => omitted("colorBinding", "crate::json::is_zero");
-    pub normal_binding: String => omitted("normalBinding", "crate::json::is_zero");
-    pub line_type: String => omitted("lineType", "crate::json::is_zero");
-    pub line_weight: f64 => omitted_finite("lineWeight", "crate::json::is_zero");
-    pub point_style: String => omitted("pointStyle", "crate::json::is_zero");
-    pub point_size: f64 => omitted_finite("pointSize", "crate::json::is_zero");
-    pub text: String => omitted("text", "crate::json::is_zero");
-    pub anchor: Option<Vec<f64>> => omitted_finite("anchor", "crate::json::slice_is_empty");
-    pub font_size: f64 => omitted_finite("fontSize", "crate::json::is_zero");
-    pub opacity: f32 => omitted_finite("opacity", "crate::json::is_zero");
-    pub on_top: bool => omitted("onTop", "crate::json::is_zero");
-    pub depth_priority: i64 => omitted("depthPriority", "crate::json::is_zero");
-#[doc = "```text\nBody-derived primitives (\"surface\"/\"curve\"): render an existing B-rep body/face/edge by\nits persistent reference key (BodyKey) or transient handle (TransientKey) with the override\nColor/Transform — the geometry stays host-side (no mesh shipped over the wire).\n```"]
-    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
-    pub transient_key: u64 => omitted("transientKey", "crate::json::is_zero");
-#[doc = "```text\nImage billboards (\"image\"): ImagePath is the source image; ImageWidth/ImageHeight size the\nquad (model units, or pixels when Behavior is pixel-scaling); Anchor is its world point.\n```"]
-    pub image_path: String => omitted("imagePath", "crate::json::is_zero");
-    pub image_width: f64 => omitted_finite("imageWidth", "crate::json::is_zero");
-    pub image_height: f64 => omitted_finite("imageHeight", "crate::json::is_zero");
-#[doc = "```text\nTextureCoords are uv pairs (len%2==0, one per vertex) for an image-mapped overlay mesh.\n```"]
-    pub texture_coords: Option<Vec<f64>> => omitted_finite("textureCoords", "crate::json::slice_is_empty");
-#[doc = "```text\nMapperName references a color mapper registered via [MethodClientGraphicsRegisterMapper]\n(an alternative to the inline ColorMapper) so a legend is shared across primitives.\n```"]
-    pub mapper_name: String => omitted("mapperName", "crate::json::is_zero");
-#[doc = "```text\nSelectable makes this primitive participate in picking (nil = inherit the node default);\nBehavior is the view-relative behavior of an image/text billboard (front-facing / pixel\nscaling); LineSpace is the coordinate space a line's width/pattern is defined in.\n```"]
-    pub selectable: Option<std::boxed::Box<bool>> => omitted("selectable", "Option::is_none");
-    pub behavior: crate::types::DisplayTransformBehaviorEnum => omitted("behavior", "crate::json::is_zero");
-    pub line_space: crate::types::LineDefinitionSpaceEnum => omitted("lineSpace", "crate::json::is_zero");
-    pub color_token: crate::types::ThemeToken => omitted("colorToken", "crate::json::is_zero");
-    pub color_role: crate::types::OverlayColorRole => omitted("colorRole", "crate::json::is_zero");
-    pub label_capsule: bool => omitted("labelCapsule", "crate::json::is_zero");
 }
 }

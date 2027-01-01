@@ -190,6 +190,34 @@ fn constrain_set_glyph_visible() {
 }
 
 #[test]
+fn construction_plane_get() {
+    let args: oblikovati_api::wire::ConstructionPlaneGetArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_CONSTRUCTION_PLANE_GET,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.construction_plane().get(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
+fn construction_plane_set() {
+    let args: oblikovati_api::wire::ConstructionPlaneSetArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_CONSTRUCTION_PLANE_SET,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.construction_plane().set(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
 fn contact_sets_add_member() {
     let args: oblikovati_api::wire::ContactMemberArgs = Default::default();
     let fake = super::super::RecordingCaller::new(
@@ -227,31 +255,6 @@ fn contact_sets_delete() {
     let client = oblikovati_api::client::Client::new(fake);
     assert_eq!(
         client.contact_sets().delete(&args).unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn contact_sets_list() {
-    let args: oblikovati_api::json::EmptyObject = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_CONTACT_SETS_LIST,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(client.contact_sets().list(&args).unwrap_err().0, "recorded");
-}
-
-#[test]
-fn contact_sets_remove_member() {
-    let args: oblikovati_api::wire::ContactMemberArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_CONTACT_SETS_REMOVE_MEMBER,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.contact_sets().remove_member(&args).unwrap_err().0,
         "recorded"
     );
 }

@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityModelStatesRename(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelStatesRename})
+	checkGoGroup(t, c, "ModelStates", "Rename")
+}
+
+func TestRustParityModelStatesSetTable(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelStatesSetTable})
+	checkGoGroup(t, c, "ModelStates", "SetTable")
+}
+
 func TestRustParityModelStatesVerifyTable(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelStatesVerifyTable})
 	checkGoGroup(t, c, "ModelStates", "VerifyTable")
@@ -147,14 +157,4 @@ func TestRustParityParametersListGroups(t *testing.T) {
 func TestRustParityParametersRemoveGroupMember(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodParametersGroupsRemoveMember})
 	checkGoGroup(t, c, "Parameters", "RemoveGroupMember")
-}
-
-func TestRustParityParametersRename(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersRename})
-	checkGoGroup(t, c, "Parameters", "Rename")
-}
-
-func TestRustParityParametersSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersSet})
-	checkGoGroup(t, c, "Parameters", "Set")
 }

@@ -3,6 +3,76 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_WORK_POINTS_CREATE: &str = "workPoints.create";
+
+pub const METHOD_WORK_POINTS_LIST: &str = "workPoints.list";
+
+pub const METHOD_WORK_SURFACES_GET: &str = "workSurfaces.get";
+
+pub const METHOD_WORK_SURFACES_LIST: &str = "workSurfaces.list";
+
+pub const METHOD_WORK_SURFACES_RENAME: &str = "workSurfaces.rename";
+
+pub const METHOD_WORK_SURFACES_SET_VISIBLE: &str = "workSurfaces.setVisible";
+
+generated_dto! {
+#[doc = "```text\nMiniToolbarChangedEvent is the push event (type [EventMiniToolbarChanged]) fired\nwhen the user edits one control: the control's current value fields, per kind\n(a button click carries just the ids).\n```"]
+pub struct MiniToolbarChangedEvent {
+#[doc = "```text\nalways EventMiniToolbarChanged\n```"]
+    pub type_: String => required("type");
+    pub toolbar: String => required("toolbar");
+    pub control: String => required("control");
+    pub value: String => omitted("value", "crate::json::is_zero");
+    pub checked: bool => omitted("checked", "crate::json::is_zero");
+    pub number: f64 => omitted_finite("number", "crate::json::is_zero");
+    pub selected: i64 => omitted("selected", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMiniToolbarCommittedEvent is the push event (type [EventMiniToolbarCommitted])\nfired when the user presses OK, Apply or Cancel; Gesture is \"ok\", \"apply\" or\n\"cancel\" (ok and cancel also dismiss the toolbar).\n```"]
+pub struct MiniToolbarCommittedEvent {
+#[doc = "```text\nalways EventMiniToolbarCommitted\n```"]
+    pub type_: String => required("type");
+    pub toolbar: String => required("toolbar");
+    pub gesture: String => required("gesture");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMiniToolbarControlSpec is one declarative control. ID names the control in change\nevents and updates. The value fields are per kind: Checked (checkbox), Number +\nMin/Max (slider), Value (textbox / value-editor expression / text-editor),\nOptions + Selected (combo).\n```"]
+pub struct MiniToolbarControlSpec {
+    pub kind: crate::types::MiniToolbarControlKind => omitted("kind", "crate::json::is_zero");
+    pub id: String => required("id");
+    pub label: String => omitted("label", "crate::json::is_zero");
+    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
+    pub value: String => omitted("value", "crate::json::is_zero");
+    pub checked: bool => omitted("checked", "crate::json::is_zero");
+    pub number: f64 => omitted_finite("number", "crate::json::is_zero");
+    pub min: f64 => omitted_finite("min", "crate::json::is_zero");
+    pub max: f64 => omitted_finite("max", "crate::json::is_zero");
+    pub options: Option<Vec<String>> => omitted("options", "crate::json::slice_is_empty");
+    pub selected: i64 => omitted("selected", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMiniToolbarSpec is one mini-toolbar. Anchor places it: a 3D model point the host\nprojects each frame (Anchor non-nil), else viewport-relative pixels (ScreenX/Y).\nCommand, when set, ties the toolbar's lifetime to that command: the host removes\nit when the active tool commits or cancels — the interaction-graphics lifecycle.\nOK/Apply/Cancel render when their Show flags are set; the user's choice arrives\nas a miniToolbar.committed event (ok and cancel also dismiss the toolbar).\n```"]
+pub struct MiniToolbarSpec {
+    pub id: String => required("id");
+    pub command: String => omitted("command", "crate::json::is_zero");
+    pub anchor: Option<std::boxed::Box<crate::types::Point>> => omitted("anchor", "Option::is_none");
+    pub screen_x: f64 => omitted_finite("screenX", "crate::json::is_zero");
+    pub screen_y: f64 => omitted_finite("screenY", "crate::json::is_zero");
+    pub visible: bool => required("visible");
+    pub heads_up_text: String => omitted("headsUpText", "crate::json::is_zero");
+    pub show_ok: bool => omitted("showOK", "crate::json::is_zero");
+    pub show_apply: bool => omitted("showApply", "crate::json::is_zero");
+    pub show_cancel: bool => omitted("showCancel", "crate::json::is_zero");
+    pub controls: Option<Vec<crate::wire::MiniToolbarControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
+}
+}
+
 generated_dto! {
 #[doc = "```text\nMinimumDistanceArgs is the request of [MethodBodyMinimumDistance]: the closest\napproach between the body and a transient probe polyline (e.g. a CAM travel\npath) — the out-of-process minimum-distance measurement for a transient\noperand. Points is a flat\n[x,y,z, x,y,z, ...] list in database units (cm); consecutive pairs are the\nprobe's segments, and a lone point measures that point to the body. Radius\n(cm) widens the probe into a swept-cylinder cross-section (the tool),\nsubtracted from the raw distance and clamped at 0 — 0 leaves the probe a bare\npolyline.\n```"]
 pub struct MinimumDistanceArgs {
@@ -390,66 +460,5 @@ generated_dto! {
 pub struct NamedViewRefArgs {
     pub document: u64 => omitted("document", "crate::json::is_zero");
     pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nNamedViewsResult is the response of [MethodViewsListNamed]: every saved named view of a\ndocument.\n```"]
-pub struct NamedViewsResult {
-    pub views: Option<Vec<crate::wire::NamedViewInfo>> => required("views");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nNearestPointArgs is the request of [MethodPointCloudsNearestPoint]: snap the model-space query\nPoint onto the named cloud — find its scan point nearest the query. The whole cloud is searched\n(placement-transformed but not crop-limited), so a snap finds a point even outside an active crop.\n```"]
-pub struct NearestPointArgs {
-    pub cloud: String => required("cloud");
-    pub point: crate::types::Point => raw(rename = "point");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nNearestPointResult is the response of [MethodPointCloudsNearestPoint]: the nearest scan point in\nmodel space and the distance to the query. Found is false only for an empty cloud.\n```"]
-pub struct NearestPointResult {
-    pub point: crate::types::Point => raw(rename = "point");
-    pub distance: f64 => finite("distance");
-    pub found: bool => required("found");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nNewOccurrencesResult is the reply of the additive replication ops (pattern, mirror,\ncopy): the occurrences they added, in element/source order.\n```"]
-pub struct NewOccurrencesResult {
-    pub created: Option<Vec<crate::wire::OccurrenceInfo>> => required("created");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nNormalDebugResult is the reply of [MethodViewportSetNormalDebug]: the resulting state.\n```"]
-pub struct NormalDebugResult {
-    pub on: bool => required("on");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nOKResult is the trivial success payload for mutating methods with no return value.\n```"]
-pub struct OKResult {
-    pub ok: bool => required("ok");
-}
-}
-
-#[doc = "```text\nObjectRefList is the ordered object-reference list accepted wherever the\nreference API takes an ObjectCollection (feature inputs, pattern element\nlists, graphics inputs).\n```"]
-pub type ObjectRefList = Option<Vec<crate::types::ObjectRef>>;
-
-generated_dto! {
-#[doc = "```text\nObjectRenamedEvent is the JSON shape of the [EventObjectRenamed] push event: a document object's\nname changed. Kind is the object kind (body/sketch/feature/occurrence/document); Key is the\nobject's stable reference key (empty for the document itself); OldName/NewName are the prior and\nnew names.\n```"]
-pub struct ObjectRenamedEvent {
-#[doc = "```text\nalways EventObjectRenamed\n```"]
-    pub type_: String => required("type");
-    pub document: u64 => required("document");
-    pub kind: crate::types::ObjectKind => required("kind");
-    pub key: String => omitted("key", "crate::json::is_zero");
-    pub old_name: String => omitted("oldName", "crate::json::is_zero");
-    pub new_name: String => required("newName");
 }
 }

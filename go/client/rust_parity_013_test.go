@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityInteractionGraphicsClear(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInteractionGraphicsClear})
+	checkGoGroup(t, c, "InteractionGraphics", "Clear")
+}
+
+func TestRustParityInteractionGraphicsUpdate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInteractionGraphicsUpdate})
+	checkGoGroup(t, c, "InteractionGraphics", "Update")
+}
+
 func TestRustParityInteractionSetNotice(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodInteractionSetNotice})
 	checkGoGroup(t, c, "Interaction", "SetNotice")
@@ -147,14 +157,4 @@ func TestRustParityMaterialsList(t *testing.T) {
 func TestRustParityMaterialsPhysicalProperties(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelPhysicalProperties})
 	checkGoGroup(t, c, "Materials", "PhysicalProperties")
-}
-
-func TestRustParityMaterialsUpdate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodMaterialsUpdate})
-	checkGoGroup(t, c, "Materials", "Update")
-}
-
-func TestRustParityMessagesAddMessage(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodErrorsAddMessage})
-	checkGoGroup(t, c, "Messages", "AddMessage")
 }

@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParitySymmetrySet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSymmetrySet})
+	checkGoGroup(t, c, "Symmetry", "Set")
+}
+
+func TestRustParityTaskPanelsClose(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTaskPanelClose})
+	checkGoGroup(t, c, "TaskPanels", "Close")
+}
+
 func TestRustParityTaskPanelsShow(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodTaskPanelShow})
 	checkGoGroup(t, c, "TaskPanels", "Show")
@@ -147,14 +157,4 @@ func TestRustParityTransientBRepList(t *testing.T) {
 func TestRustParityTransientBRepOffsetFaces(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepOffsetFaces})
 	checkGoGroup(t, c, "TransientBRep", "OffsetFaces")
-}
-
-func TestRustParityTransientBRepSplitFaces(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepSplitFaces})
-	checkGoGroup(t, c, "TransientBRep", "SplitFaces")
-}
-
-func TestRustParityTransientBRepStitch(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepStitch})
-	checkGoGroup(t, c, "TransientBRep", "Stitch")
 }

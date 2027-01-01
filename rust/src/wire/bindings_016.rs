@@ -3,6 +3,76 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_BEND_NOTE: &str = "drawingAnnotations.addBendNote";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_CENTER_MARKS: &str = "drawingAnnotations.addCenterMarks";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_CENTERLINES: &str = "drawingAnnotations.addCenterlines";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_CHAMFER_NOTE: &str = "drawingAnnotations.addChamferNote";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_CO_G: &str = "drawingAnnotations.addCoG";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_CUSTOM_TABLE: &str = "drawingAnnotations.addCustomTable";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_DATUM: &str = "drawingAnnotations.addDatumFeature";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_FCF: &str = "drawingAnnotations.addFeatureControlFrame";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_HOLE_NOTES: &str = "drawingAnnotations.addHoleNotes";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_HOLE_TABLE: &str = "drawingAnnotations.addHoleTable";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_NOTE: &str = "drawingAnnotations.addNote";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_PARTS_LIST: &str = "drawingAnnotations.addPartsList";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_REV_TABLE: &str = "drawingAnnotations.addRevisionTable";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_REV_TAG: &str = "drawingAnnotations.addRevisionTag";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_REVISION_CLOUD: &str =
+    "drawingAnnotations.addRevisionCloud";
+
+pub const METHOD_DRAWING_ANNOTATIONS_ADD_SURFACE_TEXT: &str =
+    "drawingAnnotations.addSurfaceTexture";
+
+pub const METHOD_DRAWING_ANNOTATIONS_DELETE: &str = "drawingAnnotations.delete";
+
+pub const METHOD_DRAWING_ANNOTATIONS_LIST: &str = "drawingAnnotations.list";
+
+pub const METHOD_DRAWING_COPY_SHEET: &str = "drawing.copySheet";
+
+pub const METHOD_DRAWING_DEFINE_SHEET_FORMAT: &str = "drawing.defineSheetFormat";
+
+pub const METHOD_DRAWING_DIMENSIONS_ADD_ANGULAR: &str = "drawingDimensions.addAngular";
+
+pub const METHOD_DRAWING_DIMENSIONS_ADD_ARC_LENGTH: &str = "drawingDimensions.addArcLength";
+
+pub const METHOD_DRAWING_DIMENSIONS_ADD_BASELINE: &str = "drawingDimensions.addBaseline";
+
+pub const METHOD_DRAWING_DIMENSIONS_ADD_CHAIN: &str = "drawingDimensions.addChain";
+
+pub const METHOD_DRAWING_DIMENSIONS_ADD_LINEAR: &str = "drawingDimensions.addLinear";
+
+pub const METHOD_DRAWING_DIMENSIONS_ADD_ORDINATE: &str = "drawingDimensions.addOrdinate";
+
+pub const METHOD_DRAWING_DIMENSIONS_ADD_RADIAL: &str = "drawingDimensions.addRadial";
+
+pub const METHOD_DRAWING_DIMENSIONS_DELETE: &str = "drawingDimensions.delete";
+
+pub const METHOD_DRAWING_DIMENSIONS_LIST: &str = "drawingDimensions.list";
+
+pub const METHOD_DRAWING_DIMENSIONS_LIST_RETRIEVABLE: &str = "drawingDimensions.listRetrievable";
+
+pub const METHOD_DRAWING_DIMENSIONS_RETRIEVE: &str = "drawingDimensions.retrieve";
+
+pub const METHOD_DRAWING_DIMENSIONS_SET_INSPECTION: &str = "drawingDimensions.setInspection";
+
+pub const METHOD_DRAWING_DIMENSIONS_SET_TEXT_STYLE: &str = "drawingDimensions.setTextStyle";
+
+pub const METHOD_DRAWING_DIMENSIONS_SET_TOLERANCE: &str = "drawingDimensions.setTolerance";
+
 pub const METHOD_DRAWING_EDIT_SHEET: &str = "drawing.editSheet";
 
 pub const METHOD_DRAWING_EXPORT_DXF: &str = "drawing.exportDXF";
@@ -392,74 +462,3 @@ pub const METHOD_PART_DESIGN_VIEWS_DELETE: &str = "partDesignViews.delete";
 pub const METHOD_PART_DESIGN_VIEWS_GET_CAMERA: &str = "partDesignViews.getCamera";
 
 pub const METHOD_PART_DESIGN_VIEWS_LIST: &str = "partDesignViews.list";
-
-pub const METHOD_PART_DESIGN_VIEWS_RENAME: &str = "partDesignViews.rename";
-
-pub const METHOD_PART_DESIGN_VIEWS_SET_BODY_VISIBILITY: &str = "partDesignViews.setBodyVisibility";
-
-pub const METHOD_PART_DESIGN_VIEWS_SET_COLLECTION_VISIBILITY: &str =
-    "partDesignViews.setCollectionVisibility";
-
-pub const METHOD_PART_DESIGN_VIEWS_SET_OPTIONS: &str = "partDesignViews.setOptions";
-
-pub const METHOD_POINT_CLOUDS_ADD_CROP: &str = "pointClouds.addCrop";
-
-pub const METHOD_POINT_CLOUDS_ATTACH: &str = "pointClouds.attach";
-
-pub const METHOD_POINT_CLOUDS_DELETE: &str = "pointClouds.delete";
-
-pub const METHOD_POINT_CLOUDS_DELETE_CROP: &str = "pointClouds.deleteCrop";
-
-pub const METHOD_POINT_CLOUDS_FIT_PLANE: &str = "pointClouds.fitPlane";
-
-pub const METHOD_POINT_CLOUDS_FROM_MODEL_SPACE: &str = "pointClouds.fromModelSpace";
-
-pub const METHOD_POINT_CLOUDS_GET: &str = "pointClouds.get";
-
-pub const METHOD_POINT_CLOUDS_LIST: &str = "pointClouds.list";
-
-pub const METHOD_POINT_CLOUDS_LIST_CROPS: &str = "pointClouds.listCrops";
-
-pub const METHOD_POINT_CLOUDS_NEAREST_POINT: &str = "pointClouds.nearestPoint";
-
-pub const METHOD_POINT_CLOUDS_SET_CROP_ACTIVE: &str = "pointClouds.setCropActive";
-
-pub const METHOD_POINT_CLOUDS_SET_DENSITY: &str = "pointClouds.setDensity";
-
-pub const METHOD_POINT_CLOUDS_SET_DISPLAY_MODE: &str = "pointClouds.setDisplayMode";
-
-pub const METHOD_POINT_CLOUDS_SET_SCALE: &str = "pointClouds.setScale";
-
-pub const METHOD_POINT_CLOUDS_SET_TRANSFORM: &str = "pointClouds.setTransform";
-
-pub const METHOD_POINT_CLOUDS_SET_VISIBLE: &str = "pointClouds.setVisible";
-
-pub const METHOD_POINT_CLOUDS_TO_MODEL_SPACE: &str = "pointClouds.toModelSpace";
-
-pub const METHOD_POSITIONAL_REPS_ACTIVATE: &str = "positionalReps.activate";
-
-pub const METHOD_POSITIONAL_REPS_CAPTURE: &str = "positionalReps.capture";
-
-pub const METHOD_POSITIONAL_REPS_DELETE: &str = "positionalReps.delete";
-
-pub const METHOD_POSITIONAL_REPS_LIST: &str = "positionalReps.list";
-
-pub const METHOD_POSITIONAL_REPS_SET_FLEXIBLE: &str = "positionalReps.setFlexible";
-
-pub const METHOD_POSITIONAL_REPS_SET_OVERRIDE: &str = "positionalReps.setOverride";
-
-pub const METHOD_PROGRESS_BEGIN: &str = "progress.begin";
-
-pub const METHOD_PROGRESS_END: &str = "progress.end";
-
-pub const METHOD_PROGRESS_UPDATE: &str = "progress.update";
-
-pub const METHOD_PROMPTS_SHOW: &str = "prompts.show";
-
-pub const METHOD_RIBBON_LIST: &str = "ribbon.list";
-
-pub const METHOD_SCRIPT_RUN: &str = "scripts.run";
-
-pub const METHOD_SHEET_METAL_BEND_ALLOWANCE: &str = "sheetMetal.bendAllowance";
-
-pub const METHOD_SHEET_METAL_BENDS: &str = "sheetMetal.bends";

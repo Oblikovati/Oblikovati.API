@@ -123,6 +123,21 @@ fn wire_constraints_result() {
 }
 
 #[test]
+fn wire_construction_plane_get_args() {
+    super::check::<oblikovati_api::wire::ConstructionPlaneGetArgs>("wire.ConstructionPlaneGetArgs");
+}
+
+#[test]
+fn wire_construction_plane_set_args() {
+    super::check::<oblikovati_api::wire::ConstructionPlaneSetArgs>("wire.ConstructionPlaneSetArgs");
+}
+
+#[test]
+fn wire_construction_plane_state() {
+    super::check::<oblikovati_api::wire::ConstructionPlaneState>("wire.ConstructionPlaneState");
+}
+
+#[test]
 fn wire_contact_member_args() {
     super::check::<oblikovati_api::wire::ContactMemberArgs>("wire.ContactMemberArgs");
 }
@@ -292,19 +307,4 @@ fn wire_create_sketch3_d_args() {
 #[test]
 fn wire_create_sketch3_d_result() {
     super::check::<oblikovati_api::wire::CreateSketch3DResult>("wire.CreateSketch3DResult");
-}
-
-#[test]
-fn wire_create_sketch_args() {
-    super::check::<oblikovati_api::wire::CreateSketchArgs>("wire.CreateSketchArgs");
-}
-
-#[test]
-fn wire_create_sketch_result() {
-    super::check::<oblikovati_api::wire::CreateSketchResult>("wire.CreateSketchResult");
-}
-
-#[test]
-fn wire_create_work_axis_args() {
-    super::check::<oblikovati_api::wire::CreateWorkAxisArgs>("wire.CreateWorkAxisArgs");
 }

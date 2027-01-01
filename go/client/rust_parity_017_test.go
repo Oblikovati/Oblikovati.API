@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityPointCloudsNearestPoint(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsNearestPoint})
+	checkGoGroup(t, c, "PointClouds", "NearestPoint")
+}
+
+func TestRustParityPointCloudsSetCropActive(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsSetCropActive})
+	checkGoGroup(t, c, "PointClouds", "SetCropActive")
+}
+
 func TestRustParityPointCloudsSetDensity(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPointCloudsSetDensity})
 	checkGoGroup(t, c, "PointClouds", "SetDensity")
@@ -147,14 +157,4 @@ func TestRustParitySketch3DAddSurfaceCurve(t *testing.T) {
 func TestRustParitySketch3DConstraintStatus(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketch3DConstraintStatus})
 	checkGoGroup(t, c, "Sketch3D", "ConstraintStatus")
-}
-
-func TestRustParitySketch3DConstraints(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DConstraints})
-	checkGoGroup(t, c, "Sketch3D", "Constraints")
-}
-
-func TestRustParitySketch3DCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DCreate})
-	checkGoGroup(t, c, "Sketch3D", "Create")
 }

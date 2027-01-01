@@ -4,6 +4,65 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDrawingViewInfo is the JSON shape of one drawing view.\n```"]
+pub struct DrawingViewInfo {
+    pub name: String => required("name");
+#[doc = "```text\ntypes.DrawingViewType spelling (base/projected/auxiliary/…)\n```"]
+    pub type_: String => required("type");
+#[doc = "```text\ntrue only for an orthographic projected view\n```"]
+    pub projected: bool => required("projected");
+#[doc = "```text\nthe parent view (projected/auxiliary/…)\n```"]
+    pub base_view: String => omitted("baseView", "crate::json::is_zero");
+#[doc = "```text\ntypes.BaseViewOrientation spelling\n```"]
+    pub orientation: String => required("orientation");
+#[doc = "```text\ntypes.ProjectionDirection (projected views)\n```"]
+    pub direction: String => omitted("direction", "crate::json::is_zero");
+#[doc = "```text\nfold-line angle on the parent (auxiliary views)\n```"]
+    pub fold_angle_deg: f64 => omitted_finite("foldAngleDeg", "crate::json::is_zero");
+    pub scale: f64 => finite("scale");
+#[doc = "```text\ntypes.DrawingViewStyle spelling\n```"]
+    pub style: String => required("style");
+    pub center_xmm: f64 => finite("centerXmm");
+    pub center_ymm: f64 => finite("centerYmm");
+    pub visible_count: i64 => required("visibleCount");
+    pub hidden_count: i64 => required("hiddenCount");
+#[doc = "```text\nLabel (#1983). Label is the composed caption drawn under the view (empty ⇒ none); the Show*\nflags report whether the label, its name, and its scale note are shown; LabelXMM/YMM place it.\n```"]
+    pub label: String => omitted("label", "crate::json::is_zero");
+    pub show_label: bool => required("showLabel");
+    pub show_name: bool => required("showName");
+    pub show_scale: bool => required("showScale");
+    pub label_xmm: f64 => omitted_finite("labelXmm", "crate::json::is_zero");
+    pub label_ymm: f64 => omitted_finite("labelYmm", "crate::json::is_zero");
+#[doc = "```text\nSection options (#1982), reported for section views. SectionDepthMM is 0 for a full\nthrough-cut; SectionReverse keeps the far half; SectionType is the partial-cut kind.\n```"]
+    pub section_depth_mm: f64 => omitted_finite("sectionDepthMm", "crate::json::is_zero");
+    pub section_reverse: bool => omitted("sectionReverse", "crate::json::is_zero");
+    pub section_type: String => omitted("sectionType", "crate::json::is_zero");
+#[doc = "```text\nCropCount is the number of crop fences clipping the view (#1987); 0 ⇒ uncropped.\n```"]
+    pub crop_count: i64 => omitted("cropCount", "crate::json::is_zero");
+#[doc = "```text\nDisplayTangentEdges reports whether smooth tangent edges are drawn in this view (#1984); when\nfalse, tangent curves are omitted from the projection.\n```"]
+    pub display_tangent_edges: bool => required("displayTangentEdges");
+#[doc = "```text\nPlacement (#1988). RotationDeg is the view's rotation about its centre (degrees, CCW positive).\nAligned reports whether the view is locked to another; AlignedTo/Alignment name that anchor and\nthe shared axis (types.DrawingViewAlignment); Justification is the centring mode.\n```"]
+    pub rotation_deg: f64 => omitted_finite("rotationDeg", "crate::json::is_zero");
+    pub aligned: bool => omitted("aligned", "crate::json::is_zero");
+    pub aligned_to: String => omitted("alignedTo", "crate::json::is_zero");
+    pub alignment: String => omitted("alignment", "crate::json::is_zero");
+    pub justification: String => omitted("justification", "crate::json::is_zero");
+#[doc = "```text\nLetter identifies a section or a detail view (\"A\") on its parent and in its caption; empty for\nthe other view types.\n```"]
+    pub letter: String => omitted("letter", "crate::json::is_zero");
+#[doc = "```text\nBreakNames are the breaks that shorten this view, in creation order. [MethodDrawingViewsDeleteBreak]\ntakes one of these names.\n```"]
+    pub break_names: Option<Vec<String>> => omitted("breakNames", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDriveCollision names the two components that have a common volume, by occurrence session id. The\npair has no order. Contact without a common volume is not a collision.\n```"]
+pub struct DriveCollision {
+    pub occurrence_a: u64 => required("occurrenceA");
+    pub occurrence_b: u64 => required("occurrenceB");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDriveDimensionArgs is the request of [MethodSketchDriveDimension]: which dimension (by\ncollection index) to edit, an optional new value (a unit-bearing expression; empty\nleaves it), whether to set its driven flag (SetDriven + Driven), and optional limits.\n```"]
 pub struct DriveDimensionArgs {
     pub sketch_index: i64 => required("sketchIndex");
@@ -403,63 +462,3 @@ pub const EVENT_ASSEMBLY_FEATURES_CHANGED: &str = "assemblyFeatures.changed";
 pub const EVENT_ASSEMBLY_JOINT_ADDED: &str = "assemblyJoints.added";
 
 pub const EVENT_ASSEMBLY_JOINT_DELETED: &str = "assemblyJoints.deleted";
-
-pub const EVENT_ASSEMBLY_RESOLVED: &str = "assembly.resolved";
-
-pub const EVENT_BALLOON_TIP_CLICKED: &str = "balloonTip.clicked";
-
-pub const EVENT_BROWSER_NODE: &str = "browser.node";
-
-pub const EVENT_CAMERA_CHANGED: &str = "camera.changed";
-
-pub const EVENT_CLIENT_OPERATION: &str = "client.operation";
-
-pub const EVENT_COMMAND_ENDED: &str = "command.ended";
-
-pub const EVENT_COMMAND_STARTED: &str = "command.started";
-
-pub const EVENT_DOCKABLE_WINDOW_CHANGED: &str = "dockableWindow.changed";
-
-pub const EVENT_DOCUMENT_ACTIVATED: &str = "document.activated";
-
-pub const EVENT_DOCUMENT_CLOSED: &str = "document.closed";
-
-pub const EVENT_DOCUMENT_CREATED: &str = "document.created";
-
-pub const EVENT_DOCUMENT_OPENED: &str = "document.opened";
-
-pub const EVENT_DOCUMENT_SAVED: &str = "document.saved";
-
-pub const EVENT_EDIT_COMMITTED: &str = "edit.committed";
-
-pub const EVENT_ENVIRONMENT_CHANGED: &str = "ui.environmentChanged";
-
-pub const EVENT_FEATURE_ADDED: &str = "feature.added";
-
-pub const EVENT_FEATURE_DELETED: &str = "feature.deleted";
-
-pub const EVENT_FEATURE_EDITED: &str = "feature.edited";
-
-pub const EVENT_FILE_DIALOG_CHOSEN: &str = "dialog.fileChosen";
-
-pub const EVENT_FILE_DIRTY: &str = "file.dirty";
-
-pub const EVENT_FILE_NEW: &str = "file.new";
-
-pub const EVENT_FILE_NEW_DIALOG: &str = "file.newDialog";
-
-pub const EVENT_FILE_OPEN_DIALOG: &str = "file.openDialog";
-
-pub const EVENT_FILE_OPEN_FROM_MRU: &str = "file.openFromMRU";
-
-pub const EVENT_FILE_POPULATE_METADATA: &str = "file.populateMetadata";
-
-pub const EVENT_FILE_RESOLUTION: &str = "file.resolution";
-
-pub const EVENT_FILE_SAVE_AS_DIALOG: &str = "file.saveAsDialog";
-
-pub const EVENT_MANIPULATOR_DRAG: &str = "manipulator.drag";
-
-pub const EVENT_MINI_TOOLBAR_CHANGED: &str = "miniToolbar.changed";
-
-pub const EVENT_MINI_TOOLBAR_COMMITTED: &str = "miniToolbar.committed";

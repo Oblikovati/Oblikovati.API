@@ -32,6 +32,9 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.ConstraintResult", reflect.TypeFor[wire.ConstraintResult]()},
 	{"wire.ConstraintStatusResult", reflect.TypeFor[wire.ConstraintStatusResult]()},
 	{"wire.ConstraintsResult", reflect.TypeFor[wire.ConstraintsResult]()},
+	{"wire.ConstructionPlaneGetArgs", reflect.TypeFor[wire.ConstructionPlaneGetArgs]()},
+	{"wire.ConstructionPlaneSetArgs", reflect.TypeFor[wire.ConstructionPlaneSetArgs]()},
+	{"wire.ConstructionPlaneState", reflect.TypeFor[wire.ConstructionPlaneState]()},
 	{"wire.ContactMemberArgs", reflect.TypeFor[wire.ContactMemberArgs]()},
 	{"wire.ContactSetInfo", reflect.TypeFor[wire.ContactSetInfo]()},
 	{"wire.ContactSetRef", reflect.TypeFor[wire.ContactSetRef]()},
@@ -86,7 +89,4 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.DeleteAnnotationArgs", reflect.TypeFor[wire.DeleteAnnotationArgs]()},
 	{"wire.DeleteAssemblyConstraintArgs", reflect.TypeFor[wire.DeleteAssemblyConstraintArgs]()},
 	{"wire.DeleteAttributeArgs", reflect.TypeFor[wire.DeleteAttributeArgs]()},
-	{"wire.DeleteAttributeResult", reflect.TypeFor[wire.DeleteAttributeResult]()},
-	{"wire.DeleteBlockDefinitionArgs", reflect.TypeFor[wire.DeleteBlockDefinitionArgs]()},
-	{"wire.DeleteBrowserPaneArgs", reflect.TypeFor[wire.DeleteBrowserPaneArgs]()},
 }

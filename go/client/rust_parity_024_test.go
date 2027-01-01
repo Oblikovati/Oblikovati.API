@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityWindowsActivateTab(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWindowsActivateTab})
+	checkGoGroup(t, c, "Windows", "ActivateTab")
+}
+
+func TestRustParityWindowsCloseTab(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWindowsCloseTab})
+	checkGoGroup(t, c, "Windows", "CloseTab")
+}
+
 func TestRustParityWindowsFrames(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodWindowsListFrames})
 	checkGoGroup(t, c, "Windows", "Frames")

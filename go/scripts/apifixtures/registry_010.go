@@ -9,6 +9,9 @@ import (
 )
 
 var fixtureGroup10 = []fixtureType{
+	{"wire.DeleteAttributeResult", reflect.TypeFor[wire.DeleteAttributeResult]()},
+	{"wire.DeleteBlockDefinitionArgs", reflect.TypeFor[wire.DeleteBlockDefinitionArgs]()},
+	{"wire.DeleteBrowserPaneArgs", reflect.TypeFor[wire.DeleteBrowserPaneArgs]()},
 	{"wire.DeleteCenterlineArgs", reflect.TypeFor[wire.DeleteCenterlineArgs]()},
 	{"wire.DeleteClientGraphicsArgs", reflect.TypeFor[wire.DeleteClientGraphicsArgs]()},
 	{"wire.DeleteConstraintArgs", reflect.TypeFor[wire.DeleteConstraintArgs]()},
@@ -86,7 +89,4 @@ var fixtureGroup10 = []fixtureType{
 	{"wire.DynamicSectionArgs", reflect.TypeFor[wire.DynamicSectionArgs]()},
 	{"wire.DynamicSectionConfig", reflect.TypeFor[wire.DynamicSectionConfig]()},
 	{"wire.DynamicSectionCurve", reflect.TypeFor[wire.DynamicSectionCurve]()},
-	{"wire.DynamicSectionSetArgs", reflect.TypeFor[wire.DynamicSectionSetArgs]()},
-	{"wire.DynamicSectionState", reflect.TypeFor[wire.DynamicSectionState]()},
-	{"wire.EdgesOfTypeArgs", reflect.TypeFor[wire.EdgesOfTypeArgs]()},
 }

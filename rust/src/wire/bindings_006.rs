@@ -96,6 +96,32 @@ pub struct ConstraintsResult {
 }
 
 generated_dto! {
+#[doc = "```text\nConstructionPlaneGetArgs is the request of [MethodConstructionPlaneGet] (Document 0 ⇒ active).\n```"]
+pub struct ConstructionPlaneGetArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConstructionPlaneSetArgs is the request of [MethodConstructionPlaneSet] (Document 0 ⇒ active).\nWorkPlaneRef is a work plane, such as \"plane/4\"; empty selects the world axes again. An item\nthat is not a work plane is refused.\n```"]
+pub struct ConstructionPlaneSetArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub work_plane_ref: String => required("workPlaneRef");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConstructionPlaneState is the response of the two methods. WorkPlaneRef and Name are empty for\nthe world axes. Origin is in cm, and the axes are unit vectors.\n```"]
+pub struct ConstructionPlaneState {
+    pub work_plane_ref: String => required("workPlaneRef");
+    pub name: String => required("name");
+    pub origin: [f64; 3] => finite("origin");
+    pub x_axis: [f64; 3] => finite("xAxis");
+    pub y_axis: [f64; 3] => finite("yAxis");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nContactMemberArgs adds or removes an occurrence to/from a contact set.\n```"]
 pub struct ContactMemberArgs {
     pub set: u64 => required("set");
@@ -431,29 +457,5 @@ generated_dto! {
 pub struct CreateSketchResult {
     pub sketch_index: i64 => required("sketchIndex");
     pub plane: String => required("plane");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateWorkAxisArgs is the request of [MethodWorkAxesCreate]: which constructor\n(Kind, a [oblikovati.org/api/types.WorkAxisKind] value) and its inputs.\n\n  - Origin and Direction give the grounded \"line\" axis: the origin point [x,y,z]\n    and the axis direction [dx,dy,dz], both in database units (centimetres; Direction\n    is a direction, so only its orientation matters). This is the raw axis a revolve\n    or sweep spins about when the axis is not one of the origin axes.\n  - Refs are work-feature references for the reference-model kinds — refs returned by\n    [MethodWorkPointsCreate] / [MethodWorkPlanesList] or origin constants\n    (types.WorkRefCenter, types.WorkRefXYPlane …). Each kind expects a fixed count/order:\n    \"two-points\" wants two point refs; \"plane-intersection\" wants two plane refs.\n  - Construction, when true, creates the axis as a construction (hidden, consumer-tied) work\n    feature — the reference CAD API's WorkAxes.Add* Construction parameter; excluded from the browser and\n    auto-deleted with its last consumer. #1849.\n```"]
-pub struct CreateWorkAxisArgs {
-    pub kind: String => required("kind");
-    pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
-    pub direction: Option<Vec<f64>> => omitted_finite("direction", "crate::json::slice_is_empty");
-    pub refs: Option<Vec<String>> => omitted("refs", "crate::json::slice_is_empty");
-#[doc = "```text\n#1849\n```"]
-    pub construction: bool => omitted("construction", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateWorkAxisResult is the response of [MethodWorkAxesCreate]: the new axis's index\nin the work-axes collection, its stable reference (for building further datums — a\ntwo-plane bisector, a normal-to-curve plane, or a revolve axis), its name, and whether\nit resolved (an unsatisfiable definition reports healthy=false, with Reason, rather\nthan failing the call).\n```"]
-pub struct CreateWorkAxisResult {
-    pub index: i64 => required("index");
-    pub ref_: String => required("ref");
-    pub name: String => required("name");
-    pub healthy: bool => required("healthy");
-#[doc = "```text\nwhy Healthy is false (empty when healthy)\n```"]
-    pub reason: String => omitted("reason", "crate::json::is_zero");
 }
 }

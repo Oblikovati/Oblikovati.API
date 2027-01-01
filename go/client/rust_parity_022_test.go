@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityTransientBRepSplitFaces(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepSplitFaces})
+	checkGoGroup(t, c, "TransientBRep", "SplitFaces")
+}
+
+func TestRustParityTransientBRepStitch(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepStitch})
+	checkGoGroup(t, c, "TransientBRep", "Stitch")
+}
+
 func TestRustParityTransientBRepToDefinition(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepToDefinition})
 	checkGoGroup(t, c, "TransientBRep", "ToDefinition")
@@ -147,14 +157,4 @@ func TestRustParityUnitsGetStringFromValue(t *testing.T) {
 func TestRustParityUnitsGetTypeFromString(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUnitsGetTypeFromString})
 	checkGoGroup(t, c, "Units", "GetTypeFromString")
-}
-
-func TestRustParityUnitsGetValueFromExpression(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetValueFromExpression})
-	checkGoGroup(t, c, "Units", "GetValueFromExpression")
-}
-
-func TestRustParityUnitsIsExpressionValid(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsIsExpressionValid})
-	checkGoGroup(t, c, "Units", "IsExpressionValid")
 }

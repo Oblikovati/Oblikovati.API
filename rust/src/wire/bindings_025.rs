@@ -4,6 +4,68 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSketch3DEntityInfo is one enumerated entity from [MethodSketch3DEntities]: its index,\nsession id, kind ([oblikovati.org/api/types.Sketch3DEntityKind]), construction\nflag, the defining points (each [x,y,z] in model database units, cm), and a radius for\ncircular kinds (0 otherwise). MoveableStatus answers whether interactive tools may\ndrag the entity ([oblikovati.org/api/types.GeometryMoveableStatus] wire spelling —\nM06-F11, Oblikovati/Oblikovati#626).\n```"]
+pub struct Sketch3DEntityInfo {
+    pub index: i64 => required("index");
+    pub id: u64 => required("id");
+    pub kind: String => required("kind");
+    pub construction: bool => omitted("construction", "crate::json::is_zero");
+    pub points: Option<Vec<Option<Vec<f64>>>> => omitted_finite("points", "crate::json::slice_is_empty");
+    pub radius: f64 => omitted_finite("radius", "crate::json::is_zero");
+#[doc = "```text\nReferenceKey is the entity's persistent reference key (Oblikovati/Oblikovati#153): a\ndocument-scoped UUID stable across save/load and edits, unlike the session ID. Store\nit to refer to this entity durably; rebind it with [MethodSketchResolveReference].\n```"]
+    pub reference_key: String => omitted("referenceKey", "crate::json::is_zero");
+    pub moveable_status: String => omitted("moveableStatus", "crate::json::is_zero");
+#[doc = "```text\nCoordinateSystem reports an equation curve's coordinate system (cylindrical/spherical),\nabsent for a Cartesian curve and every other kind, so a round-trip preserves it (#1846).\n```"]
+    pub coordinate_system: String => omitted("coordinateSystem", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketch3DInfo is one row of [MethodSketch3DList] and the result of [MethodSketch3DGet]:\na 3D sketch's identity, visibility, entity count, remaining DOF, edit state, health,\nand the display/solve overrides (dimensions-visible, color, defer).\n```"]
+pub struct Sketch3DInfo {
+    pub index: i64 => required("index");
+    pub name: String => required("name");
+    pub visible: bool => required("visible");
+    pub dimensions_visible: bool => required("dimensionsVisible");
+    pub entity_count: i64 => required("entityCount");
+    pub dof: i64 => required("dof");
+    pub editing: bool => required("editing");
+    pub healthy: bool => required("healthy");
+#[doc = "```text\nShared reports the \"share sketch\" flag. (A 3D sketch's consumed/ownedBy state\nawaits the 3D path→sketch dependency link; see the 2D [SketchInfo] for those notions.)\n```"]
+    pub shared: bool => omitted("shared", "crate::json::is_zero");
+    pub color: String => omitted("color", "crate::json::is_zero");
+    pub defer_updates: bool => omitted("deferUpdates", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchArgs is the request of the per-sketch methods that take only a target:\n[MethodSketchGet], [MethodSketchEdit], [MethodSketchExitEdit], [MethodSketchSolve],\n[MethodSketchDelete], [MethodSketchEntities], [MethodSketchConstraints],\n[MethodSketchDimensions]. SketchIndex is the sketch's index in the active part's\nsketch collection (as returned by [MethodSketchCreate] / [MethodSketchList]).\n```"]
+pub struct SketchArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchAxisAlignment assigns the in-plane projection of a referenced axis to\neither sketch X or sketch Y. Axis uses the same reference keys as\n[SketchOrientation], or a persistent sketch-line reference key. Reverse\nchanges the chosen direction. A reference whose\nprojection cannot define an in-plane direction is rejected.\nExample: `wire.SketchAxisAlignment{Axis: \"origin/axis/x\", AxisIsX: true}`.\n```"]
+pub struct SketchAxisAlignment {
+    pub axis: String => required("axis");
+    pub axis_is_x: bool => required("axisIsX");
+    pub reverse: bool => required("reverse");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchBlockDefinitionInfo is one row of [MethodSketchBlockDefinitionList] and\nthe result of [MethodSketchBlockDefinitionCreate]: the definition's identity\nplus how much geometry it holds and how widely it is instanced.\n```"]
+pub struct SketchBlockDefinitionInfo {
+    pub index: i64 => required("index");
+    pub name: String => required("name");
+    pub entity_count: i64 => required("entityCount");
+    pub instance_count: i64 => required("instanceCount");
+    pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSketchBlockInfo is one row of [MethodSketchListBlockInstances]: a placed\nblock instance — its session id, the definition it instances, its placement\n(insertion point in sketch cm, rotation in radians CCW, uniform scale), and\nthe live entity count of its definition.\n```"]
 pub struct SketchBlockInfo {
     pub index: i64 => required("index");
@@ -394,61 +456,5 @@ pub struct SubstituteComponentsArgs {
     pub document: u64 => required("document");
     pub name: String => required("name");
     pub transform: crate::types::Matrix => raw(rename = "transform");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSuppressOccurrenceArgs is the request of [MethodAssemblySuppress]: exclude\n(Suppressed=true) or restore the occurrence with id ID from/to the model.\n```"]
-pub struct SuppressOccurrenceArgs {
-    pub id: u64 => required("id");
-    pub suppressed: bool => required("suppressed");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSurfaceAlignmentReport compares the requested continuity of an aligned edge with the achieved\none (\"none\" | \"g0\" | \"g1\" | \"g2\" | \"g3\"). The measured values have the names and the units of\n[AnalysisContinuityResult]. UsedEdgeKey and UsedCurveEnd tell what the host selected.\n```"]
-pub struct SurfaceAlignmentReport {
-    pub requested: String => required("requested");
-    pub achieved: String => required("achieved");
-    pub max_g0_gap: f64 => finite("maxG0Gap");
-    pub max_g1_angle_deg: f64 => finite("maxG1AngleDeg");
-    pub max_g2_curv_diff: f64 => finite("maxG2CurvDiff");
-#[doc = "```text\nMaxG3RateDiff is absent when the host did not measure the curvature rate.\n```"]
-    pub max_g3_rate_diff: Option<std::boxed::Box<f64>> => omitted_finite("maxG3RateDiff", "Option::is_none");
-    pub used_edge_key: String => omitted("usedEdgeKey", "crate::json::is_zero");
-    pub used_curve_end: String => omitted("usedCurveEnd", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSurfaceReport has the values that a surface or curve feature measured on its own result. A\nfield is absent when the feature did not measure it; absent is not zero. Lengths are in cm.\n```"]
-pub struct SurfaceReport {
-#[doc = "```text\nMaxDeviation is the largest distance (cm) between the result and its source.\n```"]
-    pub max_deviation: Option<std::boxed::Box<f64>> => omitted_finite("maxDeviation", "Option::is_none");
-    pub alignment: Option<std::boxed::Box<crate::wire::SurfaceAlignmentReport>> => omitted("alignment", "Option::is_none");
-    pub sides: Option<Vec<crate::wire::FilletSideReport>> => omitted("sides", "crate::json::slice_is_empty");
-    pub radius_stations: Option<Vec<crate::wire::RadiusStationReport>> => omitted("radiusStations", "crate::json::slice_is_empty");
-    pub sections: Option<Vec<crate::wire::SurfaceSectionReport>> => omitted("sections", "crate::json::slice_is_empty");
-    pub curve_on_surface: Option<std::boxed::Box<crate::wire::CurveOnSurfaceReport>> => omitted("curveOnSurface", "Option::is_none");
-    pub uv_directions: Option<std::boxed::Box<crate::wire::UVDirectionsReport>> => omitted("uvDirections", "Option::is_none");
-    pub object_transforms: Option<Vec<crate::wire::ObjectTransformInfo>> => omitted("objectTransforms", "crate::json::slice_is_empty");
-    pub moved_vertices: Option<Vec<crate::wire::MovedVertexReport>> => omitted("movedVertices", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSurfaceSectionReport has the curves of one plane on one surface. PlaneIndex starts at 0,\nOffset (cm) is the distance of the plane along the normal, and SurfaceIndex is the place in\nthe request. CurveKeys is empty when the plane does not cut the surface.\n```"]
-pub struct SurfaceSectionReport {
-    pub plane_index: i64 => required("planeIndex");
-    pub offset: f64 => finite("offset");
-    pub surface_index: i64 => required("surfaceIndex");
-    pub curve_keys: Option<Vec<String>> => omitted("curveKeys", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSymmetryGetArgs is the request of [MethodSymmetryGet] (Document 0 ⇒ active).\n```"]
-pub struct SymmetryGetArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
 }
 }

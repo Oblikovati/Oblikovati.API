@@ -9,6 +9,9 @@ import (
 )
 
 var fixtureGroup17 = []fixtureType{
+	{"wire.SetChordArgs", reflect.TypeFor[wire.SetChordArgs]()},
+	{"wire.SetClientGraphicsArgs", reflect.TypeFor[wire.SetClientGraphicsArgs]()},
+	{"wire.SetClientGraphicsResult", reflect.TypeFor[wire.SetClientGraphicsResult]()},
 	{"wire.SetClientGraphicsVisibleArgs", reflect.TypeFor[wire.SetClientGraphicsVisibleArgs]()},
 	{"wire.SetClippingPlanesArgs", reflect.TypeFor[wire.SetClippingPlanesArgs]()},
 	{"wire.SetColorSchemeArgs", reflect.TypeFor[wire.SetColorSchemeArgs]()},
@@ -86,7 +89,4 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.SetTextFontArgs", reflect.TypeFor[wire.SetTextFontArgs]()},
 	{"wire.SetTextFontResult", reflect.TypeFor[wire.SetTextFontResult]()},
 	{"wire.SetTitleBlockArgs", reflect.TypeFor[wire.SetTitleBlockArgs]()},
-	{"wire.SetUpdateChannelArgs", reflect.TypeFor[wire.SetUpdateChannelArgs]()},
-	{"wire.SetViewDisplayArgs", reflect.TypeFor[wire.SetViewDisplayArgs]()},
-	{"wire.SetViewLabelArgs", reflect.TypeFor[wire.SetViewLabelArgs]()},
 }

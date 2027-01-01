@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchProfiles(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchProfiles})
+	checkGoGroup(t, c, "Sketch", "Profiles")
+}
+
+func TestRustParitySketchProject(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchProject})
+	checkGoGroup(t, c, "Sketch", "Project")
+}
+
 func TestRustParitySketchProjectCutEdges(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchProjectCutEdges})
 	checkGoGroup(t, c, "Sketch", "ProjectCutEdges")
@@ -147,14 +157,4 @@ func TestRustParitySymmetryGet(t *testing.T) {
 func TestRustParitySymmetryRealize(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSymmetryRealize})
 	checkGoGroup(t, c, "Symmetry", "Realize")
-}
-
-func TestRustParitySymmetrySet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSymmetrySet})
-	checkGoGroup(t, c, "Symmetry", "Set")
-}
-
-func TestRustParityTaskPanelsClose(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTaskPanelClose})
-	checkGoGroup(t, c, "TaskPanels", "Close")
 }

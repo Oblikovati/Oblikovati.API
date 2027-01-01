@@ -3,6 +3,77 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_PART_DESIGN_VIEWS_RENAME: &str = "partDesignViews.rename";
+
+pub const METHOD_PART_DESIGN_VIEWS_SET_BODY_VISIBILITY: &str = "partDesignViews.setBodyVisibility";
+
+pub const METHOD_PART_DESIGN_VIEWS_SET_COLLECTION_VISIBILITY: &str =
+    "partDesignViews.setCollectionVisibility";
+
+pub const METHOD_PART_DESIGN_VIEWS_SET_OPTIONS: &str = "partDesignViews.setOptions";
+
+pub const METHOD_POINT_CLOUDS_ADD_CROP: &str = "pointClouds.addCrop";
+
+pub const METHOD_POINT_CLOUDS_ATTACH: &str = "pointClouds.attach";
+
+pub const METHOD_POINT_CLOUDS_DELETE: &str = "pointClouds.delete";
+
+pub const METHOD_POINT_CLOUDS_DELETE_CROP: &str = "pointClouds.deleteCrop";
+
+pub const METHOD_POINT_CLOUDS_FIT_PLANE: &str = "pointClouds.fitPlane";
+
+pub const METHOD_POINT_CLOUDS_FROM_MODEL_SPACE: &str = "pointClouds.fromModelSpace";
+
+pub const METHOD_POINT_CLOUDS_GET: &str = "pointClouds.get";
+
+pub const METHOD_POINT_CLOUDS_LIST: &str = "pointClouds.list";
+
+pub const METHOD_POINT_CLOUDS_LIST_CROPS: &str = "pointClouds.listCrops";
+
+pub const METHOD_POINT_CLOUDS_NEAREST_POINT: &str = "pointClouds.nearestPoint";
+
+pub const METHOD_POINT_CLOUDS_SET_CROP_ACTIVE: &str = "pointClouds.setCropActive";
+
+pub const METHOD_POINT_CLOUDS_SET_DENSITY: &str = "pointClouds.setDensity";
+
+pub const METHOD_POINT_CLOUDS_SET_DISPLAY_MODE: &str = "pointClouds.setDisplayMode";
+
+pub const METHOD_POINT_CLOUDS_SET_SCALE: &str = "pointClouds.setScale";
+
+pub const METHOD_POINT_CLOUDS_SET_TRANSFORM: &str = "pointClouds.setTransform";
+
+pub const METHOD_POINT_CLOUDS_SET_VISIBLE: &str = "pointClouds.setVisible";
+
+pub const METHOD_POINT_CLOUDS_TO_MODEL_SPACE: &str = "pointClouds.toModelSpace";
+
+pub const METHOD_POSITIONAL_REPS_ACTIVATE: &str = "positionalReps.activate";
+
+pub const METHOD_POSITIONAL_REPS_CAPTURE: &str = "positionalReps.capture";
+
+pub const METHOD_POSITIONAL_REPS_DELETE: &str = "positionalReps.delete";
+
+pub const METHOD_POSITIONAL_REPS_LIST: &str = "positionalReps.list";
+
+pub const METHOD_POSITIONAL_REPS_SET_FLEXIBLE: &str = "positionalReps.setFlexible";
+
+pub const METHOD_POSITIONAL_REPS_SET_OVERRIDE: &str = "positionalReps.setOverride";
+
+pub const METHOD_PROGRESS_BEGIN: &str = "progress.begin";
+
+pub const METHOD_PROGRESS_END: &str = "progress.end";
+
+pub const METHOD_PROGRESS_UPDATE: &str = "progress.update";
+
+pub const METHOD_PROMPTS_SHOW: &str = "prompts.show";
+
+pub const METHOD_RIBBON_LIST: &str = "ribbon.list";
+
+pub const METHOD_SCRIPT_RUN: &str = "scripts.run";
+
+pub const METHOD_SHEET_METAL_BEND_ALLOWANCE: &str = "sheetMetal.bendAllowance";
+
+pub const METHOD_SHEET_METAL_BENDS: &str = "sheetMetal.bends";
+
 pub const METHOD_SHEET_METAL_GET_STYLE: &str = "sheetMetal.getStyle";
 
 pub const METHOD_SHEET_METAL_SET_STYLE: &str = "sheetMetal.setStyle";
@@ -391,73 +462,3 @@ pub const METHOD_WORK_PLANES_FLIP_NORMAL: &str = "workPlanes.flipNormal";
 pub const METHOD_WORK_PLANES_LIST: &str = "workPlanes.list";
 
 pub const METHOD_WORK_PLANES_REDEFINE: &str = "workPlanes.redefine";
-
-pub const METHOD_WORK_POINTS_CREATE: &str = "workPoints.create";
-
-pub const METHOD_WORK_POINTS_LIST: &str = "workPoints.list";
-
-pub const METHOD_WORK_SURFACES_GET: &str = "workSurfaces.get";
-
-pub const METHOD_WORK_SURFACES_LIST: &str = "workSurfaces.list";
-
-pub const METHOD_WORK_SURFACES_RENAME: &str = "workSurfaces.rename";
-
-pub const METHOD_WORK_SURFACES_SET_VISIBLE: &str = "workSurfaces.setVisible";
-
-generated_dto! {
-#[doc = "```text\nMiniToolbarChangedEvent is the push event (type [EventMiniToolbarChanged]) fired\nwhen the user edits one control: the control's current value fields, per kind\n(a button click carries just the ids).\n```"]
-pub struct MiniToolbarChangedEvent {
-#[doc = "```text\nalways EventMiniToolbarChanged\n```"]
-    pub type_: String => required("type");
-    pub toolbar: String => required("toolbar");
-    pub control: String => required("control");
-    pub value: String => omitted("value", "crate::json::is_zero");
-    pub checked: bool => omitted("checked", "crate::json::is_zero");
-    pub number: f64 => omitted_finite("number", "crate::json::is_zero");
-    pub selected: i64 => omitted("selected", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMiniToolbarCommittedEvent is the push event (type [EventMiniToolbarCommitted])\nfired when the user presses OK, Apply or Cancel; Gesture is \"ok\", \"apply\" or\n\"cancel\" (ok and cancel also dismiss the toolbar).\n```"]
-pub struct MiniToolbarCommittedEvent {
-#[doc = "```text\nalways EventMiniToolbarCommitted\n```"]
-    pub type_: String => required("type");
-    pub toolbar: String => required("toolbar");
-    pub gesture: String => required("gesture");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMiniToolbarControlSpec is one declarative control. ID names the control in change\nevents and updates. The value fields are per kind: Checked (checkbox), Number +\nMin/Max (slider), Value (textbox / value-editor expression / text-editor),\nOptions + Selected (combo).\n```"]
-pub struct MiniToolbarControlSpec {
-    pub kind: crate::types::MiniToolbarControlKind => omitted("kind", "crate::json::is_zero");
-    pub id: String => required("id");
-    pub label: String => omitted("label", "crate::json::is_zero");
-    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
-    pub value: String => omitted("value", "crate::json::is_zero");
-    pub checked: bool => omitted("checked", "crate::json::is_zero");
-    pub number: f64 => omitted_finite("number", "crate::json::is_zero");
-    pub min: f64 => omitted_finite("min", "crate::json::is_zero");
-    pub max: f64 => omitted_finite("max", "crate::json::is_zero");
-    pub options: Option<Vec<String>> => omitted("options", "crate::json::slice_is_empty");
-    pub selected: i64 => omitted("selected", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMiniToolbarSpec is one mini-toolbar. Anchor places it: a 3D model point the host\nprojects each frame (Anchor non-nil), else viewport-relative pixels (ScreenX/Y).\nCommand, when set, ties the toolbar's lifetime to that command: the host removes\nit when the active tool commits or cancels — the interaction-graphics lifecycle.\nOK/Apply/Cancel render when their Show flags are set; the user's choice arrives\nas a miniToolbar.committed event (ok and cancel also dismiss the toolbar).\n```"]
-pub struct MiniToolbarSpec {
-    pub id: String => required("id");
-    pub command: String => omitted("command", "crate::json::is_zero");
-    pub anchor: Option<std::boxed::Box<crate::types::Point>> => omitted("anchor", "Option::is_none");
-    pub screen_x: f64 => omitted_finite("screenX", "crate::json::is_zero");
-    pub screen_y: f64 => omitted_finite("screenY", "crate::json::is_zero");
-    pub visible: bool => required("visible");
-    pub heads_up_text: String => omitted("headsUpText", "crate::json::is_zero");
-    pub show_ok: bool => omitted("showOK", "crate::json::is_zero");
-    pub show_apply: bool => omitted("showApply", "crate::json::is_zero");
-    pub show_cancel: bool => omitted("showCancel", "crate::json::is_zero");
-    pub controls: Option<Vec<crate::wire::MiniToolbarControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
-}
-}

@@ -4,6 +4,73 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nListSketchesResult is the response of [MethodSketchList].\n```"]
+pub struct ListSketchesResult {
+    pub sketches: Option<Vec<crate::wire::SketchInfo>> => required("sketches");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListStandardsResult is the response of [MethodDrawingStylesListStandards]: the available\ndrafting standards and the active one.\n```"]
+pub struct ListStandardsResult {
+    pub standards: Option<Vec<String>> => required("standards");
+    pub active: String => required("active");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListThemesResult is the response of [MethodThemeList].\n```"]
+pub struct ListThemesResult {
+    pub themes: Option<Vec<crate::wire::ThemeSummary>> => required("themes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListViewFramesResult is the response of [MethodWindowsListFrames].\n```"]
+pub struct ListViewFramesResult {
+    pub frames: Option<Vec<crate::wire::ViewFrameInfo>> => required("frames");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListViewTabsResult is the response of [MethodWindowsListTabs], in strip order.\n```"]
+pub struct ListViewTabsResult {
+    pub tabs: Option<Vec<crate::wire::ViewTabInfo>> => required("tabs");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListViewportLegendsResult is the response of [MethodClientGraphicsListLegends].\n```"]
+pub struct ListViewportLegendsResult {
+    pub legends: Option<Vec<crate::wire::ViewportLegendSpec>> => required("legends");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListViewsArgs is the request of [MethodViewsList]: which document to enumerate.\n```"]
+pub struct ListViewsArgs {
+#[doc = "```text\n0 ⇒ active document\n```"]
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListViewsResult is the response of [MethodViewsList]: every view of a document, which\none is active, and the current tiling layout.\n```"]
+pub struct ListViewsResult {
+    pub views: Option<Vec<crate::wire::ViewInfo>> => required("views");
+    pub active_index: i64 => required("activeIndex");
+    pub layout: crate::types::ViewLayout => required("layout");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListWebViewsResult is the response of [MethodDialogsListWebViews], in creation\norder — the WebView(s) enumeration.\n```"]
+pub struct ListWebViewsResult {
+    pub views: Option<Vec<crate::wire::WebDialogSpec>> => required("views");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nListWorkAxesArgs is the (optional) request of [MethodWorkAxesList]. An empty request lists the\nactive part/assembly's own datum axes, hiding construction axes. Occurrence, when set, is an\nassembly occurrence path (instance names, top-down) whose component's datum axes are listed\ninstead, each returned as an occurrence-qualified ref (\"occ/<path>/axis/N\") resolved through\nthat occurrence's context transform (#1857). IncludeConstruction, when true, also lists\nconstruction (hidden, consumer-tied) axes (#1849).\n```"]
 pub struct ListWorkAxesArgs {
     pub occurrence: Option<Vec<String>> => omitted("occurrence", "crate::json::slice_is_empty");
@@ -396,70 +463,3 @@ pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_TRANSITIONAL: &str =
 
 pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_TRANSLATE_TRANSLATE: &str =
     "assemblyConstraints.addTranslateTranslate";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_DELETE: &str = "assemblyConstraints.delete";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_HEALTH: &str = "assemblyConstraints.health";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_LIST: &str = "assemblyConstraints.list";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_SET_LIMITS: &str = "assemblyConstraints.setLimits";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_SET_VALUE: &str = "assemblyConstraints.setValue";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_SNAP: &str = "assemblyConstraints.snap";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_SOLVE: &str = "assemblyConstraints.solve";
-
-pub const METHOD_ASSEMBLY_COPY: &str = "assembly.copy";
-
-pub const METHOD_ASSEMBLY_DERIVE_BREAK_LINK: &str = "assembly.deriveBreakLink";
-
-pub const METHOD_ASSEMBLY_DERIVE_CREATE: &str = "assembly.deriveCreate";
-
-pub const METHOD_ASSEMBLY_DERIVE_STATUS: &str = "assembly.deriveStatus";
-
-pub const METHOD_ASSEMBLY_DERIVE_UPDATE: &str = "assembly.deriveUpdate";
-
-pub const METHOD_ASSEMBLY_DRIVE_PREVIEW: &str = "assemblyDrive.preview";
-
-pub const METHOD_ASSEMBLY_EDIT_IN_PLACE: &str = "assembly.editInPlace";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD: &str = "assemblyFeatures.add";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_CHAMFER: &str = "assemblyFeatures.addChamfer";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_EXTRUDE: &str = "assemblyFeatures.addExtrude";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_FILLET: &str = "assemblyFeatures.addFillet";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_HOLE: &str = "assemblyFeatures.addHole";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_MOVE_FACE: &str = "assemblyFeatures.addMoveFace";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_PROXY_CUT: &str = "assemblyFeatures.addProxyCut";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_REVOLVE: &str = "assemblyFeatures.addRevolve";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_SWEEP: &str = "assemblyFeatures.addSweep";
-
-pub const METHOD_ASSEMBLY_FEATURES_EDIT: &str = "assemblyFeatures.edit";
-
-pub const METHOD_ASSEMBLY_FEATURES_LIST: &str = "assemblyFeatures.list";
-
-pub const METHOD_ASSEMBLY_FEATURES_SET_PARTICIPANT_PATHS: &str =
-    "assemblyFeatures.setParticipantPaths";
-
-pub const METHOD_ASSEMBLY_FEATURES_SET_PARTICIPANTS: &str = "assemblyFeatures.setParticipants";
-
-pub const METHOD_ASSEMBLY_FEATURES_SET_SUPPRESSED: &str = "assemblyFeatures.setSuppressed";
-
-pub const METHOD_ASSEMBLY_GET_END_OF_FEATURES: &str = "assembly.getEndOfFeatures";
-
-pub const METHOD_ASSEMBLY_GROUND: &str = "assembly.ground";
-
-pub const METHOD_ASSEMBLY_IN_PLACE_STATE: &str = "assembly.inPlaceState";
-
-pub const METHOD_ASSEMBLY_JOINTS_ADD_BALL: &str = "assemblyJoints.addBall";
-
-pub const METHOD_ASSEMBLY_JOINTS_ADD_CYLINDRICAL: &str = "assemblyJoints.addCylindrical";

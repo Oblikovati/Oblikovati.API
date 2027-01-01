@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityUnitsGetValueFromExpression(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetValueFromExpression})
+	checkGoGroup(t, c, "Units", "GetValueFromExpression")
+}
+
+func TestRustParityUnitsIsExpressionValid(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsIsExpressionValid})
+	checkGoGroup(t, c, "Units", "IsExpressionValid")
+}
+
 func TestRustParityViewCamera(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodViewGetCamera})
 	checkGoGroup(t, c, "View", "Camera")
@@ -147,14 +157,4 @@ func TestRustParityViewsRestoreNamed(t *testing.T) {
 func TestRustParityViewsSetLayout(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodViewsSetLayout})
 	checkGoGroup(t, c, "Views", "SetLayout")
-}
-
-func TestRustParityWindowsActivateTab(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWindowsActivateTab})
-	checkGoGroup(t, c, "Windows", "ActivateTab")
-}
-
-func TestRustParityWindowsCloseTab(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWindowsCloseTab})
-	checkGoGroup(t, c, "Windows", "CloseTab")
 }
