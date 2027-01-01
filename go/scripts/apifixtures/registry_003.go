@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup3 = []fixtureType{
+	{"types.FeatureApproximationType", reflect.TypeFor[types.FeatureApproximationType]()},
+	{"types.FileLocationType", reflect.TypeFor[types.FileLocationType]()},
+	{"types.FilletConcaveStrategy", reflect.TypeFor[types.FilletConcaveStrategy]()},
+	{"types.FilletCornerType", reflect.TypeFor[types.FilletCornerType]()},
+	{"types.FilletCrossSection", reflect.TypeFor[types.FilletCrossSection]()},
+	{"types.FilletType", reflect.TypeFor[types.FilletType]()},
+	{"types.FlatPatternEdgeType", reflect.TypeFor[types.FlatPatternEdgeType]()},
+	{"types.FlatPatternFaceType", reflect.TypeFor[types.FlatPatternFaceType]()},
+	{"types.Geometric3DConstraintKind", reflect.TypeFor[types.Geometric3DConstraintKind]()},
 	{"types.GeometricCharacteristic", reflect.TypeFor[types.GeometricCharacteristic]()},
 	{"types.GeometricConstraintKind", reflect.TypeFor[types.GeometricConstraintKind]()},
 	{"types.GeometricEdgeRef", reflect.TypeFor[types.GeometricEdgeRef]()},
@@ -80,13 +89,4 @@ var fixtureGroup3 = []fixtureType{
 	{"types.OpenPBRThinFilm", reflect.TypeFor[types.OpenPBRThinFilm]()},
 	{"types.OpenPBRTransmission", reflect.TypeFor[types.OpenPBRTransmission]()},
 	{"types.OrbitTypeEnum", reflect.TypeFor[types.OrbitTypeEnum]()},
-	{"types.OrientedBox", reflect.TypeFor[types.OrientedBox]()},
-	{"types.OverConstrainedDimensionBehavior", reflect.TypeFor[types.OverConstrainedDimensionBehavior]()},
-	{"types.OverlayColorRole", reflect.TypeFor[types.OverlayColorRole]()},
-	{"types.PanelControlKind", reflect.TypeFor[types.PanelControlKind]()},
-	{"types.ParamAnomaly", reflect.TypeFor[types.ParamAnomaly]()},
-	{"types.ParameterDisplayFormat", reflect.TypeFor[types.ParameterDisplayFormat]()},
-	{"types.ParameterGroupKey", reflect.TypeFor[types.ParameterGroupKey]()},
-	{"types.ParameterKind", reflect.TypeFor[types.ParameterKind]()},
-	{"types.PartAnnotationScale", reflect.TypeFor[types.PartAnnotationScale]()},
 }

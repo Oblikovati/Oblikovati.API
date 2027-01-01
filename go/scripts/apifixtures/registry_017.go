@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup17 = []fixtureType{
+	{"wire.SetJointStateArgs", reflect.TypeFor[wire.SetJointStateArgs]()},
+	{"wire.SetLayoutArgs", reflect.TypeFor[wire.SetLayoutArgs]()},
+	{"wire.SetLightArgs", reflect.TypeFor[wire.SetLightArgs]()},
+	{"wire.SetLightingStyleArgs", reflect.TypeFor[wire.SetLightingStyleArgs]()},
+	{"wire.SetManipulatorsArgs", reflect.TypeFor[wire.SetManipulatorsArgs]()},
+	{"wire.SetMarkingMenuArgs", reflect.TypeFor[wire.SetMarkingMenuArgs]()},
+	{"wire.SetMeshColorsArgs", reflect.TypeFor[wire.SetMeshColorsArgs]()},
+	{"wire.SetMiniToolbarArgs", reflect.TypeFor[wire.SetMiniToolbarArgs]()},
+	{"wire.SetModelReferenceArgs", reflect.TypeFor[wire.SetModelReferenceArgs]()},
 	{"wire.SetModelReferenceResult", reflect.TypeFor[wire.SetModelReferenceResult]()},
 	{"wire.SetModelStateTableArgs", reflect.TypeFor[wire.SetModelStateTableArgs]()},
 	{"wire.SetNodeSelectableArgs", reflect.TypeFor[wire.SetNodeSelectableArgs]()},
@@ -80,13 +89,4 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.SketchAxisAlignment", reflect.TypeFor[wire.SketchAxisAlignment]()},
 	{"wire.SketchBlockDefinitionInfo", reflect.TypeFor[wire.SketchBlockDefinitionInfo]()},
 	{"wire.SketchBlockInfo", reflect.TypeFor[wire.SketchBlockInfo]()},
-	{"wire.SketchCoordinateFrameArgs", reflect.TypeFor[wire.SketchCoordinateFrameArgs]()},
-	{"wire.SketchCoordinateFrameEdit", reflect.TypeFor[wire.SketchCoordinateFrameEdit]()},
-	{"wire.SketchCoordinateFrameView", reflect.TypeFor[wire.SketchCoordinateFrameView]()},
-	{"wire.SketchCustomLineTypeResult", reflect.TypeFor[wire.SketchCustomLineTypeResult]()},
-	{"wire.SketchDependent", reflect.TypeFor[wire.SketchDependent]()},
-	{"wire.SketchDependentsResult", reflect.TypeFor[wire.SketchDependentsResult]()},
-	{"wire.SketchEditEvent", reflect.TypeFor[wire.SketchEditEvent]()},
-	{"wire.SketchEntityFormatArgs", reflect.TypeFor[wire.SketchEntityFormatArgs]()},
-	{"wire.SketchEntityFormatView", reflect.TypeFor[wire.SketchEntityFormatView]()},
 }

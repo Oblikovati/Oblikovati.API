@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup10 = []fixtureType{
+	{"wire.DeselectArgs", reflect.TypeFor[wire.DeselectArgs]()},
+	{"wire.DesignViewInfo", reflect.TypeFor[wire.DesignViewInfo]()},
+	{"wire.DesignViewResult", reflect.TypeFor[wire.DesignViewResult]()},
+	{"wire.DesignViewsResult", reflect.TypeFor[wire.DesignViewsResult]()},
+	{"wire.DeviationMapArgs", reflect.TypeFor[wire.DeviationMapArgs]()},
+	{"wire.DeviationMapResult", reflect.TypeFor[wire.DeviationMapResult]()},
+	{"wire.DeviationSample", reflect.TypeFor[wire.DeviationSample]()},
+	{"wire.DiagnosticShadingArgs", reflect.TypeFor[wire.DiagnosticShadingArgs]()},
+	{"wire.DiagnosticShadingResult", reflect.TypeFor[wire.DiagnosticShadingResult]()},
 	{"wire.Dimension3DInfo", reflect.TypeFor[wire.Dimension3DInfo]()},
 	{"wire.DimensionInfo", reflect.TypeFor[wire.DimensionInfo]()},
 	{"wire.DimensionResult", reflect.TypeFor[wire.DimensionResult]()},
@@ -80,13 +89,4 @@ var fixtureGroup10 = []fixtureType{
 	{"wire.ExportDXFResult", reflect.TypeFor[wire.ExportDXFResult]()},
 	{"wire.ExportDrawingDXFArgs", reflect.TypeFor[wire.ExportDrawingDXFArgs]()},
 	{"wire.ExportDrawingDXFResult", reflect.TypeFor[wire.ExportDrawingDXFResult]()},
-	{"wire.ExportRequest", reflect.TypeFor[wire.ExportRequest]()},
-	{"wire.ExportResponse", reflect.TypeFor[wire.ExportResponse]()},
-	{"wire.ExpressionArgs", reflect.TypeFor[wire.ExpressionArgs]()},
-	{"wire.ExpressionListInfo", reflect.TypeFor[wire.ExpressionListInfo]()},
-	{"wire.ExpressionValidResult", reflect.TypeFor[wire.ExpressionValidResult]()},
-	{"wire.ExpressionWithTypeArgs", reflect.TypeFor[wire.ExpressionWithTypeArgs]()},
-	{"wire.FaceCurvatureSample", reflect.TypeFor[wire.FaceCurvatureSample]()},
-	{"wire.FaceEvaluateArgs", reflect.TypeFor[wire.FaceEvaluateArgs]()},
-	{"wire.FaceEvaluateResult", reflect.TypeFor[wire.FaceEvaluateResult]()},
 }

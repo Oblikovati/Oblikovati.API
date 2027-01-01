@@ -85,6 +85,11 @@ fn featureargs_curve_endpoint_snap() {
 }
 
 #[test]
+fn featureargs_curve_fillet() {
+    super::check::<oblikovati_api::wire::featureargs::CurveFillet>("featureargs.CurveFillet");
+}
+
+#[test]
 fn featureargs_curve_on_surface() {
     super::check::<oblikovati_api::wire::featureargs::CurveOnSurface>("featureargs.CurveOnSurface");
 }
@@ -134,6 +139,11 @@ fn featureargs_direct_edit() {
 #[test]
 fn featureargs_draft() {
     super::check::<oblikovati_api::wire::featureargs::Draft>("featureargs.Draft");
+}
+
+#[test]
+fn featureargs_edit_curve() {
+    super::check::<oblikovati_api::wire::featureargs::EditCurve>("featureargs.EditCurve");
 }
 
 #[test]
@@ -279,6 +289,11 @@ fn featureargs_hull() {
 }
 
 #[test]
+fn featureargs_keypoint_curve() {
+    super::check::<oblikovati_api::wire::featureargs::KeypointCurve>("featureargs.KeypointCurve");
+}
+
+#[test]
 fn featureargs_lip() {
     super::check::<oblikovati_api::wire::featureargs::Lip>("featureargs.Lip");
 }
@@ -306,19 +321,4 @@ fn featureargs_loft_rail() {
 #[test]
 fn featureargs_loft_section() {
     super::check::<oblikovati_api::wire::featureargs::LoftSection>("featureargs.LoftSection");
-}
-
-#[test]
-fn featureargs_mesh() {
-    super::check::<oblikovati_api::wire::featureargs::Mesh>("featureargs.Mesh");
-}
-
-#[test]
-fn featureargs_mid_surface() {
-    super::check::<oblikovati_api::wire::featureargs::MidSurface>("featureargs.MidSurface");
-}
-
-#[test]
-fn featureargs_mirror() {
-    super::check::<oblikovati_api::wire::featureargs::Mirror>("featureargs.Mirror");
 }

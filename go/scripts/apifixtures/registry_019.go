@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup19 = []fixtureType{
+	{"wire.UVDirectionsReport", reflect.TypeFor[wire.UVDirectionsReport]()},
+	{"wire.UndoState", reflect.TypeFor[wire.UndoState]()},
+	{"wire.UnfoldResult", reflect.TypeFor[wire.UnfoldResult]()},
+	{"wire.UnitStringArgs", reflect.TypeFor[wire.UnitStringArgs]()},
+	{"wire.UnitsTypeArgs", reflect.TypeFor[wire.UnitsTypeArgs]()},
+	{"wire.UnitsTypeResult", reflect.TypeFor[wire.UnitsTypeResult]()},
+	{"wire.UnregisterClientApplicationArgs", reflect.TypeFor[wire.UnregisterClientApplicationArgs]()},
+	{"wire.UpdateAppearanceArgs", reflect.TypeFor[wire.UpdateAppearanceArgs]()},
+	{"wire.UpdateClientGraphicsScalarsArgs", reflect.TypeFor[wire.UpdateClientGraphicsScalarsArgs]()},
 	{"wire.UpdateDocumentArgs", reflect.TypeFor[wire.UpdateDocumentArgs]()},
 	{"wire.UpdateDocumentResult", reflect.TypeFor[wire.UpdateDocumentResult]()},
 	{"wire.UpdateInteractionGraphicsArgs", reflect.TypeFor[wire.UpdateInteractionGraphicsArgs]()},

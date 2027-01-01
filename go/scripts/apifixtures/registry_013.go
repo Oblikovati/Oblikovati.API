@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup13 = []fixtureType{
+	{"wire.ListFontsResult", reflect.TypeFor[wire.ListFontsResult]()},
+	{"wire.ListHighlightSetsResult", reflect.TypeFor[wire.ListHighlightSetsResult]()},
+	{"wire.ListMaterialsResult", reflect.TypeFor[wire.ListMaterialsResult]()},
+	{"wire.ListMiniToolbarsResult", reflect.TypeFor[wire.ListMiniToolbarsResult]()},
+	{"wire.ListOptionGroupsResult", reflect.TypeFor[wire.ListOptionGroupsResult]()},
+	{"wire.ListParameterGroupsResult", reflect.TypeFor[wire.ListParameterGroupsResult]()},
+	{"wire.ListParametersResult", reflect.TypeFor[wire.ListParametersResult]()},
+	{"wire.ListPaths3DResult", reflect.TypeFor[wire.ListPaths3DResult]()},
+	{"wire.ListPointCloudCropsArgs", reflect.TypeFor[wire.ListPointCloudCropsArgs]()},
 	{"wire.ListPointCloudCropsResult", reflect.TypeFor[wire.ListPointCloudCropsResult]()},
 	{"wire.ListPointCloudsResult", reflect.TypeFor[wire.ListPointCloudsResult]()},
 	{"wire.ListProfiles3DResult", reflect.TypeFor[wire.ListProfiles3DResult]()},
@@ -80,13 +89,4 @@ var fixtureGroup13 = []fixtureType{
 	{"wire.ModelStateResult", reflect.TypeFor[wire.ModelStateResult]()},
 	{"wire.ModelStateTableColumnRef", reflect.TypeFor[wire.ModelStateTableColumnRef]()},
 	{"wire.ModelStateTableCreatedRow", reflect.TypeFor[wire.ModelStateTableCreatedRow]()},
-	{"wire.ModelStateTableDiagnostic", reflect.TypeFor[wire.ModelStateTableDiagnostic]()},
-	{"wire.ModelStateTableEvaluation", reflect.TypeFor[wire.ModelStateTableEvaluation]()},
-	{"wire.ModelStateTableFeatureChoice", reflect.TypeFor[wire.ModelStateTableFeatureChoice]()},
-	{"wire.ModelStateTableParameter", reflect.TypeFor[wire.ModelStateTableParameter]()},
-	{"wire.ModelStateTableParameterCell", reflect.TypeFor[wire.ModelStateTableParameterCell]()},
-	{"wire.ModelStateTableParameterChoice", reflect.TypeFor[wire.ModelStateTableParameterChoice]()},
-	{"wire.ModelStateTableProperty", reflect.TypeFor[wire.ModelStateTableProperty]()},
-	{"wire.ModelStateTablePropertyCell", reflect.TypeFor[wire.ModelStateTablePropertyCell]()},
-	{"wire.ModelStateTablePropertyChoice", reflect.TypeFor[wire.ModelStateTablePropertyChoice]()},
 }

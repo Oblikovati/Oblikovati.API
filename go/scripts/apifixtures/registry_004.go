@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup4 = []fixtureType{
+	{"types.OrientedBox", reflect.TypeFor[types.OrientedBox]()},
+	{"types.OverConstrainedDimensionBehavior", reflect.TypeFor[types.OverConstrainedDimensionBehavior]()},
+	{"types.OverlayColorRole", reflect.TypeFor[types.OverlayColorRole]()},
+	{"types.PanelControlKind", reflect.TypeFor[types.PanelControlKind]()},
+	{"types.ParamAnomaly", reflect.TypeFor[types.ParamAnomaly]()},
+	{"types.ParameterDisplayFormat", reflect.TypeFor[types.ParameterDisplayFormat]()},
+	{"types.ParameterGroupKey", reflect.TypeFor[types.ParameterGroupKey]()},
+	{"types.ParameterKind", reflect.TypeFor[types.ParameterKind]()},
+	{"types.PartAnnotationScale", reflect.TypeFor[types.PartAnnotationScale]()},
 	{"types.PartAnnotationScaleMode", reflect.TypeFor[types.PartAnnotationScaleMode]()},
 	{"types.PartDesignViewCamera", reflect.TypeFor[types.PartDesignViewCamera]()},
 	{"types.PatternBoundaryInclusion", reflect.TypeFor[types.PatternBoundaryInclusion]()},
@@ -80,13 +89,4 @@ var fixtureGroup4 = []fixtureType{
 	{"types.TextLineSpacingMode", reflect.TypeFor[types.TextLineSpacingMode]()},
 	{"types.TextVerticalAlign", reflect.TypeFor[types.TextVerticalAlign]()},
 	{"types.ThemeKind", reflect.TypeFor[types.ThemeKind]()},
-	{"types.ThemeToken", reflect.TypeFor[types.ThemeToken]()},
-	{"types.Thermal", reflect.TypeFor[types.Thermal]()},
-	{"types.ThumbnailSaveOption", reflect.TypeFor[types.ThumbnailSaveOption]()},
-	{"types.TitleBlockLocation", reflect.TypeFor[types.TitleBlockLocation]()},
-	{"types.Tolerance", reflect.TypeFor[types.Tolerance]()},
-	{"types.ToleranceType", reflect.TypeFor[types.ToleranceType]()},
-	{"types.TransactionPoint", reflect.TypeFor[types.TransactionPoint]()},
-	{"types.TransparencyTypeEnum", reflect.TypeFor[types.TransparencyTypeEnum]()},
-	{"types.TriadMoveType", reflect.TypeFor[types.TriadMoveType]()},
 }

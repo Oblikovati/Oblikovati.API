@@ -1,3 +1,30 @@
+{"Name":"types.CurveGeometryForm","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.CurveGeometryForm","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.CurveGeometryForm","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.CurveType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.CurveType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.CurveType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.CustomPropertyPrecision","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.CustomPropertyPrecision","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.CustomPropertyPrecision","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.CustomPropertyType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.CustomPropertyType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.CustomPropertyType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.DSDOFImposedMotionType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.DSDOFImposedMotionType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.DSDOFImposedMotionType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.DSJointType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.DSJointType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.DSJointType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.DXFVersion","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.DXFVersion","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.DXFVersion","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.DeriveStyle","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.DeriveStyle","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.DeriveStyle","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.Dimension3DConstraintKind","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.Dimension3DConstraintKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.Dimension3DConstraintKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.DimensionConstraintKind","Case":"zero","Payload":"","Canonical":"","Error":""}
 {"Name":"types.DimensionConstraintKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.DimensionConstraintKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
@@ -121,30 +148,3 @@
 {"Name":"types.GeometricCharacteristic","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.GeometricCharacteristic","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.GeometricCharacteristic","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.GeometricConstraintKind","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.GeometricConstraintKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.GeometricConstraintKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.GeometricEdgeRef","Case":"zero","Payload":{"midpoint":[0,0,0],"direction":[0,0,0]},"Canonical":{"midpoint":[0,0,0],"direction":[0,0,0]},"Error":""}
-{"Name":"types.GeometricEdgeRef","Case":"filled","Payload":{"midpoint":[1.25,1.25,1.25],"direction":[1.25,1.25,1.25]},"Canonical":{"midpoint":[1.25,1.25,1.25],"direction":[1.25,1.25,1.25]},"Error":""}
-{"Name":"types.GeometricEdgeRef","Case":"empty","Payload":{"midpoint":[1.25,1.25,1.25],"direction":[1.25,1.25,1.25]},"Canonical":{"midpoint":[1.25,1.25,1.25],"direction":[1.25,1.25,1.25]},"Error":""}
-{"Name":"types.GeometryMoveableStatus","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.GeometryMoveableStatus","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.GeometryMoveableStatus","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.GraphicsColorBinding","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.GraphicsColorBinding","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.GraphicsColorBinding","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.GraphicsLane","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.GraphicsLane","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.GraphicsLane","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.GraphicsLineType","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.GraphicsLineType","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.GraphicsLineType","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.GraphicsNormalBinding","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.GraphicsNormalBinding","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.GraphicsNormalBinding","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.GraphicsPointStyle","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.GraphicsPointStyle","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.GraphicsPointStyle","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.GraphicsPrimitiveKind","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.GraphicsPrimitiveKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.GraphicsPrimitiveKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}

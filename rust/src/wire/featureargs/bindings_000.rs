@@ -292,6 +292,32 @@ pub struct CurveEndpointSnap {
 }
 
 generated_dto! {
+#[doc = "```text\nCurveFillet makes a corner curve between Curve and Second (KindCurveFillet). Section is\n\"tangent\" (default; FormFactor, default 1, gives its fullness) | \"circular\". FilletPlane is\n\"automatic\" (default) | \"x\" | \"y\" | \"z\". Trim is \"off\" (default) | \"both\".\n\nConstructionType is \"radius\" (default) | \"chord\", with ChordalWidth as the value of ChordMode\n\"chordalDistance\" (default) | \"tangentLength\". Specify is \"centerRadius\" (default) |\n\"tangentOffset\" (TangentOffset replaces Radius). ExplicitControl uses Degree (default 5) and\nSpans (default 1) for the curve.\n```"]
+pub struct CurveFillet {
+    pub curve: crate::wire::featureargs::SurfacingEntityRef => required("curve");
+    pub second: crate::wire::featureargs::SurfacingEntityRef => required("second");
+    pub radius: String => omitted("radius", "crate::json::is_zero");
+    pub section: String => omitted("section", "crate::json::is_zero");
+    pub form_factor: Option<std::boxed::Box<f64>> => omitted_finite("formFactor", "Option::is_none");
+    pub fillet_plane: String => omitted("filletPlane", "crate::json::is_zero");
+    pub trim: String => omitted("trim", "crate::json::is_zero");
+    pub construction_type: String => omitted("constructionType", "crate::json::is_zero");
+    pub chord_mode: String => omitted("chordMode", "crate::json::is_zero");
+    pub chordal_width: String => omitted("chordalWidth", "crate::json::is_zero");
+    pub specify: String => omitted("specify", "crate::json::is_zero");
+    pub tangent_offset: String => omitted("tangentOffset", "crate::json::is_zero");
+    pub explicit_control: bool => omitted("explicitControl", "crate::json::is_zero");
+    pub degree: i64 => omitted("degree", "crate::json::is_zero");
+    pub spans: i64 => omitted("spans", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for CurveFillet {
+    fn kind(&self) -> String {
+        "curveFillet".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nCurveOnSurface draws a curve on one face (KindCurveOnSurface). Give UVPoints (surface\nparameters) or Points ([x,y,z] cm, on the surface), not both. Mode is \"editPoints\" (default,\nthe curve goes through the points) or \"controlPoints\". Degree is 1 to 9 (default 3). Usage is\n\"geometry\" (default) or \"visual\"; a visual curve cannot trim.\n```"]
 pub struct CurveOnSurface {
     pub surface: crate::wire::featureargs::SurfacingEntityRef => required("surface");
@@ -423,43 +449,5 @@ pub struct DirectEdit {
 impl crate::wire::featureargs::Arg for DirectEdit {
     fn kind(&self) -> String {
         "directEdit".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nDraft tapers picked faces by a draft angle (KindDraft).\n```"]
-pub struct Draft {
-    pub face_refs: Option<Vec<String>> => required("faceRefs");
-    pub angle: String => omitted("angle", "crate::json::is_zero");
-#[doc = "```text\nPullDirection is the explicit pull/parting direction as a unit vector (matches\nthe reference CAD API's Draft.Pull); nil ⇒ the host infers it from the neutral faces (current behavior).\n```"]
-    pub pull_direction: Option<Vec<f64>> => omitted_finite("pullDirection", "crate::json::slice_is_empty");
-#[doc = "```text\nFacesGeom selects the drafted faces by GEOMETRY (centroid + normal) instead of FaceRefs keys,\nso the binding survives recompute (see [Fillet.EdgesGeom]). When set, FaceRefs is optional.\n```"]
-    pub faces_geom: Option<Vec<crate::wire::featureargs::GeomFaceSel>> => omitted("facesGeom", "crate::json::slice_is_empty");
-#[doc = "```text\nNeutralPlane names the fixed (neutral) plane for a fixed-plane face draft — the reference CAD API's\nkFixedPlaneFaceDraftDefinitionType. Each drafted face pivots on the line where it meets this\nplane, so dimensions in the plane are preserved. Value is a planar face reference key, a work\nplane (\"plane/N\"), or an origin plane (\"origin/plane/xy\"). When set and PullDirection is\nempty, the pull defaults to the neutral plane's normal. #1866.\n```"]
-    pub neutral_plane: String => omitted("neutralPlane", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for Draft {
-    fn kind(&self) -> String {
-        "draft".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nEditPointCurve authors a 3D NURBS curve interpolating explicit edit points\nin database units (cm) (KindEditPointCurve). Parametrization is \"uniform\" |\n\"chord\" | \"centripetal\" (explicitly modeled to prevent interpolation drift).\n```"]
-pub struct EditPointCurve {
-    pub degree: i64 => omitted("degree", "crate::json::is_zero");
-    pub points: Option<Vec<Option<Vec<f64>>>> => finite("points");
-    pub weights: Option<Vec<f64>> => omitted_finite("weights", "crate::json::slice_is_empty");
-    pub knots: Option<Vec<f64>> => omitted_finite("knots", "crate::json::slice_is_empty");
-    pub parametrization: String => omitted("parametrization", "crate::json::is_zero");
-    pub progressive_degree: bool => omitted("progressiveDegree", "crate::json::is_zero");
-    pub start_snap: Option<std::boxed::Box<crate::wire::featureargs::CurveEndpointSnap>> => omitted("startSnap", "Option::is_none");
-    pub end_snap: Option<std::boxed::Box<crate::wire::featureargs::CurveEndpointSnap>> => omitted("endSnap", "Option::is_none");
-}
-}
-impl crate::wire::featureargs::Arg for EditPointCurve {
-    fn kind(&self) -> String {
-        "editPointCurve".into()
     }
 }

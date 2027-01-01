@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup16 = []fixtureType{
+	{"wire.ResetBindingArgs", reflect.TypeFor[wire.ResetBindingArgs]()},
+	{"wire.ResolveSketchReferenceArgs", reflect.TypeFor[wire.ResolveSketchReferenceArgs]()},
+	{"wire.ResolveSketchReferenceResult", reflect.TypeFor[wire.ResolveSketchReferenceResult]()},
+	{"wire.ResolveThreadArgs", reflect.TypeFor[wire.ResolveThreadArgs]()},
+	{"wire.RetrievableDimensionInfo", reflect.TypeFor[wire.RetrievableDimensionInfo]()},
+	{"wire.RetrievableDimensionsResult", reflect.TypeFor[wire.RetrievableDimensionsResult]()},
+	{"wire.RetrieveDimensionsArgs", reflect.TypeFor[wire.RetrieveDimensionsArgs]()},
+	{"wire.RetrievedDimensionsResult", reflect.TypeFor[wire.RetrievedDimensionsResult]()},
+	{"wire.RevisionTableRow", reflect.TypeFor[wire.RevisionTableRow]()},
 	{"wire.RibbonControlInfo", reflect.TypeFor[wire.RibbonControlInfo]()},
 	{"wire.RibbonItemInfo", reflect.TypeFor[wire.RibbonItemInfo]()},
 	{"wire.RibbonPanelInfo", reflect.TypeFor[wire.RibbonPanelInfo]()},
@@ -80,13 +89,4 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.SetJointFlipArgs", reflect.TypeFor[wire.SetJointFlipArgs]()},
 	{"wire.SetJointLimitsArgs", reflect.TypeFor[wire.SetJointLimitsArgs]()},
 	{"wire.SetJointOriginArgs", reflect.TypeFor[wire.SetJointOriginArgs]()},
-	{"wire.SetJointStateArgs", reflect.TypeFor[wire.SetJointStateArgs]()},
-	{"wire.SetLayoutArgs", reflect.TypeFor[wire.SetLayoutArgs]()},
-	{"wire.SetLightArgs", reflect.TypeFor[wire.SetLightArgs]()},
-	{"wire.SetLightingStyleArgs", reflect.TypeFor[wire.SetLightingStyleArgs]()},
-	{"wire.SetManipulatorsArgs", reflect.TypeFor[wire.SetManipulatorsArgs]()},
-	{"wire.SetMarkingMenuArgs", reflect.TypeFor[wire.SetMarkingMenuArgs]()},
-	{"wire.SetMeshColorsArgs", reflect.TypeFor[wire.SetMeshColorsArgs]()},
-	{"wire.SetMiniToolbarArgs", reflect.TypeFor[wire.SetMiniToolbarArgs]()},
-	{"wire.SetModelReferenceArgs", reflect.TypeFor[wire.SetModelReferenceArgs]()},
 }

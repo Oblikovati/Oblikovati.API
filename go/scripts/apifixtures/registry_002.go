@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup2 = []fixtureType{
+	{"types.Box", reflect.TypeFor[types.Box]()},
+	{"types.Box2d", reflect.TypeFor[types.Box2d]()},
+	{"types.BreakOrientation", reflect.TypeFor[types.BreakOrientation]()},
+	{"types.BrepBodyDefinition", reflect.TypeFor[types.BrepBodyDefinition]()},
+	{"types.BrepCurveDef", reflect.TypeFor[types.BrepCurveDef]()},
+	{"types.BrepDefinitionIssue", reflect.TypeFor[types.BrepDefinitionIssue]()},
+	{"types.BrepEdgeDef", reflect.TypeFor[types.BrepEdgeDef]()},
+	{"types.BrepEdgeUseDef", reflect.TypeFor[types.BrepEdgeUseDef]()},
+	{"types.BrepFaceDef", reflect.TypeFor[types.BrepFaceDef]()},
 	{"types.BrepLoopDef", reflect.TypeFor[types.BrepLoopDef]()},
 	{"types.BrepLumpDef", reflect.TypeFor[types.BrepLumpDef]()},
 	{"types.BrepShellDef", reflect.TypeFor[types.BrepShellDef]()},
@@ -80,13 +89,4 @@ var fixtureGroup2 = []fixtureType{
 	{"types.Electrical", reflect.TypeFor[types.Electrical]()},
 	{"types.Environment", reflect.TypeFor[types.Environment]()},
 	{"types.ExchangeFormat", reflect.TypeFor[types.ExchangeFormat]()},
-	{"types.FeatureApproximationType", reflect.TypeFor[types.FeatureApproximationType]()},
-	{"types.FileLocationType", reflect.TypeFor[types.FileLocationType]()},
-	{"types.FilletConcaveStrategy", reflect.TypeFor[types.FilletConcaveStrategy]()},
-	{"types.FilletCornerType", reflect.TypeFor[types.FilletCornerType]()},
-	{"types.FilletCrossSection", reflect.TypeFor[types.FilletCrossSection]()},
-	{"types.FilletType", reflect.TypeFor[types.FilletType]()},
-	{"types.FlatPatternEdgeType", reflect.TypeFor[types.FlatPatternEdgeType]()},
-	{"types.FlatPatternFaceType", reflect.TypeFor[types.FlatPatternFaceType]()},
-	{"types.Geometric3DConstraintKind", reflect.TypeFor[types.Geometric3DConstraintKind]()},
 }

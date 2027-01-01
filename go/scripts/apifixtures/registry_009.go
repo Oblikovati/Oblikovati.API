@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup9 = []fixtureType{
+	{"wire.ContactSolverResult", reflect.TypeFor[wire.ContactSolverResult]()},
+	{"wire.ContextMenuItemSpec", reflect.TypeFor[wire.ContextMenuItemSpec]()},
+	{"wire.ContinuityEntityRef", reflect.TypeFor[wire.ContinuityEntityRef]()},
+	{"wire.ContinuitySample", reflect.TypeFor[wire.ContinuitySample]()},
+	{"wire.ContinuityTolerances", reflect.TypeFor[wire.ContinuityTolerances]()},
+	{"wire.ConvertUnitsArgs", reflect.TypeFor[wire.ConvertUnitsArgs]()},
+	{"wire.ConvertUnitsResult", reflect.TypeFor[wire.ConvertUnitsResult]()},
+	{"wire.ConvexityEdgesArgs", reflect.TypeFor[wire.ConvexityEdgesArgs]()},
+	{"wire.ConvexityEdgesResult", reflect.TypeFor[wire.ConvexityEdgesResult]()},
 	{"wire.CopyComponentsArgs", reflect.TypeFor[wire.CopyComponentsArgs]()},
 	{"wire.CopyPartDesignViewArgs", reflect.TypeFor[wire.CopyPartDesignViewArgs]()},
 	{"wire.CopySheetArgs", reflect.TypeFor[wire.CopySheetArgs]()},
@@ -80,13 +89,4 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.DerivedParameterTableDeleteArgs", reflect.TypeFor[wire.DerivedParameterTableDeleteArgs]()},
 	{"wire.DerivedParameterTableInfo", reflect.TypeFor[wire.DerivedParameterTableInfo]()},
 	{"wire.DerivedParameterTableSetLinkedArgs", reflect.TypeFor[wire.DerivedParameterTableSetLinkedArgs]()},
-	{"wire.DeselectArgs", reflect.TypeFor[wire.DeselectArgs]()},
-	{"wire.DesignViewInfo", reflect.TypeFor[wire.DesignViewInfo]()},
-	{"wire.DesignViewResult", reflect.TypeFor[wire.DesignViewResult]()},
-	{"wire.DesignViewsResult", reflect.TypeFor[wire.DesignViewsResult]()},
-	{"wire.DeviationMapArgs", reflect.TypeFor[wire.DeviationMapArgs]()},
-	{"wire.DeviationMapResult", reflect.TypeFor[wire.DeviationMapResult]()},
-	{"wire.DeviationSample", reflect.TypeFor[wire.DeviationSample]()},
-	{"wire.DiagnosticShadingArgs", reflect.TypeFor[wire.DiagnosticShadingArgs]()},
-	{"wire.DiagnosticShadingResult", reflect.TypeFor[wire.DiagnosticShadingResult]()},
 }

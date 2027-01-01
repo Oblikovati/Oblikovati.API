@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup8 = []fixtureType{
+	{"wire.BrepToDefinitionResult", reflect.TypeFor[wire.BrepToDefinitionResult]()},
+	{"wire.BrepTransformArgs", reflect.TypeFor[wire.BrepTransformArgs]()},
+	{"wire.BrepUVCurve2D", reflect.TypeFor[wire.BrepUVCurve2D]()},
+	{"wire.BrepWireRef", reflect.TypeFor[wire.BrepWireRef]()},
+	{"wire.BrepWiresResult", reflect.TypeFor[wire.BrepWiresResult]()},
+	{"wire.BrowserMenuItem", reflect.TypeFor[wire.BrowserMenuItem]()},
+	{"wire.BrowserNodeEvent", reflect.TypeFor[wire.BrowserNodeEvent]()},
+	{"wire.BrowserNodeSpec", reflect.TypeFor[wire.BrowserNodeSpec]()},
+	{"wire.BrowserPaneSpec", reflect.TypeFor[wire.BrowserPaneSpec]()},
 	{"wire.CalculateFacetsArgs", reflect.TypeFor[wire.CalculateFacetsArgs]()},
 	{"wire.CalculateStrokesArgs", reflect.TypeFor[wire.CalculateStrokesArgs]()},
 	{"wire.CallAddInAutomationArgs", reflect.TypeFor[wire.CallAddInAutomationArgs]()},
@@ -80,13 +89,4 @@ var fixtureGroup8 = []fixtureType{
 	{"wire.ContactSetsResult", reflect.TypeFor[wire.ContactSetsResult]()},
 	{"wire.ContactSolverEnableArgs", reflect.TypeFor[wire.ContactSolverEnableArgs]()},
 	{"wire.ContactSolverInfo", reflect.TypeFor[wire.ContactSolverInfo]()},
-	{"wire.ContactSolverResult", reflect.TypeFor[wire.ContactSolverResult]()},
-	{"wire.ContextMenuItemSpec", reflect.TypeFor[wire.ContextMenuItemSpec]()},
-	{"wire.ContinuityEntityRef", reflect.TypeFor[wire.ContinuityEntityRef]()},
-	{"wire.ContinuitySample", reflect.TypeFor[wire.ContinuitySample]()},
-	{"wire.ContinuityTolerances", reflect.TypeFor[wire.ContinuityTolerances]()},
-	{"wire.ConvertUnitsArgs", reflect.TypeFor[wire.ConvertUnitsArgs]()},
-	{"wire.ConvertUnitsResult", reflect.TypeFor[wire.ConvertUnitsResult]()},
-	{"wire.ConvexityEdgesArgs", reflect.TypeFor[wire.ConvexityEdgesArgs]()},
-	{"wire.ConvexityEdgesResult", reflect.TypeFor[wire.ConvexityEdgesResult]()},
 }

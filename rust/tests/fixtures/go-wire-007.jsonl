@@ -1,3 +1,30 @@
+{"Name":"types.ReferenceStatus","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.ReferenceStatus","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ReferenceStatus","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ReliefShape","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.ReliefShape","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ReliefShape","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.RepresentationKind","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.RepresentationKind","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.RepresentationKind","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.Rgba","Case":"zero","Payload":{"R":0,"G":0,"B":0,"A":0},"Canonical":{"R":0,"G":0,"B":0,"A":0},"Error":""}
+{"Name":"types.Rgba","Case":"filled","Payload":{"R":1.25,"G":1.25,"B":1.25,"A":1.25},"Canonical":{"R":1.25,"G":1.25,"B":1.25,"A":1.25},"Error":""}
+{"Name":"types.Rgba","Case":"empty","Payload":{"R":1.25,"G":1.25,"B":1.25,"A":1.25},"Canonical":{"R":1.25,"G":1.25,"B":1.25,"A":1.25},"Error":""}
+{"Name":"types.RibbonKey","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.RibbonKey","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.RibbonKey","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.RipType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.RipType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.RipType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ScreenQuadrant","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.ScreenQuadrant","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ScreenQuadrant","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.SectionPlane","Case":"zero","Payload":{"origin":[0,0,0],"normal":[0,0,0]},"Canonical":{"origin":[0,0,0],"normal":[0,0,0]},"Error":""}
+{"Name":"types.SectionPlane","Case":"filled","Payload":{"origin":[1.25,1.25,1.25],"normal":[1.25,1.25,1.25],"flipped":true},"Canonical":{"origin":[1.25,1.25,1.25],"normal":[1.25,1.25,1.25],"flipped":true},"Error":""}
+{"Name":"types.SectionPlane","Case":"empty","Payload":{"origin":[1.25,1.25,1.25],"normal":[1.25,1.25,1.25],"flipped":true},"Canonical":{"origin":[1.25,1.25,1.25],"normal":[1.25,1.25,1.25],"flipped":true},"Error":""}
+{"Name":"types.SectionViewType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.SectionViewType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.SectionViewType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.ShadowDirectionEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.ShadowDirectionEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.ShadowDirectionEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
@@ -121,30 +148,3 @@
 {"Name":"types.ThemeKind","Case":"zero","Payload":"","Canonical":"","Error":""}
 {"Name":"types.ThemeKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.ThemeKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.ThemeToken","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.ThemeToken","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.ThemeToken","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.Thermal","Case":"zero","Payload":{"conductivity":0,"expansionCoeff":0,"specificHeat":0},"Canonical":{"conductivity":0,"expansionCoeff":0,"specificHeat":0},"Error":""}
-{"Name":"types.Thermal","Case":"filled","Payload":{"conductivity":1.25,"expansionCoeff":1.25,"specificHeat":1.25},"Canonical":{"conductivity":1.25,"expansionCoeff":1.25,"specificHeat":1.25},"Error":""}
-{"Name":"types.Thermal","Case":"empty","Payload":{"conductivity":1.25,"expansionCoeff":1.25,"specificHeat":1.25},"Canonical":{"conductivity":1.25,"expansionCoeff":1.25,"specificHeat":1.25},"Error":""}
-{"Name":"types.ThumbnailSaveOption","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.ThumbnailSaveOption","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ThumbnailSaveOption","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.TitleBlockLocation","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.TitleBlockLocation","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.TitleBlockLocation","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.Tolerance","Case":"zero","Payload":{"Type":0,"Upper":0,"Lower":0,"HoleTolerance":"","ShaftTolerance":""},"Canonical":{"Type":0,"Upper":0,"Lower":0,"HoleTolerance":"","ShaftTolerance":""},"Error":""}
-{"Name":"types.Tolerance","Case":"filled","Payload":{"Type":7,"Upper":1.25,"Lower":1.25,"HoleTolerance":"example \u003c\u0026\u003e 日本語","ShaftTolerance":"example \u003c\u0026\u003e 日本語"},"Canonical":{"Type":7,"Upper":1.25,"Lower":1.25,"HoleTolerance":"example \u003c\u0026\u003e 日本語","ShaftTolerance":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"types.Tolerance","Case":"empty","Payload":{"Type":7,"Upper":1.25,"Lower":1.25,"HoleTolerance":"example \u003c\u0026\u003e 日本語","ShaftTolerance":"example \u003c\u0026\u003e 日本語"},"Canonical":{"Type":7,"Upper":1.25,"Lower":1.25,"HoleTolerance":"example \u003c\u0026\u003e 日本語","ShaftTolerance":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"types.ToleranceType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.ToleranceType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ToleranceType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.TransactionPoint","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.TransactionPoint","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.TransactionPoint","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.TransparencyTypeEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.TransparencyTypeEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.TransparencyTypeEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.TriadMoveType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.TriadMoveType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.TriadMoveType","Case":"empty","Payload":7,"Canonical":7,"Error":""}

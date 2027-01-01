@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup14 = []fixtureType{
+	{"wire.ModelStateTableDiagnostic", reflect.TypeFor[wire.ModelStateTableDiagnostic]()},
+	{"wire.ModelStateTableEvaluation", reflect.TypeFor[wire.ModelStateTableEvaluation]()},
+	{"wire.ModelStateTableFeatureChoice", reflect.TypeFor[wire.ModelStateTableFeatureChoice]()},
+	{"wire.ModelStateTableParameter", reflect.TypeFor[wire.ModelStateTableParameter]()},
+	{"wire.ModelStateTableParameterCell", reflect.TypeFor[wire.ModelStateTableParameterCell]()},
+	{"wire.ModelStateTableParameterChoice", reflect.TypeFor[wire.ModelStateTableParameterChoice]()},
+	{"wire.ModelStateTableProperty", reflect.TypeFor[wire.ModelStateTableProperty]()},
+	{"wire.ModelStateTablePropertyCell", reflect.TypeFor[wire.ModelStateTablePropertyCell]()},
+	{"wire.ModelStateTablePropertyChoice", reflect.TypeFor[wire.ModelStateTablePropertyChoice]()},
 	{"wire.ModelStateTableResult", reflect.TypeFor[wire.ModelStateTableResult]()},
 	{"wire.ModelStateTableRow", reflect.TypeFor[wire.ModelStateTableRow]()},
 	{"wire.ModelStateTableRowRef", reflect.TypeFor[wire.ModelStateTableRowRef]()},
@@ -80,13 +89,4 @@ var fixtureGroup14 = []fixtureType{
 	{"wire.ParameterSweepArgs", reflect.TypeFor[wire.ParameterSweepArgs]()},
 	{"wire.ParameterSweepResult", reflect.TypeFor[wire.ParameterSweepResult]()},
 	{"wire.ParameterToleranceArgs", reflect.TypeFor[wire.ParameterToleranceArgs]()},
-	{"wire.ParameterUpdateArgs", reflect.TypeFor[wire.ParameterUpdateArgs]()},
-	{"wire.PartDesignViewInfo", reflect.TypeFor[wire.PartDesignViewInfo]()},
-	{"wire.PartDesignViewRef", reflect.TypeFor[wire.PartDesignViewRef]()},
-	{"wire.PartDesignViewResult", reflect.TypeFor[wire.PartDesignViewResult]()},
-	{"wire.PartDesignViewsResult", reflect.TypeFor[wire.PartDesignViewsResult]()},
-	{"wire.PartOptionsView", reflect.TypeFor[wire.PartOptionsView]()},
-	{"wire.PatchDockableWindowControlsArgs", reflect.TypeFor[wire.PatchDockableWindowControlsArgs]()},
-	{"wire.Path3DInfo", reflect.TypeFor[wire.Path3DInfo]()},
-	{"wire.PatternElementInfo", reflect.TypeFor[wire.PatternElementInfo]()},
 }

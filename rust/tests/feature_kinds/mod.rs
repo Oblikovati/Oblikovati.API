@@ -3,3 +3,4 @@
 
 mod kinds_000;
 mod kinds_001;
+mod kinds_002;

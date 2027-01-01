@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup7 = []fixtureType{
+	{"wire.AssemblyOptions", reflect.TypeFor[wire.AssemblyOptions]()},
+	{"wire.AssemblyOptionsResult", reflect.TypeFor[wire.AssemblyOptionsResult]()},
+	{"wire.AssetRefArgs", reflect.TypeFor[wire.AssetRefArgs]()},
+	{"wire.AssignAppearanceArgs", reflect.TypeFor[wire.AssignAppearanceArgs]()},
+	{"wire.AssignMaterialArgs", reflect.TypeFor[wire.AssignMaterialArgs]()},
+	{"wire.AttachPointCloudArgs", reflect.TypeFor[wire.AttachPointCloudArgs]()},
+	{"wire.AttachmentInfo", reflect.TypeFor[wire.AttachmentInfo]()},
+	{"wire.AttributeInfo", reflect.TypeFor[wire.AttributeInfo]()},
+	{"wire.AttributeMatch", reflect.TypeFor[wire.AttributeMatch]()},
 	{"wire.AttributeResult", reflect.TypeFor[wire.AttributeResult]()},
 	{"wire.AutoDimensionResult", reflect.TypeFor[wire.AutoDimensionResult]()},
 	{"wire.AutomationDescription", reflect.TypeFor[wire.AutomationDescription]()},
@@ -80,13 +89,4 @@ var fixtureGroup7 = []fixtureType{
 	{"wire.BrepSplitFacesResult", reflect.TypeFor[wire.BrepSplitFacesResult]()},
 	{"wire.BrepStitchArgs", reflect.TypeFor[wire.BrepStitchArgs]()},
 	{"wire.BrepToDefinitionArgs", reflect.TypeFor[wire.BrepToDefinitionArgs]()},
-	{"wire.BrepToDefinitionResult", reflect.TypeFor[wire.BrepToDefinitionResult]()},
-	{"wire.BrepTransformArgs", reflect.TypeFor[wire.BrepTransformArgs]()},
-	{"wire.BrepUVCurve2D", reflect.TypeFor[wire.BrepUVCurve2D]()},
-	{"wire.BrepWireRef", reflect.TypeFor[wire.BrepWireRef]()},
-	{"wire.BrepWiresResult", reflect.TypeFor[wire.BrepWiresResult]()},
-	{"wire.BrowserMenuItem", reflect.TypeFor[wire.BrowserMenuItem]()},
-	{"wire.BrowserNodeEvent", reflect.TypeFor[wire.BrowserNodeEvent]()},
-	{"wire.BrowserNodeSpec", reflect.TypeFor[wire.BrowserNodeSpec]()},
-	{"wire.BrowserPaneSpec", reflect.TypeFor[wire.BrowserPaneSpec]()},
 }

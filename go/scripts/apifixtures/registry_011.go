@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup11 = []fixtureType{
+	{"wire.ExportRequest", reflect.TypeFor[wire.ExportRequest]()},
+	{"wire.ExportResponse", reflect.TypeFor[wire.ExportResponse]()},
+	{"wire.ExpressionArgs", reflect.TypeFor[wire.ExpressionArgs]()},
+	{"wire.ExpressionListInfo", reflect.TypeFor[wire.ExpressionListInfo]()},
+	{"wire.ExpressionValidResult", reflect.TypeFor[wire.ExpressionValidResult]()},
+	{"wire.ExpressionWithTypeArgs", reflect.TypeFor[wire.ExpressionWithTypeArgs]()},
+	{"wire.FaceCurvatureSample", reflect.TypeFor[wire.FaceCurvatureSample]()},
+	{"wire.FaceEvaluateArgs", reflect.TypeFor[wire.FaceEvaluateArgs]()},
+	{"wire.FaceEvaluateResult", reflect.TypeFor[wire.FaceEvaluateResult]()},
 	{"wire.FaceFacetsArgs", reflect.TypeFor[wire.FaceFacetsArgs]()},
 	{"wire.FaceSecondDerivativeSample", reflect.TypeFor[wire.FaceSecondDerivativeSample]()},
 	{"wire.FaceShellInfo", reflect.TypeFor[wire.FaceShellInfo]()},
@@ -80,13 +89,4 @@ var fixtureGroup11 = []fixtureType{
 	{"wire.HasDocumentInterestArgs", reflect.TypeFor[wire.HasDocumentInterestArgs]()},
 	{"wire.HasDocumentInterestResult", reflect.TypeFor[wire.HasDocumentInterestResult]()},
 	{"wire.HeadsUpDisplayOptionsView", reflect.TypeFor[wire.HeadsUpDisplayOptionsView]()},
-	{"wire.HelixDefinitionView", reflect.TypeFor[wire.HelixDefinitionView]()},
-	{"wire.HelixEndCondition", reflect.TypeFor[wire.HelixEndCondition]()},
-	{"wire.HelixShapeRow", reflect.TypeFor[wire.HelixShapeRow]()},
-	{"wire.HelpPathResult", reflect.TypeFor[wire.HelpPathResult]()},
-	{"wire.HighlightSetInfo", reflect.TypeFor[wire.HighlightSetInfo]()},
-	{"wire.HighlightSetItemsArgs", reflect.TypeFor[wire.HighlightSetItemsArgs]()},
-	{"wire.HighlightSetRefArgs", reflect.TypeFor[wire.HighlightSetRefArgs]()},
-	{"wire.ImportDWGArgs", reflect.TypeFor[wire.ImportDWGArgs]()},
-	{"wire.ImportDWGResult", reflect.TypeFor[wire.ImportDWGResult]()},
 }

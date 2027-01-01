@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup15 = []fixtureType{
+	{"wire.ParameterUpdateArgs", reflect.TypeFor[wire.ParameterUpdateArgs]()},
+	{"wire.PartDesignViewInfo", reflect.TypeFor[wire.PartDesignViewInfo]()},
+	{"wire.PartDesignViewRef", reflect.TypeFor[wire.PartDesignViewRef]()},
+	{"wire.PartDesignViewResult", reflect.TypeFor[wire.PartDesignViewResult]()},
+	{"wire.PartDesignViewsResult", reflect.TypeFor[wire.PartDesignViewsResult]()},
+	{"wire.PartOptionsView", reflect.TypeFor[wire.PartOptionsView]()},
+	{"wire.PatchDockableWindowControlsArgs", reflect.TypeFor[wire.PatchDockableWindowControlsArgs]()},
+	{"wire.Path3DInfo", reflect.TypeFor[wire.Path3DInfo]()},
+	{"wire.PatternElementInfo", reflect.TypeFor[wire.PatternElementInfo]()},
 	{"wire.PatternInfo", reflect.TypeFor[wire.PatternInfo]()},
 	{"wire.PatternListResult", reflect.TypeFor[wire.PatternListResult]()},
 	{"wire.PlaceByDefinitionArgs", reflect.TypeFor[wire.PlaceByDefinitionArgs]()},
@@ -80,13 +89,4 @@ var fixtureGroup15 = []fixtureType{
 	{"wire.RepresentationEventPayload", reflect.TypeFor[wire.RepresentationEventPayload]()},
 	{"wire.RepresentationInfo", reflect.TypeFor[wire.RepresentationInfo]()},
 	{"wire.RequiresUpdateResult", reflect.TypeFor[wire.RequiresUpdateResult]()},
-	{"wire.ResetBindingArgs", reflect.TypeFor[wire.ResetBindingArgs]()},
-	{"wire.ResolveSketchReferenceArgs", reflect.TypeFor[wire.ResolveSketchReferenceArgs]()},
-	{"wire.ResolveSketchReferenceResult", reflect.TypeFor[wire.ResolveSketchReferenceResult]()},
-	{"wire.ResolveThreadArgs", reflect.TypeFor[wire.ResolveThreadArgs]()},
-	{"wire.RetrievableDimensionInfo", reflect.TypeFor[wire.RetrievableDimensionInfo]()},
-	{"wire.RetrievableDimensionsResult", reflect.TypeFor[wire.RetrievableDimensionsResult]()},
-	{"wire.RetrieveDimensionsArgs", reflect.TypeFor[wire.RetrieveDimensionsArgs]()},
-	{"wire.RetrievedDimensionsResult", reflect.TypeFor[wire.RetrievedDimensionsResult]()},
-	{"wire.RevisionTableRow", reflect.TypeFor[wire.RevisionTableRow]()},
 }

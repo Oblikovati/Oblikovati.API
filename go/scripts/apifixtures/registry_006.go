@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup6 = []fixtureType{
+	{"wire.AddFeatureControlFrameArgs", reflect.TypeFor[wire.AddFeatureControlFrameArgs]()},
+	{"wire.AddFillRegionArgs", reflect.TypeFor[wire.AddFillRegionArgs]()},
+	{"wire.AddFlushArgs", reflect.TypeFor[wire.AddFlushArgs]()},
+	{"wire.AddHatchRegionArgs", reflect.TypeFor[wire.AddHatchRegionArgs]()},
+	{"wire.AddHoleNotesArgs", reflect.TypeFor[wire.AddHoleNotesArgs]()},
+	{"wire.AddHoleTableArgs", reflect.TypeFor[wire.AddHoleTableArgs]()},
+	{"wire.AddInInfo", reflect.TypeFor[wire.AddInInfo]()},
+	{"wire.AddInManifest", reflect.TypeFor[wire.AddInManifest]()},
+	{"wire.AddInRefArgs", reflect.TypeFor[wire.AddInRefArgs]()},
 	{"wire.AddInsChangedEvent", reflect.TypeFor[wire.AddInsChangedEvent]()},
 	{"wire.AddInsertArgs", reflect.TypeFor[wire.AddInsertArgs]()},
 	{"wire.AddJointArgs", reflect.TypeFor[wire.AddJointArgs]()},
@@ -80,13 +89,4 @@ var fixtureGroup6 = []fixtureType{
 	{"wire.AssemblyHealthResult", reflect.TypeFor[wire.AssemblyHealthResult]()},
 	{"wire.AssemblyJointResult", reflect.TypeFor[wire.AssemblyJointResult]()},
 	{"wire.AssemblyJointsResult", reflect.TypeFor[wire.AssemblyJointsResult]()},
-	{"wire.AssemblyOptions", reflect.TypeFor[wire.AssemblyOptions]()},
-	{"wire.AssemblyOptionsResult", reflect.TypeFor[wire.AssemblyOptionsResult]()},
-	{"wire.AssetRefArgs", reflect.TypeFor[wire.AssetRefArgs]()},
-	{"wire.AssignAppearanceArgs", reflect.TypeFor[wire.AssignAppearanceArgs]()},
-	{"wire.AssignMaterialArgs", reflect.TypeFor[wire.AssignMaterialArgs]()},
-	{"wire.AttachPointCloudArgs", reflect.TypeFor[wire.AttachPointCloudArgs]()},
-	{"wire.AttachmentInfo", reflect.TypeFor[wire.AttachmentInfo]()},
-	{"wire.AttributeInfo", reflect.TypeFor[wire.AttributeInfo]()},
-	{"wire.AttributeMatch", reflect.TypeFor[wire.AttributeMatch]()},
 }

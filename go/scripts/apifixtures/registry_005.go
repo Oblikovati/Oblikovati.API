@@ -10,6 +10,15 @@ import (
 )
 
 var fixtureGroup5 = []fixtureType{
+	{"types.ThemeToken", reflect.TypeFor[types.ThemeToken]()},
+	{"types.Thermal", reflect.TypeFor[types.Thermal]()},
+	{"types.ThumbnailSaveOption", reflect.TypeFor[types.ThumbnailSaveOption]()},
+	{"types.TitleBlockLocation", reflect.TypeFor[types.TitleBlockLocation]()},
+	{"types.Tolerance", reflect.TypeFor[types.Tolerance]()},
+	{"types.ToleranceType", reflect.TypeFor[types.ToleranceType]()},
+	{"types.TransactionPoint", reflect.TypeFor[types.TransactionPoint]()},
+	{"types.TransparencyTypeEnum", reflect.TypeFor[types.TransparencyTypeEnum]()},
+	{"types.TriadMoveType", reflect.TypeFor[types.TriadMoveType]()},
 	{"types.TriadSegment", reflect.TypeFor[types.TriadSegment]()},
 	{"types.UnfoldMethodType", reflect.TypeFor[types.UnfoldMethodType]()},
 	{"types.UnitVector", reflect.TypeFor[types.UnitVector]()},
@@ -81,13 +90,4 @@ var fixtureGroup5 = []fixtureType{
 	{"wire.AddEntityIDResult", reflect.TypeFor[wire.AddEntityIDResult]()},
 	{"wire.AddErrorMessageArgs", reflect.TypeFor[wire.AddErrorMessageArgs]()},
 	{"wire.AddFeatureArgs", reflect.TypeFor[wire.AddFeatureArgs]()},
-	{"wire.AddFeatureControlFrameArgs", reflect.TypeFor[wire.AddFeatureControlFrameArgs]()},
-	{"wire.AddFillRegionArgs", reflect.TypeFor[wire.AddFillRegionArgs]()},
-	{"wire.AddFlushArgs", reflect.TypeFor[wire.AddFlushArgs]()},
-	{"wire.AddHatchRegionArgs", reflect.TypeFor[wire.AddHatchRegionArgs]()},
-	{"wire.AddHoleNotesArgs", reflect.TypeFor[wire.AddHoleNotesArgs]()},
-	{"wire.AddHoleTableArgs", reflect.TypeFor[wire.AddHoleTableArgs]()},
-	{"wire.AddInInfo", reflect.TypeFor[wire.AddInInfo]()},
-	{"wire.AddInManifest", reflect.TypeFor[wire.AddInManifest]()},
-	{"wire.AddInRefArgs", reflect.TypeFor[wire.AddInRefArgs]()},
 }

@@ -110,6 +110,15 @@ fn core_cavity() {
 }
 
 #[test]
+fn curve_fillet() {
+    use oblikovati_api::wire::featureargs::Arg;
+    assert_eq!(
+        oblikovati_api::wire::featureargs::CurveFillet::default().kind(),
+        "curveFillet"
+    );
+}
+
+#[test]
 fn curve_on_surface() {
     use oblikovati_api::wire::featureargs::Arg;
     assert_eq!(
@@ -169,6 +178,15 @@ fn draft() {
     assert_eq!(
         oblikovati_api::wire::featureargs::Draft::default().kind(),
         "draft"
+    );
+}
+
+#[test]
+fn edit_curve() {
+    use oblikovati_api::wire::featureargs::Arg;
+    assert_eq!(
+        oblikovati_api::wire::featureargs::EditCurve::default().kind(),
+        "editCurve"
     );
 }
 
@@ -317,6 +335,15 @@ fn hull() {
 }
 
 #[test]
+fn keypoint_curve() {
+    use oblikovati_api::wire::featureargs::Arg;
+    assert_eq!(
+        oblikovati_api::wire::featureargs::KeypointCurve::default().kind(),
+        "keypointCurve"
+    );
+}
+
+#[test]
 fn lip() {
     use oblikovati_api::wire::featureargs::Arg;
     assert_eq!(
@@ -421,32 +448,5 @@ fn pattern_rectangular() {
     assert_eq!(
         oblikovati_api::wire::featureargs::PatternRectangular::default().kind(),
         "patternRectangular"
-    );
-}
-
-#[test]
-fn pattern_sketch_driven() {
-    use oblikovati_api::wire::featureargs::Arg;
-    assert_eq!(
-        oblikovati_api::wire::featureargs::PatternSketchDriven::default().kind(),
-        "patternSketchDriven"
-    );
-}
-
-#[test]
-fn proportional_cv_modification() {
-    use oblikovati_api::wire::featureargs::Arg;
-    assert_eq!(
-        oblikovati_api::wire::featureargs::ProportionalCvModification::default().kind(),
-        "proportionalCvModification"
-    );
-}
-
-#[test]
-fn rebuild_surface() {
-    use oblikovati_api::wire::featureargs::Arg;
-    assert_eq!(
-        oblikovati_api::wire::featureargs::RebuildSurface::default().kind(),
-        "rebuildSurface"
     );
 }
