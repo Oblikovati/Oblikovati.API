@@ -10,10 +10,11 @@ package wire
 // and "deviation". Range is the part (0 to 1 each) of the first curve that is measured.
 //
 // Samples of a deviation, a continuity, or a comb: Spacing is "perSpan" (default; PerSpan 1 to
-// 200, default 20) | "arcLength" (ArcLength, default "5 mm"). Samples (2 to 1000, default 10) is
-// for "gapCheck", and CombSamples (default 20) for a comb by length. ShowMin, ShowMean, ShowMax,
-// and ShowComb select the shown values. MinThreshold and MaxThreshold hide smaller and larger
-// values. ModifyRange uses Range. CheckInterior also checks inside a surface.
+// 200, default 20) | "arcLength" (ArcLength, default "5 mm"; for "angularDeviation" "1 mm").
+// Samples (2 to 1000, default 10) is for "gapCheck", and CombSamples (default 20) for a comb by
+// length. ShowMin, ShowMean, ShowMax, and ShowComb select the shown values. MinThreshold and
+// MaxThreshold hide smaller and larger values. ModifyRange uses Range. CheckInterior also checks
+// inside a surface.
 //
 // Continuity: the level "g0" | "g1" | "g2" (default). GapTolerance (default "0.01 mm"),
 // AngleTolerance (default "0.1 deg"), and CurvatureTolerance (default 0.1) are the limits.
