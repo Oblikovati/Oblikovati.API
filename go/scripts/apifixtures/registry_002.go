@@ -5,10 +5,31 @@ package main
 
 import (
 	"oblikovati.org/api/types"
+	"oblikovati.org/api/wire/featureargs"
 	"reflect"
 )
 
 var fixtureGroup2 = []fixtureType{
+	{"featureargs.SurfaceFillet", reflect.TypeFor[featureargs.SurfaceFillet]()},
+	{"featureargs.SurfaceOffset", reflect.TypeFor[featureargs.SurfaceOffset]()},
+	{"featureargs.SurfacePrimitive", reflect.TypeFor[featureargs.SurfacePrimitive]()},
+	{"featureargs.SurfaceRevolve", reflect.TypeFor[featureargs.SurfaceRevolve]()},
+	{"featureargs.SurfaceStructure", reflect.TypeFor[featureargs.SurfaceStructure]()},
+	{"featureargs.SurfacingEntityRef", reflect.TypeFor[featureargs.SurfacingEntityRef]()},
+	{"featureargs.Sweep", reflect.TypeFor[featureargs.Sweep]()},
+	{"featureargs.SweepTwistStation", reflect.TypeFor[featureargs.SweepTwistStation]()},
+	{"featureargs.SymmetricFillet", reflect.TypeFor[featureargs.SymmetricFillet]()},
+	{"featureargs.SymmetryPlaneAlign", reflect.TypeFor[featureargs.SymmetryPlaneAlign]()},
+	{"featureargs.Thicken", reflect.TypeFor[featureargs.Thicken]()},
+	{"featureargs.Thread", reflect.TypeFor[featureargs.Thread]()},
+	{"featureargs.ToleranceFrame", reflect.TypeFor[featureargs.ToleranceFrame]()},
+	{"featureargs.Trim", reflect.TypeFor[featureargs.Trim]()},
+	{"featureargs.TubeFlange", reflect.TypeFor[featureargs.TubeFlange]()},
+	{"featureargs.TubularOffset", reflect.TypeFor[featureargs.TubularOffset]()},
+	{"featureargs.Unstitch", reflect.TypeFor[featureargs.Unstitch]()},
+	{"featureargs.Untrim", reflect.TypeFor[featureargs.Untrim]()},
+	{"featureargs.Unwrap", reflect.TypeFor[featureargs.Unwrap]()},
+	{"featureargs.ZeroTransforms", reflect.TypeFor[featureargs.ZeroTransforms]()},
 	{"types.ASideFaceStatus", reflect.TypeFor[types.ASideFaceStatus]()},
 	{"types.Accuracy", reflect.TypeFor[types.Accuracy]()},
 	{"types.ActionID", reflect.TypeFor[types.ActionID]()},
@@ -69,24 +90,4 @@ var fixtureGroup2 = []fixtureType{
 	{"types.CommandPlacement", reflect.TypeFor[types.CommandPlacement]()},
 	{"types.ConstraintInferenceKind", reflect.TypeFor[types.ConstraintInferenceKind]()},
 	{"types.ConstraintInferencePriority", reflect.TypeFor[types.ConstraintInferencePriority]()},
-	{"types.ConstraintStatus", reflect.TypeFor[types.ConstraintStatus]()},
-	{"types.Containment", reflect.TypeFor[types.Containment]()},
-	{"types.ControlKind", reflect.TypeFor[types.ControlKind]()},
-	{"types.CoordinateSystemType", reflect.TypeFor[types.CoordinateSystemType]()},
-	{"types.CornerReliefPlacement", reflect.TypeFor[types.CornerReliefPlacement]()},
-	{"types.CornerReliefShape", reflect.TypeFor[types.CornerReliefShape]()},
-	{"types.CornerSeamDefinitionType", reflect.TypeFor[types.CornerSeamDefinitionType]()},
-	{"types.CornerSeamType", reflect.TypeFor[types.CornerSeamType]()},
-	{"types.CropBreakMarkLineType", reflect.TypeFor[types.CropBreakMarkLineType]()},
-	{"types.Curve2dType", reflect.TypeFor[types.Curve2dType]()},
-	{"types.CurveGeometryForm", reflect.TypeFor[types.CurveGeometryForm]()},
-	{"types.CurveType", reflect.TypeFor[types.CurveType]()},
-	{"types.CustomPropertyPrecision", reflect.TypeFor[types.CustomPropertyPrecision]()},
-	{"types.CustomPropertyType", reflect.TypeFor[types.CustomPropertyType]()},
-	{"types.DSDOFImposedMotionType", reflect.TypeFor[types.DSDOFImposedMotionType]()},
-	{"types.DSJointType", reflect.TypeFor[types.DSJointType]()},
-	{"types.DXFVersion", reflect.TypeFor[types.DXFVersion]()},
-	{"types.DeriveStyle", reflect.TypeFor[types.DeriveStyle]()},
-	{"types.Dimension3DConstraintKind", reflect.TypeFor[types.Dimension3DConstraintKind]()},
-	{"types.DimensionConstraintKind", reflect.TypeFor[types.DimensionConstraintKind]()},
 }

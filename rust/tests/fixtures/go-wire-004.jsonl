@@ -1,3 +1,63 @@
+{"Name":"types.BSplineCurve2dDef","Case":"zero","Payload":{"degree":0,"poles":null,"knots":null},"Canonical":{"degree":0,"poles":null,"knots":null},"Error":""}
+{"Name":"types.BSplineCurve2dDef","Case":"filled","Payload":{"degree":7,"poles":[[1.25,1.25]],"weights":[1.25],"knots":[1.25],"periodic":true},"Canonical":{"degree":7,"poles":[[1.25,1.25]],"weights":[1.25],"knots":[1.25],"periodic":true},"Error":""}
+{"Name":"types.BSplineCurve2dDef","Case":"empty","Payload":{"degree":7,"poles":[],"knots":[],"periodic":true},"Canonical":{"degree":7,"poles":[],"knots":[],"periodic":true},"Error":""}
+{"Name":"types.BSplineCurveDef","Case":"zero","Payload":{"degree":0,"poles":null,"knots":null},"Canonical":{"degree":0,"poles":null,"knots":null},"Error":""}
+{"Name":"types.BSplineCurveDef","Case":"filled","Payload":{"degree":7,"poles":[[1.25,1.25,1.25]],"weights":[1.25],"knots":[1.25],"periodic":true},"Canonical":{"degree":7,"poles":[[1.25,1.25,1.25]],"weights":[1.25],"knots":[1.25],"periodic":true},"Error":""}
+{"Name":"types.BSplineCurveDef","Case":"empty","Payload":{"degree":7,"poles":[],"knots":[],"periodic":true},"Canonical":{"degree":7,"poles":[],"knots":[],"periodic":true},"Error":""}
+{"Name":"types.BSplineSurfaceDef","Case":"zero","Payload":{"degreeU":0,"degreeV":0,"polesU":0,"polesV":0,"poles":null,"knotsU":null,"knotsV":null},"Canonical":{"degreeU":0,"degreeV":0,"polesU":0,"polesV":0,"poles":null,"knotsU":null,"knotsV":null},"Error":""}
+{"Name":"types.BSplineSurfaceDef","Case":"filled","Payload":{"degreeU":7,"degreeV":7,"polesU":7,"polesV":7,"poles":[[1.25,1.25,1.25]],"weights":[1.25],"knotsU":[1.25],"knotsV":[1.25],"periodicU":true,"periodicV":true},"Canonical":{"degreeU":7,"degreeV":7,"polesU":7,"polesV":7,"poles":[[1.25,1.25,1.25]],"weights":[1.25],"knotsU":[1.25],"knotsV":[1.25],"periodicU":true,"periodicV":true},"Error":""}
+{"Name":"types.BSplineSurfaceDef","Case":"empty","Payload":{"degreeU":7,"degreeV":7,"polesU":7,"polesV":7,"poles":[],"knotsU":[],"knotsV":[],"periodicU":true,"periodicV":true},"Canonical":{"degreeU":7,"degreeV":7,"polesU":7,"polesV":7,"poles":[],"knotsU":[],"knotsV":[],"periodicU":true,"periodicV":true},"Error":""}
+{"Name":"types.BackFaceCullingEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.BackFaceCullingEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BackFaceCullingEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BackgroundTypeEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.BackgroundTypeEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BackgroundTypeEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BaseViewOrientation","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.BaseViewOrientation","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BaseViewOrientation","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BendPartType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.BendPartType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BendPartType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BendTransition","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.BendTransition","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BendTransition","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BooleanType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.BooleanType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BooleanType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BorderLabelMode","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.BorderLabelMode","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BorderLabelMode","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.Box","Case":"zero","Payload":{"min":[0,0,0],"max":[0,0,0]},"Canonical":{"min":[0,0,0],"max":[0,0,0]},"Error":""}
+{"Name":"types.Box","Case":"filled","Payload":{"min":[1.25,1.25,1.25],"max":[1.25,1.25,1.25]},"Canonical":{"min":[1.25,1.25,1.25],"max":[1.25,1.25,1.25]},"Error":""}
+{"Name":"types.Box","Case":"empty","Payload":{"min":[1.25,1.25,1.25],"max":[1.25,1.25,1.25]},"Canonical":{"min":[1.25,1.25,1.25],"max":[1.25,1.25,1.25]},"Error":""}
+{"Name":"types.Box2d","Case":"zero","Payload":{"min":[0,0],"max":[0,0]},"Canonical":{"min":[0,0],"max":[0,0]},"Error":""}
+{"Name":"types.Box2d","Case":"filled","Payload":{"min":[1.25,1.25],"max":[1.25,1.25]},"Canonical":{"min":[1.25,1.25],"max":[1.25,1.25]},"Error":""}
+{"Name":"types.Box2d","Case":"empty","Payload":{"min":[1.25,1.25],"max":[1.25,1.25]},"Canonical":{"min":[1.25,1.25],"max":[1.25,1.25]},"Error":""}
+{"Name":"types.BreakOrientation","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.BreakOrientation","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BreakOrientation","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.BrepBodyDefinition","Case":"zero","Payload":{},"Canonical":{},"Error":""}
+{"Name":"types.BrepBodyDefinition","Case":"filled","Payload":{"solid":true,"vertices":[{"position":[1.25],"associativeId":7}],"edges":[{"curve":{"kind":"example \u003c\u0026\u003e 日本語","points":[1.25],"center":[1.25],"normal":[1.25],"refDir":[1.25],"radius":1.25,"startAngle":1.25,"sweepAngle":1.25,"bspline":{"degree":0,"poles":null,"knots":null}},"startVertex":7,"endVertex":7,"associativeId":7}],"faces":[{"surface":{"kind":"example \u003c\u0026\u003e 日本語","origin":[1.25],"normal":[1.25],"axis":[1.25],"radius":1.25,"halfAngle":1.25,"majorRadius":1.25,"minorRadius":1.25,"bspline":{"degreeU":0,"degreeV":0,"polesU":0,"polesV":0,"poles":null,"knotsU":null,"knotsV":null}},"paramReversed":true,"loops":[{"uses":[{"edge":0}]}],"curvesOnSurface":[{"degree":7,"poles":[[0,0]],"weights":[0],"knots":[0],"periodic":true}],"associativeId":7}],"lumps":[{"shells":[{"faces":[0]}],"wires":[{"edges":[0]}]}]},"Canonical":{"solid":true,"vertices":[{"position":[1.25],"associativeId":7}],"edges":[{"curve":{"kind":"example \u003c\u0026\u003e 日本語","points":[1.25],"center":[1.25],"normal":[1.25],"refDir":[1.25],"radius":1.25,"startAngle":1.25,"sweepAngle":1.25,"bspline":{"degree":0,"poles":null,"knots":null}},"startVertex":7,"endVertex":7,"associativeId":7}],"faces":[{"surface":{"kind":"example \u003c\u0026\u003e 日本語","origin":[1.25],"normal":[1.25],"axis":[1.25],"radius":1.25,"halfAngle":1.25,"majorRadius":1.25,"minorRadius":1.25,"bspline":{"degreeU":0,"degreeV":0,"polesU":0,"polesV":0,"poles":null,"knotsU":null,"knotsV":null}},"paramReversed":true,"loops":[{"uses":[{"edge":0}]}],"curvesOnSurface":[{"degree":7,"poles":[[0,0]],"weights":[0],"knots":[0],"periodic":true}],"associativeId":7}],"lumps":[{"shells":[{"faces":[0]}],"wires":[{"edges":[0]}]}]},"Error":""}
+{"Name":"types.BrepBodyDefinition","Case":"empty","Payload":{"solid":true},"Canonical":{"solid":true},"Error":""}
+{"Name":"types.BrepCurveDef","Case":"zero","Payload":{"kind":""},"Canonical":{"kind":""},"Error":""}
+{"Name":"types.BrepCurveDef","Case":"filled","Payload":{"kind":"example \u003c\u0026\u003e 日本語","points":[1.25],"center":[1.25],"normal":[1.25],"refDir":[1.25],"radius":1.25,"startAngle":1.25,"sweepAngle":1.25,"bspline":{"degree":7,"poles":[[1.25,1.25,1.25]],"weights":[1.25],"knots":[1.25],"periodic":true}},"Canonical":{"kind":"example \u003c\u0026\u003e 日本語","points":[1.25],"center":[1.25],"normal":[1.25],"refDir":[1.25],"radius":1.25,"startAngle":1.25,"sweepAngle":1.25,"bspline":{"degree":7,"poles":[[1.25,1.25,1.25]],"weights":[1.25],"knots":[1.25],"periodic":true}},"Error":""}
+{"Name":"types.BrepCurveDef","Case":"empty","Payload":{"kind":"example \u003c\u0026\u003e 日本語","radius":1.25,"startAngle":1.25,"sweepAngle":1.25,"bspline":{"degree":7,"poles":[],"knots":[],"periodic":true}},"Canonical":{"kind":"example \u003c\u0026\u003e 日本語","radius":1.25,"startAngle":1.25,"sweepAngle":1.25,"bspline":{"degree":7,"poles":[],"knots":[],"periodic":true}},"Error":""}
+{"Name":"types.BrepDefinitionIssue","Case":"zero","Payload":{"path":"","problem":""},"Canonical":{"path":"","problem":""},"Error":""}
+{"Name":"types.BrepDefinitionIssue","Case":"filled","Payload":{"path":"example \u003c\u0026\u003e 日本語","problem":"example \u003c\u0026\u003e 日本語"},"Canonical":{"path":"example \u003c\u0026\u003e 日本語","problem":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"types.BrepDefinitionIssue","Case":"empty","Payload":{"path":"example \u003c\u0026\u003e 日本語","problem":"example \u003c\u0026\u003e 日本語"},"Canonical":{"path":"example \u003c\u0026\u003e 日本語","problem":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"types.BrepEdgeDef","Case":"zero","Payload":{"curve":{"kind":""},"startVertex":0,"endVertex":0},"Canonical":{"curve":{"kind":""},"startVertex":0,"endVertex":0},"Error":""}
+{"Name":"types.BrepEdgeDef","Case":"filled","Payload":{"curve":{"kind":"example \u003c\u0026\u003e 日本語","points":[1.25],"center":[1.25],"normal":[1.25],"refDir":[1.25],"radius":1.25,"startAngle":1.25,"sweepAngle":1.25,"bspline":{"degree":7,"poles":[[0,0,0]],"weights":[1.25],"knots":[1.25],"periodic":true}},"startVertex":7,"endVertex":7,"associativeId":7},"Canonical":{"curve":{"kind":"example \u003c\u0026\u003e 日本語","points":[1.25],"center":[1.25],"normal":[1.25],"refDir":[1.25],"radius":1.25,"startAngle":1.25,"sweepAngle":1.25,"bspline":{"degree":7,"poles":[[0,0,0]],"weights":[1.25],"knots":[1.25],"periodic":true}},"startVertex":7,"endVertex":7,"associativeId":7},"Error":""}
+{"Name":"types.BrepEdgeDef","Case":"empty","Payload":{"curve":{"kind":"example \u003c\u0026\u003e 日本語","radius":1.25,"startAngle":1.25,"sweepAngle":1.25,"bspline":{"degree":7,"poles":[],"knots":[],"periodic":true}},"startVertex":7,"endVertex":7,"associativeId":7},"Canonical":{"curve":{"kind":"example \u003c\u0026\u003e 日本語","radius":1.25,"startAngle":1.25,"sweepAngle":1.25,"bspline":{"degree":7,"poles":[],"knots":[],"periodic":true}},"startVertex":7,"endVertex":7,"associativeId":7},"Error":""}
+{"Name":"types.BrepEdgeUseDef","Case":"zero","Payload":{"edge":0},"Canonical":{"edge":0},"Error":""}
+{"Name":"types.BrepEdgeUseDef","Case":"filled","Payload":{"edge":7,"opposed":true,"pcurve":{"degree":7,"poles":[[1.25,1.25]],"weights":[1.25],"knots":[1.25],"periodic":true}},"Canonical":{"edge":7,"opposed":true,"pcurve":{"degree":7,"poles":[[1.25,1.25]],"weights":[1.25],"knots":[1.25],"periodic":true}},"Error":""}
+{"Name":"types.BrepEdgeUseDef","Case":"empty","Payload":{"edge":7,"opposed":true,"pcurve":{"degree":7,"poles":[],"knots":[],"periodic":true}},"Canonical":{"edge":7,"opposed":true,"pcurve":{"degree":7,"poles":[],"knots":[],"periodic":true}},"Error":""}
+{"Name":"types.BrepFaceDef","Case":"zero","Payload":{"surface":{"kind":""}},"Canonical":{"surface":{"kind":""}},"Error":""}
+{"Name":"types.BrepFaceDef","Case":"filled","Payload":{"surface":{"kind":"example \u003c\u0026\u003e 日本語","origin":[1.25],"normal":[1.25],"axis":[1.25],"radius":1.25,"halfAngle":1.25,"majorRadius":1.25,"minorRadius":1.25,"bspline":{"degreeU":7,"degreeV":7,"polesU":7,"polesV":7,"poles":[[0,0,0]],"weights":[1.25],"knotsU":[1.25],"knotsV":[1.25],"periodicU":true,"periodicV":true}},"paramReversed":true,"loops":[{"uses":[{"edge":7,"opposed":true,"pcurve":{"degree":0,"poles":null,"knots":null}}]}],"curvesOnSurface":[{"degree":7,"poles":[[1.25,1.25]],"weights":[1.25],"knots":[1.25],"periodic":true}],"associativeId":7},"Canonical":{"surface":{"kind":"example \u003c\u0026\u003e 日本語","origin":[1.25],"normal":[1.25],"axis":[1.25],"radius":1.25,"halfAngle":1.25,"majorRadius":1.25,"minorRadius":1.25,"bspline":{"degreeU":7,"degreeV":7,"polesU":7,"polesV":7,"poles":[[0,0,0]],"weights":[1.25],"knotsU":[1.25],"knotsV":[1.25],"periodicU":true,"periodicV":true}},"paramReversed":true,"loops":[{"uses":[{"edge":7,"opposed":true,"pcurve":{"degree":0,"poles":null,"knots":null}}]}],"curvesOnSurface":[{"degree":7,"poles":[[1.25,1.25]],"weights":[1.25],"knots":[1.25],"periodic":true}],"associativeId":7},"Error":""}
+{"Name":"types.BrepFaceDef","Case":"empty","Payload":{"surface":{"kind":"example \u003c\u0026\u003e 日本語","radius":1.25,"halfAngle":1.25,"majorRadius":1.25,"minorRadius":1.25,"bspline":{"degreeU":7,"degreeV":7,"polesU":7,"polesV":7,"poles":[],"knotsU":[],"knotsV":[],"periodicU":true,"periodicV":true}},"paramReversed":true,"associativeId":7},"Canonical":{"surface":{"kind":"example \u003c\u0026\u003e 日本語","radius":1.25,"halfAngle":1.25,"majorRadius":1.25,"minorRadius":1.25,"bspline":{"degreeU":7,"degreeV":7,"polesU":7,"polesV":7,"poles":[],"knotsU":[],"knotsV":[],"periodicU":true,"periodicV":true}},"paramReversed":true,"associativeId":7},"Error":""}
+{"Name":"types.BrepLoopDef","Case":"zero","Payload":{"uses":null},"Canonical":{"uses":null},"Error":""}
+{"Name":"types.BrepLoopDef","Case":"filled","Payload":{"uses":[{"edge":7,"opposed":true,"pcurve":{"degree":7,"poles":[[0,0]],"weights":[0],"knots":[0],"periodic":true}}]},"Canonical":{"uses":[{"edge":7,"opposed":true,"pcurve":{"degree":7,"poles":[[0,0]],"weights":[0],"knots":[0],"periodic":true}}]},"Error":""}
+{"Name":"types.BrepLoopDef","Case":"empty","Payload":{"uses":[]},"Canonical":{"uses":[]},"Error":""}
 {"Name":"types.BrepLumpDef","Case":"zero","Payload":{},"Canonical":{},"Error":""}
 {"Name":"types.BrepLumpDef","Case":"filled","Payload":{"shells":[{"faces":[7]}],"wires":[{"edges":[7]}]},"Canonical":{"shells":[{"faces":[7]}],"wires":[{"edges":[7]}]},"Error":""}
 {"Name":"types.BrepLumpDef","Case":"empty","Payload":{},"Canonical":{},"Error":""}
@@ -88,63 +148,3 @@
 {"Name":"types.Curve2dType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.Curve2dType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.Curve2dType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.CurveGeometryForm","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.CurveGeometryForm","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.CurveGeometryForm","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.CurveType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.CurveType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.CurveType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.CustomPropertyPrecision","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.CustomPropertyPrecision","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.CustomPropertyPrecision","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.CustomPropertyType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.CustomPropertyType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.CustomPropertyType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DSDOFImposedMotionType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.DSDOFImposedMotionType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DSDOFImposedMotionType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DSJointType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.DSJointType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DSJointType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DXFVersion","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.DXFVersion","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.DXFVersion","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.DeriveStyle","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.DeriveStyle","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DeriveStyle","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.Dimension3DConstraintKind","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.Dimension3DConstraintKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.Dimension3DConstraintKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.DimensionConstraintKind","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.DimensionConstraintKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.DimensionConstraintKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.DimensionDisplayType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.DimensionDisplayType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DimensionDisplayType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DimensionTolerance","Case":"zero","Payload":{"type":0},"Canonical":{"type":0},"Error":""}
-{"Name":"types.DimensionTolerance","Case":"filled","Payload":{"type":7,"plus":1.25,"minus":1.25,"fit":"example \u003c\u0026\u003e 日本語","precision":7},"Canonical":{"type":7,"plus":1.25,"minus":1.25,"fit":"example \u003c\u0026\u003e 日本語","precision":7},"Error":""}
-{"Name":"types.DimensionTolerance","Case":"empty","Payload":{"type":7,"plus":1.25,"minus":1.25,"fit":"example \u003c\u0026\u003e 日本語","precision":7},"Canonical":{"type":7,"plus":1.25,"minus":1.25,"fit":"example \u003c\u0026\u003e 日本語","precision":7},"Error":""}
-{"Name":"types.DimensionToleranceType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.DimensionToleranceType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DimensionToleranceType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DimensionUnit","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.DimensionUnit","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DimensionUnit","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DirectEditOperationType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.DirectEditOperationType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DirectEditOperationType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DisplayModeEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.DisplayModeEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DisplayModeEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DisplayModeSourceTypeEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.DisplayModeSourceTypeEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DisplayModeSourceTypeEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DisplayQualityEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.DisplayQualityEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DisplayQualityEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DisplaySeparateColorsTypeEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.DisplaySeparateColorsTypeEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DisplaySeparateColorsTypeEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DisplayTransformBehaviorEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.DisplayTransformBehaviorEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.DisplayTransformBehaviorEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}

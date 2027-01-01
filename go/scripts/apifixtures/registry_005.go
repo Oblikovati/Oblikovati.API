@@ -5,11 +5,30 @@ package main
 
 import (
 	"oblikovati.org/api/types"
-	"oblikovati.org/api/wire"
 	"reflect"
 )
 
 var fixtureGroup5 = []fixtureType{
+	{"types.ReferenceStatus", reflect.TypeFor[types.ReferenceStatus]()},
+	{"types.ReliefShape", reflect.TypeFor[types.ReliefShape]()},
+	{"types.RepresentationKind", reflect.TypeFor[types.RepresentationKind]()},
+	{"types.Rgba", reflect.TypeFor[types.Rgba]()},
+	{"types.RibbonKey", reflect.TypeFor[types.RibbonKey]()},
+	{"types.RipType", reflect.TypeFor[types.RipType]()},
+	{"types.ScreenQuadrant", reflect.TypeFor[types.ScreenQuadrant]()},
+	{"types.SectionPlane", reflect.TypeFor[types.SectionPlane]()},
+	{"types.SectionViewType", reflect.TypeFor[types.SectionViewType]()},
+	{"types.ShadowDirectionEnum", reflect.TypeFor[types.ShadowDirectionEnum]()},
+	{"types.SheetOrientation", reflect.TypeFor[types.SheetOrientation]()},
+	{"types.SheetSize", reflect.TypeFor[types.SheetSize]()},
+	{"types.ShrinkwrapEnvelopeStyle", reflect.TypeFor[types.ShrinkwrapEnvelopeStyle]()},
+	{"types.ShrinkwrapRemoveStyle", reflect.TypeFor[types.ShrinkwrapRemoveStyle]()},
+	{"types.Sketch3DEntityKind", reflect.TypeFor[types.Sketch3DEntityKind]()},
+	{"types.SketchEntityFormat", reflect.TypeFor[types.SketchEntityFormat]()},
+	{"types.SketchEntityKind", reflect.TypeFor[types.SketchEntityKind]()},
+	{"types.SketchFormatModes", reflect.TypeFor[types.SketchFormatModes]()},
+	{"types.SketchInferenceScope", reflect.TypeFor[types.SketchInferenceScope]()},
+	{"types.SketchInferenceTypes", reflect.TypeFor[types.SketchInferenceTypes]()},
 	{"types.SketchLineType", reflect.TypeFor[types.SketchLineType]()},
 	{"types.SketchMoveDimensionPolicy", reflect.TypeFor[types.SketchMoveDimensionPolicy]()},
 	{"types.SketchMoveGeometricPolicy", reflect.TypeFor[types.SketchMoveGeometricPolicy]()},
@@ -70,24 +89,4 @@ var fixtureGroup5 = []fixtureType{
 	{"types.WindowStartupPolicy", reflect.TypeFor[types.WindowStartupPolicy]()},
 	{"types.WindowState", reflect.TypeFor[types.WindowState]()},
 	{"types.WorkAxisKind", reflect.TypeFor[types.WorkAxisKind]()},
-	{"types.WorkPlaneKind", reflect.TypeFor[types.WorkPlaneKind]()},
-	{"types.WorkPointKind", reflect.TypeFor[types.WorkPointKind]()},
-	{"wire.ActivateDocumentArgs", reflect.TypeFor[wire.ActivateDocumentArgs]()},
-	{"wire.ActivateEnvironmentArgs", reflect.TypeFor[wire.ActivateEnvironmentArgs]()},
-	{"wire.ActivateOrientationArgs", reflect.TypeFor[wire.ActivateOrientationArgs]()},
-	{"wire.ActivateParallelEnvironmentArgs", reflect.TypeFor[wire.ActivateParallelEnvironmentArgs]()},
-	{"wire.ActivateViewArgs", reflect.TypeFor[wire.ActivateViewArgs]()},
-	{"wire.ActivateViewTabArgs", reflect.TypeFor[wire.ActivateViewTabArgs]()},
-	{"wire.AddAngleArgs", reflect.TypeFor[wire.AddAngleArgs]()},
-	{"wire.AddAngularDimensionArgs", reflect.TypeFor[wire.AddAngularDimensionArgs]()},
-	{"wire.AddArcLengthDimensionArgs", reflect.TypeFor[wire.AddArcLengthDimensionArgs]()},
-	{"wire.AddAssemblyChamferArgs", reflect.TypeFor[wire.AddAssemblyChamferArgs]()},
-	{"wire.AddAssemblyExtrudeArgs", reflect.TypeFor[wire.AddAssemblyExtrudeArgs]()},
-	{"wire.AddAssemblyFeatureArgs", reflect.TypeFor[wire.AddAssemblyFeatureArgs]()},
-	{"wire.AddAssemblyFilletArgs", reflect.TypeFor[wire.AddAssemblyFilletArgs]()},
-	{"wire.AddAssemblyHoleArgs", reflect.TypeFor[wire.AddAssemblyHoleArgs]()},
-	{"wire.AddAssemblyMoveFaceArgs", reflect.TypeFor[wire.AddAssemblyMoveFaceArgs]()},
-	{"wire.AddAssemblyRevolveArgs", reflect.TypeFor[wire.AddAssemblyRevolveArgs]()},
-	{"wire.AddAssemblySweepArgs", reflect.TypeFor[wire.AddAssemblySweepArgs]()},
-	{"wire.AddAttachmentArgs", reflect.TypeFor[wire.AddAttachmentArgs]()},
 }

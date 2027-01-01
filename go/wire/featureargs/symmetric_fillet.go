@@ -7,7 +7,8 @@ const KindSymmetricFillet = "symmetricFillet"
 
 // FilletFlowControl tells how the edges of a fillet surface flow into the neighbor surfaces.
 // Start and End are "free" (default) | "edgeAlign" | "extend"; Interior is "free" (default) |
-// "edgeAlign".
+// "edgeAlign". The kinds that say so also take "connect" (joins the adjacent results), "stop"
+// (ends square), and "taper" (becomes smaller to zero).
 type FilletFlowControl struct {
 	Start    string `json:"start,omitempty"`
 	Interior string `json:"interior,omitempty"`
