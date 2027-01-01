@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityDisplaySetOptions(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDisplaySetOptions})
+	checkGoGroup(t, c, "Display", "SetOptions")
+}
+
+func TestRustParityDisplaySetSettings(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentSetDisplaySettings})
+	checkGoGroup(t, c, "Display", "SetSettings")
+}
+
 func TestRustParityDisplaySettings(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentGetDisplaySettings})
 	checkGoGroup(t, c, "Display", "Settings")
@@ -147,14 +157,4 @@ func TestRustParityDocumentsList(t *testing.T) {
 func TestRustParityDocumentsListProperties(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsListProperties})
 	checkGoGroup(t, c, "Documents", "ListProperties")
-}
-
-func TestRustParityDocumentsLoadFull(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsLoadFull})
-	checkGoGroup(t, c, "Documents", "LoadFull")
-}
-
-func TestRustParityDocumentsOpen(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsOpen})
-	checkGoGroup(t, c, "Documents", "Open")
 }

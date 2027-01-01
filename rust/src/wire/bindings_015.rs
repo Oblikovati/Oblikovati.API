@@ -3,6 +3,62 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_APPEARANCES_CREATE: &str = "appearances.create";
+
+pub const METHOD_APPEARANCES_GET: &str = "appearances.get";
+
+pub const METHOD_APPEARANCES_LIST: &str = "appearances.list";
+
+pub const METHOD_APPEARANCES_UPDATE: &str = "appearances.update";
+
+pub const METHOD_APPLICATION_API_VERSION: &str = "application.apiVersion";
+
+pub const METHOD_APPLICATION_APPLY_UPDATE: &str = "application.applyUpdate";
+
+pub const METHOD_APPLICATION_CHECK_UPDATES: &str = "application.checkUpdates";
+
+pub const METHOD_APPLICATION_DOWNLOAD_UPDATE: &str = "application.downloadUpdate";
+
+pub const METHOD_APPLICATION_GET_HUD_OPTIONS: &str = "application.getHudOptions";
+
+pub const METHOD_APPLICATION_SET_HUD_OPTIONS: &str = "application.setHudOptions";
+
+pub const METHOD_APPLICATION_SET_UPDATE_CHANNEL: &str = "application.setUpdateChannel";
+
+pub const METHOD_APPLICATION_UPDATE_STATUS: &str = "application.updateStatus";
+
+pub const METHOD_ASSEMBLY_ADD_VIRTUAL: &str = "assembly.addVirtual";
+
+pub const METHOD_ASSEMBLY_BOM_EXPORT: &str = "assembly.bomExport";
+
+pub const METHOD_ASSEMBLY_BOM_VIEW: &str = "assembly.bomView";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_ANGLE: &str = "assemblyConstraints.addAngle";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_CUSTOM: &str = "assemblyConstraints.addCustom";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_FLUSH: &str = "assemblyConstraints.addFlush";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_INSERT: &str = "assemblyConstraints.addInsert";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_MATE: &str = "assemblyConstraints.addMate";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_ROTATE_ROTATE: &str =
+    "assemblyConstraints.addRotateRotate";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_ROTATE_TRANSLATE: &str =
+    "assemblyConstraints.addRotateTranslate";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_SYMMETRY: &str = "assemblyConstraints.addSymmetry";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_TANGENT: &str = "assemblyConstraints.addTangent";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_TRANSITIONAL: &str =
+    "assemblyConstraints.addTransitional";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_TRANSLATE_TRANSLATE: &str =
+    "assemblyConstraints.addTranslateTranslate";
+
 pub const METHOD_ASSEMBLY_CONSTRAINTS_DELETE: &str = "assemblyConstraints.delete";
 
 pub const METHOD_ASSEMBLY_CONSTRAINTS_HEALTH: &str = "assemblyConstraints.health";
@@ -407,59 +463,3 @@ pub const METHOD_DOCUMENTS_CLOSE: &str = "documents.close";
 pub const METHOD_DOCUMENTS_CLOSE_ALL: &str = "documents.closeAll";
 
 pub const METHOD_DOCUMENTS_CREATE: &str = "documents.create";
-
-pub const METHOD_DOCUMENTS_EXPORT: &str = "documents.export";
-
-pub const METHOD_DOCUMENTS_GET_PROPERTY: &str = "documents.getProperty";
-
-pub const METHOD_DOCUMENTS_GET_UNITS: &str = "documents.getUnits";
-
-pub const METHOD_DOCUMENTS_HAS_INTEREST: &str = "documents.hasInterest";
-
-pub const METHOD_DOCUMENTS_IMPORT: &str = "documents.import";
-
-pub const METHOD_DOCUMENTS_LIST: &str = "documents.list";
-
-pub const METHOD_DOCUMENTS_LIST_ATTACHMENTS: &str = "documents.listAttachments";
-
-pub const METHOD_DOCUMENTS_LIST_FILE_REFERENCES: &str = "documents.listFileReferences";
-
-pub const METHOD_DOCUMENTS_LIST_INTERESTS: &str = "documents.listInterests";
-
-pub const METHOD_DOCUMENTS_LIST_PROPERTIES: &str = "documents.listProperties";
-
-pub const METHOD_DOCUMENTS_LIST_SUB_TYPES: &str = "documents.listSubTypes";
-
-pub const METHOD_DOCUMENTS_LOAD_FULL: &str = "documents.loadFull";
-
-pub const METHOD_DOCUMENTS_OPEN: &str = "documents.open";
-
-pub const METHOD_DOCUMENTS_REBUILD: &str = "documents.rebuild";
-
-pub const METHOD_DOCUMENTS_REGISTER_SUB_TYPE: &str = "documents.registerSubType";
-
-pub const METHOD_DOCUMENTS_REMOVE_ATTACHMENT: &str = "documents.removeAttachment";
-
-pub const METHOD_DOCUMENTS_REMOVE_INTEREST: &str = "documents.removeInterest";
-
-pub const METHOD_DOCUMENTS_REQUIRES_UPDATE: &str = "documents.requiresUpdate";
-
-pub const METHOD_DOCUMENTS_SAVE: &str = "documents.save";
-
-pub const METHOD_DOCUMENTS_SAVE_AS: &str = "documents.saveAs";
-
-pub const METHOD_DOCUMENTS_SAVE_COPY_AS: &str = "documents.saveCopyAs";
-
-pub const METHOD_DOCUMENTS_SET_PROPERTY: &str = "documents.setProperty";
-
-pub const METHOD_DOCUMENTS_SET_UNITS: &str = "documents.setUnits";
-
-pub const METHOD_DOCUMENTS_UPDATE: &str = "documents.update";
-
-pub const METHOD_DRAWING_ADD_DEFAULT_BORDER: &str = "drawing.addDefaultBorder";
-
-pub const METHOD_DRAWING_ADD_SHEET: &str = "drawing.addSheet";
-
-pub const METHOD_DRAWING_ADD_SHEET_USING_FORMAT: &str = "drawing.addSheetUsingFormat";
-
-pub const METHOD_DRAWING_ANNOTATIONS_ADD_BALLOON: &str = "drawingAnnotations.addBalloon";

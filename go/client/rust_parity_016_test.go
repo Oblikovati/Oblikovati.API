@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityParametersListDerivedTables(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersDerivedTablesList})
+	checkGoGroup(t, c, "Parameters", "ListDerivedTables")
+}
+
+func TestRustParityParametersListGroups(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersGroupsList})
+	checkGoGroup(t, c, "Parameters", "ListGroups")
+}
+
+func TestRustParityParametersRemoveGroupMember(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersGroupsRemoveMember})
+	checkGoGroup(t, c, "Parameters", "RemoveGroupMember")
+}
+
 func TestRustParityParametersRename(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodParametersRename})
 	checkGoGroup(t, c, "Parameters", "Rename")
@@ -142,19 +157,4 @@ func TestRustParityPointCloudsFitPlane(t *testing.T) {
 func TestRustParityPointCloudsFromModelSpace(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPointCloudsFromModelSpace})
 	checkGoGroup(t, c, "PointClouds", "FromModelSpace")
-}
-
-func TestRustParityPointCloudsGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsGet})
-	checkGoGroup(t, c, "PointClouds", "Get")
-}
-
-func TestRustParityPointCloudsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsList})
-	checkGoGroup(t, c, "PointClouds", "List")
-}
-
-func TestRustParityPointCloudsListCrops(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsListCrops})
-	checkGoGroup(t, c, "PointClouds", "ListCrops")
 }

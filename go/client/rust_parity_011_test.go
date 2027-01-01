@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityDynamicSectionClear(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDynamicSectionClear})
+	checkGoGroup(t, c, "DynamicSection", "Clear")
+}
+
+func TestRustParityDynamicSectionGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDynamicSectionGet})
+	checkGoGroup(t, c, "DynamicSection", "Get")
+}
+
 func TestRustParityDynamicSectionSet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDynamicSectionSet})
 	checkGoGroup(t, c, "DynamicSection", "Set")
@@ -147,14 +157,4 @@ func TestRustParityFlatPatternListCenterlines(t *testing.T) {
 func TestRustParityFlatPatternListOrientations(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFlatPatternListOrientations})
 	checkGoGroup(t, c, "FlatPattern", "ListOrientations")
-}
-
-func TestRustParityFlatPatternListPlates(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFlatPatternListPlates})
-	checkGoGroup(t, c, "FlatPattern", "ListPlates")
-}
-
-func TestRustParityFlatPatternListPunches(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFlatPatternListPunches})
-	checkGoGroup(t, c, "FlatPattern", "ListPunches")
 }

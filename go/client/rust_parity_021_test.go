@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityStylesSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodStylesSet})
+	checkGoGroup(t, c, "Styles", "Set")
+}
+
+func TestRustParitySymmetryGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSymmetryGet})
+	checkGoGroup(t, c, "Symmetry", "Get")
+}
+
+func TestRustParitySymmetryRealize(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSymmetryRealize})
+	checkGoGroup(t, c, "Symmetry", "Realize")
+}
+
 func TestRustParitySymmetrySet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSymmetrySet})
 	checkGoGroup(t, c, "Symmetry", "Set")
@@ -142,19 +157,4 @@ func TestRustParityTransientBRepDoBoolean(t *testing.T) {
 func TestRustParityTransientBRepGetIdenticalBodies(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepIdenticalBodies})
 	checkGoGroup(t, c, "TransientBRep", "GetIdenticalBodies")
-}
-
-func TestRustParityTransientBRepImprintBodies(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepImprint})
-	checkGoGroup(t, c, "TransientBRep", "ImprintBodies")
-}
-
-func TestRustParityTransientBRepList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepList})
-	checkGoGroup(t, c, "TransientBRep", "List")
-}
-
-func TestRustParityTransientBRepOffsetFaces(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepOffsetFaces})
-	checkGoGroup(t, c, "TransientBRep", "OffsetFaces")
 }

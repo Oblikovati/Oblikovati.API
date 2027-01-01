@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityFlatPatternListPlates(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFlatPatternListPlates})
+	checkGoGroup(t, c, "FlatPattern", "ListPlates")
+}
+
+func TestRustParityFlatPatternListPunches(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFlatPatternListPunches})
+	checkGoGroup(t, c, "FlatPattern", "ListPunches")
+}
+
 func TestRustParityFlatPatternMapEntity(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFlatPatternMapEntity})
 	checkGoGroup(t, c, "FlatPattern", "MapEntity")
@@ -27,6 +37,11 @@ func TestRustParityFlatPatternSetSettings(t *testing.T) {
 func TestRustParityFontsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFontsList})
 	checkGoGroup(t, c, "Fonts", "List")
+}
+
+func TestRustParityFreeformCheckCages(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFreeformCheckCages})
+	checkGoGroup(t, c, "Freeform", "CheckCages")
 }
 
 func TestRustParityFreeformConvertToNurbs(t *testing.T) {
@@ -142,19 +157,4 @@ func TestRustParityHelpRegisterContext(t *testing.T) {
 func TestRustParityInspectDeviationMap(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodInspectDeviationMap})
 	checkGoGroup(t, c, "Inspect", "DeviationMap")
-}
-
-func TestRustParityInspectSetDiagnosticShading(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodInspectSetDiagnosticShading})
-	checkGoGroup(t, c, "Inspect", "SetDiagnosticShading")
-}
-
-func TestRustParityInteractionBeginPick(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodInteractionBeginPick})
-	checkGoGroup(t, c, "Interaction", "BeginPick")
-}
-
-func TestRustParityInteractionCancelPick(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodInteractionCancelPick})
-	checkGoGroup(t, c, "Interaction", "CancelPick")
 }

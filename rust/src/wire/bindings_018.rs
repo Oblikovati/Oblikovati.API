@@ -3,6 +3,64 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_VIEWPORT_CLICK: &str = "viewport.click";
+
+pub const METHOD_VIEWPORT_KEY: &str = "viewport.key";
+
+pub const METHOD_VIEWPORT_SCROLL: &str = "viewport.scroll";
+
+pub const METHOD_VIEWPORT_SET_MESH_COLORS: &str = "viewport.setMeshColors";
+
+pub const METHOD_VIEWPORT_SET_NORMAL_DEBUG: &str = "viewport.setNormalDebug";
+
+pub const METHOD_VIEWS_ACTIVATE: &str = "views.activate";
+
+pub const METHOD_VIEWS_ADD: &str = "views.add";
+
+pub const METHOD_VIEWS_CAPTURE_NAMED: &str = "views.captureNamed";
+
+pub const METHOD_VIEWS_CLOSE: &str = "views.close";
+
+pub const METHOD_VIEWS_DELETE_NAMED: &str = "views.deleteNamed";
+
+pub const METHOD_VIEWS_GET_LAYOUT: &str = "views.getLayout";
+
+pub const METHOD_VIEWS_LIST: &str = "views.list";
+
+pub const METHOD_VIEWS_LIST_NAMED: &str = "views.listNamed";
+
+pub const METHOD_VIEWS_RENAME: &str = "views.rename";
+
+pub const METHOD_VIEWS_RESTORE_NAMED: &str = "views.restoreNamed";
+
+pub const METHOD_VIEWS_SET_LAYOUT: &str = "views.setLayout";
+
+pub const METHOD_WINDOWS_ACTIVATE_TAB: &str = "windows.activateTab";
+
+pub const METHOD_WINDOWS_CLOSE_TAB: &str = "windows.closeTab";
+
+pub const METHOD_WINDOWS_LIST_FRAMES: &str = "windows.listFrames";
+
+pub const METHOD_WINDOWS_LIST_TABS: &str = "windows.listTabs";
+
+pub const METHOD_WIRE_OFFSET_PLANAR: &str = "wire.offsetPlanar";
+
+pub const METHOD_WORK_AXES_CREATE: &str = "workAxes.create";
+
+pub const METHOD_WORK_AXES_LIST: &str = "workAxes.list";
+
+pub const METHOD_WORK_FEATURES_DELETE: &str = "workFeatures.delete";
+
+pub const METHOD_WORK_FEATURES_SET_VISIBLE: &str = "workFeatures.setVisible";
+
+pub const METHOD_WORK_PLANES_CREATE: &str = "workPlanes.create";
+
+pub const METHOD_WORK_PLANES_FLIP_NORMAL: &str = "workPlanes.flipNormal";
+
+pub const METHOD_WORK_PLANES_LIST: &str = "workPlanes.list";
+
+pub const METHOD_WORK_PLANES_REDEFINE: &str = "workPlanes.redefine";
+
 pub const METHOD_WORK_POINTS_CREATE: &str = "workPoints.create";
 
 pub const METHOD_WORK_POINTS_LIST: &str = "workPoints.list";
@@ -174,6 +232,54 @@ pub struct ModelChangedEvent {
     pub type_: String => required("type");
     pub document: String => omitted("document", "crate::json::is_zero");
     pub changes: i64 => omitted("changes", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelCheck switches one check on. Limit changes its limit; the default is in parentheses:\n\n  - without a limit: \"rationals\", \"periodics\", \"trimRegions\", \"multipleKnots\", \"tangentBreaks\",\n    \"boundary\", \"degenerate\", \"visualNormals\", \"geometricNormals\". The last two are refused\n    together with \"shortEdges\".\n  - a length: \"shortEdges\" (\"0.1 mm\"), \"tinySpans\" (\"0.05 mm\"), \"smallRadius\" (\"0.1 mm\"),\n    \"trimBoundary\" (\"0.1 mm\").\n  - a number: \"indistinctKnots\" (\"0.000001\"), \"degree\" (\"7\"), \"spans\" (\"200\"), \"planar\" (\"3\", a\n    count of position tolerances).\n```"]
+pub struct ModelCheck {
+    pub check: String => required("check");
+    pub limit: String => omitted("limit", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelCheckArgs is the request of [MethodAnalysisCheckModel] (Document 0 ⇒ active). Objects is\n\"visible\" (default) | \"active\" (the selection, or BodyKeys) | \"all\". Kind is \"both\" (default) |\n\"surfaces\" | \"curves\". Report is \"errors\" (default) | \"all\", which also lists the objects\nwithout a finding. Empty Checks means \"multipleKnots\", \"tangentBreaks\", and \"shortEdges\".\n\nDuplicates is \"copies\" (default) | \"withinTolerance\" | \"off\", and TreatReversedAsDuplicates\ndefaults to true. Tolerances (default: those of the document) are for the checks of position,\ntangent, and curvature.\n```"]
+pub struct ModelCheckArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub objects: String => omitted("objects", "crate::json::is_zero");
+    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+    pub report: String => omitted("report", "crate::json::is_zero");
+    pub checks: Option<Vec<crate::wire::ModelCheck>> => omitted("checks", "crate::json::slice_is_empty");
+    pub duplicates: String => omitted("duplicates", "crate::json::is_zero");
+    pub treat_reversed_as_duplicates: Option<std::boxed::Box<bool>> => omitted("treatReversedAsDuplicates", "Option::is_none");
+    pub tolerances: Option<std::boxed::Box<crate::wire::ContinuityTolerances>> => omitted("tolerances", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelCheckFinding is one problem. Check is a name of [ModelCheck] or \"duplicates\". Severity is\n\"error\" | \"warning\". EntityKey is the face or edge, when the host knows it. Value and Limit are\nin Unit (\"cm\", \"1/cm\", \"deg\", or empty for a number). At is the place (cm).\n```"]
+pub struct ModelCheckFinding {
+    pub check: String => required("check");
+    pub severity: String => required("severity");
+    pub body_key: String => required("bodyKey");
+    pub entity_key: String => omitted("entityKey", "crate::json::is_zero");
+    pub name: String => required("name");
+    pub problem: String => required("problem");
+    pub value: Option<std::boxed::Box<f64>> => omitted_finite("value", "Option::is_none");
+    pub limit: Option<std::boxed::Box<f64>> => omitted_finite("limit", "Option::is_none");
+    pub unit: String => omitted("unit", "crate::json::is_zero");
+    pub at: Option<std::boxed::Box<[f64; 3]>> => omitted_finite("at", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelCheckResult is the response of [MethodAnalysisCheckModel]. Passed is present only for the\nreport \"all\".\n```"]
+pub struct ModelCheckResult {
+    pub checked_count: i64 => required("checkedCount");
+    pub findings: Option<Vec<crate::wire::ModelCheckFinding>> => required("findings");
+    pub passed: Option<Vec<crate::wire::CheckedObject>> => omitted("passed", "crate::json::slice_is_empty");
 }
 }
 
@@ -353,112 +459,5 @@ pub struct ModelStateTableSuppression {
     pub feature_id: u64 => required("featureId");
     pub base: bool => required("base");
     pub cells: Option<Vec<crate::wire::ModelStateTableSuppressionCell>> => required("cells");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableSuppressionCell holds a feature suppression override; nil\ninherits the authored feature state. Example:\n`wire.ModelStateTableSuppressionCell{Row: wire.ModelStateTableRowRef{MemberID: 1}}`.\n```"]
-pub struct ModelStateTableSuppressionCell {
-    pub row: crate::wire::ModelStateTableRowRef => required("row");
-    pub suppressed: Option<std::boxed::Box<bool>> => required("suppressed");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableVerification reports candidate validation without publishing it.\nExample: `wire.ModelStateTableVerification{Valid: false, Diagnostics: errors}`.\n```"]
-pub struct ModelStateTableVerification {
-    pub valid: bool => required("valid");
-    pub diagnostics: Option<Vec<crate::wire::ModelStateTableDiagnostic>> => required("diagnostics");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableView is the sampled complete table. Columns specifies visible\ngrid order; property, suppression and parameter collections also retain hidden\nvalues. ActiveMemberID is read-only. Evaluations are read-only results and are\nnever accepted as authored values. Example: `view, err := client.ModelStates().GetTable()`.\n```"]
-pub struct ModelStateTableView {
-    pub generation: u64 => required("generation");
-    pub active_member_id: u64 => required("activeMemberId");
-    pub rows: Option<Vec<crate::wire::ModelStateTableRow>> => required("rows");
-    pub columns: Option<Vec<crate::wire::ModelStateTableColumnRef>> => required("columns");
-    pub properties: Option<Vec<crate::wire::ModelStateTableProperty>> => required("properties");
-    pub suppressions: Option<Vec<crate::wire::ModelStateTableSuppression>> => required("suppressions");
-    pub parameters: Option<Vec<crate::wire::ModelStateTableParameter>> => required("parameters");
-    pub available_properties: Option<Vec<crate::wire::ModelStateTablePropertyChoice>> => required("availableProperties");
-    pub available_features: Option<Vec<crate::wire::ModelStateTableFeatureChoice>> => required("availableFeatures");
-    pub available_parameters: Option<Vec<crate::wire::ModelStateTableParameterChoice>> => required("availableParameters");
-    pub evaluations: Option<Vec<crate::wire::ModelStateTableEvaluation>> => required("evaluations");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct ModelStatesResult {
-    pub model_states: Option<Vec<crate::wire::ModelStateInfo>> => required("modelStates");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelTreeResult is the response of [MethodModelTree]: a read-only snapshot of the\nactive part's structure (parameter names, sketch count, feature program, body\ncount).\n```"]
-pub struct ModelTreeResult {
-    pub document: String => required("document");
-    pub parameters: Option<Vec<String>> => required("parameters");
-    pub sketches: i64 => required("sketches");
-    pub features: Option<Vec<crate::wire::FeatureInfo>> => required("features");
-    pub bodies: i64 => required("bodies");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMoveFreeformVerticesArgs is the request of [MethodFreeformMoveVertices]:\ntranslate the selected cage vertices (by cage index) by [dx,dy,dz] in\ndocument units. Indices outside the cage are rejected with the offending\nindex and the cage size.\n```"]
-pub struct MoveFreeformVerticesArgs {
-    pub id: u64 => required("id");
-    pub vertices: Option<Vec<i64>> => required("vertices");
-    pub translation: [f64; 3] => finite("translation");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMoveSketchDimensionArgs is the request of [MethodSketchMoveDimension]: where to place a dimension's\nannotation text, as an [x,y] sketch-plane point in centimetres. This is the same placement\n[AddDimensionArgs.TextPoint] sets at create time and that dragging the label in the sketch\neditor writes; it moves only the annotation, never the geometry being measured. #2017.\n```"]
-pub struct MoveSketchDimensionArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub dimension_index: i64 => required("dimensionIndex");
-    pub text_point: Option<Vec<f64>> => finite("textPoint");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMovedVertexReport is one vertex that a proportional modification moved. U and V name a CV of a\nsurface, and Index names a CV of a curve or a vertex of a mesh. Weight is the part of the full\nmovement, and Distance (cm) is the result.\n```"]
-pub struct MovedVertexReport {
-    pub u: i64 => omitted("u", "crate::json::is_zero");
-    pub v: i64 => omitted("v", "crate::json::is_zero");
-    pub index: i64 => omitted("index", "crate::json::is_zero");
-    pub weight: f64 => finite("weight");
-    pub distance: f64 => finite("distance");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nNameValueEntry is one named bag value: the canonical JSON shape of a\nNameValueMap element, {\"name\": …, \"value\": {\"type\": …, \"value\": …}}.\n```"]
-pub struct NameValueEntry {
-    pub name: String => required("name");
-    pub value: crate::types::Variant => raw(rename = "value");
-}
-}
-
-#[doc = "```text\nNameValueMap is the ordered options/context bag: entry order is meaningful\nand preserved (insert-before/after semantics live on the client collection).\n```"]
-pub type NameValueMap = Option<Vec<crate::wire::NameValueEntry>>;
-
-generated_dto! {
-#[doc = "```text\nNamedViewInfo is the JSON shape of one saved named view: its name and the camera frame it\nrestores. It is the element of [NamedViewsResult] and the response of\n[MethodViewsCaptureNamed].\n```"]
-pub struct NamedViewInfo {
-    pub name: String => required("name");
-    pub camera: crate::wire::CameraView => required("camera");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nNamedViewRefArgs is the request of [MethodViewsRestoreNamed] / [MethodViewsDeleteNamed]:\nthe named view to restore (its camera is applied to the active view, animated) or delete.\n```"]
-pub struct NamedViewRefArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-    pub name: String => required("name");
 }
 }

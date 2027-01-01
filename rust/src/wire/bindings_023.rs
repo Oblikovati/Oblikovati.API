@@ -4,6 +4,114 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetBendOrderArgs sets the bend sequence: Order lists the bend features (by name) in the\ndesired order; any bend the list omits keeps its natural (creation) order after the listed\nones. An empty Order resets to the natural order.\n```"]
+pub struct SetBendOrderArgs {
+    pub order: Option<Vec<String>> => required("order");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetBlockDefinitionColorArgs changes a definition override. Color nil restores\ninheritance. A non-nil color must have OverrideColorSource and finite opacity\nin [0,1]. Example: SetBlockDefinitionColorArgs{Name: \"Rib\", Color: nil}.\n```"]
+pub struct SetBlockDefinitionColorArgs {
+    pub name: String => required("name");
+    pub color: Option<std::boxed::Box<crate::types::Color>> => required("color");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetBlockInstanceColorArgs changes one placed instance override. Color nil\nrestores inheritance. An instance override draws all its members in that\ncolor; otherwise each member inherits from its definition if it has no\nmember override. Example: SetBlockInstanceColorArgs{InstanceID: 42}.\n```"]
+pub struct SetBlockInstanceColorArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub instance_id: u64 => required("instanceId");
+    pub color: Option<std::boxed::Box<crate::types::Color>> => required("color");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetBrowserPaneArgs is the request of [MethodBrowserSetPane]: create the pane or\nreplace its content if it exists.\n```"]
+pub struct SetBrowserPaneArgs {
+    pub pane: crate::wire::BrowserPaneSpec => required("pane");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetCameraArgs is the request of [MethodViewSetCamera]: the camera frame to apply, plus\noptional addressing of which document it applies to. Camera state is per-view (a\ndocument owns a Views collection, each view owns a camera); the frame is applied to the\naddressed document's active view (Document 0 ⇒ the active document). To target a\nnon-active view, activate it first ([MethodViewsActivate]); every view's camera is also\nreadable via [MethodViewsList]. The frame fields mirror [CameraView] (a distinct type so\nrequest and response evolve independently, like [SetDisplayModeArgs] vs [DisplayModeView]).\n```"]
+pub struct SetCameraArgs {
+#[doc = "```text\n0 ⇒ active document; applies to that document's active view\n```"]
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+#[doc = "```text\ncm, also when the document shows another unit\n```"]
+    pub eye: crate::types::Point => raw(rename = "eye");
+#[doc = "```text\ncm, also when the document shows another unit\n```"]
+    pub target: crate::types::Point => raw(rename = "target");
+    pub up: crate::types::Vector => raw(rename = "up");
+#[doc = "```text\nvertical field of view, radians\n```"]
+    pub fov: f64 => finite("fov");
+#[doc = "```text\nProjection changes how the view projects. Omit (0) to leave it as it is — a caller moving\nthe camera should not have to restate the projection to keep it.\n```"]
+    pub projection: crate::types::ProjectionTypeEnum => omitted("projection", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetChordArgs is the request of [MethodKeymapSetChord]: rebind one action's keyboard\nshortcut. Chord is the canonical chord string; an empty Chord clears the binding. The\nhost rejects a chord already bound to another action.\n```"]
+pub struct SetChordArgs {
+    pub action_id: String => required("actionId");
+    pub chord: String => required("chord");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetClientGraphicsArgs is the request of [MethodClientGraphicsSet]: submit or replace\nthe whole graphics group named ClientId. Lane selects the display lane (a\ntypes.GraphicsLane; empty = \"persistent\"). Visible nil means visible. Re-sending the\nsame ClientId replaces the previous group (idempotent).\n```"]
+pub struct SetClientGraphicsArgs {
+    pub client_id: String => required("clientId");
+    pub lane: String => omitted("lane", "crate::json::is_zero");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+    pub nodes: Option<Vec<crate::wire::GraphicsNode>> => required("nodes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetClientGraphicsResult is the response of [MethodClientGraphicsSet].\n```"]
+pub struct SetClientGraphicsResult {
+    pub client_id: String => required("clientId");
+    pub node_count: i64 => required("nodeCount");
+    pub primitive_count: i64 => required("primitiveCount");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetClientGraphicsVisibleArgs is the request of [MethodClientGraphicsSetVisible].\n```"]
+pub struct SetClientGraphicsVisibleArgs {
+    pub client_id: String => required("clientId");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetClippingPlanesArgs is the request of [MethodViewSetClippingPlanes]: replace\nthe viewport's active live clipping planes (empty Planes clears all clipping).\n```"]
+pub struct SetClippingPlanesArgs {
+    pub planes: Option<Vec<crate::types::SectionPlane>> => omitted("planes", "crate::json::slice_is_empty");
+    pub cap_visible: bool => omitted("capVisible", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetColorSchemeArgs is the request of [MethodColorSchemesSetActive]: activate the scheme by\nname (schemes are identified by name).\n```"]
+pub struct SetColorSchemeArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetCommandStateArgs is the request of [MethodCommandsSetState]: an add-in updating one of\nits own commands' live ribbon state. Active toggles the button's pressed/highlighted look\n(rendered in the accent color), so a stateful control like a presenter or follow toggle\nreads on/off at a glance. DisplayName, when non-empty, relabels the button (e.g.\n\"Presenter\" → \"Presenting\") — leave it empty to keep the current label. Enabled, when\nnon-nil, greys the button out (false) or restores it (true) — e.g. a collaboration add-in\ndisabling its presenter/follow controls until the user joins a session; nil leaves the\nenabled state unchanged.\n```"]
+pub struct SetCommandStateArgs {
+    pub id: String => required("id");
+    pub active: bool => required("active");
+    pub enabled: Option<std::boxed::Box<bool>> => omitted("enabled", "Option::is_none");
+    pub display_name: String => omitted("displayName", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetConstraintLimitsArgs is the request of [MethodAssemblyConstraintsSetLimits]: set (or\nclear) the driven-value Limits of the constraint with id ID.\n```"]
 pub struct SetConstraintLimitsArgs {
     pub id: u64 => required("id");
@@ -353,112 +461,5 @@ generated_dto! {
 #[doc = "```text\nSetNormalDebugArgs is the request of [MethodViewportSetNormalDebug]: turn the viewport's normal-debug\nrender On or off — shaded triangles draw front-facing GREEN and back-facing RED, so winding /\nflipped-normal defects (hidden by normal two-sided shading) are obvious in a capture.\n```"]
 pub struct SetNormalDebugArgs {
     pub on: bool => required("on");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetNoticeArgs is the request of [MethodInteractionSetNotice]: a short, transient\nuser-facing message for the host status bar. An add-in uses it to surface state the user\nwould otherwise not see — e.g. a collaboration add-in reporting connection progress or a\nconnection failure (oblikovati-meeting). The host clears the notice on the next user\ninput, so it is for transient status, not persistent UI.\n```"]
-pub struct SetNoticeArgs {
-    pub message: String => required("message");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetObjectVisibilityArgs is the request of [MethodUISetObjectVisibility].\n```"]
-pub struct SetObjectVisibilityArgs {
-    pub visibility: crate::wire::ObjectVisibilityView => required("visibility");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetOccurrenceStateArgs is the request of [MethodAssemblySetOccurrenceState]: change any subset of\nthe occurrence's display/state overrides (#1975/#1977). Each pointer field is applied only when\npresent, so one call can toggle a single flag without restating the others. Opacity is in [0,1]\n(0 ⇒ the lane/node default).\n```"]
-pub struct SetOccurrenceStateArgs {
-    pub id: u64 => required("id");
-    pub transparent: Option<std::boxed::Box<bool>> => omitted("transparent", "Option::is_none");
-    pub opacity: Option<std::boxed::Box<f64>> => omitted_finite("opacity", "Option::is_none");
-    pub enabled: Option<std::boxed::Box<bool>> => omitted("enabled", "Option::is_none");
-    pub excluded: Option<std::boxed::Box<bool>> => omitted("excluded", "Option::is_none");
-    pub reference: Option<std::boxed::Box<bool>> => omitted("reference", "Option::is_none");
-    pub contact_set: Option<std::boxed::Box<bool>> => omitted("contactSet", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetOrientationArgs is the request of [MethodViewSetOrientation]: jump the active view to a\nstandard orientation (front/top/iso…), optionally fitting the model to the view.\n```"]
-pub struct SetOrientationArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-    pub orientation: crate::types::ViewOrientationTypeEnum => required("orientation");
-    pub fit: bool => omitted("fit", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPartDesignViewBodyVisibilityArgs changes current body visibility in the\nactive view. BodyKeys are distinct, nonempty hexadecimal persistent body\nreference keys. An empty list means all current bodies; no origin datum is\nincluded. Unknown or ambiguous keys leave state unchanged. If the view is\nlocked, the current display changes transiently but the stored view is not\nchanged; otherwise the stored visibility changes with the display.\nExample: `args := wire.SetPartDesignViewBodyVisibilityArgs{ID: 2, Visible: false}`.\n```"]
-pub struct SetPartDesignViewBodyVisibilityArgs {
-    pub id: u64 => required("id");
-    pub body_keys: Option<Vec<String>> => required("bodyKeys");
-    pub visible: bool => required("visible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPartDesignViewCollectionVisibilityArgs changes Browser Collection/Layer\nvisibility in the active view. CollectionIDs are distinct, nonempty\ncollection IDs (from [MethodCollectionsList]). An empty list means all\ncurrent collections. Unknown or ambiguous IDs leave state unchanged. If the\nview is locked, the current display changes transiently but the stored view\nis not changed; otherwise the stored visibility changes with the display.\nExample: `args := wire.SetPartDesignViewCollectionVisibilityArgs{ID: 2, CollectionIDs: []string{\"c1\"}, Visible: false}`.\n```"]
-pub struct SetPartDesignViewCollectionVisibilityArgs {
-    pub id: u64 => required("id");
-    pub collection_i_ds: Option<Vec<String>> => required("collectionIds");
-    pub visible: bool => required("visible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPartDesignViewOptionsArgs changes only the supplied options atomically.\nA locked view retains its stored camera and body visibility when the active\ndisplay is changed; reactivation restores the stored state. Unlocking does not\nsilently replace that stored state. Annotation scale\napplies to the active view; changing an inactive view's scale is refused. Invalid options leave all state\nunchanged. Omitted fields preserve their existing values.\nExample: `args := wire.SetPartDesignViewOptionsArgs{ID: 2, Locked: new(bool)}`.\n```"]
-pub struct SetPartDesignViewOptionsArgs {
-    pub id: u64 => required("id");
-    pub locked: Option<std::boxed::Box<bool>> => omitted("locked", "Option::is_none");
-    pub published: Option<std::boxed::Box<bool>> => omitted("published", "Option::is_none");
-    pub autosave_camera: Option<std::boxed::Box<bool>> => omitted("autosaveCamera", "Option::is_none");
-    pub annotation_scale: Option<std::boxed::Box<crate::types::PartAnnotationScale>> => omitted("annotationScale", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPatternElementSuppressedArgs is the request of [MethodAssemblyPatternElementSetSuppressed]:\nsuppress or unsuppress one element (by index) of the pattern (by id).\n```"]
-pub struct SetPatternElementSuppressedArgs {
-    pub pattern: u64 => required("pattern");
-    pub element: i64 => required("element");
-    pub suppressed: bool => required("suppressed");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPatternSuppressedArgs is the request of [MethodAssemblyPatternSetSuppressed]: suppress or\nunsuppress the whole pattern (by id), moving every element together.\n```"]
-pub struct SetPatternSuppressedArgs {
-    pub pattern: u64 => required("pattern");
-    pub suppressed: bool => required("suppressed");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPointCloudCropActiveArgs is the request of [MethodPointCloudsSetCropActive]: toggle whether a\nnamed crop limits the cloud's display.\n```"]
-pub struct SetPointCloudCropActiveArgs {
-    pub cloud: String => required("cloud");
-    pub crop: String => required("crop");
-    pub active: bool => required("active");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPointCloudDensityArgs is the request of [MethodPointCloudsSetDensity]: the display budget\n(MaximumPointCount); 0 shows every point.\n```"]
-pub struct SetPointCloudDensityArgs {
-    pub name: String => required("name");
-    pub maximum_point_count: i64 => required("maximumPointCount");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPointCloudDisplayModeArgs is the request of [MethodPointCloudsSetDisplayMode]: the viewport\ncolouring mode (default / rgb / intensity, #645). An unknown mode is rejected by the host.\n```"]
-pub struct SetPointCloudDisplayModeArgs {
-    pub name: String => required("name");
-    pub display_mode: crate::types::PointCloudDisplayMode => required("displayMode");
 }
 }

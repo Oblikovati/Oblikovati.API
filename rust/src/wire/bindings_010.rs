@@ -3,6 +3,59 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+generated_dto! {
+#[doc = "```text\nEnvironmentPresetInfo is one entry of [EnvironmentPresetListResult]: a selectable built-in\nenvironment and whether it is the active one.\n```"]
+pub struct EnvironmentPresetInfo {
+    pub name: String => required("name");
+    pub active: bool => required("active");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEnvironmentPresetListResult is the response of [MethodEnvironmentListPresets].\n```"]
+pub struct EnvironmentPresetListResult {
+    pub presets: Option<Vec<crate::wire::EnvironmentPresetInfo>> => required("presets");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEnvironmentSpec registers a string-keyed Tier 4 Parallel Environment (CAM, FEA, CFD,\nElectromagnetics, Imaging). Unlike numeric [types.Environment] values, reverse-DNS IDs\navoid collisions across independent add-ins. Entering the environment from the\nEnvironments gallery activates its contextual ribbon tab(s) (with a 2px Teal top bar and\nrightmost Finish command) and applies Layout; exiting restores the prior workspace layout.\n```"]
+pub struct EnvironmentSpec {
+    pub id: String => required("id");
+    pub display_name: String => required("displayName");
+    pub description: String => omitted("description", "crate::json::is_zero");
+    pub exit_label: String => omitted("exitLabel", "crate::json::is_zero");
+    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
+    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
+    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
+    pub inherit_tabs: Option<Vec<String>> => omitted("inheritTabs", "crate::json::slice_is_empty");
+    pub layout: Option<std::boxed::Box<crate::wire::WorkspaceLayoutSpec>> => omitted("layout", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEnvironmentView is the JSON shape of the active IBL environment — the response of\n[MethodEnvironmentGet] / [MethodEnvironmentSet] / [MethodEnvironmentLoadImage]. Preset is\nthe built-in name (empty when a file is loaded); FilePath is the loaded HDR (empty for a\npreset). Rotation is radians about vertical; Intensity scales the IBL; ShowImage draws the\nsky as the background.\n```"]
+pub struct EnvironmentView {
+    pub preset: String => required("preset");
+    pub file_path: String => required("filePath");
+    pub rotation: f64 => finite("rotation");
+    pub intensity: f64 => finite("intensity");
+    pub show_image: bool => required("showImage");
+}
+}
+
+pub const EVENT_ADD_INS_CHANGED: &str = "addins.changed";
+
+pub const EVENT_ASSEMBLY_CONSTRAINT_ADDED: &str = "assemblyConstraints.added";
+
+pub const EVENT_ASSEMBLY_CONSTRAINT_DELETED: &str = "assemblyConstraints.deleted";
+
+pub const EVENT_ASSEMBLY_FEATURES_CHANGED: &str = "assemblyFeatures.changed";
+
+pub const EVENT_ASSEMBLY_JOINT_ADDED: &str = "assemblyJoints.added";
+
+pub const EVENT_ASSEMBLY_JOINT_DELETED: &str = "assemblyJoints.deleted";
+
 pub const EVENT_ASSEMBLY_RESOLVED: &str = "assembly.resolved";
 
 pub const EVENT_BALLOON_TIP_CLICKED: &str = "balloonTip.clicked";
@@ -405,60 +458,3 @@ pub struct FeatureDetailResult {
     pub feature: crate::wire::FeatureDetail => required("feature");
 }
 }
-
-generated_dto! {
-#[doc = "```text\nFeatureError is one feature that failed to evaluate during an update/rebuild: its stable id\n(from model.tree), display name, kind, and the reason it is sick.\n```"]
-pub struct FeatureError {
-    pub id: u64 => required("id");
-    pub name: String => required("name");
-    pub kind: String => required("kind");
-    pub message: String => omitted("message", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFeatureHealth is one feature's health on the wire: its Name, Status (\"ok\"/\"warning\"/\"sick\"/\n\"suppressed\", matching [oblikovati.org/api/types.HealthStatus]) and a Reason when not OK.\n```"]
-pub struct FeatureHealth {
-    pub name: String => required("name");
-    pub status: String => required("status");
-    pub reason: String => omitted("reason", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFeatureInfo is the JSON shape of one feature in the model tree. Health is empty\nwhen the feature is healthy.\n```"]
-pub struct FeatureInfo {
-    pub id: u64 => required("id");
-    pub name: String => required("name");
-    pub kind: String => required("kind");
-    pub suppressed: bool => required("suppressed");
-    pub health: String => omitted("health", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFeatureInputRef is one resolved upstream reference read by a placed feature\n(G4, Unified UX (FeatureId, ReferenceKey) contract).\n```"]
-pub struct FeatureInputRef {
-    pub slot: String => required("slot");
-    pub kind: String => required("kind");
-    pub feature_id: u64 => omitted("featureId", "crate::json::is_zero");
-    pub sketch_index: Option<std::boxed::Box<i64>> => omitted("sketchIndex", "Option::is_none");
-    pub reference_key: String => omitted("referenceKey", "crate::json::is_zero");
-    pub parameter_id: u64 => omitted("parameterId", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFeatureKindInfo is the self-describing entry for one feature operation: its name,\nsummary, and JSON Schema for arguments — enough for a client (or an LLM) to call\n[MethodFeaturesAdd].\n```"]
-pub struct FeatureKindInfo {
-    pub kind: String => required("kind");
-    pub summary: String => required("summary");
-    pub schema: crate::json::JsonValue => raw(rename = "schema");
-}
-}
-
-pub const FEATURE_KIND_MIRROR: &str = "mirror";
-
-pub const FEATURE_KIND_PATTERN_CIRCULAR: &str = "patternCircular";
-
-pub const FEATURE_KIND_PATTERN_RECTANGULAR: &str = "patternRectangular";

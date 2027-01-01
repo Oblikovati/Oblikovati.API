@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchOffsetChain(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchOffset})
+	checkGoGroup(t, c, "Sketch", "OffsetChain")
+}
+
+func TestRustParitySketchPlanMove(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchPlanMove})
+	checkGoGroup(t, c, "Sketch", "PlanMove")
+}
+
+func TestRustParitySketchPreviewCoordinateFrame(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchPreviewCoordinateFrame})
+	checkGoGroup(t, c, "Sketch", "PreviewCoordinateFrame")
+}
+
 func TestRustParitySketchProfiles(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchProfiles})
 	checkGoGroup(t, c, "Sketch", "Profiles")
@@ -142,19 +157,4 @@ func TestRustParityStylesLibraries(t *testing.T) {
 func TestRustParityStylesList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodStylesList})
 	checkGoGroup(t, c, "Styles", "List")
-}
-
-func TestRustParityStylesSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodStylesSet})
-	checkGoGroup(t, c, "Styles", "Set")
-}
-
-func TestRustParitySymmetryGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSymmetryGet})
-	checkGoGroup(t, c, "Symmetry", "Get")
-}
-
-func TestRustParitySymmetryRealize(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSymmetryRealize})
-	checkGoGroup(t, c, "Symmetry", "Realize")
 }

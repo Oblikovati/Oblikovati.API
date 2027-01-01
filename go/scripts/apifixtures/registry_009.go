@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup9 = []fixtureType{
+	{"wire.CollectionsDeleteArgs", reflect.TypeFor[wire.CollectionsDeleteArgs]()},
+	{"wire.CollectionsDeleteResult", reflect.TypeFor[wire.CollectionsDeleteResult]()},
+	{"wire.CollectionsListResult", reflect.TypeFor[wire.CollectionsListResult]()},
+	{"wire.CollectionsRenameArgs", reflect.TypeFor[wire.CollectionsRenameArgs]()},
+	{"wire.CollectionsSetPropertiesArgs", reflect.TypeFor[wire.CollectionsSetPropertiesArgs]()},
 	{"wire.ColorMapperInfo", reflect.TypeFor[wire.ColorMapperInfo]()},
 	{"wire.ColorMappersResult", reflect.TypeFor[wire.ColorMappersResult]()},
 	{"wire.ColorSchemeView", reflect.TypeFor[wire.ColorSchemeView]()},
@@ -35,7 +40,11 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.ConstructionPlaneGetArgs", reflect.TypeFor[wire.ConstructionPlaneGetArgs]()},
 	{"wire.ConstructionPlaneSetArgs", reflect.TypeFor[wire.ConstructionPlaneSetArgs]()},
 	{"wire.ConstructionPlaneState", reflect.TypeFor[wire.ConstructionPlaneState]()},
+	{"wire.ContactAnalysisArgs", reflect.TypeFor[wire.ContactAnalysisArgs]()},
+	{"wire.ContactAnalysisResult", reflect.TypeFor[wire.ContactAnalysisResult]()},
 	{"wire.ContactMemberArgs", reflect.TypeFor[wire.ContactMemberArgs]()},
+	{"wire.ContactPlace", reflect.TypeFor[wire.ContactPlace]()},
+	{"wire.ContactSample", reflect.TypeFor[wire.ContactSample]()},
 	{"wire.ContactSetInfo", reflect.TypeFor[wire.ContactSetInfo]()},
 	{"wire.ContactSetRef", reflect.TypeFor[wire.ContactSetRef]()},
 	{"wire.ContactSetResult", reflect.TypeFor[wire.ContactSetResult]()},
@@ -80,13 +89,4 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.CurveOnSurfaceReport", reflect.TypeFor[wire.CurveOnSurfaceReport]()},
 	{"wire.CustomPropertyFormatInfo", reflect.TypeFor[wire.CustomPropertyFormatInfo]()},
 	{"wire.CustomTableSource", reflect.TypeFor[wire.CustomTableSource]()},
-	{"wire.DSDOFInfo", reflect.TypeFor[wire.DSDOFInfo]()},
-	{"wire.DSJointInfo", reflect.TypeFor[wire.DSJointInfo]()},
-	{"wire.DSJointResult", reflect.TypeFor[wire.DSJointResult]()},
-	{"wire.DSJointsResult", reflect.TypeFor[wire.DSJointsResult]()},
-	{"wire.DatabaseUnitsResult", reflect.TypeFor[wire.DatabaseUnitsResult]()},
-	{"wire.DefineSheetFormatArgs", reflect.TypeFor[wire.DefineSheetFormatArgs]()},
-	{"wire.DeleteAnnotationArgs", reflect.TypeFor[wire.DeleteAnnotationArgs]()},
-	{"wire.DeleteAssemblyConstraintArgs", reflect.TypeFor[wire.DeleteAssemblyConstraintArgs]()},
-	{"wire.DeleteAttributeArgs", reflect.TypeFor[wire.DeleteAttributeArgs]()},
 }

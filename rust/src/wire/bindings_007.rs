@@ -4,6 +4,93 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nCreateModelStateArgs creates an inactive model-state member. Assembly family names select\nthe representation used on later activation; part members leave these family names empty.\n```"]
+pub struct CreateModelStateArgs {
+    pub name: String => required("name");
+    pub design_view: String => omitted("designView", "crate::json::is_zero");
+    pub positional: String => omitted("positional", "crate::json::is_zero");
+    pub level_of_detail: String => omitted("levelOfDetail", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreatePatternArgs is the request of [MethodAssemblyPatternCreate]: replicate the Seed\noccurrence (by session id) across an arrangement, adding one occurrence per generated\nelement beyond the seed. Kind selects the arrangement and the fields it reads:\n  - \"circular\": Origin, Axis, Angle (radians between adjacent elements), Count (total,\n    including the seed);\n  - \"rectangular\": Direction1/Spacing1/Count1 and Direction2/Spacing2/Count2 (a\n    Count1×Count2 grid; the seed is element 0,0).\n```"]
+pub struct CreatePatternArgs {
+    pub seed: u64 => required("seed");
+    pub kind: String => required("kind");
+#[doc = "```text\nCircular arrangement.\n```"]
+    pub origin: [f64; 3] => finite("origin");
+    pub axis: [f64; 3] => finite("axis");
+    pub angle: f64 => omitted_finite("angle", "crate::json::is_zero");
+    pub count: i64 => omitted("count", "crate::json::is_zero");
+#[doc = "```text\nRectangular arrangement.\n```"]
+    pub direction1: [f64; 3] => finite("direction1");
+    pub spacing1: f64 => omitted_finite("spacing1", "crate::json::is_zero");
+    pub count1: i64 => omitted("count1", "crate::json::is_zero");
+    pub direction2: [f64; 3] => finite("direction2");
+    pub spacing2: f64 => omitted_finite("spacing2", "crate::json::is_zero");
+    pub count2: i64 => omitted("count2", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreatePatternResult is the reply of [MethodAssemblyPatternCreate]: the persistent pattern\n(by id, so it can be re-read and edited) and the occurrences it added, in element order.\n```"]
+pub struct CreatePatternResult {
+    pub pattern: crate::wire::PatternInfo => required("pattern");
+    pub created: Option<Vec<crate::wire::OccurrenceInfo>> => required("created");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreatePrimitiveArgs is the request of [MethodBrepCreatePrimitive]. Kind\nselects the shape and which fields apply:\n  - \"block\": Min, Max (opposite box corners);\n  - \"cylinderCone\": Bottom, Top (section centers), BottomRadius, TopRadius\n    (equal = cylinder, one zero = full cone);\n  - \"sphere\": Center, Radius;\n  - \"torus\": Center, Axis, MajorRadius, MinorRadius.\n```"]
+pub struct CreatePrimitiveArgs {
+    pub kind: String => required("kind");
+    pub min: Option<Vec<f64>> => omitted_finite("min", "crate::json::slice_is_empty");
+    pub max: Option<Vec<f64>> => omitted_finite("max", "crate::json::slice_is_empty");
+    pub bottom: Option<Vec<f64>> => omitted_finite("bottom", "crate::json::slice_is_empty");
+    pub top: Option<Vec<f64>> => omitted_finite("top", "crate::json::slice_is_empty");
+    pub bottom_radius: f64 => omitted_finite("bottomRadius", "crate::json::is_zero");
+    pub top_radius: f64 => omitted_finite("topRadius", "crate::json::is_zero");
+    pub center: Option<Vec<f64>> => omitted_finite("center", "crate::json::slice_is_empty");
+    pub axis: Option<Vec<f64>> => omitted_finite("axis", "crate::json::slice_is_empty");
+    pub radius: f64 => omitted_finite("radius", "crate::json::is_zero");
+    pub major_radius: f64 => omitted_finite("majorRadius", "crate::json::is_zero");
+    pub minor_radius: f64 => omitted_finite("minorRadius", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreateSketch3DArgs is the request of [MethodSketch3DCreate]: an optional name for the\nnew (empty) 3D sketch. A 3D sketch has no host plane — its geometry lives directly in\nmodel space.\n```"]
+pub struct CreateSketch3DArgs {
+    pub name: String => omitted("name", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreateSketch3DResult is the response of [MethodSketch3DCreate]: the new sketch's index.\n```"]
+pub struct CreateSketch3DResult {
+    pub sketch_index: i64 => required("sketchIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreateSketchArgs is the request of [MethodSketchCreate]: where to start the new sketch.\nBy default it is an origin plane (Plane: XY | XZ | YZ; empty defaults to XY). Set\nWorkPlaneIndex to sketch on a user work plane instead (its index in list_work_planes) —\nthe way to sketch on a plane built on a feature-created face, so later features reference\nearlier geometry. WorkPlaneIndex, when set, takes precedence over Plane.\n\nOrientation, when set, pins the sketch's in-plane axes deterministically instead of\nletting the host pick them — the reference CAD API's PlanarSketches.AddWithOrientation. Without it a\nsketch on a non-origin plane (e.g. one built through an axis at an angle) gets a\nhost-chosen frame, so an add-in cannot know which sketch direction is \"up\" and cannot\nplace parametric geometry reliably. See [SketchOrientation].\n```"]
+pub struct CreateSketchArgs {
+    pub plane: String => omitted("plane", "crate::json::is_zero");
+    pub work_plane_index: Option<std::boxed::Box<i64>> => omitted("workPlaneIndex", "Option::is_none");
+    pub orientation: Option<std::boxed::Box<crate::wire::SketchOrientation>> => omitted("orientation", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreateSketchResult is the response of [MethodSketchCreate]: the new sketch's index\n(for sketch.rectangle / features.add) and the normalized plane label.\n```"]
+pub struct CreateSketchResult {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub plane: String => required("plane");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nCreateWorkAxisArgs is the request of [MethodWorkAxesCreate]: which constructor\n(Kind, a [oblikovati.org/api/types.WorkAxisKind] value) and its inputs.\n\n  - Origin and Direction give the grounded \"line\" axis: the origin point [x,y,z]\n    and the axis direction [dx,dy,dz], both in database units (centimetres; Direction\n    is a direction, so only its orientation matters). This is the raw axis a revolve\n    or sweep spins about when the axis is not one of the origin axes.\n  - Refs are work-feature references for the reference-model kinds — refs returned by\n    [MethodWorkPointsCreate] / [MethodWorkPlanesList] or origin constants\n    (types.WorkRefCenter, types.WorkRefXYPlane …). Each kind expects a fixed count/order:\n    \"two-points\" wants two point refs; \"plane-intersection\" wants two plane refs.\n  - Construction, when true, creates the axis as a construction (hidden, consumer-tied) work\n    feature — the reference CAD API's WorkAxes.Add* Construction parameter; excluded from the browser and\n    auto-deleted with its last consumer. #1849.\n```"]
 pub struct CreateWorkAxisArgs {
     pub kind: String => required("kind");
@@ -370,93 +457,5 @@ generated_dto! {
 pub struct DeleteWorkFeatureArgs {
     pub ref_: String => required("ref");
     pub retain_dependents: bool => omitted("retainDependents", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteWorkFeatureResult is the response of [MethodWorkFeaturesDelete]: the references of every\ndatum the call removed — the named datum plus, when RetainDependents was false, its cascaded\ndependents. Deletion is a tombstone: the datum's slot is kept so surviving datums keep their\nstable \"plane/N\" / \"axis/N\" / \"point/N\" references, but a deleted datum no longer appears in any\nlist and no longer resolves as a reference. #1855.\n```"]
-pub struct DeleteWorkFeatureResult {
-    pub deleted: Option<Vec<String>> => required("deleted");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeriveBreakLinkArgs is the request of [MethodAssemblyDeriveBreakLink]: freeze and\nsever the source link of the derived-assembly or shrinkwrap feature with this id\n(from model.tree), so the part keeps the current geometry without further updates.\n```"]
-pub struct DeriveBreakLinkArgs {
-    pub id: u64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeriveCreateArgs is the request of [MethodAssemblyDeriveCreate]: derive the open\nassembly document Source into the active part as a base body, merging every\ncomponent (the include-all derive). Source is a document session id from\ndocuments.list; it must name an open assembly document.\n```"]
-pub struct DeriveCreateArgs {
-    pub source: u64 => required("source");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeriveStatusArgs is the request of [MethodAssemblyDeriveStatus] and\n[MethodAssemblyDeriveUpdate]: address a derive-family feature (derived-assembly,\nderived-part, or shrinkwrap) by its id (from model.tree).\n```"]
-pub struct DeriveStatusArgs {
-    pub id: u64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeriveStatusResult reports whether a derived component is out of date relative to its\nsource document — the reference API's drive state. OutOfDate is true when the source's\ncurrent recipe revision (CurrentRevision) differs from the one captured when the derive\nwas last created/updated (SavedRevision); it is the basis for the \"out of date\" badge.\nLinked is false after a break-link (the source is frozen). SourceDocument is the source's\nfull document name. CurrentRevision is empty when the source is not currently resolvable.\n```"]
-pub struct DeriveStatusResult {
-    pub out_of_date: bool => required("outOfDate");
-    pub linked: bool => required("linked");
-    pub source_document: String => required("sourceDocument");
-    pub saved_revision: String => omitted("savedRevision", "crate::json::is_zero");
-    pub current_revision: String => omitted("currentRevision", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDerivedParameterReference is one derived parameter's link back to its source —\nthe JSON projection of the reference API's DerivedParameter.ReferencedEntity\n(#1561): the local derived parameter's name, the document it derives from, and\nthe source parameter's name there.\n```"]
-pub struct DerivedParameterReference {
-    pub parameter: String => required("parameter");
-    pub source_document: String => required("sourceDocument");
-    pub source_parameter: String => required("sourceParameter");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDerivedParameterTableAddArgs is the request of\n[MethodParametersDerivedTablesAdd]: the source document and the source\nparameter names to link. An empty Linked links nothing yet — the table\nstill records the connection and lists candidates.\n```"]
-pub struct DerivedParameterTableAddArgs {
-    pub source_document: String => required("sourceDocument");
-    pub linked: Option<Vec<String>> => omitted("linked", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDerivedParameterTableDeleteArgs is the request of\n[MethodParametersDerivedTablesDelete]. Deleting a table deletes its derived\nparameters; a table owned by a derived component cannot be deleted directly\n(delete the component instead).\n```"]
-pub struct DerivedParameterTableDeleteArgs {
-    pub id: i64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDerivedParameterTableInfo is the JSON shape of one table: its stable id,\nthe source document (full document name), the linked source-parameter\nnames, the source parameters available to link (the candidates), the\ntable's health — \"\" when every link resolves, otherwise a reason (e.g. the\nsource document is missing or a linked parameter was removed at the source) —\nthe per-derived-parameter references back to their source (the reference API's\nDerivedParameter.ReferencedEntity), and the table's provenance.\n```"]
-pub struct DerivedParameterTableInfo {
-    pub id: i64 => required("id");
-    pub source_document: String => required("sourceDocument");
-    pub linked: Option<Vec<String>> => omitted("linked", "crate::json::slice_is_empty");
-    pub available: Option<Vec<String>> => omitted("available", "crate::json::slice_is_empty");
-    pub health: String => omitted("health", "crate::json::is_zero");
-#[doc = "```text\nReferences pairs each produced derived parameter with the source parameter\nit tracks (#1561). One entry per linked-and-produced parameter.\n```"]
-    pub references: Option<Vec<crate::wire::DerivedParameterReference>> => omitted("references", "crate::json::slice_is_empty");
-#[doc = "```text\nHasReferenceComponent reports whether this table was created by a derived\ncomponent (the reference API's DerivedParameterTable.HasReferenceComponent).\nSuch a table dies with its component and cannot be deleted directly.\n```"]
-    pub has_reference_component: bool => omitted("hasReferenceComponent", "crate::json::is_zero");
-#[doc = "```text\nReferenceComponent is the document the owning derived component sources from,\nwhen HasReferenceComponent; \"\" otherwise.\n```"]
-    pub reference_component: String => omitted("referenceComponent", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDerivedParameterTableSetLinkedArgs is the request of\n[MethodParametersDerivedTablesSetLinked]: it replaces the table's linked\nsubset — newly linked names gain derived parameters, unlinked ones lose\ntheirs.\n```"]
-pub struct DerivedParameterTableSetLinkedArgs {
-    pub id: i64 => required("id");
-    pub linked: Option<Vec<String>> => omitted("linked", "crate::json::slice_is_empty");
 }
 }

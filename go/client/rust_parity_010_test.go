@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingSetModelReference(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSetModelReference})
+	checkGoGroup(t, c, "Drawing", "SetModelReference")
+}
+
+func TestRustParityDrawingSetSheetRevision(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSetSheetRevision})
+	checkGoGroup(t, c, "Drawing", "SetSheetRevision")
+}
+
 func TestRustParityDrawingSetTitleBlock(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingSetTitleBlock})
 	checkGoGroup(t, c, "Drawing", "SetTitleBlock")
@@ -147,14 +157,4 @@ func TestRustParityDrawingViewsSetDisplay(t *testing.T) {
 func TestRustParityDrawingViewsSetLabel(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingViewsSetLabel})
 	checkGoGroup(t, c, "DrawingViews", "SetLabel")
-}
-
-func TestRustParityDynamicSectionClear(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDynamicSectionClear})
-	checkGoGroup(t, c, "DynamicSection", "Clear")
-}
-
-func TestRustParityDynamicSectionGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDynamicSectionGet})
-	checkGoGroup(t, c, "DynamicSection", "Get")
 }

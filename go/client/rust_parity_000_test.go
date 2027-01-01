@@ -39,6 +39,16 @@ func TestRustParityAddInsSetLoadBehavior(t *testing.T) {
 	checkGoGroup(t, c, "AddIns", "SetLoadBehavior")
 }
 
+func TestRustParityAnalysisCheckModel(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAnalysisCheckModel})
+	checkGoGroup(t, c, "Analysis", "CheckModel")
+}
+
+func TestRustParityAnalysisContact(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAnalysisContact})
+	checkGoGroup(t, c, "Analysis", "Contact")
+}
+
 func TestRustParityAnalysisContinuity(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAnalysisContinuity})
 	checkGoGroup(t, c, "Analysis", "Continuity")
@@ -147,14 +157,4 @@ func TestRustParityAssemblyConstraintsAddAngle(t *testing.T) {
 func TestRustParityAssemblyConstraintsAddCustom(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddCustom})
 	checkGoGroup(t, c, "AssemblyConstraints", "AddCustom")
-}
-
-func TestRustParityAssemblyConstraintsAddFlush(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddFlush})
-	checkGoGroup(t, c, "AssemblyConstraints", "AddFlush")
-}
-
-func TestRustParityAssemblyConstraintsAddInsert(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddInsert})
-	checkGoGroup(t, c, "AssemblyConstraints", "AddInsert")
 }

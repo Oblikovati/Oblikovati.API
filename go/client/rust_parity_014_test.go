@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityMaterialsGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodMaterialsGet})
+	checkGoGroup(t, c, "Materials", "Get")
+}
+
+func TestRustParityMaterialsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodMaterialsList})
+	checkGoGroup(t, c, "Materials", "List")
+}
+
+func TestRustParityMaterialsPhysicalProperties(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelPhysicalProperties})
+	checkGoGroup(t, c, "Materials", "PhysicalProperties")
+}
+
 func TestRustParityMaterialsUpdate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodMaterialsUpdate})
 	checkGoGroup(t, c, "Materials", "Update")
@@ -142,19 +157,4 @@ func TestRustParityModelStatesCopy(t *testing.T) {
 func TestRustParityModelStatesCreate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelStatesCreate})
 	checkGoGroup(t, c, "ModelStates", "Create")
-}
-
-func TestRustParityModelStatesDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelStatesDelete})
-	checkGoGroup(t, c, "ModelStates", "Delete")
-}
-
-func TestRustParityModelStatesGetTable(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelStatesGetTable})
-	checkGoGroup(t, c, "ModelStates", "GetTable")
-}
-
-func TestRustParityModelStatesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelStatesList})
-	checkGoGroup(t, c, "ModelStates", "List")
 }

@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchAddText(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddText})
+	checkGoGroup(t, c, "Sketch", "AddText")
+}
+
+func TestRustParitySketchAddTextWith(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddText})
+	checkGoGroup(t, c, "Sketch", "AddTextWith")
+}
+
+func TestRustParitySketchAutoDimension(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAutoDimension})
+	checkGoGroup(t, c, "Sketch", "AutoDimension")
+}
+
 func TestRustParitySketchBlockDefinitions(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchBlockDefinitionList})
 	checkGoGroup(t, c, "Sketch", "BlockDefinitions")
@@ -142,19 +157,4 @@ func TestRustParitySketchList(t *testing.T) {
 func TestRustParitySketchOffset(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchOffset})
 	checkGoGroup(t, c, "Sketch", "Offset")
-}
-
-func TestRustParitySketchOffsetChain(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchOffset})
-	checkGoGroup(t, c, "Sketch", "OffsetChain")
-}
-
-func TestRustParitySketchPlanMove(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchPlanMove})
-	checkGoGroup(t, c, "Sketch", "PlanMove")
-}
-
-func TestRustParitySketchPreviewCoordinateFrame(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchPreviewCoordinateFrame})
-	checkGoGroup(t, c, "Sketch", "PreviewCoordinateFrame")
 }

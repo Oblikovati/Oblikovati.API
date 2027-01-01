@@ -4,6 +4,57 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nCommandLineResult is the response of [MethodCommandLineSubmit]. Output is the scrollback\nlines this submission produced (echoes, prompts, results). Prompt is the active command's\nnext step prompt, and Awaiting is true while a command is mid-interaction (more input\nexpected). Error carries a command-line error (e.g. an unknown command) as a message\nrather than a transport failure, so the caller can show it inline like the UI does.\n```"]
+pub struct CommandLineResult {
+    pub output: Option<Vec<String>> => omitted("output", "crate::json::slice_is_empty");
+    pub prompt: String => omitted("prompt", "crate::json::is_zero");
+    pub awaiting: bool => required("awaiting");
+    pub error: String => omitted("error", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCommandStartedEvent is the push event (type [EventCommandStarted]) fired when a\ncommand begins — the OnStartCommand observation; command.ended already reports\ncompletion.\n```"]
+pub struct CommandStartedEvent {
+#[doc = "```text\nalways EventCommandStarted\n```"]
+    pub type_: String => required("type");
+    pub command: String => required("command");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCommitSketchMoveArgs accepts a previously inspected plan. The caller sets each\napproval flag only after accepting all approval-required changes of that kind.\nTo cancel or decline, discard the token; do not call commit. A noninteractive\ncaller may choose a non-prompt policy or explicitly accept a described plan.\n```"]
+pub struct CommitSketchMoveArgs {
+    pub token: String => required("token");
+    pub approve_dimensions: bool => required("approveDimensions");
+    pub approve_geometric: bool => required("approveGeometric");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCommitSketchMoveResult confirms one atomic history edit was committed.\nMissing approvals, an expired, used, unknown or stale token, changed document\nstate, invalid geometry, or any unsupported policy must return an error without\nchanging geometry, constraints, dimensions, or history. The committed result\nmust match the described plan; it must not add effects after approval. Undo and\nRedo restore all effects of the accepted edit together. Committed must be true\non success. A caller must check Committed even when transport returned no error.\n```"]
+pub struct CommitSketchMoveResult {
+    pub committed: bool => required("committed");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCompatibleUnitsResult reports whether an expression's resolved unit is\ndimensionally compatible with the target category (response of\n[MethodUnitsCompatibleUnits]).\n```"]
+pub struct CompatibleUnitsResult {
+    pub compatible: bool => required("compatible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConstraint3DInfo is one enumerated geometric constraint from\n[MethodSketch3DConstraints]: its index, kind\n([oblikovati.org/api/types.Geometric3DConstraintKind]), and the session ids of\nthe entities/points it relates.\n```"]
+pub struct Constraint3DInfo {
+    pub index: i64 => required("index");
+    pub kind: String => required("kind");
+    pub entities: Option<Vec<u64>> => omitted("entities", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nConstraintEventPayload is the body of the assembly relationship events\n([EventAssemblyConstraintAdded], [EventAssemblyConstraintDeleted], [EventAssemblyResolved]):\nwhich assembly (Document), and for add/delete the affected constraint's id and kind.\nThe resolved event carries no constraint (Constraint is 0, Kind empty).\n```"]
 pub struct ConstraintEventPayload {
     pub type_: String => required("type");
@@ -122,10 +173,49 @@ pub struct ConstructionPlaneState {
 }
 
 generated_dto! {
+#[doc = "```text\nContactAnalysisArgs is the request of [MethodAnalysisContact] (Document 0 ⇒ active). A place is\nrelevant when a sphere with SphereRadius (default \"100 mm\") can touch it. It is compliant when\nits radius is not less than Radius (default \"1 mm\"). The two lengths are 0.001 to 10000 mm.\nAngleTolerance (0.05 to 5 deg, default \"0.2 deg\") is the largest angle between adjacent\ntriangles of the analysis mesh. IncludeSamples adds the places to the result.\n```"]
+pub struct ContactAnalysisArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub targets: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => required("targets");
+    pub sphere_radius: String => omitted("sphereRadius", "crate::json::is_zero");
+    pub radius: String => omitted("radius", "crate::json::is_zero");
+    pub angle_tolerance: String => omitted("angleTolerance", "crate::json::is_zero");
+    pub include_samples: bool => omitted("includeSamples", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nContactAnalysisResult is the response of [MethodAnalysisContact]. The three areas are in cm².\nWorst is absent when the sphere touches no curved place.\n```"]
+pub struct ContactAnalysisResult {
+    pub compliant_area: f64 => finite("compliantArea");
+    pub non_compliant_area: f64 => finite("nonCompliantArea");
+    pub unreachable_area: f64 => finite("unreachableArea");
+    pub worst: Option<std::boxed::Box<crate::wire::ContactPlace>> => omitted("worst", "Option::is_none");
+    pub samples: Option<Vec<crate::wire::ContactSample>> => omitted("samples", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nContactMemberArgs adds or removes an occurrence to/from a contact set.\n```"]
 pub struct ContactMemberArgs {
     pub set: u64 => required("set");
     pub occurrence: u64 => required("occurrence");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nContactPlace is the place with the smallest Radius that the sphere can touch (cm).\n```"]
+pub struct ContactPlace {
+    pub at: [f64; 3] => finite("at");
+    pub radius: f64 => finite("radius");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nContactSample is one place (cm). State is \"compliant\" | \"nonCompliant\" | \"unreachable\".\n```"]
+pub struct ContactSample {
+    pub at: [f64; 3] => finite("at");
+    pub state: String => required("state");
 }
 }
 
@@ -370,92 +460,5 @@ generated_dto! {
 pub struct CreateHighlightSetArgs {
     pub name: String => required("name");
     pub color: String => required("color");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateModelStateArgs creates an inactive model-state member. Assembly family names select\nthe representation used on later activation; part members leave these family names empty.\n```"]
-pub struct CreateModelStateArgs {
-    pub name: String => required("name");
-    pub design_view: String => omitted("designView", "crate::json::is_zero");
-    pub positional: String => omitted("positional", "crate::json::is_zero");
-    pub level_of_detail: String => omitted("levelOfDetail", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreatePatternArgs is the request of [MethodAssemblyPatternCreate]: replicate the Seed\noccurrence (by session id) across an arrangement, adding one occurrence per generated\nelement beyond the seed. Kind selects the arrangement and the fields it reads:\n  - \"circular\": Origin, Axis, Angle (radians between adjacent elements), Count (total,\n    including the seed);\n  - \"rectangular\": Direction1/Spacing1/Count1 and Direction2/Spacing2/Count2 (a\n    Count1×Count2 grid; the seed is element 0,0).\n```"]
-pub struct CreatePatternArgs {
-    pub seed: u64 => required("seed");
-    pub kind: String => required("kind");
-#[doc = "```text\nCircular arrangement.\n```"]
-    pub origin: [f64; 3] => finite("origin");
-    pub axis: [f64; 3] => finite("axis");
-    pub angle: f64 => omitted_finite("angle", "crate::json::is_zero");
-    pub count: i64 => omitted("count", "crate::json::is_zero");
-#[doc = "```text\nRectangular arrangement.\n```"]
-    pub direction1: [f64; 3] => finite("direction1");
-    pub spacing1: f64 => omitted_finite("spacing1", "crate::json::is_zero");
-    pub count1: i64 => omitted("count1", "crate::json::is_zero");
-    pub direction2: [f64; 3] => finite("direction2");
-    pub spacing2: f64 => omitted_finite("spacing2", "crate::json::is_zero");
-    pub count2: i64 => omitted("count2", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreatePatternResult is the reply of [MethodAssemblyPatternCreate]: the persistent pattern\n(by id, so it can be re-read and edited) and the occurrences it added, in element order.\n```"]
-pub struct CreatePatternResult {
-    pub pattern: crate::wire::PatternInfo => required("pattern");
-    pub created: Option<Vec<crate::wire::OccurrenceInfo>> => required("created");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreatePrimitiveArgs is the request of [MethodBrepCreatePrimitive]. Kind\nselects the shape and which fields apply:\n  - \"block\": Min, Max (opposite box corners);\n  - \"cylinderCone\": Bottom, Top (section centers), BottomRadius, TopRadius\n    (equal = cylinder, one zero = full cone);\n  - \"sphere\": Center, Radius;\n  - \"torus\": Center, Axis, MajorRadius, MinorRadius.\n```"]
-pub struct CreatePrimitiveArgs {
-    pub kind: String => required("kind");
-    pub min: Option<Vec<f64>> => omitted_finite("min", "crate::json::slice_is_empty");
-    pub max: Option<Vec<f64>> => omitted_finite("max", "crate::json::slice_is_empty");
-    pub bottom: Option<Vec<f64>> => omitted_finite("bottom", "crate::json::slice_is_empty");
-    pub top: Option<Vec<f64>> => omitted_finite("top", "crate::json::slice_is_empty");
-    pub bottom_radius: f64 => omitted_finite("bottomRadius", "crate::json::is_zero");
-    pub top_radius: f64 => omitted_finite("topRadius", "crate::json::is_zero");
-    pub center: Option<Vec<f64>> => omitted_finite("center", "crate::json::slice_is_empty");
-    pub axis: Option<Vec<f64>> => omitted_finite("axis", "crate::json::slice_is_empty");
-    pub radius: f64 => omitted_finite("radius", "crate::json::is_zero");
-    pub major_radius: f64 => omitted_finite("majorRadius", "crate::json::is_zero");
-    pub minor_radius: f64 => omitted_finite("minorRadius", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateSketch3DArgs is the request of [MethodSketch3DCreate]: an optional name for the\nnew (empty) 3D sketch. A 3D sketch has no host plane — its geometry lives directly in\nmodel space.\n```"]
-pub struct CreateSketch3DArgs {
-    pub name: String => omitted("name", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateSketch3DResult is the response of [MethodSketch3DCreate]: the new sketch's index.\n```"]
-pub struct CreateSketch3DResult {
-    pub sketch_index: i64 => required("sketchIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateSketchArgs is the request of [MethodSketchCreate]: where to start the new sketch.\nBy default it is an origin plane (Plane: XY | XZ | YZ; empty defaults to XY). Set\nWorkPlaneIndex to sketch on a user work plane instead (its index in list_work_planes) —\nthe way to sketch on a plane built on a feature-created face, so later features reference\nearlier geometry. WorkPlaneIndex, when set, takes precedence over Plane.\n\nOrientation, when set, pins the sketch's in-plane axes deterministically instead of\nletting the host pick them — the reference CAD API's PlanarSketches.AddWithOrientation. Without it a\nsketch on a non-origin plane (e.g. one built through an axis at an angle) gets a\nhost-chosen frame, so an add-in cannot know which sketch direction is \"up\" and cannot\nplace parametric geometry reliably. See [SketchOrientation].\n```"]
-pub struct CreateSketchArgs {
-    pub plane: String => omitted("plane", "crate::json::is_zero");
-    pub work_plane_index: Option<std::boxed::Box<i64>> => omitted("workPlaneIndex", "Option::is_none");
-    pub orientation: Option<std::boxed::Box<crate::wire::SketchOrientation>> => omitted("orientation", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateSketchResult is the response of [MethodSketchCreate]: the new sketch's index\n(for sketch.rectangle / features.add) and the normalized plane label.\n```"]
-pub struct CreateSketchResult {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub plane: String => required("plane");
 }
 }

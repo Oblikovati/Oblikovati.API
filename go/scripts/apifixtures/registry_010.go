@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup10 = []fixtureType{
+	{"wire.DSDOFInfo", reflect.TypeFor[wire.DSDOFInfo]()},
+	{"wire.DSJointInfo", reflect.TypeFor[wire.DSJointInfo]()},
+	{"wire.DSJointResult", reflect.TypeFor[wire.DSJointResult]()},
+	{"wire.DSJointsResult", reflect.TypeFor[wire.DSJointsResult]()},
+	{"wire.DatabaseUnitsResult", reflect.TypeFor[wire.DatabaseUnitsResult]()},
+	{"wire.DefineSheetFormatArgs", reflect.TypeFor[wire.DefineSheetFormatArgs]()},
+	{"wire.DeleteAnnotationArgs", reflect.TypeFor[wire.DeleteAnnotationArgs]()},
+	{"wire.DeleteAssemblyConstraintArgs", reflect.TypeFor[wire.DeleteAssemblyConstraintArgs]()},
+	{"wire.DeleteAttributeArgs", reflect.TypeFor[wire.DeleteAttributeArgs]()},
 	{"wire.DeleteAttributeResult", reflect.TypeFor[wire.DeleteAttributeResult]()},
 	{"wire.DeleteBlockDefinitionArgs", reflect.TypeFor[wire.DeleteBlockDefinitionArgs]()},
 	{"wire.DeleteBrowserPaneArgs", reflect.TypeFor[wire.DeleteBrowserPaneArgs]()},
@@ -80,13 +89,4 @@ var fixtureGroup10 = []fixtureType{
 	{"wire.DriveDimensionArgs", reflect.TypeFor[wire.DriveDimensionArgs]()},
 	{"wire.DriveFrame", reflect.TypeFor[wire.DriveFrame]()},
 	{"wire.DriveJointArgs", reflect.TypeFor[wire.DriveJointArgs]()},
-	{"wire.DrivePlacement", reflect.TypeFor[wire.DrivePlacement]()},
-	{"wire.DriveResult", reflect.TypeFor[wire.DriveResult]()},
-	{"wire.DriveSettingsDTO", reflect.TypeFor[wire.DriveSettingsDTO]()},
-	{"wire.DriveSketch3DDimensionArgs", reflect.TypeFor[wire.DriveSketch3DDimensionArgs]()},
-	{"wire.DrivingParametersResult", reflect.TypeFor[wire.DrivingParametersResult]()},
-	{"wire.DuplicateAssetArgs", reflect.TypeFor[wire.DuplicateAssetArgs]()},
-	{"wire.DynamicSectionArgs", reflect.TypeFor[wire.DynamicSectionArgs]()},
-	{"wire.DynamicSectionConfig", reflect.TypeFor[wire.DynamicSectionConfig]()},
-	{"wire.DynamicSectionCurve", reflect.TypeFor[wire.DynamicSectionCurve]()},
 }

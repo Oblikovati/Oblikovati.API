@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityUnitsGetStringFromType(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetStringFromType})
+	checkGoGroup(t, c, "Units", "GetStringFromType")
+}
+
+func TestRustParityUnitsGetStringFromValue(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetStringFromValue})
+	checkGoGroup(t, c, "Units", "GetStringFromValue")
+}
+
+func TestRustParityUnitsGetTypeFromString(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetTypeFromString})
+	checkGoGroup(t, c, "Units", "GetTypeFromString")
+}
+
 func TestRustParityUnitsGetValueFromExpression(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUnitsGetValueFromExpression})
 	checkGoGroup(t, c, "Units", "GetValueFromExpression")
@@ -142,19 +157,4 @@ func TestRustParityViewsList(t *testing.T) {
 func TestRustParityViewsListNamed(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodViewsListNamed})
 	checkGoGroup(t, c, "Views", "ListNamed")
-}
-
-func TestRustParityViewsRename(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewsRename})
-	checkGoGroup(t, c, "Views", "Rename")
-}
-
-func TestRustParityViewsRestoreNamed(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewsRestoreNamed})
-	checkGoGroup(t, c, "Views", "RestoreNamed")
-}
-
-func TestRustParityViewsSetLayout(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewsSetLayout})
-	checkGoGroup(t, c, "Views", "SetLayout")
 }

@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityBodyCalculateFacets(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyCalculateFacets})
+	checkGoGroup(t, c, "Body", "CalculateFacets")
+}
+
+func TestRustParityBodyCalculateStrokes(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyCalculateStrokes})
+	checkGoGroup(t, c, "Body", "CalculateStrokes")
+}
+
 func TestRustParityBodyConvexityEdges(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBodyConvexityEdges})
 	checkGoGroup(t, c, "Body", "ConvexityEdges")
@@ -147,14 +157,4 @@ func TestRustParityBrowserListPanes(t *testing.T) {
 func TestRustParityBrowserSetPane(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrowserSetPane})
 	checkGoGroup(t, c, "Browser", "SetPane")
-}
-
-func TestRustParityClientApplicationsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodClientAppsList})
-	checkGoGroup(t, c, "ClientApplications", "List")
-}
-
-func TestRustParityClientApplicationsRegister(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodClientAppsRegister})
-	checkGoGroup(t, c, "ClientApplications", "Register")
 }

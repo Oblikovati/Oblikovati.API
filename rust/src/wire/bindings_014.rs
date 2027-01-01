@@ -4,6 +4,57 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nListProfilesResult is the response of [MethodSketchProfiles].\n```"]
+pub struct ListProfilesResult {
+    pub profiles: Option<Vec<crate::wire::ProfileInfo>> => required("profiles");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListPropertiesArgs is the request of [MethodDocumentsListProperties]: the document whose\nproperties to enumerate (by session id from documents.list).\n```"]
+pub struct ListPropertiesArgs {
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListPropertiesResult is the response of [MethodDocumentsListProperties]: every property of\nthe document, across all its sets, in set then insertion order.\n```"]
+pub struct ListPropertiesResult {
+    pub properties: Option<Vec<crate::wire::PropertyInfo>> => required("properties");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListRetrievableDimensionsArgs is the request of [MethodDrawingDimensionsListRetrievable]: the base\nview whose referenced model's parametric dimensions to list (#1991).\n```"]
+pub struct ListRetrievableDimensionsArgs {
+    pub view_name: String => required("viewName");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListRibbonResult is the response of [MethodRibbonList]: the ribbon currently shown for the\nactive document (Key is ZeroDoc when none is open), with its tabs/panels/controls. It is\nthe discovery surface an add-in reads to find the internal names to insert into (it lists\nthe contents of the ribbon). Contextual tabs (e.g. Sketch) appear only when their\nenvironment is active.\n```"]
+pub struct ListRibbonResult {
+    pub key: crate::types::RibbonKey => required("key");
+    pub tabs: Option<Vec<crate::wire::RibbonTabInfo>> => omitted("tabs", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListSheetsResult is the response of [MethodDrawingListSheets]: every sheet (the\nactive one flagged) and the drawing's primary referenced model, if set.\n```"]
+pub struct ListSheetsResult {
+    pub sheets: Option<Vec<crate::wire::SheetInfo>> => required("sheets");
+    pub model_reference: String => omitted("modelReference", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListSketches3DResult is the response of [MethodSketch3DList].\n```"]
+pub struct ListSketches3DResult {
+    pub sketches: Option<Vec<crate::wire::Sketch3DInfo>> => required("sketches");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nListSketchesResult is the response of [MethodSketchList].\n```"]
 pub struct ListSketchesResult {
     pub sketches: Option<Vec<crate::wire::SketchInfo>> => required("sketches");
@@ -400,6 +451,10 @@ pub const METHOD_ADD_INS_LIST: &str = "addins.list";
 
 pub const METHOD_ADD_INS_SET_LOAD_BEHAVIOR: &str = "addins.setLoadBehavior";
 
+pub const METHOD_ANALYSIS_CHECK_MODEL: &str = "analysis.checkModel";
+
+pub const METHOD_ANALYSIS_CONTACT: &str = "analysis.contact";
+
 pub const METHOD_ANALYSIS_CONTINUITY: &str = "analysis.continuity";
 
 pub const METHOD_ANALYSIS_MASS_PROPERTIES: &str = "analysis.massProperties";
@@ -407,59 +462,3 @@ pub const METHOD_ANALYSIS_MASS_PROPERTIES: &str = "analysis.massProperties";
 pub const METHOD_ANALYSIS_MEASURE: &str = "analysis.measure";
 
 pub const METHOD_ANALYSIS_MODEL_HEALTH: &str = "analysis.modelHealth";
-
-pub const METHOD_APPEARANCES_CREATE: &str = "appearances.create";
-
-pub const METHOD_APPEARANCES_GET: &str = "appearances.get";
-
-pub const METHOD_APPEARANCES_LIST: &str = "appearances.list";
-
-pub const METHOD_APPEARANCES_UPDATE: &str = "appearances.update";
-
-pub const METHOD_APPLICATION_API_VERSION: &str = "application.apiVersion";
-
-pub const METHOD_APPLICATION_APPLY_UPDATE: &str = "application.applyUpdate";
-
-pub const METHOD_APPLICATION_CHECK_UPDATES: &str = "application.checkUpdates";
-
-pub const METHOD_APPLICATION_DOWNLOAD_UPDATE: &str = "application.downloadUpdate";
-
-pub const METHOD_APPLICATION_GET_HUD_OPTIONS: &str = "application.getHudOptions";
-
-pub const METHOD_APPLICATION_SET_HUD_OPTIONS: &str = "application.setHudOptions";
-
-pub const METHOD_APPLICATION_SET_UPDATE_CHANNEL: &str = "application.setUpdateChannel";
-
-pub const METHOD_APPLICATION_UPDATE_STATUS: &str = "application.updateStatus";
-
-pub const METHOD_ASSEMBLY_ADD_VIRTUAL: &str = "assembly.addVirtual";
-
-pub const METHOD_ASSEMBLY_BOM_EXPORT: &str = "assembly.bomExport";
-
-pub const METHOD_ASSEMBLY_BOM_VIEW: &str = "assembly.bomView";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_ANGLE: &str = "assemblyConstraints.addAngle";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_CUSTOM: &str = "assemblyConstraints.addCustom";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_FLUSH: &str = "assemblyConstraints.addFlush";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_INSERT: &str = "assemblyConstraints.addInsert";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_MATE: &str = "assemblyConstraints.addMate";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_ROTATE_ROTATE: &str =
-    "assemblyConstraints.addRotateRotate";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_ROTATE_TRANSLATE: &str =
-    "assemblyConstraints.addRotateTranslate";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_SYMMETRY: &str = "assemblyConstraints.addSymmetry";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_TANGENT: &str = "assemblyConstraints.addTangent";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_TRANSITIONAL: &str =
-    "assemblyConstraints.addTransitional";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_TRANSLATE_TRANSLATE: &str =
-    "assemblyConstraints.addTranslateTranslate";

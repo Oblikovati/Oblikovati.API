@@ -4,6 +4,113 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetNoticeArgs is the request of [MethodInteractionSetNotice]: a short, transient\nuser-facing message for the host status bar. An add-in uses it to surface state the user\nwould otherwise not see — e.g. a collaboration add-in reporting connection progress or a\nconnection failure (oblikovati-meeting). The host clears the notice on the next user\ninput, so it is for transient status, not persistent UI.\n```"]
+pub struct SetNoticeArgs {
+    pub message: String => required("message");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetObjectVisibilityArgs is the request of [MethodUISetObjectVisibility].\n```"]
+pub struct SetObjectVisibilityArgs {
+    pub visibility: crate::wire::ObjectVisibilityView => required("visibility");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetOccurrenceStateArgs is the request of [MethodAssemblySetOccurrenceState]: change any subset of\nthe occurrence's display/state overrides (#1975/#1977). Each pointer field is applied only when\npresent, so one call can toggle a single flag without restating the others. Opacity is in [0,1]\n(0 ⇒ the lane/node default).\n```"]
+pub struct SetOccurrenceStateArgs {
+    pub id: u64 => required("id");
+    pub transparent: Option<std::boxed::Box<bool>> => omitted("transparent", "Option::is_none");
+    pub opacity: Option<std::boxed::Box<f64>> => omitted_finite("opacity", "Option::is_none");
+    pub enabled: Option<std::boxed::Box<bool>> => omitted("enabled", "Option::is_none");
+    pub excluded: Option<std::boxed::Box<bool>> => omitted("excluded", "Option::is_none");
+    pub reference: Option<std::boxed::Box<bool>> => omitted("reference", "Option::is_none");
+    pub contact_set: Option<std::boxed::Box<bool>> => omitted("contactSet", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetOrientationArgs is the request of [MethodViewSetOrientation]: jump the active view to a\nstandard orientation (front/top/iso…), optionally fitting the model to the view.\n```"]
+pub struct SetOrientationArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub orientation: crate::types::ViewOrientationTypeEnum => required("orientation");
+    pub fit: bool => omitted("fit", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetPartDesignViewBodyVisibilityArgs changes current body visibility in the\nactive view. BodyKeys are distinct, nonempty hexadecimal persistent body\nreference keys. An empty list means all current bodies; no origin datum is\nincluded. Unknown or ambiguous keys leave state unchanged. If the view is\nlocked, the current display changes transiently but the stored view is not\nchanged; otherwise the stored visibility changes with the display.\nExample: `args := wire.SetPartDesignViewBodyVisibilityArgs{ID: 2, Visible: false}`.\n```"]
+pub struct SetPartDesignViewBodyVisibilityArgs {
+    pub id: u64 => required("id");
+    pub body_keys: Option<Vec<String>> => required("bodyKeys");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetPartDesignViewCollectionVisibilityArgs changes Browser Collection/Layer\nvisibility in the active view. CollectionIDs are distinct, nonempty\ncollection IDs (from [MethodCollectionsList]). An empty list means all\ncurrent collections. Unknown or ambiguous IDs leave state unchanged. If the\nview is locked, the current display changes transiently but the stored view\nis not changed; otherwise the stored visibility changes with the display.\nExample: `args := wire.SetPartDesignViewCollectionVisibilityArgs{ID: 2, CollectionIDs: []string{\"c1\"}, Visible: false}`.\n```"]
+pub struct SetPartDesignViewCollectionVisibilityArgs {
+    pub id: u64 => required("id");
+    pub collection_i_ds: Option<Vec<String>> => required("collectionIds");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetPartDesignViewOptionsArgs changes only the supplied options atomically.\nA locked view retains its stored camera and body visibility when the active\ndisplay is changed; reactivation restores the stored state. Unlocking does not\nsilently replace that stored state. Annotation scale\napplies to the active view; changing an inactive view's scale is refused. Invalid options leave all state\nunchanged. Omitted fields preserve their existing values.\nExample: `args := wire.SetPartDesignViewOptionsArgs{ID: 2, Locked: new(bool)}`.\n```"]
+pub struct SetPartDesignViewOptionsArgs {
+    pub id: u64 => required("id");
+    pub locked: Option<std::boxed::Box<bool>> => omitted("locked", "Option::is_none");
+    pub published: Option<std::boxed::Box<bool>> => omitted("published", "Option::is_none");
+    pub autosave_camera: Option<std::boxed::Box<bool>> => omitted("autosaveCamera", "Option::is_none");
+    pub annotation_scale: Option<std::boxed::Box<crate::types::PartAnnotationScale>> => omitted("annotationScale", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetPatternElementSuppressedArgs is the request of [MethodAssemblyPatternElementSetSuppressed]:\nsuppress or unsuppress one element (by index) of the pattern (by id).\n```"]
+pub struct SetPatternElementSuppressedArgs {
+    pub pattern: u64 => required("pattern");
+    pub element: i64 => required("element");
+    pub suppressed: bool => required("suppressed");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetPatternSuppressedArgs is the request of [MethodAssemblyPatternSetSuppressed]: suppress or\nunsuppress the whole pattern (by id), moving every element together.\n```"]
+pub struct SetPatternSuppressedArgs {
+    pub pattern: u64 => required("pattern");
+    pub suppressed: bool => required("suppressed");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetPointCloudCropActiveArgs is the request of [MethodPointCloudsSetCropActive]: toggle whether a\nnamed crop limits the cloud's display.\n```"]
+pub struct SetPointCloudCropActiveArgs {
+    pub cloud: String => required("cloud");
+    pub crop: String => required("crop");
+    pub active: bool => required("active");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetPointCloudDensityArgs is the request of [MethodPointCloudsSetDensity]: the display budget\n(MaximumPointCount); 0 shows every point.\n```"]
+pub struct SetPointCloudDensityArgs {
+    pub name: String => required("name");
+    pub maximum_point_count: i64 => required("maximumPointCount");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetPointCloudDisplayModeArgs is the request of [MethodPointCloudsSetDisplayMode]: the viewport\ncolouring mode (default / rgb / intensity, #645). An unknown mode is rejected by the host.\n```"]
+pub struct SetPointCloudDisplayModeArgs {
+    pub name: String => required("name");
+    pub display_mode: crate::types::PointCloudDisplayMode => required("displayMode");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetPointCloudScaleArgs is the request of [MethodPointCloudsSetScale]: the new uniform\ncloud→model scale, which must be positive.\n```"]
 pub struct SetPointCloudScaleArgs {
     pub name: String => required("name");
@@ -353,98 +460,5 @@ generated_dto! {
 #[doc = "```text\nSheetResult is the response of the methods for one sheet, such as [MethodDrawingAddSheet],\n[MethodDrawingSetActiveSheet], and [MethodDrawingEditSheet]: the affected sheet.\n[MethodDrawingCopySheet] gives the source sheet, and [MethodDrawingPasteSheet] the new sheet.\n```"]
 pub struct SheetResult {
     pub sheet: crate::wire::SheetInfo => required("sheet");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nShowBalloonTipArgs is the request of [MethodBalloonTipShow].\n```"]
-pub struct ShowBalloonTipArgs {
-    pub id: String => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nShowBalloonTipResult is the response of [MethodBalloonTipShow]: Shown is false\nwhen the user suppressed this tip (\"don't show again\").\n```"]
-pub struct ShowBalloonTipResult {
-    pub shown: bool => required("shown");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nShowFileDialogArgs is the request of [MethodDialogsShowFileDialog]: open the\nhost's file dialog. ID keys the [FileDialogChosenEvent] that delivers the answer.\nSave switches to save semantics (type a new name) instead of open. Filter is a\ndisplay-name|pattern list like \"Meshes (*.stl *.obj)|*.stl;*.obj\" with\nFilterIndex picking the initial entry. MultiSelect requests multiple paths\n(hosts may return a single one when their dialog cannot multi-select).\n```"]
-pub struct ShowFileDialogArgs {
-    pub id: String => required("id");
-    pub title: String => omitted("title", "crate::json::is_zero");
-    pub save: bool => omitted("save", "crate::json::is_zero");
-    pub filter: String => omitted("filter", "crate::json::is_zero");
-    pub filter_index: i64 => omitted("filterIndex", "crate::json::is_zero");
-    pub initial_dir: String => omitted("initialDir", "crate::json::is_zero");
-    pub multi_select: bool => omitted("multiSelect", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nShowModalDialogArgs is the request of [MethodDialogsShowModal].\n```"]
-pub struct ShowModalDialogArgs {
-    pub dialog: crate::wire::ModalDialogSpec => required("dialog");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nShowPromptArgs is the request of [MethodPromptsShow]: queue a declarative prompt.\nID keys the remembered answer (when Restriction allows remembering); Buttons are\nthe answer labels in display order; Default indexes the button focused first.\nThe reply is asynchronous: a remembered prompt resolves instantly, otherwise the\nhead shows it and the answer arrives as a [PromptAnsweredEvent].\n```"]
-pub struct ShowPromptArgs {
-    pub id: String => required("id");
-    pub message: String => required("message");
-    pub buttons: Option<Vec<String>> => required("buttons");
-    pub default: i64 => omitted("default", "crate::json::is_zero");
-    pub restriction: crate::types::PromptRestriction => omitted("restriction", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nShowPromptResult is the response of [MethodPromptsShow]: when Resolved is true the\nremembered Answer is final and no event follows; otherwise the prompt is pending\nand the answer arrives as a [PromptAnsweredEvent].\n```"]
-pub struct ShowPromptResult {
-    pub resolved: bool => required("resolved");
-    pub answer: String => omitted("answer", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nShowTaskPanelArgs is the request of [MethodTaskPanelShow].\n```"]
-pub struct ShowTaskPanelArgs {
-    pub panel: crate::wire::TaskPanelSpec => required("panel");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nShowTriadArgs is the request of [MethodTriadShow] (and [MethodTriadUpdate]).\n```"]
-pub struct ShowTriadArgs {
-    pub triad: crate::wire::TriadSpec => required("triad");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nShowWebDialogArgs is the request of [MethodDialogsShowWebDialog]: create the web\nview or replace its title/URL if it exists.\n```"]
-pub struct ShowWebDialogArgs {
-    pub dialog: crate::wire::WebDialogSpec => required("dialog");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nShrinkwrapCreateArgs is the request of [MethodAssemblyShrinkwrapCreate]: derive the\nopen assembly document Source into the active part as a simplified, lightweight base\nbody. RemoveStyle/MinPartVolume drop parts before merging (MinPartVolume in document\nunits³ applies to RemoveSmallParts); EnvelopeStyle replaces the kept parts with\nbounding-box proxies; PatchHoles fills internal voids first; MaxHoleDiameter (when > 0,\ndocument units) caps surface-opening through-holes/pockets no wider than it, closing them\nflush while keeping the real outer geometry. The zero options reduce to a plain include-all\nderive.\n```"]
-pub struct ShrinkwrapCreateArgs {
-    pub source: u64 => required("source");
-    pub remove_style: crate::types::ShrinkwrapRemoveStyle => omitted("removeStyle", "crate::json::is_zero");
-    pub min_part_volume: f64 => omitted_finite("minPartVolume", "crate::json::is_zero");
-    pub envelope_style: crate::types::ShrinkwrapEnvelopeStyle => omitted("envelopeStyle", "crate::json::is_zero");
-    pub patch_holes: bool => omitted("patchHoles", "crate::json::is_zero");
-    pub max_hole_diameter: f64 => omitted_finite("maxHoleDiameter", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketch3DArgs is the request of the per-3D-sketch methods that take only a target:\n[MethodSketch3DGet], [MethodSketch3DEdit], [MethodSketch3DExitEdit],\n[MethodSketch3DSolve], [MethodSketch3DDelete], [MethodSketch3DEntities],\n[MethodSketch3DConstraints], [MethodSketch3DDimensions],\n[MethodSketch3DConstraintStatus]. SketchIndex is the sketch's index in the active\npart's 3D-sketch collection (as returned by [MethodSketch3DCreate]/[MethodSketch3DList]).\n```"]
-pub struct Sketch3DArgs {
-    pub sketch_index: i64 => required("sketchIndex");
 }
 }

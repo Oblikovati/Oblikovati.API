@@ -77,6 +77,26 @@ impl<T: super::Caller> super::Client<T> {
     }
 }
 impl<T: super::Caller> Analysis<'_, T> {
+    /// Call `MethodAnalysisCheckModel` with the canonical request and response types.
+    /// Example: `client.analysis().check_model(&args)`.
+    pub fn check_model(
+        &self,
+        args: &crate::wire::ModelCheckArgs,
+    ) -> Result<crate::wire::ModelCheckResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_ANALYSIS_CHECK_MODEL, Some(args))
+    }
+
+    /// Call `MethodAnalysisContact` with the canonical request and response types.
+    /// Example: `client.analysis().contact(&args)`.
+    pub fn contact(
+        &self,
+        args: &crate::wire::ContactAnalysisArgs,
+    ) -> Result<crate::wire::ContactAnalysisResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_ANALYSIS_CONTACT, Some(args))
+    }
+
     /// Call `MethodAnalysisContinuity` with the canonical request and response types.
     /// Example: `client.analysis().continuity(&args)`.
     pub fn continuity(

@@ -4,6 +4,66 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nGetFileArgs is the request of [MethodFilesGet] and [MethodFilesListReferences]:\nthe full file name of an open file.\n```"]
+pub struct GetFileArgs {
+    pub full_file_name: String => required("fullFileName");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetMarkingMenuArgs is the request of [MethodUIGetMarkingMenu].\n```"]
+pub struct GetMarkingMenuArgs {
+    pub environment: crate::types::Environment => required("environment");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetOptionGroupArgs is the request of [MethodOptionsGetGroup].\n```"]
+pub struct GetOptionGroupArgs {
+    pub group: String => required("group");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetPropertyArgs is the request of [MethodDocumentsGetProperty]: address one property by its\nset and name on the document.\n```"]
+pub struct GetPropertyArgs {
+    pub document: u64 => required("document");
+    pub set: String => required("set");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetSketchSettingsArgs is the request of [MethodDocumentGetSketchSettings]: the document whose\nsketch settings to read.\n```"]
+pub struct GetSketchSettingsArgs {
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetStyleArgs is the request of [MethodStylesGet] / [MethodStylesDelete]: the style by name.\n```"]
+pub struct GetStyleArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetTextArgs is the request of [MethodSketchGetText]: read back the style of sketch text\nentity EntityID in sketch SketchIndex.\n```"]
+pub struct GetTextArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub entity_id: u64 => required("entityId");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGraphicsColorMapper maps scalar vertex values to colors — the heatmap legend. Values is\nan ascending list of scalar stops; Colors is the rgba quad for each stop (len(Colors)\n== 4*len(Values)). The host interpolates piecewise-linearly between stops and clamps\noutside the range. A primitive carrying both Scalars and ColorMapper resolves per-vertex\ncolors from them.\n```"]
+pub struct GraphicsColorMapper {
+    pub values: Option<Vec<f64>> => finite("values");
+    pub colors: Option<Vec<f32>> => finite("colors");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nGraphicsNode groups primitives under one transform and visibility/opacity.\nTransform (optional 16-element row-major matrix) places the node's\ngeometry; Visible nil means \"inherit the group's visibility\".\n```"]
 pub struct GraphicsNode {
     pub id: String => omitted("id", "crate::json::is_zero");
@@ -400,61 +460,5 @@ pub struct JointLimits {
     pub angular_min: f64 => omitted_finite("angularMin", "crate::json::is_zero");
     pub has_angular_max: bool => omitted("hasAngularMax", "crate::json::is_zero");
     pub angular_max: f64 => omitted_finite("angularMax", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nKeyedObjectRef is one string-keyed object reference: the canonical element\nof an ObjectCollectionByVariant over the wire.\n```"]
-pub struct KeyedObjectRef {
-    pub key: String => required("key");
-    pub ref_: crate::types::ObjectRef => required("ref");
-}
-}
-
-#[doc = "```text\nKeyedObjectRefList is the ordered, string-keyed object-reference list.\n```"]
-pub type KeyedObjectRefList = Option<Vec<crate::wire::KeyedObjectRef>>;
-
-generated_dto! {
-#[doc = "```text\nKeymapExport is the response of [MethodKeymapExport] and the request of\n[MethodKeymapImport]: the user's full customization delta, portable across installs.\nKeys are action ids; chord values are canonical chord strings. Importing replaces the\ncurrent customization.\n```"]
-pub struct KeymapExport {
-    pub chords: Option<std::collections::BTreeMap<String, String>> => omitted("chords", "crate::json::map_is_empty");
-    pub aliases: Option<std::collections::BTreeMap<String, String>> => omitted("aliases", "crate::json::map_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLODInfo is one level-of-detail representation: its identity and the count of suppressed\noccurrences.\n```"]
-pub struct LODInfo {
-    pub representation_info: crate::wire::RepresentationInfo => raw(flatten, deserialize_with = "crate::json::null_default");
-    pub suppressed_count: i64 => omitted("suppressedCount", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct LODResult {
-    pub representation: crate::wire::LODInfo => required("representation");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct LODsResult {
-    pub representations: Option<Vec<crate::wire::LODInfo>> => required("representations");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLanguageInfoResult is the response of [MethodLanguageInfo]: the host's locale as\na BCP-47 tag (e.g. \"en-US\"), for add-ins formatting numbers/dates to match.\nTranslated-name catalogs do not exist yet; command display names are canonical\n(the #160 ADR records the declined translation surface).\n```"]
-pub struct LanguageInfoResult {
-    pub locale: String => required("locale");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLayoutResult is the response of [MethodViewsGetLayout] / [MethodViewsSetLayout]: the\ndocument's current tiling layout.\n```"]
-pub struct LayoutResult {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-    pub layout: crate::types::ViewLayout => required("layout");
 }
 }

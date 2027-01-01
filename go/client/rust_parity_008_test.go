@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityDocumentsLoadFull(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsLoadFull})
+	checkGoGroup(t, c, "Documents", "LoadFull")
+}
+
+func TestRustParityDocumentsOpen(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsOpen})
+	checkGoGroup(t, c, "Documents", "Open")
+}
+
 func TestRustParityDocumentsRebuild(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsRebuild})
 	checkGoGroup(t, c, "Documents", "Rebuild")
@@ -147,14 +157,4 @@ func TestRustParityDrawingAnnotationsAddHoleNotes(t *testing.T) {
 func TestRustParityDrawingAnnotationsAddHoleTable(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddHoleTable})
 	checkGoGroup(t, c, "DrawingAnnotations", "AddHoleTable")
-}
-
-func TestRustParityDrawingAnnotationsAddNote(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddNote})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddNote")
-}
-
-func TestRustParityDrawingAnnotationsAddPartsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddPartsList})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddPartsList")
 }

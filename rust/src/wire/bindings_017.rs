@@ -3,6 +3,64 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_PARAMETERS_DERIVED_TABLES_DELETE: &str = "parameters.derivedTables.delete";
+
+pub const METHOD_PARAMETERS_DERIVED_TABLES_LIST: &str = "parameters.derivedTables.list";
+
+pub const METHOD_PARAMETERS_DERIVED_TABLES_SET_LINKED: &str = "parameters.derivedTables.setLinked";
+
+pub const METHOD_PARAMETERS_DRIVEN_BY: &str = "parameters.drivenBy";
+
+pub const METHOD_PARAMETERS_EXPORT: &str = "parameters.export";
+
+pub const METHOD_PARAMETERS_GET: &str = "parameters.get";
+
+pub const METHOD_PARAMETERS_GET_DETAIL: &str = "parameters.getDetail";
+
+pub const METHOD_PARAMETERS_GET_SETTINGS: &str = "parameters.getSettings";
+
+pub const METHOD_PARAMETERS_GROUPS_ADD: &str = "parameters.groups.add";
+
+pub const METHOD_PARAMETERS_GROUPS_ADD_MEMBER: &str = "parameters.groups.addMember";
+
+pub const METHOD_PARAMETERS_GROUPS_DELETE: &str = "parameters.groups.delete";
+
+pub const METHOD_PARAMETERS_GROUPS_LIST: &str = "parameters.groups.list";
+
+pub const METHOD_PARAMETERS_GROUPS_REMOVE_MEMBER: &str = "parameters.groups.removeMember";
+
+pub const METHOD_PARAMETERS_GROUPS_SET_DISPLAY_NAME: &str = "parameters.groups.setDisplayName";
+
+pub const METHOD_PARAMETERS_IMPORT: &str = "parameters.import";
+
+pub const METHOD_PARAMETERS_LIST: &str = "parameters.list";
+
+pub const METHOD_PARAMETERS_RENAME: &str = "parameters.rename";
+
+pub const METHOD_PARAMETERS_SET: &str = "parameters.set";
+
+pub const METHOD_PARAMETERS_SET_ALL_MODEL_VALUE_TYPE: &str = "parameters.setAllModelValueType";
+
+pub const METHOD_PARAMETERS_SET_EXPRESSION_LIST: &str = "parameters.setExpressionList";
+
+pub const METHOD_PARAMETERS_SET_SETTINGS: &str = "parameters.setSettings";
+
+pub const METHOD_PARAMETERS_SET_TOLERANCE: &str = "parameters.setTolerance";
+
+pub const METHOD_PARAMETERS_UPDATE: &str = "parameters.update";
+
+pub const METHOD_PART_DESIGN_VIEWS_ACTIVATE: &str = "partDesignViews.activate";
+
+pub const METHOD_PART_DESIGN_VIEWS_CAPTURE_CAMERA: &str = "partDesignViews.captureCamera";
+
+pub const METHOD_PART_DESIGN_VIEWS_COPY: &str = "partDesignViews.copy";
+
+pub const METHOD_PART_DESIGN_VIEWS_DELETE: &str = "partDesignViews.delete";
+
+pub const METHOD_PART_DESIGN_VIEWS_GET_CAMERA: &str = "partDesignViews.getCamera";
+
+pub const METHOD_PART_DESIGN_VIEWS_LIST: &str = "partDesignViews.list";
+
 pub const METHOD_PART_DESIGN_VIEWS_RENAME: &str = "partDesignViews.rename";
 
 pub const METHOD_PART_DESIGN_VIEWS_SET_BODY_VISIBILITY: &str = "partDesignViews.setBodyVisibility";
@@ -404,61 +462,3 @@ pub const METHOD_VIEW_SET_SHADOWS: &str = "view.setShadows";
 pub const METHOD_VIEWPORT_CAPTURE: &str = "viewport.capture";
 
 pub const METHOD_VIEWPORT_CAPTURE_WINDOW: &str = "viewport.captureWindow";
-
-pub const METHOD_VIEWPORT_CLICK: &str = "viewport.click";
-
-pub const METHOD_VIEWPORT_KEY: &str = "viewport.key";
-
-pub const METHOD_VIEWPORT_SCROLL: &str = "viewport.scroll";
-
-pub const METHOD_VIEWPORT_SET_MESH_COLORS: &str = "viewport.setMeshColors";
-
-pub const METHOD_VIEWPORT_SET_NORMAL_DEBUG: &str = "viewport.setNormalDebug";
-
-pub const METHOD_VIEWS_ACTIVATE: &str = "views.activate";
-
-pub const METHOD_VIEWS_ADD: &str = "views.add";
-
-pub const METHOD_VIEWS_CAPTURE_NAMED: &str = "views.captureNamed";
-
-pub const METHOD_VIEWS_CLOSE: &str = "views.close";
-
-pub const METHOD_VIEWS_DELETE_NAMED: &str = "views.deleteNamed";
-
-pub const METHOD_VIEWS_GET_LAYOUT: &str = "views.getLayout";
-
-pub const METHOD_VIEWS_LIST: &str = "views.list";
-
-pub const METHOD_VIEWS_LIST_NAMED: &str = "views.listNamed";
-
-pub const METHOD_VIEWS_RENAME: &str = "views.rename";
-
-pub const METHOD_VIEWS_RESTORE_NAMED: &str = "views.restoreNamed";
-
-pub const METHOD_VIEWS_SET_LAYOUT: &str = "views.setLayout";
-
-pub const METHOD_WINDOWS_ACTIVATE_TAB: &str = "windows.activateTab";
-
-pub const METHOD_WINDOWS_CLOSE_TAB: &str = "windows.closeTab";
-
-pub const METHOD_WINDOWS_LIST_FRAMES: &str = "windows.listFrames";
-
-pub const METHOD_WINDOWS_LIST_TABS: &str = "windows.listTabs";
-
-pub const METHOD_WIRE_OFFSET_PLANAR: &str = "wire.offsetPlanar";
-
-pub const METHOD_WORK_AXES_CREATE: &str = "workAxes.create";
-
-pub const METHOD_WORK_AXES_LIST: &str = "workAxes.list";
-
-pub const METHOD_WORK_FEATURES_DELETE: &str = "workFeatures.delete";
-
-pub const METHOD_WORK_FEATURES_SET_VISIBLE: &str = "workFeatures.setVisible";
-
-pub const METHOD_WORK_PLANES_CREATE: &str = "workPlanes.create";
-
-pub const METHOD_WORK_PLANES_FLIP_NORMAL: &str = "workPlanes.flipNormal";
-
-pub const METHOD_WORK_PLANES_LIST: &str = "workPlanes.list";
-
-pub const METHOD_WORK_PLANES_REDEFINE: &str = "workPlanes.redefine";

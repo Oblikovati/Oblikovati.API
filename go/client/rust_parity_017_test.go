@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityPointCloudsGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsGet})
+	checkGoGroup(t, c, "PointClouds", "Get")
+}
+
+func TestRustParityPointCloudsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsList})
+	checkGoGroup(t, c, "PointClouds", "List")
+}
+
+func TestRustParityPointCloudsListCrops(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsListCrops})
+	checkGoGroup(t, c, "PointClouds", "ListCrops")
+}
+
 func TestRustParityPointCloudsNearestPoint(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPointCloudsNearestPoint})
 	checkGoGroup(t, c, "PointClouds", "NearestPoint")
@@ -142,19 +157,4 @@ func TestRustParitySketch3DAddConstraint(t *testing.T) {
 func TestRustParitySketch3DAddDimension(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketch3DAddDimension})
 	checkGoGroup(t, c, "Sketch3D", "AddDimension")
-}
-
-func TestRustParitySketch3DAddEntity(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DAddEntity})
-	checkGoGroup(t, c, "Sketch3D", "AddEntity")
-}
-
-func TestRustParitySketch3DAddSurfaceCurve(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DAddSurfaceCurve})
-	checkGoGroup(t, c, "Sketch3D", "AddSurfaceCurve")
-}
-
-func TestRustParitySketch3DConstraintStatus(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DConstraintStatus})
-	checkGoGroup(t, c, "Sketch3D", "ConstraintStatus")
 }

@@ -74,6 +74,31 @@ fn add_ins_set_load_behavior() {
 }
 
 #[test]
+fn analysis_check_model() {
+    let args: oblikovati_api::wire::ModelCheckArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_ANALYSIS_CHECK_MODEL,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.analysis().check_model(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
+fn analysis_contact() {
+    let args: oblikovati_api::wire::ContactAnalysisArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_ANALYSIS_CONTACT,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(client.analysis().contact(&args).unwrap_err().0, "recorded");
+}
+
+#[test]
 fn analysis_continuity() {
     let args: oblikovati_api::wire::AnalysisContinuityArgs = Default::default();
     let fake = super::super::RecordingCaller::new(
@@ -225,32 +250,6 @@ fn application_check_updates() {
     let client = oblikovati_api::client::Client::new(fake);
     assert_eq!(
         client.application().check_updates().unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn application_download_update() {
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_APPLICATION_DOWNLOAD_UPDATE,
-        Vec::new(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.application().download_update().unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn application_hud_options() {
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_APPLICATION_GET_HUD_OPTIONS,
-        Vec::new(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.application().hud_options().unwrap_err().0,
         "recorded"
     );
 }

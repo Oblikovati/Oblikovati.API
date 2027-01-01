@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityClientApplicationsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientAppsList})
+	checkGoGroup(t, c, "ClientApplications", "List")
+}
+
+func TestRustParityClientApplicationsRegister(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientAppsRegister})
+	checkGoGroup(t, c, "ClientApplications", "Register")
+}
+
 func TestRustParityClientApplicationsUnregister(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodClientAppsUnregister})
 	checkGoGroup(t, c, "ClientApplications", "Unregister")
@@ -147,14 +157,4 @@ func TestRustParityConstructionPlaneSet(t *testing.T) {
 func TestRustParityContactSetsAddMember(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodContactSetsAddMember})
 	checkGoGroup(t, c, "ContactSets", "AddMember")
-}
-
-func TestRustParityContactSetsCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodContactSetsCreate})
-	checkGoGroup(t, c, "ContactSets", "Create")
-}
-
-func TestRustParityContactSetsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodContactSetsDelete})
-	checkGoGroup(t, c, "ContactSets", "Delete")
 }

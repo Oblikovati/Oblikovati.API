@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityViewsRename(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewsRename})
+	checkGoGroup(t, c, "Views", "Rename")
+}
+
+func TestRustParityViewsRestoreNamed(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewsRestoreNamed})
+	checkGoGroup(t, c, "Views", "RestoreNamed")
+}
+
+func TestRustParityViewsSetLayout(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewsSetLayout})
+	checkGoGroup(t, c, "Views", "SetLayout")
+}
+
 func TestRustParityWindowsActivateTab(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodWindowsActivateTab})
 	checkGoGroup(t, c, "Windows", "ActivateTab")

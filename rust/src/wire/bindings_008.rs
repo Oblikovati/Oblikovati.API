@@ -4,6 +4,94 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDeleteWorkFeatureResult is the response of [MethodWorkFeaturesDelete]: the references of every\ndatum the call removed — the named datum plus, when RetainDependents was false, its cascaded\ndependents. Deletion is a tombstone: the datum's slot is kept so surviving datums keep their\nstable \"plane/N\" / \"axis/N\" / \"point/N\" references, but a deleted datum no longer appears in any\nlist and no longer resolves as a reference. #1855.\n```"]
+pub struct DeleteWorkFeatureResult {
+    pub deleted: Option<Vec<String>> => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeriveBreakLinkArgs is the request of [MethodAssemblyDeriveBreakLink]: freeze and\nsever the source link of the derived-assembly or shrinkwrap feature with this id\n(from model.tree), so the part keeps the current geometry without further updates.\n```"]
+pub struct DeriveBreakLinkArgs {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeriveCreateArgs is the request of [MethodAssemblyDeriveCreate]: derive the open\nassembly document Source into the active part as a base body, merging every\ncomponent (the include-all derive). Source is a document session id from\ndocuments.list; it must name an open assembly document.\n```"]
+pub struct DeriveCreateArgs {
+    pub source: u64 => required("source");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeriveStatusArgs is the request of [MethodAssemblyDeriveStatus] and\n[MethodAssemblyDeriveUpdate]: address a derive-family feature (derived-assembly,\nderived-part, or shrinkwrap) by its id (from model.tree).\n```"]
+pub struct DeriveStatusArgs {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeriveStatusResult reports whether a derived component is out of date relative to its\nsource document — the reference API's drive state. OutOfDate is true when the source's\ncurrent recipe revision (CurrentRevision) differs from the one captured when the derive\nwas last created/updated (SavedRevision); it is the basis for the \"out of date\" badge.\nLinked is false after a break-link (the source is frozen). SourceDocument is the source's\nfull document name. CurrentRevision is empty when the source is not currently resolvable.\n```"]
+pub struct DeriveStatusResult {
+    pub out_of_date: bool => required("outOfDate");
+    pub linked: bool => required("linked");
+    pub source_document: String => required("sourceDocument");
+    pub saved_revision: String => omitted("savedRevision", "crate::json::is_zero");
+    pub current_revision: String => omitted("currentRevision", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDerivedParameterReference is one derived parameter's link back to its source —\nthe JSON projection of the reference API's DerivedParameter.ReferencedEntity\n(#1561): the local derived parameter's name, the document it derives from, and\nthe source parameter's name there.\n```"]
+pub struct DerivedParameterReference {
+    pub parameter: String => required("parameter");
+    pub source_document: String => required("sourceDocument");
+    pub source_parameter: String => required("sourceParameter");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDerivedParameterTableAddArgs is the request of\n[MethodParametersDerivedTablesAdd]: the source document and the source\nparameter names to link. An empty Linked links nothing yet — the table\nstill records the connection and lists candidates.\n```"]
+pub struct DerivedParameterTableAddArgs {
+    pub source_document: String => required("sourceDocument");
+    pub linked: Option<Vec<String>> => omitted("linked", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDerivedParameterTableDeleteArgs is the request of\n[MethodParametersDerivedTablesDelete]. Deleting a table deletes its derived\nparameters; a table owned by a derived component cannot be deleted directly\n(delete the component instead).\n```"]
+pub struct DerivedParameterTableDeleteArgs {
+    pub id: i64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDerivedParameterTableInfo is the JSON shape of one table: its stable id,\nthe source document (full document name), the linked source-parameter\nnames, the source parameters available to link (the candidates), the\ntable's health — \"\" when every link resolves, otherwise a reason (e.g. the\nsource document is missing or a linked parameter was removed at the source) —\nthe per-derived-parameter references back to their source (the reference API's\nDerivedParameter.ReferencedEntity), and the table's provenance.\n```"]
+pub struct DerivedParameterTableInfo {
+    pub id: i64 => required("id");
+    pub source_document: String => required("sourceDocument");
+    pub linked: Option<Vec<String>> => omitted("linked", "crate::json::slice_is_empty");
+    pub available: Option<Vec<String>> => omitted("available", "crate::json::slice_is_empty");
+    pub health: String => omitted("health", "crate::json::is_zero");
+#[doc = "```text\nReferences pairs each produced derived parameter with the source parameter\nit tracks (#1561). One entry per linked-and-produced parameter.\n```"]
+    pub references: Option<Vec<crate::wire::DerivedParameterReference>> => omitted("references", "crate::json::slice_is_empty");
+#[doc = "```text\nHasReferenceComponent reports whether this table was created by a derived\ncomponent (the reference API's DerivedParameterTable.HasReferenceComponent).\nSuch a table dies with its component and cannot be deleted directly.\n```"]
+    pub has_reference_component: bool => omitted("hasReferenceComponent", "crate::json::is_zero");
+#[doc = "```text\nReferenceComponent is the document the owning derived component sources from,\nwhen HasReferenceComponent; \"\" otherwise.\n```"]
+    pub reference_component: String => omitted("referenceComponent", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDerivedParameterTableSetLinkedArgs is the request of\n[MethodParametersDerivedTablesSetLinked]: it replaces the table's linked\nsubset — newly linked names gain derived parameters, unlinked ones lose\ntheirs.\n```"]
+pub struct DerivedParameterTableSetLinkedArgs {
+    pub id: i64 => required("id");
+    pub linked: Option<Vec<String>> => omitted("linked", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDeselectArgs is the request of [MethodModelDeselect] (#157): remove the named entities from the\ncurrent selection (references not currently selected are ignored). The reply is the new selection.\n```"]
 pub struct DeselectArgs {
     pub refs: Option<Vec<String>> => required("refs");
@@ -365,54 +453,5 @@ pub struct DrawingCurveSegment {
     pub edge_key: String => omitted("edgeKey", "crate::json::is_zero");
 #[doc = "```text\nEdgeType is the model-edge role (types.DrawingEdgeType: \"tangent\" for a smooth fillet/blend\ntransition, \"\" ⇒ unknown/ordinary sharp edge), so the curve can be styled or filtered (#1984).\n```"]
     pub edge_type: String => omitted("edgeType", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrawingDimensionInfo is the JSON shape of one drawing dimension.\n```"]
-pub struct DrawingDimensionInfo {
-    pub name: String => required("name");
-#[doc = "```text\ntypes.DrawingDimensionType: aligned|horizontal|vertical|radius|diameter|angular|ordinate|arcLength\n```"]
-    pub type_: String => required("type");
-    pub view_name: String => required("viewName");
-#[doc = "```text\nmeasured model distance (mm), scale-independent; 0 for angular\n```"]
-    pub value_mm: f64 => finite("valueMm");
-#[doc = "```text\nmeasured angle (degrees) for an angular dimension\n```"]
-    pub value_deg: f64 => omitted_finite("valueDeg", "crate::json::is_zero");
-#[doc = "```text\ndisplayed dimension text (with the overrides applied)\n```"]
-    pub text: String => required("text");
-    pub curve_count: i64 => required("curveCount");
-#[doc = "```text\nText overrides (#1992/#1993). Prefix/Suffix wrap the value; OverrideText replaces the whole\nlabel; HideValue drops the value; DualUnit appends the inch value in brackets.\n```"]
-    pub prefix: String => omitted("prefix", "crate::json::is_zero");
-    pub suffix: String => omitted("suffix", "crate::json::is_zero");
-    pub override_text: String => omitted("overrideText", "crate::json::is_zero");
-    pub hide_value: bool => omitted("hideValue", "crate::json::is_zero");
-    pub dual_unit: bool => omitted("dualUnit", "crate::json::is_zero");
-#[doc = "```text\nTolerance is the dimension's engineering tolerance (#1990); nil ⇒ none.\n```"]
-    pub tolerance: Option<std::boxed::Box<crate::types::DimensionTolerance>> => omitted("tolerance", "Option::is_none");
-#[doc = "```text\nInspection is the dimension's inspection annotation (#1996); nil ⇒ not an inspection dimension.\n```"]
-    pub inspection: Option<std::boxed::Box<crate::types::InspectionDimension>> => omitted("inspection", "Option::is_none");
-#[doc = "```text\nRetrieved reports whether the dimension was retrieved from a model (parametric) dimension, and\nRetrievedFrom names that source parameter — the model↔drawing association (#1991).\n```"]
-    pub retrieved: bool => omitted("retrieved", "crate::json::is_zero");
-    pub retrieved_from: String => omitted("retrievedFrom", "crate::json::is_zero");
-#[doc = "```text\nEdgeLost reports that the model does not have an edge of this dimension now, and EdgeLostCause\ntells why. The dimension then keeps its last value and position, and does not follow the model.\n```"]
-    pub edge_lost: bool => omitted("edgeLost", "crate::json::is_zero");
-    pub edge_lost_cause: String => omitted("edgeLostCause", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrawingSketchInfo flattens a drawing sketch for the wire.\n```"]
-pub struct DrawingSketchInfo {
-    pub name: String => required("name");
-    pub entity_count: i64 => required("entityCount");
-    pub curve_count: i64 => required("curveCount");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrawingSketchResult is the response of the sketch add methods: the affected sketch.\n```"]
-pub struct DrawingSketchResult {
-    pub sketch: crate::wire::DrawingSketchInfo => required("sketch");
 }
 }

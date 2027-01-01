@@ -4,6 +4,62 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nKeyedObjectRef is one string-keyed object reference: the canonical element\nof an ObjectCollectionByVariant over the wire.\n```"]
+pub struct KeyedObjectRef {
+    pub key: String => required("key");
+    pub ref_: crate::types::ObjectRef => required("ref");
+}
+}
+
+#[doc = "```text\nKeyedObjectRefList is the ordered, string-keyed object-reference list.\n```"]
+pub type KeyedObjectRefList = Option<Vec<crate::wire::KeyedObjectRef>>;
+
+generated_dto! {
+#[doc = "```text\nKeymapExport is the response of [MethodKeymapExport] and the request of\n[MethodKeymapImport]: the user's full customization delta, portable across installs.\nKeys are action ids; chord values are canonical chord strings. Importing replaces the\ncurrent customization.\n```"]
+pub struct KeymapExport {
+    pub chords: Option<std::collections::BTreeMap<String, String>> => omitted("chords", "crate::json::map_is_empty");
+    pub aliases: Option<std::collections::BTreeMap<String, String>> => omitted("aliases", "crate::json::map_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLODInfo is one level-of-detail representation: its identity and the count of suppressed\noccurrences.\n```"]
+pub struct LODInfo {
+    pub representation_info: crate::wire::RepresentationInfo => raw(flatten, deserialize_with = "crate::json::null_default");
+    pub suppressed_count: i64 => omitted("suppressedCount", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nResult envelopes.\n```"]
+pub struct LODResult {
+    pub representation: crate::wire::LODInfo => required("representation");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nResult envelopes.\n```"]
+pub struct LODsResult {
+    pub representations: Option<Vec<crate::wire::LODInfo>> => required("representations");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLanguageInfoResult is the response of [MethodLanguageInfo]: the host's locale as\na BCP-47 tag (e.g. \"en-US\"), for add-ins formatting numbers/dates to match.\nTranslated-name catalogs do not exist yet; command display names are canonical\n(the #160 ADR records the declined translation surface).\n```"]
+pub struct LanguageInfoResult {
+    pub locale: String => required("locale");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLayoutResult is the response of [MethodViewsGetLayout] / [MethodViewsSetLayout]: the\ndocument's current tiling layout.\n```"]
+pub struct LayoutResult {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub layout: crate::types::ViewLayout => required("layout");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nLightInfo is the JSON shape of one scene light — the element of [LightListResult] and the\npayload of [MethodLightingAddLight] / [MethodLightingSetLight]. Direction/Position are\nworld-space (cm); Color is the light color and Intensity scales it.\n```"]
 pub struct LightInfo {
     pub index: i64 => required("index");
@@ -405,56 +461,5 @@ generated_dto! {
 #[doc = "```text\nListProfiles3DResult is the response of [MethodSketch3DProfiles].\n```"]
 pub struct ListProfiles3DResult {
     pub profiles: Option<Vec<crate::wire::Profile3DInfo>> => required("profiles");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListProfilesResult is the response of [MethodSketchProfiles].\n```"]
-pub struct ListProfilesResult {
-    pub profiles: Option<Vec<crate::wire::ProfileInfo>> => required("profiles");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListPropertiesArgs is the request of [MethodDocumentsListProperties]: the document whose\nproperties to enumerate (by session id from documents.list).\n```"]
-pub struct ListPropertiesArgs {
-    pub document: u64 => required("document");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListPropertiesResult is the response of [MethodDocumentsListProperties]: every property of\nthe document, across all its sets, in set then insertion order.\n```"]
-pub struct ListPropertiesResult {
-    pub properties: Option<Vec<crate::wire::PropertyInfo>> => required("properties");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListRetrievableDimensionsArgs is the request of [MethodDrawingDimensionsListRetrievable]: the base\nview whose referenced model's parametric dimensions to list (#1991).\n```"]
-pub struct ListRetrievableDimensionsArgs {
-    pub view_name: String => required("viewName");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListRibbonResult is the response of [MethodRibbonList]: the ribbon currently shown for the\nactive document (Key is ZeroDoc when none is open), with its tabs/panels/controls. It is\nthe discovery surface an add-in reads to find the internal names to insert into (it lists\nthe contents of the ribbon). Contextual tabs (e.g. Sketch) appear only when their\nenvironment is active.\n```"]
-pub struct ListRibbonResult {
-    pub key: crate::types::RibbonKey => required("key");
-    pub tabs: Option<Vec<crate::wire::RibbonTabInfo>> => omitted("tabs", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListSheetsResult is the response of [MethodDrawingListSheets]: every sheet (the\nactive one flagged) and the drawing's primary referenced model, if set.\n```"]
-pub struct ListSheetsResult {
-    pub sheets: Option<Vec<crate::wire::SheetInfo>> => required("sheets");
-    pub model_reference: String => omitted("modelReference", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListSketches3DResult is the response of [MethodSketch3DList].\n```"]
-pub struct ListSketches3DResult {
-    pub sketches: Option<Vec<crate::wire::Sketch3DInfo>> => required("sketches");
 }
 }

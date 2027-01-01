@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingAnnotationsAddNote(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddNote})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddNote")
+}
+
+func TestRustParityDrawingAnnotationsAddPartsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddPartsList})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddPartsList")
+}
+
 func TestRustParityDrawingAnnotationsAddRevisionCloud(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddRevisionCloud})
 	checkGoGroup(t, c, "DrawingAnnotations", "AddRevisionCloud")
@@ -147,14 +157,4 @@ func TestRustParityDrawingRemoveSheet(t *testing.T) {
 func TestRustParityDrawingSetActiveSheet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingSetActiveSheet})
 	checkGoGroup(t, c, "Drawing", "SetActiveSheet")
-}
-
-func TestRustParityDrawingSetModelReference(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingSetModelReference})
-	checkGoGroup(t, c, "Drawing", "SetModelReference")
-}
-
-func TestRustParityDrawingSetSheetRevision(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingSetSheetRevision})
-	checkGoGroup(t, c, "Drawing", "SetSheetRevision")
 }

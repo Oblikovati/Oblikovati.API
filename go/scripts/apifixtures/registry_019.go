@@ -9,6 +9,19 @@ import (
 )
 
 var fixtureGroup19 = []fixtureType{
+	{"wire.StrokeSetResult", reflect.TypeFor[wire.StrokeSetResult]()},
+	{"wire.StyleChangedEvent", reflect.TypeFor[wire.StyleChangedEvent]()},
+	{"wire.StyleLibrariesResult", reflect.TypeFor[wire.StyleLibrariesResult]()},
+	{"wire.StyleLibraryInfo", reflect.TypeFor[wire.StyleLibraryInfo]()},
+	{"wire.SubmitCommandLineArgs", reflect.TypeFor[wire.SubmitCommandLineArgs]()},
+	{"wire.SubstituteComponentsArgs", reflect.TypeFor[wire.SubstituteComponentsArgs]()},
+	{"wire.SuppressOccurrenceArgs", reflect.TypeFor[wire.SuppressOccurrenceArgs]()},
+	{"wire.SurfaceAlignmentReport", reflect.TypeFor[wire.SurfaceAlignmentReport]()},
+	{"wire.SurfaceReport", reflect.TypeFor[wire.SurfaceReport]()},
+	{"wire.SurfaceSectionReport", reflect.TypeFor[wire.SurfaceSectionReport]()},
+	{"wire.SymmetryGetArgs", reflect.TypeFor[wire.SymmetryGetArgs]()},
+	{"wire.SymmetryRealizeArgs", reflect.TypeFor[wire.SymmetryRealizeArgs]()},
+	{"wire.SymmetryRealizeResult", reflect.TypeFor[wire.SymmetryRealizeResult]()},
 	{"wire.SymmetrySetArgs", reflect.TypeFor[wire.SymmetrySetArgs]()},
 	{"wire.SymmetryState", reflect.TypeFor[wire.SymmetryState]()},
 	{"wire.TableRow", reflect.TypeFor[wire.TableRow]()},
@@ -76,13 +89,4 @@ var fixtureGroup19 = []fixtureType{
 	{"wire.WireInfo", reflect.TypeFor[wire.WireInfo]()},
 	{"wire.WirePolyline", reflect.TypeFor[wire.WirePolyline]()},
 	{"wire.WireframeDisplayModeOptionsView", reflect.TypeFor[wire.WireframeDisplayModeOptionsView]()},
-	{"wire.WorkAxisInfo", reflect.TypeFor[wire.WorkAxisInfo]()},
-	{"wire.WorkPlaneInfo", reflect.TypeFor[wire.WorkPlaneInfo]()},
-	{"wire.WorkPlaneRefSlot", reflect.TypeFor[wire.WorkPlaneRefSlot]()},
-	{"wire.WorkPlaneScalar", reflect.TypeFor[wire.WorkPlaneScalar]()},
-	{"wire.WorkPointInfo", reflect.TypeFor[wire.WorkPointInfo]()},
-	{"wire.WorkSurfaceDetailResult", reflect.TypeFor[wire.WorkSurfaceDetailResult]()},
-	{"wire.WorkSurfaceInfo", reflect.TypeFor[wire.WorkSurfaceInfo]()},
-	{"wire.WorkSurfaceRefArgs", reflect.TypeFor[wire.WorkSurfaceRefArgs]()},
-	{"wire.WorkspaceLayoutSpec", reflect.TypeFor[wire.WorkspaceLayoutSpec]()},
 }

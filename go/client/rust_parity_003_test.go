@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityAssemblyPatternElementReposition(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyPatternElementReposition})
+	checkGoGroup(t, c, "Assembly", "PatternElementReposition")
+}
+
+func TestRustParityAssemblyPatternElementSetSuppressed(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyPatternElementSuppress})
+	checkGoGroup(t, c, "Assembly", "PatternElementSetSuppressed")
+}
+
 func TestRustParityAssemblyPatternList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyPatternList})
 	checkGoGroup(t, c, "Assembly", "PatternList")
@@ -147,14 +157,4 @@ func TestRustParityAttributesSetOn(t *testing.T) {
 func TestRustParityBodyBindTransientKey(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBodyBindTransientKey})
 	checkGoGroup(t, c, "Body", "BindTransientKey")
-}
-
-func TestRustParityBodyCalculateFacets(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyCalculateFacets})
-	checkGoGroup(t, c, "Body", "CalculateFacets")
-}
-
-func TestRustParityBodyCalculateStrokes(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyCalculateStrokes})
-	checkGoGroup(t, c, "Body", "CalculateStrokes")
 }

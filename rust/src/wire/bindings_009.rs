@@ -4,6 +4,55 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDrawingDimensionInfo is the JSON shape of one drawing dimension.\n```"]
+pub struct DrawingDimensionInfo {
+    pub name: String => required("name");
+#[doc = "```text\ntypes.DrawingDimensionType: aligned|horizontal|vertical|radius|diameter|angular|ordinate|arcLength\n```"]
+    pub type_: String => required("type");
+    pub view_name: String => required("viewName");
+#[doc = "```text\nmeasured model distance (mm), scale-independent; 0 for angular\n```"]
+    pub value_mm: f64 => finite("valueMm");
+#[doc = "```text\nmeasured angle (degrees) for an angular dimension\n```"]
+    pub value_deg: f64 => omitted_finite("valueDeg", "crate::json::is_zero");
+#[doc = "```text\ndisplayed dimension text (with the overrides applied)\n```"]
+    pub text: String => required("text");
+    pub curve_count: i64 => required("curveCount");
+#[doc = "```text\nText overrides (#1992/#1993). Prefix/Suffix wrap the value; OverrideText replaces the whole\nlabel; HideValue drops the value; DualUnit appends the inch value in brackets.\n```"]
+    pub prefix: String => omitted("prefix", "crate::json::is_zero");
+    pub suffix: String => omitted("suffix", "crate::json::is_zero");
+    pub override_text: String => omitted("overrideText", "crate::json::is_zero");
+    pub hide_value: bool => omitted("hideValue", "crate::json::is_zero");
+    pub dual_unit: bool => omitted("dualUnit", "crate::json::is_zero");
+#[doc = "```text\nTolerance is the dimension's engineering tolerance (#1990); nil ⇒ none.\n```"]
+    pub tolerance: Option<std::boxed::Box<crate::types::DimensionTolerance>> => omitted("tolerance", "Option::is_none");
+#[doc = "```text\nInspection is the dimension's inspection annotation (#1996); nil ⇒ not an inspection dimension.\n```"]
+    pub inspection: Option<std::boxed::Box<crate::types::InspectionDimension>> => omitted("inspection", "Option::is_none");
+#[doc = "```text\nRetrieved reports whether the dimension was retrieved from a model (parametric) dimension, and\nRetrievedFrom names that source parameter — the model↔drawing association (#1991).\n```"]
+    pub retrieved: bool => omitted("retrieved", "crate::json::is_zero");
+    pub retrieved_from: String => omitted("retrievedFrom", "crate::json::is_zero");
+#[doc = "```text\nEdgeLost reports that the model does not have an edge of this dimension now, and EdgeLostCause\ntells why. The dimension then keeps its last value and position, and does not follow the model.\n```"]
+    pub edge_lost: bool => omitted("edgeLost", "crate::json::is_zero");
+    pub edge_lost_cause: String => omitted("edgeLostCause", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDrawingSketchInfo flattens a drawing sketch for the wire.\n```"]
+pub struct DrawingSketchInfo {
+    pub name: String => required("name");
+    pub entity_count: i64 => required("entityCount");
+    pub curve_count: i64 => required("curveCount");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDrawingSketchResult is the response of the sketch add methods: the affected sketch.\n```"]
+pub struct DrawingSketchResult {
+    pub sketch: crate::wire::DrawingSketchInfo => required("sketch");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDrawingViewInfo is the JSON shape of one drawing view.\n```"]
 pub struct DrawingViewInfo {
     pub name: String => required("name");
@@ -409,56 +458,3 @@ pub struct EnvironmentInfo {
     pub active: bool => required("active");
 }
 }
-
-generated_dto! {
-#[doc = "```text\nEnvironmentPresetInfo is one entry of [EnvironmentPresetListResult]: a selectable built-in\nenvironment and whether it is the active one.\n```"]
-pub struct EnvironmentPresetInfo {
-    pub name: String => required("name");
-    pub active: bool => required("active");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEnvironmentPresetListResult is the response of [MethodEnvironmentListPresets].\n```"]
-pub struct EnvironmentPresetListResult {
-    pub presets: Option<Vec<crate::wire::EnvironmentPresetInfo>> => required("presets");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEnvironmentSpec registers a string-keyed Tier 4 Parallel Environment (CAM, FEA, CFD,\nElectromagnetics, Imaging). Unlike numeric [types.Environment] values, reverse-DNS IDs\navoid collisions across independent add-ins. Entering the environment from the\nEnvironments gallery activates its contextual ribbon tab(s) (with a 2px Teal top bar and\nrightmost Finish command) and applies Layout; exiting restores the prior workspace layout.\n```"]
-pub struct EnvironmentSpec {
-    pub id: String => required("id");
-    pub display_name: String => required("displayName");
-    pub description: String => omitted("description", "crate::json::is_zero");
-    pub exit_label: String => omitted("exitLabel", "crate::json::is_zero");
-    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
-    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
-    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
-    pub inherit_tabs: Option<Vec<String>> => omitted("inheritTabs", "crate::json::slice_is_empty");
-    pub layout: Option<std::boxed::Box<crate::wire::WorkspaceLayoutSpec>> => omitted("layout", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEnvironmentView is the JSON shape of the active IBL environment — the response of\n[MethodEnvironmentGet] / [MethodEnvironmentSet] / [MethodEnvironmentLoadImage]. Preset is\nthe built-in name (empty when a file is loaded); FilePath is the loaded HDR (empty for a\npreset). Rotation is radians about vertical; Intensity scales the IBL; ShowImage draws the\nsky as the background.\n```"]
-pub struct EnvironmentView {
-    pub preset: String => required("preset");
-    pub file_path: String => required("filePath");
-    pub rotation: f64 => finite("rotation");
-    pub intensity: f64 => finite("intensity");
-    pub show_image: bool => required("showImage");
-}
-}
-
-pub const EVENT_ADD_INS_CHANGED: &str = "addins.changed";
-
-pub const EVENT_ASSEMBLY_CONSTRAINT_ADDED: &str = "assemblyConstraints.added";
-
-pub const EVENT_ASSEMBLY_CONSTRAINT_DELETED: &str = "assemblyConstraints.deleted";
-
-pub const EVENT_ASSEMBLY_FEATURES_CHANGED: &str = "assemblyFeatures.changed";
-
-pub const EVENT_ASSEMBLY_JOINT_ADDED: &str = "assemblyJoints.added";
-
-pub const EVENT_ASSEMBLY_JOINT_DELETED: &str = "assemblyJoints.deleted";

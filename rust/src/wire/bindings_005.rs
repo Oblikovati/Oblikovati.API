@@ -4,6 +4,52 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nCageFault is one part of a cage that a check found. Check is \"starPoints\" | \"triangles\" |\n\"facesBySides\" | \"overlappingCvs\" | \"shortEdges\". Problem is a text for the user. At is the\nmiddle of the part, and Corners has its vertices (all cm): one for a vertex, two for an edge,\nand all of a face.\n```"]
+pub struct CageFault {
+    pub check: String => required("check");
+    pub body_key: String => required("bodyKey");
+    pub name: String => required("name");
+    pub problem: String => required("problem");
+    pub at: [f64; 3] => finite("at");
+    pub corners: Option<Vec<[f64; 3]>> => finite("corners");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCalculateFacetsArgs is the request of [MethodBodyCalculateFacets] and\n[MethodBodyExistingFacets].\n```"]
+pub struct CalculateFacetsArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub tolerance: f64 => finite("tolerance");
+#[doc = "```text\nIncludeTextureMap adds per-vertex surface-parameter (u, v) pairs.\n```"]
+    pub include_texture_map: bool => omitted("includeTextureMap", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCalculateStrokesArgs is the request of [MethodBodyCalculateStrokes] and\n[MethodBodyExistingStrokes].\n```"]
+pub struct CalculateStrokesArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub tolerance: f64 => finite("tolerance");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCallAddInAutomationArgs is the request of [MethodAddInsCallAutomation]: invoke a\nmethod on another add-in's automation surface (ApplicationAddIn.Automation). Args\nis the target's own request shape, passed through opaquely — the host routes, it\ndoes not interpret.\n```"]
+pub struct CallAddInAutomationArgs {
+    pub id: String => required("id");
+    pub method: String => required("method");
+    pub args: crate::json::JsonValue => raw(rename = "args", skip_serializing_if = "crate::json::JsonValue::is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCallAddInAutomationResult is the response of [MethodAddInsCallAutomation]: the\ntarget add-in's reply, passed through opaquely.\n```"]
+pub struct CallAddInAutomationResult {
+    pub result: crate::json::JsonValue => raw(rename = "result", skip_serializing_if = "crate::json::JsonValue::is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nCameraChangedEvent is the payload of the [EventCameraChanged] push event: the document whose\nactive-view camera moved and the new frame.\n```"]
 pub struct CameraChangedEvent {
     pub document: u64 => required("document");
@@ -116,6 +162,14 @@ generated_dto! {
 #[doc = "```text\nCenterlinesResult is the reply of addCenterline/listCenterlines/deleteCenterline: the flat's\ncosmetic centerlines.\n```"]
 pub struct CenterlinesResult {
     pub centerlines: Option<Vec<crate::wire::CenterlineInfo>> => required("centerlines");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCheckedObject is an object without a finding.\n```"]
+pub struct CheckedObject {
+    pub body_key: String => required("bodyKey");
+    pub name: String => required("name");
 }
 }
 
@@ -402,56 +456,5 @@ pub struct CommandInfo {
     pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
     pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
     pub enabled: bool => required("enabled");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCommandLineResult is the response of [MethodCommandLineSubmit]. Output is the scrollback\nlines this submission produced (echoes, prompts, results). Prompt is the active command's\nnext step prompt, and Awaiting is true while a command is mid-interaction (more input\nexpected). Error carries a command-line error (e.g. an unknown command) as a message\nrather than a transport failure, so the caller can show it inline like the UI does.\n```"]
-pub struct CommandLineResult {
-    pub output: Option<Vec<String>> => omitted("output", "crate::json::slice_is_empty");
-    pub prompt: String => omitted("prompt", "crate::json::is_zero");
-    pub awaiting: bool => required("awaiting");
-    pub error: String => omitted("error", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCommandStartedEvent is the push event (type [EventCommandStarted]) fired when a\ncommand begins — the OnStartCommand observation; command.ended already reports\ncompletion.\n```"]
-pub struct CommandStartedEvent {
-#[doc = "```text\nalways EventCommandStarted\n```"]
-    pub type_: String => required("type");
-    pub command: String => required("command");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCommitSketchMoveArgs accepts a previously inspected plan. The caller sets each\napproval flag only after accepting all approval-required changes of that kind.\nTo cancel or decline, discard the token; do not call commit. A noninteractive\ncaller may choose a non-prompt policy or explicitly accept a described plan.\n```"]
-pub struct CommitSketchMoveArgs {
-    pub token: String => required("token");
-    pub approve_dimensions: bool => required("approveDimensions");
-    pub approve_geometric: bool => required("approveGeometric");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCommitSketchMoveResult confirms one atomic history edit was committed.\nMissing approvals, an expired, used, unknown or stale token, changed document\nstate, invalid geometry, or any unsupported policy must return an error without\nchanging geometry, constraints, dimensions, or history. The committed result\nmust match the described plan; it must not add effects after approval. Undo and\nRedo restore all effects of the accepted edit together. Committed must be true\non success. A caller must check Committed even when transport returned no error.\n```"]
-pub struct CommitSketchMoveResult {
-    pub committed: bool => required("committed");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCompatibleUnitsResult reports whether an expression's resolved unit is\ndimensionally compatible with the target category (response of\n[MethodUnitsCompatibleUnits]).\n```"]
-pub struct CompatibleUnitsResult {
-    pub compatible: bool => required("compatible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConstraint3DInfo is one enumerated geometric constraint from\n[MethodSketch3DConstraints]: its index, kind\n([oblikovati.org/api/types.Geometric3DConstraintKind]), and the session ids of\nthe entities/points it relates.\n```"]
-pub struct Constraint3DInfo {
-    pub index: i64 => required("index");
-    pub kind: String => required("kind");
-    pub entities: Option<Vec<u64>> => omitted("entities", "crate::json::slice_is_empty");
 }
 }

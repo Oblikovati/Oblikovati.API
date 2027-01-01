@@ -97,6 +97,26 @@ fn wire_browser_pane_spec() {
 }
 
 #[test]
+fn wire_cage_check_args() {
+    super::check::<oblikovati_api::wire::CageCheckArgs>("wire.CageCheckArgs");
+}
+
+#[test]
+fn wire_cage_check_count() {
+    super::check::<oblikovati_api::wire::CageCheckCount>("wire.CageCheckCount");
+}
+
+#[test]
+fn wire_cage_check_result() {
+    super::check::<oblikovati_api::wire::CageCheckResult>("wire.CageCheckResult");
+}
+
+#[test]
+fn wire_cage_fault() {
+    super::check::<oblikovati_api::wire::CageFault>("wire.CageFault");
+}
+
+#[test]
 fn wire_calculate_facets_args() {
     super::check::<oblikovati_api::wire::CalculateFacetsArgs>("wire.CalculateFacetsArgs");
 }
@@ -191,6 +211,11 @@ fn wire_centerlines_result() {
 }
 
 #[test]
+fn wire_checked_object() {
+    super::check::<oblikovati_api::wire::CheckedObject>("wire.CheckedObject");
+}
+
+#[test]
 fn wire_circular_pattern_feature_args() {
     super::check::<oblikovati_api::wire::CircularPatternFeatureArgs>(
         "wire.CircularPatternFeatureArgs",
@@ -282,31 +307,4 @@ fn wire_collections_assign_bodies_args() {
 #[test]
 fn wire_collections_create_args() {
     super::check::<oblikovati_api::wire::CollectionsCreateArgs>("wire.CollectionsCreateArgs");
-}
-
-#[test]
-fn wire_collections_delete_args() {
-    super::check::<oblikovati_api::wire::CollectionsDeleteArgs>("wire.CollectionsDeleteArgs");
-}
-
-#[test]
-fn wire_collections_delete_result() {
-    super::check::<oblikovati_api::wire::CollectionsDeleteResult>("wire.CollectionsDeleteResult");
-}
-
-#[test]
-fn wire_collections_list_result() {
-    super::check::<oblikovati_api::wire::CollectionsListResult>("wire.CollectionsListResult");
-}
-
-#[test]
-fn wire_collections_rename_args() {
-    super::check::<oblikovati_api::wire::CollectionsRenameArgs>("wire.CollectionsRenameArgs");
-}
-
-#[test]
-fn wire_collections_set_properties_args() {
-    super::check::<oblikovati_api::wire::CollectionsSetPropertiesArgs>(
-        "wire.CollectionsSetPropertiesArgs",
-    );
 }

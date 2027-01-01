@@ -430,35 +430,36 @@ pub struct BrowserPaneSpec {
 }
 
 generated_dto! {
-#[doc = "```text\nCalculateFacetsArgs is the request of [MethodBodyCalculateFacets] and\n[MethodBodyExistingFacets].\n```"]
-pub struct CalculateFacetsArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub tolerance: f64 => finite("tolerance");
-#[doc = "```text\nIncludeTextureMap adds per-vertex surface-parameter (u, v) pairs.\n```"]
-    pub include_texture_map: bool => omitted("includeTextureMap", "crate::json::is_zero");
+#[doc = "```text\nCageCheckArgs is the request of [MethodFreeformCheckCages] (Document 0 ⇒ active). Empty\nBodyKeys means all visible subdivision bodies. Only the check of triangles is on by default.\n\n  - CheckStarPoints finds vertices with an irregular number of edges, from LeastValence (2 to\n    20, default 2).\n  - CheckTriangles (default true) finds faces with three sides.\n  - CheckFaceSides finds faces with LeastSides (3 to 64, default 5) or more sides.\n  - CheckOverlappingCvs finds vertices that are nearer than CvTolerance (default \"0.8 mm\").\n  - CheckCageEdges finds edges that are shorter than CageEdgeTolerance (default \"10 mm\").\n```"]
+pub struct CageCheckArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+    pub check_star_points: bool => omitted("checkStarPoints", "crate::json::is_zero");
+    pub least_valence: i64 => omitted("leastValence", "crate::json::is_zero");
+    pub check_triangles: Option<std::boxed::Box<bool>> => omitted("checkTriangles", "Option::is_none");
+    pub check_face_sides: bool => omitted("checkFaceSides", "crate::json::is_zero");
+    pub least_sides: i64 => omitted("leastSides", "crate::json::is_zero");
+    pub check_overlapping_cvs: bool => omitted("checkOverlappingCvs", "crate::json::is_zero");
+    pub cv_tolerance: String => omitted("cvTolerance", "crate::json::is_zero");
+    pub check_cage_edges: bool => omitted("checkCageEdges", "crate::json::is_zero");
+    pub cage_edge_tolerance: String => omitted("cageEdgeTolerance", "crate::json::is_zero");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nCalculateStrokesArgs is the request of [MethodBodyCalculateStrokes] and\n[MethodBodyExistingStrokes].\n```"]
-pub struct CalculateStrokesArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub tolerance: f64 => finite("tolerance");
+#[doc = "```text\nCageCheckCount is the number of all faults of one check.\n```"]
+pub struct CageCheckCount {
+    pub check: String => required("check");
+    pub count: i64 => required("count");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nCallAddInAutomationArgs is the request of [MethodAddInsCallAutomation]: invoke a\nmethod on another add-in's automation surface (ApplicationAddIn.Automation). Args\nis the target's own request shape, passed through opaquely — the host routes, it\ndoes not interpret.\n```"]
-pub struct CallAddInAutomationArgs {
-    pub id: String => required("id");
-    pub method: String => required("method");
-    pub args: crate::json::JsonValue => raw(rename = "args", skip_serializing_if = "crate::json::JsonValue::is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCallAddInAutomationResult is the response of [MethodAddInsCallAutomation]: the\ntarget add-in's reply, passed through opaquely.\n```"]
-pub struct CallAddInAutomationResult {
-    pub result: crate::json::JsonValue => raw(rename = "result", skip_serializing_if = "crate::json::JsonValue::is_empty");
+#[doc = "```text\nCageCheckResult is the response of [MethodFreeformCheckCages]. Cages is the number of cages\nthat were checked. Faults has the first 1000 of each check, and Counts has all. Unread has a\ntext for each cage that the host could not read.\n```"]
+pub struct CageCheckResult {
+    pub cages: i64 => required("cages");
+    pub faults: Option<Vec<crate::wire::CageFault>> => required("faults");
+    pub counts: Option<Vec<crate::wire::CageCheckCount>> => required("counts");
+    pub unread: Option<Vec<String>> => omitted("unread", "crate::json::slice_is_empty");
 }
 }

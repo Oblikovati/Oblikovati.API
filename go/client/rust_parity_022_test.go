@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityTransientBRepImprintBodies(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepImprint})
+	checkGoGroup(t, c, "TransientBRep", "ImprintBodies")
+}
+
+func TestRustParityTransientBRepList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepList})
+	checkGoGroup(t, c, "TransientBRep", "List")
+}
+
+func TestRustParityTransientBRepOffsetFaces(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepOffsetFaces})
+	checkGoGroup(t, c, "TransientBRep", "OffsetFaces")
+}
+
 func TestRustParityTransientBRepSplitFaces(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepSplitFaces})
 	checkGoGroup(t, c, "TransientBRep", "SplitFaces")
@@ -142,19 +157,4 @@ func TestRustParityUnitsGetLocaleCorrectedExpression(t *testing.T) {
 func TestRustParityUnitsGetPreciseStringFromValue(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUnitsGetPreciseStringFromValue})
 	checkGoGroup(t, c, "Units", "GetPreciseStringFromValue")
-}
-
-func TestRustParityUnitsGetStringFromType(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetStringFromType})
-	checkGoGroup(t, c, "Units", "GetStringFromType")
-}
-
-func TestRustParityUnitsGetStringFromValue(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetStringFromValue})
-	checkGoGroup(t, c, "Units", "GetStringFromValue")
-}
-
-func TestRustParityUnitsGetTypeFromString(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetTypeFromString})
-	checkGoGroup(t, c, "Units", "GetTypeFromString")
 }

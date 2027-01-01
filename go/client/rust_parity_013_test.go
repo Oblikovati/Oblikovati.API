@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityInspectSetDiagnosticShading(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInspectSetDiagnosticShading})
+	checkGoGroup(t, c, "Inspect", "SetDiagnosticShading")
+}
+
+func TestRustParityInteractionBeginPick(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInteractionBeginPick})
+	checkGoGroup(t, c, "Interaction", "BeginPick")
+}
+
+func TestRustParityInteractionCancelPick(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInteractionCancelPick})
+	checkGoGroup(t, c, "Interaction", "CancelPick")
+}
+
 func TestRustParityInteractionGraphicsClear(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodInteractionGraphicsClear})
 	checkGoGroup(t, c, "InteractionGraphics", "Clear")
@@ -142,19 +157,4 @@ func TestRustParityMaterialsAssign(t *testing.T) {
 func TestRustParityMaterialsCreate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodMaterialsCreate})
 	checkGoGroup(t, c, "Materials", "Create")
-}
-
-func TestRustParityMaterialsGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodMaterialsGet})
-	checkGoGroup(t, c, "Materials", "Get")
-}
-
-func TestRustParityMaterialsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodMaterialsList})
-	checkGoGroup(t, c, "Materials", "List")
-}
-
-func TestRustParityMaterialsPhysicalProperties(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelPhysicalProperties})
-	checkGoGroup(t, c, "Materials", "PhysicalProperties")
 }
