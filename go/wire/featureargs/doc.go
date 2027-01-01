@@ -58,6 +58,8 @@ func All() []Arg {
 	args = append(args, curveSurfaceArgs...)
 	args = append(args, curveToolArgs...)
 	args = append(args, meshToolArgs...)
+	args = append(args, subdivToolArgs...)
+	args = append(args, subdivShapeArgs...)
 	return args
 }
 

@@ -174,6 +174,60 @@ impl crate::wire::featureargs::Arg for EditPointCurve {
 }
 
 generated_dto! {
+#[doc = "```text\nEditSubdiv changes subdivision bodies (KindEditSubdiv). The result takes the place of all\nBodies; KeepOriginal keeps them. Each of Picks is [body, part]: the place in Bodies and the\nnumber of a vertex, edge, or face, both from 0. OtherPicks is the second side. EdgeLoop takes\nthe complete loop of each picked edge. Piece (from 0) keeps only one separate part of the\nresult. Operation selects the other inputs:\n\n  - \"bevel\": edges; Distance, or Share (default 0.25) of the adjacent edges; Divisions (default\n    1); Crown (0 to 2, default 1).\n  - \"bridge\": edges, or faces with BridgesFaces, and OtherPicks; Divisions (1 to 64, default\n    1). Rotation (-180 to 180 deg, default \"0 deg\") shifts the vertices, Flip1 and Flip2 turn a\n    side, BridgeProfile is \"linear\" (default) | \"blend\", and Path is a curve that the bridge\n    follows.\n  - \"crease\": edges; Sharpness (0 to 10, default 1).\n  - \"cut\": CutPath, the places where new edges go through the faces.\n  - \"delete\", \"extract\": faces.\n  - \"extrude\": faces or edges; Distance. DirectionType is \"normal\" (default) | \"vector\"\n    (Direction). WeldTogether (default true) keeps adjacent faces together. EdgesAsNewBodies\n    makes separate bodies.\n  - \"fillHole\": one edge of each hole; SingleFace (default false) makes one face.\n  - \"insertEdge\": edges; Share (default 0.5) or Distance; BothSides, EdgeFlow, Crosses,\n    OneFace.\n  - \"planarize\": edges; Normal (default the best-fit plane), Adaptive, LockEnds (default true).\n  - \"smooth\": vertices; Mode \"smooth\" (default) | \"relax\"; Strength (0 to 1, default 0.1).\n  - \"thicken\": Distance, CreaseEdges.\n  - \"unweld\": edges.\n  - \"weld\": vertices or edges, and OtherPicks; Mode \"target\" (default) | \"midpoint\" |\n    \"tolerance\" with Tolerance.\n  - \"alignToCurve\": 3 or more adjacent vertices, to the curve AlignTarget. Projection is\n    \"closest\" (default) | \"normal\" | \"view\" (Direction); Distribution \"parameter\" (default) |\n    \"arcLength\" is for the last two; RangeStart and RangeEnd (default 0 and 1) are the used\n    part of the curve.\n  - \"alignToSurface\": 3 or more border vertices, to the surface AlignTarget. Projection is\n    \"closest\" (default) | \"x\" | \"y\" | \"z\".\n  - \"symmetryAlign\": puts the vertices in Tolerance (default \"1 mm\") of the plane on that\n    plane. Plane is a work plane (default the symmetry plane of the document).\n\nFor the two align tools, Align is \"controlCage\" (default) | \"limitSurface\", and Approximation\nis the degree 2 | 3 (default) | 5.\n```"]
+pub struct EditSubdiv {
+    pub operation: String => required("operation");
+    pub bodies: Option<Vec<String>> => required("bodies");
+    pub picks: Option<Vec<[i64; 2]>> => omitted("picks", "crate::json::slice_is_empty");
+    pub other_picks: Option<Vec<[i64; 2]>> => omitted("otherPicks", "crate::json::slice_is_empty");
+    pub keep_original: bool => omitted("keepOriginal", "crate::json::is_zero");
+    pub edge_loop: bool => omitted("edgeLoop", "crate::json::is_zero");
+    pub piece: Option<std::boxed::Box<i64>> => omitted("piece", "Option::is_none");
+    pub distance: String => omitted("distance", "crate::json::is_zero");
+    pub share: Option<std::boxed::Box<f64>> => omitted_finite("share", "Option::is_none");
+    pub divisions: i64 => omitted("divisions", "crate::json::is_zero");
+    pub crown: Option<std::boxed::Box<f64>> => omitted_finite("crown", "Option::is_none");
+    pub bridges_faces: bool => omitted("bridgesFaces", "crate::json::is_zero");
+    pub rotation: String => omitted("rotation", "crate::json::is_zero");
+    pub flip1: bool => omitted("flip1", "crate::json::is_zero");
+    pub flip2: bool => omitted("flip2", "crate::json::is_zero");
+    pub bridge_profile: String => omitted("bridgeProfile", "crate::json::is_zero");
+    pub path: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("path", "Option::is_none");
+    pub sharpness: Option<std::boxed::Box<f64>> => omitted_finite("sharpness", "Option::is_none");
+    pub cut_path: Option<Vec<crate::wire::featureargs::CagePathPoint>> => omitted("cutPath", "crate::json::slice_is_empty");
+    pub direction_type: String => omitted("directionType", "crate::json::is_zero");
+    pub direction: Option<Vec<f64>> => omitted_finite("direction", "crate::json::slice_is_empty");
+    pub weld_together: Option<std::boxed::Box<bool>> => omitted("weldTogether", "Option::is_none");
+    pub edges_as_new_bodies: bool => omitted("edgesAsNewBodies", "crate::json::is_zero");
+    pub single_face: bool => omitted("singleFace", "crate::json::is_zero");
+    pub both_sides: bool => omitted("bothSides", "crate::json::is_zero");
+    pub edge_flow: bool => omitted("edgeFlow", "crate::json::is_zero");
+    pub crosses: bool => omitted("crosses", "crate::json::is_zero");
+    pub one_face: bool => omitted("oneFace", "crate::json::is_zero");
+    pub normal: Option<Vec<f64>> => omitted_finite("normal", "crate::json::slice_is_empty");
+    pub adaptive: bool => omitted("adaptive", "crate::json::is_zero");
+    pub lock_ends: Option<std::boxed::Box<bool>> => omitted("lockEnds", "Option::is_none");
+    pub mode: String => omitted("mode", "crate::json::is_zero");
+    pub strength: Option<std::boxed::Box<f64>> => omitted_finite("strength", "Option::is_none");
+    pub crease_edges: bool => omitted("creaseEdges", "crate::json::is_zero");
+    pub tolerance: String => omitted("tolerance", "crate::json::is_zero");
+    pub align_target: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("alignTarget", "Option::is_none");
+    pub align: String => omitted("align", "crate::json::is_zero");
+    pub approximation: i64 => omitted("approximation", "crate::json::is_zero");
+    pub projection: String => omitted("projection", "crate::json::is_zero");
+    pub distribution: String => omitted("distribution", "crate::json::is_zero");
+    pub range_start: Option<std::boxed::Box<f64>> => omitted_finite("rangeStart", "Option::is_none");
+    pub range_end: Option<std::boxed::Box<f64>> => omitted_finite("rangeEnd", "Option::is_none");
+    pub plane: String => omitted("plane", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for EditSubdiv {
+    fn kind(&self) -> String {
+        "editSubdiv".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nEmboss raises or engraves a sketch profile (or text) on the model (KindEmboss).\n```"]
 pub struct Emboss {
     pub sketch_index: i64 => required("sketchIndex");
@@ -407,56 +461,4 @@ pub struct FlangeEdgeSet {
     pub edges: Option<Vec<String>> => required("edges");
     pub width: Option<std::boxed::Box<crate::wire::featureargs::FlangeWidthExtent>> => omitted("width", "Option::is_none");
 }
-}
-
-generated_dto! {
-#[doc = "```text\nFlangeWidthExtent bounds a flange's wall to part of its edge — a bracket tab on a long edge, or\na wall that stops short of the corners so the neighbouring flanges have somewhere to go (#1958).\nType picks which distances apply:\n\n  - \"edge\" (default) spans the whole edge and takes none;\n  - \"centered\" takes Width;\n  - \"offsets\" takes Offset (from the edge's start) and Offset2 (from its end);\n  - \"offsetWidth\" takes Offset and Width.\n\nthe reference CAD API's fifth extent, bounded by two referenced entities rather than by distances, is not\noffered: it needs vertex/plane reference binding the host does not have yet.\n```"]
-pub struct FlangeWidthExtent {
-    pub type_: String => omitted("type", "crate::json::is_zero");
-    pub width: String => omitted("width", "crate::json::is_zero");
-    pub offset: String => omitted("offset", "crate::json::is_zero");
-    pub offset2: String => omitted("offset2", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFreeformBox creates a freeform (T-spline) box primitive (KindFreeformBox).\n```"]
-pub struct FreeformBox {
-    pub size_x: String => omitted("sizeX", "crate::json::is_zero");
-    pub size_y: String => omitted("sizeY", "crate::json::is_zero");
-    pub size_z: String => omitted("sizeZ", "crate::json::is_zero");
-    pub level: i64 => omitted("level", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for FreeformBox {
-    fn kind(&self) -> String {
-        "freeformBox".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nFreeformPlane creates a freeform (T-spline) plane primitive (KindFreeformPlane).\n```"]
-pub struct FreeformPlane {
-    pub size_x: String => omitted("sizeX", "crate::json::is_zero");
-    pub size_y: String => omitted("sizeY", "crate::json::is_zero");
-    pub level: i64 => omitted("level", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for FreeformPlane {
-    fn kind(&self) -> String {
-        "freeformPlane".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nFreeformQuadBall creates a freeform (T-spline) quadball (sphere) primitive (KindFreeformQuadBall).\n```"]
-pub struct FreeformQuadBall {
-    pub radius: String => omitted("radius", "crate::json::is_zero");
-    pub level: i64 => omitted("level", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for FreeformQuadBall {
-    fn kind(&self) -> String {
-        "freeformQuadBall".into()
-    }
 }

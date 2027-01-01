@@ -37,6 +37,11 @@ fn featureargs_bridge_surface() {
 }
 
 #[test]
+fn featureargs_cage_path_point() {
+    super::check::<oblikovati_api::wire::featureargs::CagePathPoint>("featureargs.CagePathPoint");
+}
+
+#[test]
 fn featureargs_chamfer() {
     super::check::<oblikovati_api::wire::featureargs::Chamfer>("featureargs.Chamfer");
 }
@@ -157,6 +162,11 @@ fn featureargs_edit_point_curve() {
 }
 
 #[test]
+fn featureargs_edit_subdiv() {
+    super::check::<oblikovati_api::wire::featureargs::EditSubdiv>("featureargs.EditSubdiv");
+}
+
+#[test]
 fn featureargs_emboss() {
     super::check::<oblikovati_api::wire::featureargs::Emboss>("featureargs.Emboss");
 }
@@ -250,6 +260,56 @@ fn featureargs_freeform_box() {
 }
 
 #[test]
+fn featureargs_freeform_bridge() {
+    super::check::<oblikovati_api::wire::featureargs::FreeformBridge>("featureargs.FreeformBridge");
+}
+
+#[test]
+fn featureargs_freeform_convert() {
+    super::check::<oblikovati_api::wire::featureargs::FreeformConvert>(
+        "featureargs.FreeformConvert",
+    );
+}
+
+#[test]
+fn featureargs_freeform_cylinder() {
+    super::check::<oblikovati_api::wire::featureargs::FreeformCylinder>(
+        "featureargs.FreeformCylinder",
+    );
+}
+
+#[test]
+fn featureargs_freeform_face() {
+    super::check::<oblikovati_api::wire::featureargs::FreeformFace>("featureargs.FreeformFace");
+}
+
+#[test]
+fn featureargs_freeform_from_mesh() {
+    super::check::<oblikovati_api::wire::featureargs::FreeformFromMesh>(
+        "featureargs.FreeformFromMesh",
+    );
+}
+
+#[test]
+fn featureargs_freeform_insert_edge() {
+    super::check::<oblikovati_api::wire::featureargs::FreeformInsertEdge>(
+        "featureargs.FreeformInsertEdge",
+    );
+}
+
+#[test]
+fn featureargs_freeform_make_uniform() {
+    super::check::<oblikovati_api::wire::featureargs::FreeformMakeUniform>(
+        "featureargs.FreeformMakeUniform",
+    );
+}
+
+#[test]
+fn featureargs_freeform_mirror() {
+    super::check::<oblikovati_api::wire::featureargs::FreeformMirror>("featureargs.FreeformMirror");
+}
+
+#[test]
 fn featureargs_freeform_plane() {
     super::check::<oblikovati_api::wire::featureargs::FreeformPlane>("featureargs.FreeformPlane");
 }
@@ -262,63 +322,13 @@ fn featureargs_freeform_quad_ball() {
 }
 
 #[test]
-fn featureargs_full_round_fillet() {
-    super::check::<oblikovati_api::wire::featureargs::FullRoundFillet>(
-        "featureargs.FullRoundFillet",
+fn featureargs_freeform_sphere() {
+    super::check::<oblikovati_api::wire::featureargs::FreeformSphere>("featureargs.FreeformSphere");
+}
+
+#[test]
+fn featureargs_freeform_subdivide() {
+    super::check::<oblikovati_api::wire::featureargs::FreeformSubdivide>(
+        "featureargs.FreeformSubdivide",
     );
-}
-
-#[test]
-fn featureargs_geom_edge_sel() {
-    super::check::<oblikovati_api::wire::featureargs::GeomEdgeSel>("featureargs.GeomEdgeSel");
-}
-
-#[test]
-fn featureargs_geom_face_sel() {
-    super::check::<oblikovati_api::wire::featureargs::GeomFaceSel>("featureargs.GeomFaceSel");
-}
-
-#[test]
-fn featureargs_grill() {
-    super::check::<oblikovati_api::wire::featureargs::Grill>("featureargs.Grill");
-}
-
-#[test]
-fn featureargs_hole() {
-    super::check::<oblikovati_api::wire::featureargs::Hole>("featureargs.Hole");
-}
-
-#[test]
-fn featureargs_hole_clearance() {
-    super::check::<oblikovati_api::wire::featureargs::HoleClearance>("featureargs.HoleClearance");
-}
-
-#[test]
-fn featureargs_hull() {
-    super::check::<oblikovati_api::wire::featureargs::Hull>("featureargs.Hull");
-}
-
-#[test]
-fn featureargs_keypoint_curve() {
-    super::check::<oblikovati_api::wire::featureargs::KeypointCurve>("featureargs.KeypointCurve");
-}
-
-#[test]
-fn featureargs_lip() {
-    super::check::<oblikovati_api::wire::featureargs::Lip>("featureargs.Lip");
-}
-
-#[test]
-fn featureargs_loft() {
-    super::check::<oblikovati_api::wire::featureargs::Loft>("featureargs.Loft");
-}
-
-#[test]
-fn featureargs_loft_area_stop() {
-    super::check::<oblikovati_api::wire::featureargs::LoftAreaStop>("featureargs.LoftAreaStop");
-}
-
-#[test]
-fn featureargs_loft_end() {
-    super::check::<oblikovati_api::wire::featureargs::LoftEnd>("featureargs.LoftEnd");
 }

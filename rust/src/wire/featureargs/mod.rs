@@ -15,3 +15,5 @@ mod bindings_004;
 pub use bindings_004::*;
 mod bindings_005;
 pub use bindings_005::*;
+mod bindings_006;
+pub use bindings_006::*;

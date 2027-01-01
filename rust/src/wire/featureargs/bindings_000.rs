@@ -151,6 +151,14 @@ impl crate::wire::featureargs::Arg for BridgeSurface {
 }
 
 generated_dto! {
+#[doc = "```text\nCagePathPoint is the part At (0 to 1) of the cage edge Edge.\n```"]
+pub struct CagePathPoint {
+    pub edge: i64 => required("edge");
+    pub at: f64 => finite("at");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nChamfer bevels picked edges of a body by a setback distance (KindChamfer).\n```"]
 pub struct Chamfer {
     pub edge_refs: Option<Vec<String>> => required("edgeRefs");
