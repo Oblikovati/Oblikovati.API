@@ -303,6 +303,21 @@ impl crate::wire::featureargs::Arg for Chamfer {
 }
 
 generated_dto! {
+#[doc = "```text\nCloseObject closes or opens Target, a curve with 3 or more control points or a surface without\ntrims (KindCloseObject). Direction is \"u\" | \"v\", and is necessary for a surface. Operation is\n\"auto\" (default; an open object closes, and a periodic one opens) | \"close\" | \"open\".\nPreserveShape adds a span with a G2 joint, thus the old part keeps its shape.\n```"]
+pub struct CloseObject {
+    pub target: crate::wire::featureargs::SurfacingEntityRef => required("target");
+    pub direction: String => omitted("direction", "crate::json::is_zero");
+    pub operation: String => omitted("operation", "crate::json::is_zero");
+    pub preserve_shape: bool => omitted("preserveShape", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for CloseObject {
+    fn kind(&self) -> String {
+        "closeObject".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nCoil sweeps a profile along a helix about an axis (KindCoil). Two of pitch/revolutions/\nheight fix the helix (#316); Type \"spiral\" sweeps a flat spiral instead (#1883).\n```"]
 pub struct Coil {
     pub sketch_index: i64 => required("sketchIndex");
@@ -349,6 +364,37 @@ impl crate::wire::featureargs::Arg for Combine {
 }
 
 generated_dto! {
+#[doc = "```text\nCombineSurfaces replaces 2 or more Surfaces by one fitted surface (KindCombineSurfaces). It is\nnot [Combine], the boolean of solids. The outline of the surfaces has four sides; a turn of\nmore than 30 deg is a corner. Edge 1 is the one at the smallest U, and the next edges go\ncounter-clockwise.\n\nDegreeU, DegreeV (1 to 11, default 3), SpansU, and SpansV (1 to 100, default 3) divide the\nresult. CVGuideEdge (1 to 4, 0 = none) is the edge that the rows of control points follow.\nSmoothU and SmoothV are 0 to 1. AutoSmoothU and AutoSmoothV use the largest smoothing with a\ndeviation up to MaxSmoothingDeviation (0.0001 to 10 mm, default \"1 mm\"). Extend has a length\nfor each edge (-100 to 100 mm). LockU and LockV keep the parameters of the inputs. BezierStrips\nmakes one surface for each span. NormalFlipped turns the normal. HideInputs defaults to true.\nUseConstructionOptions (default true) uses the tolerances of the document; false needs\nTolerances. The panel uses ShowDeviation.\n```"]
+pub struct CombineSurfaces {
+    pub surfaces: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => required("surfaces");
+    pub degree_u: i64 => omitted("degreeU", "crate::json::is_zero");
+    pub degree_v: i64 => omitted("degreeV", "crate::json::is_zero");
+    pub spans_u: i64 => omitted("spansU", "crate::json::is_zero");
+    pub spans_v: i64 => omitted("spansV", "crate::json::is_zero");
+    pub cv_guide_edge: i64 => omitted("cvGuideEdge", "crate::json::is_zero");
+    pub smooth_u: f64 => omitted_finite("smoothU", "crate::json::is_zero");
+    pub smooth_v: f64 => omitted_finite("smoothV", "crate::json::is_zero");
+    pub auto_smooth_u: bool => omitted("autoSmoothU", "crate::json::is_zero");
+    pub auto_smooth_v: bool => omitted("autoSmoothV", "crate::json::is_zero");
+    pub max_smoothing_deviation: String => omitted("maxSmoothingDeviation", "crate::json::is_zero");
+    pub extend: Option<Vec<String>> => omitted("extend", "crate::json::slice_is_empty");
+    pub lock_u: bool => omitted("lockU", "crate::json::is_zero");
+    pub lock_v: bool => omitted("lockV", "crate::json::is_zero");
+    pub bezier_strips: bool => omitted("bezierStrips", "crate::json::is_zero");
+    pub normal_flipped: bool => omitted("normalFlipped", "crate::json::is_zero");
+    pub hide_inputs: Option<std::boxed::Box<bool>> => omitted("hideInputs", "Option::is_none");
+    pub use_construction_options: Option<std::boxed::Box<bool>> => omitted("useConstructionOptions", "Option::is_none");
+    pub tolerances: Option<std::boxed::Box<crate::wire::featureargs::BuildTolerances>> => omitted("tolerances", "Option::is_none");
+    pub show_deviation: bool => omitted("showDeviation", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for CombineSurfaces {
+    fn kind(&self) -> String {
+        "combineSurfaces".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nContourSections makes the section curves of surfaces at parallel planes as one feature\n(KindContourSections). The planes come from PlaneRef (a work plane or a planar face), or from\nOrigin [x,y,z] cm (default the origin) and Normal (default +Z); do not give both. The planes\nare StepSize (default \"10 mm\") apart along the normal. PlaneCount (default 1) starts at the\norigin; RangeStart with RangeEnd replaces it, and both ends of the range can have a plane.\nThe curves of each plane are in SurfaceReport.Sections of the outputs.\n```"]
 pub struct ContourSections {
     pub surfaces: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => required("surfaces");
@@ -368,6 +414,35 @@ impl crate::wire::featureargs::Arg for ContourSections {
 }
 
 generated_dto! {
+#[doc = "```text\nConvertSurface changes the form of Targets, which are surfaces (KindConvertSurface). Operation\nselects the other inputs. KeepOriginals (default true) is not for \"planarizeHull\".\n\n  - \"toBezier\": makes one surface for each span, and keeps the trims.\n  - \"trimConvert\": makes a surface without trims from a region with four sides and no hole.\n    DegreeU, DegreeV (1 to 9, default 3), SpansU, SpansV (1 to 100, default 5), SwapUV, and\n    Extend.\n  - \"planarizeHull\": puts rows of control points into a plane. HullType is \"single\" (default;\n    the row Row of RowDirection \"u\", default, or \"v\") | \"uAndV\" (Iterations, 1 to 20, default\n    3) | \"allU\" | \"allV\". Plane is \"direction\" (default; PlaneNormal) | \"bestFit\" | \"workPlane\"\n    (PlaneRef). Projection is \"adaptive\" (default) | \"closestPoint\" | \"closestBoundary\".\n    IncludeEdges also moves the rows at the edges.\n```"]
+pub struct ConvertSurface {
+    pub operation: String => required("operation");
+    pub targets: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => required("targets");
+    pub keep_originals: Option<std::boxed::Box<bool>> => omitted("keepOriginals", "Option::is_none");
+    pub degree_u: i64 => omitted("degreeU", "crate::json::is_zero");
+    pub degree_v: i64 => omitted("degreeV", "crate::json::is_zero");
+    pub spans_u: i64 => omitted("spansU", "crate::json::is_zero");
+    pub spans_v: i64 => omitted("spansV", "crate::json::is_zero");
+    pub swap_uv: bool => omitted("swapUv", "crate::json::is_zero");
+    pub extend: bool => omitted("extend", "crate::json::is_zero");
+    pub hull_type: String => omitted("hullType", "crate::json::is_zero");
+    pub row_direction: String => omitted("rowDirection", "crate::json::is_zero");
+    pub row: i64 => omitted("row", "crate::json::is_zero");
+    pub plane: String => omitted("plane", "crate::json::is_zero");
+    pub plane_normal: Option<Vec<f64>> => omitted_finite("planeNormal", "crate::json::slice_is_empty");
+    pub plane_ref: String => omitted("planeRef", "crate::json::is_zero");
+    pub projection: String => omitted("projection", "crate::json::is_zero");
+    pub iterations: i64 => omitted("iterations", "crate::json::is_zero");
+    pub include_edges: bool => omitted("includeEdges", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for ConvertSurface {
+    fn kind(&self) -> String {
+        "convertSurface".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nConvertToBaseFeature explicitly bakes a procedural body into a\nNonParametricBaseFeature (ADR-0044) when intentional history removal is\nrequested (KindConvertToBaseFeature).\n```"]
 pub struct ConvertToBaseFeature {
     pub body_key: String => required("bodyKey");
@@ -379,70 +454,4 @@ impl crate::wire::featureargs::Arg for ConvertToBaseFeature {
     fn kind(&self) -> String {
         "convertToBaseFeature".into()
     }
-}
-
-generated_dto! {
-#[doc = "```text\nCopyObject copies bodies as a base feature (KindCopyObject). Output is \"surface\" (default) |\n\"composite\" | \"join\" (to TargetBodyKey). DeleteOriginal removes the sources.\n```"]
-pub struct CopyObject {
-    pub body_keys: Option<Vec<String>> => required("bodyKeys");
-    pub output: String => omitted("output", "crate::json::is_zero");
-    pub target_body_key: String => omitted("targetBodyKey", "crate::json::is_zero");
-    pub delete_original: bool => omitted("deleteOriginal", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for CopyObject {
-    fn kind(&self) -> String {
-        "copyObject".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nCoreCavity splits the body at a parting plane into core and cavity tooling (KindCoreCavity).\n```"]
-pub struct CoreCavity {
-    pub axis: String => omitted("axis", "crate::json::is_zero");
-    pub position: String => required("position");
-    pub shrinkage: f64 => omitted_finite("shrinkage", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for CoreCavity {
-    fn kind(&self) -> String {
-        "coreCavity".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nCornerBlend fills the corner where 3 or 4 Blends meet (KindCornerBlend). With 3 blends,\nBaseSurface is necessary; with 4 it is refused. The blends must meet within 0.01 mm. To delete\nthe feature gives the blends their own trims again.\n\nContinuity is \"g1\" (default) | \"g2\". The base curve is BaseCurveType \"freeform\" (default) |\n\"fillet\" (BaseRadius, 0.001 to 10000 mm, default \"10 mm\"). A free base curve starts at\nSideAParam and ends at SideBParam (0 to 1, default 0.5). BaseBlendControl is \"formFactor\"\n(default; FormFactor, 0.1 to 10, default \"1\") | \"shape\" (SideAShape and SideBShape, more than\n0, default \"1\"; LockShape, default true, changes the two together). AlignBaseEdge and\nPlanarizeUHull make the base regular. EdgeShapes are the scales at the 4 sides of 4 blends\n(default 1). Structure defaults to degree 5 and one span. TrimType is \"auto\" (default) |\n\"curvesOnSurface\" | \"off\".\n```"]
-pub struct CornerBlend {
-    pub blends: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => required("blends");
-    pub base_surface: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("baseSurface", "Option::is_none");
-    pub continuity: String => omitted("continuity", "crate::json::is_zero");
-    pub base_curve_type: String => omitted("baseCurveType", "crate::json::is_zero");
-    pub base_blend_control: String => omitted("baseBlendControl", "crate::json::is_zero");
-    pub form_factor: String => omitted("formFactor", "crate::json::is_zero");
-    pub side_a_param: Option<std::boxed::Box<f64>> => omitted_finite("sideAParam", "Option::is_none");
-    pub side_b_param: Option<std::boxed::Box<f64>> => omitted_finite("sideBParam", "Option::is_none");
-    pub side_a_shape: String => omitted("sideAShape", "crate::json::is_zero");
-    pub side_b_shape: String => omitted("sideBShape", "crate::json::is_zero");
-    pub lock_shape: Option<std::boxed::Box<bool>> => omitted("lockShape", "Option::is_none");
-    pub base_radius: String => omitted("baseRadius", "crate::json::is_zero");
-    pub align_base_edge: bool => omitted("alignBaseEdge", "crate::json::is_zero");
-    pub planarize_u_hull: bool => omitted("planarizeUHull", "crate::json::is_zero");
-    pub edge_shapes: Option<Vec<f64>> => omitted_finite("edgeShapes", "crate::json::slice_is_empty");
-    pub structure: Option<std::boxed::Box<crate::wire::featureargs::SurfaceStructure>> => omitted("structure", "Option::is_none");
-    pub trim_type: String => omitted("trimType", "crate::json::is_zero");
-    pub tolerances: Option<std::boxed::Box<crate::wire::featureargs::BuildTolerances>> => omitted("tolerances", "Option::is_none");
-}
-}
-impl crate::wire::featureargs::Arg for CornerBlend {
-    fn kind(&self) -> String {
-        "cornerBlend".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nCornerRoundEdgeSet is one radius group of a multi-set corner round (#1967).\n```"]
-pub struct CornerRoundEdgeSet {
-    pub edges: Option<Vec<String>> => required("edges");
-    pub radius: String => required("radius");
-}
 }

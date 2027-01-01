@@ -65,6 +65,10 @@ func All() []Arg {
 	args = append(args, cornerBlendArgs...)
 	args = append(args, boundarySurfaceArgs...)
 	args = append(args, seamArgs...)
+	args = append(args, meshCurveArgs...)
+	args = append(args, conversionArgs...)
+	args = append(args, objectPatternArgs...)
+	args = append(args, surfaceCurveArgs...)
 	return args
 }
 

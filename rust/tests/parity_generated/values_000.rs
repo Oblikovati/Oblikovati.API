@@ -83,6 +83,11 @@ fn featureargs_chamfer() {
 }
 
 #[test]
+fn featureargs_close_object() {
+    super::check::<oblikovati_api::wire::featureargs::CloseObject>("featureargs.CloseObject");
+}
+
+#[test]
 fn featureargs_coil() {
     super::check::<oblikovati_api::wire::featureargs::Coil>("featureargs.Coil");
 }
@@ -93,10 +98,22 @@ fn featureargs_combine() {
 }
 
 #[test]
+fn featureargs_combine_surfaces() {
+    super::check::<oblikovati_api::wire::featureargs::CombineSurfaces>(
+        "featureargs.CombineSurfaces",
+    );
+}
+
+#[test]
 fn featureargs_contour_sections() {
     super::check::<oblikovati_api::wire::featureargs::ContourSections>(
         "featureargs.ContourSections",
     );
+}
+
+#[test]
+fn featureargs_convert_surface() {
+    super::check::<oblikovati_api::wire::featureargs::ConvertSurface>("featureargs.ConvertSurface");
 }
 
 #[test]
@@ -126,6 +143,11 @@ fn featureargs_corner_round_edge_set() {
     super::check::<oblikovati_api::wire::featureargs::CornerRoundEdgeSet>(
         "featureargs.CornerRoundEdgeSet",
     );
+}
+
+#[test]
+fn featureargs_create_mesh() {
+    super::check::<oblikovati_api::wire::featureargs::CreateMesh>("featureargs.CreateMesh");
 }
 
 #[test]
@@ -267,6 +289,13 @@ fn featureargs_fair_surface() {
 }
 
 #[test]
+fn featureargs_feature_modifier() {
+    super::check::<oblikovati_api::wire::featureargs::FeatureModifier>(
+        "featureargs.FeatureModifier",
+    );
+}
+
+#[test]
 fn featureargs_fill_surface() {
     super::check::<oblikovati_api::wire::featureargs::FillSurface>("featureargs.FillSurface");
 }
@@ -298,31 +327,4 @@ fn featureargs_fillet_radius_point() {
     super::check::<oblikovati_api::wire::featureargs::FilletRadiusPoint>(
         "featureargs.FilletRadiusPoint",
     );
-}
-
-#[test]
-fn featureargs_fillet_radius_station() {
-    super::check::<oblikovati_api::wire::featureargs::FilletRadiusStation>(
-        "featureargs.FilletRadiusStation",
-    );
-}
-
-#[test]
-fn featureargs_fit_mesh_face() {
-    super::check::<oblikovati_api::wire::featureargs::FitMeshFace>("featureargs.FitMeshFace");
-}
-
-#[test]
-fn featureargs_fit_surface() {
-    super::check::<oblikovati_api::wire::featureargs::FitSurface>("featureargs.FitSurface");
-}
-
-#[test]
-fn featureargs_flange_edge_set() {
-    super::check::<oblikovati_api::wire::featureargs::FlangeEdgeSet>("featureargs.FlangeEdgeSet");
-}
-
-#[test]
-fn featureargs_flange_section() {
-    super::check::<oblikovati_api::wire::featureargs::FlangeSection>("featureargs.FlangeSection");
 }
