@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup7 = []fixtureType{
+	{"wire.AssemblyFeaturesChangedEvent", reflect.TypeFor[wire.AssemblyFeaturesChangedEvent]()},
+	{"wire.AssemblyFeaturesResult", reflect.TypeFor[wire.AssemblyFeaturesResult]()},
+	{"wire.AssemblyHealthResult", reflect.TypeFor[wire.AssemblyHealthResult]()},
+	{"wire.AssemblyJointResult", reflect.TypeFor[wire.AssemblyJointResult]()},
+	{"wire.AssemblyJointsResult", reflect.TypeFor[wire.AssemblyJointsResult]()},
 	{"wire.AssemblyOptions", reflect.TypeFor[wire.AssemblyOptions]()},
 	{"wire.AssemblyOptionsResult", reflect.TypeFor[wire.AssemblyOptionsResult]()},
 	{"wire.AssetRefArgs", reflect.TypeFor[wire.AssetRefArgs]()},
@@ -84,9 +89,4 @@ var fixtureGroup7 = []fixtureType{
 	{"wire.BrepOffsetFacesArgs", reflect.TypeFor[wire.BrepOffsetFacesArgs]()},
 	{"wire.BrepRuledSurfaceArgs", reflect.TypeFor[wire.BrepRuledSurfaceArgs]()},
 	{"wire.BrepSectionArgs", reflect.TypeFor[wire.BrepSectionArgs]()},
-	{"wire.BrepSilhouetteArgs", reflect.TypeFor[wire.BrepSilhouetteArgs]()},
-	{"wire.BrepSplitFacesArgs", reflect.TypeFor[wire.BrepSplitFacesArgs]()},
-	{"wire.BrepSplitFacesResult", reflect.TypeFor[wire.BrepSplitFacesResult]()},
-	{"wire.BrepStitchArgs", reflect.TypeFor[wire.BrepStitchArgs]()},
-	{"wire.BrepToDefinitionArgs", reflect.TypeFor[wire.BrepToDefinitionArgs]()},
 }

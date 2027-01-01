@@ -104,6 +104,57 @@ impl crate::wire::featureargs::Arg for EditCurve {
 }
 
 generated_dto! {
+#[doc = "```text\nEditMesh makes a changed mesh from Surface (KindEditMesh). Operation selects the other inputs,\nand an argument of another operation is refused. KeepOriginal keeps the source, for \"cut\" and\n\"subset\".\n\n  - \"convert\": a mesh from a surface.\n  - \"fillHoles\": Quality \"faired\" (default) | \"flat\"; HoleSize is the largest number of edges\n    of a hole that is filled (default 0 = all holes).\n  - \"smooth\": Passes (default 3), Strength (default 0.5), PreserveFeatures, FixBoundaries\n    (default true), MaxMovement, Region with Radius as the width of its soft border.\n  - \"reduce\": one of Triangles (default 100), Percent (1 to 99), Deviation (default \"0.05 mm\").\n  - \"offset\": Distance, and Output \"offset\" (default) | \"solid\".\n  - \"weld\": joins vertices in Tolerance (default \"0.01 mm\").\n  - \"stitch\": joins borders in Tolerance (default \"0.5 mm\").\n  - \"merge\": one mesh from Surfaces (2 or more).\n  - \"reverse\": turns Component (from 1; 0 = all), or the connected part at the point Near.\n  - \"repair\": CheckFolded and CheckCrossings add these checks; OnlyCheck changes nothing.\n  - \"patch\": fills the holes with triangles of MaxEdgeLength (default \"10 mm\") in Tolerance\n    (default \"0.5 mm\"). Borders selects holes, from 0 (empty = all).\n  - \"cut\": by Curve, along Direction when the curve is not on the mesh. Piece is 0 | 1, and\n    absent keeps both. KeepHistory (default true) follows the sources.\n  - \"subset\": the triangles of Region; Piece and KeepOriginal as for \"cut\".\n  - \"delete\": removes the triangles of Region.\n  - \"position\": moves the mesh to the mesh Target. PointPairs (0, or 3 and more) give the\n    start; MaxIterations (1 to 1000, default 50) and Tolerance (default \"0.000001 mm\") end the\n    search.\n  - \"bridge\": joins the border runs FirstRun and SecondRun (vertex numbers, from 0) with Spans\n    rows (1 to 20, default 1).\n  - \"reconstructEdges\": makes a sharp edge again in Region. EdgeDistance (default \"10 mm\") and\n    SamplingFactor (0.1 to 10, default 0.5) control the supports. CreateFillet makes a fillet\n    with Radius (default \"1 mm\") and FilletType \"circular\" (default) | \"conic\".\n```"]
+pub struct EditMesh {
+    pub operation: String => required("operation");
+    pub surface: String => omitted("surface", "crate::json::is_zero");
+    pub surfaces: Option<Vec<String>> => omitted("surfaces", "crate::json::slice_is_empty");
+    pub region: Option<std::boxed::Box<crate::wire::featureargs::MeshRegion>> => omitted("region", "Option::is_none");
+    pub keep_original: bool => omitted("keepOriginal", "crate::json::is_zero");
+    pub keep_history: Option<std::boxed::Box<bool>> => omitted("keepHistory", "Option::is_none");
+    pub tolerance: String => omitted("tolerance", "crate::json::is_zero");
+    pub quality: String => omitted("quality", "crate::json::is_zero");
+    pub hole_size: i64 => omitted("holeSize", "crate::json::is_zero");
+    pub passes: i64 => omitted("passes", "crate::json::is_zero");
+    pub strength: Option<std::boxed::Box<f64>> => omitted_finite("strength", "Option::is_none");
+    pub preserve_features: bool => omitted("preserveFeatures", "crate::json::is_zero");
+    pub fix_boundaries: Option<std::boxed::Box<bool>> => omitted("fixBoundaries", "Option::is_none");
+    pub max_movement: String => omitted("maxMovement", "crate::json::is_zero");
+    pub radius: String => omitted("radius", "crate::json::is_zero");
+    pub triangles: i64 => omitted("triangles", "crate::json::is_zero");
+    pub percent: i64 => omitted("percent", "crate::json::is_zero");
+    pub deviation: String => omitted("deviation", "crate::json::is_zero");
+    pub distance: String => omitted("distance", "crate::json::is_zero");
+    pub output: String => omitted("output", "crate::json::is_zero");
+    pub component: i64 => omitted("component", "crate::json::is_zero");
+    pub near: Option<Vec<f64>> => omitted_finite("near", "crate::json::slice_is_empty");
+    pub only_check: bool => omitted("onlyCheck", "crate::json::is_zero");
+    pub check_folded: bool => omitted("checkFolded", "crate::json::is_zero");
+    pub check_crossings: bool => omitted("checkCrossings", "crate::json::is_zero");
+    pub max_edge_length: String => omitted("maxEdgeLength", "crate::json::is_zero");
+    pub borders: Option<Vec<i64>> => omitted("borders", "crate::json::slice_is_empty");
+    pub curve: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("curve", "Option::is_none");
+    pub direction: Option<Vec<f64>> => omitted_finite("direction", "crate::json::slice_is_empty");
+    pub piece: Option<std::boxed::Box<i64>> => omitted("piece", "Option::is_none");
+    pub target: String => omitted("target", "crate::json::is_zero");
+    pub point_pairs: Option<Vec<crate::wire::featureargs::MeshPointPair>> => omitted("pointPairs", "crate::json::slice_is_empty");
+    pub max_iterations: i64 => omitted("maxIterations", "crate::json::is_zero");
+    pub first_run: Option<Vec<i64>> => omitted("firstRun", "crate::json::slice_is_empty");
+    pub second_run: Option<Vec<i64>> => omitted("secondRun", "crate::json::slice_is_empty");
+    pub spans: i64 => omitted("spans", "crate::json::is_zero");
+    pub edge_distance: String => omitted("edgeDistance", "crate::json::is_zero");
+    pub sampling_factor: f64 => omitted_finite("samplingFactor", "crate::json::is_zero");
+    pub create_fillet: bool => omitted("createFillet", "crate::json::is_zero");
+    pub fillet_type: String => omitted("filletType", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for EditMesh {
+    fn kind(&self) -> String {
+        "editMesh".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nEditPointCurve authors a 3D NURBS curve interpolating explicit edit points\nin database units (cm) (KindEditPointCurve). Parametrization is \"uniform\" |\n\"chord\" | \"centripetal\" (explicitly modeled to prevent interpolation drift).\n```"]
 pub struct EditPointCurve {
     pub degree: i64 => omitted("degree", "crate::json::is_zero");
@@ -321,6 +372,21 @@ pub struct FilletRadiusStation {
 }
 
 generated_dto! {
+#[doc = "```text\nFitMeshFace makes a face from a region of a mesh (KindFitMeshFace). The region grows from\nFacetRefs while the triangles are in Tolerance of the face. FaceType is \"automatic\" (default) |\n\"plane\" | \"cylinder\" | \"cone\" | \"sphere\". BrushSize (default 1) is the number of rings of\ntriangles that each reference selects.\n```"]
+pub struct FitMeshFace {
+    pub facet_refs: Option<Vec<String>> => required("facetRefs");
+    pub face_type: String => omitted("faceType", "crate::json::is_zero");
+    pub brush_size: i64 => omitted("brushSize", "crate::json::is_zero");
+    pub tolerance: String => required("tolerance");
+}
+}
+impl crate::wire::featureargs::Arg for FitMeshFace {
+    fn kind(&self) -> String {
+        "fitMeshFace".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nFitSurface fits a clean Class-A NURBS surface to a named point cloud's cropped region\n(KindFitSurface).\n```"]
 pub struct FitSurface {
     pub cloud: String => required("cloud");
@@ -392,49 +458,5 @@ pub struct FreeformQuadBall {
 impl crate::wire::featureargs::Arg for FreeformQuadBall {
     fn kind(&self) -> String {
         "freeformQuadBall".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nFullRoundFillet replaces a center face with a full round tangent to two parallel side faces\n(KindFullRoundFillet).\n```"]
-pub struct FullRoundFillet {
-    pub side1_ref: String => required("side1Ref");
-    pub center_ref: String => required("centerRef");
-    pub side2_ref: String => required("side2Ref");
-}
-}
-impl crate::wire::featureargs::Arg for FullRoundFillet {
-    fn kind(&self) -> String {
-        "fullRoundFillet".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nGeomEdgeSel selects an edge by its GEOMETRY — midpoint and direction in model-space\n(cm / unit) — the edge counterpart of [GeomFaceSel] (see there for why geometry beats a\nreference key). Midpoint is [x, y, z] cm; Direction is the unit tangent [x, y, z].\n```"]
-pub struct GeomEdgeSel {
-    pub midpoint: Option<Vec<f64>> => finite("midpoint");
-    pub direction: Option<Vec<f64>> => finite("direction");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGeomFaceSel selects a face by its GEOMETRY — centroid and outward normal in model-space\n(cm / unit) — instead of by a reference key. An external author (e.g. an exporter) cannot\nmint the host's lineage reference keys, and a key located at author time does not survive\nthe feature's own recompute (the base solid re-mints lineage), so geometry is the stable\nselector: the host rebinds it to a body face on every recompute (ADR-0040). Centroid is\n[x, y, z] cm; Normal is the outward unit normal [x, y, z].\n```"]
-pub struct GeomFaceSel {
-    pub centroid: Option<Vec<f64>> => finite("centroid");
-    pub normal: Option<Vec<f64>> => finite("normal");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGrill cuts a ventilation grill bridged by the boundary profile's rib/spar/island structure (KindGrill).\n```"]
-pub struct Grill {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub boundaries: Option<Vec<i64>> => required("boundaries");
-    pub draft: f64 => finite("draft");
-}
-}
-impl crate::wire::featureargs::Arg for Grill {
-    fn kind(&self) -> String {
-        "grill".into()
     }
 }

@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup18 = []fixtureType{
+	{"wire.Sketch3DInfo", reflect.TypeFor[wire.Sketch3DInfo]()},
+	{"wire.SketchArgs", reflect.TypeFor[wire.SketchArgs]()},
+	{"wire.SketchAxisAlignment", reflect.TypeFor[wire.SketchAxisAlignment]()},
+	{"wire.SketchBlockDefinitionInfo", reflect.TypeFor[wire.SketchBlockDefinitionInfo]()},
+	{"wire.SketchBlockInfo", reflect.TypeFor[wire.SketchBlockInfo]()},
 	{"wire.SketchCoordinateFrameArgs", reflect.TypeFor[wire.SketchCoordinateFrameArgs]()},
 	{"wire.SketchCoordinateFrameEdit", reflect.TypeFor[wire.SketchCoordinateFrameEdit]()},
 	{"wire.SketchCoordinateFrameView", reflect.TypeFor[wire.SketchCoordinateFrameView]()},
@@ -84,9 +89,4 @@ var fixtureGroup18 = []fixtureType{
 	{"wire.Transform3DResult", reflect.TypeFor[wire.Transform3DResult]()},
 	{"wire.TransformOccurrenceArgs", reflect.TypeFor[wire.TransformOccurrenceArgs]()},
 	{"wire.TransformSketchArgs", reflect.TypeFor[wire.TransformSketchArgs]()},
-	{"wire.TransformSketchResult", reflect.TypeFor[wire.TransformSketchResult]()},
-	{"wire.TreeNode", reflect.TypeFor[wire.TreeNode]()},
-	{"wire.TriadDragEvent", reflect.TypeFor[wire.TriadDragEvent]()},
-	{"wire.TriadSegmentEvent", reflect.TypeFor[wire.TriadSegmentEvent]()},
-	{"wire.TriadSpec", reflect.TypeFor[wire.TriadSpec]()},
 }

@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup2 = []fixtureType{
+	{"types.BaseViewOrientation", reflect.TypeFor[types.BaseViewOrientation]()},
+	{"types.BendPartType", reflect.TypeFor[types.BendPartType]()},
+	{"types.BendTransition", reflect.TypeFor[types.BendTransition]()},
+	{"types.BooleanType", reflect.TypeFor[types.BooleanType]()},
+	{"types.BorderLabelMode", reflect.TypeFor[types.BorderLabelMode]()},
 	{"types.Box", reflect.TypeFor[types.Box]()},
 	{"types.Box2d", reflect.TypeFor[types.Box2d]()},
 	{"types.BreakOrientation", reflect.TypeFor[types.BreakOrientation]()},
@@ -84,9 +89,4 @@ var fixtureGroup2 = []fixtureType{
 	{"types.DrawingViewAlignment", reflect.TypeFor[types.DrawingViewAlignment]()},
 	{"types.DrawingViewStyle", reflect.TypeFor[types.DrawingViewStyle]()},
 	{"types.DrawingViewType", reflect.TypeFor[types.DrawingViewType]()},
-	{"types.DriveVariable", reflect.TypeFor[types.DriveVariable]()},
-	{"types.EdgeCollectionKind", reflect.TypeFor[types.EdgeCollectionKind]()},
-	{"types.Electrical", reflect.TypeFor[types.Electrical]()},
-	{"types.Environment", reflect.TypeFor[types.Environment]()},
-	{"types.ExchangeFormat", reflect.TypeFor[types.ExchangeFormat]()},
 }

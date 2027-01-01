@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup13 = []fixtureType{
+	{"wire.ListDrawingViewsResult", reflect.TypeFor[wire.ListDrawingViewsResult]()},
+	{"wire.ListEnvironmentsResult", reflect.TypeFor[wire.ListEnvironmentsResult]()},
+	{"wire.ListErrorsResult", reflect.TypeFor[wire.ListErrorsResult]()},
+	{"wire.ListFeatureKindsResult", reflect.TypeFor[wire.ListFeatureKindsResult]()},
+	{"wire.ListFileReferencesResult", reflect.TypeFor[wire.ListFileReferencesResult]()},
 	{"wire.ListFontsResult", reflect.TypeFor[wire.ListFontsResult]()},
 	{"wire.ListHighlightSetsResult", reflect.TypeFor[wire.ListHighlightSetsResult]()},
 	{"wire.ListMaterialsResult", reflect.TypeFor[wire.ListMaterialsResult]()},
@@ -84,9 +89,4 @@ var fixtureGroup13 = []fixtureType{
 	{"wire.ModelChangedEvent", reflect.TypeFor[wire.ModelChangedEvent]()},
 	{"wire.ModelHealthArgs", reflect.TypeFor[wire.ModelHealthArgs]()},
 	{"wire.ModelHealthResult", reflect.TypeFor[wire.ModelHealthResult]()},
-	{"wire.ModelStateInfo", reflect.TypeFor[wire.ModelStateInfo]()},
-	{"wire.ModelStateNameArgs", reflect.TypeFor[wire.ModelStateNameArgs]()},
-	{"wire.ModelStateResult", reflect.TypeFor[wire.ModelStateResult]()},
-	{"wire.ModelStateTableColumnRef", reflect.TypeFor[wire.ModelStateTableColumnRef]()},
-	{"wire.ModelStateTableCreatedRow", reflect.TypeFor[wire.ModelStateTableCreatedRow]()},
 }

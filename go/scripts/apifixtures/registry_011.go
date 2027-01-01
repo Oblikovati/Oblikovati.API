@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup11 = []fixtureType{
+	{"wire.ExplodeSketchBlockResult", reflect.TypeFor[wire.ExplodeSketchBlockResult]()},
+	{"wire.ExportDXFArgs", reflect.TypeFor[wire.ExportDXFArgs]()},
+	{"wire.ExportDXFResult", reflect.TypeFor[wire.ExportDXFResult]()},
+	{"wire.ExportDrawingDXFArgs", reflect.TypeFor[wire.ExportDrawingDXFArgs]()},
+	{"wire.ExportDrawingDXFResult", reflect.TypeFor[wire.ExportDrawingDXFResult]()},
 	{"wire.ExportRequest", reflect.TypeFor[wire.ExportRequest]()},
 	{"wire.ExportResponse", reflect.TypeFor[wire.ExportResponse]()},
 	{"wire.ExpressionArgs", reflect.TypeFor[wire.ExpressionArgs]()},
@@ -84,9 +89,4 @@ var fixtureGroup11 = []fixtureType{
 	{"wire.GraphicsColorMapper", reflect.TypeFor[wire.GraphicsColorMapper]()},
 	{"wire.GraphicsNode", reflect.TypeFor[wire.GraphicsNode]()},
 	{"wire.GraphicsPrimitive", reflect.TypeFor[wire.GraphicsPrimitive]()},
-	{"wire.GroundOccurrenceArgs", reflect.TypeFor[wire.GroundOccurrenceArgs]()},
-	{"wire.GroundPlaneView", reflect.TypeFor[wire.GroundPlaneView]()},
-	{"wire.HasDocumentInterestArgs", reflect.TypeFor[wire.HasDocumentInterestArgs]()},
-	{"wire.HasDocumentInterestResult", reflect.TypeFor[wire.HasDocumentInterestResult]()},
-	{"wire.HeadsUpDisplayOptionsView", reflect.TypeFor[wire.HeadsUpDisplayOptionsView]()},
 }

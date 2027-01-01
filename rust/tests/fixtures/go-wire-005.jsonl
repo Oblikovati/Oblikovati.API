@@ -1,3 +1,18 @@
+{"Name":"types.FilletType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.FilletType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.FilletType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.FlatPatternEdgeType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.FlatPatternEdgeType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.FlatPatternEdgeType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.FlatPatternFaceType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.FlatPatternFaceType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.FlatPatternFaceType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.Geometric3DConstraintKind","Case":"zero","Payload":"","Canonical":"","Error":""}
+{"Name":"types.Geometric3DConstraintKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.Geometric3DConstraintKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
+{"Name":"types.GeometricCharacteristic","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.GeometricCharacteristic","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.GeometricCharacteristic","Case":"empty","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.GeometricConstraintKind","Case":"zero","Payload":"","Canonical":"","Error":""}
 {"Name":"types.GeometricConstraintKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.GeometricConstraintKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
@@ -133,18 +148,3 @@
 {"Name":"types.MeshResolution","Case":"zero","Payload":"","Canonical":"","Error":""}
 {"Name":"types.MeshResolution","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
 {"Name":"types.MeshResolution","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.MessageSeverity","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.MessageSeverity","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.MessageSeverity","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.MiniToolbarControlKind","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.MiniToolbarControlKind","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.MiniToolbarControlKind","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ModalNavigationKind","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.ModalNavigationKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.ModalNavigationKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.ModelDiameterFromThread","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.ModelDiameterFromThread","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ModelDiameterFromThread","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.ModelStatePropertyKey","Case":"zero","Payload":{"set":"","name":""},"Canonical":{"set":"","name":""},"Error":""}
-{"Name":"types.ModelStatePropertyKey","Case":"filled","Payload":{"set":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語"},"Canonical":{"set":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"types.ModelStatePropertyKey","Case":"empty","Payload":{"set":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語"},"Canonical":{"set":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語"},"Error":""}

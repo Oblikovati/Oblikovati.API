@@ -10,6 +10,10 @@ import (
 )
 
 var fixtureGroup1 = []fixtureType{
+	{"featureargs.ProportionalCvModification", reflect.TypeFor[featureargs.ProportionalCvModification]()},
+	{"featureargs.Rail", reflect.TypeFor[featureargs.Rail]()},
+	{"featureargs.RebuildSurface", reflect.TypeFor[featureargs.RebuildSurface]()},
+	{"featureargs.ReplaceFace", reflect.TypeFor[featureargs.ReplaceFace]()},
 	{"featureargs.Rest", reflect.TypeFor[featureargs.Rest]()},
 	{"featureargs.ReverseSurfaceUV", reflect.TypeFor[featureargs.ReverseSurfaceUV]()},
 	{"featureargs.Revolve", reflect.TypeFor[featureargs.Revolve]()},
@@ -58,6 +62,7 @@ var fixtureGroup1 = []fixtureType{
 	{"featureargs.Thread", reflect.TypeFor[featureargs.Thread]()},
 	{"featureargs.ToleranceFrame", reflect.TypeFor[featureargs.ToleranceFrame]()},
 	{"featureargs.Trim", reflect.TypeFor[featureargs.Trim]()},
+	{"featureargs.Untrim", reflect.TypeFor[featureargs.Untrim]()},
 	{"featureargs.Unwrap", reflect.TypeFor[featureargs.Unwrap]()},
 	{"featureargs.ZeroTransforms", reflect.TypeFor[featureargs.ZeroTransforms]()},
 	{"types.ASideFaceStatus", reflect.TypeFor[types.ASideFaceStatus]()},
@@ -85,9 +90,4 @@ var fixtureGroup1 = []fixtureType{
 	{"types.BSplineSurfaceDef", reflect.TypeFor[types.BSplineSurfaceDef]()},
 	{"types.BackFaceCullingEnum", reflect.TypeFor[types.BackFaceCullingEnum]()},
 	{"types.BackgroundTypeEnum", reflect.TypeFor[types.BackgroundTypeEnum]()},
-	{"types.BaseViewOrientation", reflect.TypeFor[types.BaseViewOrientation]()},
-	{"types.BendPartType", reflect.TypeFor[types.BendPartType]()},
-	{"types.BendTransition", reflect.TypeFor[types.BendTransition]()},
-	{"types.BooleanType", reflect.TypeFor[types.BooleanType]()},
-	{"types.BorderLabelMode", reflect.TypeFor[types.BorderLabelMode]()},
 }

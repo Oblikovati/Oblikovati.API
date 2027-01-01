@@ -4,6 +4,67 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nRib thickens an open sketch profile into a supporting rib/web (KindRib).\n```"]
+pub struct Rib {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub profile_index: i64 => required("profileIndex");
+    pub thickness: String => required("thickness");
+    pub depth: String => omitted("depth", "crate::json::is_zero");
+#[doc = "```text\nextend to the existing material (#316)\n```"]
+    pub to_next: bool => omitted("toNext", "crate::json::is_zero");
+    pub operation: String => omitted("operation", "crate::json::is_zero");
+#[doc = "```text\nThickenSide is which side of the profile the wall grows on: \"symmetric\" (default, half the\nthickness each side), \"side1\" (the path's left side, walking it as drawn) or \"side2\" (its\nright side) — the reference CAD API's RibDefinition.ThicknessDirection. The sides are named side1/side2\nrather than positive/negative (as on Extrude.Direction) because they are the two sides of a\ncurve IN the sketch plane, which has no signed direction the caller can picture. #1882.\n```"]
+    pub thicken_side: String => omitted("thickenSide", "crate::json::is_zero");
+#[doc = "```text\nDraft tapers the wall across its extent, opening toward the root — the end that lands on the\npart (a unit-bearing angle, e.g. \"3 deg\"). The reference CAD API's RibDefinition.DraftAngle. #1882.\n```"]
+    pub draft: String => omitted("draft", "crate::json::is_zero");
+#[doc = "```text\nThicknessPlane picks which end honours the nominal Thickness once Draft tapers the wall:\n\"sketch\" (default) holds it at the profile's own plane, \"root\" at the end that lands on the\npart — the reference CAD API's RibThicknessPlaneEnum. With no draft the wall is prismatic and the two are\nthe same, so this option is observable only together with Draft. #1882.\n```"]
+    pub thickness_plane: String => omitted("thicknessPlane", "crate::json::is_zero");
+#[doc = "```text\nExtendProfile lengthens the open profile's two ends along their end tangents until they\nreach the existing material, so a wall sketched short of the part still lands on it\n(the reference CAD API's RibDefinition.ExtendProfile). An end with no material ahead of it stays put.\n#1882.\n```"]
+    pub extend_profile: bool => omitted("extendProfile", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for Rib {
+    fn kind(&self) -> String {
+        "rib".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nRuleFillet rounds a whole dihedral class of a body's edges in one feature (KindRuleFillet).\n```"]
+pub struct RuleFillet {
+    pub rule: String => required("rule");
+    pub radius: String => required("radius");
+}
+}
+impl crate::wire::featureargs::Arg for RuleFillet {
+    fn kind(&self) -> String {
+        "ruleFillet".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nRuledSurface sweeps straight rulings off a profile or B-Rep edges into a surface or flange\n(KindRuledSurface). Type selects the ruling convention: normal, sweep (along Direction), or\ntangent. FlangeMode (\"none\" | \"draft\" | \"normal\" | \"tangent\"), PullDirection (unit vector),\nDraftAngle (ScalarParameter angle expression), and FilletRadius (ScalarParameter length\nexpression) support unified Class-A flange authoring without a duplicate flange kind.\n```"]
+pub struct RuledSurface {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub profile_index: i64 => required("profileIndex");
+    pub edge_refs: Option<Vec<String>> => omitted("edgeRefs", "crate::json::slice_is_empty");
+    pub type_: String => omitted("type", "crate::json::is_zero");
+    pub distance: String => required("distance");
+    pub direction: Option<Vec<f64>> => omitted_finite("direction", "crate::json::slice_is_empty");
+    pub draft_angle: String => omitted("draftAngle", "crate::json::is_zero");
+    pub flip: bool => omitted("flip", "crate::json::is_zero");
+    pub flange_mode: String => omitted("flangeMode", "crate::json::is_zero");
+    pub pull_direction: Option<Vec<f64>> => omitted_finite("pullDirection", "crate::json::slice_is_empty");
+    pub fillet_radius: String => omitted("filletRadius", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for RuledSurface {
+    fn kind(&self) -> String {
+        "ruledSurface".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nSculpt fills the volume bounded by surface bodies into a solid (KindSculpt). Without Surfaces it\nwelds all running bounding surfaces (a closed quilt); with Surfaces it uses the listed bounding\nsurfaces and their per-surface directions to close open surfaces (#1881). AffectedBodyIndex is the\njoin/cut target (default the last solid).\n```"]
 pub struct Sculpt {
     pub operation: String => omitted("operation", "crate::json::is_zero");
@@ -399,49 +460,5 @@ pub struct SnapFit {
 impl crate::wire::featureargs::Arg for SnapFit {
     fn kind(&self) -> String {
         "snapFit".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nSoftProportionalModification moves the Active vertices by Delta (three length expressions) and\nthe Passive vertices by a part of it (KindSoftProportionalModification). An empty Passive list\nmeans all other vertices in Radius, which is then necessary. MoveMode is \"xyz\" (default) |\n\"nuv\" | \"slide\" | \"parallel\"; only \"parallel\" reads Direction. Method is \"distance\" (default) |\n\"diffusion\" | \"volume\"; MaxIterations (default 100) is for \"diffusion\".\n\nFor \"distance\" the weight is s^Exponent (FalloffType \"exponential\", default; Exponent\ndefault 1) or s²·(3−2s) (\"smoothStep\"), with s = 1 − distance/Radius. Without a Radius, the\nfarthest passive vertex gives it; AutoMinimumWeight (default true) then makes it larger, so\nthat this vertex also moves.\n```"]
-pub struct SoftProportionalModification {
-    pub target: crate::wire::featureargs::SurfacingEntityRef => required("target");
-    pub active: Option<Vec<crate::wire::featureargs::SoftVertexRef>> => required("active");
-    pub passive: Option<Vec<crate::wire::featureargs::SoftVertexRef>> => omitted("passive", "crate::json::slice_is_empty");
-    pub move_mode: String => omitted("moveMode", "crate::json::is_zero");
-    pub delta: Option<Vec<String>> => required("delta");
-    pub direction: Option<Vec<f64>> => omitted_finite("direction", "crate::json::slice_is_empty");
-    pub radius: String => omitted("radius", "crate::json::is_zero");
-    pub falloff_type: String => omitted("falloffType", "crate::json::is_zero");
-    pub exponent: Option<std::boxed::Box<f64>> => omitted_finite("exponent", "Option::is_none");
-    pub method: String => omitted("method", "crate::json::is_zero");
-    pub auto_minimum_weight: Option<std::boxed::Box<bool>> => omitted("autoMinimumWeight", "Option::is_none");
-    pub max_iterations: Option<std::boxed::Box<i64>> => omitted("maxIterations", "Option::is_none");
-}
-}
-impl crate::wire::featureargs::Arg for SoftProportionalModification {
-    fn kind(&self) -> String {
-        "softProportionalModification".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nSoftVertexRef names one vertex of a [SoftProportionalModification]: U and V for a CV of a\nsurface, Index for a CV of a curve or a vertex of a mesh.\n```"]
-pub struct SoftVertexRef {
-    pub u: i64 => omitted("u", "crate::json::is_zero");
-    pub v: i64 => omitted("v", "crate::json::is_zero");
-    pub index: i64 => omitted("index", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSplit splits picked faces along their intersections (KindSplit).\n```"]
-pub struct Split {
-    pub face_refs: Option<Vec<String>> => required("faceRefs");
-}
-}
-impl crate::wire::featureargs::Arg for Split {
-    fn kind(&self) -> String {
-        "split".into()
     }
 }

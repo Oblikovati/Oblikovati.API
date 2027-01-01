@@ -1,3 +1,18 @@
+{"Name":"types.ProjectionDirection","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.ProjectionDirection","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ProjectionDirection","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ProjectionTypeEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.ProjectionTypeEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.ProjectionTypeEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.PromptRestriction","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.PromptRestriction","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.PromptRestriction","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.PunchRepresentationType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.PunchRepresentationType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.PunchRepresentationType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.RayTracingQualityEnum","Case":"zero","Payload":0,"Canonical":0,"Error":""}
+{"Name":"types.RayTracingQualityEnum","Case":"filled","Payload":7,"Canonical":7,"Error":""}
+{"Name":"types.RayTracingQualityEnum","Case":"empty","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.ReferenceStatus","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.ReferenceStatus","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.ReferenceStatus","Case":"empty","Payload":7,"Canonical":7,"Error":""}
@@ -133,18 +148,3 @@
 {"Name":"types.SweepProfileScaling","Case":"zero","Payload":0,"Canonical":0,"Error":""}
 {"Name":"types.SweepProfileScaling","Case":"filled","Payload":7,"Canonical":7,"Error":""}
 {"Name":"types.SweepProfileScaling","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SweepType","Case":"zero","Payload":0,"Canonical":0,"Error":""}
-{"Name":"types.SweepType","Case":"filled","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.SweepType","Case":"empty","Payload":7,"Canonical":7,"Error":""}
-{"Name":"types.TextHorizontalAlign","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.TextHorizontalAlign","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.TextHorizontalAlign","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.TextLineSpacingMode","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.TextLineSpacingMode","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.TextLineSpacingMode","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.TextVerticalAlign","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.TextVerticalAlign","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.TextVerticalAlign","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.ThemeKind","Case":"zero","Payload":"","Canonical":"","Error":""}
-{"Name":"types.ThemeKind","Case":"filled","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}
-{"Name":"types.ThemeKind","Case":"empty","Payload":"example \u003c\u0026\u003e 日本語","Canonical":"example \u003c\u0026\u003e 日本語","Error":""}

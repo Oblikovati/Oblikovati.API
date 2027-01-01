@@ -191,6 +191,15 @@ fn edit_curve() {
 }
 
 #[test]
+fn edit_mesh() {
+    use oblikovati_api::wire::featureargs::Arg;
+    assert_eq!(
+        oblikovati_api::wire::featureargs::EditMesh::default().kind(),
+        "editMesh"
+    );
+}
+
+#[test]
 fn edit_point_curve() {
     use oblikovati_api::wire::featureargs::Arg;
     assert_eq!(
@@ -259,6 +268,15 @@ fn fillet() {
     assert_eq!(
         oblikovati_api::wire::featureargs::Fillet::default().kind(),
         "fillet"
+    );
+}
+
+#[test]
+fn fit_mesh_face() {
+    use oblikovati_api::wire::featureargs::Arg;
+    assert_eq!(
+        oblikovati_api::wire::featureargs::FitMeshFace::default().kind(),
+        "fitMeshFace"
     );
 }
 
@@ -430,23 +448,5 @@ fn non_parametric_base_feature() {
     assert_eq!(
         oblikovati_api::wire::featureargs::NonParametricBaseFeature::default().kind(),
         "nonParametricBaseFeature"
-    );
-}
-
-#[test]
-fn pattern_circular() {
-    use oblikovati_api::wire::featureargs::Arg;
-    assert_eq!(
-        oblikovati_api::wire::featureargs::PatternCircular::default().kind(),
-        "patternCircular"
-    );
-}
-
-#[test]
-fn pattern_rectangular() {
-    use oblikovati_api::wire::featureargs::Arg;
-    assert_eq!(
-        oblikovati_api::wire::featureargs::PatternRectangular::default().kind(),
-        "patternRectangular"
     );
 }

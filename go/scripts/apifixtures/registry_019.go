@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup19 = []fixtureType{
+	{"wire.TransformSketchResult", reflect.TypeFor[wire.TransformSketchResult]()},
+	{"wire.TreeNode", reflect.TypeFor[wire.TreeNode]()},
+	{"wire.TriadDragEvent", reflect.TypeFor[wire.TriadDragEvent]()},
+	{"wire.TriadSegmentEvent", reflect.TypeFor[wire.TriadSegmentEvent]()},
+	{"wire.TriadSpec", reflect.TypeFor[wire.TriadSpec]()},
 	{"wire.UVDirectionsReport", reflect.TypeFor[wire.UVDirectionsReport]()},
 	{"wire.UndoState", reflect.TypeFor[wire.UndoState]()},
 	{"wire.UnfoldResult", reflect.TypeFor[wire.UnfoldResult]()},

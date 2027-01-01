@@ -10,6 +10,11 @@ import (
 )
 
 var fixtureGroup5 = []fixtureType{
+	{"types.SweepType", reflect.TypeFor[types.SweepType]()},
+	{"types.TextHorizontalAlign", reflect.TypeFor[types.TextHorizontalAlign]()},
+	{"types.TextLineSpacingMode", reflect.TypeFor[types.TextLineSpacingMode]()},
+	{"types.TextVerticalAlign", reflect.TypeFor[types.TextVerticalAlign]()},
+	{"types.ThemeKind", reflect.TypeFor[types.ThemeKind]()},
 	{"types.ThemeToken", reflect.TypeFor[types.ThemeToken]()},
 	{"types.Thermal", reflect.TypeFor[types.Thermal]()},
 	{"types.ThumbnailSaveOption", reflect.TypeFor[types.ThumbnailSaveOption]()},
@@ -85,9 +90,4 @@ var fixtureGroup5 = []fixtureType{
 	{"wire.AddDocumentInterestArgs", reflect.TypeFor[wire.AddDocumentInterestArgs]()},
 	{"wire.AddDraftViewArgs", reflect.TypeFor[wire.AddDraftViewArgs]()},
 	{"wire.AddDrawingNoteArgs", reflect.TypeFor[wire.AddDrawingNoteArgs]()},
-	{"wire.AddDrawingSketchArgs", reflect.TypeFor[wire.AddDrawingSketchArgs]()},
-	{"wire.AddDrawingSketchEntityArgs", reflect.TypeFor[wire.AddDrawingSketchEntityArgs]()},
-	{"wire.AddEntityIDResult", reflect.TypeFor[wire.AddEntityIDResult]()},
-	{"wire.AddErrorMessageArgs", reflect.TypeFor[wire.AddErrorMessageArgs]()},
-	{"wire.AddFeatureArgs", reflect.TypeFor[wire.AddFeatureArgs]()},
 }

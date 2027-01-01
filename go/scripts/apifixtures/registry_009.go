@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup9 = []fixtureType{
+	{"wire.ContactSetRef", reflect.TypeFor[wire.ContactSetRef]()},
+	{"wire.ContactSetResult", reflect.TypeFor[wire.ContactSetResult]()},
+	{"wire.ContactSetsResult", reflect.TypeFor[wire.ContactSetsResult]()},
+	{"wire.ContactSolverEnableArgs", reflect.TypeFor[wire.ContactSolverEnableArgs]()},
+	{"wire.ContactSolverInfo", reflect.TypeFor[wire.ContactSolverInfo]()},
 	{"wire.ContactSolverResult", reflect.TypeFor[wire.ContactSolverResult]()},
 	{"wire.ContextMenuItemSpec", reflect.TypeFor[wire.ContextMenuItemSpec]()},
 	{"wire.ContinuityEntityRef", reflect.TypeFor[wire.ContinuityEntityRef]()},
@@ -84,9 +89,4 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.DeriveCreateArgs", reflect.TypeFor[wire.DeriveCreateArgs]()},
 	{"wire.DeriveStatusArgs", reflect.TypeFor[wire.DeriveStatusArgs]()},
 	{"wire.DeriveStatusResult", reflect.TypeFor[wire.DeriveStatusResult]()},
-	{"wire.DerivedParameterReference", reflect.TypeFor[wire.DerivedParameterReference]()},
-	{"wire.DerivedParameterTableAddArgs", reflect.TypeFor[wire.DerivedParameterTableAddArgs]()},
-	{"wire.DerivedParameterTableDeleteArgs", reflect.TypeFor[wire.DerivedParameterTableDeleteArgs]()},
-	{"wire.DerivedParameterTableInfo", reflect.TypeFor[wire.DerivedParameterTableInfo]()},
-	{"wire.DerivedParameterTableSetLinkedArgs", reflect.TypeFor[wire.DerivedParameterTableSetLinkedArgs]()},
 }

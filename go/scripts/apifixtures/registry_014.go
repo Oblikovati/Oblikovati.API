@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup14 = []fixtureType{
+	{"wire.ModelStateInfo", reflect.TypeFor[wire.ModelStateInfo]()},
+	{"wire.ModelStateNameArgs", reflect.TypeFor[wire.ModelStateNameArgs]()},
+	{"wire.ModelStateResult", reflect.TypeFor[wire.ModelStateResult]()},
+	{"wire.ModelStateTableColumnRef", reflect.TypeFor[wire.ModelStateTableColumnRef]()},
+	{"wire.ModelStateTableCreatedRow", reflect.TypeFor[wire.ModelStateTableCreatedRow]()},
 	{"wire.ModelStateTableDiagnostic", reflect.TypeFor[wire.ModelStateTableDiagnostic]()},
 	{"wire.ModelStateTableEvaluation", reflect.TypeFor[wire.ModelStateTableEvaluation]()},
 	{"wire.ModelStateTableFeatureChoice", reflect.TypeFor[wire.ModelStateTableFeatureChoice]()},
@@ -84,9 +89,4 @@ var fixtureGroup14 = []fixtureType{
 	{"wire.ParameterNamesResult", reflect.TypeFor[wire.ParameterNamesResult]()},
 	{"wire.ParameterRenameArgs", reflect.TypeFor[wire.ParameterRenameArgs]()},
 	{"wire.ParameterSetArgs", reflect.TypeFor[wire.ParameterSetArgs]()},
-	{"wire.ParameterSettingsInfo", reflect.TypeFor[wire.ParameterSettingsInfo]()},
-	{"wire.ParameterSettingsUpdateArgs", reflect.TypeFor[wire.ParameterSettingsUpdateArgs]()},
-	{"wire.ParameterSweepArgs", reflect.TypeFor[wire.ParameterSweepArgs]()},
-	{"wire.ParameterSweepResult", reflect.TypeFor[wire.ParameterSweepResult]()},
-	{"wire.ParameterToleranceArgs", reflect.TypeFor[wire.ParameterToleranceArgs]()},
 }

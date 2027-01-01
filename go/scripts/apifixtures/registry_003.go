@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup3 = []fixtureType{
+	{"types.DriveVariable", reflect.TypeFor[types.DriveVariable]()},
+	{"types.EdgeCollectionKind", reflect.TypeFor[types.EdgeCollectionKind]()},
+	{"types.Electrical", reflect.TypeFor[types.Electrical]()},
+	{"types.Environment", reflect.TypeFor[types.Environment]()},
+	{"types.ExchangeFormat", reflect.TypeFor[types.ExchangeFormat]()},
 	{"types.FeatureApproximationType", reflect.TypeFor[types.FeatureApproximationType]()},
 	{"types.FileLocationType", reflect.TypeFor[types.FileLocationType]()},
 	{"types.FilletConcaveStrategy", reflect.TypeFor[types.FilletConcaveStrategy]()},
@@ -84,9 +89,4 @@ var fixtureGroup3 = []fixtureType{
 	{"types.OpenPBREmission", reflect.TypeFor[types.OpenPBREmission]()},
 	{"types.OpenPBRFuzz", reflect.TypeFor[types.OpenPBRFuzz]()},
 	{"types.OpenPBRGeometry", reflect.TypeFor[types.OpenPBRGeometry]()},
-	{"types.OpenPBRSpecular", reflect.TypeFor[types.OpenPBRSpecular]()},
-	{"types.OpenPBRSubsurface", reflect.TypeFor[types.OpenPBRSubsurface]()},
-	{"types.OpenPBRThinFilm", reflect.TypeFor[types.OpenPBRThinFilm]()},
-	{"types.OpenPBRTransmission", reflect.TypeFor[types.OpenPBRTransmission]()},
-	{"types.OrbitTypeEnum", reflect.TypeFor[types.OrbitTypeEnum]()},
 }

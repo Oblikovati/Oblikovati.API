@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup12 = []fixtureType{
+	{"wire.GroundOccurrenceArgs", reflect.TypeFor[wire.GroundOccurrenceArgs]()},
+	{"wire.GroundPlaneView", reflect.TypeFor[wire.GroundPlaneView]()},
+	{"wire.HasDocumentInterestArgs", reflect.TypeFor[wire.HasDocumentInterestArgs]()},
+	{"wire.HasDocumentInterestResult", reflect.TypeFor[wire.HasDocumentInterestResult]()},
+	{"wire.HeadsUpDisplayOptionsView", reflect.TypeFor[wire.HeadsUpDisplayOptionsView]()},
 	{"wire.HelixDefinitionView", reflect.TypeFor[wire.HelixDefinitionView]()},
 	{"wire.HelixEndCondition", reflect.TypeFor[wire.HelixEndCondition]()},
 	{"wire.HelixShapeRow", reflect.TypeFor[wire.HelixShapeRow]()},
@@ -84,9 +89,4 @@ var fixtureGroup12 = []fixtureType{
 	{"wire.ListDrawingAnnotationsResult", reflect.TypeFor[wire.ListDrawingAnnotationsResult]()},
 	{"wire.ListDrawingDimensionsResult", reflect.TypeFor[wire.ListDrawingDimensionsResult]()},
 	{"wire.ListDrawingSketchesResult", reflect.TypeFor[wire.ListDrawingSketchesResult]()},
-	{"wire.ListDrawingViewsResult", reflect.TypeFor[wire.ListDrawingViewsResult]()},
-	{"wire.ListEnvironmentsResult", reflect.TypeFor[wire.ListEnvironmentsResult]()},
-	{"wire.ListErrorsResult", reflect.TypeFor[wire.ListErrorsResult]()},
-	{"wire.ListFeatureKindsResult", reflect.TypeFor[wire.ListFeatureKindsResult]()},
-	{"wire.ListFileReferencesResult", reflect.TypeFor[wire.ListFileReferencesResult]()},
 }

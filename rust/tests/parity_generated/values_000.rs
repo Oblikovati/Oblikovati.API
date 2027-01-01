@@ -147,6 +147,11 @@ fn featureargs_edit_curve() {
 }
 
 #[test]
+fn featureargs_edit_mesh() {
+    super::check::<oblikovati_api::wire::featureargs::EditMesh>("featureargs.EditMesh");
+}
+
+#[test]
 fn featureargs_edit_point_curve() {
     super::check::<oblikovati_api::wire::featureargs::EditPointCurve>("featureargs.EditPointCurve");
 }
@@ -215,6 +220,11 @@ fn featureargs_fillet_radius_station() {
     super::check::<oblikovati_api::wire::featureargs::FilletRadiusStation>(
         "featureargs.FilletRadiusStation",
     );
+}
+
+#[test]
+fn featureargs_fit_mesh_face() {
+    super::check::<oblikovati_api::wire::featureargs::FitMeshFace>("featureargs.FitMeshFace");
 }
 
 #[test]
@@ -311,14 +321,4 @@ fn featureargs_loft_area_stop() {
 #[test]
 fn featureargs_loft_end() {
     super::check::<oblikovati_api::wire::featureargs::LoftEnd>("featureargs.LoftEnd");
-}
-
-#[test]
-fn featureargs_loft_rail() {
-    super::check::<oblikovati_api::wire::featureargs::LoftRail>("featureargs.LoftRail");
-}
-
-#[test]
-fn featureargs_loft_section() {
-    super::check::<oblikovati_api::wire::featureargs::LoftSection>("featureargs.LoftSection");
 }

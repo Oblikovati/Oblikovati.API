@@ -4,6 +4,50 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSoftProportionalModification moves the Active vertices by Delta (three length expressions) and\nthe Passive vertices by a part of it (KindSoftProportionalModification). An empty Passive list\nmeans all other vertices in Radius, which is then necessary. MoveMode is \"xyz\" (default) |\n\"nuv\" | \"slide\" | \"parallel\"; only \"parallel\" reads Direction. Method is \"distance\" (default) |\n\"diffusion\" | \"volume\"; MaxIterations (default 100) is for \"diffusion\".\n\nFor \"distance\" the weight is s^Exponent (FalloffType \"exponential\", default; Exponent\ndefault 1) or s²·(3−2s) (\"smoothStep\"), with s = 1 − distance/Radius. Without a Radius, the\nfarthest passive vertex gives it; AutoMinimumWeight (default true) then makes it larger, so\nthat this vertex also moves.\n```"]
+pub struct SoftProportionalModification {
+    pub target: crate::wire::featureargs::SurfacingEntityRef => required("target");
+    pub active: Option<Vec<crate::wire::featureargs::SoftVertexRef>> => required("active");
+    pub passive: Option<Vec<crate::wire::featureargs::SoftVertexRef>> => omitted("passive", "crate::json::slice_is_empty");
+    pub move_mode: String => omitted("moveMode", "crate::json::is_zero");
+    pub delta: Option<Vec<String>> => required("delta");
+    pub direction: Option<Vec<f64>> => omitted_finite("direction", "crate::json::slice_is_empty");
+    pub radius: String => omitted("radius", "crate::json::is_zero");
+    pub falloff_type: String => omitted("falloffType", "crate::json::is_zero");
+    pub exponent: Option<std::boxed::Box<f64>> => omitted_finite("exponent", "Option::is_none");
+    pub method: String => omitted("method", "crate::json::is_zero");
+    pub auto_minimum_weight: Option<std::boxed::Box<bool>> => omitted("autoMinimumWeight", "Option::is_none");
+    pub max_iterations: Option<std::boxed::Box<i64>> => omitted("maxIterations", "Option::is_none");
+}
+}
+impl crate::wire::featureargs::Arg for SoftProportionalModification {
+    fn kind(&self) -> String {
+        "softProportionalModification".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nSoftVertexRef names one vertex of a [SoftProportionalModification]: U and V for a CV of a\nsurface, Index for a CV of a curve or a vertex of a mesh.\n```"]
+pub struct SoftVertexRef {
+    pub u: i64 => omitted("u", "crate::json::is_zero");
+    pub v: i64 => omitted("v", "crate::json::is_zero");
+    pub index: i64 => omitted("index", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSplit splits picked faces along their intersections (KindSplit).\n```"]
+pub struct Split {
+    pub face_refs: Option<Vec<String>> => required("faceRefs");
+}
+}
+impl crate::wire::featureargs::Arg for Split {
+    fn kind(&self) -> String {
+        "split".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nSplitSolid splits the solid along a work plane: trim one side, split into bodies, or split faces\nonly (KindSplitSolid). Type mirrors the frozen api/types SplitType (#330).\n```"]
 pub struct SplitSolid {
     pub work_plane_index: i64 => required("workPlaneIndex");
@@ -333,6 +377,19 @@ pub struct Trim {
 impl crate::wire::featureargs::Arg for Trim {
     fn kind(&self) -> String {
         "trim".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nUntrim removes the trims of Surface (KindUntrim). Stages is \"all\" (default) | \"last\" (only the\nnewest trim).\n```"]
+pub struct Untrim {
+    pub surface: String => required("surface");
+    pub stages: String => omitted("stages", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for Untrim {
+    fn kind(&self) -> String {
+        "untrim".into()
     }
 }
 

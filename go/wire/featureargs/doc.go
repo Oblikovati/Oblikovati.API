@@ -57,6 +57,7 @@ func All() []Arg {
 	args = append(args, symmetricFilletArgs...)
 	args = append(args, curveSurfaceArgs...)
 	args = append(args, curveToolArgs...)
+	args = append(args, meshToolArgs...)
 	return args
 }
 

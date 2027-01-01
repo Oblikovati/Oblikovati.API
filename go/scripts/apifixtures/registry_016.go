@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup16 = []fixtureType{
+	{"wire.ReplaceOccurrenceArgs", reflect.TypeFor[wire.ReplaceOccurrenceArgs]()},
+	{"wire.RepositionPatternElementArgs", reflect.TypeFor[wire.RepositionPatternElementArgs]()},
+	{"wire.RepresentationEventPayload", reflect.TypeFor[wire.RepresentationEventPayload]()},
+	{"wire.RepresentationInfo", reflect.TypeFor[wire.RepresentationInfo]()},
+	{"wire.RequiresUpdateResult", reflect.TypeFor[wire.RequiresUpdateResult]()},
 	{"wire.ResetBindingArgs", reflect.TypeFor[wire.ResetBindingArgs]()},
 	{"wire.ResolveSketchReferenceArgs", reflect.TypeFor[wire.ResolveSketchReferenceArgs]()},
 	{"wire.ResolveSketchReferenceResult", reflect.TypeFor[wire.ResolveSketchReferenceResult]()},
@@ -84,9 +89,4 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.SetFlexibleChildArgs", reflect.TypeFor[wire.SetFlexibleChildArgs]()},
 	{"wire.SetFlexibleOccurrenceArgs", reflect.TypeFor[wire.SetFlexibleOccurrenceArgs]()},
 	{"wire.SetFreeformLevelArgs", reflect.TypeFor[wire.SetFreeformLevelArgs]()},
-	{"wire.SetHighlightSetColorArgs", reflect.TypeFor[wire.SetHighlightSetColorArgs]()},
-	{"wire.SetImposedMotionArgs", reflect.TypeFor[wire.SetImposedMotionArgs]()},
-	{"wire.SetJointFlipArgs", reflect.TypeFor[wire.SetJointFlipArgs]()},
-	{"wire.SetJointLimitsArgs", reflect.TypeFor[wire.SetJointLimitsArgs]()},
-	{"wire.SetJointOriginArgs", reflect.TypeFor[wire.SetJointOriginArgs]()},
 }

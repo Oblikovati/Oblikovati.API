@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup10 = []fixtureType{
+	{"wire.DerivedParameterReference", reflect.TypeFor[wire.DerivedParameterReference]()},
+	{"wire.DerivedParameterTableAddArgs", reflect.TypeFor[wire.DerivedParameterTableAddArgs]()},
+	{"wire.DerivedParameterTableDeleteArgs", reflect.TypeFor[wire.DerivedParameterTableDeleteArgs]()},
+	{"wire.DerivedParameterTableInfo", reflect.TypeFor[wire.DerivedParameterTableInfo]()},
+	{"wire.DerivedParameterTableSetLinkedArgs", reflect.TypeFor[wire.DerivedParameterTableSetLinkedArgs]()},
 	{"wire.DeselectArgs", reflect.TypeFor[wire.DeselectArgs]()},
 	{"wire.DesignViewInfo", reflect.TypeFor[wire.DesignViewInfo]()},
 	{"wire.DesignViewResult", reflect.TypeFor[wire.DesignViewResult]()},
@@ -84,9 +89,4 @@ var fixtureGroup10 = []fixtureType{
 	{"wire.EnvironmentView", reflect.TypeFor[wire.EnvironmentView]()},
 	{"wire.ExecuteCommandArgs", reflect.TypeFor[wire.ExecuteCommandArgs]()},
 	{"wire.ExplodeSketchBlockArgs", reflect.TypeFor[wire.ExplodeSketchBlockArgs]()},
-	{"wire.ExplodeSketchBlockResult", reflect.TypeFor[wire.ExplodeSketchBlockResult]()},
-	{"wire.ExportDXFArgs", reflect.TypeFor[wire.ExportDXFArgs]()},
-	{"wire.ExportDXFResult", reflect.TypeFor[wire.ExportDXFResult]()},
-	{"wire.ExportDrawingDXFArgs", reflect.TypeFor[wire.ExportDrawingDXFArgs]()},
-	{"wire.ExportDrawingDXFResult", reflect.TypeFor[wire.ExportDrawingDXFResult]()},
 }

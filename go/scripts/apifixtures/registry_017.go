@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup17 = []fixtureType{
+	{"wire.SetHighlightSetColorArgs", reflect.TypeFor[wire.SetHighlightSetColorArgs]()},
+	{"wire.SetImposedMotionArgs", reflect.TypeFor[wire.SetImposedMotionArgs]()},
+	{"wire.SetJointFlipArgs", reflect.TypeFor[wire.SetJointFlipArgs]()},
+	{"wire.SetJointLimitsArgs", reflect.TypeFor[wire.SetJointLimitsArgs]()},
+	{"wire.SetJointOriginArgs", reflect.TypeFor[wire.SetJointOriginArgs]()},
 	{"wire.SetJointStateArgs", reflect.TypeFor[wire.SetJointStateArgs]()},
 	{"wire.SetLayoutArgs", reflect.TypeFor[wire.SetLayoutArgs]()},
 	{"wire.SetLightArgs", reflect.TypeFor[wire.SetLightArgs]()},
@@ -84,9 +89,4 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.ShrinkwrapCreateArgs", reflect.TypeFor[wire.ShrinkwrapCreateArgs]()},
 	{"wire.Sketch3DArgs", reflect.TypeFor[wire.Sketch3DArgs]()},
 	{"wire.Sketch3DEntityInfo", reflect.TypeFor[wire.Sketch3DEntityInfo]()},
-	{"wire.Sketch3DInfo", reflect.TypeFor[wire.Sketch3DInfo]()},
-	{"wire.SketchArgs", reflect.TypeFor[wire.SketchArgs]()},
-	{"wire.SketchAxisAlignment", reflect.TypeFor[wire.SketchAxisAlignment]()},
-	{"wire.SketchBlockDefinitionInfo", reflect.TypeFor[wire.SketchBlockDefinitionInfo]()},
-	{"wire.SketchBlockInfo", reflect.TypeFor[wire.SketchBlockInfo]()},
 }

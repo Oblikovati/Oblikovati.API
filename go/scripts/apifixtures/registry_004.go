@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup4 = []fixtureType{
+	{"types.OpenPBRSpecular", reflect.TypeFor[types.OpenPBRSpecular]()},
+	{"types.OpenPBRSubsurface", reflect.TypeFor[types.OpenPBRSubsurface]()},
+	{"types.OpenPBRThinFilm", reflect.TypeFor[types.OpenPBRThinFilm]()},
+	{"types.OpenPBRTransmission", reflect.TypeFor[types.OpenPBRTransmission]()},
+	{"types.OrbitTypeEnum", reflect.TypeFor[types.OrbitTypeEnum]()},
 	{"types.OrientedBox", reflect.TypeFor[types.OrientedBox]()},
 	{"types.OverConstrainedDimensionBehavior", reflect.TypeFor[types.OverConstrainedDimensionBehavior]()},
 	{"types.OverlayColorRole", reflect.TypeFor[types.OverlayColorRole]()},
@@ -84,9 +89,4 @@ var fixtureGroup4 = []fixtureType{
 	{"types.SweepDefinitionType", reflect.TypeFor[types.SweepDefinitionType]()},
 	{"types.SweepProfileOrientation", reflect.TypeFor[types.SweepProfileOrientation]()},
 	{"types.SweepProfileScaling", reflect.TypeFor[types.SweepProfileScaling]()},
-	{"types.SweepType", reflect.TypeFor[types.SweepType]()},
-	{"types.TextHorizontalAlign", reflect.TypeFor[types.TextHorizontalAlign]()},
-	{"types.TextLineSpacingMode", reflect.TypeFor[types.TextLineSpacingMode]()},
-	{"types.TextVerticalAlign", reflect.TypeFor[types.TextVerticalAlign]()},
-	{"types.ThemeKind", reflect.TypeFor[types.ThemeKind]()},
 }

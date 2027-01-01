@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup15 = []fixtureType{
+	{"wire.ParameterSettingsInfo", reflect.TypeFor[wire.ParameterSettingsInfo]()},
+	{"wire.ParameterSettingsUpdateArgs", reflect.TypeFor[wire.ParameterSettingsUpdateArgs]()},
+	{"wire.ParameterSweepArgs", reflect.TypeFor[wire.ParameterSweepArgs]()},
+	{"wire.ParameterSweepResult", reflect.TypeFor[wire.ParameterSweepResult]()},
+	{"wire.ParameterToleranceArgs", reflect.TypeFor[wire.ParameterToleranceArgs]()},
 	{"wire.ParameterUpdateArgs", reflect.TypeFor[wire.ParameterUpdateArgs]()},
 	{"wire.PartDesignViewInfo", reflect.TypeFor[wire.PartDesignViewInfo]()},
 	{"wire.PartDesignViewRef", reflect.TypeFor[wire.PartDesignViewRef]()},
@@ -84,9 +89,4 @@ var fixtureGroup15 = []fixtureType{
 	{"wire.ReorderFeatureArgs", reflect.TypeFor[wire.ReorderFeatureArgs]()},
 	{"wire.RepRef", reflect.TypeFor[wire.RepRef]()},
 	{"wire.ReplaceFileReferenceArgs", reflect.TypeFor[wire.ReplaceFileReferenceArgs]()},
-	{"wire.ReplaceOccurrenceArgs", reflect.TypeFor[wire.ReplaceOccurrenceArgs]()},
-	{"wire.RepositionPatternElementArgs", reflect.TypeFor[wire.RepositionPatternElementArgs]()},
-	{"wire.RepresentationEventPayload", reflect.TypeFor[wire.RepresentationEventPayload]()},
-	{"wire.RepresentationInfo", reflect.TypeFor[wire.RepresentationInfo]()},
-	{"wire.RequiresUpdateResult", reflect.TypeFor[wire.RequiresUpdateResult]()},
 }

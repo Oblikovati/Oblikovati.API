@@ -9,6 +9,11 @@ import (
 )
 
 var fixtureGroup8 = []fixtureType{
+	{"wire.BrepSilhouetteArgs", reflect.TypeFor[wire.BrepSilhouetteArgs]()},
+	{"wire.BrepSplitFacesArgs", reflect.TypeFor[wire.BrepSplitFacesArgs]()},
+	{"wire.BrepSplitFacesResult", reflect.TypeFor[wire.BrepSplitFacesResult]()},
+	{"wire.BrepStitchArgs", reflect.TypeFor[wire.BrepStitchArgs]()},
+	{"wire.BrepToDefinitionArgs", reflect.TypeFor[wire.BrepToDefinitionArgs]()},
 	{"wire.BrepToDefinitionResult", reflect.TypeFor[wire.BrepToDefinitionResult]()},
 	{"wire.BrepTransformArgs", reflect.TypeFor[wire.BrepTransformArgs]()},
 	{"wire.BrepUVCurve2D", reflect.TypeFor[wire.BrepUVCurve2D]()},
@@ -84,9 +89,4 @@ var fixtureGroup8 = []fixtureType{
 	{"wire.ConstraintsResult", reflect.TypeFor[wire.ConstraintsResult]()},
 	{"wire.ContactMemberArgs", reflect.TypeFor[wire.ContactMemberArgs]()},
 	{"wire.ContactSetInfo", reflect.TypeFor[wire.ContactSetInfo]()},
-	{"wire.ContactSetRef", reflect.TypeFor[wire.ContactSetRef]()},
-	{"wire.ContactSetResult", reflect.TypeFor[wire.ContactSetResult]()},
-	{"wire.ContactSetsResult", reflect.TypeFor[wire.ContactSetsResult]()},
-	{"wire.ContactSolverEnableArgs", reflect.TypeFor[wire.ContactSolverEnableArgs]()},
-	{"wire.ContactSolverInfo", reflect.TypeFor[wire.ContactSolverInfo]()},
 }

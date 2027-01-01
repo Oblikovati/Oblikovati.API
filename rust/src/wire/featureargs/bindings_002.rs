@@ -4,6 +4,50 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFullRoundFillet replaces a center face with a full round tangent to two parallel side faces\n(KindFullRoundFillet).\n```"]
+pub struct FullRoundFillet {
+    pub side1_ref: String => required("side1Ref");
+    pub center_ref: String => required("centerRef");
+    pub side2_ref: String => required("side2Ref");
+}
+}
+impl crate::wire::featureargs::Arg for FullRoundFillet {
+    fn kind(&self) -> String {
+        "fullRoundFillet".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nGeomEdgeSel selects an edge by its GEOMETRY — midpoint and direction in model-space\n(cm / unit) — the edge counterpart of [GeomFaceSel] (see there for why geometry beats a\nreference key). Midpoint is [x, y, z] cm; Direction is the unit tangent [x, y, z].\n```"]
+pub struct GeomEdgeSel {
+    pub midpoint: Option<Vec<f64>> => finite("midpoint");
+    pub direction: Option<Vec<f64>> => finite("direction");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGeomFaceSel selects a face by its GEOMETRY — centroid and outward normal in model-space\n(cm / unit) — instead of by a reference key. An external author (e.g. an exporter) cannot\nmint the host's lineage reference keys, and a key located at author time does not survive\nthe feature's own recompute (the base solid re-mints lineage), so geometry is the stable\nselector: the host rebinds it to a body face on every recompute (ADR-0040). Centroid is\n[x, y, z] cm; Normal is the outward unit normal [x, y, z].\n```"]
+pub struct GeomFaceSel {
+    pub centroid: Option<Vec<f64>> => finite("centroid");
+    pub normal: Option<Vec<f64>> => finite("normal");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGrill cuts a ventilation grill bridged by the boundary profile's rib/spar/island structure (KindGrill).\n```"]
+pub struct Grill {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub boundaries: Option<Vec<i64>> => required("boundaries");
+    pub draft: f64 => finite("draft");
+}
+}
+impl crate::wire::featureargs::Arg for Grill {
+    fn kind(&self) -> String {
+        "grill".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nHole drills a hole into a picked face: drilled, counterbore, countersink, or tapped (KindHole).\n```"]
 pub struct Hole {
     pub face_ref: String => required("faceRef");
@@ -156,6 +200,8 @@ pub const KIND_DRAFT: &str = "draft";
 
 pub const KIND_EDIT_CURVE: &str = "editCurve";
 
+pub const KIND_EDIT_MESH: &str = "editMesh";
+
 pub const KIND_EDIT_POINT_CURVE: &str = "editPointCurve";
 
 pub const KIND_EMBOSS: &str = "emboss";
@@ -171,6 +217,8 @@ pub const KIND_FAIR_SURFACE: &str = "fairSurface";
 pub const KIND_FILL_SURFACE: &str = "fillSurface";
 
 pub const KIND_FILLET: &str = "fillet";
+
+pub const KIND_FIT_MESH_FACE: &str = "fitMeshFace";
 
 pub const KIND_FIT_SURFACE: &str = "fitSurface";
 
@@ -312,6 +360,8 @@ pub const KIND_THREAD: &str = "thread";
 
 pub const KIND_TRIM: &str = "trim";
 
+pub const KIND_UNTRIM: &str = "untrim";
+
 pub const KIND_UNWRAP: &str = "unwrap";
 
 pub const KIND_ZERO_TRANSFORMS: &str = "zeroTransforms";
@@ -404,50 +454,4 @@ pub struct LoftRail {
     pub path_index: i64 => required("pathIndex");
     pub points: Option<Vec<Option<Vec<f64>>>> => omitted_finite("points", "crate::json::slice_is_empty");
 }
-}
-
-generated_dto! {
-#[doc = "```text\nLoftSection is one cross-section the loft blends through: a sketch profile, an apex point\n([x,y] on the sketch plane), a body-face section (FaceRef), an open curve/edge addressed\nby (FeatureID, EdgeRef), or a closed loop of a 3D sketch. For the loop, Sketch3DIndex names\nthe 3D sketch, ProfileIndex is the index that sketch3d.profiles gives, and the host ignores\nSketchIndex.\n```"]
-pub struct LoftSection {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub profile_index: i64 => required("profileIndex");
-#[doc = "```text\n[x,y] on the sketch plane → an apex (point) section\n```"]
-    pub point: Option<Vec<f64>> => omitted_finite("point", "crate::json::slice_is_empty");
-#[doc = "```text\na body-face reference key → a face section (Tangent/Smooth)\n```"]
-    pub face_ref: String => omitted("faceRef", "crate::json::is_zero");
-#[doc = "```text\noptional producer feature id for open curve/edge sections\n```"]
-    pub feature_id: u64 => omitted("featureId", "crate::json::is_zero");
-#[doc = "```text\noptional B-Rep edge or 3D curve reference key\n```"]
-    pub edge_ref: String => omitted("edgeRef", "crate::json::is_zero");
-#[doc = "```text\nSketch3DIndex is a pointer because 0 is the first 3D sketch.\n```"]
-    pub sketch3_d_index: Option<std::boxed::Box<i64>> => omitted("sketch3dIndex", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMesh places an ASCII STL as mesh reference geometry (KindMesh).\n```"]
-pub struct Mesh {
-    pub path: String => required("path");
-    pub solid: bool => required("solid");
-}
-}
-impl crate::wire::featureargs::Arg for Mesh {
-    fn kind(&self) -> String {
-        "mesh".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nMidSurface builds mid-surfaces between thin-wall face pairs (KindMidSurface). Auto-pairing takes\npairs whose separation is within [MinThickness, MaxThickness] on the selected BodyIndices\n(default the last body); FacePairs instead pairs the named faces explicitly (ribs/bosses where\nauto-pairing fails). Each pair's min/max thickness range is reported on the result (#1885).\n```"]
-pub struct MidSurface {
-    pub max_thickness: String => omitted("maxThickness", "crate::json::is_zero");
-    pub min_thickness: String => omitted("minThickness", "crate::json::is_zero");
-    pub body_indices: Option<Vec<i64>> => omitted("bodyIndices", "crate::json::slice_is_empty");
-    pub face_pairs: Option<Vec<crate::wire::featureargs::FacePair>> => omitted("facePairs", "crate::json::slice_is_empty");
-}
-}
-impl crate::wire::featureargs::Arg for MidSurface {
-    fn kind(&self) -> String {
-        "midSurface".into()
-    }
 }
