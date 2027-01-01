@@ -59,7 +59,7 @@ type EditHelixArgs struct {
 // Variable reports a row-table definition (Rows then carries the resolved
 // stations with both height and revolution filled in, in database units —
 // diameter/pitch in cm). Start/End are always present with resolved angles in
-// radians.
+// radians. Taper is the growth of the radius in cm for each revolution.
 type HelixDefinitionView struct {
 	ShapeKind   string             `json:"shapeKind"`
 	Variable    bool               `json:"variable"`

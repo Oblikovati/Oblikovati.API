@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup17 = []fixtureType{
+	{"wire.PlateInfo", reflect.TypeFor[wire.PlateInfo]()},
+	{"wire.PlatesResult", reflect.TypeFor[wire.PlatesResult]()},
+	{"wire.PlotAxisSpec", reflect.TypeFor[wire.PlotAxisSpec]()},
+	{"wire.PlotReferenceLine", reflect.TypeFor[wire.PlotReferenceLine]()},
+	{"wire.PlotSeriesSpec", reflect.TypeFor[wire.PlotSeriesSpec]()},
+	{"wire.PointCloudCropArgs", reflect.TypeFor[wire.PointCloudCropArgs]()},
+	{"wire.PointCloudCropInfo", reflect.TypeFor[wire.PointCloudCropInfo]()},
+	{"wire.PointCloudInfo", reflect.TypeFor[wire.PointCloudInfo]()},
+	{"wire.PointCloudNameArgs", reflect.TypeFor[wire.PointCloudNameArgs]()},
 	{"wire.PointCloudSpaceArgs", reflect.TypeFor[wire.PointCloudSpaceArgs]()},
 	{"wire.PointCloudSpaceResult", reflect.TypeFor[wire.PointCloudSpaceResult]()},
 	{"wire.PositionalInfo", reflect.TypeFor[wire.PositionalInfo]()},
@@ -80,13 +89,4 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.RibbonSelectorInfo", reflect.TypeFor[wire.RibbonSelectorInfo]()},
 	{"wire.RibbonTabInfo", reflect.TypeFor[wire.RibbonTabInfo]()},
 	{"wire.RotateViewArgs", reflect.TypeFor[wire.RotateViewArgs]()},
-	{"wire.SaveCopyAsArgs", reflect.TypeFor[wire.SaveCopyAsArgs]()},
-	{"wire.SaveDocumentArgs", reflect.TypeFor[wire.SaveDocumentArgs]()},
-	{"wire.SaveDocumentAsArgs", reflect.TypeFor[wire.SaveDocumentAsArgs]()},
-	{"wire.SaveDocumentResult", reflect.TypeFor[wire.SaveDocumentResult]()},
-	{"wire.SaveOptionsView", reflect.TypeFor[wire.SaveOptionsView]()},
-	{"wire.SaveWarning", reflect.TypeFor[wire.SaveWarning]()},
-	{"wire.ScalarEdit", reflect.TypeFor[wire.ScalarEdit]()},
-	{"wire.ScanSampleReport", reflect.TypeFor[wire.ScanSampleReport]()},
-	{"wire.ScriptRunArgs", reflect.TypeFor[wire.ScriptRunArgs]()},
 }

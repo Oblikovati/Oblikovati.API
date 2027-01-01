@@ -4,6 +4,105 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetEnvironmentArgs is the request of [MethodEnvironmentSet]: select a built-in preset by\nname and set its display parameters.\n```"]
+pub struct SetEnvironmentArgs {
+    pub preset: String => required("preset");
+    pub rotation: f64 => finite("rotation");
+    pub intensity: f64 => finite("intensity");
+    pub show_image: bool => required("showImage");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetFeatureSuppressedArgs is the request of [MethodFeaturesSetSuppressed]: set\n(not toggle) explicit suppression, so the call is idempotent for replication.\n```"]
+pub struct SetFeatureSuppressedArgs {
+    pub id: u64 => required("id");
+    pub suppressed: bool => required("suppressed");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetFlexibleArgs sets a subassembly occurrence's flexibility within a positional\nrepresentation.\n```"]
+pub struct SetFlexibleArgs {
+    pub rep: u64 => required("rep");
+    pub occurrence: u64 => required("occurrence");
+    pub flexible: bool => required("flexible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetFlexibleChildArgs is the request of [MethodAssemblySetFlexibleChild] (M12-F06): position\nthe child component named Child within the flexible subassembly occurrence Occurrence,\nindependently of the subassembly's other placements. Transform is the child's row-major 4×4\nplacement in the subassembly's space.\n```"]
+pub struct SetFlexibleChildArgs {
+    pub occurrence: u64 => required("occurrence");
+    pub child: String => required("child");
+    pub transform: crate::types::Matrix => raw(rename = "transform");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetFlexibleOccurrenceArgs is the request of [MethodAssemblySetFlexible] (M12-F06): mark the\nsubassembly occurrence with id ID flexible (Flexible=true) so it solves its components\nindependently per placement, or rigid. Mutually exclusive with adaptive; only a subassembly\noccurrence can be flexible.\n```"]
+pub struct SetFlexibleOccurrenceArgs {
+    pub id: u64 => required("id");
+    pub flexible: bool => required("flexible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetFreeformLevelArgs is the request of [MethodFreeformSetLevel]: change the\nCatmull–Clark subdivision level the cage is evaluated at (clamped at 0 by the\nhost — higher levels refine the limit-surface approximation).\n```"]
+pub struct SetFreeformLevelArgs {
+    pub id: u64 => required("id");
+    pub level: i64 => required("level");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetHighlightSetColorArgs is the request of [MethodModelHighlightSetSetColor]: re-colour the\nnamed set to a \"#rrggbb\" Color.\n```"]
+pub struct SetHighlightSetColorArgs {
+    pub name: String => required("name");
+    pub color: String => required("color");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetImposedMotionArgs is the request of [MethodDSJointsSetImposedMotion]: set the imposed\nmotion (free/driven/locked) and value of the DS joint's DOF at index DOFIndex.\n```"]
+pub struct SetImposedMotionArgs {
+    pub id: u64 => required("id");
+    pub dof_index: i64 => required("dofIndex");
+    pub imposed_motion: String => required("imposedMotion");
+    pub value: f64 => omitted_finite("value", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetJointFlipArgs is the request of [MethodAssemblyJointsSetFlip]: set the flip sense of the\njoint with id ID.\n```"]
+pub struct SetJointFlipArgs {
+    pub id: u64 => required("id");
+    pub flip: bool => required("flip");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetJointLimitsArgs is the request of [MethodAssemblyJointsSetLimits]: set the linear/angular\nbounds of the joint with id ID.\n```"]
+pub struct SetJointLimitsArgs {
+    pub id: u64 => required("id");
+    pub limits: crate::wire::JointLimits => required("limits");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetJointOriginArgs is the request of [MethodAssemblyJointsSetOrigin]: define one of a joint's two\norigins (#1973). Which is 1 or 2 (origin one or two). Mode is the types.AssemblyJointOriginMode\nspelling: \"infer\" (on the picked geometry), \"offset\" (shift by XOffset/YOffset in the frame's\nplane), or \"betweenTwoFaces\" (project to the midplane between FaceA and FaceB).\n```"]
+pub struct SetJointOriginArgs {
+    pub id: u64 => required("id");
+    pub which: i64 => required("which");
+    pub mode: String => required("mode");
+    pub x_offset: f64 => omitted_finite("xOffset", "crate::json::is_zero");
+    pub y_offset: f64 => omitted_finite("yOffset", "crate::json::is_zero");
+    pub face_a: crate::wire::ConstraintGeomRef => required("faceA");
+    pub face_b: crate::wire::ConstraintGeomRef => required("faceB");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetJointStateArgs is the request of [MethodAssemblyJointsSetState]: change any subset of the\njoint's seating and state (#1970/#1974). Each pointer field is applied only when present.\n```"]
 pub struct SetJointStateArgs {
     pub id: u64 => required("id");
@@ -24,10 +123,11 @@ pub struct SetLayoutArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nSetLightArgs is the request of [MethodLightingSetLight]: the index of the light to update\nand its new full state.\n```"]
+#[doc = "```text\nSetLightArgs is the request of [MethodLightingSetLight]: the index of the light to update\nand its new full state.\n\nDocument is as for [AddLightArgs].\n```"]
 pub struct SetLightArgs {
     pub index: i64 => required("index");
     pub light: crate::wire::LightInfo => required("light");
+    pub document: u64 => omitted("document", "crate::json::is_zero");
 }
 }
 
@@ -361,98 +461,5 @@ generated_dto! {
 pub struct SetSketchEntityFormatArgs {
     pub entity_id: u64 => required("entityId");
     pub format: crate::types::SketchEntityFormat => required("format");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetSketchPropertyArgs is the request of [MethodSketchSetProperty]: which sketch, which\nproperty (\"name\" | \"visible\" | \"color\" | \"lineType\" | \"lineWeight\" | \"deferUpdates\"),\nand the new value as a string (bools as \"true\"/\"false\", line weight as a unit-bearing\nlength like \"0.5 mm\"). The response is the updated [SketchInfo].\n```"]
-pub struct SetSketchPropertyArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub property: String => required("property");
-    pub value: String => required("value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetSketchSettingsArgs is the request of [MethodDocumentSetSketchSettings]: replace the document's\nsketch settings with the given values.\n```"]
-pub struct SetSketchSettingsArgs {
-    pub document: u64 => required("document");
-    pub settings: crate::types::SketchSettings => required("settings");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetSplineHandleArgs is the request of [MethodSketchSetSplineHandle] and\n[MethodSketch3DSetSplineHandle]. Spline is the spline's session id and\nFitPointIndex which fit point's handle to address (0-based). Active\nactivates or deactivates the handle. Tangent is the handle direction —\n[x,y] in sketch-plane coordinates for the 2D method, [x,y,z] for the 3D one\n(empty keeps the current/natural direction). Weight scales the tangent\nmagnitude's pull on the curve (0 keeps the current weight).\n```"]
-pub struct SetSplineHandleArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub spline: u64 => required("spline");
-    pub fit_point_index: i64 => required("fitPointIndex");
-    pub active: bool => required("active");
-    pub tangent: Option<Vec<f64>> => omitted_finite("tangent", "crate::json::slice_is_empty");
-    pub weight: f64 => omitted_finite("weight", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetStandardArgs is the request of [MethodDrawingStylesSetStandard]: the drafting standard\nto make active (a types.DraftingStandard spelling, \"iso\"/\"ansi\").\n```"]
-pub struct SetStandardArgs {
-    pub standard: String => required("standard");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetStatusTextArgs is the request of [MethodStatusSetText]: put a transient message\nin the status bar (the same notice slot failed commits use). Empty clears it.\n```"]
-pub struct SetStatusTextArgs {
-    pub text: String => required("text");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetSuppressedArgs suppresses or restores an occurrence within a level-of-detail\nrepresentation.\n```"]
-pub struct SetSuppressedArgs {
-    pub rep: u64 => required("rep");
-    pub occurrence: u64 => required("occurrence");
-    pub suppressed: bool => required("suppressed");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetTextFontArgs is the request of [MethodSketchSetTextFont]: choose the font of the sketch\nTEXT entity EntityID in sketch SketchIndex. Provide Path for a host font (its bytes are\nembedded into the document) OR Family for a bundled face (recorded without bytes); if both\nare set, Path wins. The font becomes a document resource the text/emboss resolves by, so the\ndocument is self-contained (ADR-0031).\n```"]
-pub struct SetTextFontArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub entity_id: u64 => required("entityId");
-    pub family: String => omitted("family", "crate::json::is_zero");
-    pub path: String => omitted("path", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetTextFontResult reports the document resource UUID the text now cites and the resolved\nfamily name (for the picker's label).\n```"]
-pub struct SetTextFontResult {
-    pub resource: String => required("resource");
-    pub family: String => required("family");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetTitleBlockArgs is the request of [MethodDrawingSetTitleBlock]: move a sheet's title block to a\ncorner (types.TitleBlockLocation: \"bottomRight\"/\"bottomLeft\"/\"topLeft\"/\"topRight\"; \"\" ⇒ bottomRight),\nseeding the default block when the sheet has none. Sheet names the target (\"\" ⇒ active) (#1989).\n```"]
-pub struct SetTitleBlockArgs {
-    pub sheet: String => omitted("sheet", "crate::json::is_zero");
-    pub location: String => omitted("location", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetUpdateChannelArgs selects the release channel for [MethodApplicationSetUpdateChannel]\n(Oblikovati/Oblikovati#4315).\nExample: `wire.SetUpdateChannelArgs{Channel: types.UpdateChannelNightly}`.\n```"]
-pub struct SetUpdateChannelArgs {
-    pub channel: crate::types::UpdateChannel => required("channel");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetViewDisplayArgs is the request of [MethodDrawingViewsSetDisplay]: change a view's edge-display\ntoggles (#1984). Each pointer field is applied only when present. DisplayTangentEdges=false drops\nthe smooth tangent edges (fillet/blend transitions) from the projection.\n```"]
-pub struct SetViewDisplayArgs {
-    pub name: String => required("name");
-    pub display_tangent_edges: Option<std::boxed::Box<bool>> => omitted("displayTangentEdges", "Option::is_none");
 }
 }

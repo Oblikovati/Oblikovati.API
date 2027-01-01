@@ -3,6 +3,76 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_DOCKABLE_WINDOWS_DELETE: &str = "dockableWindows.delete";
+
+pub const METHOD_DOCKABLE_WINDOWS_LIST: &str = "dockableWindows.list";
+
+pub const METHOD_DOCKABLE_WINDOWS_PATCH_CONTROLS: &str = "dockableWindows.patchControls";
+
+pub const METHOD_DOCKABLE_WINDOWS_SET: &str = "dockableWindows.set";
+
+pub const METHOD_DOCKABLE_WINDOWS_SET_REFERENCES: &str = "dockableWindows.setReferences";
+
+pub const METHOD_DOCKABLE_WINDOWS_SET_VALUE: &str = "dockableWindows.setValue";
+
+pub const METHOD_DOCKABLE_WINDOWS_SET_VISIBLE: &str = "dockableWindows.setVisible";
+
+pub const METHOD_DOCUMENT_GET_DISPLAY_SETTINGS: &str = "document.getDisplaySettings";
+
+pub const METHOD_DOCUMENT_GET_END_OF_PART: &str = "document.getEndOfPart";
+
+pub const METHOD_DOCUMENT_GET_MODELING_SETTINGS: &str = "document.getModelingSettings";
+
+pub const METHOD_DOCUMENT_GET_SKETCH_SETTINGS: &str = "document.getSketchSettings";
+
+pub const METHOD_DOCUMENT_SET_DISPLAY_SETTINGS: &str = "document.setDisplaySettings";
+
+pub const METHOD_DOCUMENT_SET_END_OF_PART: &str = "document.setEndOfPart";
+
+pub const METHOD_DOCUMENT_SET_MODELING_SETTINGS: &str = "document.setModelingSettings";
+
+pub const METHOD_DOCUMENT_SET_SKETCH_SETTINGS: &str = "document.setSketchSettings";
+
+pub const METHOD_DOCUMENTS_ACTIVATE: &str = "documents.activate";
+
+pub const METHOD_DOCUMENTS_ADD_ATTACHMENT: &str = "documents.addAttachment";
+
+pub const METHOD_DOCUMENTS_ADD_INTEREST: &str = "documents.addInterest";
+
+pub const METHOD_DOCUMENTS_BATCH_SAVE: &str = "documents.batchSave";
+
+pub const METHOD_DOCUMENTS_CLOSE: &str = "documents.close";
+
+pub const METHOD_DOCUMENTS_CLOSE_ALL: &str = "documents.closeAll";
+
+pub const METHOD_DOCUMENTS_CREATE: &str = "documents.create";
+
+pub const METHOD_DOCUMENTS_EXPORT: &str = "documents.export";
+
+pub const METHOD_DOCUMENTS_GET_PROPERTY: &str = "documents.getProperty";
+
+pub const METHOD_DOCUMENTS_GET_UNITS: &str = "documents.getUnits";
+
+pub const METHOD_DOCUMENTS_HAS_INTEREST: &str = "documents.hasInterest";
+
+pub const METHOD_DOCUMENTS_IMPORT: &str = "documents.import";
+
+pub const METHOD_DOCUMENTS_LIST: &str = "documents.list";
+
+pub const METHOD_DOCUMENTS_LIST_ATTACHMENTS: &str = "documents.listAttachments";
+
+pub const METHOD_DOCUMENTS_LIST_FILE_REFERENCES: &str = "documents.listFileReferences";
+
+pub const METHOD_DOCUMENTS_LIST_INTERESTS: &str = "documents.listInterests";
+
+pub const METHOD_DOCUMENTS_LIST_PROPERTIES: &str = "documents.listProperties";
+
+pub const METHOD_DOCUMENTS_LIST_SUB_TYPES: &str = "documents.listSubTypes";
+
+pub const METHOD_DOCUMENTS_LOAD_FULL: &str = "documents.loadFull";
+
+pub const METHOD_DOCUMENTS_OPEN: &str = "documents.open";
+
 pub const METHOD_DOCUMENTS_REBUILD: &str = "documents.rebuild";
 
 pub const METHOD_DOCUMENTS_REGISTER_SUB_TYPE: &str = "documents.registerSubType";
@@ -343,6 +413,8 @@ pub const METHOD_LANGUAGE_INFO: &str = "language.info";
 
 pub const METHOD_LIGHTING_ADD_LIGHT: &str = "lighting.addLight";
 
+pub const METHOD_LIGHTING_DELETE_LIGHT: &str = "lighting.deleteLight";
+
 pub const METHOD_LIGHTING_GET_STYLE: &str = "lighting.getStyle";
 
 pub const METHOD_LIGHTING_LIST_LIGHTS: &str = "lighting.listLights";
@@ -390,75 +462,3 @@ pub const METHOD_MODEL_ASSIGN_MATERIAL: &str = "model.assignMaterial";
 pub const METHOD_MODEL_CLEAR_SELECTION: &str = "model.clearSelection";
 
 pub const METHOD_MODEL_DESELECT: &str = "model.deselect";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_ADD_ITEMS: &str = "model.highlightSets.addItems";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_CREATE: &str = "model.highlightSets.create";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_DELETE: &str = "model.highlightSets.delete";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_LIST: &str = "model.highlightSets.list";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_SET_COLOR: &str = "model.highlightSets.setColor";
-
-pub const METHOD_MODEL_PHYSICAL_PROPERTIES: &str = "model.physicalProperties";
-
-pub const METHOD_MODEL_REFERENCE_KEYS: &str = "model.referenceKeys";
-
-pub const METHOD_MODEL_SELECT: &str = "model.select";
-
-pub const METHOD_MODEL_SELECTION: &str = "model.selection";
-
-pub const METHOD_MODEL_STATES_ACTIVATE: &str = "modelStates.activate";
-
-pub const METHOD_MODEL_STATES_COPY: &str = "modelStates.copy";
-
-pub const METHOD_MODEL_STATES_CREATE: &str = "modelStates.create";
-
-pub const METHOD_MODEL_STATES_DELETE: &str = "modelStates.delete";
-
-pub const METHOD_MODEL_STATES_GET_TABLE: &str = "modelStates.getTable";
-
-pub const METHOD_MODEL_STATES_LIST: &str = "modelStates.list";
-
-pub const METHOD_MODEL_STATES_RENAME: &str = "modelStates.rename";
-
-pub const METHOD_MODEL_STATES_SET_TABLE: &str = "modelStates.setTable";
-
-pub const METHOD_MODEL_STATES_VERIFY_TABLE: &str = "modelStates.verifyTable";
-
-pub const METHOD_MODEL_TREE: &str = "model.tree";
-
-pub const METHOD_OBJECT_TRANSFORMS_GET: &str = "objectTransforms.get";
-
-pub const METHOD_OBJECT_TRANSFORMS_SET: &str = "objectTransforms.set";
-
-pub const METHOD_OPTIONS_GET_GROUP: &str = "options.getGroup";
-
-pub const METHOD_OPTIONS_LIST_GROUPS: &str = "options.listGroups";
-
-pub const METHOD_OPTIONS_SET_GROUP: &str = "options.setGroup";
-
-pub const METHOD_PARAMETERS_ADD: &str = "parameters.add";
-
-pub const METHOD_PARAMETERS_CONVERT: &str = "parameters.convert";
-
-pub const METHOD_PARAMETERS_DELETE: &str = "parameters.delete";
-
-pub const METHOD_PARAMETERS_DEPENDENTS: &str = "parameters.dependents";
-
-pub const METHOD_PARAMETERS_DERIVED_TABLES_ADD: &str = "parameters.derivedTables.add";
-
-pub const METHOD_PARAMETERS_DERIVED_TABLES_DELETE: &str = "parameters.derivedTables.delete";
-
-pub const METHOD_PARAMETERS_DERIVED_TABLES_LIST: &str = "parameters.derivedTables.list";
-
-pub const METHOD_PARAMETERS_DERIVED_TABLES_SET_LINKED: &str = "parameters.derivedTables.setLinked";
-
-pub const METHOD_PARAMETERS_DRIVEN_BY: &str = "parameters.drivenBy";
-
-pub const METHOD_PARAMETERS_EXPORT: &str = "parameters.export";
-
-pub const METHOD_PARAMETERS_GET: &str = "parameters.get";
-
-pub const METHOD_PARAMETERS_GET_DETAIL: &str = "parameters.getDetail";

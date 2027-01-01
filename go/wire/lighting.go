@@ -7,6 +7,9 @@ import "oblikovati.org/api/types"
 // LightInfo is the JSON shape of one scene light — the element of [LightListResult] and the
 // payload of [MethodLightingAddLight] / [MethodLightingSetLight]. Direction/Position are
 // world-space (cm); Color is the light color and Intensity scales it.
+//
+// Name stays with the light when another light goes away. FromStyle tells that the lighting style
+// made the light.
 type LightInfo struct {
 	Index               int                           `json:"index"`
 	LightType           types.LightTypeEnum           `json:"lightType"`
@@ -19,6 +22,9 @@ type LightInfo struct {
 	SpotInnerAngle      float64                       `json:"spotInnerAngle"`
 	SpotOuterAngle      float64                       `json:"spotOuterAngle"`
 	Attenuation         [3]float64                    `json:"attenuation"`
+
+	Name      string `json:"name,omitempty"`
+	FromStyle bool   `json:"fromStyle,omitempty"`
 }
 
 // LightListResult is the response of [MethodLightingListLights].
@@ -28,15 +34,23 @@ type LightListResult struct {
 
 // AddLightArgs is the request of [MethodLightingAddLight]: the emission shape of the light to
 // add (it is created with neutral defaults the caller then tunes via SetLight).
+//
+// Document is the document that gets the light and the undo step (0 ⇒ active).
 type AddLightArgs struct {
 	DefinitionType types.LightDefinitionTypeEnum `json:"definitionType"`
+
+	Document uint64 `json:"document,omitempty"`
 }
 
 // SetLightArgs is the request of [MethodLightingSetLight]: the index of the light to update
 // and its new full state.
+//
+// Document is as for [AddLightArgs].
 type SetLightArgs struct {
 	Index int       `json:"index"`
 	Light LightInfo `json:"light"`
+
+	Document uint64 `json:"document,omitempty"`
 }
 
 // LightingStyleView is the JSON shape of the active lighting style — the response of

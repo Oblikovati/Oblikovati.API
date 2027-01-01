@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityDialogsShowFileDialog(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDialogsShowFileDialog})
+	checkGoGroup(t, c, "Dialogs", "ShowFileDialog")
+}
+
+func TestRustParityDialogsShowModal(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDialogsShowModal})
+	checkGoGroup(t, c, "Dialogs", "ShowModal")
+}
+
+func TestRustParityDialogsShowWebDialog(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDialogsShowWebDialog})
+	checkGoGroup(t, c, "Dialogs", "ShowWebDialog")
+}
+
+func TestRustParityDialogsUpdateModal(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDialogsUpdateModal})
+	checkGoGroup(t, c, "Dialogs", "UpdateModal")
+}
+
+func TestRustParityDimensionAdd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddDimension})
+	checkGoGroup(t, c, "Dimension", "Add")
+}
+
 func TestRustParityDimensionAddWith(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchAddDimension})
 	checkGoGroup(t, c, "Dimension", "AddWith")
@@ -132,29 +157,4 @@ func TestRustParityDocumentsExport(t *testing.T) {
 func TestRustParityDocumentsFileReferences(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsListFileReferences})
 	checkGoGroup(t, c, "Documents", "FileReferences")
-}
-
-func TestRustParityDocumentsGetEndOfPart(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentGetEndOfPart})
-	checkGoGroup(t, c, "Documents", "GetEndOfPart")
-}
-
-func TestRustParityDocumentsGetModelingSettings(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentGetModelingSettings})
-	checkGoGroup(t, c, "Documents", "GetModelingSettings")
-}
-
-func TestRustParityDocumentsGetProperty(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsGetProperty})
-	checkGoGroup(t, c, "Documents", "GetProperty")
-}
-
-func TestRustParityDocumentsGetSketchSettings(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentGetSketchSettings})
-	checkGoGroup(t, c, "Documents", "GetSketchSettings")
-}
-
-func TestRustParityDocumentsGetUnits(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsGetUnits})
-	checkGoGroup(t, c, "Documents", "GetUnits")
 }

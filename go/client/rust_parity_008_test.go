@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityDocumentsGetEndOfPart(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentGetEndOfPart})
+	checkGoGroup(t, c, "Documents", "GetEndOfPart")
+}
+
+func TestRustParityDocumentsGetModelingSettings(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentGetModelingSettings})
+	checkGoGroup(t, c, "Documents", "GetModelingSettings")
+}
+
+func TestRustParityDocumentsGetProperty(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsGetProperty})
+	checkGoGroup(t, c, "Documents", "GetProperty")
+}
+
+func TestRustParityDocumentsGetSketchSettings(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentGetSketchSettings})
+	checkGoGroup(t, c, "Documents", "GetSketchSettings")
+}
+
+func TestRustParityDocumentsGetUnits(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsGetUnits})
+	checkGoGroup(t, c, "Documents", "GetUnits")
+}
+
 func TestRustParityDocumentsHasInterest(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsHasInterest})
 	checkGoGroup(t, c, "Documents", "HasInterest")
@@ -132,29 +157,4 @@ func TestRustParityDrawingAddSheet(t *testing.T) {
 func TestRustParityDrawingAddSheetUsingFormat(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingAddSheetUsingFormat})
 	checkGoGroup(t, c, "Drawing", "AddSheetUsingFormat")
-}
-
-func TestRustParityDrawingAnnotationsAddBalloon(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddBalloon})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddBalloon")
-}
-
-func TestRustParityDrawingAnnotationsAddBendNote(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddBendNote})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddBendNote")
-}
-
-func TestRustParityDrawingAnnotationsAddCenterMarks(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddCenterMarks})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddCenterMarks")
-}
-
-func TestRustParityDrawingAnnotationsAddCenterlines(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddCenterlines})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddCenterlines")
-}
-
-func TestRustParityDrawingAnnotationsAddChamferNote(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddChamferNote})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddChamferNote")
 }

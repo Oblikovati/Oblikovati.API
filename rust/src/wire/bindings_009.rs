@@ -4,6 +4,77 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDisplayModeView is the JSON shape of the viewport's current display mode: the enum value and\nits label. The response of [MethodViewGetDisplayMode] and [MethodViewSetDisplayMode].\n```"]
+pub struct DisplayModeView {
+    pub mode: crate::types::DisplayModeEnum => required("mode");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDisplayOptionsView is the \"display\" group: the color scheme (the active theme's\nname — themes themselves are managed by the theme.* methods) and the ViewCube.\nCubeCorner is the viewport corner the cube anchors to (0=top-right, 1=top-left,\n2=bottom-right, 3=bottom-left).\n```"]
+pub struct DisplayOptionsView {
+    pub color_scheme: String => required("colorScheme");
+    pub view_cube_hidden: bool => omitted("viewCubeHidden", "crate::json::is_zero");
+    pub compass_hidden: bool => omitted("compassHidden", "crate::json::is_zero");
+    pub lock_to_selection: bool => omitted("lockToSelection", "crate::json::is_zero");
+    pub cube_inactive_opacity: f64 => omitted_finite("cubeInactiveOpacity", "crate::json::is_zero");
+    pub cube_size_px: i64 => omitted("cubeSizePx", "crate::json::is_zero");
+    pub cube_corner: i64 => omitted("cubeCorner", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDisplaySettingsView is the JSON shape of a document's per-document display settings — the\nresponse of [MethodDocumentGetDisplaySettings] and the request of\n[MethodDocumentSetDisplaySettings].\n```"]
+pub struct DisplaySettingsView {
+    pub background_type: crate::types::BackgroundTypeEnum => required("backgroundType");
+    pub edge_color: crate::types::Color => required("edgeColor");
+    pub depth_dimming: bool => required("depthDimming");
+    pub display_silhouettes: bool => required("displaySilhouettes");
+    pub hidden_line_dimming_percent: i64 => required("hiddenLineDimmingPercent");
+    pub new_window_display_mode: crate::types::DisplayModeEnum => required("newWindowDisplayMode");
+    pub display_mode_source: crate::types::DisplayModeSourceTypeEnum => required("displayModeSource");
+    pub new_window_projection: crate::types::ProjectionTypeEnum => required("newWindowProjection");
+    pub ground_plane: crate::wire::GroundPlaneView => required("groundPlane");
+    pub ground_shadow: crate::types::GroundShadowEnum => required("groundShadow");
+    pub shadow_direction: crate::types::ShadowDirectionEnum => required("shadowDirection");
+    pub show_ground_reflections: bool => required("showGroundReflections");
+    pub show_object_shadows: bool => required("showObjectShadows");
+    pub show_ambient_shadows: bool => required("showAmbientShadows");
+    pub textures_on: bool => required("texturesOn");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDockPlacementSpec gives an add-in fine-grained, host-clamped control over where a\ndockable window lands, how it tabs or splits relative to existing panels, its preferred\nlogical pixel bounds, and its startup visibility policy.\n```"]
+pub struct DockPlacementSpec {
+    pub slot: crate::types::DockingState => omitted("slot", "crate::json::is_zero");
+    pub merge: crate::types::DockMergeMode => omitted("merge", "crate::json::is_zero");
+    pub tab_group: String => omitted("tabGroup", "crate::json::is_zero");
+    pub anchor_window_id: String => omitted("anchorWindowId", "crate::json::is_zero");
+    pub preferred_width: i64 => omitted("preferredWidth", "crate::json::is_zero");
+    pub preferred_height: i64 => omitted("preferredHeight", "crate::json::is_zero");
+    pub min_width: i64 => omitted("minWidth", "crate::json::is_zero");
+    pub max_width: i64 => omitted("maxWidth", "crate::json::is_zero");
+    pub min_height: i64 => omitted("minHeight", "crate::json::is_zero");
+    pub max_height: i64 => omitted("maxHeight", "crate::json::is_zero");
+    pub split_ratio: f64 => omitted_finite("splitRatio", "crate::json::is_zero");
+    pub startup: crate::types::WindowStartupPolicy => omitted("startup", "crate::json::is_zero");
+    pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDockableWindowChangedEvent is the push event (type [EventDockableWindowChanged])\nfired when a dockable window's visibility changes — whether by the add-in, a\nhost menu toggle, or the user closing the window (the DockableWindowsEvents\nOnShow/OnHide equivalent).\n```"]
+pub struct DockableWindowChangedEvent {
+#[doc = "```text\nalways EventDockableWindowChanged\n```"]
+    pub type_: String => required("type");
+    pub id: String => required("id");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDockableWindowSpec is one add-in dockable window (M05-F03, #247): a titled panel\nthe host docks into its layout (or floats), holding declarative content the host\nrenders. Setting it again replaces title/content; Dock is only the initial\nplacement (the user's re-docking wins afterwards).\n```"]
 pub struct DockableWindowSpec {
     pub id: String => required("id");
@@ -390,70 +461,5 @@ generated_dto! {
 #[doc = "```text\nEdgesResult is the reply of edgesOfType: the matching classified edges.\n```"]
 pub struct EdgesResult {
     pub edges: Option<Vec<crate::wire::FlatEdgeInfo>> => required("edges");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditAssemblyFeatureArgs is the request of [MethodAssemblyFeaturesEdit]: set editable\nscalars of assembly feature ID in place (the assembly-context Edit Feature), mirroring\nthe part [EditFeatureArgs]. Scalar indices come from [AssemblyFeatureInfo.Scalars];\nvalues are unit-bearing expressions (\"5 mm\", \"30 deg\"). Every edit is validated before\nany is applied, then the feature program recomputes once.\n```"]
-pub struct EditAssemblyFeatureArgs {
-    pub id: u64 => required("id");
-    pub scalars: Option<Vec<crate::wire::ScalarEdit>> => required("scalars");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditCommittedEvent is the JSON shape of an [EventEditCommitted] push event: a model\nmutation that was committed on a document, expressed as the very [wire] request that\nproduced it. The host delivers it to an add-in's Notify entry point (ADR-0016); there\nis no request/response method and no client call — an add-in matches on Type.\n\nIt is the basis for operational replication in a collaboration session\n(oblikovati-meeting ADR-0004): a remote add-in can replay the edit by dispatching\nMethod with Args through its own client, since the payload is the same frozen contract.\n\nMethod is a method-name constant from this package (e.g. [MethodParametersSet]); Args\nis that method's request DTO, left raw so the receiver decodes it with the matching\ntype. Document is the affected document's id.\n\nNOTE (v1 scope): only edits that arrive through the host's method router are emitted.\nEdits performed directly in the host UI are not yet captured — a known gap tracked in\noblikovati-meeting ADR-0004.\n```"]
-pub struct EditCommittedEvent {
-#[doc = "```text\nalways EventEditCommitted\n```"]
-    pub type_: String => required("type");
-    pub document: u64 => required("document");
-    pub method: String => required("method");
-    pub args: crate::json::JsonValue => raw(rename = "args", skip_serializing_if = "crate::json::JsonValue::is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditFeatureArgs is the request of [MethodFeaturesEdit]: edit the feature in place — set\neditable scalars, re-pick its geometric references, and/or apply a JSON merge-patch Args\nobject over its effective featureargs. Every edit (scalar parse, slot resolution, args patch)\nis validated before ANY is applied, so a failed batch leaves the definition untouched; then\nthe part recomputes once. Scalar indices come from [FeatureDetail.Scalars]; Repick slot\nindices from [FeatureDetail.Slots].\n```"]
-pub struct EditFeatureArgs {
-    pub id: u64 => required("id");
-    pub scalars: Option<Vec<crate::wire::ScalarEdit>> => omitted("scalars", "crate::json::slice_is_empty");
-    pub repick: Option<Vec<crate::wire::FeatureRepick>> => omitted("repick", "crate::json::slice_is_empty");
-    pub args: crate::json::JsonValue => raw(rename = "args", skip_serializing_if = "crate::json::JsonValue::is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditHelixArgs is the request of [MethodSketch3DEditHelix]: redefine an\nexisting helical curve in place. Entity is the helix's session id. Mode,\nPitch, Height, Revolutions, Taper and Clockwise have the same meaning as in\n[AddSketch3DEntityArgs] and replace the constant-shape definition; a\nnon-empty Rows replaces the definition with a variable shape instead.\nStart/End set the end conditions (nil keeps the current ones). The curve is\nregenerated and dependents resolve against the new shape.\n```"]
-pub struct EditHelixArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub entity: u64 => required("entity");
-    pub mode: String => omitted("mode", "crate::json::is_zero");
-    pub pitch: String => omitted("pitch", "crate::json::is_zero");
-    pub height: String => omitted("height", "crate::json::is_zero");
-    pub revolutions: f64 => omitted_finite("revolutions", "crate::json::is_zero");
-    pub taper: String => omitted("taper", "crate::json::is_zero");
-    pub clockwise: bool => omitted("clockwise", "crate::json::is_zero");
-    pub rows: Option<Vec<crate::wire::HelixShapeRow>> => omitted("rows", "crate::json::slice_is_empty");
-    pub start: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("start", "Option::is_none");
-    pub end: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("end", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditInPlaceArgs is the request of [MethodAssemblyEditInPlace]: edit the component at Path. Path has\nthe occurrence session id at each level, from the active assembly down to the component, so [4]\nedits a component of the active assembly and [4,9] a component of its subassembly 4. When a\nsubassembly is edited in place already, Path starts there and adds levels. The host refuses an\nempty Path, a suppressed or virtual component, and a component that is not a loaded part or assembly.\n```"]
-pub struct EditInPlaceArgs {
-    pub path: Option<Vec<u64>> => required("path");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditSheetArgs is the request of [MethodDrawingEditSheet]: change any subset of the name and the\npaper of a sheet. Sheet names the target (\"\" ⇒ active). Each pointer field is applied only when\npresent. Name must be unique in the drawing. Size and Orientation are types.SheetSize and\ntypes.SheetOrientation spellings. WidthMM and HeightMM apply only to the size \"custom\".\n```"]
-pub struct EditSheetArgs {
-    pub sheet: String => omitted("sheet", "crate::json::is_zero");
-    pub name: Option<std::boxed::Box<String>> => omitted("name", "Option::is_none");
-    pub size: Option<std::boxed::Box<String>> => omitted("size", "Option::is_none");
-    pub orientation: Option<std::boxed::Box<String>> => omitted("orientation", "Option::is_none");
-    pub width_mm: Option<std::boxed::Box<f64>> => omitted_finite("widthMm", "Option::is_none");
-    pub height_mm: Option<std::boxed::Box<f64>> => omitted_finite("heightMm", "Option::is_none");
 }
 }

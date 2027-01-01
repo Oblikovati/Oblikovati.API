@@ -4,6 +4,70 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDeleteAttributeResult is the response of [MethodAttributesDelete]: how many attributes were\nremoved (0 when nothing matched).\n```"]
+pub struct DeleteAttributeResult {
+    pub removed: i64 => required("removed");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteBlockDefinitionArgs is the request of [MethodSketchBlockDefinitionDelete].\nA definition that still has instances cannot be deleted; the error names the\nblock and the sketches consuming it.\n```"]
+pub struct DeleteBlockDefinitionArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteBrowserPaneArgs is the request of [MethodBrowserDeletePane].\n```"]
+pub struct DeleteBrowserPaneArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteCenterlineArgs removes the cosmetic centerline at Index.\n```"]
+pub struct DeleteCenterlineArgs {
+    pub index: i64 => required("index");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteClientGraphicsArgs is the request of [MethodClientGraphicsDelete].\n```"]
+pub struct DeleteClientGraphicsArgs {
+    pub client_id: String => required("clientId");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteConstraintArgs is the request of [MethodSketchDeleteConstraint]: which sketch and\nthe index of the geometric constraint to remove (as listed by [MethodSketchConstraints]).\n```"]
+pub struct DeleteConstraintArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub constraint_index: i64 => required("constraintIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteDSJointArgs is the request of [MethodDSJointsDelete]: remove the DS joint with id ID.\n```"]
+pub struct DeleteDSJointArgs {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteDimensionArgs is the request of [MethodDrawingDimensionsDelete].\n```"]
+pub struct DeleteDimensionArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteDockableWindowArgs is the request of [MethodDockableWindowsDelete].\n```"]
+pub struct DeleteDockableWindowArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDeleteFeatureResult is the response of [MethodFeaturesDelete].\n```"]
 pub struct DeleteFeatureResult {
     pub id: u64 => required("id");
@@ -15,6 +79,14 @@ generated_dto! {
 #[doc = "```text\nDeleteJointArgs is the request of [MethodAssemblyJointsDelete]: remove the joint with id ID.\n```"]
 pub struct DeleteJointArgs {
     pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteLightsArgs is the request of [MethodLightingDeleteLight] (Document 0 ⇒ active). Indexes\nare those of [LightInfo] before the call. All lights go in one undo step; an index without a\nlight is refused, and then no light goes.\n```"]
+pub struct DeleteLightsArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub indexes: Option<Vec<i64>> => required("indexes");
 }
 }
 
@@ -387,76 +459,5 @@ pub struct DisplayModeOptionsView {
     pub ray_tracing_quality: crate::types::RayTracingQualityEnum => required("rayTracingQuality");
     pub shaded: crate::wire::ShadedDisplayModeOptionsView => required("shaded");
     pub wireframe: crate::wire::WireframeDisplayModeOptionsView => required("wireframe");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDisplayModeView is the JSON shape of the viewport's current display mode: the enum value and\nits label. The response of [MethodViewGetDisplayMode] and [MethodViewSetDisplayMode].\n```"]
-pub struct DisplayModeView {
-    pub mode: crate::types::DisplayModeEnum => required("mode");
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDisplayOptionsView is the \"display\" group: the color scheme (the active theme's\nname — themes themselves are managed by the theme.* methods) and the ViewCube.\nCubeCorner is the viewport corner the cube anchors to (0=top-right, 1=top-left,\n2=bottom-right, 3=bottom-left).\n```"]
-pub struct DisplayOptionsView {
-    pub color_scheme: String => required("colorScheme");
-    pub view_cube_hidden: bool => omitted("viewCubeHidden", "crate::json::is_zero");
-    pub compass_hidden: bool => omitted("compassHidden", "crate::json::is_zero");
-    pub lock_to_selection: bool => omitted("lockToSelection", "crate::json::is_zero");
-    pub cube_inactive_opacity: f64 => omitted_finite("cubeInactiveOpacity", "crate::json::is_zero");
-    pub cube_size_px: i64 => omitted("cubeSizePx", "crate::json::is_zero");
-    pub cube_corner: i64 => omitted("cubeCorner", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDisplaySettingsView is the JSON shape of a document's per-document display settings — the\nresponse of [MethodDocumentGetDisplaySettings] and the request of\n[MethodDocumentSetDisplaySettings].\n```"]
-pub struct DisplaySettingsView {
-    pub background_type: crate::types::BackgroundTypeEnum => required("backgroundType");
-    pub edge_color: crate::types::Color => required("edgeColor");
-    pub depth_dimming: bool => required("depthDimming");
-    pub display_silhouettes: bool => required("displaySilhouettes");
-    pub hidden_line_dimming_percent: i64 => required("hiddenLineDimmingPercent");
-    pub new_window_display_mode: crate::types::DisplayModeEnum => required("newWindowDisplayMode");
-    pub display_mode_source: crate::types::DisplayModeSourceTypeEnum => required("displayModeSource");
-    pub new_window_projection: crate::types::ProjectionTypeEnum => required("newWindowProjection");
-    pub ground_plane: crate::wire::GroundPlaneView => required("groundPlane");
-    pub ground_shadow: crate::types::GroundShadowEnum => required("groundShadow");
-    pub shadow_direction: crate::types::ShadowDirectionEnum => required("shadowDirection");
-    pub show_ground_reflections: bool => required("showGroundReflections");
-    pub show_object_shadows: bool => required("showObjectShadows");
-    pub show_ambient_shadows: bool => required("showAmbientShadows");
-    pub textures_on: bool => required("texturesOn");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDockPlacementSpec gives an add-in fine-grained, host-clamped control over where a\ndockable window lands, how it tabs or splits relative to existing panels, its preferred\nlogical pixel bounds, and its startup visibility policy.\n```"]
-pub struct DockPlacementSpec {
-    pub slot: crate::types::DockingState => omitted("slot", "crate::json::is_zero");
-    pub merge: crate::types::DockMergeMode => omitted("merge", "crate::json::is_zero");
-    pub tab_group: String => omitted("tabGroup", "crate::json::is_zero");
-    pub anchor_window_id: String => omitted("anchorWindowId", "crate::json::is_zero");
-    pub preferred_width: i64 => omitted("preferredWidth", "crate::json::is_zero");
-    pub preferred_height: i64 => omitted("preferredHeight", "crate::json::is_zero");
-    pub min_width: i64 => omitted("minWidth", "crate::json::is_zero");
-    pub max_width: i64 => omitted("maxWidth", "crate::json::is_zero");
-    pub min_height: i64 => omitted("minHeight", "crate::json::is_zero");
-    pub max_height: i64 => omitted("maxHeight", "crate::json::is_zero");
-    pub split_ratio: f64 => omitted_finite("splitRatio", "crate::json::is_zero");
-    pub startup: crate::types::WindowStartupPolicy => omitted("startup", "crate::json::is_zero");
-    pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDockableWindowChangedEvent is the push event (type [EventDockableWindowChanged])\nfired when a dockable window's visibility changes — whether by the add-in, a\nhost menu toggle, or the user closing the window (the DockableWindowsEvents\nOnShow/OnHide equivalent).\n```"]
-pub struct DockableWindowChangedEvent {
-#[doc = "```text\nalways EventDockableWindowChanged\n```"]
-    pub type_: String => required("type");
-    pub id: String => required("id");
-    pub visible: bool => required("visible");
 }
 }

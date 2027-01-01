@@ -13,6 +13,80 @@ fn client_import_pdf() {
 }
 
 #[test]
+fn collection_folders_create() {
+    let args: oblikovati_api::wire::CollectionFoldersCreateArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_COLLECTION_FOLDERS_CREATE,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.collection_folders().create(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
+fn collection_folders_delete() {
+    let args: oblikovati_api::wire::CollectionFoldersDeleteArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_COLLECTION_FOLDERS_DELETE,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.collection_folders().delete(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
+fn collection_folders_list() {
+    let args: oblikovati_api::json::EmptyObject = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_COLLECTION_FOLDERS_LIST,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.collection_folders().list(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
+fn collection_folders_move_() {
+    let args: oblikovati_api::wire::CollectionFoldersMoveArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_COLLECTION_FOLDERS_MOVE,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.collection_folders().move_(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
+fn collection_folders_set_properties() {
+    let args: oblikovati_api::wire::CollectionFoldersSetPropertiesArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_COLLECTION_FOLDERS_SET_PROPERTIES,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client
+            .collection_folders()
+            .set_properties(&args)
+            .unwrap_err()
+            .0,
+        "recorded"
+    );
+}
+
+#[test]
 fn collections_assign_bodies() {
     let args: oblikovati_api::wire::CollectionsAssignBodiesArgs = Default::default();
     let fake = super::super::RecordingCaller::new(
@@ -181,74 +255,6 @@ fn commands_submit_line() {
     let client = oblikovati_api::client::Client::new(fake);
     assert_eq!(
         client.commands().submit_line(&args).unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn constrain_add() {
-    let args: oblikovati_api::wire::AddConstraintArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_SKETCH_ADD_CONSTRAINT,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(client.constrain().add(&args).unwrap_err().0, "recorded");
-}
-
-#[test]
-fn constrain_add_with() {
-    let args: oblikovati_api::wire::AddConstraintArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_SKETCH_ADD_CONSTRAINT,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.constrain().add_with(&args).unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn constrain_delete() {
-    let args: oblikovati_api::wire::DeleteConstraintArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_SKETCH_DELETE_CONSTRAINT,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(client.constrain().delete(&args).unwrap_err().0, "recorded");
-}
-
-#[test]
-fn constrain_glyph_visibility() {
-    let args: oblikovati_api::wire::ConstraintGlyphsVisibilityArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_SKETCH_CONSTRAINT_GLYPH_VISIBILITY,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.constrain().glyph_visibility(&args).unwrap_err().0,
-        "recorded"
-    );
-}
-
-#[test]
-fn constrain_set_all_glyphs_visible() {
-    let args: oblikovati_api::wire::AllConstraintGlyphsVisibilityArgs = Default::default();
-    let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_SKETCH_SET_ALL_CONSTRAINT_GLYPHS_VISIBILITY,
-        serde_json::to_vec(&args).unwrap(),
-    );
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client
-            .constrain()
-            .set_all_glyphs_visible(&args)
-            .unwrap_err()
-            .0,
         "recorded"
     );
 }

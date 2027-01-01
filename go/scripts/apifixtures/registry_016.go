@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup16 = []fixtureType{
+	{"wire.MovedVertexReport", reflect.TypeFor[wire.MovedVertexReport]()},
+	{"wire.NameValueEntry", reflect.TypeFor[wire.NameValueEntry]()},
+	{"wire.NameValueMap", reflect.TypeFor[wire.NameValueMap]()},
+	{"wire.NamedViewInfo", reflect.TypeFor[wire.NamedViewInfo]()},
+	{"wire.NamedViewRefArgs", reflect.TypeFor[wire.NamedViewRefArgs]()},
+	{"wire.NamedViewsResult", reflect.TypeFor[wire.NamedViewsResult]()},
+	{"wire.NearestPointArgs", reflect.TypeFor[wire.NearestPointArgs]()},
+	{"wire.NearestPointResult", reflect.TypeFor[wire.NearestPointResult]()},
+	{"wire.NewOccurrencesResult", reflect.TypeFor[wire.NewOccurrencesResult]()},
 	{"wire.NormalDebugResult", reflect.TypeFor[wire.NormalDebugResult]()},
 	{"wire.OKResult", reflect.TypeFor[wire.OKResult]()},
 	{"wire.ObjectRefList", reflect.TypeFor[wire.ObjectRefList]()},
@@ -80,13 +89,4 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.PlaceOccurrenceArgs", reflect.TypeFor[wire.PlaceOccurrenceArgs]()},
 	{"wire.PlanSketchMoveArgs", reflect.TypeFor[wire.PlanSketchMoveArgs]()},
 	{"wire.PlanSketchMoveResult", reflect.TypeFor[wire.PlanSketchMoveResult]()},
-	{"wire.PlateInfo", reflect.TypeFor[wire.PlateInfo]()},
-	{"wire.PlatesResult", reflect.TypeFor[wire.PlatesResult]()},
-	{"wire.PlotAxisSpec", reflect.TypeFor[wire.PlotAxisSpec]()},
-	{"wire.PlotReferenceLine", reflect.TypeFor[wire.PlotReferenceLine]()},
-	{"wire.PlotSeriesSpec", reflect.TypeFor[wire.PlotSeriesSpec]()},
-	{"wire.PointCloudCropArgs", reflect.TypeFor[wire.PointCloudCropArgs]()},
-	{"wire.PointCloudCropInfo", reflect.TypeFor[wire.PointCloudCropInfo]()},
-	{"wire.PointCloudInfo", reflect.TypeFor[wire.PointCloudInfo]()},
-	{"wire.PointCloudNameArgs", reflect.TypeFor[wire.PointCloudNameArgs]()},
 }

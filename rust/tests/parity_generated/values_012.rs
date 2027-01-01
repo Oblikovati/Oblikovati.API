@@ -298,13 +298,11 @@ fn wire_close_web_dialog_args() {
 }
 
 #[test]
-fn wire_collection_result() {
-    super::check::<oblikovati_api::wire::CollectionResult>("wire.CollectionResult");
+fn wire_collection_folder() {
+    super::check::<oblikovati_api::wire::CollectionFolder>("wire.CollectionFolder");
 }
 
 #[test]
-fn wire_collections_assign_bodies_args() {
-    super::check::<oblikovati_api::wire::CollectionsAssignBodiesArgs>(
-        "wire.CollectionsAssignBodiesArgs",
-    );
+fn wire_collection_folder_result() {
+    super::check::<oblikovati_api::wire::CollectionFolderResult>("wire.CollectionFolderResult");
 }

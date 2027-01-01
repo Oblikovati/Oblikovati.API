@@ -4,6 +4,48 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nScrollViewportArgs is the request of [MethodViewportScroll]: a mouse-wheel tick at a viewport\npixel, in notches (a wheel detent is one notch; fractional for high-resolution wheels). DY is the\nvertical axis (positive scrolls up — the zoom-in direction the host has always used). DX is the\nhorizontal axis a two-axis wheel or thumbwheel reports (#1822); it is delivered but carries no\ndefault binding, so it changes nothing until a tool or add-in reads it. X/Y locate the cursor so\nthe host can zoom toward it, defaulting to the viewport centre when omitted.\n```"]
+pub struct ScrollViewportArgs {
+    pub dx: f64 => omitted_finite("dx", "crate::json::is_zero");
+    pub dy: f64 => omitted_finite("dy", "crate::json::is_zero");
+    pub x: f64 => omitted_finite("x", "crate::json::is_zero");
+    pub y: f64 => omitted_finite("y", "crate::json::is_zero");
+    pub shift: bool => omitted("shift", "crate::json::is_zero");
+    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
+    pub alt: bool => omitted("alt", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nScrollViewportResult is the response of [MethodViewportScroll]: the command still running after\nthe scroll (empty once none is), mirroring the click/key results.\n```"]
+pub struct ScrollViewportResult {
+    pub active_tool: String => required("activeTool");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSearchCommandsArgs is the request of [MethodUISearch]: find registered commands\nwhose display name, id, or alias matches the query (case-insensitive substring).\n```"]
+pub struct SearchCommandsArgs {
+    pub query: String => required("query");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSearchCommandsResult is the response of [MethodUISearch].\n```"]
+pub struct SearchCommandsResult {
+    pub commands: Option<Vec<crate::wire::CommandInfo>> => required("commands");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectArgs is the request of [MethodModelSelect] (#157): select the entities named by Refs —\nreference strings as returned in a [SelectionResult] (face/vertex/body, #1492). Mode \"add\"\nextends the current selection; any other value (or empty) replaces it. The reply is the new\nselection.\n```"]
+pub struct SelectArgs {
+    pub refs: Option<Vec<String>> => required("refs");
+    pub mode: String => omitted("mode", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSelectionChangedEvent is the push event (type [EventSelectionChanged]) fired\nwhen the selection set changes — the app-level OnSelect/OnUnSelect observation.\n```"]
 pub struct SelectionChangedEvent {
 #[doc = "```text\nalways EventSelectionChanged\n```"]
@@ -18,6 +60,68 @@ pub struct SelectionResult {
     pub count: i64 => required("count");
     pub kinds: Option<Vec<i64>> => required("kinds");
     pub refs: Option<Vec<String>> => required("refs");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectionSet is one set. Name is unique in the document, and Members are body keys in the\nsequence of the picks.\n```"]
+pub struct SelectionSet {
+    pub name: String => required("name");
+    pub exclusive: bool => required("exclusive");
+    pub members: Option<Vec<String>> => required("members");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectionSetNameArgs is the request of [MethodSelectionSetsDuplicate],\n[MethodSelectionSetsDelete], and [MethodSelectionSetsSelect].\n```"]
+pub struct SelectionSetNameArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectionSetResult is the response of the methods that change one set.\n```"]
+pub struct SelectionSetResult {
+    pub set: crate::wire::SelectionSet => required("set");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectionSetsCreateArgs is the request of [MethodSelectionSetsCreate]. An empty Name gets the\nfirst free \"set#N\". Members is not empty.\n```"]
+pub struct SelectionSetsCreateArgs {
+    pub name: String => omitted("name", "crate::json::is_zero");
+    pub members: Option<Vec<String>> => required("members");
+    pub exclusive: bool => omitted("exclusive", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectionSetsResult is the response of [MethodSelectionSetsList].\n```"]
+pub struct SelectionSetsResult {
+    pub sets: Option<Vec<crate::wire::SelectionSet>> => required("sets");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectionSetsSelectResult is the response of [MethodSelectionSetsSelect]. Count is the number\nof picked bodies.\n```"]
+pub struct SelectionSetsSelectResult {
+    pub count: i64 => required("count");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectionSetsSetExclusiveArgs is the request of [MethodSelectionSetsSetExclusive].\n```"]
+pub struct SelectionSetsSetExclusiveArgs {
+    pub name: String => required("name");
+    pub exclusive: bool => required("exclusive");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSelectionSetsSetMembersArgs is the request of [MethodSelectionSetsSetMembers]. Members is not\nempty.\n```"]
+pub struct SelectionSetsSetMembersArgs {
+    pub name: String => required("name");
+    pub members: Option<Vec<String>> => required("members");
 }
 }
 
@@ -353,104 +457,5 @@ generated_dto! {
 #[doc = "```text\nSetEndOfPartArgs is the request of [MethodDocumentSetEndOfPart]: move the marker to Position\n(a negative index restores it to the end, re-including every feature).\n```"]
 pub struct SetEndOfPartArgs {
     pub position: i64 => required("position");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetEnvironmentArgs is the request of [MethodEnvironmentSet]: select a built-in preset by\nname and set its display parameters.\n```"]
-pub struct SetEnvironmentArgs {
-    pub preset: String => required("preset");
-    pub rotation: f64 => finite("rotation");
-    pub intensity: f64 => finite("intensity");
-    pub show_image: bool => required("showImage");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetFeatureSuppressedArgs is the request of [MethodFeaturesSetSuppressed]: set\n(not toggle) explicit suppression, so the call is idempotent for replication.\n```"]
-pub struct SetFeatureSuppressedArgs {
-    pub id: u64 => required("id");
-    pub suppressed: bool => required("suppressed");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetFlexibleArgs sets a subassembly occurrence's flexibility within a positional\nrepresentation.\n```"]
-pub struct SetFlexibleArgs {
-    pub rep: u64 => required("rep");
-    pub occurrence: u64 => required("occurrence");
-    pub flexible: bool => required("flexible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetFlexibleChildArgs is the request of [MethodAssemblySetFlexibleChild] (M12-F06): position\nthe child component named Child within the flexible subassembly occurrence Occurrence,\nindependently of the subassembly's other placements. Transform is the child's row-major 4×4\nplacement in the subassembly's space.\n```"]
-pub struct SetFlexibleChildArgs {
-    pub occurrence: u64 => required("occurrence");
-    pub child: String => required("child");
-    pub transform: crate::types::Matrix => raw(rename = "transform");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetFlexibleOccurrenceArgs is the request of [MethodAssemblySetFlexible] (M12-F06): mark the\nsubassembly occurrence with id ID flexible (Flexible=true) so it solves its components\nindependently per placement, or rigid. Mutually exclusive with adaptive; only a subassembly\noccurrence can be flexible.\n```"]
-pub struct SetFlexibleOccurrenceArgs {
-    pub id: u64 => required("id");
-    pub flexible: bool => required("flexible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetFreeformLevelArgs is the request of [MethodFreeformSetLevel]: change the\nCatmull–Clark subdivision level the cage is evaluated at (clamped at 0 by the\nhost — higher levels refine the limit-surface approximation).\n```"]
-pub struct SetFreeformLevelArgs {
-    pub id: u64 => required("id");
-    pub level: i64 => required("level");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetHighlightSetColorArgs is the request of [MethodModelHighlightSetSetColor]: re-colour the\nnamed set to a \"#rrggbb\" Color.\n```"]
-pub struct SetHighlightSetColorArgs {
-    pub name: String => required("name");
-    pub color: String => required("color");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetImposedMotionArgs is the request of [MethodDSJointsSetImposedMotion]: set the imposed\nmotion (free/driven/locked) and value of the DS joint's DOF at index DOFIndex.\n```"]
-pub struct SetImposedMotionArgs {
-    pub id: u64 => required("id");
-    pub dof_index: i64 => required("dofIndex");
-    pub imposed_motion: String => required("imposedMotion");
-    pub value: f64 => omitted_finite("value", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetJointFlipArgs is the request of [MethodAssemblyJointsSetFlip]: set the flip sense of the\njoint with id ID.\n```"]
-pub struct SetJointFlipArgs {
-    pub id: u64 => required("id");
-    pub flip: bool => required("flip");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetJointLimitsArgs is the request of [MethodAssemblyJointsSetLimits]: set the linear/angular\nbounds of the joint with id ID.\n```"]
-pub struct SetJointLimitsArgs {
-    pub id: u64 => required("id");
-    pub limits: crate::wire::JointLimits => required("limits");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetJointOriginArgs is the request of [MethodAssemblyJointsSetOrigin]: define one of a joint's two\norigins (#1973). Which is 1 or 2 (origin one or two). Mode is the types.AssemblyJointOriginMode\nspelling: \"infer\" (on the picked geometry), \"offset\" (shift by XOffset/YOffset in the frame's\nplane), or \"betweenTwoFaces\" (project to the midplane between FaceA and FaceB).\n```"]
-pub struct SetJointOriginArgs {
-    pub id: u64 => required("id");
-    pub which: i64 => required("which");
-    pub mode: String => required("mode");
-    pub x_offset: f64 => omitted_finite("xOffset", "crate::json::is_zero");
-    pub y_offset: f64 => omitted_finite("yOffset", "crate::json::is_zero");
-    pub face_a: crate::wire::ConstraintGeomRef => required("faceA");
-    pub face_b: crate::wire::ConstraintGeomRef => required("faceB");
 }
 }

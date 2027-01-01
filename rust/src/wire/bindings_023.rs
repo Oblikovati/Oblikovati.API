@@ -4,6 +4,47 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nRegisterBalloonTipArgs is the request of [MethodBalloonTipRegister]: declare a\nnamed notification balloon. Registration is separate from showing so the per-user\n\"don't show again\" suppression has a stable id to remember.\n```"]
+pub struct RegisterBalloonTipArgs {
+    pub id: String => required("id");
+    pub title: String => required("title");
+    pub text: String => required("text");
+    pub icon: String => omitted("icon", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRegisterClientApplicationArgs is the request of [MethodClientAppsRegister].\n```"]
+pub struct RegisterClientApplicationArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRegisterClientApplicationResult is the response of [MethodClientAppsRegister]: the\nsession-unique id the client passes to [MethodClientAppsUnregister] when it\ndisconnects.\n```"]
+pub struct RegisterClientApplicationResult {
+    pub id: i64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRegisterColorMapperArgs is the request of [MethodClientGraphicsRegisterMapper]: store a named,\nreusable color mapper that primitives reference by Name (via GraphicsPrimitive.MapperName)\ninstead of carrying an inline copy of the legend.\n```"]
+pub struct RegisterColorMapperArgs {
+    pub name: String => required("name");
+    pub mapper: crate::wire::GraphicsColorMapper => required("mapper");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRegisterDocumentSubTypeArgs is the request of [MethodDocumentsRegisterSubType]:\nan add-in declaring a flavored document type over a base type (\"part\", …). The\nflavor's lifecycle reaches the add-in as client.operation push events\n(M05-F15, the DocumentSubTypeHandler + ClientOperationEvents equivalent).\n```"]
+pub struct RegisterDocumentSubTypeArgs {
+    pub id: String => required("id");
+    pub base_type: String => required("baseType");
+    pub display_name: String => omitted("displayName", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nRegisterEnvironmentArgs is the request of [MethodUIRegisterEnvironment]: an\nadd-in declaring its own contextual UI environment (M05-F16, Oblikovati#667).\nEnvironment must be ≥ 2 (0 and 1 are the built-in base/sketch); commands\nregistered with the value form the environment's contextual tabs.\n```"]
 pub struct RegisterEnvironmentArgs {
     pub environment: crate::types::Environment => required("environment");
@@ -415,47 +456,5 @@ pub struct ScriptRunResult {
     pub duration_ms: i64 => required("durationMs");
 #[doc = "```text\nopcodes executed (best-effort; metrics)\n```"]
     pub ops: u64 => omitted("ops", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nScrollViewportArgs is the request of [MethodViewportScroll]: a mouse-wheel tick at a viewport\npixel, in notches (a wheel detent is one notch; fractional for high-resolution wheels). DY is the\nvertical axis (positive scrolls up — the zoom-in direction the host has always used). DX is the\nhorizontal axis a two-axis wheel or thumbwheel reports (#1822); it is delivered but carries no\ndefault binding, so it changes nothing until a tool or add-in reads it. X/Y locate the cursor so\nthe host can zoom toward it, defaulting to the viewport centre when omitted.\n```"]
-pub struct ScrollViewportArgs {
-    pub dx: f64 => omitted_finite("dx", "crate::json::is_zero");
-    pub dy: f64 => omitted_finite("dy", "crate::json::is_zero");
-    pub x: f64 => omitted_finite("x", "crate::json::is_zero");
-    pub y: f64 => omitted_finite("y", "crate::json::is_zero");
-    pub shift: bool => omitted("shift", "crate::json::is_zero");
-    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
-    pub alt: bool => omitted("alt", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nScrollViewportResult is the response of [MethodViewportScroll]: the command still running after\nthe scroll (empty once none is), mirroring the click/key results.\n```"]
-pub struct ScrollViewportResult {
-    pub active_tool: String => required("activeTool");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSearchCommandsArgs is the request of [MethodUISearch]: find registered commands\nwhose display name, id, or alias matches the query (case-insensitive substring).\n```"]
-pub struct SearchCommandsArgs {
-    pub query: String => required("query");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSearchCommandsResult is the response of [MethodUISearch].\n```"]
-pub struct SearchCommandsResult {
-    pub commands: Option<Vec<crate::wire::CommandInfo>> => required("commands");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSelectArgs is the request of [MethodModelSelect] (#157): select the entities named by Refs —\nreference strings as returned in a [SelectionResult] (face/vertex/body, #1492). Mode \"add\"\nextends the current selection; any other value (or empty) replaces it. The reply is the new\nselection.\n```"]
-pub struct SelectArgs {
-    pub refs: Option<Vec<String>> => required("refs");
-    pub mode: String => omitted("mode", "crate::json::is_zero");
 }
 }

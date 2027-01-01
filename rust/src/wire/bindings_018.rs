@@ -3,6 +3,78 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_MODEL_HIGHLIGHT_SET_ADD_ITEMS: &str = "model.highlightSets.addItems";
+
+pub const METHOD_MODEL_HIGHLIGHT_SET_CREATE: &str = "model.highlightSets.create";
+
+pub const METHOD_MODEL_HIGHLIGHT_SET_DELETE: &str = "model.highlightSets.delete";
+
+pub const METHOD_MODEL_HIGHLIGHT_SET_LIST: &str = "model.highlightSets.list";
+
+pub const METHOD_MODEL_HIGHLIGHT_SET_SET_COLOR: &str = "model.highlightSets.setColor";
+
+pub const METHOD_MODEL_PHYSICAL_PROPERTIES: &str = "model.physicalProperties";
+
+pub const METHOD_MODEL_REFERENCE_KEYS: &str = "model.referenceKeys";
+
+pub const METHOD_MODEL_SELECT: &str = "model.select";
+
+pub const METHOD_MODEL_SELECTION: &str = "model.selection";
+
+pub const METHOD_MODEL_STATES_ACTIVATE: &str = "modelStates.activate";
+
+pub const METHOD_MODEL_STATES_COPY: &str = "modelStates.copy";
+
+pub const METHOD_MODEL_STATES_CREATE: &str = "modelStates.create";
+
+pub const METHOD_MODEL_STATES_DELETE: &str = "modelStates.delete";
+
+pub const METHOD_MODEL_STATES_GET_TABLE: &str = "modelStates.getTable";
+
+pub const METHOD_MODEL_STATES_LIST: &str = "modelStates.list";
+
+pub const METHOD_MODEL_STATES_RENAME: &str = "modelStates.rename";
+
+pub const METHOD_MODEL_STATES_SET_TABLE: &str = "modelStates.setTable";
+
+pub const METHOD_MODEL_STATES_VERIFY_TABLE: &str = "modelStates.verifyTable";
+
+pub const METHOD_MODEL_TREE: &str = "model.tree";
+
+pub const METHOD_OBJECT_TRANSFORMS_GET: &str = "objectTransforms.get";
+
+pub const METHOD_OBJECT_TRANSFORMS_SET: &str = "objectTransforms.set";
+
+pub const METHOD_OPTIONS_GET_GROUP: &str = "options.getGroup";
+
+pub const METHOD_OPTIONS_LIST_GROUPS: &str = "options.listGroups";
+
+pub const METHOD_OPTIONS_SET_GROUP: &str = "options.setGroup";
+
+pub const METHOD_PARAMETERS_ADD: &str = "parameters.add";
+
+pub const METHOD_PARAMETERS_CONVERT: &str = "parameters.convert";
+
+pub const METHOD_PARAMETERS_DELETE: &str = "parameters.delete";
+
+pub const METHOD_PARAMETERS_DEPENDENTS: &str = "parameters.dependents";
+
+pub const METHOD_PARAMETERS_DERIVED_TABLES_ADD: &str = "parameters.derivedTables.add";
+
+pub const METHOD_PARAMETERS_DERIVED_TABLES_DELETE: &str = "parameters.derivedTables.delete";
+
+pub const METHOD_PARAMETERS_DERIVED_TABLES_LIST: &str = "parameters.derivedTables.list";
+
+pub const METHOD_PARAMETERS_DERIVED_TABLES_SET_LINKED: &str = "parameters.derivedTables.setLinked";
+
+pub const METHOD_PARAMETERS_DRIVEN_BY: &str = "parameters.drivenBy";
+
+pub const METHOD_PARAMETERS_EXPORT: &str = "parameters.export";
+
+pub const METHOD_PARAMETERS_GET: &str = "parameters.get";
+
+pub const METHOD_PARAMETERS_GET_DETAIL: &str = "parameters.getDetail";
+
 pub const METHOD_PARAMETERS_GET_SETTINGS: &str = "parameters.getSettings";
 
 pub const METHOD_PARAMETERS_GROUPS_ADD: &str = "parameters.groups.add";
@@ -113,6 +185,20 @@ pub const METHOD_PROMPTS_SHOW: &str = "prompts.show";
 pub const METHOD_RIBBON_LIST: &str = "ribbon.list";
 
 pub const METHOD_SCRIPT_RUN: &str = "scripts.run";
+
+pub const METHOD_SELECTION_SETS_CREATE: &str = "selectionSets.create";
+
+pub const METHOD_SELECTION_SETS_DELETE: &str = "selectionSets.delete";
+
+pub const METHOD_SELECTION_SETS_DUPLICATE: &str = "selectionSets.duplicate";
+
+pub const METHOD_SELECTION_SETS_LIST: &str = "selectionSets.list";
+
+pub const METHOD_SELECTION_SETS_SELECT: &str = "selectionSets.select";
+
+pub const METHOD_SELECTION_SETS_SET_EXCLUSIVE: &str = "selectionSets.setExclusive";
+
+pub const METHOD_SELECTION_SETS_SET_MEMBERS: &str = "selectionSets.setMembers";
 
 pub const METHOD_SHEET_METAL_BEND_ALLOWANCE: &str = "sheetMetal.bendAllowance";
 
@@ -377,88 +463,3 @@ pub const METHOD_TRANSACTION_UNDO: &str = "transaction.undo";
 pub const METHOD_TRIAD_GET: &str = "triad.get";
 
 pub const METHOD_TRIAD_HIDE: &str = "triad.hide";
-
-pub const METHOD_TRIAD_SHOW: &str = "triad.show";
-
-pub const METHOD_TRIAD_UPDATE: &str = "triad.update";
-
-pub const METHOD_UI_ACTIVATE_ENVIRONMENT: &str = "ui.activateEnvironment";
-
-pub const METHOD_UI_ACTIVATE_PARALLEL_ENVIRONMENT: &str = "ui.activateParallelEnvironment";
-
-pub const METHOD_UI_EXIT_PARALLEL_ENVIRONMENT: &str = "ui.exitParallelEnvironment";
-
-pub const METHOD_UI_GET_MARKING_MENU: &str = "ui.getMarkingMenu";
-
-pub const METHOD_UI_GET_OBJECT_VISIBILITY: &str = "ui.getObjectVisibility";
-
-pub const METHOD_UI_GET_WORKSPACE_LAYOUT: &str = "ui.getWorkspaceLayout";
-
-pub const METHOD_UI_LIST_ENVIRONMENTS: &str = "ui.listEnvironments";
-
-pub const METHOD_UI_REGISTER_ENVIRONMENT: &str = "ui.registerEnvironment";
-
-pub const METHOD_UI_REGISTER_PARALLEL_ENVIRONMENT: &str = "ui.registerParallelEnvironment";
-
-pub const METHOD_UI_SEARCH: &str = "ui.search";
-
-pub const METHOD_UI_SET_CONTEXT_MENU: &str = "ui.setContextMenu";
-
-pub const METHOD_UI_SET_MARKING_MENU: &str = "ui.setMarkingMenu";
-
-pub const METHOD_UI_SET_OBJECT_VISIBILITY: &str = "ui.setObjectVisibility";
-
-pub const METHOD_UI_SET_WORKSPACE_LAYOUT: &str = "ui.setWorkspaceLayout";
-
-pub const METHOD_UNITS_COMPATIBLE_UNITS: &str = "units.compatibleUnits";
-
-pub const METHOD_UNITS_CONVERT: &str = "units.convert";
-
-pub const METHOD_UNITS_GET_DATABASE_UNITS_FROM_EXPRESSION: &str =
-    "units.getDatabaseUnitsFromExpression";
-
-pub const METHOD_UNITS_GET_DRIVING_PARAMETERS: &str = "units.getDrivingParameters";
-
-pub const METHOD_UNITS_GET_LOCALE_CORRECTED_EXPRESSION: &str = "units.getLocaleCorrectedExpression";
-
-pub const METHOD_UNITS_GET_PRECISE_STRING_FROM_VALUE: &str = "units.getPreciseStringFromValue";
-
-pub const METHOD_UNITS_GET_STRING_FROM_TYPE: &str = "units.getStringFromType";
-
-pub const METHOD_UNITS_GET_STRING_FROM_VALUE: &str = "units.getStringFromValue";
-
-pub const METHOD_UNITS_GET_TYPE_FROM_STRING: &str = "units.getTypeFromString";
-
-pub const METHOD_UNITS_GET_VALUE_FROM_EXPRESSION: &str = "units.getValueFromExpression";
-
-pub const METHOD_UNITS_IS_EXPRESSION_VALID: &str = "units.isExpressionValid";
-
-pub const METHOD_VIEW_GET_CAMERA: &str = "view.getCamera";
-
-pub const METHOD_VIEW_GET_CLIPPING_PLANES: &str = "view.getClippingPlanes";
-
-pub const METHOD_VIEW_GET_DISPLAY_MODE: &str = "view.getDisplayMode";
-
-pub const METHOD_VIEW_GET_SHADOWS: &str = "view.getShadows";
-
-pub const METHOD_VIEW_LIST_DISPLAY_MODES: &str = "view.listDisplayModes";
-
-pub const METHOD_VIEW_SET_CAMERA: &str = "view.setCamera";
-
-pub const METHOD_VIEW_SET_CLIPPING_PLANES: &str = "view.setClippingPlanes";
-
-pub const METHOD_VIEW_SET_DISPLAY_MODE: &str = "view.setDisplayMode";
-
-pub const METHOD_VIEW_SET_ORIENTATION: &str = "view.setOrientation";
-
-pub const METHOD_VIEW_SET_SHADOWS: &str = "view.setShadows";
-
-pub const METHOD_VIEWPORT_CAPTURE: &str = "viewport.capture";
-
-pub const METHOD_VIEWPORT_CAPTURE_WINDOW: &str = "viewport.captureWindow";
-
-pub const METHOD_VIEWPORT_CLICK: &str = "viewport.click";
-
-pub const METHOD_VIEWPORT_KEY: &str = "viewport.key";
-
-pub const METHOD_VIEWPORT_SCROLL: &str = "viewport.scroll";

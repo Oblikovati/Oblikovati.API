@@ -340,62 +340,82 @@ impl<T: super::Caller> Scripts<'_, T> {
     }
 }
 
-/// Typed `SheetMetal` calls over the shared API transport.
-pub struct SheetMetal<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+/// Typed `SelectionSets` calls over the shared API transport.
+pub struct SelectionSets<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {
-    /// Access the `SheetMetal` API. Example: `client.sheet_metal()`.
-    pub fn sheet_metal(&self) -> SheetMetal<'_, T> {
-        SheetMetal(self)
+    /// Access the `SelectionSets` API. Example: `client.selection_sets()`.
+    pub fn selection_sets(&self) -> SelectionSets<'_, T> {
+        SelectionSets(self)
     }
 }
-impl<T: super::Caller> SheetMetal<'_, T> {
-    /// Call `MethodSheetMetalBendAllowance` with the canonical request and response types.
-    /// Example: `client.sheet_metal().bend_allowance(&args)`.
-    pub fn bend_allowance(
+impl<T: super::Caller> SelectionSets<'_, T> {
+    /// Call `MethodSelectionSetsCreate` with the canonical request and response types.
+    /// Example: `client.selection_sets().create(&args)`.
+    pub fn create(
         &self,
-        args: &crate::wire::BendAllowanceArgs,
-    ) -> Result<crate::wire::BendAllowanceResult, crate::Error> {
+        args: &crate::wire::SelectionSetsCreateArgs,
+    ) -> Result<crate::wire::SelectionSetResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_SHEET_METAL_BEND_ALLOWANCE, Some(args))
+            .invoke(crate::wire::METHOD_SELECTION_SETS_CREATE, Some(args))
     }
 
-    /// Call `MethodSheetMetalBends` with the canonical request and response types.
-    /// Example: `client.sheet_metal().bends(&args)`.
-    pub fn bends(
+    /// Call `MethodSelectionSetsDelete` with the canonical request and response types.
+    /// Example: `client.selection_sets().delete(&args)`.
+    pub fn delete(
+        &self,
+        args: &crate::wire::SelectionSetNameArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_SELECTION_SETS_DELETE, Some(args))
+    }
+
+    /// Call `MethodSelectionSetsDuplicate` with the canonical request and response types.
+    /// Example: `client.selection_sets().duplicate(&args)`.
+    pub fn duplicate(
+        &self,
+        args: &crate::wire::SelectionSetNameArgs,
+    ) -> Result<crate::wire::SelectionSetResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_SELECTION_SETS_DUPLICATE, Some(args))
+    }
+
+    /// Call `MethodSelectionSetsList` with the canonical request and response types.
+    /// Example: `client.selection_sets().list(&args)`.
+    pub fn list(
         &self,
         args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::BendsResult, crate::Error> {
+    ) -> Result<crate::wire::SelectionSetsResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_SHEET_METAL_BENDS, Some(args))
+            .invoke(crate::wire::METHOD_SELECTION_SETS_LIST, Some(args))
     }
 
-    /// Call `MethodSheetMetalGetStyle` with the canonical request and response types.
-    /// Example: `client.sheet_metal().get_style(&args)`.
-    pub fn get_style(
+    /// Call `MethodSelectionSetsSelect` with the canonical request and response types.
+    /// Example: `client.selection_sets().select(&args)`.
+    pub fn select(
         &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::SheetMetalStyleResult, crate::Error> {
+        args: &crate::wire::SelectionSetNameArgs,
+    ) -> Result<crate::wire::SelectionSetsSelectResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_SHEET_METAL_GET_STYLE, Some(args))
+            .invoke(crate::wire::METHOD_SELECTION_SETS_SELECT, Some(args))
     }
 
-    /// Call `MethodSheetMetalSetStyle` with the canonical request and response types.
-    /// Example: `client.sheet_metal().set_style(&args)`.
-    pub fn set_style(
+    /// Call `MethodSelectionSetsSetExclusive` with the canonical request and response types.
+    /// Example: `client.selection_sets().set_exclusive(&args)`.
+    pub fn set_exclusive(
         &self,
-        args: &crate::wire::SetSheetMetalStyleArgs,
-    ) -> Result<crate::wire::SheetMetalStyleResult, crate::Error> {
+        args: &crate::wire::SelectionSetsSetExclusiveArgs,
+    ) -> Result<crate::wire::SelectionSetResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_SHEET_METAL_SET_STYLE, Some(args))
+            .invoke(crate::wire::METHOD_SELECTION_SETS_SET_EXCLUSIVE, Some(args))
     }
 
-    /// Call `MethodSheetMetalUnfold` with the canonical request and response types.
-    /// Example: `client.sheet_metal().unfold(&args)`.
-    pub fn unfold(
+    /// Call `MethodSelectionSetsSetMembers` with the canonical request and response types.
+    /// Example: `client.selection_sets().set_members(&args)`.
+    pub fn set_members(
         &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::UnfoldResult, crate::Error> {
+        args: &crate::wire::SelectionSetsSetMembersArgs,
+    ) -> Result<crate::wire::SelectionSetResult, crate::Error> {
         self.0
-            .invoke(crate::wire::METHOD_SHEET_METAL_UNFOLD, Some(args))
+            .invoke(crate::wire::METHOD_SELECTION_SETS_SET_MEMBERS, Some(args))
     }
 }

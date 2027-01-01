@@ -4,6 +4,93 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nModelStateTableParameter holds a parameter and one expression cell per row.\nBase is the inherited authored expression. Example:\n`wire.ModelStateTableParameter{ParameterID: 1, Base: \"10 mm\", Cells: cells}`.\n```"]
+pub struct ModelStateTableParameter {
+    pub parameter_id: u64 => required("parameterId");
+    pub base: String => required("base");
+    pub cells: Option<Vec<crate::wire::ModelStateTableParameterCell>> => required("cells");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableParameterCell holds an expression override; nil inherits Base.\nExpressions are authored text, not evaluated numbers. Example:\n`wire.ModelStateTableParameterCell{Row: wire.ModelStateTableRowRef{MemberID: 1}}`.\n```"]
+pub struct ModelStateTableParameterCell {
+    pub row: crate::wire::ModelStateTableRowRef => required("row");
+    pub expression: Option<std::boxed::Box<String>> => required("expression");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableParameterChoice names a selectable parameter and its feature,\nif any. Example: `wire.ModelStateTableParameterChoice{ID: 1, Name: \"d0\"}`.\n```"]
+pub struct ModelStateTableParameterChoice {
+    pub id: u64 => required("id");
+    pub feature_id: u64 => omitted("featureId", "crate::json::is_zero");
+    pub name: String => required("name");
+    pub unit: String => required("unit");
+    pub base_expression: String => required("baseExpression");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableProperty holds one visible or retained property and one cell per row.\nBase is the inherited document value, or nil when absent. Example:\n`wire.ModelStateTableProperty{Property: key, Cells: cells}`.\n```"]
+pub struct ModelStateTableProperty {
+    pub property: crate::types::ModelStatePropertyKey => required("property");
+    pub base: Option<std::boxed::Box<crate::types::Variant>> => required("base");
+    pub cells: Option<Vec<crate::wire::ModelStateTablePropertyCell>> => required("cells");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTablePropertyCell holds a property override; nil inherits the base.\nAn authored empty string is distinct from nil. Example:\n`wire.ModelStateTablePropertyCell{Row: wire.ModelStateTableRowRef{MemberID: 1}}`.\n```"]
+pub struct ModelStateTablePropertyCell {
+    pub row: crate::wire::ModelStateTableRowRef => required("row");
+    pub value: Option<std::boxed::Box<crate::types::Variant>> => required("value");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTablePropertyChoice names a selectable document property and its\ninherited base, or nil when the property is absent. Example:\n`wire.ModelStateTablePropertyChoice{Property: key}`.\n```"]
+pub struct ModelStateTablePropertyChoice {
+    pub property: crate::types::ModelStatePropertyKey => required("property");
+    pub base: Option<std::boxed::Box<crate::types::Variant>> => required("base");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableResult contains the adopted table and created-row identity map.\nExample: `result, err := client.ModelStates().SetTable(args)`.\n```"]
+pub struct ModelStateTableResult {
+    pub table: crate::wire::ModelStateTableView => required("table");
+    pub created_rows: Option<Vec<crate::wire::ModelStateTableCreatedRow>> => required("createdRows");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableRow is an ordered member row. New rows require Source to refer\nto an existing row or an earlier new row; existing rows require Source to be\nnil. The built-in Primary member stays first and cannot be renamed or removed. Example:\n`wire.ModelStateTableRow{Ref: wire.ModelStateTableRowRef{MemberID: 1}, Name: \"Primary\"}`.\n```"]
+pub struct ModelStateTableRow {
+    pub ref_: crate::wire::ModelStateTableRowRef => required("ref");
+    pub name: String => required("name");
+    pub source: Option<std::boxed::Box<crate::wire::ModelStateTableRowRef>> => omitted("source", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableRowRef identifies an existing member or a new draft row, never both.\nDraftKey is nonempty and unique within one set request; MemberID is nonzero for\nan existing member. Example: `wire.ModelStateTableRowRef{MemberID: 1}`.\n```"]
+pub struct ModelStateTableRowRef {
+    pub member_id: u64 => omitted("memberId", "crate::json::is_zero");
+    pub draft_key: String => omitted("draftKey", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelStateTableSuppression holds a feature and one suppression cell per row.\nBase is the authored feature suppression state. Example:\n`wire.ModelStateTableSuppression{FeatureID: 1, Cells: cells}`.\n```"]
+pub struct ModelStateTableSuppression {
+    pub feature_id: u64 => required("featureId");
+    pub base: bool => required("base");
+    pub cells: Option<Vec<crate::wire::ModelStateTableSuppressionCell>> => required("cells");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nModelStateTableSuppressionCell holds a feature suppression override; nil\ninherits the authored feature state. Example:\n`wire.ModelStateTableSuppressionCell{Row: wire.ModelStateTableRowRef{MemberID: 1}}`.\n```"]
 pub struct ModelStateTableSuppressionCell {
     pub row: crate::wire::ModelStateTableRowRef => required("row");
@@ -374,48 +461,5 @@ pub struct OptionGroupView {
     pub sketch: Option<std::boxed::Box<crate::wire::SketchOptionsView>> => omitted("sketch", "Option::is_none");
     pub part: Option<std::boxed::Box<crate::wire::PartOptionsView>> => omitted("part", "Option::is_none");
     pub save: Option<std::boxed::Box<crate::wire::SaveOptionsView>> => omitted("save", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nOrientationResult is the reply of addOrientation/activateOrientation: the affected\norientation after the call.\n```"]
-pub struct OrientationResult {
-    pub orientation: crate::wire::FlatPatternOrientationInfo => required("orientation");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nOrientationsResult is the reply of listOrientations: every orientation in creation order\n(the active one flagged).\n```"]
-pub struct OrientationsResult {
-    pub orientations: Option<Vec<crate::wire::FlatPatternOrientationInfo>> => required("orientations");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPanelBreadcrumbClickedEvent is the push event (type [EventPanelBreadcrumbClicked])\nfired when the user clicks an ancestor segment in a dockable window's breadcrumb bar.\n```"]
-pub struct PanelBreadcrumbClickedEvent {
-#[doc = "```text\nalways EventPanelBreadcrumbClicked\n```"]
-    pub type_: String => required("type");
-    pub window_id: String => required("windowId");
-    pub breadcrumb_id: String => required("breadcrumbId");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPanelCanvas2DSpec declares a 2D field or schematic view ([types.PanelCanvas2D]): either a\ncolormapped WxH float32 scalar grid (tomograms, sinograms, 2D field slices) or a dual-theme\nPure SVG 1.1 parametric callout diagram.\n```"]
-pub struct PanelCanvas2DSpec {
-    pub kind: crate::types::Canvas2DKind => required("kind");
-    pub title: String => omitted("title", "crate::json::is_zero");
-    pub width: i64 => omitted("width", "crate::json::is_zero");
-    pub height: i64 => omitted("height", "crate::json::is_zero");
-    pub scalars: Option<Vec<f32>> => omitted_finite("scalars", "crate::json::slice_is_empty");
-    pub mapper_name: String => omitted("mapperName", "crate::json::is_zero");
-    pub min: Option<std::boxed::Box<f64>> => omitted_finite("min", "Option::is_none");
-    pub max: Option<std::boxed::Box<f64>> => omitted_finite("max", "Option::is_none");
-    pub unit: String => omitted("unit", "crate::json::is_zero");
-    pub lock_aspect: bool => omitted("lockAspect", "crate::json::is_zero");
-    pub svg: String => omitted("svg", "crate::json::is_zero");
-    pub hotspots: Option<Vec<crate::wire::CanvasCalloutHotspot>> => omitted("hotspots", "crate::json::slice_is_empty");
-    pub height_px: i64 => omitted("heightPx", "crate::json::is_zero");
 }
 }

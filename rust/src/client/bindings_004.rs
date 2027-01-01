@@ -3,6 +3,68 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+/// Typed `CollectionFolders` calls over the shared API transport.
+pub struct CollectionFolders<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `CollectionFolders` API. Example: `client.collection_folders()`.
+    pub fn collection_folders(&self) -> CollectionFolders<'_, T> {
+        CollectionFolders(self)
+    }
+}
+impl<T: super::Caller> CollectionFolders<'_, T> {
+    /// Call `MethodCollectionFoldersCreate` with the canonical request and response types.
+    /// Example: `client.collection_folders().create(&args)`.
+    pub fn create(
+        &self,
+        args: &crate::wire::CollectionFoldersCreateArgs,
+    ) -> Result<crate::wire::CollectionFolderResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_COLLECTION_FOLDERS_CREATE, Some(args))
+    }
+
+    /// Call `MethodCollectionFoldersDelete` with the canonical request and response types.
+    /// Example: `client.collection_folders().delete(&args)`.
+    pub fn delete(
+        &self,
+        args: &crate::wire::CollectionFoldersDeleteArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_COLLECTION_FOLDERS_DELETE, Some(args))
+    }
+
+    /// Call `MethodCollectionFoldersList` with the canonical request and response types.
+    /// Example: `client.collection_folders().list(&args)`.
+    pub fn list(
+        &self,
+        args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::CollectionFoldersResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_COLLECTION_FOLDERS_LIST, Some(args))
+    }
+
+    /// Call `MethodCollectionFoldersMove` with the canonical request and response types.
+    /// Example: `client.collection_folders().move_(&args)`.
+    pub fn move_(
+        &self,
+        args: &crate::wire::CollectionFoldersMoveArgs,
+    ) -> Result<crate::wire::CollectionFoldersResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_COLLECTION_FOLDERS_MOVE, Some(args))
+    }
+
+    /// Call `MethodCollectionFoldersSetProperties` with the canonical request and response types.
+    /// Example: `client.collection_folders().set_properties(&args)`.
+    pub fn set_properties(
+        &self,
+        args: &crate::wire::CollectionFoldersSetPropertiesArgs,
+    ) -> Result<crate::wire::CollectionFolderResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_COLLECTION_FOLDERS_SET_PROPERTIES,
+            Some(args),
+        )
+    }
+}
+
 /// Typed `Collections` calls over the shared API transport.
 pub struct Collections<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {
@@ -357,54 +419,5 @@ impl<T: super::Caller> ContactSolver<'_, T> {
     ) -> Result<crate::wire::ContactSolverResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_CONTACT_SOLVER_STATUS, Some(args))
-    }
-}
-
-/// Typed `DSJoints` calls over the shared API transport.
-pub struct DSJoints<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `DSJoints` API. Example: `client.ds_joints()`.
-    pub fn ds_joints(&self) -> DSJoints<'_, T> {
-        DSJoints(self)
-    }
-}
-impl<T: super::Caller> DSJoints<'_, T> {
-    /// Call `MethodDSJointsAdd` with the canonical request and response types.
-    /// Example: `client.ds_joints().add(&args)`.
-    pub fn add(
-        &self,
-        args: &crate::wire::AddDSJointArgs,
-    ) -> Result<crate::wire::DSJointResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_DS_JOINTS_ADD, Some(args))
-    }
-
-    /// Call `MethodDSJointsDelete` with the canonical request and response types.
-    /// Example: `client.ds_joints().delete(&args)`.
-    pub fn delete(
-        &self,
-        args: &crate::wire::DeleteDSJointArgs,
-    ) -> Result<crate::wire::DSJointsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DS_JOINTS_DELETE, Some(args))
-    }
-
-    /// Call `MethodDSJointsList` with the canonical request and response types.
-    /// Example: `client.ds_joints().list(&args)`.
-    pub fn list(
-        &self,
-        args: &crate::json::EmptyObject,
-    ) -> Result<crate::wire::DSJointsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DS_JOINTS_LIST, Some(args))
-    }
-
-    /// Call `MethodDSJointsSetImposedMotion` with the canonical request and response types.
-    /// Example: `client.ds_joints().set_imposed_motion(&args)`.
-    pub fn set_imposed_motion(
-        &self,
-        args: &crate::wire::SetImposedMotionArgs,
-    ) -> Result<crate::wire::DSJointResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_DS_JOINTS_SET_IMPOSED_MOTION, Some(args))
     }
 }

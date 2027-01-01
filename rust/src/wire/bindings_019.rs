@@ -3,6 +3,91 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_TRIAD_SHOW: &str = "triad.show";
+
+pub const METHOD_TRIAD_UPDATE: &str = "triad.update";
+
+pub const METHOD_UI_ACTIVATE_ENVIRONMENT: &str = "ui.activateEnvironment";
+
+pub const METHOD_UI_ACTIVATE_PARALLEL_ENVIRONMENT: &str = "ui.activateParallelEnvironment";
+
+pub const METHOD_UI_EXIT_PARALLEL_ENVIRONMENT: &str = "ui.exitParallelEnvironment";
+
+pub const METHOD_UI_GET_MARKING_MENU: &str = "ui.getMarkingMenu";
+
+pub const METHOD_UI_GET_OBJECT_VISIBILITY: &str = "ui.getObjectVisibility";
+
+pub const METHOD_UI_GET_WORKSPACE_LAYOUT: &str = "ui.getWorkspaceLayout";
+
+pub const METHOD_UI_LIST_ENVIRONMENTS: &str = "ui.listEnvironments";
+
+pub const METHOD_UI_REGISTER_ENVIRONMENT: &str = "ui.registerEnvironment";
+
+pub const METHOD_UI_REGISTER_PARALLEL_ENVIRONMENT: &str = "ui.registerParallelEnvironment";
+
+pub const METHOD_UI_SEARCH: &str = "ui.search";
+
+pub const METHOD_UI_SET_CONTEXT_MENU: &str = "ui.setContextMenu";
+
+pub const METHOD_UI_SET_MARKING_MENU: &str = "ui.setMarkingMenu";
+
+pub const METHOD_UI_SET_OBJECT_VISIBILITY: &str = "ui.setObjectVisibility";
+
+pub const METHOD_UI_SET_WORKSPACE_LAYOUT: &str = "ui.setWorkspaceLayout";
+
+pub const METHOD_UNITS_COMPATIBLE_UNITS: &str = "units.compatibleUnits";
+
+pub const METHOD_UNITS_CONVERT: &str = "units.convert";
+
+pub const METHOD_UNITS_GET_DATABASE_UNITS_FROM_EXPRESSION: &str =
+    "units.getDatabaseUnitsFromExpression";
+
+pub const METHOD_UNITS_GET_DRIVING_PARAMETERS: &str = "units.getDrivingParameters";
+
+pub const METHOD_UNITS_GET_LOCALE_CORRECTED_EXPRESSION: &str = "units.getLocaleCorrectedExpression";
+
+pub const METHOD_UNITS_GET_PRECISE_STRING_FROM_VALUE: &str = "units.getPreciseStringFromValue";
+
+pub const METHOD_UNITS_GET_STRING_FROM_TYPE: &str = "units.getStringFromType";
+
+pub const METHOD_UNITS_GET_STRING_FROM_VALUE: &str = "units.getStringFromValue";
+
+pub const METHOD_UNITS_GET_TYPE_FROM_STRING: &str = "units.getTypeFromString";
+
+pub const METHOD_UNITS_GET_VALUE_FROM_EXPRESSION: &str = "units.getValueFromExpression";
+
+pub const METHOD_UNITS_IS_EXPRESSION_VALID: &str = "units.isExpressionValid";
+
+pub const METHOD_VIEW_GET_CAMERA: &str = "view.getCamera";
+
+pub const METHOD_VIEW_GET_CLIPPING_PLANES: &str = "view.getClippingPlanes";
+
+pub const METHOD_VIEW_GET_DISPLAY_MODE: &str = "view.getDisplayMode";
+
+pub const METHOD_VIEW_GET_SHADOWS: &str = "view.getShadows";
+
+pub const METHOD_VIEW_LIST_DISPLAY_MODES: &str = "view.listDisplayModes";
+
+pub const METHOD_VIEW_SET_CAMERA: &str = "view.setCamera";
+
+pub const METHOD_VIEW_SET_CLIPPING_PLANES: &str = "view.setClippingPlanes";
+
+pub const METHOD_VIEW_SET_DISPLAY_MODE: &str = "view.setDisplayMode";
+
+pub const METHOD_VIEW_SET_ORIENTATION: &str = "view.setOrientation";
+
+pub const METHOD_VIEW_SET_SHADOWS: &str = "view.setShadows";
+
+pub const METHOD_VIEWPORT_CAPTURE: &str = "viewport.capture";
+
+pub const METHOD_VIEWPORT_CAPTURE_WINDOW: &str = "viewport.captureWindow";
+
+pub const METHOD_VIEWPORT_CLICK: &str = "viewport.click";
+
+pub const METHOD_VIEWPORT_KEY: &str = "viewport.key";
+
+pub const METHOD_VIEWPORT_SCROLL: &str = "viewport.scroll";
+
 pub const METHOD_VIEWPORT_SET_MESH_COLORS: &str = "viewport.setMeshColors";
 
 pub const METHOD_VIEWPORT_SET_NORMAL_DEBUG: &str = "viewport.setNormalDebug";
@@ -368,92 +453,5 @@ pub struct ModelStateTableFeatureChoice {
     pub id: u64 => required("id");
     pub name: String => required("name");
     pub base_suppressed: bool => required("baseSuppressed");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableParameter holds a parameter and one expression cell per row.\nBase is the inherited authored expression. Example:\n`wire.ModelStateTableParameter{ParameterID: 1, Base: \"10 mm\", Cells: cells}`.\n```"]
-pub struct ModelStateTableParameter {
-    pub parameter_id: u64 => required("parameterId");
-    pub base: String => required("base");
-    pub cells: Option<Vec<crate::wire::ModelStateTableParameterCell>> => required("cells");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableParameterCell holds an expression override; nil inherits Base.\nExpressions are authored text, not evaluated numbers. Example:\n`wire.ModelStateTableParameterCell{Row: wire.ModelStateTableRowRef{MemberID: 1}}`.\n```"]
-pub struct ModelStateTableParameterCell {
-    pub row: crate::wire::ModelStateTableRowRef => required("row");
-    pub expression: Option<std::boxed::Box<String>> => required("expression");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableParameterChoice names a selectable parameter and its feature,\nif any. Example: `wire.ModelStateTableParameterChoice{ID: 1, Name: \"d0\"}`.\n```"]
-pub struct ModelStateTableParameterChoice {
-    pub id: u64 => required("id");
-    pub feature_id: u64 => omitted("featureId", "crate::json::is_zero");
-    pub name: String => required("name");
-    pub unit: String => required("unit");
-    pub base_expression: String => required("baseExpression");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableProperty holds one visible or retained property and one cell per row.\nBase is the inherited document value, or nil when absent. Example:\n`wire.ModelStateTableProperty{Property: key, Cells: cells}`.\n```"]
-pub struct ModelStateTableProperty {
-    pub property: crate::types::ModelStatePropertyKey => required("property");
-    pub base: Option<std::boxed::Box<crate::types::Variant>> => required("base");
-    pub cells: Option<Vec<crate::wire::ModelStateTablePropertyCell>> => required("cells");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTablePropertyCell holds a property override; nil inherits the base.\nAn authored empty string is distinct from nil. Example:\n`wire.ModelStateTablePropertyCell{Row: wire.ModelStateTableRowRef{MemberID: 1}}`.\n```"]
-pub struct ModelStateTablePropertyCell {
-    pub row: crate::wire::ModelStateTableRowRef => required("row");
-    pub value: Option<std::boxed::Box<crate::types::Variant>> => required("value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTablePropertyChoice names a selectable document property and its\ninherited base, or nil when the property is absent. Example:\n`wire.ModelStateTablePropertyChoice{Property: key}`.\n```"]
-pub struct ModelStateTablePropertyChoice {
-    pub property: crate::types::ModelStatePropertyKey => required("property");
-    pub base: Option<std::boxed::Box<crate::types::Variant>> => required("base");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableResult contains the adopted table and created-row identity map.\nExample: `result, err := client.ModelStates().SetTable(args)`.\n```"]
-pub struct ModelStateTableResult {
-    pub table: crate::wire::ModelStateTableView => required("table");
-    pub created_rows: Option<Vec<crate::wire::ModelStateTableCreatedRow>> => required("createdRows");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableRow is an ordered member row. New rows require Source to refer\nto an existing row or an earlier new row; existing rows require Source to be\nnil. The built-in Primary member stays first and cannot be renamed or removed. Example:\n`wire.ModelStateTableRow{Ref: wire.ModelStateTableRowRef{MemberID: 1}, Name: \"Primary\"}`.\n```"]
-pub struct ModelStateTableRow {
-    pub ref_: crate::wire::ModelStateTableRowRef => required("ref");
-    pub name: String => required("name");
-    pub source: Option<std::boxed::Box<crate::wire::ModelStateTableRowRef>> => omitted("source", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableRowRef identifies an existing member or a new draft row, never both.\nDraftKey is nonempty and unique within one set request; MemberID is nonzero for\nan existing member. Example: `wire.ModelStateTableRowRef{MemberID: 1}`.\n```"]
-pub struct ModelStateTableRowRef {
-    pub member_id: u64 => omitted("memberId", "crate::json::is_zero");
-    pub draft_key: String => omitted("draftKey", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableSuppression holds a feature and one suppression cell per row.\nBase is the authored feature suppression state. Example:\n`wire.ModelStateTableSuppression{FeatureID: 1, Cells: cells}`.\n```"]
-pub struct ModelStateTableSuppression {
-    pub feature_id: u64 => required("featureId");
-    pub base: bool => required("base");
-    pub cells: Option<Vec<crate::wire::ModelStateTableSuppressionCell>> => required("cells");
 }
 }

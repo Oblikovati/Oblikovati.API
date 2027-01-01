@@ -9,7 +9,15 @@ import (
 )
 
 var fixtureGroup11 = []fixtureType{
+	{"wire.DeleteCenterlineArgs", reflect.TypeFor[wire.DeleteCenterlineArgs]()},
+	{"wire.DeleteClientGraphicsArgs", reflect.TypeFor[wire.DeleteClientGraphicsArgs]()},
+	{"wire.DeleteConstraintArgs", reflect.TypeFor[wire.DeleteConstraintArgs]()},
+	{"wire.DeleteDSJointArgs", reflect.TypeFor[wire.DeleteDSJointArgs]()},
+	{"wire.DeleteDimensionArgs", reflect.TypeFor[wire.DeleteDimensionArgs]()},
+	{"wire.DeleteDockableWindowArgs", reflect.TypeFor[wire.DeleteDockableWindowArgs]()},
+	{"wire.DeleteFeatureResult", reflect.TypeFor[wire.DeleteFeatureResult]()},
 	{"wire.DeleteJointArgs", reflect.TypeFor[wire.DeleteJointArgs]()},
+	{"wire.DeleteLightsArgs", reflect.TypeFor[wire.DeleteLightsArgs]()},
 	{"wire.DeleteOrientationArgs", reflect.TypeFor[wire.DeleteOrientationArgs]()},
 	{"wire.DeletePatternArgs", reflect.TypeFor[wire.DeletePatternArgs]()},
 	{"wire.DeletePatternResult", reflect.TypeFor[wire.DeletePatternResult]()},
@@ -81,12 +89,4 @@ var fixtureGroup11 = []fixtureType{
 	{"wire.DynamicSectionConfig", reflect.TypeFor[wire.DynamicSectionConfig]()},
 	{"wire.DynamicSectionCurve", reflect.TypeFor[wire.DynamicSectionCurve]()},
 	{"wire.DynamicSectionSetArgs", reflect.TypeFor[wire.DynamicSectionSetArgs]()},
-	{"wire.DynamicSectionState", reflect.TypeFor[wire.DynamicSectionState]()},
-	{"wire.EdgesOfTypeArgs", reflect.TypeFor[wire.EdgesOfTypeArgs]()},
-	{"wire.EdgesResult", reflect.TypeFor[wire.EdgesResult]()},
-	{"wire.EditAssemblyFeatureArgs", reflect.TypeFor[wire.EditAssemblyFeatureArgs]()},
-	{"wire.EditCommittedEvent", reflect.TypeFor[wire.EditCommittedEvent]()},
-	{"wire.EditFeatureArgs", reflect.TypeFor[wire.EditFeatureArgs]()},
-	{"wire.EditHelixArgs", reflect.TypeFor[wire.EditHelixArgs]()},
-	{"wire.EditInPlaceArgs", reflect.TypeFor[wire.EditInPlaceArgs]()},
 }

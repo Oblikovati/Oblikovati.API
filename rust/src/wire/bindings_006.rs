@@ -4,12 +4,70 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
-#[doc = "```text\nCollectionsSetPropertiesArgs is the request of [MethodCollectionsSetProperties].\nOmitted pointer fields preserve their existing values.\n```"]
+#[doc = "```text\nCollectionResult is the single-collection response of create/rename/assignBodies/setProperties.\n```"]
+pub struct CollectionResult {
+    pub collection: crate::wire::BodyCollectionInfo => required("collection");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsAssignBodiesArgs is the request of [MethodCollectionsAssignBodies].\nMode is \"replace\" (default), \"add\", or \"remove\".\n```"]
+pub struct CollectionsAssignBodiesArgs {
+    pub id: String => required("id");
+    pub body_keys: Option<Vec<String>> => required("bodyKeys");
+    pub mode: String => omitted("mode", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsCreateArgs is the request of [MethodCollectionsCreate]. Visible\ndefaults to true when nil.\n```"]
+pub struct CollectionsCreateArgs {
+    pub name: String => required("name");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+    pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
+    pub reference_lock: bool => omitted("referenceLock", "crate::json::is_zero");
+    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsDeleteArgs is the request of [MethodCollectionsDelete].\n```"]
+pub struct CollectionsDeleteArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsDeleteResult is the response of [MethodCollectionsDelete].\n```"]
+pub struct CollectionsDeleteResult {
+    pub id: String => required("id");
+    pub deleted: bool => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsListResult is the response of [MethodCollectionsList].\n```"]
+pub struct CollectionsListResult {
+    pub collections: Option<Vec<crate::wire::BodyCollectionInfo>> => omitted("collections", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsRenameArgs is the request of [MethodCollectionsRename].\n```"]
+pub struct CollectionsRenameArgs {
+    pub id: String => required("id");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsSetPropertiesArgs is the request of [MethodCollectionsSetProperties].\nOmitted pointer fields preserve their existing values.\n\nClearColor removes the color; it is refused together with Color.\n```"]
 pub struct CollectionsSetPropertiesArgs {
     pub id: String => required("id");
     pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
     pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
     pub reference_lock: Option<std::boxed::Box<bool>> => omitted("referenceLock", "Option::is_none");
+    pub clear_color: bool => omitted("clearColor", "crate::json::is_zero");
 }
 }
 
@@ -395,69 +453,5 @@ pub struct ContinuitySample {
     pub g1_angle_deg: f64 => finite("g1AngleDeg");
     pub g2_curv_diff: f64 => finite("g2CurvDiff");
     pub g3_rate_diff: f64 => omitted_finite("g3RateDiff", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nContinuityTolerances sets the pass/fail thresholds for [MethodAnalysisContinuity].\nPosition is in database units (cm); TangentDeg is in degrees; CurvatureRel is\ndimensionless under the chosen CurvatureNormalization.\n```"]
-pub struct ContinuityTolerances {
-    pub position: f64 => omitted_finite("position", "crate::json::is_zero");
-    pub tangent_deg: f64 => omitted_finite("tangentDeg", "crate::json::is_zero");
-    pub curvature_rel: f64 => omitted_finite("curvatureRel", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConvertUnitsArgs is the request of [MethodUnitsConvert]: a numeric value to\nconvert From one unit name To another (both must name the same category).\n```"]
-pub struct ConvertUnitsArgs {
-    pub value: f64 => finite("value");
-    pub from: String => required("from");
-    pub to: String => required("to");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConvertUnitsResult is the converted value (response of [MethodUnitsConvert]).\n```"]
-pub struct ConvertUnitsResult {
-    pub value: f64 => finite("value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConvexityEdgesArgs is the request of [MethodBodyConvexityEdges]; Collection\nis an [oblikovati.org/api/types.EdgeCollectionKind] wire spelling.\n```"]
-pub struct ConvexityEdgesArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub collection: String => required("collection");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConvexityEdgesResult is the response of [MethodBodyConvexityEdges].\n```"]
-pub struct ConvexityEdgesResult {
-    pub edges: Option<Vec<crate::wire::TopologyRef>> => omitted("edges", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCopyComponentsArgs is the request of [MethodAssemblyCopy]: add an independent copy of\neach Source occurrence (by session id) — same component and placement, a new instance.\n\nNameSuffix goes after the name of the source and before its instance number: \"Bolt:1\" with\n\"_CPY\" gives \"Bolt_CPY:1\". If that name is in use, the copy gets the next free instance number.\n\"\" ⇒ the host names the copy as the next instance of the source.\n\nCopyRelationships also copies the constraints and joints whose components are all in Sources, and\nattaches them to the copies. A relationship to a component outside Sources is not copied, because\nit would hold the copy at the position of its source.\n```"]
-pub struct CopyComponentsArgs {
-    pub sources: Option<Vec<u64>> => required("sources");
-    pub name_suffix: String => omitted("nameSuffix", "crate::json::is_zero");
-    pub copy_relationships: bool => omitted("copyRelationships", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCopyPartDesignViewArgs copies all authored settings of SourceID into a new,\ninactive view. Empty Name requests a unique generated name; an explicit name\nmust be unique. The operation does not change the active view or viewport.\nExample: `args := wire.CopyPartDesignViewArgs{SourceID: 1, Name: \"Review\"}`.\n```"]
-pub struct CopyPartDesignViewArgs {
-    pub source_id: u64 => required("sourceId");
-    pub name: String => omitted("name", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCopySheetArgs is the request of [MethodDrawingCopySheet]: keep a copy of a sheet of the active\ndrawing, with its views and annotations, for [MethodDrawingPasteSheet]. Sheet names the source\n(\"\" ⇒ active). The drawing does not change, and a later copy replaces this one.\n```"]
-pub struct CopySheetArgs {
-    pub sheet: String => omitted("sheet", "crate::json::is_zero");
 }
 }

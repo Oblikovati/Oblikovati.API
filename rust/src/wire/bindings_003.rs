@@ -85,7 +85,7 @@ pub struct AssetRefArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nAssignAppearanceArgs overrides the appearance at a scope (\"part\", \"body\", or \"face\").\nKey is the hex reference key of the body/face (empty for the part default).\n```"]
+#[doc = "```text\nAssignAppearanceArgs overrides the appearance at a scope (\"part\", \"body\", \"face\", or\n\"collection\"). Key is the hex reference key of the body/face, or the id of the collection (empty\nfor the part default).\n```"]
 pub struct AssignAppearanceArgs {
     pub scope: String => required("scope");
     pub key: String => omitted("key", "crate::json::is_zero");
@@ -425,7 +425,7 @@ pub struct BlendPointReport {
 }
 
 generated_dto! {
-#[doc = "```text\nBodyCollectionInfo describes one Model Browser Collection / Layer.\n```"]
+#[doc = "```text\nBodyCollectionInfo describes one Model Browser Collection / Layer.\n\nAppearanceID is the appearance that the bodies of the collection use when they have none; set\nit with [AssignAppearanceArgs] and the scope \"collection\".\n```"]
 pub struct BodyCollectionInfo {
     pub id: String => required("id");
     pub name: String => required("name");
@@ -433,6 +433,7 @@ pub struct BodyCollectionInfo {
     pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
     pub reference_lock: bool => required("referenceLock");
     pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+    pub appearance_id: String => omitted("appearanceId", "crate::json::is_zero");
 }
 }
 

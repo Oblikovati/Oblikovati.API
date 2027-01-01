@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup14 = []fixtureType{
+	{"wire.LightingStyleInfo", reflect.TypeFor[wire.LightingStyleInfo]()},
+	{"wire.LightingStyleListResult", reflect.TypeFor[wire.LightingStyleListResult]()},
+	{"wire.LightingStyleView", reflect.TypeFor[wire.LightingStyleView]()},
+	{"wire.LineStyleInfo", reflect.TypeFor[wire.LineStyleInfo]()},
+	{"wire.ListAddInsResult", reflect.TypeFor[wire.ListAddInsResult]()},
+	{"wire.ListAppearancesResult", reflect.TypeFor[wire.ListAppearancesResult]()},
+	{"wire.ListAttachmentsArgs", reflect.TypeFor[wire.ListAttachmentsArgs]()},
+	{"wire.ListAttachmentsResult", reflect.TypeFor[wire.ListAttachmentsResult]()},
 	{"wire.ListAttributeSetsArgs", reflect.TypeFor[wire.ListAttributeSetsArgs]()},
 	{"wire.ListAttributeSetsResult", reflect.TypeFor[wire.ListAttributeSetsResult]()},
 	{"wire.ListAttributesArgs", reflect.TypeFor[wire.ListAttributesArgs]()},
@@ -43,6 +51,7 @@ var fixtureGroup14 = []fixtureType{
 	{"wire.ListFileReferencesResult", reflect.TypeFor[wire.ListFileReferencesResult]()},
 	{"wire.ListFontsResult", reflect.TypeFor[wire.ListFontsResult]()},
 	{"wire.ListHighlightSetsResult", reflect.TypeFor[wire.ListHighlightSetsResult]()},
+	{"wire.ListLightsArgs", reflect.TypeFor[wire.ListLightsArgs]()},
 	{"wire.ListMaterialsResult", reflect.TypeFor[wire.ListMaterialsResult]()},
 	{"wire.ListMiniToolbarsResult", reflect.TypeFor[wire.ListMiniToolbarsResult]()},
 	{"wire.ListOptionGroupsResult", reflect.TypeFor[wire.ListOptionGroupsResult]()},
@@ -80,13 +89,4 @@ var fixtureGroup14 = []fixtureType{
 	{"wire.LoadFullDocumentArgs", reflect.TypeFor[wire.LoadFullDocumentArgs]()},
 	{"wire.LocateUsingPointArgs", reflect.TypeFor[wire.LocateUsingPointArgs]()},
 	{"wire.LocateUsingPointResult", reflect.TypeFor[wire.LocateUsingPointResult]()},
-	{"wire.LocatedEntityInfo", reflect.TypeFor[wire.LocatedEntityInfo]()},
-	{"wire.LocatorCheck", reflect.TypeFor[wire.LocatorCheck]()},
-	{"wire.LocatorInfo", reflect.TypeFor[wire.LocatorInfo]()},
-	{"wire.LocatorOptions", reflect.TypeFor[wire.LocatorOptions]()},
-	{"wire.LocatorReading", reflect.TypeFor[wire.LocatorReading]()},
-	{"wire.LocatorResult", reflect.TypeFor[wire.LocatorResult]()},
-	{"wire.LocatorStation", reflect.TypeFor[wire.LocatorStation]()},
-	{"wire.LocatorValue", reflect.TypeFor[wire.LocatorValue]()},
-	{"wire.LocatorsAddArgs", reflect.TypeFor[wire.LocatorsAddArgs]()},
 }

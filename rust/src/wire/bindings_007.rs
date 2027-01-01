@@ -4,6 +4,71 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nContinuityTolerances sets the pass/fail thresholds for [MethodAnalysisContinuity].\nPosition is in database units (cm); TangentDeg is in degrees; CurvatureRel is\ndimensionless under the chosen CurvatureNormalization.\n\nCurvatureRateRel (default 0.10) is the limit for the change of the curvature (G3).\n```"]
+pub struct ContinuityTolerances {
+    pub position: f64 => omitted_finite("position", "crate::json::is_zero");
+    pub tangent_deg: f64 => omitted_finite("tangentDeg", "crate::json::is_zero");
+    pub curvature_rel: f64 => omitted_finite("curvatureRel", "crate::json::is_zero");
+    pub curvature_rate_rel: f64 => omitted_finite("curvatureRateRel", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConvertUnitsArgs is the request of [MethodUnitsConvert]: a numeric value to\nconvert From one unit name To another (both must name the same category).\n```"]
+pub struct ConvertUnitsArgs {
+    pub value: f64 => finite("value");
+    pub from: String => required("from");
+    pub to: String => required("to");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConvertUnitsResult is the converted value (response of [MethodUnitsConvert]).\n```"]
+pub struct ConvertUnitsResult {
+    pub value: f64 => finite("value");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConvexityEdgesArgs is the request of [MethodBodyConvexityEdges]; Collection\nis an [oblikovati.org/api/types.EdgeCollectionKind] wire spelling.\n```"]
+pub struct ConvexityEdgesArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub collection: String => required("collection");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConvexityEdgesResult is the response of [MethodBodyConvexityEdges].\n```"]
+pub struct ConvexityEdgesResult {
+    pub edges: Option<Vec<crate::wire::TopologyRef>> => omitted("edges", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCopyComponentsArgs is the request of [MethodAssemblyCopy]: add an independent copy of\neach Source occurrence (by session id) — same component and placement, a new instance.\n\nNameSuffix goes after the name of the source and before its instance number: \"Bolt:1\" with\n\"_CPY\" gives \"Bolt_CPY:1\". If that name is in use, the copy gets the next free instance number.\n\"\" ⇒ the host names the copy as the next instance of the source.\n\nCopyRelationships also copies the constraints and joints whose components are all in Sources, and\nattaches them to the copies. A relationship to a component outside Sources is not copied, because\nit would hold the copy at the position of its source.\n```"]
+pub struct CopyComponentsArgs {
+    pub sources: Option<Vec<u64>> => required("sources");
+    pub name_suffix: String => omitted("nameSuffix", "crate::json::is_zero");
+    pub copy_relationships: bool => omitted("copyRelationships", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCopyPartDesignViewArgs copies all authored settings of SourceID into a new,\ninactive view. Empty Name requests a unique generated name; an explicit name\nmust be unique. The operation does not change the active view or viewport.\nExample: `args := wire.CopyPartDesignViewArgs{SourceID: 1, Name: \"Review\"}`.\n```"]
+pub struct CopyPartDesignViewArgs {
+    pub source_id: u64 => required("sourceId");
+    pub name: String => omitted("name", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCopySheetArgs is the request of [MethodDrawingCopySheet]: keep a copy of a sheet of the active\ndrawing, with its views and annotations, for [MethodDrawingPasteSheet]. Sheet names the source\n(\"\" ⇒ active). The drawing does not change, and a later copy replaces this one.\n```"]
+pub struct CopySheetArgs {
+    pub sheet: String => omitted("sheet", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nCopySketchArgs is the request of [MethodSketchCopyTo]. SourceIndex/TargetIndex are the\nsketches' indices. EntityIDs selects the source entities to copy (from sketch.entities);\nempty copies the whole sketch's contents. Position (target-plane [x, y] in cm) offsets the\ncopies; absent (nil) copies in place.\n```"]
 pub struct CopySketchArgs {
     pub source_index: i64 => required("sourceIndex");
@@ -396,69 +461,5 @@ pub struct DeleteAttributeArgs {
     pub set: String => required("set");
     pub name: String => omitted("name", "crate::json::is_zero");
     pub target: String => omitted("target", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteAttributeResult is the response of [MethodAttributesDelete]: how many attributes were\nremoved (0 when nothing matched).\n```"]
-pub struct DeleteAttributeResult {
-    pub removed: i64 => required("removed");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteBlockDefinitionArgs is the request of [MethodSketchBlockDefinitionDelete].\nA definition that still has instances cannot be deleted; the error names the\nblock and the sketches consuming it.\n```"]
-pub struct DeleteBlockDefinitionArgs {
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteBrowserPaneArgs is the request of [MethodBrowserDeletePane].\n```"]
-pub struct DeleteBrowserPaneArgs {
-    pub id: String => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteCenterlineArgs removes the cosmetic centerline at Index.\n```"]
-pub struct DeleteCenterlineArgs {
-    pub index: i64 => required("index");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteClientGraphicsArgs is the request of [MethodClientGraphicsDelete].\n```"]
-pub struct DeleteClientGraphicsArgs {
-    pub client_id: String => required("clientId");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteConstraintArgs is the request of [MethodSketchDeleteConstraint]: which sketch and\nthe index of the geometric constraint to remove (as listed by [MethodSketchConstraints]).\n```"]
-pub struct DeleteConstraintArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub constraint_index: i64 => required("constraintIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteDSJointArgs is the request of [MethodDSJointsDelete]: remove the DS joint with id ID.\n```"]
-pub struct DeleteDSJointArgs {
-    pub id: u64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteDimensionArgs is the request of [MethodDrawingDimensionsDelete].\n```"]
-pub struct DeleteDimensionArgs {
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteDockableWindowArgs is the request of [MethodDockableWindowsDelete].\n```"]
-pub struct DeleteDockableWindowArgs {
-    pub id: String => required("id");
 }
 }

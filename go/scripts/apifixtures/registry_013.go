@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup13 = []fixtureType{
+	{"wire.FlatEdgeInfo", reflect.TypeFor[wire.FlatEdgeInfo]()},
+	{"wire.FlatFaceInfo", reflect.TypeFor[wire.FlatFaceInfo]()},
+	{"wire.FlatPatternInfo", reflect.TypeFor[wire.FlatPatternInfo]()},
+	{"wire.FlatPatternOrientationInfo", reflect.TypeFor[wire.FlatPatternOrientationInfo]()},
+	{"wire.FlatPatternSettings", reflect.TypeFor[wire.FlatPatternSettings]()},
+	{"wire.FlatPunchInfo", reflect.TypeFor[wire.FlatPunchInfo]()},
+	{"wire.FlipWorkPlaneArgs", reflect.TypeFor[wire.FlipWorkPlaneArgs]()},
+	{"wire.FlipWorkPlaneResult", reflect.TypeFor[wire.FlipWorkPlaneResult]()},
 	{"wire.FontFace", reflect.TypeFor[wire.FontFace]()},
 	{"wire.FormReport", reflect.TypeFor[wire.FormReport]()},
 	{"wire.FreeformCageEdge", reflect.TypeFor[wire.FreeformCageEdge]()},
@@ -81,12 +89,4 @@ var fixtureGroup13 = []fixtureType{
 	{"wire.LayoutResult", reflect.TypeFor[wire.LayoutResult]()},
 	{"wire.LightInfo", reflect.TypeFor[wire.LightInfo]()},
 	{"wire.LightListResult", reflect.TypeFor[wire.LightListResult]()},
-	{"wire.LightingStyleInfo", reflect.TypeFor[wire.LightingStyleInfo]()},
-	{"wire.LightingStyleListResult", reflect.TypeFor[wire.LightingStyleListResult]()},
-	{"wire.LightingStyleView", reflect.TypeFor[wire.LightingStyleView]()},
-	{"wire.LineStyleInfo", reflect.TypeFor[wire.LineStyleInfo]()},
-	{"wire.ListAddInsResult", reflect.TypeFor[wire.ListAddInsResult]()},
-	{"wire.ListAppearancesResult", reflect.TypeFor[wire.ListAppearancesResult]()},
-	{"wire.ListAttachmentsArgs", reflect.TypeFor[wire.ListAttachmentsArgs]()},
-	{"wire.ListAttachmentsResult", reflect.TypeFor[wire.ListAttachmentsResult]()},
 }

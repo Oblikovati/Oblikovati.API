@@ -3,6 +3,55 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+/// Typed `DSJoints` calls over the shared API transport.
+pub struct DSJoints<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `DSJoints` API. Example: `client.ds_joints()`.
+    pub fn ds_joints(&self) -> DSJoints<'_, T> {
+        DSJoints(self)
+    }
+}
+impl<T: super::Caller> DSJoints<'_, T> {
+    /// Call `MethodDSJointsAdd` with the canonical request and response types.
+    /// Example: `client.ds_joints().add(&args)`.
+    pub fn add(
+        &self,
+        args: &crate::wire::AddDSJointArgs,
+    ) -> Result<crate::wire::DSJointResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_DS_JOINTS_ADD, Some(args))
+    }
+
+    /// Call `MethodDSJointsDelete` with the canonical request and response types.
+    /// Example: `client.ds_joints().delete(&args)`.
+    pub fn delete(
+        &self,
+        args: &crate::wire::DeleteDSJointArgs,
+    ) -> Result<crate::wire::DSJointsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DS_JOINTS_DELETE, Some(args))
+    }
+
+    /// Call `MethodDSJointsList` with the canonical request and response types.
+    /// Example: `client.ds_joints().list(&args)`.
+    pub fn list(
+        &self,
+        args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::DSJointsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DS_JOINTS_LIST, Some(args))
+    }
+
+    /// Call `MethodDSJointsSetImposedMotion` with the canonical request and response types.
+    /// Example: `client.ds_joints().set_imposed_motion(&args)`.
+    pub fn set_imposed_motion(
+        &self,
+        args: &crate::wire::SetImposedMotionArgs,
+    ) -> Result<crate::wire::DSJointResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DS_JOINTS_SET_IMPOSED_MOTION, Some(args))
+    }
+}
+
 /// Typed `DesignReps` calls over the shared API transport.
 pub struct DesignReps<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {

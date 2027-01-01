@@ -4,6 +4,71 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nEditAssemblyFeatureArgs is the request of [MethodAssemblyFeaturesEdit]: set editable\nscalars of assembly feature ID in place (the assembly-context Edit Feature), mirroring\nthe part [EditFeatureArgs]. Scalar indices come from [AssemblyFeatureInfo.Scalars];\nvalues are unit-bearing expressions (\"5 mm\", \"30 deg\"). Every edit is validated before\nany is applied, then the feature program recomputes once.\n```"]
+pub struct EditAssemblyFeatureArgs {
+    pub id: u64 => required("id");
+    pub scalars: Option<Vec<crate::wire::ScalarEdit>> => required("scalars");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEditCommittedEvent is the JSON shape of an [EventEditCommitted] push event: a model\nmutation that was committed on a document, expressed as the very [wire] request that\nproduced it. The host delivers it to an add-in's Notify entry point (ADR-0016); there\nis no request/response method and no client call — an add-in matches on Type.\n\nIt is the basis for operational replication in a collaboration session\n(oblikovati-meeting ADR-0004): a remote add-in can replay the edit by dispatching\nMethod with Args through its own client, since the payload is the same frozen contract.\n\nMethod is a method-name constant from this package (e.g. [MethodParametersSet]); Args\nis that method's request DTO, left raw so the receiver decodes it with the matching\ntype. Document is the affected document's id.\n\nNOTE (v1 scope): only edits that arrive through the host's method router are emitted.\nEdits performed directly in the host UI are not yet captured — a known gap tracked in\noblikovati-meeting ADR-0004.\n```"]
+pub struct EditCommittedEvent {
+#[doc = "```text\nalways EventEditCommitted\n```"]
+    pub type_: String => required("type");
+    pub document: u64 => required("document");
+    pub method: String => required("method");
+    pub args: crate::json::JsonValue => raw(rename = "args", skip_serializing_if = "crate::json::JsonValue::is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEditFeatureArgs is the request of [MethodFeaturesEdit]: edit the feature in place — set\neditable scalars, re-pick its geometric references, and/or apply a JSON merge-patch Args\nobject over its effective featureargs. Every edit (scalar parse, slot resolution, args patch)\nis validated before ANY is applied, so a failed batch leaves the definition untouched; then\nthe part recomputes once. Scalar indices come from [FeatureDetail.Scalars]; Repick slot\nindices from [FeatureDetail.Slots].\n```"]
+pub struct EditFeatureArgs {
+    pub id: u64 => required("id");
+    pub scalars: Option<Vec<crate::wire::ScalarEdit>> => omitted("scalars", "crate::json::slice_is_empty");
+    pub repick: Option<Vec<crate::wire::FeatureRepick>> => omitted("repick", "crate::json::slice_is_empty");
+    pub args: crate::json::JsonValue => raw(rename = "args", skip_serializing_if = "crate::json::JsonValue::is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEditHelixArgs is the request of [MethodSketch3DEditHelix]: redefine an\nexisting helical curve in place. Entity is the helix's session id. Mode,\nPitch, Height, Revolutions, Taper and Clockwise have the same meaning as in\n[AddSketch3DEntityArgs] and replace the constant-shape definition; a\nnon-empty Rows replaces the definition with a variable shape instead.\nStart/End set the end conditions (nil keeps the current ones). The curve is\nregenerated and dependents resolve against the new shape.\n```"]
+pub struct EditHelixArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub entity: u64 => required("entity");
+    pub mode: String => omitted("mode", "crate::json::is_zero");
+    pub pitch: String => omitted("pitch", "crate::json::is_zero");
+    pub height: String => omitted("height", "crate::json::is_zero");
+    pub revolutions: f64 => omitted_finite("revolutions", "crate::json::is_zero");
+    pub taper: String => omitted("taper", "crate::json::is_zero");
+    pub clockwise: bool => omitted("clockwise", "crate::json::is_zero");
+    pub rows: Option<Vec<crate::wire::HelixShapeRow>> => omitted("rows", "crate::json::slice_is_empty");
+    pub start: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("start", "Option::is_none");
+    pub end: Option<std::boxed::Box<crate::wire::HelixEndCondition>> => omitted("end", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEditInPlaceArgs is the request of [MethodAssemblyEditInPlace]: edit the component at Path. Path has\nthe occurrence session id at each level, from the active assembly down to the component, so [4]\nedits a component of the active assembly and [4,9] a component of its subassembly 4. When a\nsubassembly is edited in place already, Path starts there and adds levels. The host refuses an\nempty Path, a suppressed or virtual component, and a component that is not a loaded part or assembly.\n```"]
+pub struct EditInPlaceArgs {
+    pub path: Option<Vec<u64>> => required("path");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEditSheetArgs is the request of [MethodDrawingEditSheet]: change any subset of the name and the\npaper of a sheet. Sheet names the target (\"\" ⇒ active). Each pointer field is applied only when\npresent. Name must be unique in the drawing. Size and Orientation are types.SheetSize and\ntypes.SheetOrientation spellings. WidthMM and HeightMM apply only to the size \"custom\".\n```"]
+pub struct EditSheetArgs {
+    pub sheet: String => omitted("sheet", "crate::json::is_zero");
+    pub name: Option<std::boxed::Box<String>> => omitted("name", "Option::is_none");
+    pub size: Option<std::boxed::Box<String>> => omitted("size", "Option::is_none");
+    pub orientation: Option<std::boxed::Box<String>> => omitted("orientation", "Option::is_none");
+    pub width_mm: Option<std::boxed::Box<f64>> => omitted_finite("widthMm", "Option::is_none");
+    pub height_mm: Option<std::boxed::Box<f64>> => omitted_finite("heightMm", "Option::is_none");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nEditSketch3DResult is the response of [MethodSketch3DEdit]/[MethodSketch3DExitEdit]:\nthe sketch index and its resulting edit state.\n```"]
 pub struct EditSketch3DResult {
     pub sketch_index: i64 => required("sketchIndex");
@@ -394,67 +459,3 @@ pub struct ExportRequest {
     pub options: Option<std::collections::BTreeMap<String, String>> => omitted("options", "crate::json::map_is_empty");
 }
 }
-
-generated_dto! {
-#[doc = "```text\nExportResponse is the reply of [MethodDocumentsExport]: the total triangle count\nwritten and any non-fatal warnings.\n```"]
-pub struct ExportResponse {
-    pub triangle_count: i64 => required("triangleCount");
-    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExpressionArgs is the request of the expression methods that auto-detect the\nunit: [MethodUnitsGetDatabaseUnitsFromExpression],\n[MethodUnitsGetLocaleCorrectedExpression], and\n[MethodUnitsGetDrivingParameters].\n```"]
-pub struct ExpressionArgs {
-    pub expression: String => required("expression");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExpressionListInfo is the JSON shape of a parameter's multi-value choices.\nAn absent/empty Expressions means the parameter is single-valued.\n```"]
-pub struct ExpressionListInfo {
-    pub expressions: Option<Vec<String>> => omitted("expressions", "crate::json::slice_is_empty");
-    pub allow_custom_values: bool => omitted("allowCustomValues", "crate::json::is_zero");
-    pub custom_order: bool => omitted("customOrder", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExpressionValidResult reports whether an expression is valid for the target\ncategory, with the parse/dimension error when not (response of\n[MethodUnitsIsExpressionValid]).\n```"]
-pub struct ExpressionValidResult {
-    pub valid: bool => required("valid");
-    pub error: String => omitted("error", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nExpressionWithTypeArgs is the request of the expression methods that need a\ntarget category: [MethodUnitsGetValueFromExpression],\n[MethodUnitsIsExpressionValid], and [MethodUnitsCompatibleUnits]. UnitsType\nis a types.UnitsType spelling.\n```"]
-pub struct ExpressionWithTypeArgs {
-    pub expression: String => required("expression");
-    pub units_type: String => required("unitsType");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFaceCurvatureSample holds principal, Gaussian, and mean curvature at one (u, v)\nsample point on a face. K1/K2/Mean are in 1/cm; Gaussian is in 1/cm²; Dir1/Dir2\nare unit principal curvature direction vectors.\n```"]
-pub struct FaceCurvatureSample {
-    pub k1: f64 => finite("k1");
-    pub k2: f64 => finite("k2");
-    pub dir1: [f64; 3] => finite("dir1");
-    pub dir2: [f64; 3] => finite("dir2");
-    pub gaussian: f64 => finite("gaussian");
-    pub mean: f64 => finite("mean");
-}
-}
-
-pub const FACE_EVAL_CLOSEST_POINT: &str = "closestPoint";
-
-pub const FACE_EVAL_CURVATURE: &str = "curvature";
-
-pub const FACE_EVAL_NORMAL_AT_PARAM: &str = "normalAtParam";
-
-pub const FACE_EVAL_POINT_AT_PARAM: &str = "pointAtParam";
-
-pub const FACE_EVAL_SECOND_DERIVATIVES: &str = "secondDerivatives";
-
-pub const FACE_EVAL_TANGENTS: &str = "tangents";

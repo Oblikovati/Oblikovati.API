@@ -405,58 +405,58 @@ pub struct CloseWebDialogArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nCollectionResult is the single-collection response of create/rename/assignBodies/setProperties.\n```"]
-pub struct CollectionResult {
-    pub collection: crate::wire::BodyCollectionInfo => required("collection");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCollectionsAssignBodiesArgs is the request of [MethodCollectionsAssignBodies].\nMode is \"replace\" (default), \"add\", or \"remove\".\n```"]
-pub struct CollectionsAssignBodiesArgs {
+#[doc = "```text\nCollectionFolder is one folder. ID stays when the name changes. Members are the ids of\ncollections and folders in the sequence of the browser.\n```"]
+pub struct CollectionFolder {
     pub id: String => required("id");
-    pub body_keys: Option<Vec<String>> => required("bodyKeys");
-    pub mode: String => omitted("mode", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCollectionsCreateArgs is the request of [MethodCollectionsCreate]. Visible\ndefaults to true when nil.\n```"]
-pub struct CollectionsCreateArgs {
     pub name: String => required("name");
-    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
     pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
-    pub reference_lock: bool => omitted("referenceLock", "crate::json::is_zero");
-    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+    pub members: Option<Vec<String>> => required("members");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nCollectionsDeleteArgs is the request of [MethodCollectionsDelete].\n```"]
-pub struct CollectionsDeleteArgs {
-    pub id: String => required("id");
+#[doc = "```text\nCollectionFolderResult is the response of the methods that change one folder.\n```"]
+pub struct CollectionFolderResult {
+    pub folder: crate::wire::CollectionFolder => required("folder");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nCollectionsDeleteResult is the response of [MethodCollectionsDelete].\n```"]
-pub struct CollectionsDeleteResult {
-    pub id: String => required("id");
-    pub deleted: bool => required("deleted");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCollectionsListResult is the response of [MethodCollectionsList].\n```"]
-pub struct CollectionsListResult {
-    pub collections: Option<Vec<crate::wire::BodyCollectionInfo>> => omitted("collections", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCollectionsRenameArgs is the request of [MethodCollectionsRename].\n```"]
-pub struct CollectionsRenameArgs {
-    pub id: String => required("id");
+#[doc = "```text\nCollectionFoldersCreateArgs is the request of [MethodCollectionFoldersCreate]. Name is not\nempty, and no folder has it.\n```"]
+pub struct CollectionFoldersCreateArgs {
     pub name: String => required("name");
+    pub members: Option<Vec<String>> => omitted("members", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionFoldersDeleteArgs is the request of [MethodCollectionFoldersDelete].\n```"]
+pub struct CollectionFoldersDeleteArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionFoldersMoveArgs is the request of [MethodCollectionFoldersMove]. An empty Folder is\nthe top level. A folder cannot go into itself or into one of its members.\n```"]
+pub struct CollectionFoldersMoveArgs {
+    pub i_ds: Option<Vec<String>> => required("ids");
+    pub folder: String => omitted("folder", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionFoldersResult is the response of the methods that give all folders.\n```"]
+pub struct CollectionFoldersResult {
+    pub folders: Option<Vec<crate::wire::CollectionFolder>> => required("folders");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionFoldersSetPropertiesArgs is the request of [MethodCollectionFoldersSetProperties]. An\nabsent field keeps its value. ClearColor is refused together with Color.\n```"]
+pub struct CollectionFoldersSetPropertiesArgs {
+    pub id: String => required("id");
+    pub name: Option<std::boxed::Box<String>> => omitted("name", "Option::is_none");
+    pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
+    pub clear_color: bool => omitted("clearColor", "crate::json::is_zero");
 }
 }

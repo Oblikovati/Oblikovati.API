@@ -3,6 +3,66 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_ADD_INS_ACTIVATE: &str = "addins.activate";
+
+pub const METHOD_ADD_INS_CALL_AUTOMATION: &str = "addins.callAutomation";
+
+pub const METHOD_ADD_INS_DEACTIVATE: &str = "addins.deactivate";
+
+pub const METHOD_ADD_INS_GET: &str = "addins.get";
+
+pub const METHOD_ADD_INS_LIST: &str = "addins.list";
+
+pub const METHOD_ADD_INS_SET_LOAD_BEHAVIOR: &str = "addins.setLoadBehavior";
+
+pub const METHOD_ANALYSIS_CHECK_MODEL: &str = "analysis.checkModel";
+
+pub const METHOD_ANALYSIS_CONTACT: &str = "analysis.contact";
+
+pub const METHOD_ANALYSIS_CONTINUITY: &str = "analysis.continuity";
+
+pub const METHOD_ANALYSIS_MASS_PROPERTIES: &str = "analysis.massProperties";
+
+pub const METHOD_ANALYSIS_MEASURE: &str = "analysis.measure";
+
+pub const METHOD_ANALYSIS_MODEL_HEALTH: &str = "analysis.modelHealth";
+
+pub const METHOD_APPEARANCES_CREATE: &str = "appearances.create";
+
+pub const METHOD_APPEARANCES_GET: &str = "appearances.get";
+
+pub const METHOD_APPEARANCES_LIST: &str = "appearances.list";
+
+pub const METHOD_APPEARANCES_UPDATE: &str = "appearances.update";
+
+pub const METHOD_APPLICATION_API_VERSION: &str = "application.apiVersion";
+
+pub const METHOD_APPLICATION_APPLY_UPDATE: &str = "application.applyUpdate";
+
+pub const METHOD_APPLICATION_CHECK_UPDATES: &str = "application.checkUpdates";
+
+pub const METHOD_APPLICATION_DOWNLOAD_UPDATE: &str = "application.downloadUpdate";
+
+pub const METHOD_APPLICATION_GET_HUD_OPTIONS: &str = "application.getHudOptions";
+
+pub const METHOD_APPLICATION_SET_HUD_OPTIONS: &str = "application.setHudOptions";
+
+pub const METHOD_APPLICATION_SET_UPDATE_CHANNEL: &str = "application.setUpdateChannel";
+
+pub const METHOD_APPLICATION_UPDATE_STATUS: &str = "application.updateStatus";
+
+pub const METHOD_ASSEMBLY_ADD_VIRTUAL: &str = "assembly.addVirtual";
+
+pub const METHOD_ASSEMBLY_BOM_EXPORT: &str = "assembly.bomExport";
+
+pub const METHOD_ASSEMBLY_BOM_VIEW: &str = "assembly.bomView";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_ANGLE: &str = "assemblyConstraints.addAngle";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_CUSTOM: &str = "assemblyConstraints.addCustom";
+
+pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_FLUSH: &str = "assemblyConstraints.addFlush";
+
 pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_INSERT: &str = "assemblyConstraints.addInsert";
 
 pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_MATE: &str = "assemblyConstraints.addMate";
@@ -306,6 +366,16 @@ pub const METHOD_CLIENT_GRAPHICS_SET_VISIBLE: &str = "clientGraphics.setVisible"
 
 pub const METHOD_CLIENT_GRAPHICS_UPDATE_SCALARS: &str = "clientGraphics.updateScalars";
 
+pub const METHOD_COLLECTION_FOLDERS_CREATE: &str = "collectionFolders.create";
+
+pub const METHOD_COLLECTION_FOLDERS_DELETE: &str = "collectionFolders.delete";
+
+pub const METHOD_COLLECTION_FOLDERS_LIST: &str = "collectionFolders.list";
+
+pub const METHOD_COLLECTION_FOLDERS_MOVE: &str = "collectionFolders.move";
+
+pub const METHOD_COLLECTION_FOLDERS_SET_PROPERTIES: &str = "collectionFolders.setProperties";
+
 pub const METHOD_COLLECTIONS_ASSIGN_BODIES: &str = "collections.assignBodies";
 
 pub const METHOD_COLLECTIONS_CREATE: &str = "collections.create";
@@ -393,73 +463,3 @@ pub const METHOD_DISPLAY_GET_OPTIONS: &str = "display.getOptions";
 pub const METHOD_DISPLAY_SET_OPTIONS: &str = "display.setOptions";
 
 pub const METHOD_DOCKABLE_WINDOWS_APPEND_LOG: &str = "dockableWindows.appendLog";
-
-pub const METHOD_DOCKABLE_WINDOWS_DELETE: &str = "dockableWindows.delete";
-
-pub const METHOD_DOCKABLE_WINDOWS_LIST: &str = "dockableWindows.list";
-
-pub const METHOD_DOCKABLE_WINDOWS_PATCH_CONTROLS: &str = "dockableWindows.patchControls";
-
-pub const METHOD_DOCKABLE_WINDOWS_SET: &str = "dockableWindows.set";
-
-pub const METHOD_DOCKABLE_WINDOWS_SET_REFERENCES: &str = "dockableWindows.setReferences";
-
-pub const METHOD_DOCKABLE_WINDOWS_SET_VALUE: &str = "dockableWindows.setValue";
-
-pub const METHOD_DOCKABLE_WINDOWS_SET_VISIBLE: &str = "dockableWindows.setVisible";
-
-pub const METHOD_DOCUMENT_GET_DISPLAY_SETTINGS: &str = "document.getDisplaySettings";
-
-pub const METHOD_DOCUMENT_GET_END_OF_PART: &str = "document.getEndOfPart";
-
-pub const METHOD_DOCUMENT_GET_MODELING_SETTINGS: &str = "document.getModelingSettings";
-
-pub const METHOD_DOCUMENT_GET_SKETCH_SETTINGS: &str = "document.getSketchSettings";
-
-pub const METHOD_DOCUMENT_SET_DISPLAY_SETTINGS: &str = "document.setDisplaySettings";
-
-pub const METHOD_DOCUMENT_SET_END_OF_PART: &str = "document.setEndOfPart";
-
-pub const METHOD_DOCUMENT_SET_MODELING_SETTINGS: &str = "document.setModelingSettings";
-
-pub const METHOD_DOCUMENT_SET_SKETCH_SETTINGS: &str = "document.setSketchSettings";
-
-pub const METHOD_DOCUMENTS_ACTIVATE: &str = "documents.activate";
-
-pub const METHOD_DOCUMENTS_ADD_ATTACHMENT: &str = "documents.addAttachment";
-
-pub const METHOD_DOCUMENTS_ADD_INTEREST: &str = "documents.addInterest";
-
-pub const METHOD_DOCUMENTS_BATCH_SAVE: &str = "documents.batchSave";
-
-pub const METHOD_DOCUMENTS_CLOSE: &str = "documents.close";
-
-pub const METHOD_DOCUMENTS_CLOSE_ALL: &str = "documents.closeAll";
-
-pub const METHOD_DOCUMENTS_CREATE: &str = "documents.create";
-
-pub const METHOD_DOCUMENTS_EXPORT: &str = "documents.export";
-
-pub const METHOD_DOCUMENTS_GET_PROPERTY: &str = "documents.getProperty";
-
-pub const METHOD_DOCUMENTS_GET_UNITS: &str = "documents.getUnits";
-
-pub const METHOD_DOCUMENTS_HAS_INTEREST: &str = "documents.hasInterest";
-
-pub const METHOD_DOCUMENTS_IMPORT: &str = "documents.import";
-
-pub const METHOD_DOCUMENTS_LIST: &str = "documents.list";
-
-pub const METHOD_DOCUMENTS_LIST_ATTACHMENTS: &str = "documents.listAttachments";
-
-pub const METHOD_DOCUMENTS_LIST_FILE_REFERENCES: &str = "documents.listFileReferences";
-
-pub const METHOD_DOCUMENTS_LIST_INTERESTS: &str = "documents.listInterests";
-
-pub const METHOD_DOCUMENTS_LIST_PROPERTIES: &str = "documents.listProperties";
-
-pub const METHOD_DOCUMENTS_LIST_SUB_TYPES: &str = "documents.listSubTypes";
-
-pub const METHOD_DOCUMENTS_LOAD_FULL: &str = "documents.loadFull";
-
-pub const METHOD_DOCUMENTS_OPEN: &str = "documents.open";

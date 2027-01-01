@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup15 = []fixtureType{
+	{"wire.LocatedEntityInfo", reflect.TypeFor[wire.LocatedEntityInfo]()},
+	{"wire.LocatorCheck", reflect.TypeFor[wire.LocatorCheck]()},
+	{"wire.LocatorInfo", reflect.TypeFor[wire.LocatorInfo]()},
+	{"wire.LocatorOptions", reflect.TypeFor[wire.LocatorOptions]()},
+	{"wire.LocatorReading", reflect.TypeFor[wire.LocatorReading]()},
+	{"wire.LocatorResult", reflect.TypeFor[wire.LocatorResult]()},
+	{"wire.LocatorStation", reflect.TypeFor[wire.LocatorStation]()},
+	{"wire.LocatorValue", reflect.TypeFor[wire.LocatorValue]()},
+	{"wire.LocatorsAddArgs", reflect.TypeFor[wire.LocatorsAddArgs]()},
 	{"wire.LocatorsDeleteArgs", reflect.TypeFor[wire.LocatorsDeleteArgs]()},
 	{"wire.LocatorsDeleteResult", reflect.TypeFor[wire.LocatorsDeleteResult]()},
 	{"wire.LocatorsEditArgs", reflect.TypeFor[wire.LocatorsEditArgs]()},
@@ -80,13 +89,4 @@ var fixtureGroup15 = []fixtureType{
 	{"wire.ModelingSettingsResult", reflect.TypeFor[wire.ModelingSettingsResult]()},
 	{"wire.MoveFreeformVerticesArgs", reflect.TypeFor[wire.MoveFreeformVerticesArgs]()},
 	{"wire.MoveSketchDimensionArgs", reflect.TypeFor[wire.MoveSketchDimensionArgs]()},
-	{"wire.MovedVertexReport", reflect.TypeFor[wire.MovedVertexReport]()},
-	{"wire.NameValueEntry", reflect.TypeFor[wire.NameValueEntry]()},
-	{"wire.NameValueMap", reflect.TypeFor[wire.NameValueMap]()},
-	{"wire.NamedViewInfo", reflect.TypeFor[wire.NamedViewInfo]()},
-	{"wire.NamedViewRefArgs", reflect.TypeFor[wire.NamedViewRefArgs]()},
-	{"wire.NamedViewsResult", reflect.TypeFor[wire.NamedViewsResult]()},
-	{"wire.NearestPointArgs", reflect.TypeFor[wire.NearestPointArgs]()},
-	{"wire.NearestPointResult", reflect.TypeFor[wire.NearestPointResult]()},
-	{"wire.NewOccurrencesResult", reflect.TypeFor[wire.NewOccurrencesResult]()},
 }

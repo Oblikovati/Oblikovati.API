@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup12 = []fixtureType{
+	{"wire.DynamicSectionState", reflect.TypeFor[wire.DynamicSectionState]()},
+	{"wire.EdgesOfTypeArgs", reflect.TypeFor[wire.EdgesOfTypeArgs]()},
+	{"wire.EdgesResult", reflect.TypeFor[wire.EdgesResult]()},
+	{"wire.EditAssemblyFeatureArgs", reflect.TypeFor[wire.EditAssemblyFeatureArgs]()},
+	{"wire.EditCommittedEvent", reflect.TypeFor[wire.EditCommittedEvent]()},
+	{"wire.EditFeatureArgs", reflect.TypeFor[wire.EditFeatureArgs]()},
+	{"wire.EditHelixArgs", reflect.TypeFor[wire.EditHelixArgs]()},
+	{"wire.EditInPlaceArgs", reflect.TypeFor[wire.EditInPlaceArgs]()},
 	{"wire.EditSheetArgs", reflect.TypeFor[wire.EditSheetArgs]()},
 	{"wire.EditSketch3DResult", reflect.TypeFor[wire.EditSketch3DResult]()},
 	{"wire.EditSketchResult", reflect.TypeFor[wire.EditSketchResult]()},
@@ -81,12 +89,4 @@ var fixtureGroup12 = []fixtureType{
 	{"wire.FitPointCloudPlaneArgs", reflect.TypeFor[wire.FitPointCloudPlaneArgs]()},
 	{"wire.FitPointCloudPlaneResult", reflect.TypeFor[wire.FitPointCloudPlaneResult]()},
 	{"wire.FlatBendLineInfo", reflect.TypeFor[wire.FlatBendLineInfo]()},
-	{"wire.FlatEdgeInfo", reflect.TypeFor[wire.FlatEdgeInfo]()},
-	{"wire.FlatFaceInfo", reflect.TypeFor[wire.FlatFaceInfo]()},
-	{"wire.FlatPatternInfo", reflect.TypeFor[wire.FlatPatternInfo]()},
-	{"wire.FlatPatternOrientationInfo", reflect.TypeFor[wire.FlatPatternOrientationInfo]()},
-	{"wire.FlatPatternSettings", reflect.TypeFor[wire.FlatPatternSettings]()},
-	{"wire.FlatPunchInfo", reflect.TypeFor[wire.FlatPunchInfo]()},
-	{"wire.FlipWorkPlaneArgs", reflect.TypeFor[wire.FlipWorkPlaneArgs]()},
-	{"wire.FlipWorkPlaneResult", reflect.TypeFor[wire.FlipWorkPlaneResult]()},
 }

@@ -4,6 +4,64 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nHighlightSetInfo is one highlight set's summary: its name, \"#rrggbb\" colour, and how many\nreferences it holds. The response of create/addItems/setColor and a row of the list.\n```"]
+pub struct HighlightSetInfo {
+    pub name: String => required("name");
+    pub color: String => required("color");
+    pub count: i64 => required("count");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHighlightSetItemsArgs is the request of [MethodModelHighlightSetAddItems]: add the given\nmodel references (from model.referenceKeys) to the named set.\n```"]
+pub struct HighlightSetItemsArgs {
+    pub name: String => required("name");
+    pub refs: Option<Vec<String>> => required("refs");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHighlightSetRefArgs addresses a highlight set by Name ([MethodModelHighlightSetDelete]).\n```"]
+pub struct HighlightSetRefArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nImportDWGArgs is the request of [MethodImportDWG]: the host-side path of a .dwg\nfile and the target work plane for a 2D drawing. Plane names a plane from\nlist_work_planes (e.g. \"XY Plane\", or a user work plane); empty defaults to the\nfirst origin plane. A non-planar drawing imports into a 3D sketch and ignores\nPlane. The DWG world origin maps onto the chosen plane's origin.\n```"]
+pub struct ImportDWGArgs {
+    pub path: String => required("path");
+    pub plane: String => omitted("plane", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nImportDWGResult is the response of [MethodImportDWG]: whether the drawing landed\nin a 3D sketch (vs a 2D sketch on the chosen plane), how many curve entities were\nadded, and any per-entity warnings (unmapped/undecodable objects that were\nskipped).\n```"]
+pub struct ImportDWGResult {
+    pub is3_d: bool => required("is3D");
+    pub entity_count: i64 => required("entityCount");
+    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nImportDXFArgs is the request of [MethodImportDXF]: the host-side path of a .dxf file and\nthe target work plane for a 2D drawing. Plane names a plane from list_work_planes (e.g.\n\"XY Plane\", or a user work plane); empty defaults to the first origin plane. A non-planar\ndrawing imports into a 3D sketch and ignores Plane. The DXF world origin maps onto the\nchosen plane's origin. (DXF is DWG's open text sibling; the import behaves identically.)\n```"]
+pub struct ImportDXFArgs {
+    pub path: String => required("path");
+    pub plane: String => omitted("plane", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nImportDXFResult is the response of [MethodImportDXF]: whether the drawing landed in a 3D\nsketch (vs a 2D sketch on the chosen plane), how many curve entities were added, and any\nper-entity warnings (unmapped/undecodable objects that were skipped).\n```"]
+pub struct ImportDXFResult {
+    pub is3_d: bool => required("is3D");
+    pub entity_count: i64 => required("entityCount");
+    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nImportPDFArgs is the request of [MethodImportPDF]: the host-side path of a vector\n.pdf file and the target work plane for its 2D geometry. Plane names a plane from\nlist_work_planes (e.g. \"XY Plane\", or a user work plane); empty defaults to the\nfirst origin plane. Every page imports onto the same plane (one 2D sketch per page),\nthe PDF page origin mapping onto the plane origin.\n```"]
 pub struct ImportPDFArgs {
     pub path: String => required("path");
@@ -261,7 +319,7 @@ pub struct LayoutResult {
 }
 
 generated_dto! {
-#[doc = "```text\nLightInfo is the JSON shape of one scene light — the element of [LightListResult] and the\npayload of [MethodLightingAddLight] / [MethodLightingSetLight]. Direction/Position are\nworld-space (cm); Color is the light color and Intensity scales it.\n```"]
+#[doc = "```text\nLightInfo is the JSON shape of one scene light — the element of [LightListResult] and the\npayload of [MethodLightingAddLight] / [MethodLightingSetLight]. Direction/Position are\nworld-space (cm); Color is the light color and Intensity scales it.\n\nName stays with the light when another light goes away. FromStyle tells that the lighting style\nmade the light.\n```"]
 pub struct LightInfo {
     pub index: i64 => required("index");
     pub light_type: crate::types::LightTypeEnum => required("lightType");
@@ -274,6 +332,8 @@ pub struct LightInfo {
     pub spot_inner_angle: f64 => finite("spotInnerAngle");
     pub spot_outer_angle: f64 => finite("spotOuterAngle");
     pub attenuation: [f64; 3] => finite("attenuation");
+    pub name: String => omitted("name", "crate::json::is_zero");
+    pub from_style: bool => omitted("fromStyle", "crate::json::is_zero");
 }
 }
 
@@ -400,61 +460,5 @@ generated_dto! {
 #[doc = "```text\nListBlockInstancesResult is the response of [MethodSketchListBlockInstances].\n```"]
 pub struct ListBlockInstancesResult {
     pub instances: Option<Vec<crate::wire::SketchBlockInfo>> => required("instances");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListBrowserPanesResult is the response of [MethodBrowserListPanes]: every add-in\npane in creation order (the built-in Model pane is not listed — it is the\ndocument tree, served by model.tree).\n```"]
-pub struct ListBrowserPanesResult {
-    pub panes: Option<Vec<crate::wire::BrowserPaneSpec>> => required("panes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListClientApplicationsResult is the response of [MethodClientAppsList], in\nregistration order.\n```"]
-pub struct ListClientApplicationsResult {
-    pub clients: Option<Vec<crate::wire::ClientApplicationInfo>> => required("clients");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListClientGraphicsResult is the response of [MethodClientGraphicsList].\n```"]
-pub struct ListClientGraphicsResult {
-    pub groups: Option<Vec<crate::wire::ClientGraphicsInfo>> => required("groups");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListCommandsResult is the response of [MethodCommandsList].\n```"]
-pub struct ListCommandsResult {
-    pub commands: Option<Vec<crate::wire::CommandInfo>> => required("commands");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListConstraints3DResult is the response of [MethodSketch3DConstraints].\n```"]
-pub struct ListConstraints3DResult {
-    pub constraints: Option<Vec<crate::wire::Constraint3DInfo>> => required("constraints");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListConstraintsResult is the response of [MethodSketchConstraints].\n```"]
-pub struct ListConstraintsResult {
-    pub constraints: Option<Vec<crate::wire::ConstraintInfo>> => required("constraints");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDerivedParameterTablesResult is the response of\n[MethodParametersDerivedTablesList].\n```"]
-pub struct ListDerivedParameterTablesResult {
-    pub tables: Option<Vec<crate::wire::DerivedParameterTableInfo>> => omitted("tables", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListDimensions3DResult is the response of [MethodSketch3DDimensions].\n```"]
-pub struct ListDimensions3DResult {
-    pub dimensions: Option<Vec<crate::wire::Dimension3DInfo>> => required("dimensions");
 }
 }

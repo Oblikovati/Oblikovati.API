@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityConstrainAdd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddConstraint})
+	checkGoGroup(t, c, "Constrain", "Add")
+}
+
+func TestRustParityConstrainAddWith(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddConstraint})
+	checkGoGroup(t, c, "Constrain", "AddWith")
+}
+
+func TestRustParityConstrainDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchDeleteConstraint})
+	checkGoGroup(t, c, "Constrain", "Delete")
+}
+
+func TestRustParityConstrainGlyphVisibility(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchConstraintGlyphVisibility})
+	checkGoGroup(t, c, "Constrain", "GlyphVisibility")
+}
+
+func TestRustParityConstrainSetAllGlyphsVisible(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetAllConstraintGlyphsVisibility})
+	checkGoGroup(t, c, "Constrain", "SetAllGlyphsVisible")
+}
+
 func TestRustParityConstrainSetGlyphVisible(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchSetConstraintGlyphVisibility})
 	checkGoGroup(t, c, "Constrain", "SetGlyphVisible")
@@ -132,29 +157,4 @@ func TestRustParityDialogsCloseWebDialog(t *testing.T) {
 func TestRustParityDialogsListWebViews(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDialogsListWebViews})
 	checkGoGroup(t, c, "Dialogs", "ListWebViews")
-}
-
-func TestRustParityDialogsShowFileDialog(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDialogsShowFileDialog})
-	checkGoGroup(t, c, "Dialogs", "ShowFileDialog")
-}
-
-func TestRustParityDialogsShowModal(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDialogsShowModal})
-	checkGoGroup(t, c, "Dialogs", "ShowModal")
-}
-
-func TestRustParityDialogsShowWebDialog(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDialogsShowWebDialog})
-	checkGoGroup(t, c, "Dialogs", "ShowWebDialog")
-}
-
-func TestRustParityDialogsUpdateModal(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDialogsUpdateModal})
-	checkGoGroup(t, c, "Dialogs", "UpdateModal")
-}
-
-func TestRustParityDimensionAdd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddDimension})
-	checkGoGroup(t, c, "Dimension", "Add")
 }

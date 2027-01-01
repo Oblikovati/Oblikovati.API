@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingDimensionsListRetrievable(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsListRetrievable})
+	checkGoGroup(t, c, "DrawingDimensions", "ListRetrievable")
+}
+
+func TestRustParityDrawingDimensionsRetrieve(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsRetrieve})
+	checkGoGroup(t, c, "DrawingDimensions", "Retrieve")
+}
+
+func TestRustParityDrawingDimensionsSetInspection(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsSetInspection})
+	checkGoGroup(t, c, "DrawingDimensions", "SetInspection")
+}
+
+func TestRustParityDrawingDimensionsSetTextStyle(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsSetTextStyle})
+	checkGoGroup(t, c, "DrawingDimensions", "SetTextStyle")
+}
+
+func TestRustParityDrawingDimensionsSetTolerance(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsSetTolerance})
+	checkGoGroup(t, c, "DrawingDimensions", "SetTolerance")
+}
+
 func TestRustParityDrawingEditSheet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingEditSheet})
 	checkGoGroup(t, c, "Drawing", "EditSheet")
@@ -132,29 +157,4 @@ func TestRustParityDrawingViewsAddDraft(t *testing.T) {
 func TestRustParityDrawingViewsAddProjected(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingViewsAddProjected})
 	checkGoGroup(t, c, "DrawingViews", "AddProjected")
-}
-
-func TestRustParityDrawingViewsAddSection(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsAddSection})
-	checkGoGroup(t, c, "DrawingViews", "AddSection")
-}
-
-func TestRustParityDrawingViewsAddSlice(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsAddSlice})
-	checkGoGroup(t, c, "DrawingViews", "AddSlice")
-}
-
-func TestRustParityDrawingViewsAlign(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsAlign})
-	checkGoGroup(t, c, "DrawingViews", "Align")
-}
-
-func TestRustParityDrawingViewsCurves(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsCurves})
-	checkGoGroup(t, c, "DrawingViews", "Curves")
-}
-
-func TestRustParityDrawingViewsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsDelete})
-	checkGoGroup(t, c, "DrawingViews", "Delete")
 }

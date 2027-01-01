@@ -4,6 +4,65 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nLocateUsingPointArgs is the request of [MethodBodyLocateUsingPoint].\n```"]
+pub struct LocateUsingPointArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub point: Option<Vec<f64>> => finite("point");
+#[doc = "```text\nEntityKind filters the search (\"vertex\"/\"edge\"/\"face\"; empty = any).\n```"]
+    pub entity_kind: String => omitted("entityKind", "crate::json::is_zero");
+#[doc = "```text\nProximityTolerance bounds the accepted distance (cm).\n```"]
+    pub proximity_tolerance: f64 => finite("proximityTolerance");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocateUsingPointResult is the response of [MethodBodyLocateUsingPoint].\n```"]
+pub struct LocateUsingPointResult {
+    pub found: bool => required("found");
+    pub entity: crate::wire::LocatedEntityInfo => required("entity");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatedEntityInfo describes one located/hit entity.\n```"]
+pub struct LocatedEntityInfo {
+    pub kind: String => required("kind");
+#[doc = "```text\nKey is the persistent reference key; TransientKey the session id.\n```"]
+    pub key: String => required("key");
+    pub transient_key: u64 => required("transientKey");
+#[doc = "```text\nPoint is the closest/hit point on the entity; Distance from the query\npoint (or along the ray for [MethodBodyFindUsingRay]).\n```"]
+    pub point: Option<Vec<f64>> => omitted_finite("point", "crate::json::slice_is_empty");
+    pub distance: f64 => finite("distance");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorCheck is the result of a check. Level is the continuity that the items have (\"none\" |\n\"g0\" | \"g1\" | \"g2\"). Miss tells the worst difference, at the place At (cm).\n```"]
+pub struct LocatorCheck {
+    pub level: String => required("level");
+    pub passes: bool => required("passes");
+    pub miss: String => omitted("miss", "crate::json::is_zero");
+    pub at: Option<std::boxed::Box<[f64; 3]>> => omitted_finite("at", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorInfo is one locator. Healthy false means that it has no value now, and Reason tells why;\nReading is then absent, thus an old value is never given as good. Options has only the values\nthat are not the default.\n```"]
+pub struct LocatorInfo {
+    pub id: u64 => required("id");
+    pub name: String => required("name");
+    pub kind: String => required("kind");
+    pub anchors: Option<Vec<String>> => required("anchors");
+    pub options: crate::wire::LocatorOptions => required("options");
+    pub visible: bool => required("visible");
+    pub label_offsets: Option<std::collections::BTreeMap<String, [f64; 3]>> => omitted_finite("labelOffsets", "crate::json::map_is_empty");
+    pub healthy: bool => required("healthy");
+    pub reason: String => omitted("reason", "crate::json::is_zero");
+    pub reading: Option<std::boxed::Box<crate::wire::LocatorReading>> => omitted("reading", "Option::is_none");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nLocatorOptions has the options of a locator. An absent option has its default, and an option\nthat the kind does not read is refused. Lengths and angles are ScalarParameter expressions.\n\nMeasurements: ProjectedAlong measures the part of a distance or an angle that is square to this\ndirection. ShowPrefix adds the name of the value to the label. Text is the text of \"annotation\"\nand \"deviation\". Range is the part (0 to 1 each) of the first curve that is measured.\n\nSamples of a deviation, a continuity, or a comb: Spacing is \"perSpan\" (default; PerSpan 1 to\n200, default 20) | \"arcLength\" (ArcLength, default \"5 mm\"). Samples (2 to 1000, default 10) is\nfor \"gapCheck\", and CombSamples (default 20) for a comb by length. ShowMin, ShowMean, ShowMax,\nand ShowComb select the shown values. MinThreshold and MaxThreshold hide smaller and larger\nvalues. ModifyRange uses Range. CheckInterior also checks inside a surface.\n\nContinuity: the level \"g0\" | \"g1\" | \"g2\" (default). GapTolerance (default \"0.01 mm\"),\nAngleTolerance (default \"0.1 deg\"), and CurvatureTolerance (default 0.1) are the limits.\nDisplay is \"position\" | \"tangent\" | \"curvature\". ChainSelect adds the items that continue an\nitem up to the continuity Connected (\"g0\" default | \"g1\" | \"g2\"), and Connect checks the joints\nbetween them. Scope is \"active\" | \"all\".\n\nGap check: CheckRadius (default \"10 mm\") is the largest gap, GuideCurve takes the last anchor\nas the guide, and Surfaces shows the sides.\n\nComb of a curve: PlotValue is \"curvature\" (default) | \"radius\" | \"unitNormal\". CombDisplay is\n\"combAndOutline\" (default) | \"outline\" | \"comb\". CombScale (default 1) and AutoScale give the\nsize; TangencyScale (10), CurvatureScale (5), and DeviationScale (1) are those of the other\ncombs. SurfaceRelative measures against the surface. Invert turns the comb. Torsion and\nInflections add them. ShowRadiusLimit colors radii outside RadiusMinimum (default \"1 mm\") with\nRadiusMin on and RadiusMaximum (default \"1 m\") with RadiusMax on. EnableCombCutoff cuts at\nCombCutoff (default \"10 mm\").\n\nDeviation map: AcceptableDistance (default \"1 mm\"), RampDistance (default \"10 mm\"), AutoRange,\nAbsolute, and Bands, as in [DeviationMapArgs].\n\nContact analysis: SphereRadius (default \"100 mm\"), SmallestRadius (default \"1 mm\"), and\nTriangleAngle (default \"0.2 deg\"), as in [ContactAnalysisArgs].\n\nSurface evaluation: CurvatureType is \"gaussian\" | \"mean\" | \"principalMin\" | \"principalMax\".\nCurvatureValue (1/cm) is the value of \"curvatureCurves\". IsoparmsU and IsoparmsV (1 to 64,\ndefault 1) are for \"patchPrecision\". Subdivisions (1 to 6, default 4) is the density of the\nsearch. HorizonType is \"perspective\" (default; from ViewPoint, cm) | \"orthogonal\" (along\nViewDirection).\n\nLabels: Persistent keeps the locator after its tool ends. ShowMaxLabels, ShowEdgeLabels, and\nSimpleDisplay select the labels.\n```"]
 pub struct LocatorOptions {
     pub projected_along: Option<Vec<f64>> => omitted_finite("projectedAlong", "crate::json::slice_is_empty");
@@ -302,7 +361,7 @@ pub struct MassPropertiesArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nMassPropertiesResult is the response of [MethodAnalysisMassProperties]: the part's combined\ngeometry properties (over all its solid bodies), mass, and mass moment of inertia about the\ncentroid. Lengths are millimetres; inertia is g·mm².\n```"]
+#[doc = "```text\nMassPropertiesResult is the response of [MethodAnalysisMassProperties]: the part's combined\ngeometry properties (over all its solid bodies), mass, and mass moment of inertia about the\ncentroid. Lengths are millimetres; inertia is g·mm².\n\nOpenSurfaceAreaMm2 is the area of the surface bodies without a volume, and OpenBodyCount their\nnumber; the other values do not include them.\n```"]
 pub struct MassPropertiesResult {
     pub volume_mm3: f64 => finite("volumeMm3");
     pub surface_area_mm2: f64 => finite("surfaceAreaMm2");
@@ -321,6 +380,8 @@ pub struct MassPropertiesResult {
 #[doc = "```text\nPrincipal moments of inertia (g·mm²) and their axes (unit vectors, rows aligned to the\nmoments) about the centroid.\n```"]
     pub principal_moments_gmm2: [f64; 3] => finite("principalMomentsGmm2");
     pub principal_axes: [[f64; 3]; 3] => finite("principalAxes");
+    pub open_surface_area_mm2: Option<std::boxed::Box<f64>> => omitted_finite("openSurfaceAreaMm2", "Option::is_none");
+    pub open_body_count: i64 => omitted("openBodyCount", "crate::json::is_zero");
 }
 }
 
@@ -402,63 +463,3 @@ pub struct MessageSectionView {
     pub sections: Option<Vec<crate::wire::MessageSectionView>> => omitted("sections", "crate::json::slice_is_empty");
 }
 }
-
-pub const METHOD_ADD_INS_ACTIVATE: &str = "addins.activate";
-
-pub const METHOD_ADD_INS_CALL_AUTOMATION: &str = "addins.callAutomation";
-
-pub const METHOD_ADD_INS_DEACTIVATE: &str = "addins.deactivate";
-
-pub const METHOD_ADD_INS_GET: &str = "addins.get";
-
-pub const METHOD_ADD_INS_LIST: &str = "addins.list";
-
-pub const METHOD_ADD_INS_SET_LOAD_BEHAVIOR: &str = "addins.setLoadBehavior";
-
-pub const METHOD_ANALYSIS_CHECK_MODEL: &str = "analysis.checkModel";
-
-pub const METHOD_ANALYSIS_CONTACT: &str = "analysis.contact";
-
-pub const METHOD_ANALYSIS_CONTINUITY: &str = "analysis.continuity";
-
-pub const METHOD_ANALYSIS_MASS_PROPERTIES: &str = "analysis.massProperties";
-
-pub const METHOD_ANALYSIS_MEASURE: &str = "analysis.measure";
-
-pub const METHOD_ANALYSIS_MODEL_HEALTH: &str = "analysis.modelHealth";
-
-pub const METHOD_APPEARANCES_CREATE: &str = "appearances.create";
-
-pub const METHOD_APPEARANCES_GET: &str = "appearances.get";
-
-pub const METHOD_APPEARANCES_LIST: &str = "appearances.list";
-
-pub const METHOD_APPEARANCES_UPDATE: &str = "appearances.update";
-
-pub const METHOD_APPLICATION_API_VERSION: &str = "application.apiVersion";
-
-pub const METHOD_APPLICATION_APPLY_UPDATE: &str = "application.applyUpdate";
-
-pub const METHOD_APPLICATION_CHECK_UPDATES: &str = "application.checkUpdates";
-
-pub const METHOD_APPLICATION_DOWNLOAD_UPDATE: &str = "application.downloadUpdate";
-
-pub const METHOD_APPLICATION_GET_HUD_OPTIONS: &str = "application.getHudOptions";
-
-pub const METHOD_APPLICATION_SET_HUD_OPTIONS: &str = "application.setHudOptions";
-
-pub const METHOD_APPLICATION_SET_UPDATE_CHANNEL: &str = "application.setUpdateChannel";
-
-pub const METHOD_APPLICATION_UPDATE_STATUS: &str = "application.updateStatus";
-
-pub const METHOD_ASSEMBLY_ADD_VIRTUAL: &str = "assembly.addVirtual";
-
-pub const METHOD_ASSEMBLY_BOM_EXPORT: &str = "assembly.bomExport";
-
-pub const METHOD_ASSEMBLY_BOM_VIEW: &str = "assembly.bomView";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_ANGLE: &str = "assemblyConstraints.addAngle";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_CUSTOM: &str = "assemblyConstraints.addCustom";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_FLUSH: &str = "assemblyConstraints.addFlush";

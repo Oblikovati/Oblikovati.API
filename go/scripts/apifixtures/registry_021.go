@@ -9,6 +9,23 @@ import (
 )
 
 var fixtureGroup21 = []fixtureType{
+	{"wire.UVDirectionsReport", reflect.TypeFor[wire.UVDirectionsReport]()},
+	{"wire.UndoState", reflect.TypeFor[wire.UndoState]()},
+	{"wire.UnfoldResult", reflect.TypeFor[wire.UnfoldResult]()},
+	{"wire.UnitStringArgs", reflect.TypeFor[wire.UnitStringArgs]()},
+	{"wire.UnitsTypeArgs", reflect.TypeFor[wire.UnitsTypeArgs]()},
+	{"wire.UnitsTypeResult", reflect.TypeFor[wire.UnitsTypeResult]()},
+	{"wire.UnregisterClientApplicationArgs", reflect.TypeFor[wire.UnregisterClientApplicationArgs]()},
+	{"wire.UpdateAppearanceArgs", reflect.TypeFor[wire.UpdateAppearanceArgs]()},
+	{"wire.UpdateClientGraphicsScalarsArgs", reflect.TypeFor[wire.UpdateClientGraphicsScalarsArgs]()},
+	{"wire.UpdateDocumentArgs", reflect.TypeFor[wire.UpdateDocumentArgs]()},
+	{"wire.UpdateDocumentResult", reflect.TypeFor[wire.UpdateDocumentResult]()},
+	{"wire.UpdateInteractionGraphicsArgs", reflect.TypeFor[wire.UpdateInteractionGraphicsArgs]()},
+	{"wire.UpdateMiniToolbarArgs", reflect.TypeFor[wire.UpdateMiniToolbarArgs]()},
+	{"wire.UpdateModalDialogArgs", reflect.TypeFor[wire.UpdateModalDialogArgs]()},
+	{"wire.UpdateProgressArgs", reflect.TypeFor[wire.UpdateProgressArgs]()},
+	{"wire.UpdateProgressResult", reflect.TypeFor[wire.UpdateProgressResult]()},
+	{"wire.UpdateStatusResult", reflect.TypeFor[wire.UpdateStatusResult]()},
 	{"wire.UpdateTaskPanelArgs", reflect.TypeFor[wire.UpdateTaskPanelArgs]()},
 	{"wire.ValidateBodyArgs", reflect.TypeFor[wire.ValidateBodyArgs]()},
 	{"wire.ValidateBodyResult", reflect.TypeFor[wire.ValidateBodyResult]()},

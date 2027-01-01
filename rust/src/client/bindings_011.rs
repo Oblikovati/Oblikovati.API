@@ -81,11 +81,41 @@ impl<T: super::Caller> Lighting<'_, T> {
             .invoke(crate::wire::METHOD_LIGHTING_ADD_LIGHT, Some(args))
     }
 
+    /// Call `MethodLightingAddLight` with the canonical request and response types.
+    /// Example: `client.lighting().add_light_in(&args)`.
+    pub fn add_light_in(
+        &self,
+        args: &crate::wire::AddLightArgs,
+    ) -> Result<crate::wire::LightInfo, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_LIGHTING_ADD_LIGHT, Some(args))
+    }
+
+    /// Call `MethodLightingDeleteLight` with the canonical request and response types.
+    /// Example: `client.lighting().delete_lights(&args)`.
+    pub fn delete_lights(
+        &self,
+        args: &crate::wire::DeleteLightsArgs,
+    ) -> Result<crate::wire::LightListResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_LIGHTING_DELETE_LIGHT, Some(args))
+    }
+
     /// Call `MethodLightingListLights` with the canonical request and response types.
     /// Example: `client.lighting().lights()`.
     pub fn lights(&self) -> Result<crate::wire::LightListResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_LIGHTING_LIST_LIGHTS, None::<&()>)
+    }
+
+    /// Call `MethodLightingListLights` with the canonical request and response types.
+    /// Example: `client.lighting().lights_in(&args)`.
+    pub fn lights_in(
+        &self,
+        args: &crate::wire::ListLightsArgs,
+    ) -> Result<crate::wire::LightListResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_LIGHTING_LIST_LIGHTS, Some(args))
     }
 
     /// Call `MethodLightingListStyles` with the canonical request and response types.
@@ -98,6 +128,16 @@ impl<T: super::Caller> Lighting<'_, T> {
     /// Call `MethodLightingSetLight` with the canonical request and response types.
     /// Example: `client.lighting().set_light(&args)`.
     pub fn set_light(
+        &self,
+        args: &crate::wire::SetLightArgs,
+    ) -> Result<crate::wire::LightInfo, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_LIGHTING_SET_LIGHT, Some(args))
+    }
+
+    /// Call `MethodLightingSetLight` with the canonical request and response types.
+    /// Example: `client.lighting().set_light_in(&args)`.
+    pub fn set_light_in(
         &self,
         args: &crate::wire::SetLightArgs,
     ) -> Result<crate::wire::LightInfo, crate::Error> {

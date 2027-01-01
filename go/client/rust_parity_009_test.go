@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingAnnotationsAddBalloon(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddBalloon})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddBalloon")
+}
+
+func TestRustParityDrawingAnnotationsAddBendNote(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddBendNote})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddBendNote")
+}
+
+func TestRustParityDrawingAnnotationsAddCenterMarks(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddCenterMarks})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddCenterMarks")
+}
+
+func TestRustParityDrawingAnnotationsAddCenterlines(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddCenterlines})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddCenterlines")
+}
+
+func TestRustParityDrawingAnnotationsAddChamferNote(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddChamferNote})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddChamferNote")
+}
+
 func TestRustParityDrawingAnnotationsAddCoGMarker(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddCoG})
 	checkGoGroup(t, c, "DrawingAnnotations", "AddCoGMarker")
@@ -132,29 +157,4 @@ func TestRustParityDrawingDimensionsDelete(t *testing.T) {
 func TestRustParityDrawingDimensionsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsList})
 	checkGoGroup(t, c, "DrawingDimensions", "List")
-}
-
-func TestRustParityDrawingDimensionsListRetrievable(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsListRetrievable})
-	checkGoGroup(t, c, "DrawingDimensions", "ListRetrievable")
-}
-
-func TestRustParityDrawingDimensionsRetrieve(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsRetrieve})
-	checkGoGroup(t, c, "DrawingDimensions", "Retrieve")
-}
-
-func TestRustParityDrawingDimensionsSetInspection(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsSetInspection})
-	checkGoGroup(t, c, "DrawingDimensions", "SetInspection")
-}
-
-func TestRustParityDrawingDimensionsSetTextStyle(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsSetTextStyle})
-	checkGoGroup(t, c, "DrawingDimensions", "SetTextStyle")
-}
-
-func TestRustParityDrawingDimensionsSetTolerance(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsSetTolerance})
-	checkGoGroup(t, c, "DrawingDimensions", "SetTolerance")
 }

@@ -4,6 +4,91 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nUpdateModalDialogArgs is the request of [MethodDialogsUpdateModal]: refresh an open modal's\npages, validation errors, or button enablement in place.\n```"]
+pub struct UpdateModalDialogArgs {
+    pub dialog: crate::wire::ModalDialogSpec => required("dialog");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateProgressArgs is the request of [MethodProgressUpdate]: advance a bar to Step\n(of its Steps), optionally replacing its message.\n```"]
+pub struct UpdateProgressArgs {
+    pub id: i64 => required("id");
+    pub step: i64 => required("step");
+    pub message: String => omitted("message", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateProgressResult is the response of [MethodProgressUpdate]. Cancelled reports\nthe user pressed the bar's cancel control — the polling complement of the\n[ProgressCancelledEvent] push, so a step loop can stop without event plumbing.\n```"]
+pub struct UpdateProgressResult {
+    pub ok: bool => required("ok");
+    pub cancelled: bool => omitted("cancelled", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateStatusResult is the response of [MethodApplicationUpdateStatus],\n[MethodApplicationCheckUpdates], [MethodApplicationDownloadUpdate],\n[MethodApplicationApplyUpdate], and [MethodApplicationSetUpdateChannel].\nExample: `wire.UpdateStatusResult{Status: types.UpdateStatusInfo{CurrentVersion: \"0.0016900.1.0\", Channel: types.UpdateChannelStable, Origin: types.InstallOriginLinuxStandalone, Phase: types.UpdatePhaseIdle}}`.\n```"]
+pub struct UpdateStatusResult {
+    pub status: crate::types::UpdateStatusInfo => required("status");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateTaskPanelArgs is the request of [MethodTaskPanelUpdate]: refresh an open task panel's\ncontrols, validation messages, or OKDisabled state in place without losing focus.\n```"]
+pub struct UpdateTaskPanelArgs {
+    pub panel: crate::wire::TaskPanelSpec => required("panel");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nValidateBodyArgs is the request of [MethodBodyValidate]. CheckLevel 1 runs\nthe topology checks (manifold/orientation/closure); 2 adds the face\nself-intersection scan. 0 means 1.\n```"]
+pub struct ValidateBodyArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub check_level: i64 => omitted("checkLevel", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nValidateBodyResult is the response of [MethodBodyValidate].\n```"]
+pub struct ValidateBodyResult {
+    pub valid: bool => required("valid");
+    pub problems: Option<Vec<crate::wire::ProblemEntityInfo>> => omitted("problems", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nValueResult is a single numeric value in database units (response of\n[MethodUnitsGetValueFromExpression]).\n```"]
+pub struct ValueResult {
+    pub value: f64 => finite("value");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nViewCurvesArgs is the request of [MethodDrawingViewsCurves]: the view whose drawing curves\nto return.\n```"]
+pub struct ViewCurvesArgs {
+    pub view: String => required("view");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nViewCurvesResult is the response of [MethodDrawingViewsCurves]: the view's drawing curves.\n```"]
+pub struct ViewCurvesResult {
+    pub segments: Option<Vec<crate::wire::DrawingCurveSegment>> => required("segments");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nViewFrameInfo is one top-level frame: its caption, window state and pixel size.\n```"]
+pub struct ViewFrameInfo {
+    pub caption: String => required("caption");
+    pub state: crate::types::WindowState => omitted("state", "crate::json::is_zero");
+    pub width: i64 => omitted("width", "crate::json::is_zero");
+    pub height: i64 => omitted("height", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nViewInfo is the JSON shape of one view: its index in the document's collection, its\nname, whether it is the active view, its kind, its camera frame, and the display mode it\nrenders in (the camera + display-mode pair a client view carries).\n```"]
 pub struct ViewInfo {
     pub index: i64 => required("index");

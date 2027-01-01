@@ -4,6 +4,70 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nExportResponse is the reply of [MethodDocumentsExport]: the total triangle count\nwritten and any non-fatal warnings.\n```"]
+pub struct ExportResponse {
+    pub triangle_count: i64 => required("triangleCount");
+    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExpressionArgs is the request of the expression methods that auto-detect the\nunit: [MethodUnitsGetDatabaseUnitsFromExpression],\n[MethodUnitsGetLocaleCorrectedExpression], and\n[MethodUnitsGetDrivingParameters].\n```"]
+pub struct ExpressionArgs {
+    pub expression: String => required("expression");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExpressionListInfo is the JSON shape of a parameter's multi-value choices.\nAn absent/empty Expressions means the parameter is single-valued.\n```"]
+pub struct ExpressionListInfo {
+    pub expressions: Option<Vec<String>> => omitted("expressions", "crate::json::slice_is_empty");
+    pub allow_custom_values: bool => omitted("allowCustomValues", "crate::json::is_zero");
+    pub custom_order: bool => omitted("customOrder", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExpressionValidResult reports whether an expression is valid for the target\ncategory, with the parse/dimension error when not (response of\n[MethodUnitsIsExpressionValid]).\n```"]
+pub struct ExpressionValidResult {
+    pub valid: bool => required("valid");
+    pub error: String => omitted("error", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nExpressionWithTypeArgs is the request of the expression methods that need a\ntarget category: [MethodUnitsGetValueFromExpression],\n[MethodUnitsIsExpressionValid], and [MethodUnitsCompatibleUnits]. UnitsType\nis a types.UnitsType spelling.\n```"]
+pub struct ExpressionWithTypeArgs {
+    pub expression: String => required("expression");
+    pub units_type: String => required("unitsType");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFaceCurvatureSample holds principal, Gaussian, and mean curvature at one (u, v)\nsample point on a face. K1/K2/Mean are in 1/cm; Gaussian is in 1/cm²; Dir1/Dir2\nare unit principal curvature direction vectors.\n```"]
+pub struct FaceCurvatureSample {
+    pub k1: f64 => finite("k1");
+    pub k2: f64 => finite("k2");
+    pub dir1: [f64; 3] => finite("dir1");
+    pub dir2: [f64; 3] => finite("dir2");
+    pub gaussian: f64 => finite("gaussian");
+    pub mean: f64 => finite("mean");
+}
+}
+
+pub const FACE_EVAL_CLOSEST_POINT: &str = "closestPoint";
+
+pub const FACE_EVAL_CURVATURE: &str = "curvature";
+
+pub const FACE_EVAL_NORMAL_AT_PARAM: &str = "normalAtParam";
+
+pub const FACE_EVAL_POINT_AT_PARAM: &str = "pointAtParam";
+
+pub const FACE_EVAL_SECOND_DERIVATIVES: &str = "secondDerivatives";
+
+pub const FACE_EVAL_TANGENTS: &str = "tangents";
+
+generated_dto! {
 #[doc = "```text\nFaceEvaluateArgs is the request of [MethodBodyFaceEvaluate]: a batched evaluation of one\nface's surface, addressed by reference key. BodyKey (preferred when non-empty) or BodyIndex\nselects the body. Inputs is a flat array — (u, v) parameter pairs for the parametric modes,\nor (x, y, z) point triples (database units, cm) for closestPoint.\nBatching matters: callers that sample a surface densely (surface-following toolpaths,\ndrop-cutter projection) issue one request, not one per point.\n```"]
 pub struct FaceEvaluateArgs {
     pub body_index: i64 => required("bodyIndex");
@@ -396,60 +460,5 @@ generated_dto! {
 #[doc = "```text\nFindUsingRayResult is the response of [MethodBodyFindUsingRay], nearest\nfirst.\n```"]
 pub struct FindUsingRayResult {
     pub hits: Option<Vec<crate::wire::LocatedEntityInfo>> => omitted("hits", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFitPointCloudPlaneArgs is the request of [MethodPointCloudsFitPlane]: fit a work plane to the\nnamed cloud's currently displayed points — those in model space passing the cloud's active crops\n— so cropping to a planar region first selects what the plane is fitted to.\n```"]
-pub struct FitPointCloudPlaneArgs {
-    pub cloud: String => required("cloud");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFitPointCloudPlaneResult is the response of [MethodPointCloudsFitPlane]: the created work plane's\nbrowser name, and the fitted plane's Origin (the points' centroid) and unit Normal (the\nleast-variance direction). Normal is a direction, not a position.\n```"]
-pub struct FitPointCloudPlaneResult {
-    pub work_plane: String => required("workPlane");
-    pub origin: crate::types::Point => raw(rename = "origin");
-    pub normal: crate::types::Point => raw(rename = "normal");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatBendLineInfo is one fold line in the flat pattern: the segment (in base-plane 2D, cm)\nand the bend angle in degrees — what a DXF export draws on the bend layer.\n```"]
-pub struct FlatBendLineInfo {
-    pub start: crate::types::Point2d => raw(rename = "start");
-    pub end: crate::types::Point2d => raw(rename = "end");
-    pub angle: f64 => finite("angle");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatEdgeInfo is one classified edge of the developed flat: the fold/tangent line segment\n(in flat 2D, database units cm) and its type, plus the bend angle for a fold line.\n```"]
-pub struct FlatEdgeInfo {
-    pub start: crate::types::Point2d => raw(rename = "start");
-    pub end: crate::types::Point2d => raw(rename = "end");
-    pub type_: String => required("type");
-    pub angle: f64 => omitted_finite("angle", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatFaceInfo is one classified flat face: its type (\"front\"/\"back\"/…) and developed area\n(cm²).\n```"]
-pub struct FlatFaceInfo {
-    pub type_: String => required("type");
-    pub area: f64 => finite("area");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatPatternInfo is the developed flat: its 2D extents (the footprint bounding box in\nbase-plane coordinates), the gauge, the developed footprint area, and the fold lines. All\nlengths are in database units (cm), matching the rest of the sheet-metal surface; areas in\ncm². It lets an add-in size stock and place bend lines before cutting.\n```"]
-pub struct FlatPatternInfo {
-    pub extents: crate::types::Box2d => required("extents");
-    pub thickness: f64 => finite("thickness");
-    pub area: f64 => finite("area");
-    pub bends: Option<Vec<crate::wire::FlatBendLineInfo>> => required("bends");
-#[doc = "```text\nPunches are the punch instances developed into this flat (#1963), the same list\nflatPattern.listPunches reports.\n```"]
-    pub punches: Option<Vec<crate::wire::FlatPunchInfo>> => omitted("punches", "crate::json::slice_is_empty");
 }
 }

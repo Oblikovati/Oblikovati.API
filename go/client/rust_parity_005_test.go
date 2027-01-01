@@ -64,6 +64,31 @@ func TestRustParityClientImportPDF(t *testing.T) {
 	checkGoGroup(t, c, "Client", "ImportPDF")
 }
 
+func TestRustParityCollectionFoldersCreate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionFoldersCreate})
+	checkGoGroup(t, c, "CollectionFolders", "Create")
+}
+
+func TestRustParityCollectionFoldersDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionFoldersDelete})
+	checkGoGroup(t, c, "CollectionFolders", "Delete")
+}
+
+func TestRustParityCollectionFoldersList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionFoldersList})
+	checkGoGroup(t, c, "CollectionFolders", "List")
+}
+
+func TestRustParityCollectionFoldersMove(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionFoldersMove})
+	checkGoGroup(t, c, "CollectionFolders", "Move")
+}
+
+func TestRustParityCollectionFoldersSetProperties(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionFoldersSetProperties})
+	checkGoGroup(t, c, "CollectionFolders", "SetProperties")
+}
+
 func TestRustParityCollectionsAssignBodies(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodCollectionsAssignBodies})
 	checkGoGroup(t, c, "Collections", "AssignBodies")
@@ -132,29 +157,4 @@ func TestRustParityCommandsSetState(t *testing.T) {
 func TestRustParityCommandsSubmitLine(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodCommandLineSubmit})
 	checkGoGroup(t, c, "Commands", "SubmitLine")
-}
-
-func TestRustParityConstrainAdd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddConstraint})
-	checkGoGroup(t, c, "Constrain", "Add")
-}
-
-func TestRustParityConstrainAddWith(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddConstraint})
-	checkGoGroup(t, c, "Constrain", "AddWith")
-}
-
-func TestRustParityConstrainDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchDeleteConstraint})
-	checkGoGroup(t, c, "Constrain", "Delete")
-}
-
-func TestRustParityConstrainGlyphVisibility(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchConstraintGlyphVisibility})
-	checkGoGroup(t, c, "Constrain", "GlyphVisibility")
-}
-
-func TestRustParityConstrainSetAllGlyphsVisible(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchSetAllConstraintGlyphsVisibility})
-	checkGoGroup(t, c, "Constrain", "SetAllGlyphsVisible")
 }
