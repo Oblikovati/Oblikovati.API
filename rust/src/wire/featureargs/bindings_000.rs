@@ -48,6 +48,26 @@ pub trait Arg {
 }
 
 generated_dto! {
+#[doc = "```text\nAttach joins two curves (Curve, SecondCurve) or two surfaces (Surface, SecondSurface) into one\n(KindAttach). Type is \"blend\" (default) | \"connect\" (the shapes stay). Position (default \"0.1\nmm\") is the largest gap. BlendBias (0 to 1, default 0) moves the blend between the two ends,\nand InsertSpans keeps more of the shapes; both are for \"blend\". KeepOriginals is false by\ndefault.\n```"]
+pub struct Attach {
+    pub curve: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("curve", "Option::is_none");
+    pub second_curve: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("secondCurve", "Option::is_none");
+    pub surface: String => omitted("surface", "crate::json::is_zero");
+    pub second_surface: String => omitted("secondSurface", "crate::json::is_zero");
+    pub type_: String => omitted("type", "crate::json::is_zero");
+    pub position: String => omitted("position", "crate::json::is_zero");
+    pub blend_bias: f64 => omitted_finite("blendBias", "crate::json::is_zero");
+    pub insert_spans: bool => omitted("insertSpans", "crate::json::is_zero");
+    pub keep_originals: bool => omitted("keepOriginals", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for Attach {
+    fn kind(&self) -> String {
+        "attach".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nBendOptions overrides the sheet-metal style's bend properties for one feature — the reference CAD API's\nBendOptions (#1959). Every field is optional and an omitted one defers to the style, which is\nwhat makes this an override rather than a restatement of the whole style.\n```"]
 pub struct BendOptions {
 #[doc = "```text\nReliefShape, ReliefWidth and ReliefDepth reshape the notch cut at THIS bend's ends: \"round\",\n\"straight\" or \"tear\" (no cut), with the notch's width along the bend and depth into the\nparent.\n```"]
@@ -266,6 +286,21 @@ impl crate::wire::featureargs::Arg for ConvertToBaseFeature {
 }
 
 generated_dto! {
+#[doc = "```text\nCopyObject copies bodies as a base feature (KindCopyObject). Output is \"surface\" (default) |\n\"composite\" | \"join\" (to TargetBodyKey). DeleteOriginal removes the sources.\n```"]
+pub struct CopyObject {
+    pub body_keys: Option<Vec<String>> => required("bodyKeys");
+    pub output: String => omitted("output", "crate::json::is_zero");
+    pub target_body_key: String => omitted("targetBodyKey", "crate::json::is_zero");
+    pub delete_original: bool => omitted("deleteOriginal", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for CopyObject {
+    fn kind(&self) -> String {
+        "copyObject".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nCoreCavity splits the body at a parting plane into core and cavity tooling (KindCoreCavity).\n```"]
 pub struct CoreCavity {
     pub axis: String => omitted("axis", "crate::json::is_zero");
@@ -423,39 +458,5 @@ pub struct Deform {
 impl crate::wire::featureargs::Arg for Deform {
     fn kind(&self) -> String {
         "deform".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteFace deletes picked faces (KindDeleteFace). Heal (default false, matching the reference CAD API's\nDeleteFaceFeatures.Add) extends the neighbouring faces to close the opening; when false the\nfaces are removed leaving an open surface body. Selecting the faces of an internal void shell\ninstead removes that void and restores mass (the FaceShell arm) (#1884).\n```"]
-pub struct DeleteFace {
-    pub face_refs: Option<Vec<String>> => required("faceRefs");
-    pub heal: bool => omitted("heal", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for DeleteFace {
-    fn kind(&self) -> String {
-        "deleteFace".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nDirectEdit moves/sizes/rotates/deletes picked faces, or scales the body uniformly (KindDirectEdit).\n```"]
-pub struct DirectEdit {
-    pub operation: String => required("operation");
-    pub face_refs: Option<Vec<String>> => omitted("faceRefs", "crate::json::slice_is_empty");
-    pub translation: Option<Vec<f64>> => omitted_finite("translation", "crate::json::slice_is_empty");
-    pub direction: Option<Vec<f64>> => omitted_finite("direction", "crate::json::slice_is_empty");
-    pub distance: String => omitted("distance", "crate::json::is_zero");
-    pub axis_point: Option<Vec<f64>> => omitted_finite("axisPoint", "crate::json::slice_is_empty");
-    pub axis_dir: Option<Vec<f64>> => omitted_finite("axisDir", "crate::json::slice_is_empty");
-    pub angle: String => omitted("angle", "crate::json::is_zero");
-    pub scale: f64 => omitted_finite("scale", "crate::json::is_zero");
-    pub base: Option<Vec<f64>> => omitted_finite("base", "crate::json::slice_is_empty");
-}
-}
-impl crate::wire::featureargs::Arg for DirectEdit {
-    fn kind(&self) -> String {
-        "directEdit".into()
     }
 }

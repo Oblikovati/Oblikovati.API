@@ -1,0 +1,4 @@
+{"Name":"types.Variant","Case":"edge-1","Payload":{"type":"integer","value":null},"Canonical":{"type":"integer","value":0},"Error":""}
+{"Name":"types.Variant","Case":"edge-2","Payload":{"type":"integer"},"Canonical":null,"Error":"types: Variant integer value null: unexpected end of JSON input"}
+{"Name":"types.Variant","Case":"edge-3","Payload":{"type":"bytes","value":"AB=="},"Canonical":{"type":"bytes","value":"AA=="},"Error":""}
+{"Name":"types.Variant","Case":"edge-4","Payload":{"type":"unknown","value":1},"Canonical":null,"Error":"types: Variant type \"unknown\" is not one of integer|double|string|bytes|boolean"}

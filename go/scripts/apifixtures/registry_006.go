@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup6 = []fixtureType{
+	{"wire.AddAuxiliaryViewArgs", reflect.TypeFor[wire.AddAuxiliaryViewArgs]()},
+	{"wire.AddBalloonArgs", reflect.TypeFor[wire.AddBalloonArgs]()},
+	{"wire.AddBaseViewArgs", reflect.TypeFor[wire.AddBaseViewArgs]()},
+	{"wire.AddBendNoteArgs", reflect.TypeFor[wire.AddBendNoteArgs]()},
+	{"wire.AddBreakViewArgs", reflect.TypeFor[wire.AddBreakViewArgs]()},
+	{"wire.AddBreakoutViewArgs", reflect.TypeFor[wire.AddBreakoutViewArgs]()},
+	{"wire.AddCenterMarksArgs", reflect.TypeFor[wire.AddCenterMarksArgs]()},
+	{"wire.AddCenterlineArgs", reflect.TypeFor[wire.AddCenterlineArgs]()},
 	{"wire.AddCenterlinesArgs", reflect.TypeFor[wire.AddCenterlinesArgs]()},
 	{"wire.AddChamferNoteArgs", reflect.TypeFor[wire.AddChamferNoteArgs]()},
 	{"wire.AddCoGMarkerArgs", reflect.TypeFor[wire.AddCoGMarkerArgs]()},
@@ -81,12 +89,4 @@ var fixtureGroup6 = []fixtureType{
 	{"wire.AddSliceViewArgs", reflect.TypeFor[wire.AddSliceViewArgs]()},
 	{"wire.AddSurfaceTextureArgs", reflect.TypeFor[wire.AddSurfaceTextureArgs]()},
 	{"wire.AddSymmetryArgs", reflect.TypeFor[wire.AddSymmetryArgs]()},
-	{"wire.AddTangentArgs", reflect.TypeFor[wire.AddTangentArgs]()},
-	{"wire.AddTextArgs", reflect.TypeFor[wire.AddTextArgs]()},
-	{"wire.AddTransitionalArgs", reflect.TypeFor[wire.AddTransitionalArgs]()},
-	{"wire.AddTranslateTranslateArgs", reflect.TypeFor[wire.AddTranslateTranslateArgs]()},
-	{"wire.AddViewArgs", reflect.TypeFor[wire.AddViewArgs]()},
-	{"wire.AddViewCropArgs", reflect.TypeFor[wire.AddViewCropArgs]()},
-	{"wire.AddVirtualArgs", reflect.TypeFor[wire.AddVirtualArgs]()},
-	{"wire.AlignViewArgs", reflect.TypeFor[wire.AlignViewArgs]()},
 }

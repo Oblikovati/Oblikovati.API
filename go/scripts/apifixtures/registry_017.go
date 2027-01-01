@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup17 = []fixtureType{
+	{"wire.SetClientGraphicsVisibleArgs", reflect.TypeFor[wire.SetClientGraphicsVisibleArgs]()},
+	{"wire.SetClippingPlanesArgs", reflect.TypeFor[wire.SetClippingPlanesArgs]()},
+	{"wire.SetColorSchemeArgs", reflect.TypeFor[wire.SetColorSchemeArgs]()},
+	{"wire.SetCommandStateArgs", reflect.TypeFor[wire.SetCommandStateArgs]()},
+	{"wire.SetConstraintLimitsArgs", reflect.TypeFor[wire.SetConstraintLimitsArgs]()},
+	{"wire.SetConstraintValueArgs", reflect.TypeFor[wire.SetConstraintValueArgs]()},
+	{"wire.SetContextMenuArgs", reflect.TypeFor[wire.SetContextMenuArgs]()},
+	{"wire.SetDimensionInspectionArgs", reflect.TypeFor[wire.SetDimensionInspectionArgs]()},
 	{"wire.SetDimensionTextStyleArgs", reflect.TypeFor[wire.SetDimensionTextStyleArgs]()},
 	{"wire.SetDimensionToleranceArgs", reflect.TypeFor[wire.SetDimensionToleranceArgs]()},
 	{"wire.SetDisplayModeArgs", reflect.TypeFor[wire.SetDisplayModeArgs]()},
@@ -81,12 +89,4 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.SetUpdateChannelArgs", reflect.TypeFor[wire.SetUpdateChannelArgs]()},
 	{"wire.SetViewDisplayArgs", reflect.TypeFor[wire.SetViewDisplayArgs]()},
 	{"wire.SetViewLabelArgs", reflect.TypeFor[wire.SetViewLabelArgs]()},
-	{"wire.SetViewportLegendArgs", reflect.TypeFor[wire.SetViewportLegendArgs]()},
-	{"wire.SetVisibilityArgs", reflect.TypeFor[wire.SetVisibilityArgs]()},
-	{"wire.SetVisibleOccurrenceArgs", reflect.TypeFor[wire.SetVisibleOccurrenceArgs]()},
-	{"wire.SetWorkFeatureVisibleArgs", reflect.TypeFor[wire.SetWorkFeatureVisibleArgs]()},
-	{"wire.SetWorkSurfaceVisibleArgs", reflect.TypeFor[wire.SetWorkSurfaceVisibleArgs]()},
-	{"wire.SetWorkspaceLayoutArgs", reflect.TypeFor[wire.SetWorkspaceLayoutArgs]()},
-	{"wire.SettingsResult", reflect.TypeFor[wire.SettingsResult]()},
-	{"wire.ShadedDisplayModeOptionsView", reflect.TypeFor[wire.ShadedDisplayModeOptionsView]()},
 }

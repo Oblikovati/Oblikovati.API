@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup15 = []fixtureType{
+	{"wire.PanelBreadcrumbClickedEvent", reflect.TypeFor[wire.PanelBreadcrumbClickedEvent]()},
+	{"wire.PanelCanvas2DSpec", reflect.TypeFor[wire.PanelCanvas2DSpec]()},
+	{"wire.PanelControlSpec", reflect.TypeFor[wire.PanelControlSpec]()},
+	{"wire.PanelFooterSpec", reflect.TypeFor[wire.PanelFooterSpec]()},
+	{"wire.PanelPlotSpec", reflect.TypeFor[wire.PanelPlotSpec]()},
+	{"wire.PanelReferenceRow", reflect.TypeFor[wire.PanelReferenceRow]()},
+	{"wire.PanelReferencesChangedEvent", reflect.TypeFor[wire.PanelReferencesChangedEvent]()},
+	{"wire.PanelValueChangedEvent", reflect.TypeFor[wire.PanelValueChangedEvent]()},
 	{"wire.ParameterChangedEvent", reflect.TypeFor[wire.ParameterChangedEvent]()},
 	{"wire.ParameterConvertArgs", reflect.TypeFor[wire.ParameterConvertArgs]()},
 	{"wire.ParameterDetail", reflect.TypeFor[wire.ParameterDetail]()},
@@ -81,12 +89,4 @@ var fixtureGroup15 = []fixtureType{
 	{"wire.RectangularPatternFeatureArgs", reflect.TypeFor[wire.RectangularPatternFeatureArgs]()},
 	{"wire.RedefineWorkPlaneArgs", reflect.TypeFor[wire.RedefineWorkPlaneArgs]()},
 	{"wire.RedefineWorkPlaneResult", reflect.TypeFor[wire.RedefineWorkPlaneResult]()},
-	{"wire.ReferenceKeysResult", reflect.TypeFor[wire.ReferenceKeysResult]()},
-	{"wire.RegionPropertiesArgs", reflect.TypeFor[wire.RegionPropertiesArgs]()},
-	{"wire.RegionPropertiesResult", reflect.TypeFor[wire.RegionPropertiesResult]()},
-	{"wire.RegisterBalloonTipArgs", reflect.TypeFor[wire.RegisterBalloonTipArgs]()},
-	{"wire.RegisterClientApplicationArgs", reflect.TypeFor[wire.RegisterClientApplicationArgs]()},
-	{"wire.RegisterClientApplicationResult", reflect.TypeFor[wire.RegisterClientApplicationResult]()},
-	{"wire.RegisterColorMapperArgs", reflect.TypeFor[wire.RegisterColorMapperArgs]()},
-	{"wire.RegisterDocumentSubTypeArgs", reflect.TypeFor[wire.RegisterDocumentSubTypeArgs]()},
 }

@@ -7,6 +7,11 @@ fn featureargs_align_surface() {
 }
 
 #[test]
+fn featureargs_attach() {
+    super::check::<oblikovati_api::wire::featureargs::Attach>("featureargs.Attach");
+}
+
+#[test]
 fn featureargs_bend_options() {
     super::check::<oblikovati_api::wire::featureargs::BendOptions>("featureargs.BendOptions");
 }
@@ -68,6 +73,11 @@ fn featureargs_convert_to_base_feature() {
     super::check::<oblikovati_api::wire::featureargs::ConvertToBaseFeature>(
         "featureargs.ConvertToBaseFeature",
     );
+}
+
+#[test]
+fn featureargs_copy_object() {
+    super::check::<oblikovati_api::wire::featureargs::CopyObject>("featureargs.CopyObject");
 }
 
 #[test]
@@ -137,6 +147,11 @@ fn featureargs_delete_face() {
 }
 
 #[test]
+fn featureargs_detach() {
+    super::check::<oblikovati_api::wire::featureargs::Detach>("featureargs.Detach");
+}
+
+#[test]
 fn featureargs_direct_edit() {
     super::check::<oblikovati_api::wire::featureargs::DirectEdit>("featureargs.DirectEdit");
 }
@@ -144,6 +159,20 @@ fn featureargs_direct_edit() {
 #[test]
 fn featureargs_draft() {
     super::check::<oblikovati_api::wire::featureargs::Draft>("featureargs.Draft");
+}
+
+#[test]
+fn featureargs_duplicate_mirror() {
+    super::check::<oblikovati_api::wire::featureargs::DuplicateMirror>(
+        "featureargs.DuplicateMirror",
+    );
+}
+
+#[test]
+fn featureargs_duplicate_object() {
+    super::check::<oblikovati_api::wire::featureargs::DuplicateObject>(
+        "featureargs.DuplicateObject",
+    );
 }
 
 #[test]
@@ -301,34 +330,5 @@ fn featureargs_freeform_insert_edge() {
 fn featureargs_freeform_make_uniform() {
     super::check::<oblikovati_api::wire::featureargs::FreeformMakeUniform>(
         "featureargs.FreeformMakeUniform",
-    );
-}
-
-#[test]
-fn featureargs_freeform_mirror() {
-    super::check::<oblikovati_api::wire::featureargs::FreeformMirror>("featureargs.FreeformMirror");
-}
-
-#[test]
-fn featureargs_freeform_plane() {
-    super::check::<oblikovati_api::wire::featureargs::FreeformPlane>("featureargs.FreeformPlane");
-}
-
-#[test]
-fn featureargs_freeform_quad_ball() {
-    super::check::<oblikovati_api::wire::featureargs::FreeformQuadBall>(
-        "featureargs.FreeformQuadBall",
-    );
-}
-
-#[test]
-fn featureargs_freeform_sphere() {
-    super::check::<oblikovati_api::wire::featureargs::FreeformSphere>("featureargs.FreeformSphere");
-}
-
-#[test]
-fn featureargs_freeform_subdivide() {
-    super::check::<oblikovati_api::wire::featureargs::FreeformSubdivide>(
-        "featureargs.FreeformSubdivide",
     );
 }

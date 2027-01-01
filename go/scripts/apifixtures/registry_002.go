@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup2 = []fixtureType{
+	{"types.ASideFaceStatus", reflect.TypeFor[types.ASideFaceStatus]()},
+	{"types.Accuracy", reflect.TypeFor[types.Accuracy]()},
+	{"types.ActionID", reflect.TypeFor[types.ActionID]()},
+	{"types.ActionType", reflect.TypeFor[types.ActionType]()},
+	{"types.AddInKind", reflect.TypeFor[types.AddInKind]()},
+	{"types.AddInLoadBehavior", reflect.TypeFor[types.AddInLoadBehavior]()},
+	{"types.AddInUITier", reflect.TypeFor[types.AddInUITier]()},
+	{"types.AlignmentType", reflect.TypeFor[types.AlignmentType]()},
 	{"types.AngleConstraintSolutionType", reflect.TypeFor[types.AngleConstraintSolutionType]()},
 	{"types.AnisotropicElastic", reflect.TypeFor[types.AnisotropicElastic]()},
 	{"types.AssemblyConstraintType", reflect.TypeFor[types.AssemblyConstraintType]()},
@@ -81,12 +89,4 @@ var fixtureGroup2 = []fixtureType{
 	{"types.DeriveStyle", reflect.TypeFor[types.DeriveStyle]()},
 	{"types.Dimension3DConstraintKind", reflect.TypeFor[types.Dimension3DConstraintKind]()},
 	{"types.DimensionConstraintKind", reflect.TypeFor[types.DimensionConstraintKind]()},
-	{"types.DimensionDisplayType", reflect.TypeFor[types.DimensionDisplayType]()},
-	{"types.DimensionTolerance", reflect.TypeFor[types.DimensionTolerance]()},
-	{"types.DimensionToleranceType", reflect.TypeFor[types.DimensionToleranceType]()},
-	{"types.DimensionUnit", reflect.TypeFor[types.DimensionUnit]()},
-	{"types.DirectEditOperationType", reflect.TypeFor[types.DirectEditOperationType]()},
-	{"types.DisplayModeEnum", reflect.TypeFor[types.DisplayModeEnum]()},
-	{"types.DisplayModeSourceTypeEnum", reflect.TypeFor[types.DisplayModeSourceTypeEnum]()},
-	{"types.DisplayQualityEnum", reflect.TypeFor[types.DisplayQualityEnum]()},
 }

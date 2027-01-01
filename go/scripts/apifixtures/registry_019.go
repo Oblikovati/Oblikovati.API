@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup19 = []fixtureType{
+	{"wire.TaskPanelAppliedEvent", reflect.TypeFor[wire.TaskPanelAppliedEvent]()},
+	{"wire.TaskPanelClosedEvent", reflect.TypeFor[wire.TaskPanelClosedEvent]()},
+	{"wire.TaskPanelSpec", reflect.TypeFor[wire.TaskPanelSpec]()},
+	{"wire.TextStyleInfo", reflect.TypeFor[wire.TextStyleInfo]()},
+	{"wire.ThemeChangedEvent", reflect.TypeFor[wire.ThemeChangedEvent]()},
+	{"wire.ThemeSummary", reflect.TypeFor[wire.ThemeSummary]()},
+	{"wire.ThemeView", reflect.TypeFor[wire.ThemeView]()},
+	{"wire.ThreadInfoResult", reflect.TypeFor[wire.ThreadInfoResult]()},
 	{"wire.ThreadTableQueryArgs", reflect.TypeFor[wire.ThreadTableQueryArgs]()},
 	{"wire.ThreadTableQueryResult", reflect.TypeFor[wire.ThreadTableQueryResult]()},
 	{"wire.TitleBlockField", reflect.TypeFor[wire.TitleBlockField]()},

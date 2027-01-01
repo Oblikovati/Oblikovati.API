@@ -4,12 +4,16 @@
 package main
 
 import (
-	"oblikovati.org/api/types"
 	"oblikovati.org/api/wire/featureargs"
 	"reflect"
 )
 
 var fixtureGroup1 = []fixtureType{
+	{"featureargs.LoftEnd", reflect.TypeFor[featureargs.LoftEnd]()},
+	{"featureargs.LoftRail", reflect.TypeFor[featureargs.LoftRail]()},
+	{"featureargs.LoftSection", reflect.TypeFor[featureargs.LoftSection]()},
+	{"featureargs.Mesh", reflect.TypeFor[featureargs.Mesh]()},
+	{"featureargs.MeshPointPair", reflect.TypeFor[featureargs.MeshPointPair]()},
 	{"featureargs.MeshRegion", reflect.TypeFor[featureargs.MeshRegion]()},
 	{"featureargs.MidSurface", reflect.TypeFor[featureargs.MidSurface]()},
 	{"featureargs.Mirror", reflect.TypeFor[featureargs.Mirror]()},
@@ -29,13 +33,16 @@ var fixtureGroup1 = []fixtureType{
 	{"featureargs.ProportionalCvModification", reflect.TypeFor[featureargs.ProportionalCvModification]()},
 	{"featureargs.Rail", reflect.TypeFor[featureargs.Rail]()},
 	{"featureargs.RebuildSurface", reflect.TypeFor[featureargs.RebuildSurface]()},
+	{"featureargs.RepairBodies", reflect.TypeFor[featureargs.RepairBodies]()},
 	{"featureargs.ReplaceFace", reflect.TypeFor[featureargs.ReplaceFace]()},
 	{"featureargs.Rest", reflect.TypeFor[featureargs.Rest]()},
 	{"featureargs.ReverseSurfaceUV", reflect.TypeFor[featureargs.ReverseSurfaceUV]()},
 	{"featureargs.Revolve", reflect.TypeFor[featureargs.Revolve]()},
 	{"featureargs.Rib", reflect.TypeFor[featureargs.Rib]()},
+	{"featureargs.RotationalScale", reflect.TypeFor[featureargs.RotationalScale]()},
 	{"featureargs.RuleFillet", reflect.TypeFor[featureargs.RuleFillet]()},
 	{"featureargs.RuledSurface", reflect.TypeFor[featureargs.RuledSurface]()},
+	{"featureargs.ScaleNonProportional", reflect.TypeFor[featureargs.ScaleNonProportional]()},
 	{"featureargs.Sculpt", reflect.TypeFor[featureargs.Sculpt]()},
 	{"featureargs.SculptSurface", reflect.TypeFor[featureargs.SculptSurface]()},
 	{"featureargs.SheetMetalBend", reflect.TypeFor[featureargs.SheetMetalBend]()},
@@ -82,12 +89,4 @@ var fixtureGroup1 = []fixtureType{
 	{"featureargs.Untrim", reflect.TypeFor[featureargs.Untrim]()},
 	{"featureargs.Unwrap", reflect.TypeFor[featureargs.Unwrap]()},
 	{"featureargs.ZeroTransforms", reflect.TypeFor[featureargs.ZeroTransforms]()},
-	{"types.ASideFaceStatus", reflect.TypeFor[types.ASideFaceStatus]()},
-	{"types.Accuracy", reflect.TypeFor[types.Accuracy]()},
-	{"types.ActionID", reflect.TypeFor[types.ActionID]()},
-	{"types.ActionType", reflect.TypeFor[types.ActionType]()},
-	{"types.AddInKind", reflect.TypeFor[types.AddInKind]()},
-	{"types.AddInLoadBehavior", reflect.TypeFor[types.AddInLoadBehavior]()},
-	{"types.AddInUITier", reflect.TypeFor[types.AddInUITier]()},
-	{"types.AlignmentType", reflect.TypeFor[types.AlignmentType]()},
 }

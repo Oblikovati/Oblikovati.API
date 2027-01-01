@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup9 = []fixtureType{
+	{"wire.ColorMapperInfo", reflect.TypeFor[wire.ColorMapperInfo]()},
+	{"wire.ColorMappersResult", reflect.TypeFor[wire.ColorMappersResult]()},
+	{"wire.ColorSchemeView", reflect.TypeFor[wire.ColorSchemeView]()},
+	{"wire.ColorSchemesResult", reflect.TypeFor[wire.ColorSchemesResult]()},
+	{"wire.ColorStyleView", reflect.TypeFor[wire.ColorStyleView]()},
+	{"wire.ColorStylesResult", reflect.TypeFor[wire.ColorStylesResult]()},
+	{"wire.CommandInfo", reflect.TypeFor[wire.CommandInfo]()},
+	{"wire.CommandLineResult", reflect.TypeFor[wire.CommandLineResult]()},
 	{"wire.CommandStartedEvent", reflect.TypeFor[wire.CommandStartedEvent]()},
 	{"wire.CommitSketchMoveArgs", reflect.TypeFor[wire.CommitSketchMoveArgs]()},
 	{"wire.CommitSketchMoveResult", reflect.TypeFor[wire.CommitSketchMoveResult]()},
@@ -81,12 +89,4 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.DeleteAttributeResult", reflect.TypeFor[wire.DeleteAttributeResult]()},
 	{"wire.DeleteBlockDefinitionArgs", reflect.TypeFor[wire.DeleteBlockDefinitionArgs]()},
 	{"wire.DeleteBrowserPaneArgs", reflect.TypeFor[wire.DeleteBrowserPaneArgs]()},
-	{"wire.DeleteCenterlineArgs", reflect.TypeFor[wire.DeleteCenterlineArgs]()},
-	{"wire.DeleteClientGraphicsArgs", reflect.TypeFor[wire.DeleteClientGraphicsArgs]()},
-	{"wire.DeleteConstraintArgs", reflect.TypeFor[wire.DeleteConstraintArgs]()},
-	{"wire.DeleteDSJointArgs", reflect.TypeFor[wire.DeleteDSJointArgs]()},
-	{"wire.DeleteDimensionArgs", reflect.TypeFor[wire.DeleteDimensionArgs]()},
-	{"wire.DeleteDockableWindowArgs", reflect.TypeFor[wire.DeleteDockableWindowArgs]()},
-	{"wire.DeleteFeatureResult", reflect.TypeFor[wire.DeleteFeatureResult]()},
-	{"wire.DeleteJointArgs", reflect.TypeFor[wire.DeleteJointArgs]()},
 }

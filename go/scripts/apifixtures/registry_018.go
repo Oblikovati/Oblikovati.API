@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup18 = []fixtureType{
+	{"wire.SetViewportLegendArgs", reflect.TypeFor[wire.SetViewportLegendArgs]()},
+	{"wire.SetVisibilityArgs", reflect.TypeFor[wire.SetVisibilityArgs]()},
+	{"wire.SetVisibleOccurrenceArgs", reflect.TypeFor[wire.SetVisibleOccurrenceArgs]()},
+	{"wire.SetWorkFeatureVisibleArgs", reflect.TypeFor[wire.SetWorkFeatureVisibleArgs]()},
+	{"wire.SetWorkSurfaceVisibleArgs", reflect.TypeFor[wire.SetWorkSurfaceVisibleArgs]()},
+	{"wire.SetWorkspaceLayoutArgs", reflect.TypeFor[wire.SetWorkspaceLayoutArgs]()},
+	{"wire.SettingsResult", reflect.TypeFor[wire.SettingsResult]()},
+	{"wire.ShadedDisplayModeOptionsView", reflect.TypeFor[wire.ShadedDisplayModeOptionsView]()},
 	{"wire.ShadowSettings", reflect.TypeFor[wire.ShadowSettings]()},
 	{"wire.SheetInfo", reflect.TypeFor[wire.SheetInfo]()},
 	{"wire.SheetMetalStyleInfo", reflect.TypeFor[wire.SheetMetalStyleInfo]()},
@@ -81,12 +89,4 @@ var fixtureGroup18 = []fixtureType{
 	{"wire.SymmetrySetArgs", reflect.TypeFor[wire.SymmetrySetArgs]()},
 	{"wire.SymmetryState", reflect.TypeFor[wire.SymmetryState]()},
 	{"wire.TableRow", reflect.TypeFor[wire.TableRow]()},
-	{"wire.TaskPanelAppliedEvent", reflect.TypeFor[wire.TaskPanelAppliedEvent]()},
-	{"wire.TaskPanelClosedEvent", reflect.TypeFor[wire.TaskPanelClosedEvent]()},
-	{"wire.TaskPanelSpec", reflect.TypeFor[wire.TaskPanelSpec]()},
-	{"wire.TextStyleInfo", reflect.TypeFor[wire.TextStyleInfo]()},
-	{"wire.ThemeChangedEvent", reflect.TypeFor[wire.ThemeChangedEvent]()},
-	{"wire.ThemeSummary", reflect.TypeFor[wire.ThemeSummary]()},
-	{"wire.ThemeView", reflect.TypeFor[wire.ThemeView]()},
-	{"wire.ThreadInfoResult", reflect.TypeFor[wire.ThreadInfoResult]()},
 }

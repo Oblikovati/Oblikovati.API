@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup14 = []fixtureType{
+	{"wire.MassOverride", reflect.TypeFor[wire.MassOverride]()},
+	{"wire.MassPropertiesArgs", reflect.TypeFor[wire.MassPropertiesArgs]()},
+	{"wire.MassPropertiesResult", reflect.TypeFor[wire.MassPropertiesResult]()},
+	{"wire.MaterialInfo", reflect.TypeFor[wire.MaterialInfo]()},
+	{"wire.MeasureArgs", reflect.TypeFor[wire.MeasureArgs]()},
+	{"wire.MeasureResult", reflect.TypeFor[wire.MeasureResult]()},
+	{"wire.MeshColorsResult", reflect.TypeFor[wire.MeshColorsResult]()},
+	{"wire.MessageEntry", reflect.TypeFor[wire.MessageEntry]()},
 	{"wire.MessageSectionView", reflect.TypeFor[wire.MessageSectionView]()},
 	{"wire.MiniToolbarChangedEvent", reflect.TypeFor[wire.MiniToolbarChangedEvent]()},
 	{"wire.MiniToolbarCommittedEvent", reflect.TypeFor[wire.MiniToolbarCommittedEvent]()},
@@ -81,12 +89,4 @@ var fixtureGroup14 = []fixtureType{
 	{"wire.OptionGroupView", reflect.TypeFor[wire.OptionGroupView]()},
 	{"wire.OrientationResult", reflect.TypeFor[wire.OrientationResult]()},
 	{"wire.OrientationsResult", reflect.TypeFor[wire.OrientationsResult]()},
-	{"wire.PanelBreadcrumbClickedEvent", reflect.TypeFor[wire.PanelBreadcrumbClickedEvent]()},
-	{"wire.PanelCanvas2DSpec", reflect.TypeFor[wire.PanelCanvas2DSpec]()},
-	{"wire.PanelControlSpec", reflect.TypeFor[wire.PanelControlSpec]()},
-	{"wire.PanelFooterSpec", reflect.TypeFor[wire.PanelFooterSpec]()},
-	{"wire.PanelPlotSpec", reflect.TypeFor[wire.PanelPlotSpec]()},
-	{"wire.PanelReferenceRow", reflect.TypeFor[wire.PanelReferenceRow]()},
-	{"wire.PanelReferencesChangedEvent", reflect.TypeFor[wire.PanelReferencesChangedEvent]()},
-	{"wire.PanelValueChangedEvent", reflect.TypeFor[wire.PanelValueChangedEvent]()},
 }

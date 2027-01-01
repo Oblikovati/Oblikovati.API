@@ -4,6 +4,57 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDeleteFace deletes picked faces (KindDeleteFace). Heal (default false, matching the reference CAD API's\nDeleteFaceFeatures.Add) extends the neighbouring faces to close the opening; when false the\nfaces are removed leaving an open surface body. Selecting the faces of an internal void shell\ninstead removes that void and restores mass (the FaceShell arm) (#1884).\n```"]
+pub struct DeleteFace {
+    pub face_refs: Option<Vec<String>> => required("faceRefs");
+    pub heal: bool => omitted("heal", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for DeleteFace {
+    fn kind(&self) -> String {
+        "deleteFace".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nDetach divides Curve or Surface at one parameter (KindDetach). At (0 to 1, default 0.5) is a\npart of the parameter range, or AtPoint (cm) is a point near the place. Direction of a surface\nis \"u\" (default) | \"v\". KeepOriginals (default true) keeps the source; false replaces it, which\nis possible only for a curve or surface of a surface tool.\n```"]
+pub struct Detach {
+    pub curve: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("curve", "Option::is_none");
+    pub surface: String => omitted("surface", "crate::json::is_zero");
+    pub at: Option<std::boxed::Box<f64>> => omitted_finite("at", "Option::is_none");
+    pub at_point: Option<Vec<f64>> => omitted_finite("atPoint", "crate::json::slice_is_empty");
+    pub direction: String => omitted("direction", "crate::json::is_zero");
+    pub keep_originals: Option<std::boxed::Box<bool>> => omitted("keepOriginals", "Option::is_none");
+}
+}
+impl crate::wire::featureargs::Arg for Detach {
+    fn kind(&self) -> String {
+        "detach".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nDirectEdit moves/sizes/rotates/deletes picked faces, or scales the body uniformly (KindDirectEdit).\n```"]
+pub struct DirectEdit {
+    pub operation: String => required("operation");
+    pub face_refs: Option<Vec<String>> => omitted("faceRefs", "crate::json::slice_is_empty");
+    pub translation: Option<Vec<f64>> => omitted_finite("translation", "crate::json::slice_is_empty");
+    pub direction: Option<Vec<f64>> => omitted_finite("direction", "crate::json::slice_is_empty");
+    pub distance: String => omitted("distance", "crate::json::is_zero");
+    pub axis_point: Option<Vec<f64>> => omitted_finite("axisPoint", "crate::json::slice_is_empty");
+    pub axis_dir: Option<Vec<f64>> => omitted_finite("axisDir", "crate::json::slice_is_empty");
+    pub angle: String => omitted("angle", "crate::json::is_zero");
+    pub scale: f64 => omitted_finite("scale", "crate::json::is_zero");
+    pub base: Option<Vec<f64>> => omitted_finite("base", "crate::json::slice_is_empty");
+}
+}
+impl crate::wire::featureargs::Arg for DirectEdit {
+    fn kind(&self) -> String {
+        "directEdit".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nDraft tapers picked faces by a draft angle (KindDraft).\n```"]
 pub struct Draft {
     pub face_refs: Option<Vec<String>> => required("faceRefs");
@@ -19,6 +70,39 @@ pub struct Draft {
 impl crate::wire::featureargs::Arg for Draft {
     fn kind(&self) -> String {
         "draft".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nDuplicateMirror makes the mirror image of Source (KindDuplicateMirror). MirrorPlane is \"xz\"\n(default) | \"yz\" | \"xy\". Normals is \"reflected\" (default) | \"swapUv\" | \"reverseU\" | \"reverseV\".\nStored is as in [DuplicateObject].\n```"]
+pub struct DuplicateMirror {
+    pub source: crate::wire::featureargs::SurfacingEntityRef => required("source");
+    pub stored: u64 => omitted("stored", "crate::json::is_zero");
+    pub mirror_plane: String => omitted("mirrorPlane", "crate::json::is_zero");
+    pub normals: String => omitted("normals", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for DuplicateMirror {
+    fn kind(&self) -> String {
+        "duplicateMirror".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nDuplicateObject makes Times copies (default 1) of Source (KindDuplicateObject). Translation,\nRotation, and Scale have 3 expressions each (default 0, 0 deg, 1), and each copy adds them\nagain to the copy before. Geometry is \"copy\" (default) | \"instance\" (the copies follow the\nsource). Stored is the id of a feature whose shape a \"copy\" keeps; the host writes it.\n```"]
+pub struct DuplicateObject {
+    pub source: crate::wire::featureargs::SurfacingEntityRef => required("source");
+    pub stored: u64 => omitted("stored", "crate::json::is_zero");
+    pub times: i64 => omitted("times", "crate::json::is_zero");
+    pub translation: Option<Vec<String>> => omitted("translation", "crate::json::slice_is_empty");
+    pub rotation: Option<Vec<String>> => omitted("rotation", "crate::json::slice_is_empty");
+    pub scale: Option<Vec<String>> => omitted("scale", "crate::json::slice_is_empty");
+    pub geometry: String => omitted("geometry", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for DuplicateObject {
+    fn kind(&self) -> String {
+        "duplicateObject".into()
     }
 }
 
@@ -359,106 +443,4 @@ impl crate::wire::featureargs::Arg for FillSurface {
     fn kind(&self) -> String {
         "fillSurface".into()
     }
-}
-
-generated_dto! {
-#[doc = "```text\nFillet rounds picked edges of a body (KindFillet). EdgeSets is the edge-set form (#323), taking\nprecedence over the flat EdgeRefs+Radius pair; FaceRefsA/B is the face-fillet form (#694).\n```"]
-pub struct Fillet {
-    pub edge_refs: Option<Vec<String>> => required("edgeRefs");
-    pub radius: String => omitted("radius", "crate::json::is_zero");
-    pub edge_sets: Option<Vec<crate::wire::featureargs::FilletEdgeSet>> => omitted("edgeSets", "crate::json::slice_is_empty");
-    pub face_refs_a: Option<Vec<String>> => omitted("faceRefsA", "crate::json::slice_is_empty");
-    pub face_refs_b: Option<Vec<String>> => omitted("faceRefsB", "crate::json::slice_is_empty");
-#[doc = "```text\nshared-corner treatment (default miter)\n```"]
-    pub corner_type: String => omitted("cornerType", "crate::json::is_zero");
-#[doc = "```text\nblend cross-section (default arc; #1284)\n```"]
-    pub cross_section: String => omitted("crossSection", "crate::json::is_zero");
-#[doc = "```text\nconic fullness (0<ρ<1, 0.5=parabola)\n```"]
-    pub rho: f64 => omitted_finite("rho", "crate::json::is_zero");
-#[doc = "```text\nconcave-edge handling (default outward)\n```"]
-    pub concave_strategy: String => omitted("concaveStrategy", "crate::json::is_zero");
-#[doc = "```text\nEdgesGeom selects the rounded edges by GEOMETRY (midpoint + direction) instead of EdgeRefs\nkeys, so the binding survives recompute — the way an external author references edges it did\nnot mint keys for. When set it supplies the edges; EdgeRefs becomes optional. See [GeomEdgeSel].\n```"]
-    pub edges_geom: Option<Vec<crate::wire::featureargs::GeomEdgeSel>> => omitted("edgesGeom", "crate::json::slice_is_empty");
-#[doc = "```text\nWidth drives a FACE fillet by the chord it spans instead of by the rolling ball's radius —\nthe reference CAD API's chordal alternative on FaceFilletDefinition, and what gets measured on the part\n(#1887). Unit-bearing, e.g. \"4 mm\". When set it wins over Radius; the host resolves it against\nthe angle the two face sets meet at, so they must share an edge and be planar.\n```"]
-    pub width: String => omitted("width", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for Fillet {
-    fn kind(&self) -> String {
-        "fillet".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nFilletEdgeSet is one fillet edge set: constant (Radius) or variable (StartRadius+EndRadius over\nexactly one edge, plus optional intermediate RadiusPoints, #695).\n```"]
-pub struct FilletEdgeSet {
-    pub edge_refs: Option<Vec<String>> => required("edgeRefs");
-    pub radius: String => omitted("radius", "crate::json::is_zero");
-    pub start_radius: String => omitted("startRadius", "crate::json::is_zero");
-    pub end_radius: String => omitted("endRadius", "crate::json::is_zero");
-    pub radius_points: Option<Vec<crate::wire::featureargs::FilletRadiusPoint>> => omitted("radiusPoints", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFilletFlowControl tells how the edges of a fillet surface flow into the neighbor surfaces.\nStart and End are \"free\" (default) | \"edgeAlign\" | \"extend\"; Interior is \"free\" (default) |\n\"edgeAlign\".\n```"]
-pub struct FilletFlowControl {
-    pub start: String => omitted("start", "crate::json::is_zero");
-    pub interior: String => omitted("interior", "crate::json::is_zero");
-    pub end: String => omitted("end", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFilletRadiusPoint is one intermediate radius stop on a variable fillet edge (#695).\n```"]
-pub struct FilletRadiusPoint {
-    pub t: f64 => finite("t");
-    pub radius: String => required("radius");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFilletRadiusStation is the radius (ScalarParameter expression) at one Position, a fraction\n(0 to 1) of the fillet length.\n```"]
-pub struct FilletRadiusStation {
-    pub position: f64 => finite("position");
-    pub radius: String => required("radius");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFitMeshFace makes a face from a region of a mesh (KindFitMeshFace). The region grows from\nFacetRefs while the triangles are in Tolerance of the face. FaceType is \"automatic\" (default) |\n\"plane\" | \"cylinder\" | \"cone\" | \"sphere\". BrushSize (default 1) is the number of rings of\ntriangles that each reference selects.\n```"]
-pub struct FitMeshFace {
-    pub facet_refs: Option<Vec<String>> => required("facetRefs");
-    pub face_type: String => omitted("faceType", "crate::json::is_zero");
-    pub brush_size: i64 => omitted("brushSize", "crate::json::is_zero");
-    pub tolerance: String => required("tolerance");
-}
-}
-impl crate::wire::featureargs::Arg for FitMeshFace {
-    fn kind(&self) -> String {
-        "fitMeshFace".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nFitSurface fits a clean Class-A NURBS surface to a named point cloud's cropped region\n(KindFitSurface).\n```"]
-pub struct FitSurface {
-    pub cloud: String => required("cloud");
-    pub degree: i64 => omitted("degree", "crate::json::is_zero");
-    pub nu: i64 => omitted("nu", "crate::json::is_zero");
-    pub nv: i64 => omitted("nv", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for FitSurface {
-    fn kind(&self) -> String {
-        "fitSurface".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nFlangeEdgeSet is one edge group of a multi-edge flange (#2071): the edges to flange, and the width\nextent that bounds their walls (absent ⇒ each wall spans its whole edge).\n```"]
-pub struct FlangeEdgeSet {
-    pub edges: Option<Vec<String>> => required("edges");
-    pub width: Option<std::boxed::Box<crate::wire::featureargs::FlangeWidthExtent>> => omitted("width", "Option::is_none");
-}
 }

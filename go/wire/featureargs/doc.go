@@ -60,6 +60,7 @@ func All() []Arg {
 	args = append(args, meshToolArgs...)
 	args = append(args, subdivToolArgs...)
 	args = append(args, subdivShapeArgs...)
+	args = append(args, objectToolArgs...)
 	return args
 }
 

@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup8 = []fixtureType{
+	{"wire.BodyRangeBoxArgs", reflect.TypeFor[wire.BodyRangeBoxArgs]()},
+	{"wire.BodyRangeBoxResult", reflect.TypeFor[wire.BodyRangeBoxResult]()},
+	{"wire.BodyRenameArgs", reflect.TypeFor[wire.BodyRenameArgs]()},
+	{"wire.BodySetVisibleArgs", reflect.TypeFor[wire.BodySetVisibleArgs]()},
+	{"wire.BodyShellsResult", reflect.TypeFor[wire.BodyShellsResult]()},
+	{"wire.BodyTopology", reflect.TypeFor[wire.BodyTopology]()},
+	{"wire.BodyWiresResult", reflect.TypeFor[wire.BodyWiresResult]()},
+	{"wire.BreadcrumbItem", reflect.TypeFor[wire.BreadcrumbItem]()},
 	{"wire.BrepBodyRef", reflect.TypeFor[wire.BrepBodyRef]()},
 	{"wire.BrepBodyStats", reflect.TypeFor[wire.BrepBodyStats]()},
 	{"wire.BrepBooleanArgs", reflect.TypeFor[wire.BrepBooleanArgs]()},
@@ -81,12 +89,4 @@ var fixtureGroup8 = []fixtureType{
 	{"wire.CollectionsListResult", reflect.TypeFor[wire.CollectionsListResult]()},
 	{"wire.CollectionsRenameArgs", reflect.TypeFor[wire.CollectionsRenameArgs]()},
 	{"wire.CollectionsSetPropertiesArgs", reflect.TypeFor[wire.CollectionsSetPropertiesArgs]()},
-	{"wire.ColorMapperInfo", reflect.TypeFor[wire.ColorMapperInfo]()},
-	{"wire.ColorMappersResult", reflect.TypeFor[wire.ColorMappersResult]()},
-	{"wire.ColorSchemeView", reflect.TypeFor[wire.ColorSchemeView]()},
-	{"wire.ColorSchemesResult", reflect.TypeFor[wire.ColorSchemesResult]()},
-	{"wire.ColorStyleView", reflect.TypeFor[wire.ColorStyleView]()},
-	{"wire.ColorStylesResult", reflect.TypeFor[wire.ColorStylesResult]()},
-	{"wire.CommandInfo", reflect.TypeFor[wire.CommandInfo]()},
-	{"wire.CommandLineResult", reflect.TypeFor[wire.CommandLineResult]()},
 }

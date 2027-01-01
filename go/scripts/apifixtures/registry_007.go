@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup7 = []fixtureType{
+	{"wire.AddTangentArgs", reflect.TypeFor[wire.AddTangentArgs]()},
+	{"wire.AddTextArgs", reflect.TypeFor[wire.AddTextArgs]()},
+	{"wire.AddTransitionalArgs", reflect.TypeFor[wire.AddTransitionalArgs]()},
+	{"wire.AddTranslateTranslateArgs", reflect.TypeFor[wire.AddTranslateTranslateArgs]()},
+	{"wire.AddViewArgs", reflect.TypeFor[wire.AddViewArgs]()},
+	{"wire.AddViewCropArgs", reflect.TypeFor[wire.AddViewCropArgs]()},
+	{"wire.AddVirtualArgs", reflect.TypeFor[wire.AddVirtualArgs]()},
+	{"wire.AlignViewArgs", reflect.TypeFor[wire.AlignViewArgs]()},
 	{"wire.AllConstraintGlyphsVisibilityArgs", reflect.TypeFor[wire.AllConstraintGlyphsVisibilityArgs]()},
 	{"wire.AnalysisContinuityArgs", reflect.TypeFor[wire.AnalysisContinuityArgs]()},
 	{"wire.AnalysisContinuityResult", reflect.TypeFor[wire.AnalysisContinuityResult]()},
@@ -81,12 +89,4 @@ var fixtureGroup7 = []fixtureType{
 	{"wire.BodyInfoResult", reflect.TypeFor[wire.BodyInfoResult]()},
 	{"wire.BodyListResult", reflect.TypeFor[wire.BodyListResult]()},
 	{"wire.BodyPhysicalPropertiesArgs", reflect.TypeFor[wire.BodyPhysicalPropertiesArgs]()},
-	{"wire.BodyRangeBoxArgs", reflect.TypeFor[wire.BodyRangeBoxArgs]()},
-	{"wire.BodyRangeBoxResult", reflect.TypeFor[wire.BodyRangeBoxResult]()},
-	{"wire.BodyRenameArgs", reflect.TypeFor[wire.BodyRenameArgs]()},
-	{"wire.BodySetVisibleArgs", reflect.TypeFor[wire.BodySetVisibleArgs]()},
-	{"wire.BodyShellsResult", reflect.TypeFor[wire.BodyShellsResult]()},
-	{"wire.BodyTopology", reflect.TypeFor[wire.BodyTopology]()},
-	{"wire.BodyWiresResult", reflect.TypeFor[wire.BodyWiresResult]()},
-	{"wire.BreadcrumbItem", reflect.TypeFor[wire.BreadcrumbItem]()},
 }

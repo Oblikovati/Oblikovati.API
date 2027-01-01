@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup13 = []fixtureType{
+	{"wire.ListAttributesArgs", reflect.TypeFor[wire.ListAttributesArgs]()},
+	{"wire.ListAttributesResult", reflect.TypeFor[wire.ListAttributesResult]()},
+	{"wire.ListBindingsResult", reflect.TypeFor[wire.ListBindingsResult]()},
+	{"wire.ListBlockDefinitionsResult", reflect.TypeFor[wire.ListBlockDefinitionsResult]()},
+	{"wire.ListBlockInstancesResult", reflect.TypeFor[wire.ListBlockInstancesResult]()},
+	{"wire.ListBrowserPanesResult", reflect.TypeFor[wire.ListBrowserPanesResult]()},
+	{"wire.ListClientApplicationsResult", reflect.TypeFor[wire.ListClientApplicationsResult]()},
+	{"wire.ListClientGraphicsResult", reflect.TypeFor[wire.ListClientGraphicsResult]()},
 	{"wire.ListCommandsResult", reflect.TypeFor[wire.ListCommandsResult]()},
 	{"wire.ListConstraints3DResult", reflect.TypeFor[wire.ListConstraints3DResult]()},
 	{"wire.ListConstraintsResult", reflect.TypeFor[wire.ListConstraintsResult]()},
@@ -81,12 +89,4 @@ var fixtureGroup13 = []fixtureType{
 	{"wire.MapEntityResult", reflect.TypeFor[wire.MapEntityResult]()},
 	{"wire.MarkingMenuItem", reflect.TypeFor[wire.MarkingMenuItem]()},
 	{"wire.MarkingMenuView", reflect.TypeFor[wire.MarkingMenuView]()},
-	{"wire.MassOverride", reflect.TypeFor[wire.MassOverride]()},
-	{"wire.MassPropertiesArgs", reflect.TypeFor[wire.MassPropertiesArgs]()},
-	{"wire.MassPropertiesResult", reflect.TypeFor[wire.MassPropertiesResult]()},
-	{"wire.MaterialInfo", reflect.TypeFor[wire.MaterialInfo]()},
-	{"wire.MeasureArgs", reflect.TypeFor[wire.MeasureArgs]()},
-	{"wire.MeasureResult", reflect.TypeFor[wire.MeasureResult]()},
-	{"wire.MeshColorsResult", reflect.TypeFor[wire.MeshColorsResult]()},
-	{"wire.MessageEntry", reflect.TypeFor[wire.MessageEntry]()},
 }

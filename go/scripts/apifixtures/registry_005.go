@@ -10,6 +10,14 @@ import (
 )
 
 var fixtureGroup5 = []fixtureType{
+	{"types.SketchLineType", reflect.TypeFor[types.SketchLineType]()},
+	{"types.SketchMoveDimensionPolicy", reflect.TypeFor[types.SketchMoveDimensionPolicy]()},
+	{"types.SketchMoveGeometricPolicy", reflect.TypeFor[types.SketchMoveGeometricPolicy]()},
+	{"types.SketchPatternKind", reflect.TypeFor[types.SketchPatternKind]()},
+	{"types.SketchPointInferenceKind", reflect.TypeFor[types.SketchPointInferenceKind]()},
+	{"types.SketchRelaxTypes", reflect.TypeFor[types.SketchRelaxTypes]()},
+	{"types.SketchSettings", reflect.TypeFor[types.SketchSettings]()},
+	{"types.SketchTextField", reflect.TypeFor[types.SketchTextField]()},
 	{"types.SketchTextFieldKind", reflect.TypeFor[types.SketchTextFieldKind]()},
 	{"types.SketchTextFraction", reflect.TypeFor[types.SketchTextFraction]()},
 	{"types.SketchTextLineSpacing", reflect.TypeFor[types.SketchTextLineSpacing]()},
@@ -82,12 +90,4 @@ var fixtureGroup5 = []fixtureType{
 	{"wire.AddAssemblyRevolveArgs", reflect.TypeFor[wire.AddAssemblyRevolveArgs]()},
 	{"wire.AddAssemblySweepArgs", reflect.TypeFor[wire.AddAssemblySweepArgs]()},
 	{"wire.AddAttachmentArgs", reflect.TypeFor[wire.AddAttachmentArgs]()},
-	{"wire.AddAuxiliaryViewArgs", reflect.TypeFor[wire.AddAuxiliaryViewArgs]()},
-	{"wire.AddBalloonArgs", reflect.TypeFor[wire.AddBalloonArgs]()},
-	{"wire.AddBaseViewArgs", reflect.TypeFor[wire.AddBaseViewArgs]()},
-	{"wire.AddBendNoteArgs", reflect.TypeFor[wire.AddBendNoteArgs]()},
-	{"wire.AddBreakViewArgs", reflect.TypeFor[wire.AddBreakViewArgs]()},
-	{"wire.AddBreakoutViewArgs", reflect.TypeFor[wire.AddBreakoutViewArgs]()},
-	{"wire.AddCenterMarksArgs", reflect.TypeFor[wire.AddCenterMarksArgs]()},
-	{"wire.AddCenterlineArgs", reflect.TypeFor[wire.AddCenterlineArgs]()},
 }

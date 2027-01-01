@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup12 = []fixtureType{
+	{"wire.FlatPatternSettings", reflect.TypeFor[wire.FlatPatternSettings]()},
+	{"wire.FlatPunchInfo", reflect.TypeFor[wire.FlatPunchInfo]()},
+	{"wire.FlipWorkPlaneArgs", reflect.TypeFor[wire.FlipWorkPlaneArgs]()},
+	{"wire.FlipWorkPlaneResult", reflect.TypeFor[wire.FlipWorkPlaneResult]()},
+	{"wire.FontFace", reflect.TypeFor[wire.FontFace]()},
+	{"wire.FreeformCageEdge", reflect.TypeFor[wire.FreeformCageEdge]()},
+	{"wire.FreeformCageFace", reflect.TypeFor[wire.FreeformCageFace]()},
+	{"wire.FreeformConvertToNurbsArgs", reflect.TypeFor[wire.FreeformConvertToNurbsArgs]()},
 	{"wire.FreeformConvertToNurbsResult", reflect.TypeFor[wire.FreeformConvertToNurbsResult]()},
 	{"wire.FreeformGetCageArgs", reflect.TypeFor[wire.FreeformGetCageArgs]()},
 	{"wire.FreeformGetCageResult", reflect.TypeFor[wire.FreeformGetCageResult]()},
@@ -81,12 +89,4 @@ var fixtureGroup12 = []fixtureType{
 	{"wire.ListAttachmentsResult", reflect.TypeFor[wire.ListAttachmentsResult]()},
 	{"wire.ListAttributeSetsArgs", reflect.TypeFor[wire.ListAttributeSetsArgs]()},
 	{"wire.ListAttributeSetsResult", reflect.TypeFor[wire.ListAttributeSetsResult]()},
-	{"wire.ListAttributesArgs", reflect.TypeFor[wire.ListAttributesArgs]()},
-	{"wire.ListAttributesResult", reflect.TypeFor[wire.ListAttributesResult]()},
-	{"wire.ListBindingsResult", reflect.TypeFor[wire.ListBindingsResult]()},
-	{"wire.ListBlockDefinitionsResult", reflect.TypeFor[wire.ListBlockDefinitionsResult]()},
-	{"wire.ListBlockInstancesResult", reflect.TypeFor[wire.ListBlockInstancesResult]()},
-	{"wire.ListBrowserPanesResult", reflect.TypeFor[wire.ListBrowserPanesResult]()},
-	{"wire.ListClientApplicationsResult", reflect.TypeFor[wire.ListClientApplicationsResult]()},
-	{"wire.ListClientGraphicsResult", reflect.TypeFor[wire.ListClientGraphicsResult]()},
 }

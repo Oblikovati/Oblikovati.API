@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup3 = []fixtureType{
+	{"types.DimensionDisplayType", reflect.TypeFor[types.DimensionDisplayType]()},
+	{"types.DimensionTolerance", reflect.TypeFor[types.DimensionTolerance]()},
+	{"types.DimensionToleranceType", reflect.TypeFor[types.DimensionToleranceType]()},
+	{"types.DimensionUnit", reflect.TypeFor[types.DimensionUnit]()},
+	{"types.DirectEditOperationType", reflect.TypeFor[types.DirectEditOperationType]()},
+	{"types.DisplayModeEnum", reflect.TypeFor[types.DisplayModeEnum]()},
+	{"types.DisplayModeSourceTypeEnum", reflect.TypeFor[types.DisplayModeSourceTypeEnum]()},
+	{"types.DisplayQualityEnum", reflect.TypeFor[types.DisplayQualityEnum]()},
 	{"types.DisplaySeparateColorsTypeEnum", reflect.TypeFor[types.DisplaySeparateColorsTypeEnum]()},
 	{"types.DisplayTransformBehaviorEnum", reflect.TypeFor[types.DisplayTransformBehaviorEnum]()},
 	{"types.DockMergeMode", reflect.TypeFor[types.DockMergeMode]()},
@@ -81,12 +89,4 @@ var fixtureGroup3 = []fixtureType{
 	{"types.MassPropertiesAccuracy", reflect.TypeFor[types.MassPropertiesAccuracy]()},
 	{"types.MateConstraintSolutionType", reflect.TypeFor[types.MateConstraintSolutionType]()},
 	{"types.MaterialRemoval", reflect.TypeFor[types.MaterialRemoval]()},
-	{"types.Matrix", reflect.TypeFor[types.Matrix]()},
-	{"types.Matrix2d", reflect.TypeFor[types.Matrix2d]()},
-	{"types.MeasureType", reflect.TypeFor[types.MeasureType]()},
-	{"types.Mechanical", reflect.TypeFor[types.Mechanical]()},
-	{"types.MeshResolution", reflect.TypeFor[types.MeshResolution]()},
-	{"types.MessageSeverity", reflect.TypeFor[types.MessageSeverity]()},
-	{"types.MiniToolbarControlKind", reflect.TypeFor[types.MiniToolbarControlKind]()},
-	{"types.ModalNavigationKind", reflect.TypeFor[types.ModalNavigationKind]()},
 }

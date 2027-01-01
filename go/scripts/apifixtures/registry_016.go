@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup16 = []fixtureType{
+	{"wire.ReferenceKeysResult", reflect.TypeFor[wire.ReferenceKeysResult]()},
+	{"wire.RegionPropertiesArgs", reflect.TypeFor[wire.RegionPropertiesArgs]()},
+	{"wire.RegionPropertiesResult", reflect.TypeFor[wire.RegionPropertiesResult]()},
+	{"wire.RegisterBalloonTipArgs", reflect.TypeFor[wire.RegisterBalloonTipArgs]()},
+	{"wire.RegisterClientApplicationArgs", reflect.TypeFor[wire.RegisterClientApplicationArgs]()},
+	{"wire.RegisterClientApplicationResult", reflect.TypeFor[wire.RegisterClientApplicationResult]()},
+	{"wire.RegisterColorMapperArgs", reflect.TypeFor[wire.RegisterColorMapperArgs]()},
+	{"wire.RegisterDocumentSubTypeArgs", reflect.TypeFor[wire.RegisterDocumentSubTypeArgs]()},
 	{"wire.RegisterEnvironmentArgs", reflect.TypeFor[wire.RegisterEnvironmentArgs]()},
 	{"wire.RegisterHelpContextArgs", reflect.TypeFor[wire.RegisterHelpContextArgs]()},
 	{"wire.RegisterParallelEnvironmentArgs", reflect.TypeFor[wire.RegisterParallelEnvironmentArgs]()},
@@ -81,12 +89,4 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.SetChordArgs", reflect.TypeFor[wire.SetChordArgs]()},
 	{"wire.SetClientGraphicsArgs", reflect.TypeFor[wire.SetClientGraphicsArgs]()},
 	{"wire.SetClientGraphicsResult", reflect.TypeFor[wire.SetClientGraphicsResult]()},
-	{"wire.SetClientGraphicsVisibleArgs", reflect.TypeFor[wire.SetClientGraphicsVisibleArgs]()},
-	{"wire.SetClippingPlanesArgs", reflect.TypeFor[wire.SetClippingPlanesArgs]()},
-	{"wire.SetColorSchemeArgs", reflect.TypeFor[wire.SetColorSchemeArgs]()},
-	{"wire.SetCommandStateArgs", reflect.TypeFor[wire.SetCommandStateArgs]()},
-	{"wire.SetConstraintLimitsArgs", reflect.TypeFor[wire.SetConstraintLimitsArgs]()},
-	{"wire.SetConstraintValueArgs", reflect.TypeFor[wire.SetConstraintValueArgs]()},
-	{"wire.SetContextMenuArgs", reflect.TypeFor[wire.SetContextMenuArgs]()},
-	{"wire.SetDimensionInspectionArgs", reflect.TypeFor[wire.SetDimensionInspectionArgs]()},
 }

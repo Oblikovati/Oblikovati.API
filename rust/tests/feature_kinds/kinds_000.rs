@@ -11,6 +11,15 @@ fn align_surface() {
 }
 
 #[test]
+fn attach() {
+    use oblikovati_api::wire::featureargs::Arg;
+    assert_eq!(
+        oblikovati_api::wire::featureargs::Attach::default().kind(),
+        "attach"
+    );
+}
+
+#[test]
 fn bend_part() {
     use oblikovati_api::wire::featureargs::Arg;
     assert_eq!(
@@ -101,6 +110,15 @@ fn convert_to_base_feature() {
 }
 
 #[test]
+fn copy_object() {
+    use oblikovati_api::wire::featureargs::Arg;
+    assert_eq!(
+        oblikovati_api::wire::featureargs::CopyObject::default().kind(),
+        "copyObject"
+    );
+}
+
+#[test]
 fn core_cavity() {
     use oblikovati_api::wire::featureargs::Arg;
     assert_eq!(
@@ -164,6 +182,15 @@ fn delete_face() {
 }
 
 #[test]
+fn detach() {
+    use oblikovati_api::wire::featureargs::Arg;
+    assert_eq!(
+        oblikovati_api::wire::featureargs::Detach::default().kind(),
+        "detach"
+    );
+}
+
+#[test]
 fn direct_edit() {
     use oblikovati_api::wire::featureargs::Arg;
     assert_eq!(
@@ -178,6 +205,24 @@ fn draft() {
     assert_eq!(
         oblikovati_api::wire::featureargs::Draft::default().kind(),
         "draft"
+    );
+}
+
+#[test]
+fn duplicate_mirror() {
+    use oblikovati_api::wire::featureargs::Arg;
+    assert_eq!(
+        oblikovati_api::wire::featureargs::DuplicateMirror::default().kind(),
+        "duplicateMirror"
+    );
+}
+
+#[test]
+fn duplicate_object() {
+    use oblikovati_api::wire::featureargs::Arg;
+    assert_eq!(
+        oblikovati_api::wire::featureargs::DuplicateObject::default().kind(),
+        "duplicateObject"
     );
 }
 
@@ -403,50 +448,5 @@ fn freeform_sphere() {
     assert_eq!(
         oblikovati_api::wire::featureargs::FreeformSphere::default().kind(),
         "freeformSphere"
-    );
-}
-
-#[test]
-fn freeform_subdivide() {
-    use oblikovati_api::wire::featureargs::Arg;
-    assert_eq!(
-        oblikovati_api::wire::featureargs::FreeformSubdivide::default().kind(),
-        "freeformSubdivide"
-    );
-}
-
-#[test]
-fn freeform_sweep() {
-    use oblikovati_api::wire::featureargs::Arg;
-    assert_eq!(
-        oblikovati_api::wire::featureargs::FreeformSweep::default().kind(),
-        "freeformSweep"
-    );
-}
-
-#[test]
-fn freeform_thicken() {
-    use oblikovati_api::wire::featureargs::Arg;
-    assert_eq!(
-        oblikovati_api::wire::featureargs::FreeformThicken::default().kind(),
-        "freeformThicken"
-    );
-}
-
-#[test]
-fn freeform_torus() {
-    use oblikovati_api::wire::featureargs::Arg;
-    assert_eq!(
-        oblikovati_api::wire::featureargs::FreeformTorus::default().kind(),
-        "freeformTorus"
-    );
-}
-
-#[test]
-fn freeform_weld_vertices() {
-    use oblikovati_api::wire::featureargs::Arg;
-    assert_eq!(
-        oblikovati_api::wire::featureargs::FreeformWeldVertices::default().kind(),
-        "freeformWeldVertices"
     );
 }

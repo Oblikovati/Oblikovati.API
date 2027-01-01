@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup4 = []fixtureType{
+	{"types.Matrix", reflect.TypeFor[types.Matrix]()},
+	{"types.Matrix2d", reflect.TypeFor[types.Matrix2d]()},
+	{"types.MeasureType", reflect.TypeFor[types.MeasureType]()},
+	{"types.Mechanical", reflect.TypeFor[types.Mechanical]()},
+	{"types.MeshResolution", reflect.TypeFor[types.MeshResolution]()},
+	{"types.MessageSeverity", reflect.TypeFor[types.MessageSeverity]()},
+	{"types.MiniToolbarControlKind", reflect.TypeFor[types.MiniToolbarControlKind]()},
+	{"types.ModalNavigationKind", reflect.TypeFor[types.ModalNavigationKind]()},
 	{"types.ModelDiameterFromThread", reflect.TypeFor[types.ModelDiameterFromThread]()},
 	{"types.ModelStatePropertyKey", reflect.TypeFor[types.ModelStatePropertyKey]()},
 	{"types.ModelStateTableColumnKind", reflect.TypeFor[types.ModelStateTableColumnKind]()},
@@ -81,12 +89,4 @@ var fixtureGroup4 = []fixtureType{
 	{"types.SketchFormatModes", reflect.TypeFor[types.SketchFormatModes]()},
 	{"types.SketchInferenceScope", reflect.TypeFor[types.SketchInferenceScope]()},
 	{"types.SketchInferenceTypes", reflect.TypeFor[types.SketchInferenceTypes]()},
-	{"types.SketchLineType", reflect.TypeFor[types.SketchLineType]()},
-	{"types.SketchMoveDimensionPolicy", reflect.TypeFor[types.SketchMoveDimensionPolicy]()},
-	{"types.SketchMoveGeometricPolicy", reflect.TypeFor[types.SketchMoveGeometricPolicy]()},
-	{"types.SketchPatternKind", reflect.TypeFor[types.SketchPatternKind]()},
-	{"types.SketchPointInferenceKind", reflect.TypeFor[types.SketchPointInferenceKind]()},
-	{"types.SketchRelaxTypes", reflect.TypeFor[types.SketchRelaxTypes]()},
-	{"types.SketchSettings", reflect.TypeFor[types.SketchSettings]()},
-	{"types.SketchTextField", reflect.TypeFor[types.SketchTextField]()},
 }

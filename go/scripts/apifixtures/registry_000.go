@@ -10,6 +10,7 @@ import (
 
 var fixtureGroup0 = []fixtureType{
 	{"featureargs.AlignSurface", reflect.TypeFor[featureargs.AlignSurface]()},
+	{"featureargs.Attach", reflect.TypeFor[featureargs.Attach]()},
 	{"featureargs.BendOptions", reflect.TypeFor[featureargs.BendOptions]()},
 	{"featureargs.BendPart", reflect.TypeFor[featureargs.BendPart]()},
 	{"featureargs.BlendCurve", reflect.TypeFor[featureargs.BlendCurve]()},
@@ -22,6 +23,7 @@ var fixtureGroup0 = []fixtureType{
 	{"featureargs.Combine", reflect.TypeFor[featureargs.Combine]()},
 	{"featureargs.ContourSections", reflect.TypeFor[featureargs.ContourSections]()},
 	{"featureargs.ConvertToBaseFeature", reflect.TypeFor[featureargs.ConvertToBaseFeature]()},
+	{"featureargs.CopyObject", reflect.TypeFor[featureargs.CopyObject]()},
 	{"featureargs.CoreCavity", reflect.TypeFor[featureargs.CoreCavity]()},
 	{"featureargs.CornerRoundEdgeSet", reflect.TypeFor[featureargs.CornerRoundEdgeSet]()},
 	{"featureargs.CurveEndpointSnap", reflect.TypeFor[featureargs.CurveEndpointSnap]()},
@@ -34,8 +36,11 @@ var fixtureGroup0 = []fixtureType{
 	{"featureargs.DatumLabel", reflect.TypeFor[featureargs.DatumLabel]()},
 	{"featureargs.Deform", reflect.TypeFor[featureargs.Deform]()},
 	{"featureargs.DeleteFace", reflect.TypeFor[featureargs.DeleteFace]()},
+	{"featureargs.Detach", reflect.TypeFor[featureargs.Detach]()},
 	{"featureargs.DirectEdit", reflect.TypeFor[featureargs.DirectEdit]()},
 	{"featureargs.Draft", reflect.TypeFor[featureargs.Draft]()},
+	{"featureargs.DuplicateMirror", reflect.TypeFor[featureargs.DuplicateMirror]()},
+	{"featureargs.DuplicateObject", reflect.TypeFor[featureargs.DuplicateObject]()},
 	{"featureargs.EditCurve", reflect.TypeFor[featureargs.EditCurve]()},
 	{"featureargs.EditMesh", reflect.TypeFor[featureargs.EditMesh]()},
 	{"featureargs.EditPointCurve", reflect.TypeFor[featureargs.EditPointCurve]()},
@@ -84,9 +89,4 @@ var fixtureGroup0 = []fixtureType{
 	{"featureargs.Lip", reflect.TypeFor[featureargs.Lip]()},
 	{"featureargs.Loft", reflect.TypeFor[featureargs.Loft]()},
 	{"featureargs.LoftAreaStop", reflect.TypeFor[featureargs.LoftAreaStop]()},
-	{"featureargs.LoftEnd", reflect.TypeFor[featureargs.LoftEnd]()},
-	{"featureargs.LoftRail", reflect.TypeFor[featureargs.LoftRail]()},
-	{"featureargs.LoftSection", reflect.TypeFor[featureargs.LoftSection]()},
-	{"featureargs.Mesh", reflect.TypeFor[featureargs.Mesh]()},
-	{"featureargs.MeshPointPair", reflect.TypeFor[featureargs.MeshPointPair]()},
 }
