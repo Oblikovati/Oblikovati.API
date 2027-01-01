@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup19 = []fixtureType{
+	{"wire.SolveSketch3DResult", reflect.TypeFor[wire.SolveSketch3DResult]()},
+	{"wire.SolveSketchResult", reflect.TypeFor[wire.SolveSketchResult]()},
+	{"wire.SplineHandleInfo", reflect.TypeFor[wire.SplineHandleInfo]()},
+	{"wire.StandardStyleInfo", reflect.TypeFor[wire.StandardStyleInfo]()},
+	{"wire.StandardStyleResult", reflect.TypeFor[wire.StandardStyleResult]()},
+	{"wire.StatusTextResult", reflect.TypeFor[wire.StatusTextResult]()},
+	{"wire.StringFromValueArgs", reflect.TypeFor[wire.StringFromValueArgs]()},
+	{"wire.StringResult", reflect.TypeFor[wire.StringResult]()},
 	{"wire.StrokeSetResult", reflect.TypeFor[wire.StrokeSetResult]()},
 	{"wire.StyleChangedEvent", reflect.TypeFor[wire.StyleChangedEvent]()},
 	{"wire.StyleLibrariesResult", reflect.TypeFor[wire.StyleLibrariesResult]()},
@@ -81,12 +89,4 @@ var fixtureGroup19 = []fixtureType{
 	{"wire.ViewFrameInfo", reflect.TypeFor[wire.ViewFrameInfo]()},
 	{"wire.ViewInfo", reflect.TypeFor[wire.ViewInfo]()},
 	{"wire.ViewResult", reflect.TypeFor[wire.ViewResult]()},
-	{"wire.ViewTabInfo", reflect.TypeFor[wire.ViewTabInfo]()},
-	{"wire.ViewportLegendSpec", reflect.TypeFor[wire.ViewportLegendSpec]()},
-	{"wire.ViewportPickedEvent", reflect.TypeFor[wire.ViewportPickedEvent]()},
-	{"wire.WebDialogChangedEvent", reflect.TypeFor[wire.WebDialogChangedEvent]()},
-	{"wire.WebDialogSpec", reflect.TypeFor[wire.WebDialogSpec]()},
-	{"wire.WireInfo", reflect.TypeFor[wire.WireInfo]()},
-	{"wire.WirePolyline", reflect.TypeFor[wire.WirePolyline]()},
-	{"wire.WireframeDisplayModeOptionsView", reflect.TypeFor[wire.WireframeDisplayModeOptionsView]()},
 }

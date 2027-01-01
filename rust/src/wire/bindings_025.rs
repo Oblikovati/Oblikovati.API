@@ -4,6 +4,104 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetWorkspaceLayoutArgs is the request of [MethodUISetWorkspaceLayout].\n```"]
+pub struct SetWorkspaceLayoutArgs {
+    pub layout: crate::wire::WorkspaceLayoutSpec => required("layout");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSettingsResult is the reply of getSettings/setSettings: the settings after the call.\n```"]
+pub struct SettingsResult {
+    pub settings: crate::wire::FlatPatternSettings => required("settings");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShadedDisplayModeOptionsView is the JSON shape of the shaded-mode sub-options — a member of\n[DisplayModeOptionsView].\n```"]
+pub struct ShadedDisplayModeOptionsView {
+    pub edge_display: bool => required("edgeDisplay");
+    pub edge_color: crate::types::Color => required("edgeColor");
+    pub silhouettes: bool => required("silhouettes");
+    pub transparency_type: crate::types::TransparencyTypeEnum => required("transparencyType");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShadowSettings is the JSON shape of the View's shadow toggles — the response of\n[MethodViewGetShadows] / [MethodViewSetShadows] and the request of the latter.\nDensity and Softness are in [0,1]. GroundShadow selects the ground-shadow style.\n```"]
+pub struct ShadowSettings {
+    pub ground_shadow: crate::types::GroundShadowEnum => required("groundShadow");
+    pub object_shadows: bool => required("objectShadows");
+    pub ambient_shadows: bool => required("ambientShadows");
+    pub density: f64 => finite("density");
+    pub softness: f64 => finite("softness");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSheetInfo is the JSON shape of one drawing sheet.\n```"]
+pub struct SheetInfo {
+    pub name: String => required("name");
+#[doc = "```text\ntypes.SheetSize spelling (\"a3\", \"custom\")\n```"]
+    pub size: String => required("size");
+#[doc = "```text\ntypes.SheetOrientation spelling\n```"]
+    pub orientation: String => required("orientation");
+#[doc = "```text\nlaid-out width (orientation applied)\n```"]
+    pub width_mm: f64 => finite("widthMm");
+#[doc = "```text\nlaid-out height\n```"]
+    pub height_mm: f64 => finite("heightMm");
+    pub active: bool => required("active");
+    pub has_border: bool => required("hasBorder");
+    pub has_title_block: bool => required("hasTitleBlock");
+#[doc = "```text\nSheet authoring (#1989). Revision is the sheet's revision string; BorderHZones/VZones report a\nzoned border's grid (0 ⇒ plain); TitleBlockLocation is the title block's corner.\n```"]
+    pub revision: String => omitted("revision", "crate::json::is_zero");
+    pub border_h_zones: i64 => omitted("borderHZones", "crate::json::is_zero");
+    pub border_v_zones: i64 => omitted("borderVZones", "crate::json::is_zero");
+    pub title_block_location: String => omitted("titleBlockLocation", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSheetMetalStyleInfo is the active sheet-metal rule, as reported by getStyle and accepted\n(field-by-field, omitempty = leave unchanged) by setStyle. Lengths are unit expressions\n(\"0.8 mm\", \"t*1.5\") so they stay parameter-backed end to end; KFactor is the neutral-axis\nratio used by the K-factor unfold method.\n```"]
+pub struct SheetMetalStyleInfo {
+    pub name: String => required("name");
+    pub thickness: String => required("thickness");
+    pub bend_radius: String => required("bendRadius");
+    pub relief_shape: String => required("reliefShape");
+    pub relief_width: String => required("reliefWidth");
+    pub relief_depth: String => required("reliefDepth");
+    pub mind_gap: String => required("minimumGap");
+    pub unfold_method: String => required("unfoldMethod");
+    pub k_factor: f64 => finite("kFactor");
+#[doc = "```text\nreported convenience; not an input\n```"]
+    pub bend_allowance: f64 => omitted_finite("bendAllowance", "crate::json::is_zero");
+#[doc = "```text\nThe CORNER relief is a separate property from the bend relief above: it is the cut made\nwhere two flanges meet, with its own shape, size and placement, plus a distinct shape and\nsize for the three-bend corner (#1960). The reference CAD API's Default style trims the corner to the\nbend at four times the thickness, and rounds a three-bend corner at the bend radius.\n```"]
+    pub corner_relief_shape: String => omitted("cornerReliefShape", "crate::json::is_zero");
+    pub corner_relief_size: String => omitted("cornerReliefSize", "crate::json::is_zero");
+    pub corner_relief_placement: String => omitted("cornerReliefPlacement", "crate::json::is_zero");
+    pub three_bend_relief_shape: String => omitted("threeBendReliefShape", "crate::json::is_zero");
+    pub three_bend_relief_size: String => omitted("threeBendReliefSize", "crate::json::is_zero");
+#[doc = "```text\nBendTransition is how the material is shaped where a bend zone runs into the face beside it\n(#1959): \"none\" (default), \"intersection\", \"straightLine\", \"arc\" or \"trimToBend\".\nBendTransitionArcRadius sizes the arc form.\n```"]
+    pub bend_transition: String => omitted("bendTransition", "crate::json::is_zero");
+    pub bend_transition_arc_radius: String => omitted("bendTransitionArcRadius", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSheetMetalStyleResult is the reply of getStyle/setStyle: the active rule after the call.\n```"]
+pub struct SheetMetalStyleResult {
+    pub style: crate::wire::SheetMetalStyleInfo => required("style");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSheetResult is the response of the methods for one sheet, such as [MethodDrawingAddSheet],\n[MethodDrawingSetActiveSheet], and [MethodDrawingEditSheet]: the affected sheet.\n[MethodDrawingCopySheet] gives the source sheet, and [MethodDrawingPasteSheet] the new sheet.\n```"]
+pub struct SheetResult {
+    pub sheet: crate::wire::SheetInfo => required("sheet");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nShowBalloonTipArgs is the request of [MethodBalloonTipShow].\n```"]
 pub struct ShowBalloonTipArgs {
     pub id: String => required("id");
@@ -357,106 +455,5 @@ pub struct SketchOptionsView {
     pub snap_to_grid: bool => required("snapToGrid");
 #[doc = "```text\nAutoProjectOrigin projects the part's origin centre point into every newly created\nsketch, giving it an anchor to constrain against at (0,0). On by default, so a client\nthat means to leave it alone must round-trip the value it read from getGroup rather\nthan send a zero SketchOptionsView (#2016).\n```"]
     pub auto_project_origin: bool => required("autoProjectOrigin");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchOrientation fixes a new sketch's in-plane coordinate frame to a reference axis —\nthe reference CAD API's PlanarSketches.AddWithOrientation(AxisEntity, NaturalAxisDirection, AxisIsX,\nOrigin). Axis is the reference whose direction, projected into the sketch plane, becomes\none of the sketch axes; the other is the plane normal crossed with it (right-handed). The\nprojection must be non-degenerate — the axis may not be perpendicular to the plane.\n\nExample: to sketch a meridian on a plane built through the Z axis at an angle, set\nAxis:\"origin/axis/z\", AxisIsX:false — the sketch's Y then runs along +Z (axial) and X\nruns radially, so the same (radius, axial) profile drawn on XZ works unchanged.\n```"]
-pub struct SketchOrientation {
-#[doc = "```text\nAxis is the reference axis whose in-plane projection fixes a sketch axis: an origin\naxis constant (types.WorkRefZAxis …), a work-axis ref, or a linear-edge ref.\n```"]
-    pub axis: String => required("axis");
-#[doc = "```text\nAxisIsX selects which sketch axis the projected reference becomes: X (true) or Y\n(false). The reference CAD API's AxisIsX.\n```"]
-    pub axis_is_x: bool => omitted("axisIsX", "crate::json::is_zero");
-#[doc = "```text\nReverse uses the reference direction reversed (the reference CAD API's NaturalAxisDirection=false).\n```"]
-    pub reverse: bool => omitted("reverse", "crate::json::is_zero");
-#[doc = "```text\nOrigin optionally sets the sketch origin [x,y,z] in cm; empty keeps the plane origin.\n```"]
-    pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchRectangleArgs is the request of [MethodSketchRectangle]: a closed rectangle\nfrom the sketch origin to (Width, Height), each a unit-bearing expression\n(e.g. \"40 mm\").\n```"]
-pub struct SketchRectangleArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub width: String => required("width");
-    pub height: String => required("height");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchRectangleResult is the response of [MethodSketchRectangle]: the sketch index\nand its resulting profile count.\n```"]
-pub struct SketchRectangleResult {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub profiles: i64 => required("profiles");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchReferenceKeyResult is the response of [MethodSketchReferenceKey]: the persistent\nreference key of the sketch addressed by [SketchArgs.SketchIndex].\n```"]
-pub struct SketchReferenceKeyResult {
-    pub reference_key: String => required("referenceKey");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchSettingsResult is the response of [MethodDocumentGetSketchSettings] and\n[MethodDocumentSetSketchSettings]: the document's current sketch settings.\n```"]
-pub struct SketchSettingsResult {
-    pub settings: crate::types::SketchSettings => required("settings");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchTextResult is the response of [MethodSketchGetText] (and of [MethodSketchEditText]):\nthe entity id plus its stored text style, including any linked field placeholders.\n```"]
-pub struct SketchTextResult {
-    pub entity_id: u64 => required("entityId");
-    pub style: crate::types::SketchTextStyle => required("style");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSlotRepick re-points the work plane's reference Slot at a new reference Ref — an origin\nconstant (types.WorkRefXYPlane …), a ref returned by List, or a face key. Slot is the\n[WorkPlaneRefSlot] index.\n```"]
-pub struct SlotRepick {
-    pub slot: i64 => required("slot");
-    pub ref_: String => required("ref");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSnapConstraintArgs is the request of [MethodAssemblyConstraintsSnap]: \"grip snap\" — pick a\ngeometry A on the component to move and a target geometry B on another component, and the host\nINFERS the assembly constraint that snaps A onto B (planar faces → mate or flush; cylinder axes →\ninsert; an axis pair → mate; plane + cylinder → tangent; a point → coincident mate), creates it at\noffset 0, and re-solves so the part jumps into place. Prefer overrides the inference with an\n[types.AssemblyConstraintType] wire spelling (\"mate\"|\"flush\"|\"insert\"|\"tangent\"); \"\" ⇒ auto. The\nreply is the usual [ConstraintResult]; its Constraint.Type is the inferred (or preferred) kind.\n```"]
-pub struct SnapConstraintArgs {
-    pub a: crate::wire::ConstraintGeomRef => required("a");
-    pub b: crate::wire::ConstraintGeomRef => required("b");
-    pub prefer: String => omitted("prefer", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSolveSketch3DResult is the response of [MethodSketch3DSolve]: remaining DOF, a status\nstring (\"well\" | \"under\" | \"over\"), whether the Newton/LM iteration converged, and\nthe resulting health.\n```"]
-pub struct SolveSketch3DResult {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub dof: i64 => required("dof");
-    pub status: String => required("status");
-    pub converged: bool => required("converged");
-    pub healthy: bool => required("healthy");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSolveSketchResult is the response of [MethodSketchSolve]: the solve outcome —\nremaining DOF, a status string (\"well\" | \"under\" | \"over\"), whether the Newton/LM\niteration converged, and the resulting health.\n```"]
-pub struct SolveSketchResult {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub dof: i64 => required("dof");
-    pub status: String => required("status");
-    pub converged: bool => required("converged");
-    pub healthy: bool => required("healthy");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSplineHandleInfo is the response of [MethodSketchSetSplineHandle] and\n[MethodSketch3DSetSplineHandle]: the handle's session id (0 when the call\ndeactivated it), its current tangent direction and weight.\n```"]
-pub struct SplineHandleInfo {
-    pub handle_id: u64 => omitted("handleId", "crate::json::is_zero");
-    pub tangent: Option<Vec<f64>> => omitted_finite("tangent", "crate::json::slice_is_empty");
-    pub weight: f64 => omitted_finite("weight", "crate::json::is_zero");
 }
 }

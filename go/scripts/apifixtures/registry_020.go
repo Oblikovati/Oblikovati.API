@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup20 = []fixtureType{
+	{"wire.ViewTabInfo", reflect.TypeFor[wire.ViewTabInfo]()},
+	{"wire.ViewportLegendSpec", reflect.TypeFor[wire.ViewportLegendSpec]()},
+	{"wire.ViewportPickedEvent", reflect.TypeFor[wire.ViewportPickedEvent]()},
+	{"wire.WebDialogChangedEvent", reflect.TypeFor[wire.WebDialogChangedEvent]()},
+	{"wire.WebDialogSpec", reflect.TypeFor[wire.WebDialogSpec]()},
+	{"wire.WireInfo", reflect.TypeFor[wire.WireInfo]()},
+	{"wire.WirePolyline", reflect.TypeFor[wire.WirePolyline]()},
+	{"wire.WireframeDisplayModeOptionsView", reflect.TypeFor[wire.WireframeDisplayModeOptionsView]()},
 	{"wire.WorkAxisInfo", reflect.TypeFor[wire.WorkAxisInfo]()},
 	{"wire.WorkPlaneInfo", reflect.TypeFor[wire.WorkPlaneInfo]()},
 	{"wire.WorkPlaneRefSlot", reflect.TypeFor[wire.WorkPlaneRefSlot]()},

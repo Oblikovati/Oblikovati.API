@@ -175,6 +175,24 @@ fn documents_get_end_of_part() {
 }
 
 #[test]
+fn documents_get_modeling_settings() {
+    let args: oblikovati_api::wire::GetModelingSettingsArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_DOCUMENT_GET_MODELING_SETTINGS,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client
+            .documents()
+            .get_modeling_settings(&args)
+            .unwrap_err()
+            .0,
+        "recorded"
+    );
+}
+
+#[test]
 fn documents_get_property() {
     let args: oblikovati_api::wire::GetPropertyArgs = Default::default();
     let fake = super::super::RecordingCaller::new(
@@ -249,12 +267,4 @@ fn documents_interests() {
         client.documents().interests(&args).unwrap_err().0,
         "recorded"
     );
-}
-
-#[test]
-fn documents_list() {
-    let fake =
-        super::super::RecordingCaller::new(oblikovati_api::wire::METHOD_DOCUMENTS_LIST, Vec::new());
-    let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(client.documents().list().unwrap_err().0, "recorded");
 }

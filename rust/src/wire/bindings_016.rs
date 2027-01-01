@@ -3,6 +3,24 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_DOCUMENT_SET_MODELING_SETTINGS: &str = "document.setModelingSettings";
+
+pub const METHOD_DOCUMENT_SET_SKETCH_SETTINGS: &str = "document.setSketchSettings";
+
+pub const METHOD_DOCUMENTS_ACTIVATE: &str = "documents.activate";
+
+pub const METHOD_DOCUMENTS_ADD_ATTACHMENT: &str = "documents.addAttachment";
+
+pub const METHOD_DOCUMENTS_ADD_INTEREST: &str = "documents.addInterest";
+
+pub const METHOD_DOCUMENTS_BATCH_SAVE: &str = "documents.batchSave";
+
+pub const METHOD_DOCUMENTS_CLOSE: &str = "documents.close";
+
+pub const METHOD_DOCUMENTS_CLOSE_ALL: &str = "documents.closeAll";
+
+pub const METHOD_DOCUMENTS_CREATE: &str = "documents.create";
+
 pub const METHOD_DOCUMENTS_EXPORT: &str = "documents.export";
 
 pub const METHOD_DOCUMENTS_GET_PROPERTY: &str = "documents.getProperty";
@@ -444,21 +462,3 @@ pub const METHOD_MODEL_STATES_SET_TABLE: &str = "modelStates.setTable";
 pub const METHOD_MODEL_STATES_VERIFY_TABLE: &str = "modelStates.verifyTable";
 
 pub const METHOD_MODEL_TREE: &str = "model.tree";
-
-pub const METHOD_OBJECT_TRANSFORMS_GET: &str = "objectTransforms.get";
-
-pub const METHOD_OPTIONS_GET_GROUP: &str = "options.getGroup";
-
-pub const METHOD_OPTIONS_LIST_GROUPS: &str = "options.listGroups";
-
-pub const METHOD_OPTIONS_SET_GROUP: &str = "options.setGroup";
-
-pub const METHOD_PARAMETERS_ADD: &str = "parameters.add";
-
-pub const METHOD_PARAMETERS_CONVERT: &str = "parameters.convert";
-
-pub const METHOD_PARAMETERS_DELETE: &str = "parameters.delete";
-
-pub const METHOD_PARAMETERS_DEPENDENTS: &str = "parameters.dependents";
-
-pub const METHOD_PARAMETERS_DERIVED_TABLES_ADD: &str = "parameters.derivedTables.add";

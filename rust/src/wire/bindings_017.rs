@@ -3,6 +3,26 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_OBJECT_TRANSFORMS_GET: &str = "objectTransforms.get";
+
+pub const METHOD_OBJECT_TRANSFORMS_SET: &str = "objectTransforms.set";
+
+pub const METHOD_OPTIONS_GET_GROUP: &str = "options.getGroup";
+
+pub const METHOD_OPTIONS_LIST_GROUPS: &str = "options.listGroups";
+
+pub const METHOD_OPTIONS_SET_GROUP: &str = "options.setGroup";
+
+pub const METHOD_PARAMETERS_ADD: &str = "parameters.add";
+
+pub const METHOD_PARAMETERS_CONVERT: &str = "parameters.convert";
+
+pub const METHOD_PARAMETERS_DELETE: &str = "parameters.delete";
+
+pub const METHOD_PARAMETERS_DEPENDENTS: &str = "parameters.dependents";
+
+pub const METHOD_PARAMETERS_DERIVED_TABLES_ADD: &str = "parameters.derivedTables.add";
+
 pub const METHOD_PARAMETERS_DERIVED_TABLES_DELETE: &str = "parameters.derivedTables.delete";
 
 pub const METHOD_PARAMETERS_DERIVED_TABLES_LIST: &str = "parameters.derivedTables.list";
@@ -344,6 +364,10 @@ pub const METHOD_STYLES_LIST_LIBRARIES: &str = "styles.listLibraries";
 
 pub const METHOD_STYLES_SET: &str = "styles.set";
 
+pub const METHOD_SURFACES_GET_PATCH_PRECISION: &str = "surfaces.getPatchPrecision";
+
+pub const METHOD_SURFACES_SET_PATCH_PRECISION: &str = "surfaces.setPatchPrecision";
+
 pub const METHOD_SYMMETRY_GET: &str = "symmetry.get";
 
 pub const METHOD_SYMMETRY_REALIZE: &str = "symmetry.realize";
@@ -438,27 +462,3 @@ pub const METHOD_UNITS_GET_TYPE_FROM_STRING: &str = "units.getTypeFromString";
 pub const METHOD_UNITS_GET_VALUE_FROM_EXPRESSION: &str = "units.getValueFromExpression";
 
 pub const METHOD_UNITS_IS_EXPRESSION_VALID: &str = "units.isExpressionValid";
-
-pub const METHOD_VIEW_GET_CAMERA: &str = "view.getCamera";
-
-pub const METHOD_VIEW_GET_CLIPPING_PLANES: &str = "view.getClippingPlanes";
-
-pub const METHOD_VIEW_GET_DISPLAY_MODE: &str = "view.getDisplayMode";
-
-pub const METHOD_VIEW_GET_SHADOWS: &str = "view.getShadows";
-
-pub const METHOD_VIEW_LIST_DISPLAY_MODES: &str = "view.listDisplayModes";
-
-pub const METHOD_VIEW_SET_CAMERA: &str = "view.setCamera";
-
-pub const METHOD_VIEW_SET_CLIPPING_PLANES: &str = "view.setClippingPlanes";
-
-pub const METHOD_VIEW_SET_DISPLAY_MODE: &str = "view.setDisplayMode";
-
-pub const METHOD_VIEW_SET_ORIENTATION: &str = "view.setOrientation";
-
-pub const METHOD_VIEW_SET_SHADOWS: &str = "view.setShadows";
-
-pub const METHOD_VIEWPORT_CAPTURE: &str = "viewport.capture";
-
-pub const METHOD_VIEWPORT_CAPTURE_WINDOW: &str = "viewport.captureWindow";

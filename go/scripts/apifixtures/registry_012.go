@@ -38,7 +38,9 @@ var fixtureGroup12 = []fixtureType{
 	{"wire.GetDisplaySettingsArgs", reflect.TypeFor[wire.GetDisplaySettingsArgs]()},
 	{"wire.GetFileArgs", reflect.TypeFor[wire.GetFileArgs]()},
 	{"wire.GetMarkingMenuArgs", reflect.TypeFor[wire.GetMarkingMenuArgs]()},
+	{"wire.GetModelingSettingsArgs", reflect.TypeFor[wire.GetModelingSettingsArgs]()},
 	{"wire.GetOptionGroupArgs", reflect.TypeFor[wire.GetOptionGroupArgs]()},
+	{"wire.GetPatchPrecisionArgs", reflect.TypeFor[wire.GetPatchPrecisionArgs]()},
 	{"wire.GetPropertyArgs", reflect.TypeFor[wire.GetPropertyArgs]()},
 	{"wire.GetSketchSettingsArgs", reflect.TypeFor[wire.GetSketchSettingsArgs]()},
 	{"wire.GetStyleArgs", reflect.TypeFor[wire.GetStyleArgs]()},
@@ -87,6 +89,4 @@ var fixtureGroup12 = []fixtureType{
 	{"wire.LODInfo", reflect.TypeFor[wire.LODInfo]()},
 	{"wire.LODResult", reflect.TypeFor[wire.LODResult]()},
 	{"wire.LODsResult", reflect.TypeFor[wire.LODsResult]()},
-	{"wire.LanguageInfoResult", reflect.TypeFor[wire.LanguageInfoResult]()},
-	{"wire.LayoutResult", reflect.TypeFor[wire.LayoutResult]()},
 }

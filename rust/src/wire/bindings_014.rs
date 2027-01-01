@@ -4,6 +4,20 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nListPointCloudsResult is the response of [MethodPointCloudsList].\n```"]
+pub struct ListPointCloudsResult {
+    pub point_clouds: Option<Vec<crate::wire::PointCloudInfo>> => required("pointClouds");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListProfiles3DResult is the response of [MethodSketch3DProfiles].\n```"]
+pub struct ListProfiles3DResult {
+    pub profiles: Option<Vec<crate::wire::Profile3DInfo>> => required("profiles");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nListProfilesResult is the response of [MethodSketchProfiles].\n```"]
 pub struct ListProfilesResult {
     pub profiles: Option<Vec<crate::wire::ProfileInfo>> => required("profiles");
@@ -448,17 +462,3 @@ pub const METHOD_ADD_INS_DEACTIVATE: &str = "addins.deactivate";
 pub const METHOD_ADD_INS_GET: &str = "addins.get";
 
 pub const METHOD_ADD_INS_LIST: &str = "addins.list";
-
-pub const METHOD_ADD_INS_SET_LOAD_BEHAVIOR: &str = "addins.setLoadBehavior";
-
-pub const METHOD_ANALYSIS_CHECK_MODEL: &str = "analysis.checkModel";
-
-pub const METHOD_ANALYSIS_CONTACT: &str = "analysis.contact";
-
-pub const METHOD_ANALYSIS_CONTINUITY: &str = "analysis.continuity";
-
-pub const METHOD_ANALYSIS_MASS_PROPERTIES: &str = "analysis.massProperties";
-
-pub const METHOD_ANALYSIS_MEASURE: &str = "analysis.measure";
-
-pub const METHOD_ANALYSIS_MODEL_HEALTH: &str = "analysis.modelHealth";

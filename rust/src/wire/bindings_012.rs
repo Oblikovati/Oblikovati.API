@@ -18,9 +18,24 @@ pub struct GetMarkingMenuArgs {
 }
 
 generated_dto! {
+#[doc = "```text\nGetModelingSettingsArgs is the request of [MethodDocumentGetModelingSettings] (Document 0 ⇒\nactive).\n```"]
+pub struct GetModelingSettingsArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nGetOptionGroupArgs is the request of [MethodOptionsGetGroup].\n```"]
 pub struct GetOptionGroupArgs {
     pub group: String => required("group");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetPatchPrecisionArgs is the request of [MethodSurfacesGetPatchPrecision] (Document 0 ⇒\nactive). Empty BodyKeys means all bodies.\n```"]
+pub struct GetPatchPrecisionArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
 }
 }
 
@@ -446,19 +461,5 @@ pub struct JointInfo {
     pub origin_one_y_offset: f64 => omitted_finite("originOneYOffset", "crate::json::is_zero");
     pub origin_two_x_offset: f64 => omitted_finite("originTwoXOffset", "crate::json::is_zero");
     pub origin_two_y_offset: f64 => omitted_finite("originTwoYOffset", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nJointLimits bounds a joint's driven values: a linear range (slider/cylindrical\ntranslation, cm) and an angular range (rotational/cylindrical rotation, radians). Each\nbound is independently optional.\n```"]
-pub struct JointLimits {
-    pub has_linear_min: bool => omitted("hasLinearMin", "crate::json::is_zero");
-    pub linear_min: f64 => omitted_finite("linearMin", "crate::json::is_zero");
-    pub has_linear_max: bool => omitted("hasLinearMax", "crate::json::is_zero");
-    pub linear_max: f64 => omitted_finite("linearMax", "crate::json::is_zero");
-    pub has_angular_min: bool => omitted("hasAngularMin", "crate::json::is_zero");
-    pub angular_min: f64 => omitted_finite("angularMin", "crate::json::is_zero");
-    pub has_angular_max: bool => omitted("hasAngularMax", "crate::json::is_zero");
-    pub angular_max: f64 => omitted_finite("angularMax", "crate::json::is_zero");
 }
 }

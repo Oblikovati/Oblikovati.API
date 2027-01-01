@@ -9,6 +9,8 @@ import (
 )
 
 var fixtureGroup14 = []fixtureType{
+	{"wire.LoadFullDocumentArgs", reflect.TypeFor[wire.LoadFullDocumentArgs]()},
+	{"wire.LocateUsingPointArgs", reflect.TypeFor[wire.LocateUsingPointArgs]()},
 	{"wire.LocateUsingPointResult", reflect.TypeFor[wire.LocateUsingPointResult]()},
 	{"wire.LocatedEntityInfo", reflect.TypeFor[wire.LocatedEntityInfo]()},
 	{"wire.LogLineSpec", reflect.TypeFor[wire.LogLineSpec]()},
@@ -73,6 +75,7 @@ var fixtureGroup14 = []fixtureType{
 	{"wire.ModelStateTableView", reflect.TypeFor[wire.ModelStateTableView]()},
 	{"wire.ModelStatesResult", reflect.TypeFor[wire.ModelStatesResult]()},
 	{"wire.ModelTreeResult", reflect.TypeFor[wire.ModelTreeResult]()},
+	{"wire.ModelingSettingsResult", reflect.TypeFor[wire.ModelingSettingsResult]()},
 	{"wire.MoveFreeformVerticesArgs", reflect.TypeFor[wire.MoveFreeformVerticesArgs]()},
 	{"wire.MoveSketchDimensionArgs", reflect.TypeFor[wire.MoveSketchDimensionArgs]()},
 	{"wire.MovedVertexReport", reflect.TypeFor[wire.MovedVertexReport]()},
@@ -86,7 +89,4 @@ var fixtureGroup14 = []fixtureType{
 	{"wire.NewOccurrencesResult", reflect.TypeFor[wire.NewOccurrencesResult]()},
 	{"wire.NormalDebugResult", reflect.TypeFor[wire.NormalDebugResult]()},
 	{"wire.OKResult", reflect.TypeFor[wire.OKResult]()},
-	{"wire.ObjectRefList", reflect.TypeFor[wire.ObjectRefList]()},
-	{"wire.ObjectRenamedEvent", reflect.TypeFor[wire.ObjectRenamedEvent]()},
-	{"wire.ObjectTransformInfo", reflect.TypeFor[wire.ObjectTransformInfo]()},
 }

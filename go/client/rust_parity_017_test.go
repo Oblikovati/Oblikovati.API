@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityPointCloudsDeleteCrop(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsDeleteCrop})
+	checkGoGroup(t, c, "PointClouds", "DeleteCrop")
+}
+
+func TestRustParityPointCloudsFitPlane(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsFitPlane})
+	checkGoGroup(t, c, "PointClouds", "FitPlane")
+}
+
+func TestRustParityPointCloudsFromModelSpace(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsFromModelSpace})
+	checkGoGroup(t, c, "PointClouds", "FromModelSpace")
+}
+
 func TestRustParityPointCloudsGet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPointCloudsGet})
 	checkGoGroup(t, c, "PointClouds", "Get")
@@ -142,19 +157,4 @@ func TestRustParitySheetMetalGetStyle(t *testing.T) {
 func TestRustParitySheetMetalSetStyle(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSheetMetalSetStyle})
 	checkGoGroup(t, c, "SheetMetal", "SetStyle")
-}
-
-func TestRustParitySheetMetalUnfold(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSheetMetalUnfold})
-	checkGoGroup(t, c, "SheetMetal", "Unfold")
-}
-
-func TestRustParitySketch3DAddConstraint(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DAddConstraint})
-	checkGoGroup(t, c, "Sketch3D", "AddConstraint")
-}
-
-func TestRustParitySketch3DAddDimension(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DAddDimension})
-	checkGoGroup(t, c, "Sketch3D", "AddDimension")
 }

@@ -17,3 +17,11 @@ func (c *Client) ObjectTransforms() ObjectTransforms { return ObjectTransforms{c
 func (o ObjectTransforms) Get(args wire.ObjectTransformsGetArgs) (wire.ObjectTransformsResult, error) {
 	return call[wire.ObjectTransformsResult](o.c, wire.MethodObjectTransformsGet, args)
 }
+
+// Set sets or centers the pivots, or sets the local axes, of the bodies of a part. No geometry moves.
+//
+// mcp:tool object_transforms_set
+// mcp:summary Set or center the rotate and scale pivots of bodies, or set their local axes (operation "setPivot"|"centerPivot"|"setLocalAxes"); no geometry moves.
+func (o ObjectTransforms) Set(args wire.ObjectTransformsSetArgs) (wire.ObjectTransformsResult, error) {
+	return call[wire.ObjectTransformsResult](o.c, wire.MethodObjectTransformsSet, args)
+}

@@ -9,6 +9,12 @@ import (
 )
 
 var fixtureGroup16 = []fixtureType{
+	{"wire.PositionalInfo", reflect.TypeFor[wire.PositionalInfo]()},
+	{"wire.PositionalResult", reflect.TypeFor[wire.PositionalResult]()},
+	{"wire.PositionalsResult", reflect.TypeFor[wire.PositionalsResult]()},
+	{"wire.PressKeyArgs", reflect.TypeFor[wire.PressKeyArgs]()},
+	{"wire.PressKeyResult", reflect.TypeFor[wire.PressKeyResult]()},
+	{"wire.ProblemEntityInfo", reflect.TypeFor[wire.ProblemEntityInfo]()},
 	{"wire.Profile3DInfo", reflect.TypeFor[wire.Profile3DInfo]()},
 	{"wire.ProfileInfo", reflect.TypeFor[wire.ProfileInfo]()},
 	{"wire.ProgressCancelledEvent", reflect.TypeFor[wire.ProgressCancelledEvent]()},
@@ -83,10 +89,4 @@ var fixtureGroup16 = []fixtureType{
 	{"wire.ScrollViewportResult", reflect.TypeFor[wire.ScrollViewportResult]()},
 	{"wire.SearchCommandsArgs", reflect.TypeFor[wire.SearchCommandsArgs]()},
 	{"wire.SearchCommandsResult", reflect.TypeFor[wire.SearchCommandsResult]()},
-	{"wire.SelectArgs", reflect.TypeFor[wire.SelectArgs]()},
-	{"wire.SelectionChangedEvent", reflect.TypeFor[wire.SelectionChangedEvent]()},
-	{"wire.SelectionResult", reflect.TypeFor[wire.SelectionResult]()},
-	{"wire.SetActiveSheetArgs", reflect.TypeFor[wire.SetActiveSheetArgs]()},
-	{"wire.SetAddInLoadBehaviorArgs", reflect.TypeFor[wire.SetAddInLoadBehaviorArgs]()},
-	{"wire.SetAliasArgs", reflect.TypeFor[wire.SetAliasArgs]()},
 }

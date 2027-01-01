@@ -9,6 +9,14 @@ import (
 )
 
 var fixtureGroup18 = []fixtureType{
+	{"wire.SetPointCloudDisplayModeArgs", reflect.TypeFor[wire.SetPointCloudDisplayModeArgs]()},
+	{"wire.SetPointCloudScaleArgs", reflect.TypeFor[wire.SetPointCloudScaleArgs]()},
+	{"wire.SetPointCloudTransformArgs", reflect.TypeFor[wire.SetPointCloudTransformArgs]()},
+	{"wire.SetPointCloudVisibleArgs", reflect.TypeFor[wire.SetPointCloudVisibleArgs]()},
+	{"wire.SetPositionalOverrideArgs", reflect.TypeFor[wire.SetPositionalOverrideArgs]()},
+	{"wire.SetPropertyArgs", reflect.TypeFor[wire.SetPropertyArgs]()},
+	{"wire.SetSettingsArgs", reflect.TypeFor[wire.SetSettingsArgs]()},
+	{"wire.SetSheetMetalStyleArgs", reflect.TypeFor[wire.SetSheetMetalStyleArgs]()},
 	{"wire.SetSheetRevisionArgs", reflect.TypeFor[wire.SetSheetRevisionArgs]()},
 	{"wire.SetSketch3DPropertyArgs", reflect.TypeFor[wire.SetSketch3DPropertyArgs]()},
 	{"wire.SetSketchCustomLineTypeArgs", reflect.TypeFor[wire.SetSketchCustomLineTypeArgs]()},
@@ -81,12 +89,4 @@ var fixtureGroup18 = []fixtureType{
 	{"wire.SketchTextResult", reflect.TypeFor[wire.SketchTextResult]()},
 	{"wire.SlotRepick", reflect.TypeFor[wire.SlotRepick]()},
 	{"wire.SnapConstraintArgs", reflect.TypeFor[wire.SnapConstraintArgs]()},
-	{"wire.SolveSketch3DResult", reflect.TypeFor[wire.SolveSketch3DResult]()},
-	{"wire.SolveSketchResult", reflect.TypeFor[wire.SolveSketchResult]()},
-	{"wire.SplineHandleInfo", reflect.TypeFor[wire.SplineHandleInfo]()},
-	{"wire.StandardStyleInfo", reflect.TypeFor[wire.StandardStyleInfo]()},
-	{"wire.StandardStyleResult", reflect.TypeFor[wire.StandardStyleResult]()},
-	{"wire.StatusTextResult", reflect.TypeFor[wire.StatusTextResult]()},
-	{"wire.StringFromValueArgs", reflect.TypeFor[wire.StringFromValueArgs]()},
-	{"wire.StringResult", reflect.TypeFor[wire.StringResult]()},
 }

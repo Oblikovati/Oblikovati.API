@@ -368,6 +368,36 @@ impl<T: super::Caller> Styles<'_, T> {
     }
 }
 
+/// Typed `Surfaces` calls over the shared API transport.
+pub struct Surfaces<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `Surfaces` API. Example: `client.surfaces()`.
+    pub fn surfaces(&self) -> Surfaces<'_, T> {
+        Surfaces(self)
+    }
+}
+impl<T: super::Caller> Surfaces<'_, T> {
+    /// Call `MethodSurfacesGetPatchPrecision` with the canonical request and response types.
+    /// Example: `client.surfaces().get_patch_precision(&args)`.
+    pub fn get_patch_precision(
+        &self,
+        args: &crate::wire::GetPatchPrecisionArgs,
+    ) -> Result<crate::wire::PatchPrecisionResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_SURFACES_GET_PATCH_PRECISION, Some(args))
+    }
+
+    /// Call `MethodSurfacesSetPatchPrecision` with the canonical request and response types.
+    /// Example: `client.surfaces().set_patch_precision(&args)`.
+    pub fn set_patch_precision(
+        &self,
+        args: &crate::wire::SetPatchPrecisionArgs,
+    ) -> Result<crate::wire::PatchPrecisionResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_SURFACES_SET_PATCH_PRECISION, Some(args))
+    }
+}
+
 /// Typed `Symmetry` calls over the shared API transport.
 pub struct Symmetry<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {
@@ -403,45 +433,5 @@ impl<T: super::Caller> Symmetry<'_, T> {
         args: &crate::wire::SymmetrySetArgs,
     ) -> Result<crate::wire::SymmetryState, crate::Error> {
         self.0.invoke(crate::wire::METHOD_SYMMETRY_SET, Some(args))
-    }
-}
-
-/// Typed `TaskPanels` calls over the shared API transport.
-pub struct TaskPanels<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `TaskPanels` API. Example: `client.task_panels()`.
-    pub fn task_panels(&self) -> TaskPanels<'_, T> {
-        TaskPanels(self)
-    }
-}
-impl<T: super::Caller> TaskPanels<'_, T> {
-    /// Call `MethodTaskPanelClose` with the canonical request and response types.
-    /// Example: `client.task_panels().close(&args)`.
-    pub fn close(
-        &self,
-        args: &crate::wire::CloseTaskPanelArgs,
-    ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_TASK_PANEL_CLOSE, Some(args))
-    }
-
-    /// Call `MethodTaskPanelShow` with the canonical request and response types.
-    /// Example: `client.task_panels().show(&args)`.
-    pub fn show(
-        &self,
-        args: &crate::wire::ShowTaskPanelArgs,
-    ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_TASK_PANEL_SHOW, Some(args))
-    }
-
-    /// Call `MethodTaskPanelUpdate` with the canonical request and response types.
-    /// Example: `client.task_panels().update(&args)`.
-    pub fn update(
-        &self,
-        args: &crate::wire::UpdateTaskPanelArgs,
-    ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_TASK_PANEL_UPDATE, Some(args))
     }
 }

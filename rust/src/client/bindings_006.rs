@@ -124,6 +124,18 @@ impl<T: super::Caller> Documents<'_, T> {
             .invoke(crate::wire::METHOD_DOCUMENT_GET_END_OF_PART, Some(args))
     }
 
+    /// Call `MethodDocumentGetModelingSettings` with the canonical request and response types.
+    /// Example: `client.documents().get_modeling_settings(&args)`.
+    pub fn get_modeling_settings(
+        &self,
+        args: &crate::wire::GetModelingSettingsArgs,
+    ) -> Result<crate::wire::ModelingSettingsResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DOCUMENT_GET_MODELING_SETTINGS,
+            Some(args),
+        )
+    }
+
     /// Call `MethodDocumentsGetProperty` with the canonical request and response types.
     /// Example: `client.documents().get_property(&args)`.
     pub fn get_property(
@@ -160,7 +172,9 @@ impl<T: super::Caller> Documents<'_, T> {
         self.0
             .invoke(crate::wire::METHOD_DOCUMENTS_HAS_INTEREST, Some(args))
     }
+}
 
+impl<T: super::Caller> super::Documents<'_, T> {
     /// Call `MethodDocumentsImport` with the canonical request and response types.
     /// Example: `client.documents().import(&args)`.
     pub fn import(
@@ -170,9 +184,7 @@ impl<T: super::Caller> Documents<'_, T> {
         self.0
             .invoke(crate::wire::METHOD_DOCUMENTS_IMPORT, Some(args))
     }
-}
 
-impl<T: super::Caller> super::Documents<'_, T> {
     /// Call `MethodDocumentsListInterests` with the canonical request and response types.
     /// Example: `client.documents().interests(&args)`.
     pub fn interests(
@@ -307,6 +319,20 @@ impl<T: super::Caller> super::Documents<'_, T> {
             .invoke(crate::wire::METHOD_DOCUMENT_SET_END_OF_PART, Some(args))
     }
 
+    /// Call `MethodDocumentSetModelingSettings` with the canonical request and response types.
+    /// Example: `client.documents().set_modeling_settings(&args)`.
+    pub fn set_modeling_settings(
+        &self,
+        args: &crate::wire::SetModelingSettingsArgs,
+    ) -> Result<crate::wire::ModelingSettingsResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_DOCUMENT_SET_MODELING_SETTINGS,
+            Some(args),
+        )
+    }
+}
+
+impl<T: super::Caller> super::Documents<'_, T> {
     /// Call `MethodDocumentsSetProperty` with the canonical request and response types.
     /// Example: `client.documents().set_property(&args)`.
     pub fn set_property(
@@ -326,9 +352,7 @@ impl<T: super::Caller> super::Documents<'_, T> {
         self.0
             .invoke(crate::wire::METHOD_DOCUMENT_SET_SKETCH_SETTINGS, Some(args))
     }
-}
 
-impl<T: super::Caller> super::Documents<'_, T> {
     /// Call `MethodDocumentsSetUnits` with the canonical request and response types.
     /// Example: `client.documents().set_units(&args)`.
     pub fn set_units(

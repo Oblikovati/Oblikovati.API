@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityMaterialsAssign(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelAssignMaterial})
+	checkGoGroup(t, c, "Materials", "Assign")
+}
+
+func TestRustParityMaterialsCreate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodMaterialsCreate})
+	checkGoGroup(t, c, "Materials", "Create")
+}
+
 func TestRustParityMaterialsGet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodMaterialsGet})
 	checkGoGroup(t, c, "Materials", "Get")
@@ -147,14 +157,4 @@ func TestRustParityModelSetHighlightSetColor(t *testing.T) {
 func TestRustParityModelStatesActivate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelStatesActivate})
 	checkGoGroup(t, c, "ModelStates", "Activate")
-}
-
-func TestRustParityModelStatesCopy(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelStatesCopy})
-	checkGoGroup(t, c, "ModelStates", "Copy")
-}
-
-func TestRustParityModelStatesCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelStatesCreate})
-	checkGoGroup(t, c, "ModelStates", "Create")
 }

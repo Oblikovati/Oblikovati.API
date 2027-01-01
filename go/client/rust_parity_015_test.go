@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityModelStatesCopy(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelStatesCopy})
+	checkGoGroup(t, c, "ModelStates", "Copy")
+}
+
+func TestRustParityModelStatesCreate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelStatesCreate})
+	checkGoGroup(t, c, "ModelStates", "Create")
+}
+
 func TestRustParityModelStatesDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelStatesDelete})
 	checkGoGroup(t, c, "ModelStates", "Delete")
@@ -47,6 +57,11 @@ func TestRustParityModelTree(t *testing.T) {
 func TestRustParityObjectTransformsGet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodObjectTransformsGet})
 	checkGoGroup(t, c, "ObjectTransforms", "Get")
+}
+
+func TestRustParityObjectTransformsSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodObjectTransformsSet})
+	checkGoGroup(t, c, "ObjectTransforms", "Set")
 }
 
 func TestRustParityOptionsGroups(t *testing.T) {
@@ -142,19 +157,4 @@ func TestRustParityParametersGet(t *testing.T) {
 func TestRustParityParametersGetDetail(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodParametersGetDetail})
 	checkGoGroup(t, c, "Parameters", "GetDetail")
-}
-
-func TestRustParityParametersGetSettings(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersGetSettings})
-	checkGoGroup(t, c, "Parameters", "GetSettings")
-}
-
-func TestRustParityParametersImport(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersImport})
-	checkGoGroup(t, c, "Parameters", "Import")
-}
-
-func TestRustParityParametersList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersList})
-	checkGoGroup(t, c, "Parameters", "List")
 }

@@ -124,7 +124,7 @@ pub struct DesignViewsResult {
 }
 
 generated_dto! {
-#[doc = "```text\nDeviationMapArgs is the request of [MethodInspectDeviationMap]: measure\nsurface/face deviation between Source and Target geometry. MaxDisplayDistance\nis in database units (cm).\n```"]
+#[doc = "```text\nDeviationMapArgs is the request of [MethodInspectDeviationMap]: measure\nsurface/face deviation between Source and Target geometry. MaxDisplayDistance\nis in database units (cm).\n\nRamp (default \"10 mm\") is the deviation with the last color of the overlay, and Acceptable\n(default \"1 mm\", less than Ramp) is the deviation without a color; both are ScalarParameter\nlengths. Absolute ignores the side of a deviation. Bands shows 7 colors without a transition.\n```"]
 pub struct DeviationMapArgs {
     pub source_body_key: String => omitted("sourceBodyKey", "crate::json::is_zero");
     pub source_face_keys: Option<Vec<String>> => omitted("sourceFaceKeys", "crate::json::slice_is_empty");
@@ -133,6 +133,10 @@ pub struct DeviationMapArgs {
     pub sample_density: i64 => omitted("sampleDensity", "crate::json::is_zero");
     pub max_display_distance: f64 => omitted_finite("maxDisplayDistance", "crate::json::is_zero");
     pub show_overlay: bool => omitted("showOverlay", "crate::json::is_zero");
+    pub ramp: String => omitted("ramp", "crate::json::is_zero");
+    pub acceptable: String => omitted("acceptable", "crate::json::is_zero");
+    pub absolute: bool => omitted("absolute", "crate::json::is_zero");
+    pub bands: bool => omitted("bands", "crate::json::is_zero");
 }
 }
 

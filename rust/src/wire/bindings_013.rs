@@ -4,6 +4,20 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nJointLimits bounds a joint's driven values: a linear range (slider/cylindrical\ntranslation, cm) and an angular range (rotational/cylindrical rotation, radians). Each\nbound is independently optional.\n```"]
+pub struct JointLimits {
+    pub has_linear_min: bool => omitted("hasLinearMin", "crate::json::is_zero");
+    pub linear_min: f64 => omitted_finite("linearMin", "crate::json::is_zero");
+    pub has_linear_max: bool => omitted("hasLinearMax", "crate::json::is_zero");
+    pub linear_max: f64 => omitted_finite("linearMax", "crate::json::is_zero");
+    pub has_angular_min: bool => omitted("hasAngularMin", "crate::json::is_zero");
+    pub angular_min: f64 => omitted_finite("angularMin", "crate::json::is_zero");
+    pub has_angular_max: bool => omitted("hasAngularMax", "crate::json::is_zero");
+    pub angular_max: f64 => omitted_finite("angularMax", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nKeyedObjectRef is one string-keyed object reference: the canonical element\nof an ObjectCollectionByVariant over the wire.\n```"]
 pub struct KeyedObjectRef {
     pub key: String => required("key");
@@ -447,19 +461,5 @@ generated_dto! {
 #[doc = "```text\nListPointCloudCropsResult is the response of [MethodPointCloudsListCrops].\n```"]
 pub struct ListPointCloudCropsResult {
     pub crops: Option<Vec<crate::wire::PointCloudCropInfo>> => required("crops");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListPointCloudsResult is the response of [MethodPointCloudsList].\n```"]
-pub struct ListPointCloudsResult {
-    pub point_clouds: Option<Vec<crate::wire::PointCloudInfo>> => required("pointClouds");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListProfiles3DResult is the response of [MethodSketch3DProfiles].\n```"]
-pub struct ListProfiles3DResult {
-    pub profiles: Option<Vec<crate::wire::Profile3DInfo>> => required("profiles");
 }
 }

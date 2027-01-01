@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityFlatPatternListCenterlines(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFlatPatternListCenterlines})
+	checkGoGroup(t, c, "FlatPattern", "ListCenterlines")
+}
+
+func TestRustParityFlatPatternListOrientations(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodFlatPatternListOrientations})
+	checkGoGroup(t, c, "FlatPattern", "ListOrientations")
+}
+
 func TestRustParityFlatPatternListPlates(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFlatPatternListPlates})
 	checkGoGroup(t, c, "FlatPattern", "ListPlates")
@@ -147,14 +157,4 @@ func TestRustParityHelpLanguageInfo(t *testing.T) {
 func TestRustParityHelpPath(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodHelpPath})
 	checkGoGroup(t, c, "Help", "Path")
-}
-
-func TestRustParityHelpRegisterContext(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodHelpRegisterContext})
-	checkGoGroup(t, c, "Help", "RegisterContext")
-}
-
-func TestRustParityInspectDeviationMap(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodInspectDeviationMap})
-	checkGoGroup(t, c, "Inspect", "DeviationMap")
 }

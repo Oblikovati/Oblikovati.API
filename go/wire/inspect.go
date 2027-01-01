@@ -40,6 +40,10 @@ type DiagnosticShadingResult struct {
 // DeviationMapArgs is the request of [MethodInspectDeviationMap]: measure
 // surface/face deviation between Source and Target geometry. MaxDisplayDistance
 // is in database units (cm).
+//
+// Ramp (default "10 mm") is the deviation with the last color of the overlay, and Acceptable
+// (default "1 mm", less than Ramp) is the deviation without a color; both are ScalarParameter
+// lengths. Absolute ignores the side of a deviation. Bands shows 7 colors without a transition.
 type DeviationMapArgs struct {
 	SourceBodyKey      string   `json:"sourceBodyKey,omitempty"`
 	SourceFaceKeys     []string `json:"sourceFaceKeys,omitempty"`
@@ -48,6 +52,10 @@ type DeviationMapArgs struct {
 	SampleDensity      int      `json:"sampleDensity,omitempty"`
 	MaxDisplayDistance float64  `json:"maxDisplayDistance,omitempty"`
 	ShowOverlay        bool     `json:"showOverlay,omitempty"`
+	Ramp               string   `json:"ramp,omitempty"`
+	Acceptable         string   `json:"acceptable,omitempty"`
+	Absolute           bool     `json:"absolute,omitempty"`
+	Bands              bool     `json:"bands,omitempty"`
 }
 
 // DeviationSample is one evaluated deviation station. Point, Distance, and

@@ -9,6 +9,8 @@ import (
 )
 
 var fixtureGroup13 = []fixtureType{
+	{"wire.LanguageInfoResult", reflect.TypeFor[wire.LanguageInfoResult]()},
+	{"wire.LayoutResult", reflect.TypeFor[wire.LayoutResult]()},
 	{"wire.LightInfo", reflect.TypeFor[wire.LightInfo]()},
 	{"wire.LightListResult", reflect.TypeFor[wire.LightListResult]()},
 	{"wire.LightingStyleInfo", reflect.TypeFor[wire.LightingStyleInfo]()},
@@ -87,6 +89,4 @@ var fixtureGroup13 = []fixtureType{
 	{"wire.ListWorkPointsResult", reflect.TypeFor[wire.ListWorkPointsResult]()},
 	{"wire.ListWorkSurfacesResult", reflect.TypeFor[wire.ListWorkSurfacesResult]()},
 	{"wire.LoadEnvironmentImageArgs", reflect.TypeFor[wire.LoadEnvironmentImageArgs]()},
-	{"wire.LoadFullDocumentArgs", reflect.TypeFor[wire.LoadFullDocumentArgs]()},
-	{"wire.LocateUsingPointArgs", reflect.TypeFor[wire.LocateUsingPointArgs]()},
 }

@@ -3,6 +3,30 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_VIEW_GET_CAMERA: &str = "view.getCamera";
+
+pub const METHOD_VIEW_GET_CLIPPING_PLANES: &str = "view.getClippingPlanes";
+
+pub const METHOD_VIEW_GET_DISPLAY_MODE: &str = "view.getDisplayMode";
+
+pub const METHOD_VIEW_GET_SHADOWS: &str = "view.getShadows";
+
+pub const METHOD_VIEW_LIST_DISPLAY_MODES: &str = "view.listDisplayModes";
+
+pub const METHOD_VIEW_SET_CAMERA: &str = "view.setCamera";
+
+pub const METHOD_VIEW_SET_CLIPPING_PLANES: &str = "view.setClippingPlanes";
+
+pub const METHOD_VIEW_SET_DISPLAY_MODE: &str = "view.setDisplayMode";
+
+pub const METHOD_VIEW_SET_ORIENTATION: &str = "view.setOrientation";
+
+pub const METHOD_VIEW_SET_SHADOWS: &str = "view.setShadows";
+
+pub const METHOD_VIEWPORT_CAPTURE: &str = "viewport.capture";
+
+pub const METHOD_VIEWPORT_CAPTURE_WINDOW: &str = "viewport.captureWindow";
+
 pub const METHOD_VIEWPORT_CLICK: &str = "viewport.click";
 
 pub const METHOD_VIEWPORT_KEY: &str = "viewport.key";
@@ -433,31 +457,5 @@ generated_dto! {
 pub struct ModelStateTableResult {
     pub table: crate::wire::ModelStateTableView => required("table");
     pub created_rows: Option<Vec<crate::wire::ModelStateTableCreatedRow>> => required("createdRows");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableRow is an ordered member row. New rows require Source to refer\nto an existing row or an earlier new row; existing rows require Source to be\nnil. The built-in Primary member stays first and cannot be renamed or removed. Example:\n`wire.ModelStateTableRow{Ref: wire.ModelStateTableRowRef{MemberID: 1}, Name: \"Primary\"}`.\n```"]
-pub struct ModelStateTableRow {
-    pub ref_: crate::wire::ModelStateTableRowRef => required("ref");
-    pub name: String => required("name");
-    pub source: Option<std::boxed::Box<crate::wire::ModelStateTableRowRef>> => omitted("source", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableRowRef identifies an existing member or a new draft row, never both.\nDraftKey is nonempty and unique within one set request; MemberID is nonzero for\nan existing member. Example: `wire.ModelStateTableRowRef{MemberID: 1}`.\n```"]
-pub struct ModelStateTableRowRef {
-    pub member_id: u64 => omitted("memberId", "crate::json::is_zero");
-    pub draft_key: String => omitted("draftKey", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModelStateTableSuppression holds a feature and one suppression cell per row.\nBase is the authored feature suppression state. Example:\n`wire.ModelStateTableSuppression{FeatureID: 1, Cells: cells}`.\n```"]
-pub struct ModelStateTableSuppression {
-    pub feature_id: u64 => required("featureId");
-    pub base: bool => required("base");
-    pub cells: Option<Vec<crate::wire::ModelStateTableSuppressionCell>> => required("cells");
 }
 }

@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchAddEntity(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddEntity})
+	checkGoGroup(t, c, "Sketch", "AddEntity")
+}
+
+func TestRustParitySketchAddFillRegion(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddFillRegion})
+	checkGoGroup(t, c, "Sketch", "AddFillRegion")
+}
+
+func TestRustParitySketchAddImage(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddImage})
+	checkGoGroup(t, c, "Sketch", "AddImage")
+}
+
 func TestRustParitySketchAddText(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchAddText})
 	checkGoGroup(t, c, "Sketch", "AddText")
@@ -142,19 +157,4 @@ func TestRustParitySketchGetText(t *testing.T) {
 func TestRustParitySketchInferenceOptions(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchGetInferenceOptions})
 	checkGoGroup(t, c, "Sketch", "InferenceOptions")
-}
-
-func TestRustParitySketchInferenceScope(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchGetInferenceScope})
-	checkGoGroup(t, c, "Sketch", "InferenceScope")
-}
-
-func TestRustParitySketchList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchList})
-	checkGoGroup(t, c, "Sketch", "List")
-}
-
-func TestRustParitySketchOffset(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchOffset})
-	checkGoGroup(t, c, "Sketch", "Offset")
 }

@@ -153,8 +153,18 @@ fn wire_get_marking_menu_args() {
 }
 
 #[test]
+fn wire_get_modeling_settings_args() {
+    super::check::<oblikovati_api::wire::GetModelingSettingsArgs>("wire.GetModelingSettingsArgs");
+}
+
+#[test]
 fn wire_get_option_group_args() {
     super::check::<oblikovati_api::wire::GetOptionGroupArgs>("wire.GetOptionGroupArgs");
+}
+
+#[test]
+fn wire_get_patch_precision_args() {
+    super::check::<oblikovati_api::wire::GetPatchPrecisionArgs>("wire.GetPatchPrecisionArgs");
 }
 
 #[test]
@@ -299,14 +309,4 @@ fn wire_import_response() {
 #[test]
 fn wire_import_style_library_args() {
     super::check::<oblikovati_api::wire::ImportStyleLibraryArgs>("wire.ImportStyleLibraryArgs");
-}
-
-#[test]
-fn wire_in_place_edit_level() {
-    super::check::<oblikovati_api::wire::InPlaceEditLevel>("wire.InPlaceEditLevel");
-}
-
-#[test]
-fn wire_in_place_edit_state() {
-    super::check::<oblikovati_api::wire::InPlaceEditState>("wire.InPlaceEditState");
 }

@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingViewsSetDisplay(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingViewsSetDisplay})
+	checkGoGroup(t, c, "DrawingViews", "SetDisplay")
+}
+
+func TestRustParityDrawingViewsSetLabel(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingViewsSetLabel})
+	checkGoGroup(t, c, "DrawingViews", "SetLabel")
+}
+
 func TestRustParityDynamicSectionClear(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDynamicSectionClear})
 	checkGoGroup(t, c, "DynamicSection", "Clear")
@@ -147,14 +157,4 @@ func TestRustParityFlatPatternGetSettings(t *testing.T) {
 func TestRustParityFlatPatternListBendOrder(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFlatPatternListBendOrder})
 	checkGoGroup(t, c, "FlatPattern", "ListBendOrder")
-}
-
-func TestRustParityFlatPatternListCenterlines(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFlatPatternListCenterlines})
-	checkGoGroup(t, c, "FlatPattern", "ListCenterlines")
-}
-
-func TestRustParityFlatPatternListOrientations(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFlatPatternListOrientations})
-	checkGoGroup(t, c, "FlatPattern", "ListOrientations")
 }

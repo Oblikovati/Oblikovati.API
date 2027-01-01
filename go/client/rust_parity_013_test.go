@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityHelpRegisterContext(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodHelpRegisterContext})
+	checkGoGroup(t, c, "Help", "RegisterContext")
+}
+
+func TestRustParityInspectDeviationMap(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodInspectDeviationMap})
+	checkGoGroup(t, c, "Inspect", "DeviationMap")
+}
+
 func TestRustParityInspectSetDiagnosticShading(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodInspectSetDiagnosticShading})
 	checkGoGroup(t, c, "Inspect", "SetDiagnosticShading")
@@ -147,14 +157,4 @@ func TestRustParityManipulatorsRemove(t *testing.T) {
 func TestRustParityManipulatorsSet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodManipulatorsSet})
 	checkGoGroup(t, c, "Manipulators", "Set")
-}
-
-func TestRustParityMaterialsAssign(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelAssignMaterial})
-	checkGoGroup(t, c, "Materials", "Assign")
-}
-
-func TestRustParityMaterialsCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodMaterialsCreate})
-	checkGoGroup(t, c, "Materials", "Create")
 }

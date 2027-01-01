@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingRemoveSheet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingRemoveSheet})
+	checkGoGroup(t, c, "Drawing", "RemoveSheet")
+}
+
+func TestRustParityDrawingSetActiveSheet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingSetActiveSheet})
+	checkGoGroup(t, c, "Drawing", "SetActiveSheet")
+}
+
 func TestRustParityDrawingSetModelReference(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingSetModelReference})
 	checkGoGroup(t, c, "Drawing", "SetModelReference")
@@ -147,14 +157,4 @@ func TestRustParityDrawingViewsRemoveCrop(t *testing.T) {
 func TestRustParityDrawingViewsRotate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingViewsRotate})
 	checkGoGroup(t, c, "DrawingViews", "Rotate")
-}
-
-func TestRustParityDrawingViewsSetDisplay(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsSetDisplay})
-	checkGoGroup(t, c, "DrawingViews", "SetDisplay")
-}
-
-func TestRustParityDrawingViewsSetLabel(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsSetLabel})
-	checkGoGroup(t, c, "DrawingViews", "SetLabel")
 }

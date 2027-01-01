@@ -121,6 +121,16 @@ impl<T: super::Caller> ObjectTransforms<'_, T> {
         self.0
             .invoke(crate::wire::METHOD_OBJECT_TRANSFORMS_GET, Some(args))
     }
+
+    /// Call `MethodObjectTransformsSet` with the canonical request and response types.
+    /// Example: `client.object_transforms().set(&args)`.
+    pub fn set(
+        &self,
+        args: &crate::wire::ObjectTransformsSetArgs,
+    ) -> Result<crate::wire::ObjectTransformsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_OBJECT_TRANSFORMS_SET, Some(args))
+    }
 }
 
 /// Typed `Options` calls over the shared API transport.

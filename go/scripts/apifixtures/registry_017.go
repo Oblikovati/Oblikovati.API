@@ -9,6 +9,12 @@ import (
 )
 
 var fixtureGroup17 = []fixtureType{
+	{"wire.SelectArgs", reflect.TypeFor[wire.SelectArgs]()},
+	{"wire.SelectionChangedEvent", reflect.TypeFor[wire.SelectionChangedEvent]()},
+	{"wire.SelectionResult", reflect.TypeFor[wire.SelectionResult]()},
+	{"wire.SetActiveSheetArgs", reflect.TypeFor[wire.SetActiveSheetArgs]()},
+	{"wire.SetAddInLoadBehaviorArgs", reflect.TypeFor[wire.SetAddInLoadBehaviorArgs]()},
+	{"wire.SetAliasArgs", reflect.TypeFor[wire.SetAliasArgs]()},
 	{"wire.SetAppearanceArgs", reflect.TypeFor[wire.SetAppearanceArgs]()},
 	{"wire.SetAssemblyFeaturesSuppressedArgs", reflect.TypeFor[wire.SetAssemblyFeaturesSuppressedArgs]()},
 	{"wire.SetAssemblyOptionsArgs", reflect.TypeFor[wire.SetAssemblyOptionsArgs]()},
@@ -66,6 +72,7 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.SetModelReferenceArgs", reflect.TypeFor[wire.SetModelReferenceArgs]()},
 	{"wire.SetModelReferenceResult", reflect.TypeFor[wire.SetModelReferenceResult]()},
 	{"wire.SetModelStateTableArgs", reflect.TypeFor[wire.SetModelStateTableArgs]()},
+	{"wire.SetModelingSettingsArgs", reflect.TypeFor[wire.SetModelingSettingsArgs]()},
 	{"wire.SetNodeSelectableArgs", reflect.TypeFor[wire.SetNodeSelectableArgs]()},
 	{"wire.SetNodeTransformArgs", reflect.TypeFor[wire.SetNodeTransformArgs]()},
 	{"wire.SetNodeVisibleArgs", reflect.TypeFor[wire.SetNodeVisibleArgs]()},
@@ -77,16 +84,9 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.SetPartDesignViewBodyVisibilityArgs", reflect.TypeFor[wire.SetPartDesignViewBodyVisibilityArgs]()},
 	{"wire.SetPartDesignViewCollectionVisibilityArgs", reflect.TypeFor[wire.SetPartDesignViewCollectionVisibilityArgs]()},
 	{"wire.SetPartDesignViewOptionsArgs", reflect.TypeFor[wire.SetPartDesignViewOptionsArgs]()},
+	{"wire.SetPatchPrecisionArgs", reflect.TypeFor[wire.SetPatchPrecisionArgs]()},
 	{"wire.SetPatternElementSuppressedArgs", reflect.TypeFor[wire.SetPatternElementSuppressedArgs]()},
 	{"wire.SetPatternSuppressedArgs", reflect.TypeFor[wire.SetPatternSuppressedArgs]()},
 	{"wire.SetPointCloudCropActiveArgs", reflect.TypeFor[wire.SetPointCloudCropActiveArgs]()},
 	{"wire.SetPointCloudDensityArgs", reflect.TypeFor[wire.SetPointCloudDensityArgs]()},
-	{"wire.SetPointCloudDisplayModeArgs", reflect.TypeFor[wire.SetPointCloudDisplayModeArgs]()},
-	{"wire.SetPointCloudScaleArgs", reflect.TypeFor[wire.SetPointCloudScaleArgs]()},
-	{"wire.SetPointCloudTransformArgs", reflect.TypeFor[wire.SetPointCloudTransformArgs]()},
-	{"wire.SetPointCloudVisibleArgs", reflect.TypeFor[wire.SetPointCloudVisibleArgs]()},
-	{"wire.SetPositionalOverrideArgs", reflect.TypeFor[wire.SetPositionalOverrideArgs]()},
-	{"wire.SetPropertyArgs", reflect.TypeFor[wire.SetPropertyArgs]()},
-	{"wire.SetSettingsArgs", reflect.TypeFor[wire.SetSettingsArgs]()},
-	{"wire.SetSheetMetalStyleArgs", reflect.TypeFor[wire.SetSheetMetalStyleArgs]()},
 }

@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityTransientBRepDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepDelete})
+	checkGoGroup(t, c, "TransientBRep", "Delete")
+}
+
+func TestRustParityTransientBRepDeleteFaces(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepDeleteFaces})
+	checkGoGroup(t, c, "TransientBRep", "DeleteFaces")
+}
+
+func TestRustParityTransientBRepDescribe(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepDescribe})
+	checkGoGroup(t, c, "TransientBRep", "Describe")
+}
+
+func TestRustParityTransientBRepDoBoolean(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepBoolean})
+	checkGoGroup(t, c, "TransientBRep", "DoBoolean")
+}
+
+func TestRustParityTransientBRepGetIdenticalBodies(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepIdenticalBodies})
+	checkGoGroup(t, c, "TransientBRep", "GetIdenticalBodies")
+}
+
 func TestRustParityTransientBRepImprintBodies(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepImprint})
 	checkGoGroup(t, c, "TransientBRep", "ImprintBodies")
@@ -132,29 +157,4 @@ func TestRustParityUIWorkspaceLayout(t *testing.T) {
 func TestRustParityUnitsCompatibleUnits(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUnitsCompatibleUnits})
 	checkGoGroup(t, c, "Units", "CompatibleUnits")
-}
-
-func TestRustParityUnitsConvert(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsConvert})
-	checkGoGroup(t, c, "Units", "Convert")
-}
-
-func TestRustParityUnitsGetDatabaseUnitsFromExpression(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetDatabaseUnitsFromExpression})
-	checkGoGroup(t, c, "Units", "GetDatabaseUnitsFromExpression")
-}
-
-func TestRustParityUnitsGetDrivingParameters(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetDrivingParameters})
-	checkGoGroup(t, c, "Units", "GetDrivingParameters")
-}
-
-func TestRustParityUnitsGetLocaleCorrectedExpression(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetLocaleCorrectedExpression})
-	checkGoGroup(t, c, "Units", "GetLocaleCorrectedExpression")
-}
-
-func TestRustParityUnitsGetPreciseStringFromValue(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetPreciseStringFromValue})
-	checkGoGroup(t, c, "Units", "GetPreciseStringFromValue")
 }

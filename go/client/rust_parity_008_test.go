@@ -9,6 +9,11 @@ import (
 	"testing"
 )
 
+func TestRustParityDocumentsListProperties(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentsListProperties})
+	checkGoGroup(t, c, "Documents", "ListProperties")
+}
+
 func TestRustParityDocumentsLoadFull(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsLoadFull})
 	checkGoGroup(t, c, "Documents", "LoadFull")
@@ -62,6 +67,11 @@ func TestRustParityDocumentsSaveCopyAs(t *testing.T) {
 func TestRustParityDocumentsSetEndOfPart(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentSetEndOfPart})
 	checkGoGroup(t, c, "Documents", "SetEndOfPart")
+}
+
+func TestRustParityDocumentsSetModelingSettings(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentSetModelingSettings})
+	checkGoGroup(t, c, "Documents", "SetModelingSettings")
 }
 
 func TestRustParityDocumentsSetProperty(t *testing.T) {
@@ -147,14 +157,4 @@ func TestRustParityDrawingAnnotationsAddDatumFeature(t *testing.T) {
 func TestRustParityDrawingAnnotationsAddFeatureControlFrame(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddFCF})
 	checkGoGroup(t, c, "DrawingAnnotations", "AddFeatureControlFrame")
-}
-
-func TestRustParityDrawingAnnotationsAddHoleNotes(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddHoleNotes})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddHoleNotes")
-}
-
-func TestRustParityDrawingAnnotationsAddHoleTable(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddHoleTable})
-	checkGoGroup(t, c, "DrawingAnnotations", "AddHoleTable")
 }

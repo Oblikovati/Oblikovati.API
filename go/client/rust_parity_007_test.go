@@ -119,6 +119,11 @@ func TestRustParityDocumentsGetEndOfPart(t *testing.T) {
 	checkGoGroup(t, c, "Documents", "GetEndOfPart")
 }
 
+func TestRustParityDocumentsGetModelingSettings(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDocumentGetModelingSettings})
+	checkGoGroup(t, c, "Documents", "GetModelingSettings")
+}
+
 func TestRustParityDocumentsGetProperty(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsGetProperty})
 	checkGoGroup(t, c, "Documents", "GetProperty")
@@ -152,9 +157,4 @@ func TestRustParityDocumentsInterests(t *testing.T) {
 func TestRustParityDocumentsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsList})
 	checkGoGroup(t, c, "Documents", "List")
-}
-
-func TestRustParityDocumentsListProperties(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsListProperties})
-	checkGoGroup(t, c, "Documents", "ListProperties")
 }

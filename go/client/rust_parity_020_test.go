@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchInferenceScope(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchGetInferenceScope})
+	checkGoGroup(t, c, "Sketch", "InferenceScope")
+}
+
+func TestRustParitySketchList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchList})
+	checkGoGroup(t, c, "Sketch", "List")
+}
+
+func TestRustParitySketchOffset(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchOffset})
+	checkGoGroup(t, c, "Sketch", "Offset")
+}
+
 func TestRustParitySketchOffsetChain(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchOffset})
 	checkGoGroup(t, c, "Sketch", "OffsetChain")
@@ -142,19 +157,4 @@ func TestRustParityStylesDelete(t *testing.T) {
 func TestRustParityStylesGet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodStylesGet})
 	checkGoGroup(t, c, "Styles", "Get")
-}
-
-func TestRustParityStylesImportLibrary(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodStylesImportLibrary})
-	checkGoGroup(t, c, "Styles", "ImportLibrary")
-}
-
-func TestRustParityStylesLibraries(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodStylesListLibraries})
-	checkGoGroup(t, c, "Styles", "Libraries")
-}
-
-func TestRustParityStylesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodStylesList})
-	checkGoGroup(t, c, "Styles", "List")
 }

@@ -3,6 +3,46 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+/// Typed `TaskPanels` calls over the shared API transport.
+pub struct TaskPanels<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `TaskPanels` API. Example: `client.task_panels()`.
+    pub fn task_panels(&self) -> TaskPanels<'_, T> {
+        TaskPanels(self)
+    }
+}
+impl<T: super::Caller> TaskPanels<'_, T> {
+    /// Call `MethodTaskPanelClose` with the canonical request and response types.
+    /// Example: `client.task_panels().close(&args)`.
+    pub fn close(
+        &self,
+        args: &crate::wire::CloseTaskPanelArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_TASK_PANEL_CLOSE, Some(args))
+    }
+
+    /// Call `MethodTaskPanelShow` with the canonical request and response types.
+    /// Example: `client.task_panels().show(&args)`.
+    pub fn show(
+        &self,
+        args: &crate::wire::ShowTaskPanelArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_TASK_PANEL_SHOW, Some(args))
+    }
+
+    /// Call `MethodTaskPanelUpdate` with the canonical request and response types.
+    /// Example: `client.task_panels().update(&args)`.
+    pub fn update(
+        &self,
+        args: &crate::wire::UpdateTaskPanelArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_TASK_PANEL_UPDATE, Some(args))
+    }
+}
+
 /// Typed `Theme` calls over the shared API transport.
 pub struct Theme<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {

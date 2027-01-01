@@ -3,6 +3,20 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_ADD_INS_SET_LOAD_BEHAVIOR: &str = "addins.setLoadBehavior";
+
+pub const METHOD_ANALYSIS_CHECK_MODEL: &str = "analysis.checkModel";
+
+pub const METHOD_ANALYSIS_CONTACT: &str = "analysis.contact";
+
+pub const METHOD_ANALYSIS_CONTINUITY: &str = "analysis.continuity";
+
+pub const METHOD_ANALYSIS_MASS_PROPERTIES: &str = "analysis.massProperties";
+
+pub const METHOD_ANALYSIS_MEASURE: &str = "analysis.measure";
+
+pub const METHOD_ANALYSIS_MODEL_HEALTH: &str = "analysis.modelHealth";
+
 pub const METHOD_APPEARANCES_CREATE: &str = "appearances.create";
 
 pub const METHOD_APPEARANCES_GET: &str = "appearances.get";
@@ -442,24 +456,10 @@ pub const METHOD_DOCUMENT_GET_DISPLAY_SETTINGS: &str = "document.getDisplaySetti
 
 pub const METHOD_DOCUMENT_GET_END_OF_PART: &str = "document.getEndOfPart";
 
+pub const METHOD_DOCUMENT_GET_MODELING_SETTINGS: &str = "document.getModelingSettings";
+
 pub const METHOD_DOCUMENT_GET_SKETCH_SETTINGS: &str = "document.getSketchSettings";
 
 pub const METHOD_DOCUMENT_SET_DISPLAY_SETTINGS: &str = "document.setDisplaySettings";
 
 pub const METHOD_DOCUMENT_SET_END_OF_PART: &str = "document.setEndOfPart";
-
-pub const METHOD_DOCUMENT_SET_SKETCH_SETTINGS: &str = "document.setSketchSettings";
-
-pub const METHOD_DOCUMENTS_ACTIVATE: &str = "documents.activate";
-
-pub const METHOD_DOCUMENTS_ADD_ATTACHMENT: &str = "documents.addAttachment";
-
-pub const METHOD_DOCUMENTS_ADD_INTEREST: &str = "documents.addInterest";
-
-pub const METHOD_DOCUMENTS_BATCH_SAVE: &str = "documents.batchSave";
-
-pub const METHOD_DOCUMENTS_CLOSE: &str = "documents.close";
-
-pub const METHOD_DOCUMENTS_CLOSE_ALL: &str = "documents.closeAll";
-
-pub const METHOD_DOCUMENTS_CREATE: &str = "documents.create";

@@ -9,8 +9,12 @@ import (
 )
 
 var fixtureGroup15 = []fixtureType{
+	{"wire.ObjectRefList", reflect.TypeFor[wire.ObjectRefList]()},
+	{"wire.ObjectRenamedEvent", reflect.TypeFor[wire.ObjectRenamedEvent]()},
+	{"wire.ObjectTransformInfo", reflect.TypeFor[wire.ObjectTransformInfo]()},
 	{"wire.ObjectTransformsGetArgs", reflect.TypeFor[wire.ObjectTransformsGetArgs]()},
 	{"wire.ObjectTransformsResult", reflect.TypeFor[wire.ObjectTransformsResult]()},
+	{"wire.ObjectTransformsSetArgs", reflect.TypeFor[wire.ObjectTransformsSetArgs]()},
 	{"wire.ObjectVisibilityView", reflect.TypeFor[wire.ObjectVisibilityView]()},
 	{"wire.OccurrenceDOFInfo", reflect.TypeFor[wire.OccurrenceDOFInfo]()},
 	{"wire.OccurrenceEventPayload", reflect.TypeFor[wire.OccurrenceEventPayload]()},
@@ -62,6 +66,8 @@ var fixtureGroup15 = []fixtureType{
 	{"wire.PartDesignViewsResult", reflect.TypeFor[wire.PartDesignViewsResult]()},
 	{"wire.PartOptionsView", reflect.TypeFor[wire.PartOptionsView]()},
 	{"wire.PatchDockableWindowControlsArgs", reflect.TypeFor[wire.PatchDockableWindowControlsArgs]()},
+	{"wire.PatchPrecisionInfo", reflect.TypeFor[wire.PatchPrecisionInfo]()},
+	{"wire.PatchPrecisionResult", reflect.TypeFor[wire.PatchPrecisionResult]()},
 	{"wire.Path3DInfo", reflect.TypeFor[wire.Path3DInfo]()},
 	{"wire.PatternElementInfo", reflect.TypeFor[wire.PatternElementInfo]()},
 	{"wire.PatternInfo", reflect.TypeFor[wire.PatternInfo]()},
@@ -83,10 +89,4 @@ var fixtureGroup15 = []fixtureType{
 	{"wire.PointCloudNameArgs", reflect.TypeFor[wire.PointCloudNameArgs]()},
 	{"wire.PointCloudSpaceArgs", reflect.TypeFor[wire.PointCloudSpaceArgs]()},
 	{"wire.PointCloudSpaceResult", reflect.TypeFor[wire.PointCloudSpaceResult]()},
-	{"wire.PositionalInfo", reflect.TypeFor[wire.PositionalInfo]()},
-	{"wire.PositionalResult", reflect.TypeFor[wire.PositionalResult]()},
-	{"wire.PositionalsResult", reflect.TypeFor[wire.PositionalsResult]()},
-	{"wire.PressKeyArgs", reflect.TypeFor[wire.PressKeyArgs]()},
-	{"wire.PressKeyResult", reflect.TypeFor[wire.PressKeyResult]()},
-	{"wire.ProblemEntityInfo", reflect.TypeFor[wire.ProblemEntityInfo]()},
 }
