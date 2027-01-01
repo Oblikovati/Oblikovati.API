@@ -27,6 +27,11 @@ const (
 	WorkPlanePointAndTangent WorkPlaneKind = "point-tangent"  // tangent at a point on a surface
 	WorkPlanePlaneAndTangent WorkPlaneKind = "plane-tangent"  // parallel to a plane, tangent to a surface
 	WorkPlaneLineAndTangent  WorkPlaneKind = "line-tangent"   // through a line, tangent to a surface
+
+	// WorkPlaneView is a fixed frame that was square to the view direction.
+	WorkPlaneView WorkPlaneKind = "view"
+	// WorkPlaneSlice is a fixed frame that contained the view direction.
+	WorkPlaneSlice WorkPlaneKind = "slice"
 )
 
 // Well-known work-feature references — the part's static origin coordinate frame, valid

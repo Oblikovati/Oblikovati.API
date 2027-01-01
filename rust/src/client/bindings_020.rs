@@ -59,6 +59,16 @@ impl<T: super::Caller> WorkFeatures<'_, T> {
             .invoke(crate::wire::METHOD_WORK_FEATURES_DELETE, Some(args))
     }
 
+    /// Call `MethodWorkFeaturesEdit` with the canonical request and response types.
+    /// Example: `client.work_features().edit(&args)`.
+    pub fn edit(
+        &self,
+        args: &crate::wire::EditWorkFeatureArgs,
+    ) -> Result<crate::wire::EditWorkFeatureResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_WORK_FEATURES_EDIT, Some(args))
+    }
+
     /// Call `MethodWorkFeaturesSetVisible` with the canonical request and response types.
     /// Example: `client.work_features().set_visible(&args)`.
     pub fn set_visible(

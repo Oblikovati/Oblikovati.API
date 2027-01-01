@@ -91,7 +91,7 @@ pub struct CreateSketchResult {
 }
 
 generated_dto! {
-#[doc = "```text\nCreateWorkAxisArgs is the request of [MethodWorkAxesCreate]: which constructor\n(Kind, a [oblikovati.org/api/types.WorkAxisKind] value) and its inputs.\n\n  - Origin and Direction give the grounded \"line\" axis: the origin point [x,y,z]\n    and the axis direction [dx,dy,dz], both in database units (centimetres; Direction\n    is a direction, so only its orientation matters). This is the raw axis a revolve\n    or sweep spins about when the axis is not one of the origin axes.\n  - Refs are work-feature references for the reference-model kinds — refs returned by\n    [MethodWorkPointsCreate] / [MethodWorkPlanesList] or origin constants\n    (types.WorkRefCenter, types.WorkRefXYPlane …). Each kind expects a fixed count/order:\n    \"two-points\" wants two point refs; \"plane-intersection\" wants two plane refs.\n  - Construction, when true, creates the axis as a construction (hidden, consumer-tied) work\n    feature — the reference CAD API's WorkAxes.Add* Construction parameter; excluded from the browser and\n    auto-deleted with its last consumer. #1849.\n```"]
+#[doc = "```text\nCreateWorkAxisArgs is the request of [MethodWorkAxesCreate]: which constructor\n(Kind, a [oblikovati.org/api/types.WorkAxisKind] value) and its inputs.\n\n  - Origin and Direction give the grounded \"line\" axis: the origin point [x,y,z]\n    and the axis direction [dx,dy,dz], both in database units (centimetres; Direction\n    is a direction, so only its orientation matters). This is the raw axis a revolve\n    or sweep spins about when the axis is not one of the origin axes.\n  - Refs are work-feature references for the reference-model kinds — refs returned by\n    [MethodWorkPointsCreate] / [MethodWorkPlanesList] or origin constants\n    (types.WorkRefCenter, types.WorkRefXYPlane …). Each kind expects a fixed count/order:\n    \"two-points\" wants two point refs; \"plane-intersection\" wants two plane refs.\n  - Construction, when true, creates the axis as a construction (hidden, consumer-tied) work\n    feature — the reference CAD API's WorkAxes.Add* Construction parameter; excluded from the browser and\n    auto-deleted with its last consumer. #1849.\n\nLength (an expression more than 0) or EndPoint (cm, instead of Direction) gives the axis an\nend, thus it is a vector; without them it has no end. Name and ShowName are as for\n[CreateWorkPointArgs].\n```"]
 pub struct CreateWorkAxisArgs {
     pub kind: String => required("kind");
     pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
@@ -99,6 +99,10 @@ pub struct CreateWorkAxisArgs {
     pub refs: Option<Vec<String>> => omitted("refs", "crate::json::slice_is_empty");
 #[doc = "```text\n#1849\n```"]
     pub construction: bool => omitted("construction", "crate::json::is_zero");
+    pub length: String => omitted("length", "crate::json::is_zero");
+    pub end_point: Option<Vec<f64>> => omitted_finite("endPoint", "crate::json::slice_is_empty");
+    pub name: String => omitted("name", "crate::json::is_zero");
+    pub show_name: bool => omitted("showName", "crate::json::is_zero");
 }
 }
 
@@ -115,7 +119,7 @@ pub struct CreateWorkAxisResult {
 }
 
 generated_dto! {
-#[doc = "```text\nCreateWorkPlaneArgs is the request of [MethodWorkPlanesCreate]: which constructor\n(Kind, a [oblikovati.org/api/types.WorkPlaneKind] value) and its inputs.\n\n  - Refs are work-feature references the plane is built on — origin constants\n    (types.WorkRefXYPlane …), refs returned by [MethodWorkPlanesList], or a face\n    reference for the tangent kinds. Each kind expects a fixed count/order (e.g.\n    \"plane-offset\" wants one plane ref; \"three-points\" wants three point refs).\n  - Offset and Angle are unit-bearing expressions (\"10 mm\", \"45 deg\") for the\n    offset and line-plane-angle kinds.\n  - Origin, XAxis, YAxis give the AddFixed frame: the origin point [x,y,z] (model\n    units) and two in-plane axis direction components.\n  - Visible, when non-nil, sets the new plane's viewport visibility (nil ⇒ the model\n    default, visible). This toggles only viewport display — it is orthogonal to Construction.\n  - Construction, when true, creates the plane as a construction (hidden, consumer-tied) work\n    feature: excluded from the browser and with a lifecycle tied to its consuming feature\n    (the reference CAD API's WorkPlanes.Add* Construction parameter). It is a lifecycle/browser concept\n    distinct from Visible; the two are independent (settable in any combination). #1849.\n  - Proximity is the solution-selection point [x,y,z] (cm) for the tangent kinds\n    (\"plane-tangent\", \"line-tangent\"): a surface has two tangent solutions and the plane lands on\n    whichever side is nearer this point. Quadrant is the same for \"two-planes\" — it picks which of\n    the two bisector solutions. Both are the reference CAD API's ProximityPoint/QuadrantPoint; the choice is\n    recorded on the definition so it survives recompute. Omitting them keeps a deterministic\n    default. #1844.\n```"]
+#[doc = "```text\nCreateWorkPlaneArgs is the request of [MethodWorkPlanesCreate]: which constructor\n(Kind, a [oblikovati.org/api/types.WorkPlaneKind] value) and its inputs.\n\n  - Refs are work-feature references the plane is built on — origin constants\n    (types.WorkRefXYPlane …), refs returned by [MethodWorkPlanesList], or a face\n    reference for the tangent kinds. Each kind expects a fixed count/order (e.g.\n    \"plane-offset\" wants one plane ref; \"three-points\" wants three point refs).\n  - Offset and Angle are unit-bearing expressions (\"10 mm\", \"45 deg\") for the\n    offset and line-plane-angle kinds.\n  - Origin, XAxis, YAxis give the AddFixed frame: the origin point [x,y,z] (model\n    units) and two in-plane axis direction components.\n  - Visible, when non-nil, sets the new plane's viewport visibility (nil ⇒ the model\n    default, visible). This toggles only viewport display — it is orthogonal to Construction.\n  - Construction, when true, creates the plane as a construction (hidden, consumer-tied) work\n    feature: excluded from the browser and with a lifecycle tied to its consuming feature\n    (the reference CAD API's WorkPlanes.Add* Construction parameter). It is a lifecycle/browser concept\n    distinct from Visible; the two are independent (settable in any combination). #1849.\n  - Proximity is the solution-selection point [x,y,z] (cm) for the tangent kinds\n    (\"plane-tangent\", \"line-tangent\"): a surface has two tangent solutions and the plane lands on\n    whichever side is nearer this point. Quadrant is the same for \"two-planes\" — it picks which of\n    the two bisector solutions. Both are the reference CAD API's ProximityPoint/QuadrantPoint; the choice is\n    recorded on the definition so it survives recompute. Omitting them keeps a deterministic\n    default. #1844.\n\nThe kinds \"view\" and \"slice\" use the same Origin, XAxis, and YAxis as \"fixed-frame\"; the plane\nkeeps the kind, but it does not follow the view. Size has the two lengths of the shown\nrectangle. Name and ShowName are as for [CreateWorkPointArgs].\n```"]
 pub struct CreateWorkPlaneArgs {
     pub kind: String => required("kind");
     pub refs: Option<Vec<String>> => omitted("refs", "crate::json::slice_is_empty");
@@ -131,6 +135,9 @@ pub struct CreateWorkPlaneArgs {
     pub proximity: Option<Vec<f64>> => omitted_finite("proximity", "crate::json::slice_is_empty");
 #[doc = "```text\ntwo-planes bisector solution point [x,y,z] cm (#1844)\n```"]
     pub quadrant: Option<Vec<f64>> => omitted_finite("quadrant", "crate::json::slice_is_empty");
+    pub size: Option<Vec<String>> => omitted("size", "crate::json::slice_is_empty");
+    pub name: String => omitted("name", "crate::json::is_zero");
+    pub show_name: bool => omitted("showName", "crate::json::is_zero");
 }
 }
 
@@ -145,7 +152,7 @@ pub struct CreateWorkPlaneResult {
 }
 
 generated_dto! {
-#[doc = "```text\nCreateWorkPointArgs is the request of [MethodWorkPointsCreate]: which constructor (Kind, a\n[oblikovati.org/api/types.WorkPointKind] value) and its inputs. An empty Kind means the\nposition constructor, so the original position-only request (just At) is unchanged.\n\n  - position (default): At is the point [x, y, z] in model units.\n  - plane-axis-intersection: Refs = [plane, axis] — the point where the axis pierces the\n    plane. At is ignored.\n  - curve-and-entity: Refs = [curve, entity]; Proximity [x,y,z] cm picks the nearest\n    intersection when the curve crosses the entity more than once.\n  - centroid: Refs = [edge, edge, …] — the length-weighted centroid of the edges.\n  - cloud-point: Refs = [cloudID]; At is the frozen [x,y,z] captured from that cloud.\n```"]
+#[doc = "```text\nCreateWorkPointArgs is the request of [MethodWorkPointsCreate]: which constructor (Kind, a\n[oblikovati.org/api/types.WorkPointKind] value) and its inputs. An empty Kind means the\nposition constructor, so the original position-only request (just At) is unchanged.\n\n  - position (default): At is the point [x, y, z] in model units.\n  - plane-axis-intersection: Refs = [plane, axis] — the point where the axis pierces the\n    plane. At is ignored.\n  - curve-and-entity: Refs = [curve, entity]; Proximity [x,y,z] cm picks the nearest\n    intersection when the curve crosses the entity more than once.\n  - centroid: Refs = [edge, edge, …] — the length-weighted centroid of the edges.\n  - cloud-point: Refs = [cloudID]; At is the frozen [x,y,z] captured from that cloud.\n\nThe kinds \"on-curve\" (Param) and \"on-surface\" (UV) put the point on Attachment, in the\nparameters of the geometry; a place outside of the range is refused. Without the parameters,\nthe place nearest to At is used. When the parent is deleted, the point stays at its place and\nbecomes free. An empty Name gets a number, and ShowName shows the name in the view.\n```"]
 pub struct CreateWorkPointArgs {
 #[doc = "```text\nposition kind: [x, y, z] in model units\n```"]
     pub at: Option<Vec<f64>> => omitted_finite("at", "crate::json::slice_is_empty");
@@ -157,6 +164,11 @@ pub struct CreateWorkPointArgs {
     pub proximity: Option<Vec<f64>> => omitted_finite("proximity", "crate::json::slice_is_empty");
 #[doc = "```text\nConstruction, when true, creates the point as a construction (hidden, consumer-tied) work\nfeature — the reference CAD API's WorkPoints.Add* Construction parameter; excluded from the browser and\nauto-deleted with its last consumer. #1849.\n```"]
     pub construction: bool => omitted("construction", "crate::json::is_zero");
+    pub attachment: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("attachment", "Option::is_none");
+    pub param: Option<std::boxed::Box<f64>> => omitted_finite("param", "Option::is_none");
+    pub uv: Option<Vec<f64>> => omitted_finite("uv", "crate::json::slice_is_empty");
+    pub name: String => omitted("name", "crate::json::is_zero");
+    pub show_name: bool => omitted("showName", "crate::json::is_zero");
 }
 }
 
@@ -449,13 +461,5 @@ generated_dto! {
 #[doc = "```text\nDeleteViewportLegendArgs is the request of [MethodClientGraphicsDeleteLegend].\n```"]
 pub struct DeleteViewportLegendArgs {
     pub id: String => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteWorkFeatureArgs is the request of [MethodWorkFeaturesDelete]: remove the user datum work\nfeature (plane, axis, or point) named by Ref (a \"plane/N\" / \"axis/N\" / \"point/N\" reference).\n\nRetainDependents mirrors the reference CAD API's WorkFeature.Delete(RetainDependents): when false (the reference CAD API's\ndefault) every user work feature that references the datum, directly or transitively, is deleted\nwith it; when true those dependents are left in place and go unhealthy, since their reference no\nlonger resolves. Deleting an origin / coordinate-system datum, an unknown ref, or an\nalready-deleted datum fails with a reason. #1855.\n```"]
-pub struct DeleteWorkFeatureArgs {
-    pub ref_: String => required("ref");
-    pub retain_dependents: bool => omitted("retainDependents", "crate::json::is_zero");
 }
 }

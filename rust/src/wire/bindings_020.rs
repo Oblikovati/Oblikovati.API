@@ -4,6 +4,49 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nObjectTransformsGetArgs is the request of [MethodObjectTransformsGet] (Document 0 ⇒ active).\nAn empty BodyKeys list means all bodies.\n```"]
+pub struct ObjectTransformsGetArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nObjectTransformsResult is the response of [MethodObjectTransformsGet] and\n[MethodObjectTransformsSet].\n```"]
+pub struct ObjectTransformsResult {
+    pub transforms: Option<Vec<crate::wire::ObjectTransformInfo>> => required("transforms");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nObjectTransformsSetArgs is the request of [MethodObjectTransformsSet] (Document 0 ⇒ active). No\ngeometry moves, and the call is one undo step. Operation is:\n\n  - \"setPivot\": puts the selected pivots at Point, three ScalarParameter lengths in world\n    coordinates. MoveHandle (default true) moves the manipulator too.\n  - \"centerPivot\": puts them at the center of each body. Method is \"cvCentroid\" (default) |\n    \"cvBoundingBox\" | \"geometryBoundingBox\". It is not stored, only the place.\n  - \"setLocalAxes\": Axes is \"angles\" (default; Rotation has three ScalarParameter angles about\n    X, Y, Z) | \"object\" (from Source, a body, or a face at SourceUV) | \"reset\" (the axes of the\n    part).\n\nRotatePivot and ScalePivot (default true) select the pivots, and at least one must be true.\n```"]
+pub struct ObjectTransformsSetArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub body_keys: Option<Vec<String>> => required("bodyKeys");
+    pub operation: String => required("operation");
+    pub rotate_pivot: Option<std::boxed::Box<bool>> => omitted("rotatePivot", "Option::is_none");
+    pub scale_pivot: Option<std::boxed::Box<bool>> => omitted("scalePivot", "Option::is_none");
+    pub move_handle: Option<std::boxed::Box<bool>> => omitted("moveHandle", "Option::is_none");
+    pub point: Option<Vec<String>> => omitted("point", "crate::json::slice_is_empty");
+    pub method: String => omitted("method", "crate::json::is_zero");
+    pub axes: String => omitted("axes", "crate::json::is_zero");
+    pub rotation: Option<Vec<String>> => omitted("rotation", "crate::json::slice_is_empty");
+    pub source: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("source", "Option::is_none");
+    pub source_uv: Option<Vec<f64>> => omitted_finite("sourceUv", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nObjectVisibilityView is the View ▸ Object-visibility toggle group: which datum\nand sketch overlays draw (hidden geometry is also not pickable).\n```"]
+pub struct ObjectVisibilityView {
+    pub work_planes: bool => required("workPlanes");
+    pub work_axes: bool => required("workAxes");
+    pub work_points: bool => required("workPoints");
+    pub sketches: bool => required("sketches");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nOccurrenceDOFInfo reports one occurrence's remaining free degrees of freedom after a\nsolve — 0 when fully constrained (or grounded), up to 6 when free. It is the\n\"this part is under-constrained (N DOF remain)\" diagnostic (cross-ref #346).\n```"]
 pub struct OccurrenceDOFInfo {
     pub occurrence: u64 => required("occurrence");
@@ -413,53 +456,5 @@ generated_dto! {
 pub struct ParameterGroupMemberArgs {
     pub internal_name: String => required("internalName");
     pub parameter: String => required("parameter");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterImportArgs is the request of [MethodParametersImport]: a\nparameter-set XML document. Import validates names, expressions, and units\nbefore touching the model and rejects the whole set naming the offending\nentry.\n```"]
-pub struct ParameterImportArgs {
-    pub xml: String => required("xml");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterImportResult reports what the import did: parameters newly created\nand existing parameters whose expression or metadata changed.\n```"]
-pub struct ParameterImportResult {
-    pub added: i64 => required("added");
-    pub updated: i64 => required("updated");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterInfo is the JSON shape of a parameter: its authored expression and its\nevaluated value formatted in the document's display units. Health is empty when\nthe parameter is healthy.\n```"]
-pub struct ParameterInfo {
-    pub name: String => required("name");
-    pub kind: String => required("kind");
-    pub expression: String => required("expression");
-    pub value: String => required("value");
-    pub health: String => omitted("health", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterNameArgs identifies a parameter by name (request of [MethodParametersGet]).\n```"]
-pub struct ParameterNameArgs {
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterNamesResult is the response of [MethodParametersDrivenBy] /\n[MethodParametersDependents]: the names of the directly linked parameters.\n```"]
-pub struct ParameterNamesResult {
-    pub names: Option<Vec<String>> => omitted("names", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nParameterRenameArgs is the request of [MethodParametersRename]: rename the parameter\ncurrently called Name to NewName. The parameter keeps its identity and every expression\nreferencing it is rewritten to the new name. #1847.\n```"]
-pub struct ParameterRenameArgs {
-    pub name: String => required("name");
-    pub new_name: String => required("newName");
 }
 }

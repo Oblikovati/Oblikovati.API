@@ -4,6 +4,21 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nUpdateDocumentArgs is the request of [MethodDocumentsUpdate] and [MethodDocumentsRebuild].\nAcceptErrorsAndContinue mirrors Update2/Rebuild2: when true the call succeeds and reports any\nsick features in [UpdateDocumentResult.Errors]; when false (the default) a sick feature makes\nthe call fail instead.\n```"]
+pub struct UpdateDocumentArgs {
+    pub accept_errors_and_continue: bool => omitted("acceptErrorsAndContinue", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateDocumentResult is the response of [MethodDocumentsUpdate] and [MethodDocumentsRebuild]:\nwhether the document still requires an update (false after a successful recompute) and the\nfeatures that ended up sick (only populated when AcceptErrorsAndContinue was set).\n```"]
+pub struct UpdateDocumentResult {
+    pub requires_update: bool => required("requiresUpdate");
+    pub errors: Option<Vec<crate::wire::FeatureError>> => omitted("errors", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nUpdateInteractionGraphicsArgs is the request of [MethodInteractionGraphicsUpdate]: it\nreplaces the transient nodes of one interaction lane (overlay or preview) — the\nrubber-band/manipulator update path that runs on mouse move. Lane is a\ntypes.GraphicsLane (\"overlay\" or \"preview\").\n```"]
 pub struct UpdateInteractionGraphicsArgs {
     pub lane: String => required("lane");
@@ -227,7 +242,7 @@ pub struct WireframeDisplayModeOptionsView {
 }
 
 generated_dto! {
-#[doc = "```text\nWorkAxisInfo is one row of [MethodWorkAxesList]: a datum axis's identity and current\ngeometry (Origin point and unit Direction, in database units), whether it is one of the\norigin coordinate-system axes, its health, and its constructor Kind. Origin axes report\nIsOrigin=true.\n```"]
+#[doc = "```text\nWorkAxisInfo is one row of [MethodWorkAxesList]: a datum axis's identity and current\ngeometry (Origin point and unit Direction, in database units), whether it is one of the\norigin coordinate-system axes, its health, and its constructor Kind. Origin axes report\nIsOrigin=true.\n\nLength (cm) is absent for an axis without an end.\n```"]
 pub struct WorkAxisInfo {
     pub index: i64 => required("index");
     pub name: String => required("name");
@@ -242,11 +257,13 @@ pub struct WorkAxisInfo {
     pub healthy: bool => required("healthy");
 #[doc = "```text\nwhy Healthy is false (empty when healthy)\n```"]
     pub reason: String => omitted("reason", "crate::json::is_zero");
+    pub length: Option<std::boxed::Box<f64>> => omitted_finite("length", "Option::is_none");
+    pub show_name: bool => omitted("showName", "crate::json::is_zero");
 }
 }
 
 generated_dto! {
-#[doc = "```text\nWorkPlaneInfo is one row of [MethodWorkPlanesList]: a datum plane's identity and\ncurrent geometry (origin and unit normal, in model units), whether it is one of the\norigin coordinate-system planes, its health, its constructor Kind, and — for a user\nplane — the editable inputs [MethodWorkPlanesRedefine] accepts (its scalars and its\nre-pickable reference slots). Origin planes report no scalars/slots (not redefinable).\n```"]
+#[doc = "```text\nWorkPlaneInfo is one row of [MethodWorkPlanesList]: a datum plane's identity and\ncurrent geometry (origin and unit normal, in model units), whether it is one of the\norigin coordinate-system planes, its health, its constructor Kind, and — for a user\nplane — the editable inputs [MethodWorkPlanesRedefine] accepts (its scalars and its\nre-pickable reference slots). Origin planes report no scalars/slots (not redefinable).\n\nXAxis and YAxis are the directions of the plane, as unit vectors.\n```"]
 pub struct WorkPlaneInfo {
     pub index: i64 => required("index");
     pub name: String => required("name");
@@ -272,6 +289,9 @@ pub struct WorkPlaneInfo {
     pub scalars: Option<Vec<crate::wire::WorkPlaneScalar>> => omitted("scalars", "crate::json::slice_is_empty");
 #[doc = "```text\nre-pickable reference inputs\n```"]
     pub slots: Option<Vec<crate::wire::WorkPlaneRefSlot>> => omitted("slots", "crate::json::slice_is_empty");
+    pub x_axis: Option<Vec<f64>> => omitted_finite("xaxis", "crate::json::slice_is_empty");
+    pub y_axis: Option<Vec<f64>> => omitted_finite("yaxis", "crate::json::slice_is_empty");
+    pub show_name: bool => omitted("showName", "crate::json::is_zero");
 }
 }
 
@@ -295,7 +315,18 @@ pub struct WorkPlaneScalar {
 }
 
 generated_dto! {
-#[doc = "```text\nWorkPointInfo is one row of [MethodWorkPointsList]: a datum point's identity, current position\n([x, y, z] in model units), whether it is the origin centre point, its visibility, health, and\nconstructor kind. #1842.\n```"]
+#[doc = "```text\nWorkPointFrame has the directions of the parent at a point, as unit vectors. A curve has\nTangent, Normal, and Binormal. A surface has TangentU, TangentV, and Normal.\n```"]
+pub struct WorkPointFrame {
+    pub normal: [f64; 3] => finite("normal");
+    pub tangent: Option<std::boxed::Box<[f64; 3]>> => omitted_finite("tangent", "Option::is_none");
+    pub binormal: Option<std::boxed::Box<[f64; 3]>> => omitted_finite("binormal", "Option::is_none");
+    pub tangent_u: Option<std::boxed::Box<[f64; 3]>> => omitted_finite("tangentU", "Option::is_none");
+    pub tangent_v: Option<std::boxed::Box<[f64; 3]>> => omitted_finite("tangentV", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nWorkPointInfo is one row of [MethodWorkPointsList]: a datum point's identity, current position\n([x, y, z] in model units), whether it is the origin centre point, its visibility, health, and\nconstructor kind. #1842.\n\nAttachment, Param, and UV are present for a point on a curve or a surface. OutOfRange tells\nthat a change of the parent moved the parameters out of its range, and OutsideTrim that the\nplace is in a removed part of the surface.\n```"]
 pub struct WorkPointInfo {
     pub index: i64 => required("index");
     pub name: String => required("name");
@@ -310,6 +341,13 @@ pub struct WorkPointInfo {
     pub reason: String => omitted("reason", "crate::json::is_zero");
 #[doc = "```text\nthe point's constructor kind\n```"]
     pub kind: String => omitted("kind", "crate::json::is_zero");
+    pub attachment: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("attachment", "Option::is_none");
+    pub param: Option<std::boxed::Box<f64>> => omitted_finite("param", "Option::is_none");
+    pub uv: Option<Vec<f64>> => omitted_finite("uv", "crate::json::slice_is_empty");
+    pub out_of_range: bool => omitted("outOfRange", "crate::json::is_zero");
+    pub outside_trim: bool => omitted("outsideTrim", "crate::json::is_zero");
+    pub frame: Option<std::boxed::Box<crate::wire::WorkPointFrame>> => omitted("frame", "Option::is_none");
+    pub show_name: bool => omitted("showName", "crate::json::is_zero");
 }
 }
 

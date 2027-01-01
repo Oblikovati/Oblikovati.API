@@ -9,6 +9,8 @@ import (
 )
 
 var fixtureGroup18 = []fixtureType{
+	{"wire.SetBendOrderArgs", reflect.TypeFor[wire.SetBendOrderArgs]()},
+	{"wire.SetBlockDefinitionColorArgs", reflect.TypeFor[wire.SetBlockDefinitionColorArgs]()},
 	{"wire.SetBlockInstanceColorArgs", reflect.TypeFor[wire.SetBlockInstanceColorArgs]()},
 	{"wire.SetBrowserPaneArgs", reflect.TypeFor[wire.SetBrowserPaneArgs]()},
 	{"wire.SetCameraArgs", reflect.TypeFor[wire.SetCameraArgs]()},
@@ -87,6 +89,4 @@ var fixtureGroup18 = []fixtureType{
 	{"wire.SetSketchEntityFormatArgs", reflect.TypeFor[wire.SetSketchEntityFormatArgs]()},
 	{"wire.SetSketchPropertyArgs", reflect.TypeFor[wire.SetSketchPropertyArgs]()},
 	{"wire.SetSketchSettingsArgs", reflect.TypeFor[wire.SetSketchSettingsArgs]()},
-	{"wire.SetSplineHandleArgs", reflect.TypeFor[wire.SetSplineHandleArgs]()},
-	{"wire.SetStandardArgs", reflect.TypeFor[wire.SetStandardArgs]()},
 }

@@ -9,6 +9,8 @@ import (
 )
 
 var fixtureGroup17 = []fixtureType{
+	{"wire.PropertyChangedEvent", reflect.TypeFor[wire.PropertyChangedEvent]()},
+	{"wire.PropertyInfo", reflect.TypeFor[wire.PropertyInfo]()},
 	{"wire.PropertyResult", reflect.TypeFor[wire.PropertyResult]()},
 	{"wire.PunchesResult", reflect.TypeFor[wire.PunchesResult]()},
 	{"wire.RadiusStationReport", reflect.TypeFor[wire.RadiusStationReport]()},
@@ -87,6 +89,4 @@ var fixtureGroup17 = []fixtureType{
 	{"wire.SetAttributeArgs", reflect.TypeFor[wire.SetAttributeArgs]()},
 	{"wire.SetBOMStructureArgs", reflect.TypeFor[wire.SetBOMStructureArgs]()},
 	{"wire.SetBOMStructureResult", reflect.TypeFor[wire.SetBOMStructureResult]()},
-	{"wire.SetBendOrderArgs", reflect.TypeFor[wire.SetBendOrderArgs]()},
-	{"wire.SetBlockDefinitionColorArgs", reflect.TypeFor[wire.SetBlockDefinitionColorArgs]()},
 }

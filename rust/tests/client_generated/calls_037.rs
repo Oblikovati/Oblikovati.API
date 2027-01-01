@@ -38,6 +38,20 @@ fn work_features_delete() {
 }
 
 #[test]
+fn work_features_edit() {
+    let args: oblikovati_api::wire::EditWorkFeatureArgs = Default::default();
+    let fake = super::super::RecordingCaller::new(
+        oblikovati_api::wire::METHOD_WORK_FEATURES_EDIT,
+        serde_json::to_vec(&args).unwrap(),
+    );
+    let client = oblikovati_api::client::Client::new(fake);
+    assert_eq!(
+        client.work_features().edit(&args).unwrap_err().0,
+        "recorded"
+    );
+}
+
+#[test]
 fn work_features_set_visible() {
     let args: oblikovati_api::wire::SetWorkFeatureVisibleArgs = Default::default();
     let fake = super::super::RecordingCaller::new(

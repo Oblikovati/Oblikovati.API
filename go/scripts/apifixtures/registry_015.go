@@ -9,6 +9,8 @@ import (
 )
 
 var fixtureGroup15 = []fixtureType{
+	{"wire.MassOverride", reflect.TypeFor[wire.MassOverride]()},
+	{"wire.MassPropertiesArgs", reflect.TypeFor[wire.MassPropertiesArgs]()},
 	{"wire.MassPropertiesResult", reflect.TypeFor[wire.MassPropertiesResult]()},
 	{"wire.MaterialInfo", reflect.TypeFor[wire.MaterialInfo]()},
 	{"wire.MeasureArgs", reflect.TypeFor[wire.MeasureArgs]()},
@@ -87,6 +89,4 @@ var fixtureGroup15 = []fixtureType{
 	{"wire.OccurrencesResult", reflect.TypeFor[wire.OccurrencesResult]()},
 	{"wire.OffsetPlanarWireArgs", reflect.TypeFor[wire.OffsetPlanarWireArgs]()},
 	{"wire.OffsetPlanarWireResult", reflect.TypeFor[wire.OffsetPlanarWireResult]()},
-	{"wire.OffsetSketchArgs", reflect.TypeFor[wire.OffsetSketchArgs]()},
-	{"wire.OffsetSketchResult", reflect.TypeFor[wire.OffsetSketchResult]()},
 }

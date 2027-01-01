@@ -9,6 +9,8 @@ import (
 )
 
 var fixtureGroup20 = []fixtureType{
+	{"wire.SuppressOccurrenceArgs", reflect.TypeFor[wire.SuppressOccurrenceArgs]()},
+	{"wire.SurfaceAlignmentReport", reflect.TypeFor[wire.SurfaceAlignmentReport]()},
 	{"wire.SurfaceReport", reflect.TypeFor[wire.SurfaceReport]()},
 	{"wire.SurfaceSectionReport", reflect.TypeFor[wire.SurfaceSectionReport]()},
 	{"wire.SymmetryGetArgs", reflect.TypeFor[wire.SymmetryGetArgs]()},
@@ -85,8 +87,6 @@ var fixtureGroup20 = []fixtureType{
 	{"wire.WorkPlaneInfo", reflect.TypeFor[wire.WorkPlaneInfo]()},
 	{"wire.WorkPlaneRefSlot", reflect.TypeFor[wire.WorkPlaneRefSlot]()},
 	{"wire.WorkPlaneScalar", reflect.TypeFor[wire.WorkPlaneScalar]()},
+	{"wire.WorkPointFrame", reflect.TypeFor[wire.WorkPointFrame]()},
 	{"wire.WorkPointInfo", reflect.TypeFor[wire.WorkPointInfo]()},
-	{"wire.WorkSurfaceDetailResult", reflect.TypeFor[wire.WorkSurfaceDetailResult]()},
-	{"wire.WorkSurfaceInfo", reflect.TypeFor[wire.WorkSurfaceInfo]()},
-	{"wire.WorkSurfaceRefArgs", reflect.TypeFor[wire.WorkSurfaceRefArgs]()},
 }

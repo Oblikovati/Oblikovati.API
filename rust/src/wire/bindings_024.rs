@@ -4,6 +4,45 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetDimensionToleranceArgs is the request of [MethodDrawingDimensionsSetTolerance]: set the named\ndimension's engineering tolerance (#1990). A zero-value (none) Tolerance clears it.\n```"]
+pub struct SetDimensionToleranceArgs {
+    pub name: String => required("name");
+    pub tolerance: crate::types::DimensionTolerance => required("tolerance");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetDisplayModeArgs is the request of [MethodViewSetDisplayMode]: the mode to switch the\nviewport to.\n```"]
+pub struct SetDisplayModeArgs {
+    pub mode: crate::types::DisplayModeEnum => required("mode");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetDisplaySettingsArgs is the request of [MethodDocumentSetDisplaySettings]: the document to\nupdate and the settings to apply.\n```"]
+pub struct SetDisplaySettingsArgs {
+    pub document: String => omitted("document", "crate::json::is_zero");
+    pub settings: crate::wire::DisplaySettingsView => required("settings");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetDockableWindowArgs is the request of [MethodDockableWindowsSet]: create the\nwindow or replace its title/content if it exists.\n```"]
+pub struct SetDockableWindowArgs {
+    pub window: crate::wire::DockableWindowSpec => required("window");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetDockableWindowReferencesArgs is the request of [MethodDockableWindowsSetReferences]: it\nreplaces a referenceList control's rows exactly as an Add-from-selection would, and notifies\nthe owning add-in with a [PanelReferencesChangedEvent]. Refs is the full new set.\n```"]
+pub struct SetDockableWindowReferencesArgs {
+    pub window_id: String => required("windowId");
+    pub control_id: String => required("controlId");
+    pub refs: Option<Vec<String>> => required("refs");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetDockableWindowValueArgs is the request of [MethodDockableWindowsSetValue]: it drives one\neditable control of an add-in dockable window to a value, exactly as a user edit would — the host\nupdates the stored control and notifies the owning add-in (which may react, e.g. re-render the\nwindow). Value is the control's string form: the option text for a dropdown/combo, \"true\"/\"false\"\nfor a checkbox, the number for a value editor/slider, the text for a text box.\n```"]
 pub struct SetDockableWindowValueArgs {
     pub window_id: String => required("windowId");
@@ -419,32 +458,5 @@ generated_dto! {
 pub struct SetPointCloudVisibleArgs {
     pub name: String => required("name");
     pub visible: bool => required("visible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPositionalOverrideArgs overrides a constraint's or joint's value within a positional\nrepresentation (IsJoint selects which relationship id space the id is in).\n```"]
-pub struct SetPositionalOverrideArgs {
-    pub rep: u64 => required("rep");
-    pub relationship: u64 => required("relationship");
-    pub is_joint: bool => omitted("isJoint", "crate::json::is_zero");
-    pub value: f64 => finite("value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetPropertyArgs is the request of [MethodDocumentsSetProperty]: create or replace the named\nproperty in the set with the typed value (the set is created if it is a custom set name not\namong the standard sets). Address by document session id.\n```"]
-pub struct SetPropertyArgs {
-    pub document: u64 => required("document");
-    pub set: String => required("set");
-    pub name: String => required("name");
-    pub value: crate::types::Variant => raw(rename = "value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetSettingsArgs edits the flat-pattern settings.\n```"]
-pub struct SetSettingsArgs {
-    pub defer_update: bool => omitted("deferUpdate", "crate::json::is_zero");
 }
 }

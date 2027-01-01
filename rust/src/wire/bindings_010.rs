@@ -4,6 +4,44 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nEnumerateEntitiesResult is the response of [MethodSketchEntities].\n```"]
+pub struct EnumerateEntitiesResult {
+    pub entities: Option<Vec<crate::wire::SketchEntityInfo>> => required("entities");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEnumeratorPage is the canonical paged-result envelope for query methods that\nenumerate large sets: embed it next to the items slice in the result DTO.\nNextCursor is the opaque position to pass back to fetch the following page;\nDone reports that no further pages exist. (logs.tail predates this envelope\nand keeps its frozen NextSeq spelling.)\n```"]
+pub struct EnumeratorPage {
+    pub next_cursor: u64 => omitted("nextCursor", "crate::json::is_zero");
+    pub done: bool => omitted("done", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEnvironmentChangedEvent is the push event (type [EventEnvironmentChanged]) fired\nwhen the UI environment switches (base ↔ sketch) — the OnEnvironmentChange\nequivalent, so add-ins re-aim their contextual UI.\n```"]
+pub struct EnvironmentChangedEvent {
+#[doc = "```text\nalways EventEnvironmentChanged\n```"]
+    pub type_: String => required("type");
+    pub environment: crate::types::Environment => required("environment");
+    pub id: String => omitted("id", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEnvironmentInfo is one entry of [MethodUIListEnvironments]: a UI environment the\ncommand framework scopes by (base = always shown; others are contextual tab\nsets), flagging the active one. Add-in-created environments are tracked by\nOblikovati/Oblikovati#667.\n```"]
+pub struct EnvironmentInfo {
+    pub environment: crate::types::Environment => required("environment");
+    pub id: String => omitted("id", "crate::json::is_zero");
+    pub name: String => required("name");
+    pub exit_label: String => omitted("exitLabel", "crate::json::is_zero");
+    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
+    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
+    pub active: bool => required("active");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nEnvironmentPresetInfo is one entry of [EnvironmentPresetListResult]: a selectable built-in\nenvironment and whether it is the active one.\n```"]
 pub struct EnvironmentPresetInfo {
     pub name: String => required("name");
@@ -423,38 +461,5 @@ generated_dto! {
 pub struct FeatureDependenciesArgs {
     pub document: u64 => omitted("document", "crate::json::is_zero");
     pub id: u64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFeatureDependenciesResult is the response of [MethodFeaturesDependencies]:\ntyped upstream feature/sketch/parameter/work-plane IDs and downstream\ndependent feature/sketch IDs.\n```"]
-pub struct FeatureDependenciesResult {
-    pub id: u64 => required("id");
-    pub feature_i_ds: Option<Vec<u64>> => omitted("featureIds", "crate::json::slice_is_empty");
-    pub sketch_i_ds: Option<Vec<u64>> => omitted("sketchIds", "crate::json::slice_is_empty");
-    pub parameter_i_ds: Option<Vec<u64>> => omitted("parameterIds", "crate::json::slice_is_empty");
-    pub work_plane_i_ds: Option<Vec<u64>> => omitted("workPlaneIds", "crate::json::slice_is_empty");
-    pub dependent_feature_i_ds: Option<Vec<u64>> => omitted("dependentFeatureIds", "crate::json::slice_is_empty");
-    pub dependent_sketch_i_ds: Option<Vec<u64>> => omitted("dependentSketchIds", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFeatureDetail is one placed feature with its history position, effective args,\nresolved inputs/outputs, and the editable inputs [MethodFeaturesEdit] accepts:\nscalar fields ([FeatureScalar]) and re-pickable geometry slots ([FeatureSlot]).\n```"]
-pub struct FeatureDetail {
-    pub feature_info: crate::wire::FeatureInfo => raw(flatten, deserialize_with = "crate::json::null_default");
-    pub index: i64 => required("index");
-    pub scalars: Option<Vec<crate::wire::FeatureScalar>> => omitted("scalars", "crate::json::slice_is_empty");
-    pub slots: Option<Vec<crate::wire::FeatureSlot>> => omitted("slots", "crate::json::slice_is_empty");
-    pub args: crate::json::JsonValue => raw(rename = "args", skip_serializing_if = "crate::json::JsonValue::is_empty");
-    pub inputs: Option<Vec<crate::wire::FeatureInputRef>> => omitted("inputs", "crate::json::slice_is_empty");
-    pub outputs: Option<std::boxed::Box<crate::wire::FeatureOutputs>> => omitted("outputs", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFeatureDetailResult is the response of [MethodFeaturesGet], [MethodFeaturesEdit],\n[MethodFeaturesRename], [MethodFeaturesSetSuppressed], and [MethodFeaturesReorder]:\nthe feature's refreshed state after the call (post-recompute health included).\n```"]
-pub struct FeatureDetailResult {
-    pub feature: crate::wire::FeatureDetail => required("feature");
 }
 }

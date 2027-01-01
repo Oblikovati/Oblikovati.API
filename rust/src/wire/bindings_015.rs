@@ -4,6 +4,49 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nLocatorsResult is the response of [MethodLocatorsList].\n```"]
+pub struct LocatorsResult {
+    pub locators: Option<Vec<crate::wire::LocatorInfo>> => required("locators");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLogLineSpec is one structured entry in a PanelLogView streaming solver console.\n```"]
+pub struct LogLineSpec {
+    pub text: String => required("text");
+    pub severity: crate::types::MessageSeverity => omitted("severity", "crate::json::is_zero");
+    pub timestamp: String => omitted("timestamp", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLogRecord is one entry of the host operation trace. A record is either an operation entry\n(Method set — a router call, with DurationMicros and OK/Error/Panic) or a structured log\nentry (Method empty — a captured slog record with Message). Panic carries the recovered\nvalue and Stack the goroutine stack when a handler panicked (the kernel-bug signal).\n```"]
+pub struct LogRecord {
+    pub seq: u64 => required("seq");
+#[doc = "```text\nUnix ms when the record was created\n```"]
+    pub time_millis: i64 => required("timeMillis");
+#[doc = "```text\ndebug|info|warn|error\n```"]
+    pub level: String => required("level");
+    pub method: String => omitted("method", "crate::json::is_zero");
+    pub duration_micros: i64 => omitted("durationMicros", "crate::json::is_zero");
+    pub ok: bool => omitted("ok", "crate::json::is_zero");
+    pub message: String => omitted("message", "crate::json::is_zero");
+    pub error: String => omitted("error", "crate::json::is_zero");
+    pub panic: String => omitted("panic", "crate::json::is_zero");
+    pub stack: String => omitted("stack", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLogsResult is the response of [MethodLogsTail]: the matching records oldest-first, the\nnext cursor to poll with (the highest Seq seen, or SinceSeq when none matched), and\nDropped — how many records aged out of the ring buffer before this poll (a hint that the\ncaller polled too slowly to see everything).\n```"]
+pub struct LogsResult {
+    pub records: Option<Vec<crate::wire::LogRecord>> => required("records");
+    pub next_seq: u64 => required("nextSeq");
+    pub dropped: u64 => omitted("dropped", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nLogsTailArgs is the request of [MethodLogsTail]. SinceSeq returns only records with a\nsequence strictly greater than it (0 ⇒ from the oldest retained record); Level filters to\nrecords at or above a minimum severity (\"debug\"|\"info\"|\"warn\"|\"error\", empty ⇒ all); Max\ncaps how many records are returned (0 ⇒ a server default).\n```"]
 pub struct LogsTailArgs {
     pub since_seq: u64 => omitted("sinceSeq", "crate::json::is_zero");
@@ -420,45 +463,3 @@ pub const METHOD_ATTRIBUTES_LIST: &str = "attributes.list";
 pub const METHOD_ATTRIBUTES_LIST_SETS: &str = "attributes.listSets";
 
 pub const METHOD_ATTRIBUTES_SET: &str = "attributes.set";
-
-pub const METHOD_BALLOON_TIP_REGISTER: &str = "balloonTip.register";
-
-pub const METHOD_BALLOON_TIP_SHOW: &str = "balloonTip.show";
-
-pub const METHOD_BODY_BIND_TRANSIENT_KEY: &str = "body.bindTransientKey";
-
-pub const METHOD_BODY_CALCULATE_FACETS: &str = "body.calculateFacets";
-
-pub const METHOD_BODY_CALCULATE_STROKES: &str = "body.calculateStrokes";
-
-pub const METHOD_BODY_CONVEXITY_EDGES: &str = "body.convexityEdges";
-
-pub const METHOD_BODY_DELETE: &str = "body.delete";
-
-pub const METHOD_BODY_EDGE_EVALUATE: &str = "body.edgeEvaluate";
-
-pub const METHOD_BODY_EDGE_GEOMETRY: &str = "body.edgeGeometry";
-
-pub const METHOD_BODY_EXISTING_FACETS: &str = "body.existingFacets";
-
-pub const METHOD_BODY_EXISTING_STROKES: &str = "body.existingStrokes";
-
-pub const METHOD_BODY_FACE_EVALUATE: &str = "body.faceEvaluate";
-
-pub const METHOD_BODY_FACE_GEOMETRY: &str = "body.faceGeometry";
-
-pub const METHOD_BODY_FACET_TOLERANCES: &str = "body.facetTolerances";
-
-pub const METHOD_BODY_FIND_USING_RAY: &str = "body.findUsingRay";
-
-pub const METHOD_BODY_IS_POINT_INSIDE: &str = "body.isPointInside";
-
-pub const METHOD_BODY_LIST: &str = "body.list";
-
-pub const METHOD_BODY_LOCATE_USING_POINT: &str = "body.locateUsingPoint";
-
-pub const METHOD_BODY_MINIMUM_DISTANCE: &str = "body.minimumDistance";
-
-pub const METHOD_BODY_PHYSICAL_PROPS: &str = "body.physicalProperties";
-
-pub const METHOD_BODY_RANGE_BOX: &str = "body.rangeBox";

@@ -3,6 +3,48 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_BALLOON_TIP_REGISTER: &str = "balloonTip.register";
+
+pub const METHOD_BALLOON_TIP_SHOW: &str = "balloonTip.show";
+
+pub const METHOD_BODY_BIND_TRANSIENT_KEY: &str = "body.bindTransientKey";
+
+pub const METHOD_BODY_CALCULATE_FACETS: &str = "body.calculateFacets";
+
+pub const METHOD_BODY_CALCULATE_STROKES: &str = "body.calculateStrokes";
+
+pub const METHOD_BODY_CONVEXITY_EDGES: &str = "body.convexityEdges";
+
+pub const METHOD_BODY_DELETE: &str = "body.delete";
+
+pub const METHOD_BODY_EDGE_EVALUATE: &str = "body.edgeEvaluate";
+
+pub const METHOD_BODY_EDGE_GEOMETRY: &str = "body.edgeGeometry";
+
+pub const METHOD_BODY_EXISTING_FACETS: &str = "body.existingFacets";
+
+pub const METHOD_BODY_EXISTING_STROKES: &str = "body.existingStrokes";
+
+pub const METHOD_BODY_FACE_EVALUATE: &str = "body.faceEvaluate";
+
+pub const METHOD_BODY_FACE_GEOMETRY: &str = "body.faceGeometry";
+
+pub const METHOD_BODY_FACET_TOLERANCES: &str = "body.facetTolerances";
+
+pub const METHOD_BODY_FIND_USING_RAY: &str = "body.findUsingRay";
+
+pub const METHOD_BODY_IS_POINT_INSIDE: &str = "body.isPointInside";
+
+pub const METHOD_BODY_LIST: &str = "body.list";
+
+pub const METHOD_BODY_LOCATE_USING_POINT: &str = "body.locateUsingPoint";
+
+pub const METHOD_BODY_MINIMUM_DISTANCE: &str = "body.minimumDistance";
+
+pub const METHOD_BODY_PHYSICAL_PROPS: &str = "body.physicalProperties";
+
+pub const METHOD_BODY_RANGE_BOX: &str = "body.rangeBox";
+
 pub const METHOD_BODY_RENAME: &str = "body.rename";
 
 pub const METHOD_BODY_SET_VISIBLE: &str = "body.setVisible";
@@ -420,45 +462,3 @@ pub const METHOD_DYNAMIC_SECTION_GET: &str = "dynamicSection.get";
 pub const METHOD_DYNAMIC_SECTION_SET: &str = "dynamicSection.set";
 
 pub const METHOD_ENVIRONMENT_GET: &str = "environment.get";
-
-pub const METHOD_ENVIRONMENT_LIST_PRESETS: &str = "environment.listPresets";
-
-pub const METHOD_ENVIRONMENT_LOAD_IMAGE: &str = "environment.loadImage";
-
-pub const METHOD_ENVIRONMENT_SET: &str = "environment.set";
-
-pub const METHOD_ERRORS_ADD_MESSAGE: &str = "errors.addMessage";
-
-pub const METHOD_ERRORS_BEGIN_SECTION: &str = "errors.beginSection";
-
-pub const METHOD_ERRORS_CLEAR: &str = "errors.clear";
-
-pub const METHOD_ERRORS_END_SECTION: &str = "errors.endSection";
-
-pub const METHOD_ERRORS_LIST: &str = "errors.list";
-
-pub const METHOD_ERRORS_SHOW: &str = "errors.show";
-
-pub const METHOD_EXPORT_DXF: &str = "export.dxf";
-
-pub const METHOD_FACE_CALCULATE_FACETS: &str = "face.calculateFacets";
-
-pub const METHOD_FACE_CALCULATE_STROKES: &str = "face.calculateStrokes";
-
-pub const METHOD_FEATURES_ADD: &str = "features.add";
-
-pub const METHOD_FEATURES_DELETE: &str = "features.delete";
-
-pub const METHOD_FEATURES_DEPENDENCIES: &str = "features.dependencies";
-
-pub const METHOD_FEATURES_EDIT: &str = "features.edit";
-
-pub const METHOD_FEATURES_GET: &str = "features.get";
-
-pub const METHOD_FEATURES_LIST: &str = "features.list";
-
-pub const METHOD_FEATURES_RENAME: &str = "features.rename";
-
-pub const METHOD_FEATURES_REORDER: &str = "features.reorder";
-
-pub const METHOD_FEATURES_SET_SUPPRESSED: &str = "features.setSuppressed";

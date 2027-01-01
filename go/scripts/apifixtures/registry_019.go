@@ -9,6 +9,8 @@ import (
 )
 
 var fixtureGroup19 = []fixtureType{
+	{"wire.SetSplineHandleArgs", reflect.TypeFor[wire.SetSplineHandleArgs]()},
+	{"wire.SetStandardArgs", reflect.TypeFor[wire.SetStandardArgs]()},
 	{"wire.SetStatusTextArgs", reflect.TypeFor[wire.SetStatusTextArgs]()},
 	{"wire.SetSuppressedArgs", reflect.TypeFor[wire.SetSuppressedArgs]()},
 	{"wire.SetTextFontArgs", reflect.TypeFor[wire.SetTextFontArgs]()},
@@ -87,6 +89,4 @@ var fixtureGroup19 = []fixtureType{
 	{"wire.StyleLibraryInfo", reflect.TypeFor[wire.StyleLibraryInfo]()},
 	{"wire.SubmitCommandLineArgs", reflect.TypeFor[wire.SubmitCommandLineArgs]()},
 	{"wire.SubstituteComponentsArgs", reflect.TypeFor[wire.SubstituteComponentsArgs]()},
-	{"wire.SuppressOccurrenceArgs", reflect.TypeFor[wire.SuppressOccurrenceArgs]()},
-	{"wire.SurfaceAlignmentReport", reflect.TypeFor[wire.SurfaceAlignmentReport]()},
 }

@@ -4,6 +4,14 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDeleteWorkFeatureArgs is the request of [MethodWorkFeaturesDelete]: remove the user datum work\nfeature (plane, axis, or point) named by Ref (a \"plane/N\" / \"axis/N\" / \"point/N\" reference).\n\nRetainDependents mirrors the reference CAD API's WorkFeature.Delete(RetainDependents): when false (the reference CAD API's\ndefault) every user work feature that references the datum, directly or transitively, is deleted\nwith it; when true those dependents are left in place and go unhealthy, since their reference no\nlonger resolves. Deleting an origin / coordinate-system datum, an unknown ref, or an\nalready-deleted datum fails with a reason. #1855.\n```"]
+pub struct DeleteWorkFeatureArgs {
+    pub ref_: String => required("ref");
+    pub retain_dependents: bool => omitted("retainDependents", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDeleteWorkFeatureResult is the response of [MethodWorkFeaturesDelete]: the references of every\ndatum the call removed — the named datum plus, when RetainDependents was false, its cascaded\ndependents. Deletion is a tombstone: the datum's slot is kept so surviving datums keep their\nstable \"plane/N\" / \"axis/N\" / \"point/N\" references, but a deleted datum no longer appears in any\nlist and no longer resolves as a reference. #1855.\n```"]
 pub struct DeleteWorkFeatureResult {
     pub deleted: Option<Vec<String>> => required("deleted");
@@ -441,21 +449,5 @@ pub struct DrawingAnnotationInfo {
     pub row_count: i64 => omitted("rowCount", "crate::json::is_zero");
 #[doc = "```text\na hole note's tapped-hole count (0 = all plain), #1995\n```"]
     pub thread_count: i64 => omitted("threadCount", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrawingCurveSegment is one projected edge segment in sheet millimetres: its endpoints, its\nvisibility (solid vs dashed), and the hex reference key of the source model edge.\n```"]
-pub struct DrawingCurveSegment {
-    pub ax: f64 => finite("ax");
-    pub ay: f64 => finite("ay");
-    pub bx: f64 => finite("bx");
-    pub by: f64 => finite("by");
-    pub visible: bool => required("visible");
-#[doc = "```text\ntypes.DrawingCurveKind (\"edge\" default; section/hatch/break)\n```"]
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-    pub edge_key: String => omitted("edgeKey", "crate::json::is_zero");
-#[doc = "```text\nEdgeType is the model-edge role (types.DrawingEdgeType: \"tangent\" for a smooth fillet/blend\ntransition, \"\" ⇒ unknown/ordinary sharp edge), so the curve can be styled or filtered (#1984).\n```"]
-    pub edge_type: String => omitted("edgeType", "crate::json::is_zero");
 }
 }

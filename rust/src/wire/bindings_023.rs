@@ -4,6 +4,44 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nRevisionTableRow is one row of a revision table: a revision identifier, its date, and a\ndescription of the change.\n```"]
+pub struct RevisionTableRow {
+    pub revision: String => required("revision");
+    pub date: String => omitted("date", "crate::json::is_zero");
+    pub description: String => omitted("description", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRibbonControlInfo is one command control on a panel: the typed ribbon object\nmodel's leaf (M05-F03, #247). Beyond the command id and display name (the\noriginal discovery surface), it carries the control kind, look, and live state,\nso an add-in can mirror or extend the ribbon without guessing. Items holds a\nsplit button's variants or a popup control's menu entries.\n```"]
+pub struct RibbonControlInfo {
+    pub command_id: String => required("commandId");
+    pub display_name: String => required("displayName");
+    pub kind: crate::types::ControlKind => omitted("kind", "crate::json::is_zero");
+    pub button_style: crate::types::ButtonStyle => omitted("buttonStyle", "crate::json::is_zero");
+    pub placement: crate::types::CommandPlacement => omitted("placement", "crate::json::is_zero");
+    pub icon: String => omitted("icon", "crate::json::is_zero");
+    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
+    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
+    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
+    pub alias: String => omitted("alias", "crate::json::is_zero");
+    pub enabled: bool => required("enabled");
+    pub active: bool => omitted("active", "crate::json::is_zero");
+    pub items: Option<Vec<crate::wire::RibbonItemInfo>> => omitted("items", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nRibbonItemInfo is one entry of a control's dropdown — a split button's variant or\na popup control's menu item — with its live enabled state.\n```"]
+pub struct RibbonItemInfo {
+    pub command_id: String => required("commandId");
+    pub label: String => required("label");
+    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
+    pub enabled: bool => required("enabled");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nRibbonPanelInfo is one panel within a tab and its controls. Selector is set\ninstead of Controls when the panel renders as a selection box.\n```"]
 pub struct RibbonPanelInfo {
     pub name: String => required("name");
@@ -418,44 +456,5 @@ pub struct SetDimensionTextStyleArgs {
     pub override_text: Option<std::boxed::Box<String>> => omitted("overrideText", "Option::is_none");
     pub hide_value: Option<std::boxed::Box<bool>> => omitted("hideValue", "Option::is_none");
     pub dual_unit: Option<std::boxed::Box<bool>> => omitted("dualUnit", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetDimensionToleranceArgs is the request of [MethodDrawingDimensionsSetTolerance]: set the named\ndimension's engineering tolerance (#1990). A zero-value (none) Tolerance clears it.\n```"]
-pub struct SetDimensionToleranceArgs {
-    pub name: String => required("name");
-    pub tolerance: crate::types::DimensionTolerance => required("tolerance");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetDisplayModeArgs is the request of [MethodViewSetDisplayMode]: the mode to switch the\nviewport to.\n```"]
-pub struct SetDisplayModeArgs {
-    pub mode: crate::types::DisplayModeEnum => required("mode");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetDisplaySettingsArgs is the request of [MethodDocumentSetDisplaySettings]: the document to\nupdate and the settings to apply.\n```"]
-pub struct SetDisplaySettingsArgs {
-    pub document: String => omitted("document", "crate::json::is_zero");
-    pub settings: crate::wire::DisplaySettingsView => required("settings");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetDockableWindowArgs is the request of [MethodDockableWindowsSet]: create the\nwindow or replace its title/content if it exists.\n```"]
-pub struct SetDockableWindowArgs {
-    pub window: crate::wire::DockableWindowSpec => required("window");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSetDockableWindowReferencesArgs is the request of [MethodDockableWindowsSetReferences]: it\nreplaces a referenceList control's rows exactly as an Add-from-selection would, and notifies\nthe owning add-in with a [PanelReferencesChangedEvent]. Refs is the full new set.\n```"]
-pub struct SetDockableWindowReferencesArgs {
-    pub window_id: String => required("windowId");
-    pub control_id: String => required("controlId");
-    pub refs: Option<Vec<String>> => required("refs");
 }
 }

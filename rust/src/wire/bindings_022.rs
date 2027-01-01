@@ -4,6 +4,49 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nProfileInfo is one enumerated profile from [MethodSketchProfiles]: its index, enclosed\narea (sketch-plane cm², holes subtracted), whether it is closed (a solid-extrudable\nregion), and the number of hole loops it contains. The Index feeds features.add's\nprofileIndex.\n```"]
+pub struct ProfileInfo {
+    pub index: i64 => required("index");
+    pub area: f64 => finite("area");
+    pub closed: bool => required("closed");
+    pub holes: i64 => required("holes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nProgressCancelledEvent is the push event (type [EventProgressCancelled]) fired\nwhen the user cancels a progress bar.\n```"]
+pub struct ProgressCancelledEvent {
+#[doc = "```text\nalways EventProgressCancelled\n```"]
+    pub type_: String => required("type");
+    pub id: i64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nProjectCutEdgesArgs is the request of [MethodSketchProjectCutEdges]: project the section\ncurves where the sketch plane cuts the part solid, as associative reference geometry — one\nprojected curve per section loop (the reference CAD API's PlanarSketch.ProjectedCuts, #1873).\n```"]
+pub struct ProjectCutEdgesArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nProjectGeometryArgs is the request of [MethodSketchProject]: project the part topology\nreferenced by Refs (edge/vertex reference-key strings) onto the sketch plane. Mode is\n\"reference\" (associative reference geometry, default) or \"include\" (projected as\nordinary sketch geometry). Each ref becomes a projected point (vertex) or curve (edge).\n```"]
+pub struct ProjectGeometryArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub refs: Option<Vec<String>> => required("refs");
+    pub mode: String => omitted("mode", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nProjectGeometryResult is the response of [MethodSketchProject]: the ids of the created\nprojected entities and whether every reference resolved. Shared by the cut-edge and\nsilhouette projection methods (#1873).\n```"]
+pub struct ProjectGeometryResult {
+    pub created: Option<Vec<u64>> => required("created");
+    pub healthy: bool => required("healthy");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nProjectSilhouetteArgs is the request of [MethodSketchProjectSilhouette]: project the\nsilhouette of the face with reference key FaceRef onto the sketch plane, viewed along the\nplane normal (the reference CAD API's PlanarSketch.AddBySilhouette, #1873). ProximityPoint ([x,y,z] model\ncm) selects which silhouette loop when a face has several — the one nearest the point.\nIncludeBoundary keeps silhouette runs that coincide with the face's own edges.\n```"]
 pub struct ProjectSilhouetteArgs {
     pub sketch_index: i64 => required("sketchIndex");
@@ -416,43 +459,5 @@ generated_dto! {
 #[doc = "```text\nRetrievedDimensionsResult is the reply of [MethodDrawingDimensionsRetrieve]: the drawing dimensions\ncreated, each flagged Retrieved with its RetrievedFrom back-reference.\n```"]
 pub struct RetrievedDimensionsResult {
     pub dimensions: Option<Vec<crate::wire::DrawingDimensionInfo>> => required("dimensions");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRevisionTableRow is one row of a revision table: a revision identifier, its date, and a\ndescription of the change.\n```"]
-pub struct RevisionTableRow {
-    pub revision: String => required("revision");
-    pub date: String => omitted("date", "crate::json::is_zero");
-    pub description: String => omitted("description", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRibbonControlInfo is one command control on a panel: the typed ribbon object\nmodel's leaf (M05-F03, #247). Beyond the command id and display name (the\noriginal discovery surface), it carries the control kind, look, and live state,\nso an add-in can mirror or extend the ribbon without guessing. Items holds a\nsplit button's variants or a popup control's menu entries.\n```"]
-pub struct RibbonControlInfo {
-    pub command_id: String => required("commandId");
-    pub display_name: String => required("displayName");
-    pub kind: crate::types::ControlKind => omitted("kind", "crate::json::is_zero");
-    pub button_style: crate::types::ButtonStyle => omitted("buttonStyle", "crate::json::is_zero");
-    pub placement: crate::types::CommandPlacement => omitted("placement", "crate::json::is_zero");
-    pub icon: String => omitted("icon", "crate::json::is_zero");
-    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
-    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
-    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
-    pub alias: String => omitted("alias", "crate::json::is_zero");
-    pub enabled: bool => required("enabled");
-    pub active: bool => omitted("active", "crate::json::is_zero");
-    pub items: Option<Vec<crate::wire::RibbonItemInfo>> => omitted("items", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nRibbonItemInfo is one entry of a control's dropdown — a split button's variant or\na popup control's menu item — with its live enabled state.\n```"]
-pub struct RibbonItemInfo {
-    pub command_id: String => required("commandId");
-    pub label: String => required("label");
-    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
-    pub enabled: bool => required("enabled");
 }
 }

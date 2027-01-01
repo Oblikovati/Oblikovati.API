@@ -109,6 +109,11 @@ func TestRustParityWorkFeaturesDelete(t *testing.T) {
 	checkGoGroup(t, c, "WorkFeatures", "Delete")
 }
 
+func TestRustParityWorkFeaturesEdit(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWorkFeaturesEdit})
+	checkGoGroup(t, c, "WorkFeatures", "Edit")
+}
+
 func TestRustParityWorkFeaturesSetVisible(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodWorkFeaturesSetVisible})
 	checkGoGroup(t, c, "WorkFeatures", "SetVisible")
@@ -152,9 +157,4 @@ func TestRustParityWorkPointsList(t *testing.T) {
 func TestRustParityWorkPointsListWithOptions(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodWorkPointsList})
 	checkGoGroup(t, c, "WorkPoints", "ListWithOptions")
-}
-
-func TestRustParityWorkSurfacesGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkSurfacesGet})
-	checkGoGroup(t, c, "WorkSurfaces", "Get")
 }

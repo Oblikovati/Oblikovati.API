@@ -16,12 +16,21 @@ package wire
 //   - Construction, when true, creates the axis as a construction (hidden, consumer-tied) work
 //     feature — the reference CAD API's WorkAxes.Add* Construction parameter; excluded from the browser and
 //     auto-deleted with its last consumer. #1849.
+//
+// Length (an expression more than 0) or EndPoint (cm, instead of Direction) gives the axis an
+// end, thus it is a vector; without them it has no end. Name and ShowName are as for
+// [CreateWorkPointArgs].
 type CreateWorkAxisArgs struct {
 	Kind         string    `json:"kind"`
 	Origin       []float64 `json:"origin,omitempty"`
 	Direction    []float64 `json:"direction,omitempty"`
 	Refs         []string  `json:"refs,omitempty"`
 	Construction bool      `json:"construction,omitempty"` // #1849
+
+	Length   string    `json:"length,omitempty"`
+	EndPoint []float64 `json:"endPoint,omitempty"`
+	Name     string    `json:"name,omitempty"`
+	ShowName bool      `json:"showName,omitempty"`
 }
 
 // CreateWorkAxisResult is the response of [MethodWorkAxesCreate]: the new axis's index
@@ -41,6 +50,8 @@ type CreateWorkAxisResult struct {
 // geometry (Origin point and unit Direction, in database units), whether it is one of the
 // origin coordinate-system axes, its health, and its constructor Kind. Origin axes report
 // IsOrigin=true.
+//
+// Length (cm) is absent for an axis without an end.
 type WorkAxisInfo struct {
 	Index        int       `json:"index"`
 	Name         string    `json:"name"`
@@ -52,6 +63,9 @@ type WorkAxisInfo struct {
 	Construction bool      `json:"construction,omitempty"` // hidden, consumer-tied datum (#1849)
 	Healthy      bool      `json:"healthy"`
 	Reason       string    `json:"reason,omitempty"` // why Healthy is false (empty when healthy)
+
+	Length   *float64 `json:"length,omitempty"`
+	ShowName bool     `json:"showName,omitempty"`
 }
 
 // ListWorkAxesArgs is the (optional) request of [MethodWorkAxesList]. An empty request lists the

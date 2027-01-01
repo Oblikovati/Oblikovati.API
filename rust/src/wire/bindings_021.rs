@@ -4,6 +4,54 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nParameterImportArgs is the request of [MethodParametersImport]: a\nparameter-set XML document. Import validates names, expressions, and units\nbefore touching the model and rejects the whole set naming the offending\nentry.\n```"]
+pub struct ParameterImportArgs {
+    pub xml: String => required("xml");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterImportResult reports what the import did: parameters newly created\nand existing parameters whose expression or metadata changed.\n```"]
+pub struct ParameterImportResult {
+    pub added: i64 => required("added");
+    pub updated: i64 => required("updated");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterInfo is the JSON shape of a parameter: its authored expression and its\nevaluated value formatted in the document's display units. Health is empty when\nthe parameter is healthy.\n```"]
+pub struct ParameterInfo {
+    pub name: String => required("name");
+    pub kind: String => required("kind");
+    pub expression: String => required("expression");
+    pub value: String => required("value");
+    pub health: String => omitted("health", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterNameArgs identifies a parameter by name (request of [MethodParametersGet]).\n```"]
+pub struct ParameterNameArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterNamesResult is the response of [MethodParametersDrivenBy] /\n[MethodParametersDependents]: the names of the directly linked parameters.\n```"]
+pub struct ParameterNamesResult {
+    pub names: Option<Vec<String>> => omitted("names", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterRenameArgs is the request of [MethodParametersRename]: rename the parameter\ncurrently called Name to NewName. The parameter keeps its identity and every expression\nreferencing it is rewritten to the new name. #1847.\n```"]
+pub struct ParameterRenameArgs {
+    pub name: String => required("name");
+    pub new_name: String => required("newName");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nParameterSetArgs is the request of [MethodParametersAdd] / [MethodParametersSet]:\na parameter name and a unit-bearing expression (e.g. \"4 cm\").\n\nValueType and Kind apply to Add only (Set edits an existing parameter's expression and\nignores them), covering the reference CAD API's non-numeric and non-user parameter creation (#1845):\n  - ValueType: \"numeric\" (default) — Expression is a unit-bearing expression; \"text\" —\n    Expression is the literal string value; \"boolean\" — Expression is \"true\" or \"false\".\n  - Kind: \"user\" (default) or \"model\" — the parameter table it is added to. Text and boolean\n    parameters are always user parameters (Kind is ignored for them).\n```"]
 pub struct ParameterSetArgs {
     pub name: String => required("name");
@@ -411,48 +459,5 @@ pub struct Profile3DInfo {
     pub area: f64 => finite("area");
     pub normal: Option<Vec<f64>> => finite("normal");
     pub vertices: i64 => required("vertices");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProfileInfo is one enumerated profile from [MethodSketchProfiles]: its index, enclosed\narea (sketch-plane cm², holes subtracted), whether it is closed (a solid-extrudable\nregion), and the number of hole loops it contains. The Index feeds features.add's\nprofileIndex.\n```"]
-pub struct ProfileInfo {
-    pub index: i64 => required("index");
-    pub area: f64 => finite("area");
-    pub closed: bool => required("closed");
-    pub holes: i64 => required("holes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProgressCancelledEvent is the push event (type [EventProgressCancelled]) fired\nwhen the user cancels a progress bar.\n```"]
-pub struct ProgressCancelledEvent {
-#[doc = "```text\nalways EventProgressCancelled\n```"]
-    pub type_: String => required("type");
-    pub id: i64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProjectCutEdgesArgs is the request of [MethodSketchProjectCutEdges]: project the section\ncurves where the sketch plane cuts the part solid, as associative reference geometry — one\nprojected curve per section loop (the reference CAD API's PlanarSketch.ProjectedCuts, #1873).\n```"]
-pub struct ProjectCutEdgesArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProjectGeometryArgs is the request of [MethodSketchProject]: project the part topology\nreferenced by Refs (edge/vertex reference-key strings) onto the sketch plane. Mode is\n\"reference\" (associative reference geometry, default) or \"include\" (projected as\nordinary sketch geometry). Each ref becomes a projected point (vertex) or curve (edge).\n```"]
-pub struct ProjectGeometryArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub refs: Option<Vec<String>> => required("refs");
-    pub mode: String => omitted("mode", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProjectGeometryResult is the response of [MethodSketchProject]: the ids of the created\nprojected entities and whether every reference resolved. Shared by the cut-edge and\nsilhouette projection methods (#1873).\n```"]
-pub struct ProjectGeometryResult {
-    pub created: Option<Vec<u64>> => required("created");
-    pub healthy: bool => required("healthy");
 }
 }

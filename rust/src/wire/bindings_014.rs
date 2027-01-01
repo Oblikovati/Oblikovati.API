@@ -4,6 +4,48 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nListOptionGroupsResult is the response of [MethodOptionsListGroups].\n```"]
+pub struct ListOptionGroupsResult {
+    pub groups: Option<Vec<String>> => required("groups");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListParameterGroupsResult is the response of [MethodParametersGroupsList].\n```"]
+pub struct ListParameterGroupsResult {
+    pub groups: Option<Vec<crate::wire::ParameterGroupInfo>> => omitted("groups", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListParametersResult is the response of [MethodParametersList].\n```"]
+pub struct ListParametersResult {
+    pub parameters: Option<Vec<crate::wire::ParameterInfo>> => required("parameters");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListPaths3DResult is the response of [MethodSketch3DPaths].\n```"]
+pub struct ListPaths3DResult {
+    pub paths: Option<Vec<crate::wire::Path3DInfo>> => required("paths");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListPointCloudCropsArgs is the request of [MethodPointCloudsListCrops]: the owning cloud's name.\n```"]
+pub struct ListPointCloudCropsArgs {
+    pub cloud: String => required("cloud");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListPointCloudCropsResult is the response of [MethodPointCloudsListCrops].\n```"]
+pub struct ListPointCloudCropsResult {
+    pub crops: Option<Vec<crate::wire::PointCloudCropInfo>> => required("crops");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nListPointCloudsResult is the response of [MethodPointCloudsList].\n```"]
 pub struct ListPointCloudsResult {
     pub point_clouds: Option<Vec<crate::wire::PointCloudInfo>> => required("pointClouds");
@@ -417,48 +459,5 @@ generated_dto! {
 #[doc = "```text\nLocatorsListArgs is the request of [MethodLocatorsList] (Document 0 ⇒ active).\n```"]
 pub struct LocatorsListArgs {
     pub document: u64 => omitted("document", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocatorsResult is the response of [MethodLocatorsList].\n```"]
-pub struct LocatorsResult {
-    pub locators: Option<Vec<crate::wire::LocatorInfo>> => required("locators");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogLineSpec is one structured entry in a PanelLogView streaming solver console.\n```"]
-pub struct LogLineSpec {
-    pub text: String => required("text");
-    pub severity: crate::types::MessageSeverity => omitted("severity", "crate::json::is_zero");
-    pub timestamp: String => omitted("timestamp", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogRecord is one entry of the host operation trace. A record is either an operation entry\n(Method set — a router call, with DurationMicros and OK/Error/Panic) or a structured log\nentry (Method empty — a captured slog record with Message). Panic carries the recovered\nvalue and Stack the goroutine stack when a handler panicked (the kernel-bug signal).\n```"]
-pub struct LogRecord {
-    pub seq: u64 => required("seq");
-#[doc = "```text\nUnix ms when the record was created\n```"]
-    pub time_millis: i64 => required("timeMillis");
-#[doc = "```text\ndebug|info|warn|error\n```"]
-    pub level: String => required("level");
-    pub method: String => omitted("method", "crate::json::is_zero");
-    pub duration_micros: i64 => omitted("durationMicros", "crate::json::is_zero");
-    pub ok: bool => omitted("ok", "crate::json::is_zero");
-    pub message: String => omitted("message", "crate::json::is_zero");
-    pub error: String => omitted("error", "crate::json::is_zero");
-    pub panic: String => omitted("panic", "crate::json::is_zero");
-    pub stack: String => omitted("stack", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLogsResult is the response of [MethodLogsTail]: the matching records oldest-first, the\nnext cursor to poll with (the highest Seq seen, or SinceSeq when none matched), and\nDropped — how many records aged out of the ring buffer before this poll (a hint that the\ncaller polled too slowly to see everything).\n```"]
-pub struct LogsResult {
-    pub records: Option<Vec<crate::wire::LogRecord>> => required("records");
-    pub next_seq: u64 => required("nextSeq");
-    pub dropped: u64 => omitted("dropped", "crate::json::is_zero");
 }
 }

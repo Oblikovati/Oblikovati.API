@@ -4,6 +4,33 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSketchArgs is the request of the per-sketch methods that take only a target:\n[MethodSketchGet], [MethodSketchEdit], [MethodSketchExitEdit], [MethodSketchSolve],\n[MethodSketchDelete], [MethodSketchEntities], [MethodSketchConstraints],\n[MethodSketchDimensions]. SketchIndex is the sketch's index in the active part's\nsketch collection (as returned by [MethodSketchCreate] / [MethodSketchList]).\n```"]
+pub struct SketchArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchAxisAlignment assigns the in-plane projection of a referenced axis to\neither sketch X or sketch Y. Axis uses the same reference keys as\n[SketchOrientation], or a persistent sketch-line reference key. Reverse\nchanges the chosen direction. A reference whose\nprojection cannot define an in-plane direction is rejected.\nExample: `wire.SketchAxisAlignment{Axis: \"origin/axis/x\", AxisIsX: true}`.\n```"]
+pub struct SketchAxisAlignment {
+    pub axis: String => required("axis");
+    pub axis_is_x: bool => required("axisIsX");
+    pub reverse: bool => required("reverse");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketchBlockDefinitionInfo is one row of [MethodSketchBlockDefinitionList] and\nthe result of [MethodSketchBlockDefinitionCreate]: the definition's identity\nplus how much geometry it holds and how widely it is instanced.\n```"]
+pub struct SketchBlockDefinitionInfo {
+    pub index: i64 => required("index");
+    pub name: String => required("name");
+    pub entity_count: i64 => required("entityCount");
+    pub instance_count: i64 => required("instanceCount");
+    pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSketchBlockInfo is one row of [MethodSketchListBlockInstances]: a placed\nblock instance — its session id, the definition it instances, its placement\n(insertion point in sketch cm, rotation in radians CCW, uniform scale), and\nthe live entity count of its definition.\n```"]
 pub struct SketchBlockInfo {
     pub index: i64 => required("index");
@@ -433,22 +460,5 @@ pub struct SurfaceReport {
     pub uv_directions: Option<std::boxed::Box<crate::wire::UVDirectionsReport>> => omitted("uvDirections", "Option::is_none");
     pub object_transforms: Option<Vec<crate::wire::ObjectTransformInfo>> => omitted("objectTransforms", "crate::json::slice_is_empty");
     pub moved_vertices: Option<Vec<crate::wire::MovedVertexReport>> => omitted("movedVertices", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSurfaceSectionReport has the curves of one plane on one surface. PlaneIndex starts at 0,\nOffset (cm) is the distance of the plane along the normal, and SurfaceIndex is the place in\nthe request. CurveKeys is empty when the plane does not cut the surface.\n```"]
-pub struct SurfaceSectionReport {
-    pub plane_index: i64 => required("planeIndex");
-    pub offset: f64 => finite("offset");
-    pub surface_index: i64 => required("surfaceIndex");
-    pub curve_keys: Option<Vec<String>> => omitted("curveKeys", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSymmetryGetArgs is the request of [MethodSymmetryGet] (Document 0 ⇒ active).\n```"]
-pub struct SymmetryGetArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
 }
 }

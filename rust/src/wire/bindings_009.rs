@@ -4,6 +4,22 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDrawingCurveSegment is one projected edge segment in sheet millimetres: its endpoints, its\nvisibility (solid vs dashed), and the hex reference key of the source model edge.\n```"]
+pub struct DrawingCurveSegment {
+    pub ax: f64 => finite("ax");
+    pub ay: f64 => finite("ay");
+    pub bx: f64 => finite("bx");
+    pub by: f64 => finite("by");
+    pub visible: bool => required("visible");
+#[doc = "```text\ntypes.DrawingCurveKind (\"edge\" default; section/hatch/break)\n```"]
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+    pub edge_key: String => omitted("edgeKey", "crate::json::is_zero");
+#[doc = "```text\nEdgeType is the model-edge role (types.DrawingEdgeType: \"tangent\" for a smooth fillet/blend\ntransition, \"\" ⇒ unknown/ordinary sharp edge), so the curve can be styled or filtered (#1984).\n```"]
+    pub edge_type: String => omitted("edgeType", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDrawingDimensionInfo is the JSON shape of one drawing dimension.\n```"]
 pub struct DrawingDimensionInfo {
     pub name: String => required("name");
@@ -385,6 +401,32 @@ pub struct EditTextArgs {
 }
 
 generated_dto! {
+#[doc = "```text\nEditWorkFeatureArgs is the request of [MethodWorkFeaturesEdit]. Ref is a user datum, such as\n\"axis/2\". An absent field keeps its value. Name and ShowName are for all datums. At (cm),\nAttachment, Param, and UV are for a point: At makes the point free. Origin (cm), Direction, and\nLength are for an axis of the kind \"line\"; \"\" keeps the length, and \"0\" removes the end. A\nplane has [MethodWorkPlanesRedefine] for its inputs.\n```"]
+pub struct EditWorkFeatureArgs {
+    pub ref_: String => required("ref");
+    pub name: Option<std::boxed::Box<String>> => omitted("name", "Option::is_none");
+    pub show_name: Option<std::boxed::Box<bool>> => omitted("showName", "Option::is_none");
+    pub at: Option<Vec<f64>> => omitted_finite("at", "crate::json::slice_is_empty");
+    pub attachment: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("attachment", "Option::is_none");
+    pub param: Option<std::boxed::Box<f64>> => omitted_finite("param", "Option::is_none");
+    pub uv: Option<Vec<f64>> => omitted_finite("uv", "crate::json::slice_is_empty");
+    pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
+    pub direction: Option<Vec<f64>> => omitted_finite("direction", "crate::json::slice_is_empty");
+    pub length: String => omitted("length", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nEditWorkFeatureResult is the response of [MethodWorkFeaturesEdit]. Healthy and Reason are as\nfor [CreateWorkPointResult].\n```"]
+pub struct EditWorkFeatureResult {
+    pub ref_: String => required("ref");
+    pub name: String => required("name");
+    pub healthy: bool => required("healthy");
+    pub reason: String => omitted("reason", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nEndMessageSectionArgs is the request of [MethodErrorsEndSection].\n```"]
 pub struct EndMessageSectionArgs {
     pub section: i64 => required("section");
@@ -418,43 +460,5 @@ generated_dto! {
 #[doc = "```text\nEnumerateEntities3DResult is the response of [MethodSketch3DEntities].\n```"]
 pub struct EnumerateEntities3DResult {
     pub entities: Option<Vec<crate::wire::Sketch3DEntityInfo>> => required("entities");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEnumerateEntitiesResult is the response of [MethodSketchEntities].\n```"]
-pub struct EnumerateEntitiesResult {
-    pub entities: Option<Vec<crate::wire::SketchEntityInfo>> => required("entities");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEnumeratorPage is the canonical paged-result envelope for query methods that\nenumerate large sets: embed it next to the items slice in the result DTO.\nNextCursor is the opaque position to pass back to fetch the following page;\nDone reports that no further pages exist. (logs.tail predates this envelope\nand keeps its frozen NextSeq spelling.)\n```"]
-pub struct EnumeratorPage {
-    pub next_cursor: u64 => omitted("nextCursor", "crate::json::is_zero");
-    pub done: bool => omitted("done", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEnvironmentChangedEvent is the push event (type [EventEnvironmentChanged]) fired\nwhen the UI environment switches (base ↔ sketch) — the OnEnvironmentChange\nequivalent, so add-ins re-aim their contextual UI.\n```"]
-pub struct EnvironmentChangedEvent {
-#[doc = "```text\nalways EventEnvironmentChanged\n```"]
-    pub type_: String => required("type");
-    pub environment: crate::types::Environment => required("environment");
-    pub id: String => omitted("id", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEnvironmentInfo is one entry of [MethodUIListEnvironments]: a UI environment the\ncommand framework scopes by (base = always shown; others are contextual tab\nsets), flagging the active one. Add-in-created environments are tracked by\nOblikovati/Oblikovati#667.\n```"]
-pub struct EnvironmentInfo {
-    pub environment: crate::types::Environment => required("environment");
-    pub id: String => omitted("id", "crate::json::is_zero");
-    pub name: String => required("name");
-    pub exit_label: String => omitted("exitLabel", "crate::json::is_zero");
-    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
-    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
-    pub active: bool => required("active");
 }
 }

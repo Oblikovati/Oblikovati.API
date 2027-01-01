@@ -4,6 +4,46 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nModalDialogSpec declares a centered, workspace-blocking modal dialog ([MethodDialogsShowModal])\nrendered natively by the host at z.modal (radius.lg 8px, Dark/Light/High-Contrast parity,\nsingle pinned 48px footer). Like TaskPanelSpec and ShowFileDialogArgs, showing is asynchronous:\nthe wire call returns immediately, field edits push [PanelValueChangedEvent] keyed on ID, and\ncompletion arrives via [ModalDialogClosedEvent] / [ModalDialogActionEvent].\n```"]
+pub struct ModalDialogSpec {
+    pub id: String => required("id");
+    pub title: String => required("title");
+    pub navigation: crate::types::ModalNavigationKind => omitted("navigation", "crate::json::is_zero");
+    pub active_page_id: String => omitted("activePageId", "crate::json::is_zero");
+    pub pages: Option<Vec<crate::wire::ModalPageSpec>> => omitted("pages", "crate::json::slice_is_empty");
+    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
+    pub ok_label: String => omitted("okLabel", "crate::json::is_zero");
+    pub apply_label: String => omitted("applyLabel", "crate::json::is_zero");
+    pub cancel_label: String => omitted("cancelLabel", "crate::json::is_zero");
+    pub reset_label: String => omitted("resetLabel", "crate::json::is_zero");
+    pub help_context_id: String => omitted("helpContextId", "crate::json::is_zero");
+    pub ok_disabled: bool => omitted("okDisabled", "crate::json::is_zero");
+    pub width_px: i64 => omitted("widthPx", "crate::json::is_zero");
+    pub height_px: i64 => omitted("heightPx", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModalPageSpec is one category pane, tab pane, or wizard step inside a [ModalDialogSpec].\n```"]
+pub struct ModalPageSpec {
+    pub id: String => required("id");
+    pub title: String => required("title");
+    pub completed: bool => omitted("completed", "crate::json::is_zero");
+    pub next_enabled: Option<std::boxed::Box<bool>> => omitted("nextEnabled", "Option::is_none");
+    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nModelChangedEvent is the [EventModelChanged] push payload (#148): a committed batch of\nmodel changes on a document — feature/sketch/parameter mutations the engine just applied.\nDocument is the affected document's display name; Changes is how many changes were in the\nbatch. An add-in matches on Type and re-queries the document's state.\n```"]
+pub struct ModelChangedEvent {
+    pub type_: String => required("type");
+    pub document: String => omitted("document", "crate::json::is_zero");
+    pub changes: i64 => omitted("changes", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nModelCheck switches one check on. Limit changes its limit; the default is in parentheses:\n\n  - without a limit: \"rationals\", \"periodics\", \"trimRegions\", \"multipleKnots\", \"tangentBreaks\",\n    \"boundary\", \"degenerate\", \"visualNormals\", \"geometricNormals\". The last two are refused\n    together with \"shortEdges\".\n  - a length: \"shortEdges\" (\"0.1 mm\"), \"tinySpans\" (\"0.05 mm\"), \"smallRadius\" (\"0.1 mm\"),\n    \"trimBoundary\" (\"0.1 mm\").\n  - a number: \"indistinctKnots\" (\"0.000001\"), \"degree\" (\"7\"), \"spans\" (\"200\"), \"planar\" (\"3\", a\n    count of position tolerances).\n```"]
 pub struct ModelCheck {
     pub check: String => required("check");
@@ -416,48 +456,5 @@ pub struct ObjectTransformInfo {
     pub scale_pivot: [f64; 3] => finite("scalePivot");
     pub handle: Option<std::boxed::Box<[f64; 3]>> => omitted_finite("handle", "Option::is_none");
     pub local_axes_deg: Option<std::boxed::Box<[f64; 3]>> => omitted_finite("localAxesDeg", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nObjectTransformsGetArgs is the request of [MethodObjectTransformsGet] (Document 0 ⇒ active).\nAn empty BodyKeys list means all bodies.\n```"]
-pub struct ObjectTransformsGetArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nObjectTransformsResult is the response of [MethodObjectTransformsGet] and\n[MethodObjectTransformsSet].\n```"]
-pub struct ObjectTransformsResult {
-    pub transforms: Option<Vec<crate::wire::ObjectTransformInfo>> => required("transforms");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nObjectTransformsSetArgs is the request of [MethodObjectTransformsSet] (Document 0 ⇒ active). No\ngeometry moves, and the call is one undo step. Operation is:\n\n  - \"setPivot\": puts the selected pivots at Point, three ScalarParameter lengths in world\n    coordinates. MoveHandle (default true) moves the manipulator too.\n  - \"centerPivot\": puts them at the center of each body. Method is \"cvCentroid\" (default) |\n    \"cvBoundingBox\" | \"geometryBoundingBox\". It is not stored, only the place.\n  - \"setLocalAxes\": Axes is \"angles\" (default; Rotation has three ScalarParameter angles about\n    X, Y, Z) | \"object\" (from Source, a body, or a face at SourceUV) | \"reset\" (the axes of the\n    part).\n\nRotatePivot and ScalePivot (default true) select the pivots, and at least one must be true.\n```"]
-pub struct ObjectTransformsSetArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-    pub body_keys: Option<Vec<String>> => required("bodyKeys");
-    pub operation: String => required("operation");
-    pub rotate_pivot: Option<std::boxed::Box<bool>> => omitted("rotatePivot", "Option::is_none");
-    pub scale_pivot: Option<std::boxed::Box<bool>> => omitted("scalePivot", "Option::is_none");
-    pub move_handle: Option<std::boxed::Box<bool>> => omitted("moveHandle", "Option::is_none");
-    pub point: Option<Vec<String>> => omitted("point", "crate::json::slice_is_empty");
-    pub method: String => omitted("method", "crate::json::is_zero");
-    pub axes: String => omitted("axes", "crate::json::is_zero");
-    pub rotation: Option<Vec<String>> => omitted("rotation", "crate::json::slice_is_empty");
-    pub source: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("source", "Option::is_none");
-    pub source_uv: Option<Vec<f64>> => omitted_finite("sourceUv", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nObjectVisibilityView is the View ▸ Object-visibility toggle group: which datum\nand sketch overlays draw (hidden geometry is also not pickable).\n```"]
-pub struct ObjectVisibilityView {
-    pub work_planes: bool => required("workPlanes");
-    pub work_axes: bool => required("workAxes");
-    pub work_points: bool => required("workPoints");
-    pub sketches: bool => required("sketches");
 }
 }

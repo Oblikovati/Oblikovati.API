@@ -4,6 +4,33 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetPositionalOverrideArgs overrides a constraint's or joint's value within a positional\nrepresentation (IsJoint selects which relationship id space the id is in).\n```"]
+pub struct SetPositionalOverrideArgs {
+    pub rep: u64 => required("rep");
+    pub relationship: u64 => required("relationship");
+    pub is_joint: bool => omitted("isJoint", "crate::json::is_zero");
+    pub value: f64 => finite("value");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetPropertyArgs is the request of [MethodDocumentsSetProperty]: create or replace the named\nproperty in the set with the typed value (the set is created if it is a custom set name not\namong the standard sets). Address by document session id.\n```"]
+pub struct SetPropertyArgs {
+    pub document: u64 => required("document");
+    pub set: String => required("set");
+    pub name: String => required("name");
+    pub value: crate::types::Variant => raw(rename = "value");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetSettingsArgs edits the flat-pattern settings.\n```"]
+pub struct SetSettingsArgs {
+    pub defer_update: bool => omitted("deferUpdate", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSetSheetMetalStyleArgs edits the active rule. Every field is optional: an empty length\nexpression (or zero KFactor) leaves that property unchanged, so a caller can nudge a\nsingle property without restating the whole rule.\n```"]
 pub struct SetSheetMetalStyleArgs {
     pub thickness: String => omitted("thickness", "crate::json::is_zero");
@@ -430,32 +457,5 @@ pub struct Sketch3DInfo {
     pub shared: bool => omitted("shared", "crate::json::is_zero");
     pub color: String => omitted("color", "crate::json::is_zero");
     pub defer_updates: bool => omitted("deferUpdates", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchArgs is the request of the per-sketch methods that take only a target:\n[MethodSketchGet], [MethodSketchEdit], [MethodSketchExitEdit], [MethodSketchSolve],\n[MethodSketchDelete], [MethodSketchEntities], [MethodSketchConstraints],\n[MethodSketchDimensions]. SketchIndex is the sketch's index in the active part's\nsketch collection (as returned by [MethodSketchCreate] / [MethodSketchList]).\n```"]
-pub struct SketchArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchAxisAlignment assigns the in-plane projection of a referenced axis to\neither sketch X or sketch Y. Axis uses the same reference keys as\n[SketchOrientation], or a persistent sketch-line reference key. Reverse\nchanges the chosen direction. A reference whose\nprojection cannot define an in-plane direction is rejected.\nExample: `wire.SketchAxisAlignment{Axis: \"origin/axis/x\", AxisIsX: true}`.\n```"]
-pub struct SketchAxisAlignment {
-    pub axis: String => required("axis");
-    pub axis_is_x: bool => required("axisIsX");
-    pub reverse: bool => required("reverse");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchBlockDefinitionInfo is one row of [MethodSketchBlockDefinitionList] and\nthe result of [MethodSketchBlockDefinitionCreate]: the definition's identity\nplus how much geometry it holds and how widely it is instanced.\n```"]
-pub struct SketchBlockDefinitionInfo {
-    pub index: i64 => required("index");
-    pub name: String => required("name");
-    pub entity_count: i64 => required("entityCount");
-    pub instance_count: i64 => required("instanceCount");
-    pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
 }
 }

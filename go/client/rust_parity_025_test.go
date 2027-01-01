@@ -9,6 +9,11 @@ import (
 	"testing"
 )
 
+func TestRustParityWorkSurfacesGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWorkSurfacesGet})
+	checkGoGroup(t, c, "WorkSurfaces", "Get")
+}
+
 func TestRustParityWorkSurfacesList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodWorkSurfacesList})
 	checkGoGroup(t, c, "WorkSurfaces", "List")

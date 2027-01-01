@@ -9,6 +9,8 @@ import (
 )
 
 var fixtureGroup13 = []fixtureType{
+	{"wire.GetFileArgs", reflect.TypeFor[wire.GetFileArgs]()},
+	{"wire.GetMarkingMenuArgs", reflect.TypeFor[wire.GetMarkingMenuArgs]()},
 	{"wire.GetModelingSettingsArgs", reflect.TypeFor[wire.GetModelingSettingsArgs]()},
 	{"wire.GetOptionGroupArgs", reflect.TypeFor[wire.GetOptionGroupArgs]()},
 	{"wire.GetPatchPrecisionArgs", reflect.TypeFor[wire.GetPatchPrecisionArgs]()},
@@ -87,6 +89,4 @@ var fixtureGroup13 = []fixtureType{
 	{"wire.ListConstraintsResult", reflect.TypeFor[wire.ListConstraintsResult]()},
 	{"wire.ListDerivedParameterTablesResult", reflect.TypeFor[wire.ListDerivedParameterTablesResult]()},
 	{"wire.ListDimensions3DResult", reflect.TypeFor[wire.ListDimensions3DResult]()},
-	{"wire.ListDimensionsResult", reflect.TypeFor[wire.ListDimensionsResult]()},
-	{"wire.ListDisplayModesResult", reflect.TypeFor[wire.ListDisplayModesResult]()},
 }

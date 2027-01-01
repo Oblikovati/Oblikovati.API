@@ -58,4 +58,9 @@ const (
 	// the create request's At [x,y,z] (cm) gives the frozen position picked from that cloud. This
 	// makes the model's AddByCloudPoint constructor reachable over the wire. #1842.
 	WorkPointCloud WorkPointKind = "cloud-point"
+
+	// WorkPointOnCurve is the place at a parameter of a curve or an edge; it follows the curve.
+	WorkPointOnCurve WorkPointKind = "on-curve"
+	// WorkPointOnSurface is the place at (u, v) of a surface; it follows the surface.
+	WorkPointOnSurface WorkPointKind = "on-surface"
 )

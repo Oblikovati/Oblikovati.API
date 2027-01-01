@@ -82,11 +82,11 @@ var fixtureGroup11 = []fixtureType{
 	{"wire.EditSketch3DResult", reflect.TypeFor[wire.EditSketch3DResult]()},
 	{"wire.EditSketchResult", reflect.TypeFor[wire.EditSketchResult]()},
 	{"wire.EditTextArgs", reflect.TypeFor[wire.EditTextArgs]()},
+	{"wire.EditWorkFeatureArgs", reflect.TypeFor[wire.EditWorkFeatureArgs]()},
+	{"wire.EditWorkFeatureResult", reflect.TypeFor[wire.EditWorkFeatureResult]()},
 	{"wire.EndMessageSectionArgs", reflect.TypeFor[wire.EndMessageSectionArgs]()},
 	{"wire.EndOfFeaturesResult", reflect.TypeFor[wire.EndOfFeaturesResult]()},
 	{"wire.EndOfPartResult", reflect.TypeFor[wire.EndOfPartResult]()},
 	{"wire.EndProgressArgs", reflect.TypeFor[wire.EndProgressArgs]()},
 	{"wire.EnumerateEntities3DResult", reflect.TypeFor[wire.EnumerateEntities3DResult]()},
-	{"wire.EnumerateEntitiesResult", reflect.TypeFor[wire.EnumerateEntitiesResult]()},
-	{"wire.EnumeratorPage", reflect.TypeFor[wire.EnumeratorPage]()},
 }

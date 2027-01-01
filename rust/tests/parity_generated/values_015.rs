@@ -273,6 +273,16 @@ fn wire_edit_text_args() {
 }
 
 #[test]
+fn wire_edit_work_feature_args() {
+    super::check::<oblikovati_api::wire::EditWorkFeatureArgs>("wire.EditWorkFeatureArgs");
+}
+
+#[test]
+fn wire_edit_work_feature_result() {
+    super::check::<oblikovati_api::wire::EditWorkFeatureResult>("wire.EditWorkFeatureResult");
+}
+
+#[test]
 fn wire_end_message_section_args() {
     super::check::<oblikovati_api::wire::EndMessageSectionArgs>("wire.EndMessageSectionArgs");
 }
@@ -297,14 +307,4 @@ fn wire_enumerate_entities3_d_result() {
     super::check::<oblikovati_api::wire::EnumerateEntities3DResult>(
         "wire.EnumerateEntities3DResult",
     );
-}
-
-#[test]
-fn wire_enumerate_entities_result() {
-    super::check::<oblikovati_api::wire::EnumerateEntitiesResult>("wire.EnumerateEntitiesResult");
-}
-
-#[test]
-fn wire_enumerator_page() {
-    super::check::<oblikovati_api::wire::EnumeratorPage>("wire.EnumeratorPage");
 }

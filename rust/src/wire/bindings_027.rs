@@ -4,6 +4,23 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSurfaceSectionReport has the curves of one plane on one surface. PlaneIndex starts at 0,\nOffset (cm) is the distance of the plane along the normal, and SurfaceIndex is the place in\nthe request. CurveKeys is empty when the plane does not cut the surface.\n```"]
+pub struct SurfaceSectionReport {
+    pub plane_index: i64 => required("planeIndex");
+    pub offset: f64 => finite("offset");
+    pub surface_index: i64 => required("surfaceIndex");
+    pub curve_keys: Option<Vec<String>> => omitted("curveKeys", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSymmetryGetArgs is the request of [MethodSymmetryGet] (Document 0 ⇒ active).\n```"]
+pub struct SymmetryGetArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSymmetryRealizeArgs is the request of [MethodSymmetryRealize]: commit an\nundoable Mirror (and optional Stitch) feature bound to WorkPlaneRef (defaults\nto the active symmetry state when omitted). StitchTolerance accepts a\nScalarParameter expression (e.g. \"0.01 mm\").\n```"]
 pub struct SymmetryRealizeArgs {
     pub work_plane_ref: String => omitted("workPlaneRef", "crate::json::is_zero");
@@ -440,20 +457,5 @@ pub struct UpdateClientGraphicsScalarsArgs {
     pub primitive_index: i64 => omitted("primitiveIndex", "crate::json::is_zero");
     pub scalars: Option<Vec<f64>> => finite("scalars");
     pub mapper_name: String => omitted("mapperName", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateDocumentArgs is the request of [MethodDocumentsUpdate] and [MethodDocumentsRebuild].\nAcceptErrorsAndContinue mirrors Update2/Rebuild2: when true the call succeeds and reports any\nsick features in [UpdateDocumentResult.Errors]; when false (the default) a sick feature makes\nthe call fail instead.\n```"]
-pub struct UpdateDocumentArgs {
-    pub accept_errors_and_continue: bool => omitted("acceptErrorsAndContinue", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nUpdateDocumentResult is the response of [MethodDocumentsUpdate] and [MethodDocumentsRebuild]:\nwhether the document still requires an update (false after a successful recompute) and the\nfeatures that ended up sick (only populated when AcceptErrorsAndContinue was set).\n```"]
-pub struct UpdateDocumentResult {
-    pub requires_update: bool => required("requiresUpdate");
-    pub errors: Option<Vec<crate::wire::FeatureError>> => omitted("errors", "crate::json::slice_is_empty");
 }
 }

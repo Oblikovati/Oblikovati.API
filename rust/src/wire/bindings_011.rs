@@ -4,6 +4,39 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFeatureDependenciesResult is the response of [MethodFeaturesDependencies]:\ntyped upstream feature/sketch/parameter/work-plane IDs and downstream\ndependent feature/sketch IDs.\n```"]
+pub struct FeatureDependenciesResult {
+    pub id: u64 => required("id");
+    pub feature_i_ds: Option<Vec<u64>> => omitted("featureIds", "crate::json::slice_is_empty");
+    pub sketch_i_ds: Option<Vec<u64>> => omitted("sketchIds", "crate::json::slice_is_empty");
+    pub parameter_i_ds: Option<Vec<u64>> => omitted("parameterIds", "crate::json::slice_is_empty");
+    pub work_plane_i_ds: Option<Vec<u64>> => omitted("workPlaneIds", "crate::json::slice_is_empty");
+    pub dependent_feature_i_ds: Option<Vec<u64>> => omitted("dependentFeatureIds", "crate::json::slice_is_empty");
+    pub dependent_sketch_i_ds: Option<Vec<u64>> => omitted("dependentSketchIds", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFeatureDetail is one placed feature with its history position, effective args,\nresolved inputs/outputs, and the editable inputs [MethodFeaturesEdit] accepts:\nscalar fields ([FeatureScalar]) and re-pickable geometry slots ([FeatureSlot]).\n```"]
+pub struct FeatureDetail {
+    pub feature_info: crate::wire::FeatureInfo => raw(flatten, deserialize_with = "crate::json::null_default");
+    pub index: i64 => required("index");
+    pub scalars: Option<Vec<crate::wire::FeatureScalar>> => omitted("scalars", "crate::json::slice_is_empty");
+    pub slots: Option<Vec<crate::wire::FeatureSlot>> => omitted("slots", "crate::json::slice_is_empty");
+    pub args: crate::json::JsonValue => raw(rename = "args", skip_serializing_if = "crate::json::JsonValue::is_empty");
+    pub inputs: Option<Vec<crate::wire::FeatureInputRef>> => omitted("inputs", "crate::json::slice_is_empty");
+    pub outputs: Option<std::boxed::Box<crate::wire::FeatureOutputs>> => omitted("outputs", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFeatureDetailResult is the response of [MethodFeaturesGet], [MethodFeaturesEdit],\n[MethodFeaturesRename], [MethodFeaturesSetSuppressed], and [MethodFeaturesReorder]:\nthe feature's refreshed state after the call (post-recompute health included).\n```"]
+pub struct FeatureDetailResult {
+    pub feature: crate::wire::FeatureDetail => required("feature");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nFeatureError is one feature that failed to evaluate during an update/rebuild: its stable id\n(from model.tree), display name, kind, and the reason it is sick.\n```"]
 pub struct FeatureError {
     pub id: u64 => required("id");
@@ -423,37 +456,5 @@ pub struct FreeformGetCageResult {
     pub vertices: Option<Vec<[f64; 3]>> => finite("vertices");
     pub faces: Option<Vec<crate::wire::FreeformCageFace>> => required("faces");
     pub creased_edges: Option<Vec<crate::wire::FreeformCageEdge>> => omitted("creasedEdges", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGeneralOptionsView is the \"general\" group: application-level behavior.\n```"]
-pub struct GeneralOptionsView {
-    pub startup_action: crate::types::StartupActionType => required("startupAction");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGetAttributeArgs is the request of [MethodAttributesGet]: address one attribute by its set and\nname on the document, anchored to Target (empty = the document itself).\n```"]
-pub struct GetAttributeArgs {
-    pub document: u64 => required("document");
-    pub set: String => required("set");
-    pub name: String => required("name");
-    pub target: String => omitted("target", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGetCameraArgs is the request of [MethodViewGetCamera]: which document's active-view\ncamera to read. Document is optional and defaults to the active document (so a no-arg\ncall reads the active document's active view, as before camera became per-view).\n```"]
-pub struct GetCameraArgs {
-#[doc = "```text\n0 ⇒ active document; reads that document's active view\n```"]
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nGetDisplaySettingsArgs is the request of [MethodDocumentGetDisplaySettings]: which document's\nsettings to read (empty selects the active document).\n```"]
-pub struct GetDisplaySettingsArgs {
-    pub document: String => omitted("document", "crate::json::is_zero");
 }
 }

@@ -9,6 +9,8 @@ import (
 )
 
 var fixtureGroup12 = []fixtureType{
+	{"wire.EnumerateEntitiesResult", reflect.TypeFor[wire.EnumerateEntitiesResult]()},
+	{"wire.EnumeratorPage", reflect.TypeFor[wire.EnumeratorPage]()},
 	{"wire.EnvironmentChangedEvent", reflect.TypeFor[wire.EnvironmentChangedEvent]()},
 	{"wire.EnvironmentInfo", reflect.TypeFor[wire.EnvironmentInfo]()},
 	{"wire.EnvironmentPresetInfo", reflect.TypeFor[wire.EnvironmentPresetInfo]()},
@@ -87,6 +89,4 @@ var fixtureGroup12 = []fixtureType{
 	{"wire.GetAttributeArgs", reflect.TypeFor[wire.GetAttributeArgs]()},
 	{"wire.GetCameraArgs", reflect.TypeFor[wire.GetCameraArgs]()},
 	{"wire.GetDisplaySettingsArgs", reflect.TypeFor[wire.GetDisplaySettingsArgs]()},
-	{"wire.GetFileArgs", reflect.TypeFor[wire.GetFileArgs]()},
-	{"wire.GetMarkingMenuArgs", reflect.TypeFor[wire.GetMarkingMenuArgs]()},
 }

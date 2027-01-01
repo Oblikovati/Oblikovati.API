@@ -4,6 +4,38 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nGeneralOptionsView is the \"general\" group: application-level behavior.\n```"]
+pub struct GeneralOptionsView {
+    pub startup_action: crate::types::StartupActionType => required("startupAction");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetAttributeArgs is the request of [MethodAttributesGet]: address one attribute by its set and\nname on the document, anchored to Target (empty = the document itself).\n```"]
+pub struct GetAttributeArgs {
+    pub document: u64 => required("document");
+    pub set: String => required("set");
+    pub name: String => required("name");
+    pub target: String => omitted("target", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetCameraArgs is the request of [MethodViewGetCamera]: which document's active-view\ncamera to read. Document is optional and defaults to the active document (so a no-arg\ncall reads the active document's active view, as before camera became per-view).\n```"]
+pub struct GetCameraArgs {
+#[doc = "```text\n0 ⇒ active document; reads that document's active view\n```"]
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetDisplaySettingsArgs is the request of [MethodDocumentGetDisplaySettings]: which document's\nsettings to read (empty selects the active document).\n```"]
+pub struct GetDisplaySettingsArgs {
+    pub document: String => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nGetFileArgs is the request of [MethodFilesGet] and [MethodFilesListReferences]:\nthe full file name of an open file.\n```"]
 pub struct GetFileArgs {
     pub full_file_name: String => required("fullFileName");
@@ -422,44 +454,5 @@ generated_dto! {
 #[doc = "```text\nIsPointInsideResult is the response of [MethodBodyIsPointInside].\n```"]
 pub struct IsPointInsideResult {
     pub containment: String => required("containment");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nJointEventPayload is the body of the assembly joint events ([EventAssemblyJointAdded],\n[EventAssemblyJointDeleted]): which assembly (Document), and the affected joint's id and\nkind.\n```"]
-pub struct JointEventPayload {
-    pub type_: String => required("type");
-    pub document: u64 => required("document");
-    pub joint: u64 => required("joint");
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nJointInfo is one row of the assembly's joint set: its session id, kind, name, the two\njoint-origin geometry inputs, the flip flag, optional limits, the free DOF the joint\nleaves, health, and suppression.\n```"]
-pub struct JointInfo {
-    pub id: u64 => required("id");
-    pub type_: String => required("type");
-    pub name: String => required("name");
-    pub a: crate::wire::ConstraintGeomRef => required("a");
-    pub b: crate::wire::ConstraintGeomRef => required("b");
-    pub flip: bool => omitted("flip", "crate::json::is_zero");
-    pub degrees_of_freedom: i64 => required("degreesOfFreedom");
-    pub limits: Option<std::boxed::Box<crate::wire::JointLimits>> => omitted("limits", "Option::is_none");
-    pub health: String => omitted("health", "crate::json::is_zero");
-    pub suppressed: bool => omitted("suppressed", "crate::json::is_zero");
-#[doc = "```text\nSeating and state (#1970/#1974). Gap is the axial seating between the two origins;\nLinearPosition/AngularPosition are where the joint rests along its free DOF; Locked freezes\nthat DOF (so DegreesOfFreedom reads 0); Protected shields it from other relationships.\n```"]
-    pub gap: f64 => omitted_finite("gap", "crate::json::is_zero");
-    pub linear_position: f64 => omitted_finite("linearPosition", "crate::json::is_zero");
-    pub angular_position: f64 => omitted_finite("angularPosition", "crate::json::is_zero");
-    pub locked: bool => omitted("locked", "crate::json::is_zero");
-    pub protected: bool => omitted("protected", "crate::json::is_zero");
-#[doc = "```text\nOrigin definition (#1973): how each of the two joint origins is positioned\n(types.AssemblyJointOriginMode: \"infer\"/\"offset\"/\"betweenTwoFaces\") and, for an offset origin,\nits X/Y offset in the frame's plane.\n```"]
-    pub origin_one_mode: String => omitted("originOneMode", "crate::json::is_zero");
-    pub origin_two_mode: String => omitted("originTwoMode", "crate::json::is_zero");
-    pub origin_one_x_offset: f64 => omitted_finite("originOneXOffset", "crate::json::is_zero");
-    pub origin_one_y_offset: f64 => omitted_finite("originOneYOffset", "crate::json::is_zero");
-    pub origin_two_x_offset: f64 => omitted_finite("originTwoXOffset", "crate::json::is_zero");
-    pub origin_two_y_offset: f64 => omitted_finite("originTwoYOffset", "crate::json::is_zero");
 }
 }

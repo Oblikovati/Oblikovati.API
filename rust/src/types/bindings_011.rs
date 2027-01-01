@@ -302,6 +302,9 @@ pub const WORK_PLANE_PLANE_AND_TANGENT: crate::types::WorkPlaneKind =
 pub const WORK_PLANE_POINT_AND_TANGENT: crate::types::WorkPlaneKind =
     crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("point-tangent"));
 
+pub const WORK_PLANE_SLICE: crate::types::WorkPlaneKind =
+    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("slice"));
+
 pub const WORK_PLANE_THREE_POINTS: crate::types::WorkPlaneKind =
     crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("three-points"));
 
@@ -313,6 +316,9 @@ pub const WORK_PLANE_TWO_LINES: crate::types::WorkPlaneKind =
 
 pub const WORK_PLANE_TWO_PLANES: crate::types::WorkPlaneKind =
     crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("two-planes"));
+
+pub const WORK_PLANE_VIEW: crate::types::WorkPlaneKind =
+    crate::types::WorkPlaneKind(std::borrow::Cow::Borrowed("view"));
 
 pub const WORK_POINT_CENTROID: crate::types::WorkPointKind =
     crate::types::WorkPointKind(std::borrow::Cow::Borrowed("centroid"));
@@ -334,8 +340,14 @@ pub struct WorkPointKind(pub std::borrow::Cow<'static, str>);
 pub const WORK_POINT_MIDPOINT_OF_EDGE: crate::types::WorkPointKind =
     crate::types::WorkPointKind(std::borrow::Cow::Borrowed("edge-midpoint"));
 
+pub const WORK_POINT_ON_CURVE: crate::types::WorkPointKind =
+    crate::types::WorkPointKind(std::borrow::Cow::Borrowed("on-curve"));
+
 pub const WORK_POINT_ON_POINT: crate::types::WorkPointKind =
     crate::types::WorkPointKind(std::borrow::Cow::Borrowed("point"));
+
+pub const WORK_POINT_ON_SURFACE: crate::types::WorkPointKind =
+    crate::types::WorkPointKind(std::borrow::Cow::Borrowed("on-surface"));
 
 pub const WORK_POINT_PLANE_AXIS_INTERSECTION: crate::types::WorkPointKind =
     crate::types::WorkPointKind(std::borrow::Cow::Borrowed("plane-axis-intersection"));

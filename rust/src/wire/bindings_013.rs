@@ -4,6 +4,45 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nJointEventPayload is the body of the assembly joint events ([EventAssemblyJointAdded],\n[EventAssemblyJointDeleted]): which assembly (Document), and the affected joint's id and\nkind.\n```"]
+pub struct JointEventPayload {
+    pub type_: String => required("type");
+    pub document: u64 => required("document");
+    pub joint: u64 => required("joint");
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nJointInfo is one row of the assembly's joint set: its session id, kind, name, the two\njoint-origin geometry inputs, the flip flag, optional limits, the free DOF the joint\nleaves, health, and suppression.\n```"]
+pub struct JointInfo {
+    pub id: u64 => required("id");
+    pub type_: String => required("type");
+    pub name: String => required("name");
+    pub a: crate::wire::ConstraintGeomRef => required("a");
+    pub b: crate::wire::ConstraintGeomRef => required("b");
+    pub flip: bool => omitted("flip", "crate::json::is_zero");
+    pub degrees_of_freedom: i64 => required("degreesOfFreedom");
+    pub limits: Option<std::boxed::Box<crate::wire::JointLimits>> => omitted("limits", "Option::is_none");
+    pub health: String => omitted("health", "crate::json::is_zero");
+    pub suppressed: bool => omitted("suppressed", "crate::json::is_zero");
+#[doc = "```text\nSeating and state (#1970/#1974). Gap is the axial seating between the two origins;\nLinearPosition/AngularPosition are where the joint rests along its free DOF; Locked freezes\nthat DOF (so DegreesOfFreedom reads 0); Protected shields it from other relationships.\n```"]
+    pub gap: f64 => omitted_finite("gap", "crate::json::is_zero");
+    pub linear_position: f64 => omitted_finite("linearPosition", "crate::json::is_zero");
+    pub angular_position: f64 => omitted_finite("angularPosition", "crate::json::is_zero");
+    pub locked: bool => omitted("locked", "crate::json::is_zero");
+    pub protected: bool => omitted("protected", "crate::json::is_zero");
+#[doc = "```text\nOrigin definition (#1973): how each of the two joint origins is positioned\n(types.AssemblyJointOriginMode: \"infer\"/\"offset\"/\"betweenTwoFaces\") and, for an offset origin,\nits X/Y offset in the frame's plane.\n```"]
+    pub origin_one_mode: String => omitted("originOneMode", "crate::json::is_zero");
+    pub origin_two_mode: String => omitted("originTwoMode", "crate::json::is_zero");
+    pub origin_one_x_offset: f64 => omitted_finite("originOneXOffset", "crate::json::is_zero");
+    pub origin_one_y_offset: f64 => omitted_finite("originOneYOffset", "crate::json::is_zero");
+    pub origin_two_x_offset: f64 => omitted_finite("originTwoXOffset", "crate::json::is_zero");
+    pub origin_two_y_offset: f64 => omitted_finite("originTwoYOffset", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nJointLimits bounds a joint's driven values: a linear range (slider/cylindrical\ntranslation, cm) and an angular range (rotational/cylindrical rotation, radians). Each\nbound is independently optional.\n```"]
 pub struct JointLimits {
     pub has_linear_min: bool => omitted("hasLinearMin", "crate::json::is_zero");
@@ -419,47 +458,5 @@ generated_dto! {
 #[doc = "```text\nListMiniToolbarsResult is the response of [MethodMiniToolbarList], in creation\norder.\n```"]
 pub struct ListMiniToolbarsResult {
     pub toolbars: Option<Vec<crate::wire::MiniToolbarSpec>> => required("toolbars");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListOptionGroupsResult is the response of [MethodOptionsListGroups].\n```"]
-pub struct ListOptionGroupsResult {
-    pub groups: Option<Vec<String>> => required("groups");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListParameterGroupsResult is the response of [MethodParametersGroupsList].\n```"]
-pub struct ListParameterGroupsResult {
-    pub groups: Option<Vec<crate::wire::ParameterGroupInfo>> => omitted("groups", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListParametersResult is the response of [MethodParametersList].\n```"]
-pub struct ListParametersResult {
-    pub parameters: Option<Vec<crate::wire::ParameterInfo>> => required("parameters");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListPaths3DResult is the response of [MethodSketch3DPaths].\n```"]
-pub struct ListPaths3DResult {
-    pub paths: Option<Vec<crate::wire::Path3DInfo>> => required("paths");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListPointCloudCropsArgs is the request of [MethodPointCloudsListCrops]: the owning cloud's name.\n```"]
-pub struct ListPointCloudCropsArgs {
-    pub cloud: String => required("cloud");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nListPointCloudCropsResult is the response of [MethodPointCloudsListCrops].\n```"]
-pub struct ListPointCloudCropsResult {
-    pub crops: Option<Vec<crate::wire::PointCloudCropInfo>> => required("crops");
 }
 }
