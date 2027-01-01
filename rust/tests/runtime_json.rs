@@ -5,6 +5,7 @@ use oblikovati_api::{
     types::{Point, UnitVector, UnitVector2d, Variant, VariantValue},
 };
 use serde_json::{from_str, json, to_string};
+use std::collections::BTreeMap;
 
 #[test]
 fn bytes_preserve_null_empty_and_base64() {
@@ -106,6 +107,13 @@ fn nonfinite_numbers_are_rejected_through_nested_containers() {
     assert!(Some(Box::new(vec![1.0_f64, 2.0])).check_finite().is_ok());
     assert!(None::<f64>.check_finite().is_ok());
     assert!([0.0, f64::NEG_INFINITY].check_finite().is_err());
+}
+
+#[test]
+fn nonfinite_numbers_are_rejected_in_maps() {
+    let offsets = |z: f64| BTreeMap::from([("min".to_owned(), [0.0, 0.0, z])]);
+    assert!(offsets(1.0).check_finite().is_ok());
+    assert!(Some(offsets(f64::NAN)).check_finite().is_err());
 }
 
 #[test]
