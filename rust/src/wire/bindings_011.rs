@@ -4,6 +4,113 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFaceEvaluateArgs is the request of [MethodBodyFaceEvaluate]: a batched evaluation of one\nface's surface, addressed by reference key. BodyKey (preferred when non-empty) or BodyIndex\nselects the body. Inputs is a flat array — (u, v) parameter pairs for the parametric modes,\nor (x, y, z) point triples (database units, cm) for closestPoint.\nBatching matters: callers that sample a surface densely (surface-following toolpaths,\ndrop-cutter projection) issue one request, not one per point.\n```"]
+pub struct FaceEvaluateArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
+    pub face_key: String => required("faceKey");
+    pub mode: String => required("mode");
+    pub inputs: Option<Vec<f64>> => omitted_finite("inputs", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFaceEvaluateResult is the response of [MethodBodyFaceEvaluate]. Only the arrays relevant to\nthe requested mode are populated; each is parallel to the inputs (flat xyz triples for\npoints/normals/tangents, uv pairs for UVs, per-sample structs for curvature/secondDerivatives).\nParamRange is always returned as [uMin, vMin, uMax, vMax] (infinite surface domains are clamped\nto a finite window). Points and tangents are in database units (cm); normals are unit vectors.\n```"]
+pub struct FaceEvaluateResult {
+    pub points: Option<Vec<f64>> => omitted_finite("points", "crate::json::slice_is_empty");
+    pub normals: Option<Vec<f64>> => omitted_finite("normals", "crate::json::slice_is_empty");
+    pub u_tangents: Option<Vec<f64>> => omitted_finite("uTangents", "crate::json::slice_is_empty");
+    pub v_tangents: Option<Vec<f64>> => omitted_finite("vTangents", "crate::json::slice_is_empty");
+    pub u_vs: Option<Vec<f64>> => omitted_finite("uvs", "crate::json::slice_is_empty");
+    pub curvature: Option<Vec<crate::wire::FaceCurvatureSample>> => omitted("curvature", "crate::json::slice_is_empty");
+    pub second_derivatives: Option<Vec<crate::wire::FaceSecondDerivativeSample>> => omitted("secondDerivatives", "crate::json::slice_is_empty");
+    pub param_range: Option<Vec<f64>> => finite("paramRange");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFaceFacetsArgs is the request of [MethodFaceCalculateFacets] and\n[MethodFaceCalculateStrokes]: one face addressed by its reference key.\n```"]
+pub struct FaceFacetsArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub face_key: String => required("faceKey");
+    pub tolerance: f64 => finite("tolerance");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFaceSecondDerivativeSample holds the second partial derivatives ∂²S/∂u²,\n∂²S/∂u∂v, and ∂²S/∂v² at one (u, v) sample point (in cm per unit parameter²).\n```"]
+pub struct FaceSecondDerivativeSample {
+    pub duu: [f64; 3] => finite("duu");
+    pub duv: [f64; 3] => finite("duv");
+    pub dvv: [f64; 3] => finite("dvv");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFaceShellInfo is one shell in [MethodBodyShells]'s result.\n```"]
+pub struct FaceShellInfo {
+    pub index: i64 => required("index");
+#[doc = "```text\nClosed: the shell bounds a region; Void: it is an inner cavity skin.\n```"]
+    pub closed: bool => required("closed");
+    pub void: bool => omitted("void", "crate::json::is_zero");
+    pub faces: i64 => required("faces");
+    pub edges: i64 => required("edges");
+#[doc = "```text\nVolume is the magnitude of the bounded region's volume in cm³.\n```"]
+    pub volume: f64 => finite("volume");
+#[doc = "```text\nRangeBox is [minX, minY, minZ, maxX, maxY, maxZ].\n```"]
+    pub range_box: Option<Vec<f64>> => omitted_finite("rangeBox", "crate::json::slice_is_empty");
+#[doc = "```text\nKey is the persistent reference key; TransientKey the session id.\n```"]
+    pub key: String => required("key");
+    pub transient_key: u64 => required("transientKey");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFacesResult is the reply of faces: the developed flat's classified faces (front and back).\n```"]
+pub struct FacesResult {
+    pub faces: Option<Vec<crate::wire::FlatFaceInfo>> => required("faces");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFacetSetResult is the facet payload: triangle mesh plus the per-face\ntriangle-index counts (in body face order; one entry for a face-level set).\n```"]
+pub struct FacetSetResult {
+    pub vertex_count: i64 => required("vertexCount");
+    pub facet_count: i64 => required("facetCount");
+    pub vertex_coordinates: Option<Vec<f64>> => omitted_finite("vertexCoordinates", "crate::json::slice_is_empty");
+    pub normal_vectors: Option<Vec<f64>> => omitted_finite("normalVectors", "crate::json::slice_is_empty");
+    pub vertex_indices: Option<Vec<i64>> => omitted("vertexIndices", "crate::json::slice_is_empty");
+    pub texture_coordinates: Option<Vec<f64>> => omitted_finite("textureCoordinates", "crate::json::slice_is_empty");
+    pub index_count_per_face: Option<Vec<i64>> => omitted("indexCountPerFace", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFacetTolerancesResult is the response of [MethodBodyFacetTolerances] and\n[MethodBodyStrokeTolerances]: the tolerances cached sets exist at, ascending.\n```"]
+pub struct FacetTolerancesResult {
+    pub tolerances: Option<Vec<f64>> => omitted_finite("tolerances", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFeatureAddResult is the canonical typed envelope returned by [MethodFeaturesAdd]\ncarrying the placed feature identity, effective args, resolved inputs, and\nproduced/superseded body & topology keys (G4).\n```"]
+pub struct FeatureAddResult {
+    pub feature_info: crate::wire::FeatureInfo => raw(flatten, deserialize_with = "crate::json::null_default");
+    pub args: crate::json::JsonValue => raw(rename = "args", skip_serializing_if = "crate::json::JsonValue::is_empty");
+    pub inputs: Option<Vec<crate::wire::FeatureInputRef>> => omitted("inputs", "crate::json::slice_is_empty");
+    pub outputs: Option<std::boxed::Box<crate::wire::FeatureOutputs>> => omitted("outputs", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFeatureDependenciesArgs is the request of [MethodFeaturesDependencies]: query\nupstream inputs and downstream dependents of feature ID (Document 0 ⇒ active).\n```"]
+pub struct FeatureDependenciesArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nFeatureDependenciesResult is the response of [MethodFeaturesDependencies]:\ntyped upstream feature/sketch/parameter/work-plane IDs and downstream\ndependent feature/sketch IDs.\n```"]
 pub struct FeatureDependenciesResult {
     pub id: u64 => required("id");
@@ -246,13 +353,15 @@ pub struct FileResolutionEventPayload {
 }
 
 generated_dto! {
-#[doc = "```text\nFilletSideReport is the continuity of a fillet at one surface set (Side 1 or 2).\n```"]
+#[doc = "```text\nFilletSideReport is the continuity of a fillet at one surface set (Side 1 or 2).\n\nThe gap and the curvature rate are absent when the host did not measure them.\n```"]
 pub struct FilletSideReport {
     pub side: i64 => required("side");
     pub requested: String => required("requested");
     pub achieved: String => required("achieved");
     pub max_g1_angle_deg: f64 => finite("maxG1AngleDeg");
     pub max_g2_curv_diff: f64 => finite("maxG2CurvDiff");
+    pub max_g0_gap: Option<std::boxed::Box<f64>> => omitted_finite("maxG0Gap", "Option::is_none");
+    pub max_g3_rate_diff: Option<std::boxed::Box<f64>> => omitted_finite("maxG3RateDiff", "Option::is_none");
 }
 }
 
@@ -342,119 +451,5 @@ pub struct FlatPatternInfo {
     pub bends: Option<Vec<crate::wire::FlatBendLineInfo>> => required("bends");
 #[doc = "```text\nPunches are the punch instances developed into this flat (#1963), the same list\nflatPattern.listPunches reports.\n```"]
     pub punches: Option<Vec<crate::wire::FlatPunchInfo>> => omitted("punches", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatPatternOrientationInfo is one orientation, as reported by listOrientations and returned\nby addOrientation/activateOrientation. AlignmentRotation is in degrees; Length and Width are\nthe flat's extents under this orientation (database units, cm). AlignmentAxis is a topology\nreference key, empty when the orientation uses the part's natural axes.\n```"]
-pub struct FlatPatternOrientationInfo {
-    pub name: String => required("name");
-    pub alignment_type: String => required("alignmentType");
-    pub alignment_rotation: f64 => finite("alignmentRotation");
-    pub alignment_axis: String => omitted("alignmentAxis", "crate::json::is_zero");
-    pub flip_alignment_axis: bool => omitted("flipAlignmentAxis", "crate::json::is_zero");
-    pub flip_base_face: bool => omitted("flipBaseFace", "crate::json::is_zero");
-    pub active: bool => omitted("active", "crate::json::is_zero");
-    pub length: f64 => finite("length");
-    pub width: f64 => finite("width");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatPatternSettings is the per-document flat-pattern settings. DeferUpdate suppresses the\nautomatic flat-pattern recompute, so a heavy flat is only developed on demand.\n```"]
-pub struct FlatPatternSettings {
-    pub defer_update: bool => required("deferUpdate");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlatPunchInfo is one punch instance in the developed flat — the data a nest, a DXF punch layer\nor a punch note needs (#1963): which punch it came from, where its outline sits and how it is\nturned in the flat, whether it was punched from the front or the back, and how deep it goes.\n\nDepth is only meaningful when HasDepth is set: a through punch has no depth, and reporting one\nas 0 would read as a zero-deep punch rather than a cut clean through.\n```"]
-pub struct FlatPunchInfo {
-    pub id: String => required("id");
-    pub position: crate::types::Point2d => raw(rename = "position");
-    pub angle: f64 => finite("angle");
-    pub direction_up: bool => required("directionUp");
-    pub has_depth: bool => omitted("hasDepth", "crate::json::is_zero");
-    pub depth: f64 => omitted_finite("depth", "crate::json::is_zero");
-    pub outline: Option<Vec<crate::types::Point2d>> => omitted("outline", "crate::json::slice_is_empty");
-#[doc = "```text\nRepresentationType is the punch's flat/drawing representation (PunchRepresentationType, #1968) —\nwhat a punch note or DXF layer draws for it. Empty ⇒ the document default.\n```"]
-    pub representation_type: String => omitted("representationType", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlipWorkPlaneArgs is the request of [MethodWorkPlanesFlipNormal]: reverse the normal of the user\nwork plane at Index (its position in [MethodWorkPlanesList]). The flip is recorded on the\ndefinition and persists across recompute; the plane does not move, only its normal reverses (an\noffset plane keeps its offset sign relative to the new normal). The reference CAD API's WorkPlane.FlipNormal.\n#1851.\n```"]
-pub struct FlipWorkPlaneArgs {
-    pub index: i64 => required("index");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlipWorkPlaneResult is the response of [MethodWorkPlanesFlipNormal]: the plane's refreshed info\nwith its reversed normal. #1851.\n```"]
-pub struct FlipWorkPlaneResult {
-    pub plane: crate::wire::WorkPlaneInfo => required("plane");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFontFace is one selectable font in the picker: a family + style, its Source (\"embedded\" for\nan application-bundled face, \"system\" for a host-installed one), and — for a system face —\nthe file Path whose bytes are embedded into the document when it is chosen (ADR-0031).\n```"]
-pub struct FontFace {
-    pub family: String => required("family");
-    pub style: String => omitted("style", "crate::json::is_zero");
-#[doc = "```text\n\"embedded\" | \"system\"\n```"]
-    pub source: String => required("source");
-#[doc = "```text\nsystem fonts only: the file to embed on select\n```"]
-    pub path: String => omitted("path", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFreeformCageEdge describes one creased edge of a Freeform control cage.\n```"]
-pub struct FreeformCageEdge {
-    pub a: i64 => required("a");
-    pub b: i64 => required("b");
-    pub sharpness: f64 => finite("sharpness");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFreeformCageFace describes one polygonal face of a Freeform control cage by\nordered vertex indices.\n```"]
-pub struct FreeformCageFace {
-    pub vertices: Option<Vec<i64>> => required("vertices");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFreeformConvertToNurbsArgs is the request of [MethodFreeformConvertToNurbs].\nID names the placed Freeform feature; Replace (default false) suppresses the\nsource cage body in favor of the NURBS patches; Name optionally names the\nresulting feature.\n```"]
-pub struct FreeformConvertToNurbsArgs {
-    pub id: u64 => required("id");
-    pub replace: bool => omitted("replace", "crate::json::is_zero");
-    pub name: String => omitted("name", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFreeformConvertToNurbsResult is the response of [MethodFreeformConvertToNurbs].\n```"]
-pub struct FreeformConvertToNurbsResult {
-    pub feature: crate::wire::FeatureDetail => required("feature");
-    pub outputs: crate::wire::FeatureOutputs => required("outputs");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFreeformGetCageArgs is the request of [MethodFreeformGetCage].\n```"]
-pub struct FreeformGetCageArgs {
-    pub id: u64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFreeformGetCageResult is the response of [MethodFreeformGetCage]. Vertex\ncoordinates are [x, y, z] in database units (cm).\n```"]
-pub struct FreeformGetCageResult {
-    pub id: u64 => required("id");
-    pub level: i64 => required("level");
-    pub vertices: Option<Vec<[f64; 3]>> => finite("vertices");
-    pub faces: Option<Vec<crate::wire::FreeformCageFace>> => required("faces");
-    pub creased_edges: Option<Vec<crate::wire::FreeformCageEdge>> => omitted("creasedEdges", "crate::json::slice_is_empty");
 }
 }

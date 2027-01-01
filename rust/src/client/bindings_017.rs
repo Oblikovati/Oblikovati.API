@@ -218,6 +218,18 @@ impl<T: super::Caller> Surfaces<'_, T> {
             .invoke(crate::wire::METHOD_SURFACES_GET_PATCH_PRECISION, Some(args))
     }
 
+    /// Call `MethodSurfacesGetVisualOrientation` with the canonical request and response types.
+    /// Example: `client.surfaces().get_visual_orientation(&args)`.
+    pub fn get_visual_orientation(
+        &self,
+        args: &crate::wire::GetVisualOrientationArgs,
+    ) -> Result<crate::wire::VisualOrientationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_SURFACES_GET_VISUAL_ORIENTATION,
+            Some(args),
+        )
+    }
+
     /// Call `MethodSurfacesSetPatchPrecision` with the canonical request and response types.
     /// Example: `client.surfaces().set_patch_precision(&args)`.
     pub fn set_patch_precision(
@@ -226,6 +238,18 @@ impl<T: super::Caller> Surfaces<'_, T> {
     ) -> Result<crate::wire::PatchPrecisionResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_SURFACES_SET_PATCH_PRECISION, Some(args))
+    }
+
+    /// Call `MethodSurfacesSetVisualOrientation` with the canonical request and response types.
+    /// Example: `client.surfaces().set_visual_orientation(&args)`.
+    pub fn set_visual_orientation(
+        &self,
+        args: &crate::wire::SetVisualOrientationArgs,
+    ) -> Result<crate::wire::VisualOrientationResult, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_SURFACES_SET_VISUAL_ORIENTATION,
+            Some(args),
+        )
     }
 }
 

@@ -253,15 +253,15 @@ fn attributes_set_on() {
 }
 
 #[test]
-fn body_bind_transient_key() {
-    let args: oblikovati_api::wire::BindTransientKeyArgs = Default::default();
+fn blend_curves_point_at() {
+    let args: oblikovati_api::wire::BlendCurvePointAtArgs = Default::default();
     let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_BODY_BIND_TRANSIENT_KEY,
+        oblikovati_api::wire::METHOD_BLEND_CURVE_POINT_AT,
         serde_json::to_vec(&args).unwrap(),
     );
     let client = oblikovati_api::client::Client::new(fake);
     assert_eq!(
-        client.body().bind_transient_key(&args).unwrap_err().0,
+        client.blend_curves().point_at(&args).unwrap_err().0,
         "recorded"
     );
 }

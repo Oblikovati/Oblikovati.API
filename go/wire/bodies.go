@@ -20,6 +20,9 @@ type BodyIndexArgs struct {
 // body as "wire", "surface", "solid", or "composite"; FaceKeys and EdgeKeys
 // carry the body's persistent topology keys; CollectionID links to a browser
 // collection/layer when assigned. Coordinates on body queries are in cm.
+//
+// VisualFlip tells that the shown front and back of all faces are exchanged; see
+// [MethodSurfacesSetVisualOrientation].
 type BodyInfo struct {
 	Index        int      `json:"index"`
 	Name         string   `json:"name"`
@@ -39,6 +42,8 @@ type BodyInfo struct {
 	FaceKeys     []string `json:"faceKeys,omitempty"`
 	EdgeKeys     []string `json:"edgeKeys,omitempty"`
 	CollectionID string   `json:"collectionId,omitempty"`
+
+	VisualFlip bool `json:"visualFlip,omitempty"`
 }
 
 // BodyRenameArgs is the request of [MethodBodyRename]: set the display name of the body at

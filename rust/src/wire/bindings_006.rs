@@ -4,6 +4,100 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nCollectionsSetPropertiesArgs is the request of [MethodCollectionsSetProperties].\nOmitted pointer fields preserve their existing values.\n```"]
+pub struct CollectionsSetPropertiesArgs {
+    pub id: String => required("id");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+    pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
+    pub reference_lock: Option<std::boxed::Box<bool>> => omitted("referenceLock", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorMapperInfo is one entry of [ColorMappersResult]: a registered named mapper.\n```"]
+pub struct ColorMapperInfo {
+    pub name: String => required("name");
+    pub stop_count: i64 => required("stopCount");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorMappersResult is the response of [MethodClientGraphicsListMappers].\n```"]
+pub struct ColorMappersResult {
+    pub mappers: Option<Vec<crate::wire::ColorMapperInfo>> => required("mappers");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorSchemeView is the JSON shape of one color scheme — the element of\n[ColorSchemesResult] and the response of [MethodColorSchemesGetActive] /\n[MethodColorSchemesSetActive]. The background colors honor BackgroundType: ScreenColor for\na solid background, Top/BottomScreenColor for a gradient. Highlight/select colors feed the\nselection pipeline.\n```"]
+pub struct ColorSchemeView {
+    pub name: String => required("name");
+    pub active: bool => required("active");
+    pub background_type: crate::types::BackgroundTypeEnum => required("backgroundType");
+    pub screen_color: crate::types::Color => required("screenColor");
+    pub top_screen: crate::types::Color => required("topScreenColor");
+    pub bottom_screen: crate::types::Color => required("bottomScreenColor");
+    pub highlight: crate::types::Color => required("highlightColor");
+    pub primary_select: crate::types::Color => required("primarySelectColor");
+    pub second_select: crate::types::Color => required("secondarySelectColor");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorSchemesResult is the response of [MethodColorSchemesList]: every scheme, with the\nactive one flagged.\n```"]
+pub struct ColorSchemesResult {
+    pub schemes: Option<Vec<crate::wire::ColorSchemeView>> => required("schemes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorStyleView is the JSON shape of one color style — the element of [ColorStylesResult] and\nthe response of [MethodStylesGet] / [MethodStylesSet] and the request of the latter. The\ncolor components are full [types.Color] value objects; Shininess/Opacity are in [0,1].\n```"]
+pub struct ColorStyleView {
+    pub name: String => required("name");
+    pub diffuse: crate::types::Color => required("diffuse");
+    pub ambient: crate::types::Color => required("ambient");
+    pub specular: crate::types::Color => required("specular");
+    pub emissive: crate::types::Color => required("emissive");
+    pub shininess: f64 => finite("shininess");
+    pub opacity: f64 => finite("opacity");
+    pub location: crate::types::StyleLocationEnum => required("location");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorStylesResult is the response of [MethodStylesList]: every color style in the document.\n```"]
+pub struct ColorStylesResult {
+    pub styles: Option<Vec<crate::wire::ColorStyleView>> => required("styles");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCommandInfo is the JSON shape of a registered command (its control-definition\nmetadata) plus its current enabled state.\n```"]
+pub struct CommandInfo {
+    pub id: String => required("id");
+    pub display_name: String => required("displayName");
+    pub ribbon: crate::types::RibbonKey => omitted("ribbon", "crate::json::is_zero");
+    pub tab: String => omitted("tab", "crate::json::is_zero");
+    pub category: String => omitted("category", "crate::json::is_zero");
+    pub environment: crate::types::Environment => omitted("environment", "crate::json::is_zero");
+    pub alias: String => omitted("alias", "crate::json::is_zero");
+    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
+#[doc = "```text\nTooltipTitle / TooltipExpanded are the progressive tooltip (M05-F09): the\ntitle heads the hover tip; the expanded text appears after a longer hover.\n```"]
+    pub tooltip_title: String => omitted("tooltipTitle", "crate::json::is_zero");
+    pub tooltip_expanded: String => omitted("tooltipExpanded", "crate::json::is_zero");
+    pub icon: String => omitted("icon", "crate::json::is_zero");
+#[doc = "```text\nIconSVG is inline SVG markup the add-in supplied for this button (see\n[CreateCommandArgs.IconSVG]); empty when the button uses a host-bundled Icon key.\n```"]
+    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
+    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
+    pub button_style: crate::types::ButtonStyle => omitted("buttonStyle", "crate::json::is_zero");
+    pub placement: crate::types::CommandPlacement => omitted("placement", "crate::json::is_zero");
+    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
+    pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
+    pub enabled: bool => required("enabled");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nCommandLineResult is the response of [MethodCommandLineSubmit]. Output is the scrollback\nlines this submission produced (echoes, prompts, results). Prompt is the active command's\nnext step prompt, and Awaiting is true while a command is mid-interaction (more input\nexpected). Error carries a command-line error (e.g. an unknown command) as a message\nrather than a transport failure, so the caller can show it inline like the UI does.\n```"]
 pub struct CommandLineResult {
     pub output: Option<Vec<String>> => omitted("output", "crate::json::slice_is_empty");
@@ -365,100 +459,5 @@ generated_dto! {
 #[doc = "```text\nCopySheetArgs is the request of [MethodDrawingCopySheet]: keep a copy of a sheet of the active\ndrawing, with its views and annotations, for [MethodDrawingPasteSheet]. Sheet names the source\n(\"\" ⇒ active). The drawing does not change, and a later copy replaces this one.\n```"]
 pub struct CopySheetArgs {
     pub sheet: String => omitted("sheet", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCopySketchArgs is the request of [MethodSketchCopyTo]. SourceIndex/TargetIndex are the\nsketches' indices. EntityIDs selects the source entities to copy (from sketch.entities);\nempty copies the whole sketch's contents. Position (target-plane [x, y] in cm) offsets the\ncopies; absent (nil) copies in place.\n```"]
-pub struct CopySketchArgs {
-    pub source_index: i64 => required("sourceIndex");
-    pub target_index: i64 => required("targetIndex");
-    pub entity_i_ds: Option<Vec<u64>> => omitted("entityIds", "crate::json::slice_is_empty");
-    pub position: Option<Vec<f64>> => omitted_finite("position", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCopySketchResult is the response of [MethodSketchCopyTo]: the session ids of the entities\ncreated in the target sketch, and their count. The geometric constraints and dimensions\nwhose operands lie entirely within the copied set are carried over too — remapped onto the\nclones — while relations that reference geometry outside the set are dropped\n(Oblikovati/Oblikovati#1083). A copied driving dimension mints a fresh\nparameter in the target.\n```"]
-pub struct CopySketchResult {
-    pub created: Option<Vec<u64>> => required("created");
-    pub count: i64 => required("count");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreaseFreeformEdgesArgs is the request of [MethodFreeformCreaseEdges]: set\nthe crease sharpness on the selected cage edges, each addressed by its two\ncage vertex indices. Sharpness runs 0 (smooth) to 1 (fully sharp).\n```"]
-pub struct CreaseFreeformEdgesArgs {
-    pub id: u64 => required("id");
-    pub edges: Option<Vec<[i64; 2]>> => required("edges");
-    pub sharpness: f64 => finite("sharpness");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateAppearanceArgs creates a custom appearance by copying an existing one under a\nnew name ([MethodAppearancesCreate]), mirroring [DuplicateAssetArgs]'s shape for the\nmaterials.create method.\n```"]
-pub struct CreateAppearanceArgs {
-    pub base_id: String => required("baseId");
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateBlockDefinitionArgs is the request of [MethodSketchBlockDefinitionCreate].\nName must be unique among the part's block definitions. When SourceSketchIndex\nand EntityRefs are set, the definition is created from that selection: the\nreferenced entities (with their defining points) move out of the sketch into\nthe definition and one instance replaces them in place (the interactive\n\"create block from selection\"). Without them, an empty definition is created\nto be populated by later edits.\n```"]
-pub struct CreateBlockDefinitionArgs {
-    pub name: String => required("name");
-    pub source_sketch_index: i64 => omitted("sourceSketchIndex", "crate::json::is_zero");
-    pub entity_refs: Option<Vec<u64>> => omitted("entityRefs", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateCommandArgs is the request of [MethodCommandsCreate]: an add-in registering a\nribbon button. The host creates a command with this metadata that appears in the\nribbon; clicking it runs no host logic but fires a command-ended event the add-in\nreceives via its Notify entry point and acts on. ID and DisplayName are required; the\nrest place and style the button.\n\nRibbon picks which document ribbon the button lands on (empty ⇒ the Part ribbon);\nEnvironment scopes it to a context (empty/base ⇒ always shown; sketch ⇒ the contextual\nSketch tab). Together with Tab/Category this places a button on a named panel of a named\ntab of a chosen ribbon (e.g. the Draw panel of the Sketch tab of the Part ribbon).\nKind picks the control's behavior (default a one-shot button). A PopupControl\nnames other registered commands in Items: the button opens a menu of them and\neach item runs its own command — the CommandBarPopUp equivalent (M05-F03, #247).\n```"]
-pub struct CreateCommandArgs {
-    pub id: String => required("id");
-    pub display_name: String => required("displayName");
-    pub ribbon: crate::types::RibbonKey => omitted("ribbon", "crate::json::is_zero");
-    pub tab: String => omitted("tab", "crate::json::is_zero");
-    pub category: String => omitted("category", "crate::json::is_zero");
-    pub environment: crate::types::Environment => omitted("environment", "crate::json::is_zero");
-    pub alias: String => omitted("alias", "crate::json::is_zero");
-    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
-#[doc = "```text\nThe progressive tooltip (M05-F09): title heads the hover tip; the expanded\ntext appears after a longer hover.\n```"]
-    pub tooltip_title: String => omitted("tooltipTitle", "crate::json::is_zero");
-    pub tooltip_expanded: String => omitted("tooltipExpanded", "crate::json::is_zero");
-    pub icon: String => omitted("icon", "crate::json::is_zero");
-#[doc = "```text\nIconSVG lets an add-in ship its own button glyph as inline SVG markup instead of\nreferencing a host-bundled Icon key — so an add-in is not limited to the icons the\nhost happens to embed. When set it takes precedence over Icon. The markup should\nfollow the host's glyph conventions: a square (24×24) viewBox and the theme's sentinel\npaints (the outline, a fill role, and an accent role), which the host recolours per\ntheme. Oversized markup is rejected by the host. (Oblikovati#671)\n```"]
-    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
-    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
-    pub button_style: crate::types::ButtonStyle => omitted("buttonStyle", "crate::json::is_zero");
-    pub kind: crate::types::ControlKind => omitted("kind", "crate::json::is_zero");
-    pub items: Option<Vec<String>> => omitted("items", "crate::json::slice_is_empty");
-    pub placement: crate::types::CommandPlacement => omitted("placement", "crate::json::is_zero");
-    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
-    pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateContactSetArgs creates a new contact set named Name.\n```"]
-pub struct CreateContactSetArgs {
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateDocumentArgs is the request of [MethodDocumentsCreate]: the kind\n(part|assembly|drawing|presentation) and the document name.\nSubType, when set, stamps the new document with a REGISTERED flavored subtype\n(documents.registerSubType) whose base type must match Type (M05-F15).\n```"]
-pub struct CreateDocumentArgs {
-    pub type_: String => required("type");
-    pub name: String => required("name");
-    pub sub_type: String => omitted("subType", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateHighlightSetArgs is the request of [MethodModelHighlightSetCreate]: a unique Name and a\n\"#rrggbb\" Color. The set starts empty; add references with [MethodModelHighlightSetAddItems].\n```"]
-pub struct CreateHighlightSetArgs {
-    pub name: String => required("name");
-    pub color: String => required("color");
 }
 }

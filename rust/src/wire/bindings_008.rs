@@ -4,6 +4,102 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDeleteFeatureResult is the response of [MethodFeaturesDelete].\n```"]
+pub struct DeleteFeatureResult {
+    pub id: u64 => required("id");
+    pub deleted: bool => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteJointArgs is the request of [MethodAssemblyJointsDelete]: remove the joint with id ID.\n```"]
+pub struct DeleteJointArgs {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
+pub struct DeleteOrientationArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeletePatternArgs is the request of [MethodAssemblyPatternDelete]: delete the whole pattern\n(by id) and remove the occurrences it generated (the seed component stays).\n```"]
+pub struct DeletePatternArgs {
+    pub pattern: u64 => required("pattern");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeletePatternResult is the reply of [MethodAssemblyPatternDelete]: the id of the deleted pattern.\n```"]
+pub struct DeletePatternResult {
+    pub deleted: u64 => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeletePointCloudCropResult is the response of [MethodPointCloudsDeleteCrop].\n```"]
+pub struct DeletePointCloudCropResult {
+    pub crop: String => required("crop");
+    pub deleted: bool => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeletePointCloudResult is the response of [MethodPointCloudsDelete].\n```"]
+pub struct DeletePointCloudResult {
+    pub name: String => required("name");
+    pub deleted: bool => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteSketch3DConstraintArgs is the request of [MethodSketch3DDeleteConstraint]: which\nsketch and which geometric constraint (by index) to remove.\n```"]
+pub struct DeleteSketch3DConstraintArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub constraint_index: i64 => required("constraintIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteSketchDimensionArgs is the request of [MethodSketchDeleteDimension]: which dimension, by its\nindex in the sketch's dimensional-constraint collection, to remove. Deleting a dimension frees\nthe degree of freedom it held and drops its backing parameter with it, so any expression\nreferring to that parameter must be rewritten first. #2017.\n```"]
+pub struct DeleteSketchDimensionArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub dimension_index: i64 => required("dimensionIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteSketchDimensionResult is the response of [MethodSketchDeleteDimension]: the sketch's degrees of\nfreedom after the removal, so a caller can confirm the constraint it dropped was the one holding\nthe DOF it meant to free.\n```"]
+pub struct DeleteSketchDimensionResult {
+    pub dof: i64 => required("dof");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteViewArgs is the request of [MethodDrawingViewsDelete]: the view to remove (deleting a\nbase view also removes the views projected from it).\n```"]
+pub struct DeleteViewArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteViewBreakArgs is the request of [MethodDrawingViewsDeleteBreak]: remove the break named Break\nfrom View, which then shows the removed band again. Break is one of the view's BreakNames.\n```"]
+pub struct DeleteViewBreakArgs {
+    pub view: String => required("view");
+    pub break_: String => required("break");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeleteViewportLegendArgs is the request of [MethodClientGraphicsDeleteLegend].\n```"]
+pub struct DeleteViewportLegendArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDeleteWorkFeatureArgs is the request of [MethodWorkFeaturesDelete]: remove the user datum work\nfeature (plane, axis, or point) named by Ref (a \"plane/N\" / \"axis/N\" / \"point/N\" reference).\n\nRetainDependents mirrors the reference CAD API's WorkFeature.Delete(RetainDependents): when false (the reference CAD API's\ndefault) every user work feature that references the datum, directly or transitively, is deleted\nwith it; when true those dependents are left in place and go unhealthy, since their reference no\nlonger resolves. Deleting an origin / coordinate-system datum, an unknown ref, or an\nalready-deleted datum fails with a reason. #1855.\n```"]
 pub struct DeleteWorkFeatureArgs {
     pub ref_: String => required("ref");
@@ -157,6 +253,16 @@ pub struct DeviationMapResult {
     pub rms_deviation: f64 => finite("rmsDeviation");
     pub sample_count: i64 => required("sampleCount");
     pub samples: Option<Vec<crate::wire::DeviationSample>> => omitted("samples", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDeviationReport has the distances (cm) between a result and its source. Place is where the\nlargest one is.\n```"]
+pub struct DeviationReport {
+    pub maximum: f64 => finite("maximum");
+    pub mean: f64 => finite("mean");
+    pub standard_deviation: f64 => finite("standardDeviation");
+    pub place: Option<std::boxed::Box<[f64; 3]>> => omitted_finite("place", "Option::is_none");
 }
 }
 
@@ -352,102 +458,5 @@ pub struct DockableWindowChangedEvent {
     pub type_: String => required("type");
     pub id: String => required("id");
     pub visible: bool => required("visible");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDockableWindowSpec is one add-in dockable window (M05-F03, #247): a titled panel\nthe host docks into its layout (or floats), holding declarative content the host\nrenders. Setting it again replaces title/content; Dock is only the initial\nplacement (the user's re-docking wins afterwards).\n```"]
-pub struct DockableWindowSpec {
-    pub id: String => required("id");
-    pub title: String => required("title");
-    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
-    pub dock: crate::types::DockingState => omitted("dock", "crate::json::is_zero");
-    pub placement: Option<std::boxed::Box<crate::wire::DockPlacementSpec>> => omitted("placement", "Option::is_none");
-    pub visible: bool => required("visible");
-    pub breadcrumbs: Option<Vec<crate::wire::BreadcrumbItem>> => omitted("breadcrumbs", "crate::json::slice_is_empty");
-    pub header_command_i_ds: Option<Vec<String>> => omitted("headerCommandIds", "crate::json::slice_is_empty");
-    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
-    pub footer: Option<std::boxed::Box<crate::wire::PanelFooterSpec>> => omitted("footer", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDocumentFileReferenceInfo is one entry of [MethodDocumentsListFileReferences]:\nthe document-side view of a file reference, bridging to the resolved document\nwhen one was found.\n```"]
-pub struct DocumentFileReferenceInfo {
-    pub display_name: String => omitted("displayName", "crate::json::is_zero");
-    pub full_file_name: String => required("fullFileName");
-    pub status: crate::types::ReferenceStatus => required("status");
-    pub document_found: bool => required("documentFound");
-    pub different_document: bool => omitted("differentDocument", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDocumentInfo is the JSON shape of an open document.\n```"]
-pub struct DocumentInfo {
-    pub id: u64 => required("id");
-    pub name: String => required("name");
-    pub type_: String => required("type");
-#[doc = "```text\nadd-in flavored subtype id (M05-F15)\n```"]
-    pub sub_type: String => omitted("subType", "crate::json::is_zero");
-    pub dirty: bool => required("dirty");
-    pub visible: bool => required("visible");
-    pub active: bool => required("active");
-#[doc = "```text\nassembly presentation is open without fully loaded components\n```"]
-    pub express: bool => omitted("express", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDocumentSubTypeInfo is one entry of [MethodDocumentsListSubTypes].\n```"]
-pub struct DocumentSubTypeInfo {
-    pub id: String => required("id");
-    pub base_type: String => required("baseType");
-    pub display_name: String => omitted("displayName", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDocumentUnitsInfo is the document's display-unit preferences and precision\n(response of [MethodDocumentsGetUnits], request body of partial updates via\n[SetDocumentUnitsArgs]). Unit fields carry unit-name spellings (\"mm\", \"deg\",\n\"kg\", \"s\"); the precisions are decimal places; LengthDisplayFormat is a\ntypes.ParameterDisplayFormat spelling (\"decimal\"/\"fractional\"/\"architectural\").\n```"]
-pub struct DocumentUnitsInfo {
-    pub length_unit: String => required("lengthUnit");
-    pub angle_unit: String => required("angleUnit");
-    pub mass_unit: String => required("massUnit");
-    pub time_unit: String => required("timeUnit");
-    pub length_display_precision: i64 => required("lengthDisplayPrecision");
-    pub angle_display_precision: i64 => required("angleDisplayPrecision");
-    pub length_display_format: String => omitted("lengthDisplayFormat", "crate::json::is_zero");
-#[doc = "```text\nWorkingScaleCm is the centimetre size of one stored (working) length unit (ADR-0042\nPhase 2). The kernel stores and reports geometry in working units; 1.0 means they are\ncentimetres (the default). A document centred on an extreme unit (µm/pm, km) reports a\ndifferent value, so an add-in reading raw geometry quantities multiplies by the\nappropriate power of this to recover centimetres. Omitted (0) means the centimetre default.\n```"]
-    pub working_scale_cm: f64 => omitted_finite("workingScaleCm", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDragContext rides every drag event: where the gesture started, the current\npointer ray, the modifiers, and any point inference the position snapped to.\n```"]
-pub struct DragContext {
-    pub start: crate::types::Point => raw(rename = "start");
-    pub ray_origin: crate::types::Point => raw(rename = "rayOrigin");
-    pub ray_dir: crate::types::Vector => raw(rename = "rayDir");
-    pub shift: bool => omitted("shift", "crate::json::is_zero");
-    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
-    pub inference: crate::types::PointInferenceKind => omitted("inference", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDrawingAnnotationInfo is the JSON shape of one drawing annotation.\n```"]
-pub struct DrawingAnnotationInfo {
-    pub name: String => required("name");
-#[doc = "```text\ntypes.DrawingAnnotationKind (\"cog\"/\"revisionCloud\"/\"centerMark\"/\"centerline\"/\"featureControlFrame\"/\"datumFeature\"/\"surfaceTexture\"/\"partsList\"/\"balloon\"/\"holeTable\")\n```"]
-    pub kind: String => required("kind");
-#[doc = "```text\nthe view a CoG marker / centre mark is on\n```"]
-    pub view_name: String => omitted("viewName", "crate::json::is_zero");
-#[doc = "```text\na revision cloud's label\n```"]
-    pub tag: String => omitted("tag", "crate::json::is_zero");
-    pub curve_count: i64 => required("curveCount");
-#[doc = "```text\na parts list's data-row count (BOM items)\n```"]
-    pub row_count: i64 => omitted("rowCount", "crate::json::is_zero");
-#[doc = "```text\na hole note's tapped-hole count (0 = all plain), #1995\n```"]
-    pub thread_count: i64 => omitted("threadCount", "crate::json::is_zero");
 }
 }

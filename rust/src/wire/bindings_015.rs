@@ -4,6 +4,166 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nLocatorOptions has the options of a locator. An absent option has its default, and an option\nthat the kind does not read is refused. Lengths and angles are ScalarParameter expressions.\n\nMeasurements: ProjectedAlong measures the part of a distance or an angle that is square to this\ndirection. ShowPrefix adds the name of the value to the label. Text is the text of \"annotation\"\nand \"deviation\". Range is the part (0 to 1 each) of the first curve that is measured.\n\nSamples of a deviation, a continuity, or a comb: Spacing is \"perSpan\" (default; PerSpan 1 to\n200, default 20) | \"arcLength\" (ArcLength, default \"5 mm\"). Samples (2 to 1000, default 10) is\nfor \"gapCheck\", and CombSamples (default 20) for a comb by length. ShowMin, ShowMean, ShowMax,\nand ShowComb select the shown values. MinThreshold and MaxThreshold hide smaller and larger\nvalues. ModifyRange uses Range. CheckInterior also checks inside a surface.\n\nContinuity: the level \"g0\" | \"g1\" | \"g2\" (default). GapTolerance (default \"0.01 mm\"),\nAngleTolerance (default \"0.1 deg\"), and CurvatureTolerance (default 0.1) are the limits.\nDisplay is \"position\" | \"tangent\" | \"curvature\". ChainSelect adds the items that continue an\nitem up to the continuity Connected (\"g0\" default | \"g1\" | \"g2\"), and Connect checks the joints\nbetween them. Scope is \"active\" | \"all\".\n\nGap check: CheckRadius (default \"10 mm\") is the largest gap, GuideCurve takes the last anchor\nas the guide, and Surfaces shows the sides.\n\nComb of a curve: PlotValue is \"curvature\" (default) | \"radius\" | \"unitNormal\". CombDisplay is\n\"combAndOutline\" (default) | \"outline\" | \"comb\". CombScale (default 1) and AutoScale give the\nsize; TangencyScale (10), CurvatureScale (5), and DeviationScale (1) are those of the other\ncombs. SurfaceRelative measures against the surface. Invert turns the comb. Torsion and\nInflections add them. ShowRadiusLimit colors radii outside RadiusMinimum (default \"1 mm\") with\nRadiusMin on and RadiusMaximum (default \"1 m\") with RadiusMax on. EnableCombCutoff cuts at\nCombCutoff (default \"10 mm\").\n\nDeviation map: AcceptableDistance (default \"1 mm\"), RampDistance (default \"10 mm\"), AutoRange,\nAbsolute, and Bands, as in [DeviationMapArgs].\n\nContact analysis: SphereRadius (default \"100 mm\"), SmallestRadius (default \"1 mm\"), and\nTriangleAngle (default \"0.2 deg\"), as in [ContactAnalysisArgs].\n\nSurface evaluation: CurvatureType is \"gaussian\" | \"mean\" | \"principalMin\" | \"principalMax\".\nCurvatureValue (1/cm) is the value of \"curvatureCurves\". IsoparmsU and IsoparmsV (1 to 64,\ndefault 1) are for \"patchPrecision\". Subdivisions (1 to 6, default 4) is the density of the\nsearch. HorizonType is \"perspective\" (default; from ViewPoint, cm) | \"orthogonal\" (along\nViewDirection).\n\nLabels: Persistent keeps the locator after its tool ends. ShowMaxLabels, ShowEdgeLabels, and\nSimpleDisplay select the labels.\n```"]
+pub struct LocatorOptions {
+    pub projected_along: Option<Vec<f64>> => omitted_finite("projectedAlong", "crate::json::slice_is_empty");
+    pub show_prefix: Option<std::boxed::Box<bool>> => omitted("showPrefix", "Option::is_none");
+    pub text: String => omitted("text", "crate::json::is_zero");
+    pub range: Option<Vec<f64>> => omitted_finite("range", "crate::json::slice_is_empty");
+    pub spacing: String => omitted("spacing", "crate::json::is_zero");
+    pub per_span: i64 => omitted("perSpan", "crate::json::is_zero");
+    pub arc_length: String => omitted("arcLength", "crate::json::is_zero");
+    pub samples: i64 => omitted("samples", "crate::json::is_zero");
+    pub comb_samples: i64 => omitted("combSamples", "crate::json::is_zero");
+    pub show_min: Option<std::boxed::Box<bool>> => omitted("showMin", "Option::is_none");
+    pub show_mean: Option<std::boxed::Box<bool>> => omitted("showMean", "Option::is_none");
+    pub show_max: Option<std::boxed::Box<bool>> => omitted("showMax", "Option::is_none");
+    pub show_comb: Option<std::boxed::Box<bool>> => omitted("showComb", "Option::is_none");
+    pub min_threshold: String => omitted("minThreshold", "crate::json::is_zero");
+    pub max_threshold: String => omitted("maxThreshold", "crate::json::is_zero");
+    pub modify_range: Option<std::boxed::Box<bool>> => omitted("modifyRange", "Option::is_none");
+    pub check_interior: Option<std::boxed::Box<bool>> => omitted("checkInterior", "Option::is_none");
+    pub continuity: String => omitted("continuity", "crate::json::is_zero");
+    pub gap_tolerance: String => omitted("gapTolerance", "crate::json::is_zero");
+    pub angle_tolerance: String => omitted("angleTolerance", "crate::json::is_zero");
+    pub curvature_tolerance: Option<std::boxed::Box<f64>> => omitted_finite("curvatureTolerance", "Option::is_none");
+    pub display: String => omitted("display", "crate::json::is_zero");
+    pub chain_select: Option<std::boxed::Box<bool>> => omitted("chainSelect", "Option::is_none");
+    pub connected: String => omitted("connected", "crate::json::is_zero");
+    pub connect: Option<std::boxed::Box<bool>> => omitted("connect", "Option::is_none");
+    pub scope: String => omitted("scope", "crate::json::is_zero");
+    pub check_radius: String => omitted("checkRadius", "crate::json::is_zero");
+    pub guide_curve: Option<std::boxed::Box<bool>> => omitted("guideCurve", "Option::is_none");
+    pub surfaces: Option<std::boxed::Box<bool>> => omitted("surfaces", "Option::is_none");
+    pub plot_value: String => omitted("plotValue", "crate::json::is_zero");
+    pub comb_display: String => omitted("combDisplay", "crate::json::is_zero");
+    pub comb_scale: Option<std::boxed::Box<f64>> => omitted_finite("combScale", "Option::is_none");
+    pub auto_scale: Option<std::boxed::Box<bool>> => omitted("autoScale", "Option::is_none");
+    pub tangency_scale: Option<std::boxed::Box<f64>> => omitted_finite("tangencyScale", "Option::is_none");
+    pub curvature_scale: Option<std::boxed::Box<f64>> => omitted_finite("curvatureScale", "Option::is_none");
+    pub deviation_scale: Option<std::boxed::Box<f64>> => omitted_finite("deviationScale", "Option::is_none");
+    pub surface_relative: Option<std::boxed::Box<bool>> => omitted("surfaceRelative", "Option::is_none");
+    pub invert: Option<std::boxed::Box<bool>> => omitted("invert", "Option::is_none");
+    pub torsion: Option<std::boxed::Box<bool>> => omitted("torsion", "Option::is_none");
+    pub inflections: Option<std::boxed::Box<bool>> => omitted("inflections", "Option::is_none");
+    pub show_radius_limit: Option<std::boxed::Box<bool>> => omitted("showRadiusLimit", "Option::is_none");
+    pub radius_min: Option<std::boxed::Box<bool>> => omitted("radiusMin", "Option::is_none");
+    pub radius_minimum: String => omitted("radiusMinimum", "crate::json::is_zero");
+    pub radius_max: Option<std::boxed::Box<bool>> => omitted("radiusMax", "Option::is_none");
+    pub radius_maximum: String => omitted("radiusMaximum", "crate::json::is_zero");
+    pub enable_comb_cutoff: Option<std::boxed::Box<bool>> => omitted("enableCombCutoff", "Option::is_none");
+    pub comb_cutoff: String => omitted("combCutoff", "crate::json::is_zero");
+    pub acceptable_distance: String => omitted("acceptableDistance", "crate::json::is_zero");
+    pub ramp_distance: String => omitted("rampDistance", "crate::json::is_zero");
+    pub auto_range: Option<std::boxed::Box<bool>> => omitted("autoRange", "Option::is_none");
+    pub absolute: Option<std::boxed::Box<bool>> => omitted("absolute", "Option::is_none");
+    pub bands: Option<std::boxed::Box<bool>> => omitted("bands", "Option::is_none");
+    pub sphere_radius: String => omitted("sphereRadius", "crate::json::is_zero");
+    pub smallest_radius: String => omitted("smallestRadius", "crate::json::is_zero");
+    pub triangle_angle: String => omitted("triangleAngle", "crate::json::is_zero");
+    pub curvature_type: String => omitted("curvatureType", "crate::json::is_zero");
+    pub curvature_value: Option<std::boxed::Box<f64>> => omitted_finite("curvatureValue", "Option::is_none");
+    pub isoparms_u: i64 => omitted("isoparmsU", "crate::json::is_zero");
+    pub isoparms_v: i64 => omitted("isoparmsV", "crate::json::is_zero");
+    pub subdivisions: i64 => omitted("subdivisions", "crate::json::is_zero");
+    pub horizon_type: String => omitted("horizonType", "crate::json::is_zero");
+    pub view_point: Option<Vec<f64>> => omitted_finite("viewPoint", "crate::json::slice_is_empty");
+    pub view_direction: Option<Vec<f64>> => omitted_finite("viewDirection", "crate::json::slice_is_empty");
+    pub persistent: Option<std::boxed::Box<bool>> => omitted("persistent", "Option::is_none");
+    pub show_max_labels: Option<std::boxed::Box<bool>> => omitted("showMaxLabels", "Option::is_none");
+    pub show_edge_labels: Option<std::boxed::Box<bool>> => omitted("showEdgeLabels", "Option::is_none");
+    pub simple_display: Option<std::boxed::Box<bool>> => omitted("simpleDisplay", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorReading has the present values of a locator.\n```"]
+pub struct LocatorReading {
+    pub values: Option<Vec<crate::wire::LocatorValue>> => omitted("values", "crate::json::slice_is_empty");
+    pub stations: Option<Vec<crate::wire::LocatorStation>> => omitted("stations", "crate::json::slice_is_empty");
+    pub checks: Option<Vec<crate::wire::LocatorCheck>> => omitted("checks", "crate::json::slice_is_empty");
+    pub notes: Option<Vec<String>> => omitted("notes", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorResult is the response of [MethodLocatorsAdd] and [MethodLocatorsEdit].\n```"]
+pub struct LocatorResult {
+    pub locator: crate::wire::LocatorInfo => required("locator");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorStation is one line of a comb, from At to End (cm), with its Value and if the check\npasses there.\n```"]
+pub struct LocatorStation {
+    pub at: [f64; 3] => finite("at");
+    pub end: [f64; 3] => finite("end");
+    pub value: f64 => finite("value");
+    pub passes: bool => required("passes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorValue is one measured value. Label is the name of the value, such as \"min\". Value is\nabsent when it has no end, such as the radius of a line. Unit is \"cm\" | \"rad\" | \"1/cm\" |\n\"1/cm2\" | \"percent\". At and Foot are the two places (cm) of a distance; another value has only\nAt. Tie tells that a different place gives the same value.\n```"]
+pub struct LocatorValue {
+    pub label: String => required("label");
+    pub value: Option<std::boxed::Box<f64>> => omitted_finite("value", "Option::is_none");
+    pub unit: String => required("unit");
+    pub at: [f64; 3] => finite("at");
+    pub foot: Option<std::boxed::Box<[f64; 3]>> => omitted_finite("foot", "Option::is_none");
+    pub tie: bool => omitted("tie", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorsAddArgs is the request of [MethodLocatorsAdd] (Document 0 ⇒ active). An empty Name gets\nthe kind and a number. Visible defaults to true. The sequence of Anchors has a meaning, for\nexample the measured side before the reference, and \"gapCheck\" takes its guide curve last. An\nanchor is a text:\n\n  - \"vertex:<key>\".\n  - \"edge:<key>\" for a full edge, or \"edge:<key>@<t>\" for its place at the part t (0 to 1) of\n    its range.\n  - \"face:<key>\", or \"face:<key>@<u>,<v>\" (0 to 1 each).\n  - \"body:<key>\" for a full mesh.\n  - a work feature, such as \"point/6\" or \"origin/point/center\".\n\nKind is:\n\n  - a measurement: \"distance\", \"radius\", \"diameter\", \"angle\", \"arcLength\", \"closestPoint\", or\n    \"annotation\" (only a text).\n  - a deviation: \"deviation\", \"curveDeviation\", \"curveSurfaceDeviation\", \"surfaceDeviation\",\n    \"planeDeviation\", \"meshDeviation\", \"deviationMap\".\n  - a check: \"gapCheck\", \"surfaceContinuity\", \"curveContinuity\", \"angularDeviation\",\n    \"contactAnalysis\".\n  - an evaluation: \"minMaxCurvature\", \"curveCurvature\", \"patchPrecision\", \"curvatureCurves\",\n    \"horizon\".\n```"]
+pub struct LocatorsAddArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub name: String => omitted("name", "crate::json::is_zero");
+    pub kind: String => required("kind");
+    pub anchors: Option<Vec<String>> => required("anchors");
+    pub options: Option<std::boxed::Box<crate::wire::LocatorOptions>> => omitted("options", "Option::is_none");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorsDeleteArgs is the request of [MethodLocatorsDelete] (Document 0 ⇒ active). All removes\neach locator, and IDs must then be empty.\n```"]
+pub struct LocatorsDeleteArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub i_ds: Option<Vec<u64>> => omitted("ids", "crate::json::slice_is_empty");
+    pub all: bool => omitted("all", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorsDeleteResult is the response of [MethodLocatorsDelete].\n```"]
+pub struct LocatorsDeleteResult {
+    pub deleted: Option<Vec<u64>> => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorsEditArgs is the request of [MethodLocatorsEdit] (Document 0 ⇒ active). An absent field\nkeeps its value, and Options replaces only the options that it has. LabelOffsets moves labels,\nby the name of their value, from their usual place (cm); it changes no value.\n```"]
+pub struct LocatorsEditArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub id: u64 => required("id");
+    pub name: Option<std::boxed::Box<String>> => omitted("name", "Option::is_none");
+    pub anchors: Option<Vec<String>> => omitted("anchors", "crate::json::slice_is_empty");
+    pub options: Option<std::boxed::Box<crate::wire::LocatorOptions>> => omitted("options", "Option::is_none");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+    pub label_offsets: Option<std::collections::BTreeMap<String, [f64; 3]>> => omitted_finite("labelOffsets", "crate::json::map_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorsListArgs is the request of [MethodLocatorsList] (Document 0 ⇒ active).\n```"]
+pub struct LocatorsListArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nLocatorsResult is the response of [MethodLocatorsList].\n```"]
 pub struct LocatorsResult {
     pub locators: Option<Vec<crate::wire::LocatorInfo>> => required("locators");
@@ -205,6 +365,20 @@ pub struct MeasureResult {
 }
 
 generated_dto! {
+#[doc = "```text\nMeshCheckReport counts the parts and the faults of a mesh.\n```"]
+pub struct MeshCheckReport {
+    pub triangles: i64 => required("triangles");
+    pub vertices: i64 => required("vertices");
+    pub borders: i64 => required("borders");
+    pub components: i64 => required("components");
+    pub degenerate: i64 => required("degenerate");
+    pub non_manifold_edges: i64 => required("nonManifoldEdges");
+    pub orientation_errors: i64 => required("orientationErrors");
+    pub self_intersections: i64 => required("selfIntersections");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nMeshColorsResult is the reply of [MethodViewportSetMeshColors]: the resulting state.\n```"]
 pub struct MeshColorsResult {
     pub on: bool => required("on");
@@ -288,178 +462,3 @@ pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_ANGLE: &str = "assemblyConstraints.add
 pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_CUSTOM: &str = "assemblyConstraints.addCustom";
 
 pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_FLUSH: &str = "assemblyConstraints.addFlush";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_INSERT: &str = "assemblyConstraints.addInsert";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_MATE: &str = "assemblyConstraints.addMate";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_ROTATE_ROTATE: &str =
-    "assemblyConstraints.addRotateRotate";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_ROTATE_TRANSLATE: &str =
-    "assemblyConstraints.addRotateTranslate";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_SYMMETRY: &str = "assemblyConstraints.addSymmetry";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_TANGENT: &str = "assemblyConstraints.addTangent";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_TRANSITIONAL: &str =
-    "assemblyConstraints.addTransitional";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_ADD_TRANSLATE_TRANSLATE: &str =
-    "assemblyConstraints.addTranslateTranslate";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_DELETE: &str = "assemblyConstraints.delete";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_HEALTH: &str = "assemblyConstraints.health";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_LIST: &str = "assemblyConstraints.list";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_SET_LIMITS: &str = "assemblyConstraints.setLimits";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_SET_VALUE: &str = "assemblyConstraints.setValue";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_SNAP: &str = "assemblyConstraints.snap";
-
-pub const METHOD_ASSEMBLY_CONSTRAINTS_SOLVE: &str = "assemblyConstraints.solve";
-
-pub const METHOD_ASSEMBLY_COPY: &str = "assembly.copy";
-
-pub const METHOD_ASSEMBLY_DERIVE_BREAK_LINK: &str = "assembly.deriveBreakLink";
-
-pub const METHOD_ASSEMBLY_DERIVE_CREATE: &str = "assembly.deriveCreate";
-
-pub const METHOD_ASSEMBLY_DERIVE_STATUS: &str = "assembly.deriveStatus";
-
-pub const METHOD_ASSEMBLY_DERIVE_UPDATE: &str = "assembly.deriveUpdate";
-
-pub const METHOD_ASSEMBLY_DRIVE_PREVIEW: &str = "assemblyDrive.preview";
-
-pub const METHOD_ASSEMBLY_EDIT_IN_PLACE: &str = "assembly.editInPlace";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD: &str = "assemblyFeatures.add";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_CHAMFER: &str = "assemblyFeatures.addChamfer";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_EXTRUDE: &str = "assemblyFeatures.addExtrude";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_FILLET: &str = "assemblyFeatures.addFillet";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_HOLE: &str = "assemblyFeatures.addHole";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_MOVE_FACE: &str = "assemblyFeatures.addMoveFace";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_PROXY_CUT: &str = "assemblyFeatures.addProxyCut";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_REVOLVE: &str = "assemblyFeatures.addRevolve";
-
-pub const METHOD_ASSEMBLY_FEATURES_ADD_SWEEP: &str = "assemblyFeatures.addSweep";
-
-pub const METHOD_ASSEMBLY_FEATURES_EDIT: &str = "assemblyFeatures.edit";
-
-pub const METHOD_ASSEMBLY_FEATURES_LIST: &str = "assemblyFeatures.list";
-
-pub const METHOD_ASSEMBLY_FEATURES_SET_PARTICIPANT_PATHS: &str =
-    "assemblyFeatures.setParticipantPaths";
-
-pub const METHOD_ASSEMBLY_FEATURES_SET_PARTICIPANTS: &str = "assemblyFeatures.setParticipants";
-
-pub const METHOD_ASSEMBLY_FEATURES_SET_SUPPRESSED: &str = "assemblyFeatures.setSuppressed";
-
-pub const METHOD_ASSEMBLY_GET_END_OF_FEATURES: &str = "assembly.getEndOfFeatures";
-
-pub const METHOD_ASSEMBLY_GROUND: &str = "assembly.ground";
-
-pub const METHOD_ASSEMBLY_IN_PLACE_STATE: &str = "assembly.inPlaceState";
-
-pub const METHOD_ASSEMBLY_JOINTS_ADD_BALL: &str = "assemblyJoints.addBall";
-
-pub const METHOD_ASSEMBLY_JOINTS_ADD_CYLINDRICAL: &str = "assemblyJoints.addCylindrical";
-
-pub const METHOD_ASSEMBLY_JOINTS_ADD_PLANAR: &str = "assemblyJoints.addPlanar";
-
-pub const METHOD_ASSEMBLY_JOINTS_ADD_RIGID: &str = "assemblyJoints.addRigid";
-
-pub const METHOD_ASSEMBLY_JOINTS_ADD_ROTATIONAL: &str = "assemblyJoints.addRotational";
-
-pub const METHOD_ASSEMBLY_JOINTS_ADD_SLIDER: &str = "assemblyJoints.addSlider";
-
-pub const METHOD_ASSEMBLY_JOINTS_DELETE: &str = "assemblyJoints.delete";
-
-pub const METHOD_ASSEMBLY_JOINTS_LIST: &str = "assemblyJoints.list";
-
-pub const METHOD_ASSEMBLY_JOINTS_SET_FLIP: &str = "assemblyJoints.setFlip";
-
-pub const METHOD_ASSEMBLY_JOINTS_SET_LIMITS: &str = "assemblyJoints.setLimits";
-
-pub const METHOD_ASSEMBLY_JOINTS_SET_ORIGIN: &str = "assemblyJoints.setOrigin";
-
-pub const METHOD_ASSEMBLY_JOINTS_SET_STATE: &str = "assemblyJoints.setState";
-
-pub const METHOD_ASSEMBLY_MIRROR: &str = "assembly.mirror";
-
-pub const METHOD_ASSEMBLY_MIRROR_INTO_PART: &str = "assembly.mirrorIntoPart";
-
-pub const METHOD_ASSEMBLY_OCCURRENCES: &str = "assembly.occurrences";
-
-pub const METHOD_ASSEMBLY_OPTIONS_GET: &str = "assembly.optionsGet";
-
-pub const METHOD_ASSEMBLY_OPTIONS_SET: &str = "assembly.optionsSet";
-
-pub const METHOD_ASSEMBLY_PATTERN_CREATE: &str = "assembly.patternCreate";
-
-pub const METHOD_ASSEMBLY_PATTERN_DELETE: &str = "assembly.patternDelete";
-
-pub const METHOD_ASSEMBLY_PATTERN_ELEMENT_REPOSITION: &str = "assembly.patternElementReposition";
-
-pub const METHOD_ASSEMBLY_PATTERN_ELEMENT_SUPPRESS: &str = "assembly.patternElementSetSuppressed";
-
-pub const METHOD_ASSEMBLY_PATTERN_LIST: &str = "assembly.patternList";
-
-pub const METHOD_ASSEMBLY_PATTERN_SET_SUPPRESSED: &str = "assembly.patternSetSuppressed";
-
-pub const METHOD_ASSEMBLY_PLACE: &str = "assembly.place";
-
-pub const METHOD_ASSEMBLY_PLACE_BY_DEFINITION: &str = "assembly.placeByDefinition";
-
-pub const METHOD_ASSEMBLY_PLACE_BY_DEFINITION_BATCH: &str = "assembly.placeByDefinitionBatch";
-
-pub const METHOD_ASSEMBLY_REMOVE: &str = "assembly.remove";
-
-pub const METHOD_ASSEMBLY_REPLACE: &str = "assembly.replace";
-
-pub const METHOD_ASSEMBLY_RETURN_TO_PARENT: &str = "assembly.returnToParent";
-
-pub const METHOD_ASSEMBLY_RETURN_TO_TOP: &str = "assembly.returnToTop";
-
-pub const METHOD_ASSEMBLY_SET_BOM_STRUCTURE: &str = "assembly.setBOMStructure";
-
-pub const METHOD_ASSEMBLY_SET_END_OF_FEATURES: &str = "assembly.setEndOfFeatures";
-
-pub const METHOD_ASSEMBLY_SET_FLEXIBLE: &str = "assembly.setFlexible";
-
-pub const METHOD_ASSEMBLY_SET_FLEXIBLE_CHILD: &str = "assembly.setFlexibleChild";
-
-pub const METHOD_ASSEMBLY_SET_OCCURRENCE_STATE: &str = "assembly.setOccurrenceState";
-
-pub const METHOD_ASSEMBLY_SET_VISIBLE: &str = "assembly.setVisible";
-
-pub const METHOD_ASSEMBLY_SHRINKWRAP_CREATE: &str = "assembly.shrinkwrapCreate";
-
-pub const METHOD_ASSEMBLY_SUBSTITUTE: &str = "assembly.substitute";
-
-pub const METHOD_ASSEMBLY_SUPPRESS: &str = "assembly.suppress";
-
-pub const METHOD_ASSEMBLY_TRANSFORM: &str = "assembly.transform";
-
-pub const METHOD_ATTRIBUTES_DELETE: &str = "attributes.delete";
-
-pub const METHOD_ATTRIBUTES_FIND: &str = "attributes.find";
-
-pub const METHOD_ATTRIBUTES_GET: &str = "attributes.get";
-
-pub const METHOD_ATTRIBUTES_LIST: &str = "attributes.list";
-
-pub const METHOD_ATTRIBUTES_LIST_SETS: &str = "attributes.listSets";
-
-pub const METHOD_ATTRIBUTES_SET: &str = "attributes.set";

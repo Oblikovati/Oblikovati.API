@@ -9,6 +9,16 @@ import (
 )
 
 var fixtureGroup10 = []fixtureType{
+	{"wire.ConstraintGeomRef", reflect.TypeFor[wire.ConstraintGeomRef]()},
+	{"wire.ConstraintGlyphVisibilityArgs", reflect.TypeFor[wire.ConstraintGlyphVisibilityArgs]()},
+	{"wire.ConstraintGlyphsVisibilityArgs", reflect.TypeFor[wire.ConstraintGlyphsVisibilityArgs]()},
+	{"wire.ConstraintGlyphsVisibilityResult", reflect.TypeFor[wire.ConstraintGlyphsVisibilityResult]()},
+	{"wire.ConstraintInfo", reflect.TypeFor[wire.ConstraintInfo]()},
+	{"wire.ConstraintLimits", reflect.TypeFor[wire.ConstraintLimits]()},
+	{"wire.ConstraintResult", reflect.TypeFor[wire.ConstraintResult]()},
+	{"wire.ConstraintStatusResult", reflect.TypeFor[wire.ConstraintStatusResult]()},
+	{"wire.ConstraintsResult", reflect.TypeFor[wire.ConstraintsResult]()},
+	{"wire.ConstructionPlaneGetArgs", reflect.TypeFor[wire.ConstructionPlaneGetArgs]()},
 	{"wire.ConstructionPlaneSetArgs", reflect.TypeFor[wire.ConstructionPlaneSetArgs]()},
 	{"wire.ConstructionPlaneState", reflect.TypeFor[wire.ConstructionPlaneState]()},
 	{"wire.ContactAnalysisArgs", reflect.TypeFor[wire.ContactAnalysisArgs]()},
@@ -79,14 +89,4 @@ var fixtureGroup10 = []fixtureType{
 	{"wire.DeleteDimensionArgs", reflect.TypeFor[wire.DeleteDimensionArgs]()},
 	{"wire.DeleteDockableWindowArgs", reflect.TypeFor[wire.DeleteDockableWindowArgs]()},
 	{"wire.DeleteFeatureResult", reflect.TypeFor[wire.DeleteFeatureResult]()},
-	{"wire.DeleteJointArgs", reflect.TypeFor[wire.DeleteJointArgs]()},
-	{"wire.DeleteOrientationArgs", reflect.TypeFor[wire.DeleteOrientationArgs]()},
-	{"wire.DeletePatternArgs", reflect.TypeFor[wire.DeletePatternArgs]()},
-	{"wire.DeletePatternResult", reflect.TypeFor[wire.DeletePatternResult]()},
-	{"wire.DeletePointCloudCropResult", reflect.TypeFor[wire.DeletePointCloudCropResult]()},
-	{"wire.DeletePointCloudResult", reflect.TypeFor[wire.DeletePointCloudResult]()},
-	{"wire.DeleteSketch3DConstraintArgs", reflect.TypeFor[wire.DeleteSketch3DConstraintArgs]()},
-	{"wire.DeleteSketchDimensionArgs", reflect.TypeFor[wire.DeleteSketchDimensionArgs]()},
-	{"wire.DeleteSketchDimensionResult", reflect.TypeFor[wire.DeleteSketchDimensionResult]()},
-	{"wire.DeleteViewArgs", reflect.TypeFor[wire.DeleteViewArgs]()},
 }

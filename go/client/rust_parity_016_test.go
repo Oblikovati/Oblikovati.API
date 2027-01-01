@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityParametersConvert(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersConvert})
+	checkGoGroup(t, c, "Parameters", "Convert")
+}
+
+func TestRustParityParametersDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersDelete})
+	checkGoGroup(t, c, "Parameters", "Delete")
+}
+
+func TestRustParityParametersDeleteDerivedTable(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersDerivedTablesDelete})
+	checkGoGroup(t, c, "Parameters", "DeleteDerivedTable")
+}
+
+func TestRustParityParametersDeleteGroup(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersGroupsDelete})
+	checkGoGroup(t, c, "Parameters", "DeleteGroup")
+}
+
+func TestRustParityParametersDependents(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersDependents})
+	checkGoGroup(t, c, "Parameters", "Dependents")
+}
+
 func TestRustParityParametersDrivenBy(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodParametersDrivenBy})
 	checkGoGroup(t, c, "Parameters", "DrivenBy")
@@ -132,29 +157,4 @@ func TestRustParityPartDesignViewsDelete(t *testing.T) {
 func TestRustParityPartDesignViewsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodPartDesignViewsList})
 	checkGoGroup(t, c, "PartDesignViews", "List")
-}
-
-func TestRustParityPartDesignViewsRename(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPartDesignViewsRename})
-	checkGoGroup(t, c, "PartDesignViews", "Rename")
-}
-
-func TestRustParityPartDesignViewsSetBodyVisibility(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPartDesignViewsSetBodyVisibility})
-	checkGoGroup(t, c, "PartDesignViews", "SetBodyVisibility")
-}
-
-func TestRustParityPartDesignViewsSetCollectionVisibility(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPartDesignViewsSetCollectionVisibility})
-	checkGoGroup(t, c, "PartDesignViews", "SetCollectionVisibility")
-}
-
-func TestRustParityPartDesignViewsSetOptions(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPartDesignViewsSetOptions})
-	checkGoGroup(t, c, "PartDesignViews", "SetOptions")
-}
-
-func TestRustParityPatternCircular(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddPattern})
-	checkGoGroup(t, c, "Pattern", "Circular")
 }

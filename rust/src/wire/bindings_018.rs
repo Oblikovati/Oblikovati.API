@@ -3,6 +3,189 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_PARAMETERS_GET_SETTINGS: &str = "parameters.getSettings";
+
+pub const METHOD_PARAMETERS_GROUPS_ADD: &str = "parameters.groups.add";
+
+pub const METHOD_PARAMETERS_GROUPS_ADD_MEMBER: &str = "parameters.groups.addMember";
+
+pub const METHOD_PARAMETERS_GROUPS_DELETE: &str = "parameters.groups.delete";
+
+pub const METHOD_PARAMETERS_GROUPS_LIST: &str = "parameters.groups.list";
+
+pub const METHOD_PARAMETERS_GROUPS_REMOVE_MEMBER: &str = "parameters.groups.removeMember";
+
+pub const METHOD_PARAMETERS_GROUPS_SET_DISPLAY_NAME: &str = "parameters.groups.setDisplayName";
+
+pub const METHOD_PARAMETERS_IMPORT: &str = "parameters.import";
+
+pub const METHOD_PARAMETERS_LIST: &str = "parameters.list";
+
+pub const METHOD_PARAMETERS_RENAME: &str = "parameters.rename";
+
+pub const METHOD_PARAMETERS_SET: &str = "parameters.set";
+
+pub const METHOD_PARAMETERS_SET_ALL_MODEL_VALUE_TYPE: &str = "parameters.setAllModelValueType";
+
+pub const METHOD_PARAMETERS_SET_EXPRESSION_LIST: &str = "parameters.setExpressionList";
+
+pub const METHOD_PARAMETERS_SET_SETTINGS: &str = "parameters.setSettings";
+
+pub const METHOD_PARAMETERS_SET_TOLERANCE: &str = "parameters.setTolerance";
+
+pub const METHOD_PARAMETERS_UPDATE: &str = "parameters.update";
+
+pub const METHOD_PART_DESIGN_VIEWS_ACTIVATE: &str = "partDesignViews.activate";
+
+pub const METHOD_PART_DESIGN_VIEWS_CAPTURE_CAMERA: &str = "partDesignViews.captureCamera";
+
+pub const METHOD_PART_DESIGN_VIEWS_COPY: &str = "partDesignViews.copy";
+
+pub const METHOD_PART_DESIGN_VIEWS_DELETE: &str = "partDesignViews.delete";
+
+pub const METHOD_PART_DESIGN_VIEWS_GET_CAMERA: &str = "partDesignViews.getCamera";
+
+pub const METHOD_PART_DESIGN_VIEWS_LIST: &str = "partDesignViews.list";
+
+pub const METHOD_PART_DESIGN_VIEWS_RENAME: &str = "partDesignViews.rename";
+
+pub const METHOD_PART_DESIGN_VIEWS_SET_BODY_VISIBILITY: &str = "partDesignViews.setBodyVisibility";
+
+pub const METHOD_PART_DESIGN_VIEWS_SET_COLLECTION_VISIBILITY: &str =
+    "partDesignViews.setCollectionVisibility";
+
+pub const METHOD_PART_DESIGN_VIEWS_SET_OPTIONS: &str = "partDesignViews.setOptions";
+
+pub const METHOD_POINT_CLOUDS_ADD_CROP: &str = "pointClouds.addCrop";
+
+pub const METHOD_POINT_CLOUDS_ATTACH: &str = "pointClouds.attach";
+
+pub const METHOD_POINT_CLOUDS_DELETE: &str = "pointClouds.delete";
+
+pub const METHOD_POINT_CLOUDS_DELETE_CROP: &str = "pointClouds.deleteCrop";
+
+pub const METHOD_POINT_CLOUDS_FIT_PLANE: &str = "pointClouds.fitPlane";
+
+pub const METHOD_POINT_CLOUDS_FROM_MODEL_SPACE: &str = "pointClouds.fromModelSpace";
+
+pub const METHOD_POINT_CLOUDS_GET: &str = "pointClouds.get";
+
+pub const METHOD_POINT_CLOUDS_LIST: &str = "pointClouds.list";
+
+pub const METHOD_POINT_CLOUDS_LIST_CROPS: &str = "pointClouds.listCrops";
+
+pub const METHOD_POINT_CLOUDS_NEAREST_POINT: &str = "pointClouds.nearestPoint";
+
+pub const METHOD_POINT_CLOUDS_SET_CROP_ACTIVE: &str = "pointClouds.setCropActive";
+
+pub const METHOD_POINT_CLOUDS_SET_DENSITY: &str = "pointClouds.setDensity";
+
+pub const METHOD_POINT_CLOUDS_SET_DISPLAY_MODE: &str = "pointClouds.setDisplayMode";
+
+pub const METHOD_POINT_CLOUDS_SET_SCALE: &str = "pointClouds.setScale";
+
+pub const METHOD_POINT_CLOUDS_SET_TRANSFORM: &str = "pointClouds.setTransform";
+
+pub const METHOD_POINT_CLOUDS_SET_VISIBLE: &str = "pointClouds.setVisible";
+
+pub const METHOD_POINT_CLOUDS_TO_MODEL_SPACE: &str = "pointClouds.toModelSpace";
+
+pub const METHOD_POSITIONAL_REPS_ACTIVATE: &str = "positionalReps.activate";
+
+pub const METHOD_POSITIONAL_REPS_CAPTURE: &str = "positionalReps.capture";
+
+pub const METHOD_POSITIONAL_REPS_DELETE: &str = "positionalReps.delete";
+
+pub const METHOD_POSITIONAL_REPS_LIST: &str = "positionalReps.list";
+
+pub const METHOD_POSITIONAL_REPS_SET_FLEXIBLE: &str = "positionalReps.setFlexible";
+
+pub const METHOD_POSITIONAL_REPS_SET_OVERRIDE: &str = "positionalReps.setOverride";
+
+pub const METHOD_PROGRESS_BEGIN: &str = "progress.begin";
+
+pub const METHOD_PROGRESS_END: &str = "progress.end";
+
+pub const METHOD_PROGRESS_UPDATE: &str = "progress.update";
+
+pub const METHOD_PROMPTS_SHOW: &str = "prompts.show";
+
+pub const METHOD_RIBBON_LIST: &str = "ribbon.list";
+
+pub const METHOD_SCRIPT_RUN: &str = "scripts.run";
+
+pub const METHOD_SHEET_METAL_BEND_ALLOWANCE: &str = "sheetMetal.bendAllowance";
+
+pub const METHOD_SHEET_METAL_BENDS: &str = "sheetMetal.bends";
+
+pub const METHOD_SHEET_METAL_GET_STYLE: &str = "sheetMetal.getStyle";
+
+pub const METHOD_SHEET_METAL_SET_STYLE: &str = "sheetMetal.setStyle";
+
+pub const METHOD_SHEET_METAL_UNFOLD: &str = "sheetMetal.unfold";
+
+pub const METHOD_SKETCH3_D_ADD_CONSTRAINT: &str = "sketch3d.addConstraint";
+
+pub const METHOD_SKETCH3_D_ADD_DIMENSION: &str = "sketch3d.addDimension";
+
+pub const METHOD_SKETCH3_D_ADD_ENTITY: &str = "sketch3d.addEntity";
+
+pub const METHOD_SKETCH3_D_ADD_SURFACE_CURVE: &str = "sketch3d.addSurfaceCurve";
+
+pub const METHOD_SKETCH3_D_CONSTRAINT_STATUS: &str = "sketch3d.constraintStatus";
+
+pub const METHOD_SKETCH3_D_CONSTRAINTS: &str = "sketch3d.constraints";
+
+pub const METHOD_SKETCH3_D_CREATE: &str = "sketch3d.create";
+
+pub const METHOD_SKETCH3_D_DELETE: &str = "sketch3d.delete";
+
+pub const METHOD_SKETCH3_D_DELETE_CONSTRAINT: &str = "sketch3d.deleteConstraint";
+
+pub const METHOD_SKETCH3_D_DIMENSIONS: &str = "sketch3d.dimensions";
+
+pub const METHOD_SKETCH3_D_DRIVE_DIMENSION: &str = "sketch3d.driveDimension";
+
+pub const METHOD_SKETCH3_D_EDIT: &str = "sketch3d.edit";
+
+pub const METHOD_SKETCH3_D_EDIT_HELIX: &str = "sketch3d.editHelix";
+
+pub const METHOD_SKETCH3_D_ENTITIES: &str = "sketch3d.entities";
+
+pub const METHOD_SKETCH3_D_EXIT_EDIT: &str = "sketch3d.exitEdit";
+
+pub const METHOD_SKETCH3_D_GET: &str = "sketch3d.get";
+
+pub const METHOD_SKETCH3_D_INCLUDE: &str = "sketch3d.include";
+
+pub const METHOD_SKETCH3_D_INCLUDE_SKETCH: &str = "sketch3d.includeSketch";
+
+pub const METHOD_SKETCH3_D_LIST: &str = "sketch3d.list";
+
+pub const METHOD_SKETCH3_D_PATHS: &str = "sketch3d.paths";
+
+pub const METHOD_SKETCH3_D_PROFILES: &str = "sketch3d.profiles";
+
+pub const METHOD_SKETCH3_D_REFERENCE_KEY: &str = "sketch3d.referenceKey";
+
+pub const METHOD_SKETCH3_D_REGION_PROPERTIES: &str = "sketch3d.regionProperties";
+
+pub const METHOD_SKETCH3_D_SET_PROPERTY: &str = "sketch3d.setProperty";
+
+pub const METHOD_SKETCH3_D_SET_SPLINE_HANDLE: &str = "sketch3d.setSplineHandle";
+
+pub const METHOD_SKETCH3_D_SOLVE: &str = "sketch3d.solve";
+
+pub const METHOD_SKETCH3_D_TRANSFORM: &str = "sketch3d.transform";
+
+pub const METHOD_SKETCH_ADD_ASSOCIATIVE_ENTITY: &str = "sketch.addAssociativeEntity";
+
+pub const METHOD_SKETCH_ADD_BLOCK_INSTANCE: &str = "sketch.addBlockInstance";
+
+pub const METHOD_SKETCH_ADD_CONSTRAINT: &str = "sketch.addConstraint";
+
+pub const METHOD_SKETCH_ADD_DIMENSION: &str = "sketch.addDimension";
+
 pub const METHOD_SKETCH_ADD_ENTITY: &str = "sketch.addEntity";
 
 pub const METHOD_SKETCH_ADD_FILL_REGION: &str = "sketch.addFillRegion";
@@ -149,7 +332,11 @@ pub const METHOD_STYLES_SET: &str = "styles.set";
 
 pub const METHOD_SURFACES_GET_PATCH_PRECISION: &str = "surfaces.getPatchPrecision";
 
+pub const METHOD_SURFACES_GET_VISUAL_ORIENTATION: &str = "surfaces.getVisualOrientation";
+
 pub const METHOD_SURFACES_SET_PATCH_PRECISION: &str = "surfaces.setPatchPrecision";
+
+pub const METHOD_SURFACES_SET_VISUAL_ORIENTATION: &str = "surfaces.setVisualOrientation";
 
 pub const METHOD_SYMMETRY_GET: &str = "symmetry.get";
 
@@ -275,191 +462,3 @@ pub const METHOD_VIEWPORT_CLICK: &str = "viewport.click";
 pub const METHOD_VIEWPORT_KEY: &str = "viewport.key";
 
 pub const METHOD_VIEWPORT_SCROLL: &str = "viewport.scroll";
-
-pub const METHOD_VIEWPORT_SET_MESH_COLORS: &str = "viewport.setMeshColors";
-
-pub const METHOD_VIEWPORT_SET_NORMAL_DEBUG: &str = "viewport.setNormalDebug";
-
-pub const METHOD_VIEWS_ACTIVATE: &str = "views.activate";
-
-pub const METHOD_VIEWS_ADD: &str = "views.add";
-
-pub const METHOD_VIEWS_CAPTURE_NAMED: &str = "views.captureNamed";
-
-pub const METHOD_VIEWS_CLOSE: &str = "views.close";
-
-pub const METHOD_VIEWS_DELETE_NAMED: &str = "views.deleteNamed";
-
-pub const METHOD_VIEWS_GET_LAYOUT: &str = "views.getLayout";
-
-pub const METHOD_VIEWS_LIST: &str = "views.list";
-
-pub const METHOD_VIEWS_LIST_NAMED: &str = "views.listNamed";
-
-pub const METHOD_VIEWS_RENAME: &str = "views.rename";
-
-pub const METHOD_VIEWS_RESTORE_NAMED: &str = "views.restoreNamed";
-
-pub const METHOD_VIEWS_SET_LAYOUT: &str = "views.setLayout";
-
-pub const METHOD_WINDOWS_ACTIVATE_TAB: &str = "windows.activateTab";
-
-pub const METHOD_WINDOWS_CLOSE_TAB: &str = "windows.closeTab";
-
-pub const METHOD_WINDOWS_LIST_FRAMES: &str = "windows.listFrames";
-
-pub const METHOD_WINDOWS_LIST_TABS: &str = "windows.listTabs";
-
-pub const METHOD_WIRE_OFFSET_PLANAR: &str = "wire.offsetPlanar";
-
-pub const METHOD_WORK_AXES_CREATE: &str = "workAxes.create";
-
-pub const METHOD_WORK_AXES_LIST: &str = "workAxes.list";
-
-pub const METHOD_WORK_FEATURES_DELETE: &str = "workFeatures.delete";
-
-pub const METHOD_WORK_FEATURES_EDIT: &str = "workFeatures.edit";
-
-pub const METHOD_WORK_FEATURES_SET_VISIBLE: &str = "workFeatures.setVisible";
-
-pub const METHOD_WORK_PLANES_CREATE: &str = "workPlanes.create";
-
-pub const METHOD_WORK_PLANES_FLIP_NORMAL: &str = "workPlanes.flipNormal";
-
-pub const METHOD_WORK_PLANES_LIST: &str = "workPlanes.list";
-
-pub const METHOD_WORK_PLANES_REDEFINE: &str = "workPlanes.redefine";
-
-pub const METHOD_WORK_POINTS_CREATE: &str = "workPoints.create";
-
-pub const METHOD_WORK_POINTS_LIST: &str = "workPoints.list";
-
-pub const METHOD_WORK_SURFACES_GET: &str = "workSurfaces.get";
-
-pub const METHOD_WORK_SURFACES_LIST: &str = "workSurfaces.list";
-
-pub const METHOD_WORK_SURFACES_RENAME: &str = "workSurfaces.rename";
-
-pub const METHOD_WORK_SURFACES_SET_VISIBLE: &str = "workSurfaces.setVisible";
-
-generated_dto! {
-#[doc = "```text\nMiniToolbarChangedEvent is the push event (type [EventMiniToolbarChanged]) fired\nwhen the user edits one control: the control's current value fields, per kind\n(a button click carries just the ids).\n```"]
-pub struct MiniToolbarChangedEvent {
-#[doc = "```text\nalways EventMiniToolbarChanged\n```"]
-    pub type_: String => required("type");
-    pub toolbar: String => required("toolbar");
-    pub control: String => required("control");
-    pub value: String => omitted("value", "crate::json::is_zero");
-    pub checked: bool => omitted("checked", "crate::json::is_zero");
-    pub number: f64 => omitted_finite("number", "crate::json::is_zero");
-    pub selected: i64 => omitted("selected", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMiniToolbarCommittedEvent is the push event (type [EventMiniToolbarCommitted])\nfired when the user presses OK, Apply or Cancel; Gesture is \"ok\", \"apply\" or\n\"cancel\" (ok and cancel also dismiss the toolbar).\n```"]
-pub struct MiniToolbarCommittedEvent {
-#[doc = "```text\nalways EventMiniToolbarCommitted\n```"]
-    pub type_: String => required("type");
-    pub toolbar: String => required("toolbar");
-    pub gesture: String => required("gesture");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMiniToolbarControlSpec is one declarative control. ID names the control in change\nevents and updates. The value fields are per kind: Checked (checkbox), Number +\nMin/Max (slider), Value (textbox / value-editor expression / text-editor),\nOptions + Selected (combo).\n```"]
-pub struct MiniToolbarControlSpec {
-    pub kind: crate::types::MiniToolbarControlKind => omitted("kind", "crate::json::is_zero");
-    pub id: String => required("id");
-    pub label: String => omitted("label", "crate::json::is_zero");
-    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
-    pub value: String => omitted("value", "crate::json::is_zero");
-    pub checked: bool => omitted("checked", "crate::json::is_zero");
-    pub number: f64 => omitted_finite("number", "crate::json::is_zero");
-    pub min: f64 => omitted_finite("min", "crate::json::is_zero");
-    pub max: f64 => omitted_finite("max", "crate::json::is_zero");
-    pub options: Option<Vec<String>> => omitted("options", "crate::json::slice_is_empty");
-    pub selected: i64 => omitted("selected", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMiniToolbarSpec is one mini-toolbar. Anchor places it: a 3D model point the host\nprojects each frame (Anchor non-nil), else viewport-relative pixels (ScreenX/Y).\nCommand, when set, ties the toolbar's lifetime to that command: the host removes\nit when the active tool commits or cancels — the interaction-graphics lifecycle.\nOK/Apply/Cancel render when their Show flags are set; the user's choice arrives\nas a miniToolbar.committed event (ok and cancel also dismiss the toolbar).\n```"]
-pub struct MiniToolbarSpec {
-    pub id: String => required("id");
-    pub command: String => omitted("command", "crate::json::is_zero");
-    pub anchor: Option<std::boxed::Box<crate::types::Point>> => omitted("anchor", "Option::is_none");
-    pub screen_x: f64 => omitted_finite("screenX", "crate::json::is_zero");
-    pub screen_y: f64 => omitted_finite("screenY", "crate::json::is_zero");
-    pub visible: bool => required("visible");
-    pub heads_up_text: String => omitted("headsUpText", "crate::json::is_zero");
-    pub show_ok: bool => omitted("showOK", "crate::json::is_zero");
-    pub show_apply: bool => omitted("showApply", "crate::json::is_zero");
-    pub show_cancel: bool => omitted("showCancel", "crate::json::is_zero");
-    pub controls: Option<Vec<crate::wire::MiniToolbarControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMinimumDistanceArgs is the request of [MethodBodyMinimumDistance]: the closest\napproach between the body and a transient probe polyline (e.g. a CAM travel\npath) — the out-of-process minimum-distance measurement for a transient\noperand. Points is a flat\n[x,y,z, x,y,z, ...] list in database units (cm); consecutive pairs are the\nprobe's segments, and a lone point measures that point to the body. Radius\n(cm) widens the probe into a swept-cylinder cross-section (the tool),\nsubtracted from the raw distance and clamped at 0 — 0 leaves the probe a bare\npolyline.\n```"]
-pub struct MinimumDistanceArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub points: Option<Vec<f64>> => finite("points");
-    pub radius: f64 => omitted_finite("radius", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMinimumDistanceResult is the response of [MethodBodyMinimumDistance]: the\nminimum distance in database units (cm), 0 when the probe (after Radius)\ntouches or enters the body's material.\n```"]
-pub struct MinimumDistanceResult {
-    pub distance: f64 => finite("distance");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMirrorComponentsArgs is the request of [MethodAssemblyMirror]: add a mirror of each\nSource occurrence (by session id), reflected across the plane through Origin with unit\nNormal. Each mirror shares its source's component, handed by the reflection transform.\n```"]
-pub struct MirrorComponentsArgs {
-    pub sources: Option<Vec<u64>> => required("sources");
-    pub origin: [f64; 3] => finite("origin");
-    pub normal: [f64; 3] => finite("normal");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMirrorFeatureArgs is the args object for a [FeatureKindMirror] [MethodFeaturesAdd] call:\nmirror SourceFeatures across the plane through Origin (default origin) with the given\nNormal ([x,y,z], e.g. [1,0,0] for the YZ plane) (#189).\n```"]
-pub struct MirrorFeatureArgs {
-    pub source_features: Option<Vec<String>> => required("sourceFeatures");
-    pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
-    pub normal: Option<Vec<f64>> => finite("normal");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMirrorIntoPartArgs is the request of [MethodAssemblyMirrorIntoPart]: like\n[MethodAssemblyMirror], but for each chiral Source it derives a NEW opposite-hand PART\ndocument (the source geometry reflected across the plane through Origin with unit Normal,\nbaked into its own editable, separately-openable part) and places THAT as the mirrored\noccurrence — rather than sharing the source definition handed only by the placement. The\nreply is the created occurrences (each instancing a freshly derived mirror part). A\nSource that does not reference a saved component document is rejected (there is no source\ndocument to derive from).\n```"]
-pub struct MirrorIntoPartArgs {
-    pub sources: Option<Vec<u64>> => required("sources");
-    pub origin: [f64; 3] => finite("origin");
-    pub normal: [f64; 3] => finite("normal");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModalDialogActionEvent is the push event (type [EventModalDialogAction]) fired for non-closing\nmodal footer or navigation actions (\"apply\", \"reset\", or \"pageChanged\" with PageID).\n```"]
-pub struct ModalDialogActionEvent {
-#[doc = "```text\nalways EventModalDialogAction\n```"]
-    pub type_: String => required("type");
-    pub id: String => required("id");
-    pub action: String => required("action");
-    pub page_id: String => omitted("pageId", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nModalDialogClosedEvent is the push event (type [EventModalDialogClosed]) delivering the\nuser's final OK/Finish (Accepted: true) or Cancel/Escape/close (Accepted: false).\n```"]
-pub struct ModalDialogClosedEvent {
-#[doc = "```text\nalways EventModalDialogClosed\n```"]
-    pub type_: String => required("type");
-    pub id: String => required("id");
-    pub accepted: bool => required("accepted");
-}
-}

@@ -9,6 +9,41 @@ import (
 	"testing"
 )
 
+func TestRustParityWorkPlanesFlipNormal(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWorkPlanesFlipNormal})
+	checkGoGroup(t, c, "WorkPlanes", "FlipNormal")
+}
+
+func TestRustParityWorkPlanesList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWorkPlanesList})
+	checkGoGroup(t, c, "WorkPlanes", "List")
+}
+
+func TestRustParityWorkPlanesListWithOptions(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWorkPlanesList})
+	checkGoGroup(t, c, "WorkPlanes", "ListWithOptions")
+}
+
+func TestRustParityWorkPlanesRedefine(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWorkPlanesRedefine})
+	checkGoGroup(t, c, "WorkPlanes", "Redefine")
+}
+
+func TestRustParityWorkPointsCreate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWorkPointsCreate})
+	checkGoGroup(t, c, "WorkPoints", "Create")
+}
+
+func TestRustParityWorkPointsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWorkPointsList})
+	checkGoGroup(t, c, "WorkPoints", "List")
+}
+
+func TestRustParityWorkPointsListWithOptions(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodWorkPointsList})
+	checkGoGroup(t, c, "WorkPoints", "ListWithOptions")
+}
+
 func TestRustParityWorkSurfacesGet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodWorkSurfacesGet})
 	checkGoGroup(t, c, "WorkSurfaces", "Get")

@@ -99,6 +99,21 @@ fn wire_binding_info() {
 }
 
 #[test]
+fn wire_blend_curve_point_at_args() {
+    super::check::<oblikovati_api::wire::BlendCurvePointAtArgs>("wire.BlendCurvePointAtArgs");
+}
+
+#[test]
+fn wire_blend_curve_point_at_result() {
+    super::check::<oblikovati_api::wire::BlendCurvePointAtResult>("wire.BlendCurvePointAtResult");
+}
+
+#[test]
+fn wire_blend_point_report() {
+    super::check::<oblikovati_api::wire::BlendPointReport>("wire.BlendPointReport");
+}
+
+#[test]
 fn wire_body_collection_info() {
     super::check::<oblikovati_api::wire::BodyCollectionInfo>("wire.BodyCollectionInfo");
 }
@@ -149,8 +164,38 @@ fn wire_body_info_result() {
 }
 
 #[test]
+fn wire_body_keys_args() {
+    super::check::<oblikovati_api::wire::BodyKeysArgs>("wire.BodyKeysArgs");
+}
+
+#[test]
+fn wire_body_keys_result() {
+    super::check::<oblikovati_api::wire::BodyKeysResult>("wire.BodyKeysResult");
+}
+
+#[test]
+fn wire_body_list_args() {
+    super::check::<oblikovati_api::wire::BodyListArgs>("wire.BodyListArgs");
+}
+
+#[test]
 fn wire_body_list_result() {
     super::check::<oblikovati_api::wire::BodyListResult>("wire.BodyListResult");
+}
+
+#[test]
+fn wire_body_owner() {
+    super::check::<oblikovati_api::wire::BodyOwner>("wire.BodyOwner");
+}
+
+#[test]
+fn wire_body_owners_args() {
+    super::check::<oblikovati_api::wire::BodyOwnersArgs>("wire.BodyOwnersArgs");
+}
+
+#[test]
+fn wire_body_owners_result() {
+    super::check::<oblikovati_api::wire::BodyOwnersResult>("wire.BodyOwnersResult");
 }
 
 #[test]
@@ -264,49 +309,4 @@ fn wire_brep_identical_bodies_result() {
 #[test]
 fn wire_brep_imprint_args() {
     super::check::<oblikovati_api::wire::BrepImprintArgs>("wire.BrepImprintArgs");
-}
-
-#[test]
-fn wire_brep_imprint_result() {
-    super::check::<oblikovati_api::wire::BrepImprintResult>("wire.BrepImprintResult");
-}
-
-#[test]
-fn wire_brep_list_result() {
-    super::check::<oblikovati_api::wire::BrepListResult>("wire.BrepListResult");
-}
-
-#[test]
-fn wire_brep_offset_faces_args() {
-    super::check::<oblikovati_api::wire::BrepOffsetFacesArgs>("wire.BrepOffsetFacesArgs");
-}
-
-#[test]
-fn wire_brep_ruled_surface_args() {
-    super::check::<oblikovati_api::wire::BrepRuledSurfaceArgs>("wire.BrepRuledSurfaceArgs");
-}
-
-#[test]
-fn wire_brep_section_args() {
-    super::check::<oblikovati_api::wire::BrepSectionArgs>("wire.BrepSectionArgs");
-}
-
-#[test]
-fn wire_brep_silhouette_args() {
-    super::check::<oblikovati_api::wire::BrepSilhouetteArgs>("wire.BrepSilhouetteArgs");
-}
-
-#[test]
-fn wire_brep_split_faces_args() {
-    super::check::<oblikovati_api::wire::BrepSplitFacesArgs>("wire.BrepSplitFacesArgs");
-}
-
-#[test]
-fn wire_brep_split_faces_result() {
-    super::check::<oblikovati_api::wire::BrepSplitFacesResult>("wire.BrepSplitFacesResult");
-}
-
-#[test]
-fn wire_brep_stitch_args() {
-    super::check::<oblikovati_api::wire::BrepStitchArgs>("wire.BrepStitchArgs");
 }

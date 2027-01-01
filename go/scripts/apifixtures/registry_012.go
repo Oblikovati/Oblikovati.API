@@ -9,6 +9,17 @@ import (
 )
 
 var fixtureGroup12 = []fixtureType{
+	{"wire.EditSheetArgs", reflect.TypeFor[wire.EditSheetArgs]()},
+	{"wire.EditSketch3DResult", reflect.TypeFor[wire.EditSketch3DResult]()},
+	{"wire.EditSketchResult", reflect.TypeFor[wire.EditSketchResult]()},
+	{"wire.EditTextArgs", reflect.TypeFor[wire.EditTextArgs]()},
+	{"wire.EditWorkFeatureArgs", reflect.TypeFor[wire.EditWorkFeatureArgs]()},
+	{"wire.EditWorkFeatureResult", reflect.TypeFor[wire.EditWorkFeatureResult]()},
+	{"wire.EndMessageSectionArgs", reflect.TypeFor[wire.EndMessageSectionArgs]()},
+	{"wire.EndOfFeaturesResult", reflect.TypeFor[wire.EndOfFeaturesResult]()},
+	{"wire.EndOfPartResult", reflect.TypeFor[wire.EndOfPartResult]()},
+	{"wire.EndProgressArgs", reflect.TypeFor[wire.EndProgressArgs]()},
+	{"wire.EnumerateEntities3DResult", reflect.TypeFor[wire.EnumerateEntities3DResult]()},
 	{"wire.EnumerateEntitiesResult", reflect.TypeFor[wire.EnumerateEntitiesResult]()},
 	{"wire.EnumeratorPage", reflect.TypeFor[wire.EnumeratorPage]()},
 	{"wire.EnvironmentChangedEvent", reflect.TypeFor[wire.EnvironmentChangedEvent]()},
@@ -78,15 +89,4 @@ var fixtureGroup12 = []fixtureType{
 	{"wire.FlatPunchInfo", reflect.TypeFor[wire.FlatPunchInfo]()},
 	{"wire.FlipWorkPlaneArgs", reflect.TypeFor[wire.FlipWorkPlaneArgs]()},
 	{"wire.FlipWorkPlaneResult", reflect.TypeFor[wire.FlipWorkPlaneResult]()},
-	{"wire.FontFace", reflect.TypeFor[wire.FontFace]()},
-	{"wire.FreeformCageEdge", reflect.TypeFor[wire.FreeformCageEdge]()},
-	{"wire.FreeformCageFace", reflect.TypeFor[wire.FreeformCageFace]()},
-	{"wire.FreeformConvertToNurbsArgs", reflect.TypeFor[wire.FreeformConvertToNurbsArgs]()},
-	{"wire.FreeformConvertToNurbsResult", reflect.TypeFor[wire.FreeformConvertToNurbsResult]()},
-	{"wire.FreeformGetCageArgs", reflect.TypeFor[wire.FreeformGetCageArgs]()},
-	{"wire.FreeformGetCageResult", reflect.TypeFor[wire.FreeformGetCageResult]()},
-	{"wire.GeneralOptionsView", reflect.TypeFor[wire.GeneralOptionsView]()},
-	{"wire.GetAttributeArgs", reflect.TypeFor[wire.GetAttributeArgs]()},
-	{"wire.GetCameraArgs", reflect.TypeFor[wire.GetCameraArgs]()},
-	{"wire.GetDisplaySettingsArgs", reflect.TypeFor[wire.GetDisplaySettingsArgs]()},
 }

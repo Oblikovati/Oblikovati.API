@@ -4,6 +4,102 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nBrowserMenuItem is one entry of a node's right-click context menu. ID names the item\nin the [BrowserNodeEvent] when chosen; Label is what's shown; Disabled greys it out\n(the zero value is enabled, the common case).\n```"]
+pub struct BrowserMenuItem {
+    pub id: String => required("id");
+    pub label: String => required("label");
+    pub disabled: bool => omitted("disabled", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrowserNodeEvent is the push event (type [EventBrowserNode]) an add-in receives\nwhen the user interacts with one of its pane nodes. Gesture is \"select\", \"double\",\n\"expand\", \"collapse\", or \"menu\". For \"menu\", MenuItem is the chosen item's ID.\n```"]
+pub struct BrowserNodeEvent {
+#[doc = "```text\nalways EventBrowserNode\n```"]
+    pub type_: String => required("type");
+    pub pane: String => required("pane");
+    pub node: String => required("node");
+    pub gesture: String => required("gesture");
+#[doc = "```text\nchosen context-menu item id (Gesture \"menu\")\n```"]
+    pub menu_item: String => omitted("menuItem", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrowserNodeSpec is one node of an add-in browser pane: a label with an optional\nicon and children, drawn like a built-in document-tree node. ID must be unique\nwithin its pane — it names the node in the [BrowserNodeEvent] the add-in receives\nwhen the user interacts with it. Expanded is the node's initial state; the user's\nexpansion is kept across re-sets of the pane (the spec declares content, not view\nstate). IconSVG is an inline themed glyph (the ribbon's sentinel-colour SVG\nconvention) the host rasterises beside the label, so an add-in node looks like a\ndocument node. Menu is the node's right-click context menu; choosing an item\nreports a [BrowserNodeEvent] with Gesture \"menu\" and MenuItem set.\n```"]
+pub struct BrowserNodeSpec {
+    pub id: String => required("id");
+    pub label: String => required("label");
+#[doc = "```text\nbuilt-in icon key (host nodes)\n```"]
+    pub icon: String => omitted("icon", "crate::json::is_zero");
+#[doc = "```text\ninline themed glyph (add-in nodes)\n```"]
+    pub icon_svg: String => omitted("iconSVG", "crate::json::is_zero");
+    pub status: crate::types::BrowserNodeStatus => omitted("status", "crate::json::is_zero");
+    pub badge_text: String => omitted("badgeText", "crate::json::is_zero");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+    pub selected: bool => omitted("selected", "crate::json::is_zero");
+    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
+    pub highlight_refs: Option<Vec<String>> => omitted("highlightRefs", "crate::json::slice_is_empty");
+    pub expanded: bool => omitted("expanded", "crate::json::is_zero");
+    pub menu: Option<Vec<crate::wire::BrowserMenuItem>> => omitted("menu", "crate::json::slice_is_empty");
+    pub children: Option<Vec<crate::wire::BrowserNodeSpec>> => omitted("children", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBrowserPaneSpec is one add-in browser pane: a named tree shown alongside the\nbuilt-in Model pane (the ClientBrowserNodeDefinition equivalent, M05-F03 #256).\nSetting a pane replaces its whole tree — the declared-bulk-state model the\nclientGraphics groups established — so an add-in never patches node-by-node.\n```"]
+pub struct BrowserPaneSpec {
+    pub id: String => required("id");
+    pub title: String => required("title");
+    pub nodes: Option<Vec<crate::wire::BrowserNodeSpec>> => omitted("nodes", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBuiltTolerances are the tolerances that the document had at the build. Position is in cm, and\nCurvature is relative.\n```"]
+pub struct BuiltTolerances {
+    pub position: f64 => finite("position");
+    pub tangent_deg: f64 => finite("tangentDeg");
+    pub curvature: f64 => finite("curvature");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCageCheckArgs is the request of [MethodFreeformCheckCages] (Document 0 ⇒ active). Empty\nBodyKeys means all visible subdivision bodies. Only the check of triangles is on by default.\n\n  - CheckStarPoints finds vertices with an irregular number of edges, from LeastValence (2 to\n    20, default 2).\n  - CheckTriangles (default true) finds faces with three sides.\n  - CheckFaceSides finds faces with LeastSides (3 to 64, default 5) or more sides.\n  - CheckOverlappingCvs finds vertices that are nearer than CvTolerance (default \"0.8 mm\").\n  - CheckCageEdges finds edges that are shorter than CageEdgeTolerance (default \"10 mm\").\n```"]
+pub struct CageCheckArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+    pub check_star_points: bool => omitted("checkStarPoints", "crate::json::is_zero");
+    pub least_valence: i64 => omitted("leastValence", "crate::json::is_zero");
+    pub check_triangles: Option<std::boxed::Box<bool>> => omitted("checkTriangles", "Option::is_none");
+    pub check_face_sides: bool => omitted("checkFaceSides", "crate::json::is_zero");
+    pub least_sides: i64 => omitted("leastSides", "crate::json::is_zero");
+    pub check_overlapping_cvs: bool => omitted("checkOverlappingCvs", "crate::json::is_zero");
+    pub cv_tolerance: String => omitted("cvTolerance", "crate::json::is_zero");
+    pub check_cage_edges: bool => omitted("checkCageEdges", "crate::json::is_zero");
+    pub cage_edge_tolerance: String => omitted("cageEdgeTolerance", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCageCheckCount is the number of all faults of one check.\n```"]
+pub struct CageCheckCount {
+    pub check: String => required("check");
+    pub count: i64 => required("count");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCageCheckResult is the response of [MethodFreeformCheckCages]. Cages is the number of cages\nthat were checked. Faults has the first 1000 of each check, and Counts has all. Unread has a\ntext for each cage that the host could not read.\n```"]
+pub struct CageCheckResult {
+    pub cages: i64 => required("cages");
+    pub faults: Option<Vec<crate::wire::CageFault>> => required("faults");
+    pub counts: Option<Vec<crate::wire::CageCheckCount>> => required("counts");
+    pub unread: Option<Vec<String>> => omitted("unread", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nCageFault is one part of a cage that a check found. Check is \"starPoints\" | \"triangles\" |\n\"facesBySides\" | \"overlappingCvs\" | \"shortEdges\". Problem is a text for the user. At is the\nmiddle of the part, and Corners has its vertices (all cm): one for a vertex, two for an edge,\nand all of a face.\n```"]
 pub struct CageFault {
     pub check: String => required("check");
@@ -362,99 +458,5 @@ generated_dto! {
 pub struct CollectionsRenameArgs {
     pub id: String => required("id");
     pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCollectionsSetPropertiesArgs is the request of [MethodCollectionsSetProperties].\nOmitted pointer fields preserve their existing values.\n```"]
-pub struct CollectionsSetPropertiesArgs {
-    pub id: String => required("id");
-    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
-    pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
-    pub reference_lock: Option<std::boxed::Box<bool>> => omitted("referenceLock", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nColorMapperInfo is one entry of [ColorMappersResult]: a registered named mapper.\n```"]
-pub struct ColorMapperInfo {
-    pub name: String => required("name");
-    pub stop_count: i64 => required("stopCount");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nColorMappersResult is the response of [MethodClientGraphicsListMappers].\n```"]
-pub struct ColorMappersResult {
-    pub mappers: Option<Vec<crate::wire::ColorMapperInfo>> => required("mappers");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nColorSchemeView is the JSON shape of one color scheme — the element of\n[ColorSchemesResult] and the response of [MethodColorSchemesGetActive] /\n[MethodColorSchemesSetActive]. The background colors honor BackgroundType: ScreenColor for\na solid background, Top/BottomScreenColor for a gradient. Highlight/select colors feed the\nselection pipeline.\n```"]
-pub struct ColorSchemeView {
-    pub name: String => required("name");
-    pub active: bool => required("active");
-    pub background_type: crate::types::BackgroundTypeEnum => required("backgroundType");
-    pub screen_color: crate::types::Color => required("screenColor");
-    pub top_screen: crate::types::Color => required("topScreenColor");
-    pub bottom_screen: crate::types::Color => required("bottomScreenColor");
-    pub highlight: crate::types::Color => required("highlightColor");
-    pub primary_select: crate::types::Color => required("primarySelectColor");
-    pub second_select: crate::types::Color => required("secondarySelectColor");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nColorSchemesResult is the response of [MethodColorSchemesList]: every scheme, with the\nactive one flagged.\n```"]
-pub struct ColorSchemesResult {
-    pub schemes: Option<Vec<crate::wire::ColorSchemeView>> => required("schemes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nColorStyleView is the JSON shape of one color style — the element of [ColorStylesResult] and\nthe response of [MethodStylesGet] / [MethodStylesSet] and the request of the latter. The\ncolor components are full [types.Color] value objects; Shininess/Opacity are in [0,1].\n```"]
-pub struct ColorStyleView {
-    pub name: String => required("name");
-    pub diffuse: crate::types::Color => required("diffuse");
-    pub ambient: crate::types::Color => required("ambient");
-    pub specular: crate::types::Color => required("specular");
-    pub emissive: crate::types::Color => required("emissive");
-    pub shininess: f64 => finite("shininess");
-    pub opacity: f64 => finite("opacity");
-    pub location: crate::types::StyleLocationEnum => required("location");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nColorStylesResult is the response of [MethodStylesList]: every color style in the document.\n```"]
-pub struct ColorStylesResult {
-    pub styles: Option<Vec<crate::wire::ColorStyleView>> => required("styles");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCommandInfo is the JSON shape of a registered command (its control-definition\nmetadata) plus its current enabled state.\n```"]
-pub struct CommandInfo {
-    pub id: String => required("id");
-    pub display_name: String => required("displayName");
-    pub ribbon: crate::types::RibbonKey => omitted("ribbon", "crate::json::is_zero");
-    pub tab: String => omitted("tab", "crate::json::is_zero");
-    pub category: String => omitted("category", "crate::json::is_zero");
-    pub environment: crate::types::Environment => omitted("environment", "crate::json::is_zero");
-    pub alias: String => omitted("alias", "crate::json::is_zero");
-    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
-#[doc = "```text\nTooltipTitle / TooltipExpanded are the progressive tooltip (M05-F09): the\ntitle heads the hover tip; the expanded text appears after a longer hover.\n```"]
-    pub tooltip_title: String => omitted("tooltipTitle", "crate::json::is_zero");
-    pub tooltip_expanded: String => omitted("tooltipExpanded", "crate::json::is_zero");
-    pub icon: String => omitted("icon", "crate::json::is_zero");
-#[doc = "```text\nIconSVG is inline SVG markup the add-in supplied for this button (see\n[CreateCommandArgs.IconSVG]); empty when the button uses a host-bundled Icon key.\n```"]
-    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
-    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
-    pub button_style: crate::types::ButtonStyle => omitted("buttonStyle", "crate::json::is_zero");
-    pub placement: crate::types::CommandPlacement => omitted("placement", "crate::json::is_zero");
-    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
-    pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
-    pub enabled: bool => required("enabled");
 }
 }

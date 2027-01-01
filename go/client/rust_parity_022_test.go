@@ -9,6 +9,41 @@ import (
 	"testing"
 )
 
+func TestRustParityTransactionsHistory(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionHistory})
+	checkGoGroup(t, c, "Transactions", "History")
+}
+
+func TestRustParityTransactionsJumpTo(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionJumpTo})
+	checkGoGroup(t, c, "Transactions", "JumpTo")
+}
+
+func TestRustParityTransactionsRedo(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionRedo})
+	checkGoGroup(t, c, "Transactions", "Redo")
+}
+
+func TestRustParityTransactionsState(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionState})
+	checkGoGroup(t, c, "Transactions", "State")
+}
+
+func TestRustParityTransactionsUndo(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionUndo})
+	checkGoGroup(t, c, "Transactions", "Undo")
+}
+
+func TestRustParityTransientBRepCopy(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepCopy})
+	checkGoGroup(t, c, "TransientBRep", "Copy")
+}
+
+func TestRustParityTransientBRepCreateFromDefinition(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepCreateFromDefinition})
+	checkGoGroup(t, c, "TransientBRep", "CreateFromDefinition")
+}
+
 func TestRustParityTransientBRepCreateIntersectionWithPlane(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepSectionWithPlane})
 	checkGoGroup(t, c, "TransientBRep", "CreateIntersectionWithPlane")
@@ -122,39 +157,4 @@ func TestRustParityUIActivateParallelEnvironment(t *testing.T) {
 func TestRustParityUIExitParallelEnvironment(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUIExitParallelEnvironment})
 	checkGoGroup(t, c, "UI", "ExitParallelEnvironment")
-}
-
-func TestRustParityUIMarkingMenu(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIGetMarkingMenu})
-	checkGoGroup(t, c, "UI", "MarkingMenu")
-}
-
-func TestRustParityUIObjectVisibility(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIGetObjectVisibility})
-	checkGoGroup(t, c, "UI", "ObjectVisibility")
-}
-
-func TestRustParityUIRegisterEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIRegisterEnvironment})
-	checkGoGroup(t, c, "UI", "RegisterEnvironment")
-}
-
-func TestRustParityUIRegisterParallelEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIRegisterParallelEnvironment})
-	checkGoGroup(t, c, "UI", "RegisterParallelEnvironment")
-}
-
-func TestRustParityUISearch(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISearch})
-	checkGoGroup(t, c, "UI", "Search")
-}
-
-func TestRustParityUISetContextMenu(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISetContextMenu})
-	checkGoGroup(t, c, "UI", "SetContextMenu")
-}
-
-func TestRustParityUISetMarkingMenu(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISetMarkingMenu})
-	checkGoGroup(t, c, "UI", "SetMarkingMenu")
 }

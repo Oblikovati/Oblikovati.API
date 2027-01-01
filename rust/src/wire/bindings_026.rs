@@ -4,6 +4,297 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nSetViewLabelArgs is the request of [MethodDrawingViewsSetLabel]: change any subset of the named\nview's label (#1983). Each pointer field is applied only when present; Text=\"\" restores the\ndefault caption. LabelXMM and LabelYMM must both be set to reposition the caption.\n```"]
+pub struct SetViewLabelArgs {
+    pub name: String => required("name");
+    pub text: Option<std::boxed::Box<String>> => omitted("text", "Option::is_none");
+    pub show_label: Option<std::boxed::Box<bool>> => omitted("showLabel", "Option::is_none");
+    pub show_name: Option<std::boxed::Box<bool>> => omitted("showName", "Option::is_none");
+    pub show_scale: Option<std::boxed::Box<bool>> => omitted("showScale", "Option::is_none");
+    pub label_xmm: Option<std::boxed::Box<f64>> => omitted_finite("labelXmm", "Option::is_none");
+    pub label_ymm: Option<std::boxed::Box<f64>> => omitted_finite("labelYmm", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetViewportLegendArgs is the request of [MethodClientGraphicsSetLegend].\n```"]
+pub struct SetViewportLegendArgs {
+    pub legend: crate::wire::ViewportLegendSpec => required("legend");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetVisibilityArgs hides or shows an occurrence within a design-view representation.\n```"]
+pub struct SetVisibilityArgs {
+    pub rep: u64 => required("rep");
+    pub occurrence: u64 => required("occurrence");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetVisibleOccurrenceArgs is the request of [MethodAssemblySetVisible]: show (Visible=true) or\nhide the occurrence with id ID — a display override independent of any representation (#1975).\n```"]
+pub struct SetVisibleOccurrenceArgs {
+    pub id: u64 => required("id");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetVisualOrientationArgs is the request of [MethodSurfacesSetVisualOrientation] (Document 0 ⇒\nactive). Targets are faces, or bodies with all their faces. The call is one undo step. Mode is:\n\n  - \"reverse\": turns each face.\n  - \"clear\": gives each face its geometric side again.\n  - \"towardDirection\" | \"awayFromDirection\": compares the front at the middle of each face with\n    Direction, which goes to the viewer, or with the direction to EyePoint (cm) for a\n    perspective view.\n  - \"unify\": in each group of connected faces, makes the sides agree with the face of the group\n    that is in Seeds, or else with the first one of Targets.\n```"]
+pub struct SetVisualOrientationArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub targets: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => required("targets");
+    pub mode: String => required("mode");
+    pub direction: Option<Vec<f64>> => omitted_finite("direction", "crate::json::slice_is_empty");
+    pub eye_point: Option<Vec<f64>> => omitted_finite("eyePoint", "crate::json::slice_is_empty");
+    pub seeds: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => omitted("seeds", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetWorkFeatureVisibleArgs is the request of [MethodWorkFeaturesSetVisible]: show or hide the\ndatum work plane, axis, or point named by Ref (a \"plane/N\" / \"axis/N\" / \"point/N\" reference, or\nan origin-frame ref like \"origin/plane/xy\"). Visible=false hides it in the viewport. #1856.\n```"]
+pub struct SetWorkFeatureVisibleArgs {
+    pub ref_: String => required("ref");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetWorkSurfaceVisibleArgs is the request of [MethodWorkSurfacesSetVisible]: set (not\ntoggle) the surface's visibility, so the call is idempotent for replication.\n```"]
+pub struct SetWorkSurfaceVisibleArgs {
+    pub index: i64 => required("index");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSetWorkspaceLayoutArgs is the request of [MethodUISetWorkspaceLayout].\n```"]
+pub struct SetWorkspaceLayoutArgs {
+    pub layout: crate::wire::WorkspaceLayoutSpec => required("layout");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSettingsResult is the reply of getSettings/setSettings: the settings after the call.\n```"]
+pub struct SettingsResult {
+    pub settings: crate::wire::FlatPatternSettings => required("settings");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShadedDisplayModeOptionsView is the JSON shape of the shaded-mode sub-options — a member of\n[DisplayModeOptionsView].\n```"]
+pub struct ShadedDisplayModeOptionsView {
+    pub edge_display: bool => required("edgeDisplay");
+    pub edge_color: crate::types::Color => required("edgeColor");
+    pub silhouettes: bool => required("silhouettes");
+    pub transparency_type: crate::types::TransparencyTypeEnum => required("transparencyType");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShadowSettings is the JSON shape of the View's shadow toggles — the response of\n[MethodViewGetShadows] / [MethodViewSetShadows] and the request of the latter.\nDensity and Softness are in [0,1]. GroundShadow selects the ground-shadow style.\n```"]
+pub struct ShadowSettings {
+    pub ground_shadow: crate::types::GroundShadowEnum => required("groundShadow");
+    pub object_shadows: bool => required("objectShadows");
+    pub ambient_shadows: bool => required("ambientShadows");
+    pub density: f64 => finite("density");
+    pub softness: f64 => finite("softness");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSheetInfo is the JSON shape of one drawing sheet.\n```"]
+pub struct SheetInfo {
+    pub name: String => required("name");
+#[doc = "```text\ntypes.SheetSize spelling (\"a3\", \"custom\")\n```"]
+    pub size: String => required("size");
+#[doc = "```text\ntypes.SheetOrientation spelling\n```"]
+    pub orientation: String => required("orientation");
+#[doc = "```text\nlaid-out width (orientation applied)\n```"]
+    pub width_mm: f64 => finite("widthMm");
+#[doc = "```text\nlaid-out height\n```"]
+    pub height_mm: f64 => finite("heightMm");
+    pub active: bool => required("active");
+    pub has_border: bool => required("hasBorder");
+    pub has_title_block: bool => required("hasTitleBlock");
+#[doc = "```text\nSheet authoring (#1989). Revision is the sheet's revision string; BorderHZones/VZones report a\nzoned border's grid (0 ⇒ plain); TitleBlockLocation is the title block's corner.\n```"]
+    pub revision: String => omitted("revision", "crate::json::is_zero");
+    pub border_h_zones: i64 => omitted("borderHZones", "crate::json::is_zero");
+    pub border_v_zones: i64 => omitted("borderVZones", "crate::json::is_zero");
+    pub title_block_location: String => omitted("titleBlockLocation", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSheetMetalStyleInfo is the active sheet-metal rule, as reported by getStyle and accepted\n(field-by-field, omitempty = leave unchanged) by setStyle. Lengths are unit expressions\n(\"0.8 mm\", \"t*1.5\") so they stay parameter-backed end to end; KFactor is the neutral-axis\nratio used by the K-factor unfold method.\n```"]
+pub struct SheetMetalStyleInfo {
+    pub name: String => required("name");
+    pub thickness: String => required("thickness");
+    pub bend_radius: String => required("bendRadius");
+    pub relief_shape: String => required("reliefShape");
+    pub relief_width: String => required("reliefWidth");
+    pub relief_depth: String => required("reliefDepth");
+    pub mind_gap: String => required("minimumGap");
+    pub unfold_method: String => required("unfoldMethod");
+    pub k_factor: f64 => finite("kFactor");
+#[doc = "```text\nreported convenience; not an input\n```"]
+    pub bend_allowance: f64 => omitted_finite("bendAllowance", "crate::json::is_zero");
+#[doc = "```text\nThe CORNER relief is a separate property from the bend relief above: it is the cut made\nwhere two flanges meet, with its own shape, size and placement, plus a distinct shape and\nsize for the three-bend corner (#1960). The reference CAD API's Default style trims the corner to the\nbend at four times the thickness, and rounds a three-bend corner at the bend radius.\n```"]
+    pub corner_relief_shape: String => omitted("cornerReliefShape", "crate::json::is_zero");
+    pub corner_relief_size: String => omitted("cornerReliefSize", "crate::json::is_zero");
+    pub corner_relief_placement: String => omitted("cornerReliefPlacement", "crate::json::is_zero");
+    pub three_bend_relief_shape: String => omitted("threeBendReliefShape", "crate::json::is_zero");
+    pub three_bend_relief_size: String => omitted("threeBendReliefSize", "crate::json::is_zero");
+#[doc = "```text\nBendTransition is how the material is shaped where a bend zone runs into the face beside it\n(#1959): \"none\" (default), \"intersection\", \"straightLine\", \"arc\" or \"trimToBend\".\nBendTransitionArcRadius sizes the arc form.\n```"]
+    pub bend_transition: String => omitted("bendTransition", "crate::json::is_zero");
+    pub bend_transition_arc_radius: String => omitted("bendTransitionArcRadius", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSheetMetalStyleResult is the reply of getStyle/setStyle: the active rule after the call.\n```"]
+pub struct SheetMetalStyleResult {
+    pub style: crate::wire::SheetMetalStyleInfo => required("style");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSheetResult is the response of the methods for one sheet, such as [MethodDrawingAddSheet],\n[MethodDrawingSetActiveSheet], and [MethodDrawingEditSheet]: the affected sheet.\n[MethodDrawingCopySheet] gives the source sheet, and [MethodDrawingPasteSheet] the new sheet.\n```"]
+pub struct SheetResult {
+    pub sheet: crate::wire::SheetInfo => required("sheet");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShowBalloonTipArgs is the request of [MethodBalloonTipShow].\n```"]
+pub struct ShowBalloonTipArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShowBalloonTipResult is the response of [MethodBalloonTipShow]: Shown is false\nwhen the user suppressed this tip (\"don't show again\").\n```"]
+pub struct ShowBalloonTipResult {
+    pub shown: bool => required("shown");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShowFileDialogArgs is the request of [MethodDialogsShowFileDialog]: open the\nhost's file dialog. ID keys the [FileDialogChosenEvent] that delivers the answer.\nSave switches to save semantics (type a new name) instead of open. Filter is a\ndisplay-name|pattern list like \"Meshes (*.stl *.obj)|*.stl;*.obj\" with\nFilterIndex picking the initial entry. MultiSelect requests multiple paths\n(hosts may return a single one when their dialog cannot multi-select).\n```"]
+pub struct ShowFileDialogArgs {
+    pub id: String => required("id");
+    pub title: String => omitted("title", "crate::json::is_zero");
+    pub save: bool => omitted("save", "crate::json::is_zero");
+    pub filter: String => omitted("filter", "crate::json::is_zero");
+    pub filter_index: i64 => omitted("filterIndex", "crate::json::is_zero");
+    pub initial_dir: String => omitted("initialDir", "crate::json::is_zero");
+    pub multi_select: bool => omitted("multiSelect", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShowModalDialogArgs is the request of [MethodDialogsShowModal].\n```"]
+pub struct ShowModalDialogArgs {
+    pub dialog: crate::wire::ModalDialogSpec => required("dialog");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShowPromptArgs is the request of [MethodPromptsShow]: queue a declarative prompt.\nID keys the remembered answer (when Restriction allows remembering); Buttons are\nthe answer labels in display order; Default indexes the button focused first.\nThe reply is asynchronous: a remembered prompt resolves instantly, otherwise the\nhead shows it and the answer arrives as a [PromptAnsweredEvent].\n```"]
+pub struct ShowPromptArgs {
+    pub id: String => required("id");
+    pub message: String => required("message");
+    pub buttons: Option<Vec<String>> => required("buttons");
+    pub default: i64 => omitted("default", "crate::json::is_zero");
+    pub restriction: crate::types::PromptRestriction => omitted("restriction", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShowPromptResult is the response of [MethodPromptsShow]: when Resolved is true the\nremembered Answer is final and no event follows; otherwise the prompt is pending\nand the answer arrives as a [PromptAnsweredEvent].\n```"]
+pub struct ShowPromptResult {
+    pub resolved: bool => required("resolved");
+    pub answer: String => omitted("answer", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShowTaskPanelArgs is the request of [MethodTaskPanelShow].\n```"]
+pub struct ShowTaskPanelArgs {
+    pub panel: crate::wire::TaskPanelSpec => required("panel");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShowTriadArgs is the request of [MethodTriadShow] (and [MethodTriadUpdate]).\n```"]
+pub struct ShowTriadArgs {
+    pub triad: crate::wire::TriadSpec => required("triad");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShowWebDialogArgs is the request of [MethodDialogsShowWebDialog]: create the web\nview or replace its title/URL if it exists.\n```"]
+pub struct ShowWebDialogArgs {
+    pub dialog: crate::wire::WebDialogSpec => required("dialog");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nShrinkwrapCreateArgs is the request of [MethodAssemblyShrinkwrapCreate]: derive the\nopen assembly document Source into the active part as a simplified, lightweight base\nbody. RemoveStyle/MinPartVolume drop parts before merging (MinPartVolume in document\nunits³ applies to RemoveSmallParts); EnvelopeStyle replaces the kept parts with\nbounding-box proxies; PatchHoles fills internal voids first; MaxHoleDiameter (when > 0,\ndocument units) caps surface-opening through-holes/pockets no wider than it, closing them\nflush while keeping the real outer geometry. The zero options reduce to a plain include-all\nderive.\n```"]
+pub struct ShrinkwrapCreateArgs {
+    pub source: u64 => required("source");
+    pub remove_style: crate::types::ShrinkwrapRemoveStyle => omitted("removeStyle", "crate::json::is_zero");
+    pub min_part_volume: f64 => omitted_finite("minPartVolume", "crate::json::is_zero");
+    pub envelope_style: crate::types::ShrinkwrapEnvelopeStyle => omitted("envelopeStyle", "crate::json::is_zero");
+    pub patch_holes: bool => omitted("patchHoles", "crate::json::is_zero");
+    pub max_hole_diameter: f64 => omitted_finite("maxHoleDiameter", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketch3DArgs is the request of the per-3D-sketch methods that take only a target:\n[MethodSketch3DGet], [MethodSketch3DEdit], [MethodSketch3DExitEdit],\n[MethodSketch3DSolve], [MethodSketch3DDelete], [MethodSketch3DEntities],\n[MethodSketch3DConstraints], [MethodSketch3DDimensions],\n[MethodSketch3DConstraintStatus]. SketchIndex is the sketch's index in the active\npart's 3D-sketch collection (as returned by [MethodSketch3DCreate]/[MethodSketch3DList]).\n```"]
+pub struct Sketch3DArgs {
+    pub sketch_index: i64 => required("sketchIndex");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketch3DEntityInfo is one enumerated entity from [MethodSketch3DEntities]: its index,\nsession id, kind ([oblikovati.org/api/types.Sketch3DEntityKind]), construction\nflag, the defining points (each [x,y,z] in model database units, cm), and a radius for\ncircular kinds (0 otherwise). MoveableStatus answers whether interactive tools may\ndrag the entity ([oblikovati.org/api/types.GeometryMoveableStatus] wire spelling —\nM06-F11, Oblikovati/Oblikovati#626).\n```"]
+pub struct Sketch3DEntityInfo {
+    pub index: i64 => required("index");
+    pub id: u64 => required("id");
+    pub kind: String => required("kind");
+    pub construction: bool => omitted("construction", "crate::json::is_zero");
+    pub points: Option<Vec<Option<Vec<f64>>>> => omitted_finite("points", "crate::json::slice_is_empty");
+    pub radius: f64 => omitted_finite("radius", "crate::json::is_zero");
+#[doc = "```text\nReferenceKey is the entity's persistent reference key (Oblikovati/Oblikovati#153): a\ndocument-scoped UUID stable across save/load and edits, unlike the session ID. Store\nit to refer to this entity durably; rebind it with [MethodSketchResolveReference].\n```"]
+    pub reference_key: String => omitted("referenceKey", "crate::json::is_zero");
+    pub moveable_status: String => omitted("moveableStatus", "crate::json::is_zero");
+#[doc = "```text\nCoordinateSystem reports an equation curve's coordinate system (cylindrical/spherical),\nabsent for a Cartesian curve and every other kind, so a round-trip preserves it (#1846).\n```"]
+    pub coordinate_system: String => omitted("coordinateSystem", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nSketch3DInfo is one row of [MethodSketch3DList] and the result of [MethodSketch3DGet]:\na 3D sketch's identity, visibility, entity count, remaining DOF, edit state, health,\nand the display/solve overrides (dimensions-visible, color, defer).\n```"]
+pub struct Sketch3DInfo {
+    pub index: i64 => required("index");
+    pub name: String => required("name");
+    pub visible: bool => required("visible");
+    pub dimensions_visible: bool => required("dimensionsVisible");
+    pub entity_count: i64 => required("entityCount");
+    pub dof: i64 => required("dof");
+    pub editing: bool => required("editing");
+    pub healthy: bool => required("healthy");
+#[doc = "```text\nShared reports the \"share sketch\" flag. (A 3D sketch's consumed/ownedBy state\nawaits the 3D path→sketch dependency link; see the 2D [SketchInfo] for those notions.)\n```"]
+    pub shared: bool => omitted("shared", "crate::json::is_zero");
+    pub color: String => omitted("color", "crate::json::is_zero");
+    pub defer_updates: bool => omitted("deferUpdates", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nSketchArgs is the request of the per-sketch methods that take only a target:\n[MethodSketchGet], [MethodSketchEdit], [MethodSketchExitEdit], [MethodSketchSolve],\n[MethodSketchDelete], [MethodSketchEntities], [MethodSketchConstraints],\n[MethodSketchDimensions]. SketchIndex is the sketch's index in the active part's\nsketch collection (as returned by [MethodSketchCreate] / [MethodSketchList]).\n```"]
 pub struct SketchArgs {
     pub sketch_index: i64 => required("sketchIndex");
@@ -165,300 +456,5 @@ generated_dto! {
 #[doc = "```text\nSketchInferenceScopeArgs identifies a 2D sketch by its zero-based index in\nthe current part. It is the request of\n[MethodSketchGetInferenceScope].\nExample: `args := wire.SketchInferenceScopeArgs{SketchIndex: 0}`.\n```"]
 pub struct SketchInferenceScopeArgs {
     pub sketch_index: i64 => required("sketchIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchInferenceScopeView is the applied inference scope for a 2D sketch in\nthe current document session. Entities are nonzero, distinct entity IDs owned by that sketch and\nare valid for that sketch session. SelectedGeometry requires at least one\neligible entity; the other modes require an empty list. Selection is a set,\nand hosts return it in ascending ID order. A set request replaces the entire\nscope atomically; invalid references leave the prior scope unchanged.\nThe scope is retained during the active sketch session. No default, disk\npersistence, or cross-session retention is implied. Preview and commit use\nthe same applied scope. Canceling a UI draft does not set this value.\nExample: `wire.SketchInferenceScopeView{SketchIndex: 0, Scope: types.InferenceScopeAllGeometry}`.\n```"]
-pub struct SketchInferenceScopeView {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub scope: crate::types::SketchInferenceScope => required("scope");
-    pub entities: Option<Vec<u64>> => required("entities");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchInfo is one row of [MethodSketchList] and the result of [MethodSketchGet]: a\nsketch's identity, host plane label, visibility, entity count, remaining DOF, edit\nstate, health, and the display/solve overrides (color, line type/weight, defer).\n```"]
-pub struct SketchInfo {
-    pub index: i64 => required("index");
-    pub name: String => required("name");
-    pub plane: String => required("plane");
-    pub visible: bool => required("visible");
-    pub entity_count: i64 => required("entityCount");
-    pub dof: i64 => required("dof");
-    pub editing: bool => required("editing");
-    pub healthy: bool => required("healthy");
-#[doc = "```text\nConsumed reports whether a feature has consumed this sketch (drives browser nesting and\nthe delete guard); OwnedBy names the consuming feature (\"\" when not consumed); Shared\nreports the \"share sketch\" flag (a shared sketch stays top-level and reusable by\nseveral features). Enumerate the full dependent set with [MethodSketchDependents].\n```"]
-    pub consumed: bool => omitted("consumed", "crate::json::is_zero");
-    pub owned_by: String => omitted("ownedBy", "crate::json::is_zero");
-    pub shared: bool => omitted("shared", "crate::json::is_zero");
-    pub color: String => omitted("color", "crate::json::is_zero");
-    pub line_type: String => omitted("lineType", "crate::json::is_zero");
-    pub line_weight: f64 => omitted_finite("lineWeight", "crate::json::is_zero");
-    pub defer_updates: bool => omitted("deferUpdates", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchMoveDimensionChange describes a dimension in the exact planned revision.\nIndex is the index returned by sketch.dimensions for that same revision.\n```"]
-pub struct SketchMoveDimensionChange {
-    pub index: i64 => required("index");
-    pub before_expression: String => required("beforeExpression");
-    pub after_expression: String => required("afterExpression");
-    pub approval_required: bool => required("approvalRequired");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchMoveGeometricChange describes a relation proposed for removal.\nIndex is the index returned by sketch.constraints for that same revision.\n```"]
-pub struct SketchMoveGeometricChange {
-    pub index: i64 => required("index");
-    pub kind: String => required("kind");
-    pub entities: Option<Vec<u64>> => required("entities");
-    pub approval_required: bool => required("approvalRequired");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchOptionsView is the \"sketch\" group: the grid and click snapping. Spacing is\nin model/database units (cm) — unit-independent, like the stored preference.\n\nA setGroup write replaces only the fields carried here; the sketch options the host\nkeeps but does not expose (the heads-up display flags) survive it unchanged.\n```"]
-pub struct SketchOptionsView {
-    pub grid_spacing_cm: f64 => finite("gridSpacingCm");
-    pub grid_visible: bool => required("gridVisible");
-    pub grid_major_every: i64 => required("gridMajorEvery");
-    pub snap_to_points: bool => required("snapToPoints");
-    pub snap_to_grid: bool => required("snapToGrid");
-#[doc = "```text\nAutoProjectOrigin projects the part's origin centre point into every newly created\nsketch, giving it an anchor to constrain against at (0,0). On by default, so a client\nthat means to leave it alone must round-trip the value it read from getGroup rather\nthan send a zero SketchOptionsView (#2016).\n```"]
-    pub auto_project_origin: bool => required("autoProjectOrigin");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchOrientation fixes a new sketch's in-plane coordinate frame to a reference axis —\nthe reference CAD API's PlanarSketches.AddWithOrientation(AxisEntity, NaturalAxisDirection, AxisIsX,\nOrigin). Axis is the reference whose direction, projected into the sketch plane, becomes\none of the sketch axes; the other is the plane normal crossed with it (right-handed). The\nprojection must be non-degenerate — the axis may not be perpendicular to the plane.\n\nExample: to sketch a meridian on a plane built through the Z axis at an angle, set\nAxis:\"origin/axis/z\", AxisIsX:false — the sketch's Y then runs along +Z (axial) and X\nruns radially, so the same (radius, axial) profile drawn on XZ works unchanged.\n```"]
-pub struct SketchOrientation {
-#[doc = "```text\nAxis is the reference axis whose in-plane projection fixes a sketch axis: an origin\naxis constant (types.WorkRefZAxis …), a work-axis ref, or a linear-edge ref.\n```"]
-    pub axis: String => required("axis");
-#[doc = "```text\nAxisIsX selects which sketch axis the projected reference becomes: X (true) or Y\n(false). The reference CAD API's AxisIsX.\n```"]
-    pub axis_is_x: bool => omitted("axisIsX", "crate::json::is_zero");
-#[doc = "```text\nReverse uses the reference direction reversed (the reference CAD API's NaturalAxisDirection=false).\n```"]
-    pub reverse: bool => omitted("reverse", "crate::json::is_zero");
-#[doc = "```text\nOrigin optionally sets the sketch origin [x,y,z] in cm; empty keeps the plane origin.\n```"]
-    pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchRectangleArgs is the request of [MethodSketchRectangle]: a closed rectangle\nfrom the sketch origin to (Width, Height), each a unit-bearing expression\n(e.g. \"40 mm\").\n```"]
-pub struct SketchRectangleArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub width: String => required("width");
-    pub height: String => required("height");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchRectangleResult is the response of [MethodSketchRectangle]: the sketch index\nand its resulting profile count.\n```"]
-pub struct SketchRectangleResult {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub profiles: i64 => required("profiles");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchReferenceKeyResult is the response of [MethodSketchReferenceKey]: the persistent\nreference key of the sketch addressed by [SketchArgs.SketchIndex].\n```"]
-pub struct SketchReferenceKeyResult {
-    pub reference_key: String => required("referenceKey");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchSettingsResult is the response of [MethodDocumentGetSketchSettings] and\n[MethodDocumentSetSketchSettings]: the document's current sketch settings.\n```"]
-pub struct SketchSettingsResult {
-    pub settings: crate::types::SketchSettings => required("settings");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSketchTextResult is the response of [MethodSketchGetText] (and of [MethodSketchEditText]):\nthe entity id plus its stored text style, including any linked field placeholders.\n```"]
-pub struct SketchTextResult {
-    pub entity_id: u64 => required("entityId");
-    pub style: crate::types::SketchTextStyle => required("style");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSlotRepick re-points the work plane's reference Slot at a new reference Ref — an origin\nconstant (types.WorkRefXYPlane …), a ref returned by List, or a face key. Slot is the\n[WorkPlaneRefSlot] index.\n```"]
-pub struct SlotRepick {
-    pub slot: i64 => required("slot");
-    pub ref_: String => required("ref");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSnapConstraintArgs is the request of [MethodAssemblyConstraintsSnap]: \"grip snap\" — pick a\ngeometry A on the component to move and a target geometry B on another component, and the host\nINFERS the assembly constraint that snaps A onto B (planar faces → mate or flush; cylinder axes →\ninsert; an axis pair → mate; plane + cylinder → tangent; a point → coincident mate), creates it at\noffset 0, and re-solves so the part jumps into place. Prefer overrides the inference with an\n[types.AssemblyConstraintType] wire spelling (\"mate\"|\"flush\"|\"insert\"|\"tangent\"); \"\" ⇒ auto. The\nreply is the usual [ConstraintResult]; its Constraint.Type is the inferred (or preferred) kind.\n```"]
-pub struct SnapConstraintArgs {
-    pub a: crate::wire::ConstraintGeomRef => required("a");
-    pub b: crate::wire::ConstraintGeomRef => required("b");
-    pub prefer: String => omitted("prefer", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSolveSketch3DResult is the response of [MethodSketch3DSolve]: remaining DOF, a status\nstring (\"well\" | \"under\" | \"over\"), whether the Newton/LM iteration converged, and\nthe resulting health.\n```"]
-pub struct SolveSketch3DResult {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub dof: i64 => required("dof");
-    pub status: String => required("status");
-    pub converged: bool => required("converged");
-    pub healthy: bool => required("healthy");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSolveSketchResult is the response of [MethodSketchSolve]: the solve outcome —\nremaining DOF, a status string (\"well\" | \"under\" | \"over\"), whether the Newton/LM\niteration converged, and the resulting health.\n```"]
-pub struct SolveSketchResult {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub dof: i64 => required("dof");
-    pub status: String => required("status");
-    pub converged: bool => required("converged");
-    pub healthy: bool => required("healthy");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSplineHandleInfo is the response of [MethodSketchSetSplineHandle] and\n[MethodSketch3DSetSplineHandle]: the handle's session id (0 when the call\ndeactivated it), its current tangent direction and weight.\n```"]
-pub struct SplineHandleInfo {
-    pub handle_id: u64 => omitted("handleId", "crate::json::is_zero");
-    pub tangent: Option<Vec<f64>> => omitted_finite("tangent", "crate::json::slice_is_empty");
-    pub weight: f64 => omitted_finite("weight", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nStandardStyleInfo is one drafting standard's complete style preset.\n```"]
-pub struct StandardStyleInfo {
-#[doc = "```text\ntypes.DraftingStandard spelling\n```"]
-    pub standard: String => required("standard");
-    pub dimension: crate::wire::DimensionStyleInfo => required("dimension");
-    pub text: crate::wire::TextStyleInfo => required("text");
-    pub line: crate::wire::LineStyleInfo => required("line");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nStandardStyleResult is the response of [MethodDrawingStylesGetActiveStyle] /\n[MethodDrawingStylesSetStandard]: the active standard's resolved style preset.\n```"]
-pub struct StandardStyleResult {
-    pub style: crate::wire::StandardStyleInfo => required("style");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nStatusTextResult is the response of [MethodStatusGetText].\n```"]
-pub struct StatusTextResult {
-    pub text: String => required("text");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nStringFromValueArgs is the request of [MethodUnitsGetStringFromValue] and\n[MethodUnitsGetPreciseStringFromValue]: a Value in database units of the\ngiven UnitsType (a types.UnitsType spelling), formatted in the document's\ndisplay unit — honoring display precision (GetStringFromValue) or at full\nprecision (GetPreciseStringFromValue).\n```"]
-pub struct StringFromValueArgs {
-    pub value: f64 => finite("value");
-    pub units_type: String => required("unitsType");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nStringResult is a single formatted/normalized string (response of the\nvalue-formatting and locale/type-name methods).\n```"]
-pub struct StringResult {
-    pub value: String => required("value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nStrokeSetResult is the wireframe payload: every edge sampled into a\npolyline; PolylineLengths gives each polyline's point count, in order,\nover the shared VertexCoordinates.\n```"]
-pub struct StrokeSetResult {
-    pub vertex_count: i64 => required("vertexCount");
-    pub vertex_coordinates: Option<Vec<f64>> => omitted_finite("vertexCoordinates", "crate::json::slice_is_empty");
-    pub polyline_count: i64 => required("polylineCount");
-    pub polyline_lengths: Option<Vec<i64>> => omitted("polylineLengths", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nStyleChangedEvent is the payload of the [EventStyleAdded] / [EventStyleChanged] /\n[EventStyleDeleted] push events: the style that changed and its kind (\"color\" / \"lighting\").\n```"]
-pub struct StyleChangedEvent {
-    pub name: String => required("name");
-    pub kind: String => required("kind");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nStyleLibrariesResult is the response of [MethodStylesListLibraries]: the loaded libraries in\ncascade order.\n```"]
-pub struct StyleLibrariesResult {
-    pub libraries: Option<Vec<crate::wire::StyleLibraryInfo>> => required("libraries");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nStyleLibraryInfo is one entry of [StyleLibrariesResult]: a loaded style library and its\ncascade position (lower Order shadows higher Order for a same-named style).\n```"]
-pub struct StyleLibraryInfo {
-    pub name: String => required("name");
-    pub path: String => required("path");
-    pub order: i64 => required("order");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSubmitCommandLineArgs is the request of [MethodCommandLineSubmit]: one line of Command\nWindow input — a command word (\"EXTRUDE\"), an alias (\"E\"), a coordinate/value/keyword for\nthe active command's current step (\"10,5\", \"25\", \"Close\"), or \"\" to finish/repeat. The\nhost drives the same command-line REPL the UI uses, so an add-in or MCP tool can model\nheadlessly: submit \"LINE\", then \"0,0\", then \"10,0\".\n```"]
-pub struct SubmitCommandLineArgs {
-    pub line: String => required("line");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSubstituteComponentsArgs is the request of [MethodAssemblySubstitute]: suppress the\nSource occurrences (by session id) and add one occurrence, named Name at Transform, that\ninstances the simplified component held by the open Document (by document id) — the\n\"substitute representation\" of the sources.\n```"]
-pub struct SubstituteComponentsArgs {
-    pub sources: Option<Vec<u64>> => required("sources");
-    pub document: u64 => required("document");
-    pub name: String => required("name");
-    pub transform: crate::types::Matrix => raw(rename = "transform");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSuppressOccurrenceArgs is the request of [MethodAssemblySuppress]: exclude\n(Suppressed=true) or restore the occurrence with id ID from/to the model.\n```"]
-pub struct SuppressOccurrenceArgs {
-    pub id: u64 => required("id");
-    pub suppressed: bool => required("suppressed");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSurfaceAlignmentReport compares the requested continuity of an aligned edge with the achieved\none (\"none\" | \"g0\" | \"g1\" | \"g2\" | \"g3\"). The measured values have the names and the units of\n[AnalysisContinuityResult]. UsedEdgeKey and UsedCurveEnd tell what the host selected.\n```"]
-pub struct SurfaceAlignmentReport {
-    pub requested: String => required("requested");
-    pub achieved: String => required("achieved");
-    pub max_g0_gap: f64 => finite("maxG0Gap");
-    pub max_g1_angle_deg: f64 => finite("maxG1AngleDeg");
-    pub max_g2_curv_diff: f64 => finite("maxG2CurvDiff");
-#[doc = "```text\nMaxG3RateDiff is absent when the host did not measure the curvature rate.\n```"]
-    pub max_g3_rate_diff: Option<std::boxed::Box<f64>> => omitted_finite("maxG3RateDiff", "Option::is_none");
-    pub used_edge_key: String => omitted("usedEdgeKey", "crate::json::is_zero");
-    pub used_curve_end: String => omitted("usedCurveEnd", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nSurfaceReport has the values that a surface or curve feature measured on its own result. A\nfield is absent when the feature did not measure it; absent is not zero. Lengths are in cm.\n```"]
-pub struct SurfaceReport {
-#[doc = "```text\nMaxDeviation is the largest distance (cm) between the result and its source.\n```"]
-    pub max_deviation: Option<std::boxed::Box<f64>> => omitted_finite("maxDeviation", "Option::is_none");
-    pub alignment: Option<std::boxed::Box<crate::wire::SurfaceAlignmentReport>> => omitted("alignment", "Option::is_none");
-    pub sides: Option<Vec<crate::wire::FilletSideReport>> => omitted("sides", "crate::json::slice_is_empty");
-    pub radius_stations: Option<Vec<crate::wire::RadiusStationReport>> => omitted("radiusStations", "crate::json::slice_is_empty");
-    pub sections: Option<Vec<crate::wire::SurfaceSectionReport>> => omitted("sections", "crate::json::slice_is_empty");
-    pub curve_on_surface: Option<std::boxed::Box<crate::wire::CurveOnSurfaceReport>> => omitted("curveOnSurface", "Option::is_none");
-    pub uv_directions: Option<std::boxed::Box<crate::wire::UVDirectionsReport>> => omitted("uvDirections", "Option::is_none");
-    pub object_transforms: Option<Vec<crate::wire::ObjectTransformInfo>> => omitted("objectTransforms", "crate::json::slice_is_empty");
-    pub moved_vertices: Option<Vec<crate::wire::MovedVertexReport>> => omitted("movedVertices", "crate::json::slice_is_empty");
 }
 }

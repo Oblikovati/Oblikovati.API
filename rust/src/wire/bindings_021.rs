@@ -4,6 +4,234 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nPanelControlSpec is one declarative control of a dockable window's content. A\nPanelButton executes CommandID when clicked, so the add-in observes it through\nthe ordinary command-ended event — no separate click plumbing. Text is the\nlabel/button caption (or the field label for editable controls); ID names the\ncontrol. Editable controls (textBox/valueEditor/checkBox/dropdown/comboBox/slider)\ncarry their current Value; dropdown/comboBox list their choices in Options; slider\nand valueEditor bound the input with Min/Max/Step. When the user edits an editable\ncontrol the host pushes a [PanelValueChangedEvent] carrying the control's ID + new Value.\n\nContainer kinds (grid/group/tabs, ADR-0019) nest: they own Children and are laid out\nrather than drawn. A grid declares its column tracks in Columns with ColumnGap/RowGap\nspacing, and each child may carry a Cell placement (nil = auto-flow). A group is a\ntitled vertical stack (Title is its caption). Tabs treats each child as one tab whose\nTitle is the caption. All these fields are omitempty, so a leaf control marshals exactly\nas before — older hosts ignore the unknown fields and degrade an unknown kind to its Text.\n```"]
+pub struct PanelControlSpec {
+    pub kind: crate::types::PanelControlKind => omitted("kind", "crate::json::is_zero");
+    pub id: String => omitted("id", "crate::json::is_zero");
+    pub text: String => omitted("text", "crate::json::is_zero");
+    pub command_id: String => omitted("commandId", "crate::json::is_zero");
+#[doc = "```text\ncurrent value of an editable control; tree/table/plot: the selected node ID, row key, or point key\n```"]
+    pub value: String => omitted("value", "crate::json::is_zero");
+#[doc = "```text\nchoices for dropdown/comboBox\n```"]
+    pub options: Option<Vec<String>> => omitted("options", "crate::json::slice_is_empty");
+#[doc = "```text\nslider/valueEditor lower bound\n```"]
+    pub min: f64 => omitted_finite("min", "crate::json::is_zero");
+#[doc = "```text\nslider/valueEditor upper bound\n```"]
+    pub max: f64 => omitted_finite("max", "crate::json::is_zero");
+#[doc = "```text\nslider/valueEditor increment\n```"]
+    pub step: f64 => omitted_finite("step", "crate::json::is_zero");
+#[doc = "```text\nContainer fields (grid/group/tabs only).\ngroup/tab caption\n```"]
+    pub title: String => omitted("title", "crate::json::is_zero");
+#[doc = "```text\nnested controls of a container\n```"]
+    pub children: Option<Vec<crate::wire::PanelControlSpec>> => omitted("children", "crate::json::slice_is_empty");
+#[doc = "```text\ngrid: column tracks (rows are auto-height)\n```"]
+    pub columns: Option<Vec<crate::types::GridTrack>> => omitted("columns", "crate::json::slice_is_empty");
+#[doc = "```text\ngrid: px gap between columns\n```"]
+    pub column_gap: f64 => omitted_finite("columnGap", "crate::json::is_zero");
+#[doc = "```text\ngrid: px gap between rows\n```"]
+    pub row_gap: f64 => omitted_finite("rowGap", "crate::json::is_zero");
+#[doc = "```text\nthis control's placement in its parent grid\n```"]
+    pub cell: Option<std::boxed::Box<crate::types::GridCell>> => omitted("cell", "Option::is_none");
+#[doc = "```text\nreferenceList: current picked refs\n```"]
+    pub rows: Option<Vec<crate::wire::PanelReferenceRow>> => omitted("rows", "crate::json::slice_is_empty");
+#[doc = "```text\nreferenceList: allowed kinds (\"face\"/\"edge\"/\"vertex\"); empty = any\n```"]
+    pub accepts: Option<Vec<String>> => omitted("accepts", "crate::json::slice_is_empty");
+#[doc = "```text\nPanelTree fields.\ntree: the root nodes\n```"]
+    pub nodes: Option<Vec<crate::wire::TreeNode>> => omitted("nodes", "crate::json::slice_is_empty");
+#[doc = "```text\nPanelTable fields (Columns is already []GridTrack and Rows []PanelReferenceRow, so the\ndata-grid header/body use distinct names).\ntable: header column names\n```"]
+    pub table_columns: Option<Vec<String>> => omitted("tableColumns", "crate::json::slice_is_empty");
+#[doc = "```text\ntable: data rows\n```"]
+    pub table_rows: Option<Vec<crate::wire::TableRow>> => omitted("tableRows", "crate::json::slice_is_empty");
+#[doc = "```text\nSemantic metadata, conditional visibility, validation & analytical widget payloads.\nphysical unit symbol (\"mm\", \"MPa\", \"W/(m^2*K)\")\n```"]
+    pub unit: String => omitted("unit", "crate::json::is_zero");
+#[doc = "```text\nrow hover explanation\n```"]
+    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
+#[doc = "```text\nmuted hint when input/picker is empty\n```"]
+    pub placeholder: String => omitted("placeholder", "crate::json::is_zero");
+#[doc = "```text\nnil = enabled; false greys out input\n```"]
+    pub enabled: Option<std::boxed::Box<bool>> => omitted("enabled", "Option::is_none");
+#[doc = "```text\nnil = visible; false hides inactive conditional row\n```"]
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+#[doc = "```text\naccordion: true starts collapsed (default expanded)\n```"]
+    pub collapsed: bool => omitted("collapsed", "crate::json::is_zero");
+#[doc = "```text\ncallout/validation severity\n```"]
+    pub callout_severity: crate::types::CalloutSeverity => omitted("calloutSeverity", "crate::json::is_zero");
+#[doc = "```text\ninline field error/warning message\n```"]
+    pub validation_text: String => omitted("validationText", "crate::json::is_zero");
+#[doc = "```text\nprogressBar: 0..1 fraction (<0 indeterminate)\n```"]
+    pub progress: f64 => omitted_finite("progress", "crate::json::is_zero");
+#[doc = "```text\nplot: 2D scientific chart payload\n```"]
+    pub plot: Option<std::boxed::Box<crate::wire::PanelPlotSpec>> => omitted("plot", "Option::is_none");
+#[doc = "```text\ncanvas2d: 2D scalar raster or SVG schematic\n```"]
+    pub canvas: Option<std::boxed::Box<crate::wire::PanelCanvas2DSpec>> => omitted("canvas", "Option::is_none");
+#[doc = "```text\nlogView: initial console lines\n```"]
+    pub log_lines: Option<Vec<crate::wire::LogLineSpec>> => omitted("logLines", "crate::json::slice_is_empty");
+#[doc = "```text\nlogView: ring-buffer line cap\n```"]
+    pub max_log_lines: i64 => omitted("maxLogLines", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPanelFooterSpec declares the pinned 44px bottom action bar of a dockable inspector\n(Primary CTA, Secondary Reset/Cancel, optional \"+\" Apply-and-New, and \"?\" Help).\n```"]
+pub struct PanelFooterSpec {
+    pub primary_label: String => omitted("primaryLabel", "crate::json::is_zero");
+    pub primary_command_id: String => omitted("primaryCommandId", "crate::json::is_zero");
+    pub primary_disabled: bool => omitted("primaryDisabled", "crate::json::is_zero");
+    pub secondary_label: String => omitted("secondaryLabel", "crate::json::is_zero");
+    pub secondary_command_id: String => omitted("secondaryCommandId", "crate::json::is_zero");
+    pub apply_new_command_id: String => omitted("applyNewCommandId", "crate::json::is_zero");
+    pub help_context_id: String => omitted("helpContextId", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPanelPlotSpec declares a host-rendered 2D scientific chart ([types.PanelPlot]) for\nsolver convergence histories, frequency responses, RF waveforms, B-H curves, and sweeps.\nThe Value of the plot control is the key of the selected point (\"\" ⇒ no selection); see\n[PlotSeriesSpec] for the keys.\n```"]
+pub struct PanelPlotSpec {
+    pub title: String => omitted("title", "crate::json::is_zero");
+    pub x_axis: crate::wire::PlotAxisSpec => required("xAxis");
+    pub y_axis: crate::wire::PlotAxisSpec => required("yAxis");
+    pub series: Option<Vec<crate::wire::PlotSeriesSpec>> => omitted("series", "crate::json::slice_is_empty");
+    pub reference_lines: Option<Vec<crate::wire::PlotReferenceLine>> => omitted("referenceLines", "crate::json::slice_is_empty");
+    pub height_px: i64 => omitted("heightPx", "crate::json::is_zero");
+    pub allow_export: bool => omitted("allowExport", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPanelReferenceRow is one row of a referenceList control: a host geometry selection\nreference plus an optional display label (the host derives one, e.g. \"Face3\", when empty).\n```"]
+pub struct PanelReferenceRow {
+    pub ref_: String => required("ref");
+    pub label: String => omitted("label", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPanelReferencesChangedEvent is the push event (type [EventPanelReferencesChanged]) fired when a\nreferenceList control's rows change — by the user's Add-from-selection / per-row Remove or by\n[MethodDockableWindowsSetReferences]. Refs is the FULL new set (bulk-state, matching the rest of\nthe panel model); Action is \"add\"/\"remove\" for diagnostics only.\n```"]
+pub struct PanelReferencesChangedEvent {
+#[doc = "```text\nalways EventPanelReferencesChanged\n```"]
+    pub type_: String => required("type");
+    pub window_id: String => required("windowId");
+    pub control_id: String => required("controlId");
+    pub refs: Option<Vec<String>> => required("refs");
+    pub action: String => omitted("action", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nPanelValueChangedEvent is the push event (type [EventPanelValueChanged]) fired when the\nuser edits an editable control of an add-in dockable window (M05-F03). It carries the\nowning window's id, the control's id, and the control's new Value — the add-in updates its\nmodel from it (and may re-Set the window to refresh derived labels). This is the editable-\npanel counterpart of CommandStartedEvent (which still observes button clicks). A click on a\ntree node, a table row, or a plot point pushes it too, with Value = the node's ID, the row's Key,\nor the point's key. A value that the add-in sets itself pushes no event.\n```"]
+pub struct PanelValueChangedEvent {
+#[doc = "```text\nalways EventPanelValueChanged\n```"]
+    pub type_: String => required("type");
+    pub window_id: String => required("windowId");
+    pub control_id: String => required("controlId");
+    pub value: String => required("value");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterChangedEvent is the JSON shape of an [EventParameterChanged] push event (#148): a\nparameter's expression/value changed on a document. Like the other push events it is delivered\nto an add-in's Notify entry point (ADR-0016) with no request/response method — an add-in matches\non Type and reads the parameter's new state from Parameter (so it need not re-query).\n```"]
+pub struct ParameterChangedEvent {
+#[doc = "```text\nalways EventParameterChanged\n```"]
+    pub type_: String => required("type");
+    pub document: u64 => required("document");
+    pub parameter: crate::wire::ParameterInfo => required("parameter");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterConvertArgs is the request of [MethodParametersConvert]: change the category of the\nparameter named Name to TargetKind — a [oblikovati.org/api/types.ParameterKind] spelling,\n\"user\" | \"model\" | \"reference\". The parameter keeps its identity (name, expression, value,\ntolerance, comment) and dependency edges; converting to \"reference\" makes it read-only. A\nbuilt-in/auto or derived parameter refuses conversion. #1850.\n```"]
+pub struct ParameterConvertArgs {
+    pub name: String => required("name");
+    pub target_kind: String => required("targetKind");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterDetail is the full member-level view of one parameter (response of\n[MethodParametersGetDetail] and of the parameter mutation methods). It embeds\n[ParameterInfo], adding units, presentation, tolerance, the multi-value list,\ncustom-property exposure and the dependency neighborhood. ModelValue is in\ndatabase units; DisplayFormat and ModelValueType carry the wire spellings of\ntypes.ParameterDisplayFormat and types.ModelValueType. Tolerance is nil for\ntext and true/false parameters.\n\nBuiltIn, Renamed and DisabledActionTypes are the read-only introspection\nmembers (#1853): BuiltIn is true for an auto-generated feature-dimension\nparameter (d0, d1, …) versus an API/user-created one — what a converter reads\nto decide whether a model parameter is worth exporting; Renamed is true when a\nmodel parameter was renamed from its generated name; DisabledActionTypes lists\nthe edit actions restricted on the parameter (types.ActionType.Names()).\n```"]
+pub struct ParameterDetail {
+    pub parameter_info: crate::wire::ParameterInfo => raw(flatten, deserialize_with = "crate::json::null_default");
+    pub units: String => omitted("units", "crate::json::is_zero");
+    pub comment: String => omitted("comment", "crate::json::is_zero");
+    pub is_key: bool => omitted("isKey", "crate::json::is_zero");
+    pub visible: bool => required("visible");
+    pub in_use: bool => omitted("inUse", "crate::json::is_zero");
+    pub precision: i64 => required("precision");
+    pub display_format: String => required("displayFormat");
+    pub exposed_as_property: bool => omitted("exposedAsProperty", "crate::json::is_zero");
+    pub built_in: bool => omitted("builtIn", "crate::json::is_zero");
+    pub renamed: bool => omitted("renamed", "crate::json::is_zero");
+    pub disabled_action_types: Option<Vec<String>> => omitted("disabledActionTypes", "crate::json::slice_is_empty");
+    pub model_value: f64 => finite("modelValue");
+    pub model_value_type: String => required("modelValueType");
+    pub tolerance: Option<std::boxed::Box<crate::wire::ToleranceInfo>> => omitted("tolerance", "Option::is_none");
+    pub expression_list: Option<std::boxed::Box<crate::wire::ExpressionListInfo>> => omitted("expressionList", "Option::is_none");
+    pub custom_property_format: Option<std::boxed::Box<crate::wire::CustomPropertyFormatInfo>> => omitted("customPropertyFormat", "Option::is_none");
+    pub driven_by: Option<Vec<String>> => omitted("drivenBy", "crate::json::slice_is_empty");
+    pub dependents: Option<Vec<String>> => omitted("dependents", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterExportResult is the response of [MethodParametersExport]: the\ndocument's user parameters as the documented parameter-set XML.\n```"]
+pub struct ParameterExportResult {
+    pub xml: String => required("xml");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterExpressionListArgs is the request of [MethodParametersSetExpressionList].\nAn empty Expressions clears the list, returning the parameter to single-valued.\n```"]
+pub struct ParameterExpressionListArgs {
+    pub name: String => required("name");
+    pub expressions: Option<Vec<String>> => omitted("expressions", "crate::json::slice_is_empty");
+    pub allow_custom_values: bool => omitted("allowCustomValues", "crate::json::is_zero");
+    pub custom_order: bool => omitted("customOrder", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterGroupAddArgs is the request of [MethodParametersGroupsAdd]. An empty\nDisplayName defaults to the internal name.\n```"]
+pub struct ParameterGroupAddArgs {
+    pub internal_name: String => required("internalName");
+    pub display_name: String => omitted("displayName", "crate::json::is_zero");
+    pub client_id: String => omitted("clientId", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterGroupDeleteArgs is the request of [MethodParametersGroupsDelete].\nDeleteParameters opts into the cascade that also deletes the member\nparameters; without it only the group goes, the members stay.\n```"]
+pub struct ParameterGroupDeleteArgs {
+    pub internal_name: String => required("internalName");
+    pub delete_parameters: bool => omitted("deleteParameters", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterGroupDisplayNameArgs is the request of\n[MethodParametersGroupsSetDisplayName]: the group's editable display name.\nThe internal name can never change.\n```"]
+pub struct ParameterGroupDisplayNameArgs {
+    pub internal_name: String => required("internalName");
+    pub display_name: String => required("displayName");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterGroupInfo is the JSON shape of one custom parameter group: the\nimmutable internal name that identifies it, the editable display name, the\nowning client id (add-in provenance, empty for user-created groups), and the\nmember parameter names in collection order.\n```"]
+pub struct ParameterGroupInfo {
+    pub internal_name: String => required("internalName");
+    pub display_name: String => required("displayName");
+    pub client_id: String => omitted("clientId", "crate::json::is_zero");
+    pub members: Option<Vec<String>> => omitted("members", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nParameterGroupMemberArgs is the request of [MethodParametersGroupsAddMember]\n/ [MethodParametersGroupsRemoveMember]: one parameter (by name) and the group\nit joins or leaves.\n```"]
+pub struct ParameterGroupMemberArgs {
+    pub internal_name: String => required("internalName");
+    pub parameter: String => required("parameter");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nParameterImportArgs is the request of [MethodParametersImport]: a\nparameter-set XML document. Import validates names, expressions, and units\nbefore touching the model and rejects the whole set naming the offending\nentry.\n```"]
 pub struct ParameterImportArgs {
     pub xml: String => required("xml");
@@ -232,232 +460,5 @@ pub struct PatternInfo {
     pub kind: String => required("kind");
     pub suppression: String => required("suppression");
     pub elements: Option<Vec<crate::wire::PatternElementInfo>> => required("elements");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPatternListResult is the reply of [MethodAssemblyPatternList]: every persistent pattern in\nthe active assembly.\n```"]
-pub struct PatternListResult {
-    pub patterns: Option<Vec<crate::wire::PatternInfo>> => required("patterns");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPlaceByDefinitionArgs is the request of [MethodAssemblyPlaceByDefinition]: place another\ninstance of the component that occurrence Source (by session id) already instances, under\nName at Transform — reusing the shared definition without re-resolving a document.\n```"]
-pub struct PlaceByDefinitionArgs {
-    pub source: u64 => required("source");
-    pub name: String => required("name");
-    pub transform: crate::types::Matrix => raw(rename = "transform");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPlaceByDefinitionBatchArgs is the request of [MethodAssemblyPlaceByDefinitionBatch]: place MANY\ninstances of the component Source already instances, in one call. Placing copies one at a time\nbumps the assembly's geometry version per call, so a live host recomputes/re-tessellates per\nplacement — batching collapses that to a single recompute, the difference between minutes and\nseconds for a large (e.g. 10k-fastener) assembly.\n```"]
-pub struct PlaceByDefinitionBatchArgs {
-    pub source: u64 => required("source");
-    pub placements: Option<Vec<crate::wire::BatchPlacement>> => required("placements");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPlaceByDefinitionBatchResult is the response of [MethodAssemblyPlaceByDefinitionBatch]: the new\noccurrences in placement order.\n```"]
-pub struct PlaceByDefinitionBatchResult {
-    pub occurrences: Option<Vec<crate::wire::OccurrenceInfo>> => required("occurrences");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPlaceOccurrenceArgs is the request of [MethodAssemblyPlace]: place the component held by\nthe open Document (by document id) into the active assembly under Name at Transform. The\ndocument's content is shared (the flyweight), so every placement tracks its edits. The\ndocument must be an open part or assembly, not a drawing or reference stub.\n```"]
-pub struct PlaceOccurrenceArgs {
-    pub document: u64 => required("document");
-    pub name: String => required("name");
-    pub transform: crate::types::Matrix => raw(rename = "transform");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPlanSketchMoveArgs requests a read-only move plan for entities in the active document.\nSketchIndex is the sketch index; Entities is a nonempty set of unique session\nIDs in that sketch; Vector is exactly two finite values in cm.\nBoth policies are required. Empty, unknown or unsupported policies are errors.\nThe host must not substitute the legacy sketch.transform operation.\n```"]
-pub struct PlanSketchMoveArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub entities: Option<Vec<u64>> => required("entities");
-    pub vector: Option<Vec<f64>> => finite("vector");
-    pub dimension_policy: crate::types::SketchMoveDimensionPolicy => required("dimensionPolicy");
-    pub geometric_policy: crate::types::SketchMoveGeometricPolicy => required("geometricPolicy");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPlanSketchMoveResult reports every proposed constraint change without editing.\nToken is nonempty, opaque, one-use, scoped to this session, document, sketch,\nrequest and exact document state, and expires within a bounded host lifetime.\nDimensions and Geometric list all proposed changes, including indirect effects;\neach index occurs at most once in its list. Hosts send empty arrays when there\nare none. Under a Prompt policy, each change of that kind requires approval.\nA Never policy cannot produce a change in its category. The result must satisfy all\nretained constraints. A host must refuse a plan it cannot describe, solve,\nor preserve; it must not move geometry or change history in planning.\n```"]
-pub struct PlanSketchMoveResult {
-    pub token: String => required("token");
-    pub dimensions: Option<Vec<crate::wire::SketchMoveDimensionChange>> => required("dimensions");
-    pub geometric: Option<Vec<crate::wire::SketchMoveGeometricChange>> => required("geometric");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPlateInfo is one developed flat plate — a connected flat region of a (possibly multi-body)\nsheet-metal part: its index, and its extents/area under the active orientation (database\nunits cm; cm²).\n```"]
-pub struct PlateInfo {
-    pub index: i64 => required("index");
-    pub length: f64 => finite("length");
-    pub width: f64 => finite("width");
-    pub area: f64 => finite("area");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPlatesResult is the reply of listPlates: the developed flat's plates (one per connected\nregion).\n```"]
-pub struct PlatesResult {
-    pub plates: Option<Vec<crate::wire::PlateInfo>> => required("plates");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPlotAxisSpec configures one axis of a [PanelPlotSpec] 2D scientific chart.\n```"]
-pub struct PlotAxisSpec {
-    pub label: String => omitted("label", "crate::json::is_zero");
-    pub unit: String => omitted("unit", "crate::json::is_zero");
-    pub scale: crate::types::PlotAxisScale => omitted("scale", "crate::json::is_zero");
-    pub min: Option<std::boxed::Box<f64>> => omitted_finite("min", "Option::is_none");
-    pub max: Option<std::boxed::Box<f64>> => omitted_finite("max", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPlotReferenceLine draws a dashed threshold or target marker across a 2D plot (\"x\" or \"y\").\n```"]
-pub struct PlotReferenceLine {
-    pub axis: String => required("axis");
-    pub value: f64 => finite("value");
-    pub label: String => omitted("label", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPlotSeriesSpec is one 2D data series inside a [PanelPlotSpec]. YLow and YHigh supply the\nlower and upper bounds when Kind is [types.PlotSeriesErrorBand] (e.g. UQ confidence bands).\n\nKeys makes the points selectable (Oblikovati/Oblikovati#4412). It has one stable identifier for\neach point of X, or it is empty. A click on a point with a key pushes a [PanelValueChangedEvent]\nwhose Value is that key, as for a table row. A point with an empty key, or a series without Keys,\nis not selectable. The same key in two series names the same item, and the host shows both points\nas selected. The host refuses a series that [PlotSeriesSpec.Validate] refuses.\n```"]
-pub struct PlotSeriesSpec {
-    pub id: String => required("id");
-    pub label: String => omitted("label", "crate::json::is_zero");
-    pub kind: crate::types::PlotSeriesKind => omitted("kind", "crate::json::is_zero");
-    pub x: Option<Vec<f64>> => omitted_finite("x", "crate::json::slice_is_empty");
-    pub y: Option<Vec<f64>> => omitted_finite("y", "crate::json::slice_is_empty");
-    pub y_low: Option<Vec<f64>> => omitted_finite("yLow", "crate::json::slice_is_empty");
-    pub y_high: Option<Vec<f64>> => omitted_finite("yHigh", "crate::json::slice_is_empty");
-    pub keys: Option<Vec<String>> => omitted("keys", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPointCloudCropArgs names one crop on a cloud — the request of [MethodPointCloudsDeleteCrop].\n```"]
-pub struct PointCloudCropArgs {
-    pub cloud: String => required("cloud");
-    pub crop: String => required("crop");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPointCloudCropInfo is one crop volume: the owning cloud, the crop name, whether it is active,\nand its model-space box corners.\n```"]
-pub struct PointCloudCropInfo {
-    pub cloud: String => required("cloud");
-    pub crop: String => required("crop");
-    pub active: bool => required("active");
-    pub min: crate::types::Point => raw(rename = "min");
-    pub max: crate::types::Point => raw(rename = "max");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPointCloudInfo is one attached cloud's state. Transform is the cloud→model placement; Scale is\nthe uniform cloud→model factor. TotalPointCount is the scan's size; DisplayedPointCount is how\nmany render after MaximumPointCount is applied (0 = unbounded). DisplayMode is how the cloud is\ncoloured in the viewport (#645).\n```"]
-pub struct PointCloudInfo {
-    pub name: String => required("name");
-    pub source: String => omitted("source", "crate::json::is_zero");
-    pub visible: bool => required("visible");
-    pub display_mode: crate::types::PointCloudDisplayMode => required("displayMode");
-    pub scale: f64 => finite("scale");
-    pub transform: crate::types::Matrix => raw(rename = "transform");
-    pub total_point_count: i64 => required("totalPointCount");
-    pub displayed_point_count: i64 => required("displayedPointCount");
-    pub maximum_point_count: i64 => omitted("maximumPointCount", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPointCloudNameArgs names a single cloud — the request of [MethodPointCloudsGet] and\n[MethodPointCloudsDelete].\n```"]
-pub struct PointCloudNameArgs {
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPointCloudSpaceArgs is the request of [MethodPointCloudsToModelSpace] /\n[MethodPointCloudsFromModelSpace]: a point to map between cloud and model space.\n```"]
-pub struct PointCloudSpaceArgs {
-    pub name: String => required("name");
-    pub point: crate::types::Point => raw(rename = "point");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPointCloudSpaceResult is the response of the space-conversion methods: the mapped point. OK is\nfalse from fromModelSpace when the cloud's placement is non-invertible.\n```"]
-pub struct PointCloudSpaceResult {
-    pub point: crate::types::Point => raw(rename = "point");
-    pub ok: bool => required("ok");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPositionalInfo is one positional representation: its identity and the count of constraint/\njoint value overrides it carries.\n```"]
-pub struct PositionalInfo {
-    pub representation_info: crate::wire::RepresentationInfo => raw(flatten, deserialize_with = "crate::json::null_default");
-    pub override_count: i64 => omitted("overrideCount", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct PositionalResult {
-    pub representation: crate::wire::PositionalInfo => required("representation");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct PositionalsResult {
-    pub representations: Option<Vec<crate::wire::PositionalInfo>> => required("representations");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPressKeyArgs is the request of [MethodViewportKey]: a key to deliver to the running command.\n\nKey is the key's name — \"Escape\", \"Enter\", \"Delete\" — matching what the host's own input layer\nreports. Escape and Enter are the two that matter most: they are how a variable-length command\n(a continuous line chain, a spline) says it is finished.\n```"]
-pub struct PressKeyArgs {
-    pub key: String => required("key");
-    pub shift: bool => omitted("shift", "crate::json::is_zero");
-    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
-    pub alt: bool => omitted("alt", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nPressKeyResult is the response of [MethodViewportKey]: the command still running after the key,\nempty when the key ended it.\n```"]
-pub struct PressKeyResult {
-    pub active_tool: String => required("activeTool");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProblemEntityInfo is one offending entity of a failed validity check.\n```"]
-pub struct ProblemEntityInfo {
-    pub kind: String => required("kind");
-    pub key: String => required("key");
-    pub transient_key: u64 => required("transientKey");
-    pub issue: String => required("issue");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nProfile3DInfo is one enumerated profile from [MethodSketch3DProfiles]: a closed, planar\nloop of the 3D sketch. Index feeds a planar-section feature; Area is the enclosed area\n(model cm²); Normal is the loop plane's unit normal [x,y,z]; Vertices is the number of\nloop vertices.\n```"]
-pub struct Profile3DInfo {
-    pub index: i64 => required("index");
-    pub area: f64 => finite("area");
-    pub normal: Option<Vec<f64>> => finite("normal");
-    pub vertices: i64 => required("vertices");
 }
 }

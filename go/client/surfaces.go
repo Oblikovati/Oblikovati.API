@@ -25,3 +25,19 @@ func (s Surfaces) SetPatchPrecision(args wire.SetPatchPrecisionArgs) (wire.Patch
 func (s Surfaces) GetPatchPrecision(args wire.GetPatchPrecisionArgs) (wire.PatchPrecisionResult, error) {
 	return call[wire.PatchPrecisionResult](s.c, wire.MethodSurfacesGetPatchPrecision, args)
 }
+
+// SetVisualOrientation turns the shown front of faces; the geometry does not change.
+//
+// mcp:tool surfaces_set_visual_orientation
+// mcp:summary Turn the shown front side of surfaces (mode "reverse"|"clear"|"towardDirection"|"awayFromDirection"|"unify"); the geometry does not change.
+func (s Surfaces) SetVisualOrientation(args wire.SetVisualOrientationArgs) (wire.VisualOrientationResult, error) {
+	return call[wire.VisualOrientationResult](s.c, wire.MethodSurfacesSetVisualOrientation, args)
+}
+
+// GetVisualOrientation reads the shown front of faces.
+//
+// mcp:tool surfaces_get_visual_orientation
+// mcp:summary Read the shown front side (visualFlip, normal) of surfaces.
+func (s Surfaces) GetVisualOrientation(args wire.GetVisualOrientationArgs) (wire.VisualOrientationResult, error) {
+	return call[wire.VisualOrientationResult](s.c, wire.MethodSurfacesGetVisualOrientation, args)
+}

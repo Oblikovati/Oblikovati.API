@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityBodyWires(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyWires})
+	checkGoGroup(t, c, "Body", "Wires")
+}
+
+func TestRustParityBrowserDeletePane(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrowserDeletePane})
+	checkGoGroup(t, c, "Browser", "DeletePane")
+}
+
+func TestRustParityBrowserListPanes(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrowserListPanes})
+	checkGoGroup(t, c, "Browser", "ListPanes")
+}
+
+func TestRustParityBrowserSetPane(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrowserSetPane})
+	checkGoGroup(t, c, "Browser", "SetPane")
+}
+
 func TestRustParityClientApplicationsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodClientAppsList})
 	checkGoGroup(t, c, "ClientApplications", "List")
@@ -137,24 +157,4 @@ func TestRustParityConstrainGlyphVisibility(t *testing.T) {
 func TestRustParityConstrainSetAllGlyphsVisible(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchSetAllConstraintGlyphsVisibility})
 	checkGoGroup(t, c, "Constrain", "SetAllGlyphsVisible")
-}
-
-func TestRustParityConstrainSetGlyphVisible(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchSetConstraintGlyphVisibility})
-	checkGoGroup(t, c, "Constrain", "SetGlyphVisible")
-}
-
-func TestRustParityConstructionPlaneGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodConstructionPlaneGet})
-	checkGoGroup(t, c, "ConstructionPlane", "Get")
-}
-
-func TestRustParityConstructionPlaneSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodConstructionPlaneSet})
-	checkGoGroup(t, c, "ConstructionPlane", "Set")
-}
-
-func TestRustParityContactSetsAddMember(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodContactSetsAddMember})
-	checkGoGroup(t, c, "ContactSets", "AddMember")
 }

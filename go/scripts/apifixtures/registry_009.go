@@ -9,6 +9,15 @@ import (
 )
 
 var fixtureGroup9 = []fixtureType{
+	{"wire.BrepImprintResult", reflect.TypeFor[wire.BrepImprintResult]()},
+	{"wire.BrepListResult", reflect.TypeFor[wire.BrepListResult]()},
+	{"wire.BrepOffsetFacesArgs", reflect.TypeFor[wire.BrepOffsetFacesArgs]()},
+	{"wire.BrepRuledSurfaceArgs", reflect.TypeFor[wire.BrepRuledSurfaceArgs]()},
+	{"wire.BrepSectionArgs", reflect.TypeFor[wire.BrepSectionArgs]()},
+	{"wire.BrepSilhouetteArgs", reflect.TypeFor[wire.BrepSilhouetteArgs]()},
+	{"wire.BrepSplitFacesArgs", reflect.TypeFor[wire.BrepSplitFacesArgs]()},
+	{"wire.BrepSplitFacesResult", reflect.TypeFor[wire.BrepSplitFacesResult]()},
+	{"wire.BrepStitchArgs", reflect.TypeFor[wire.BrepStitchArgs]()},
 	{"wire.BrepToDefinitionArgs", reflect.TypeFor[wire.BrepToDefinitionArgs]()},
 	{"wire.BrepToDefinitionResult", reflect.TypeFor[wire.BrepToDefinitionResult]()},
 	{"wire.BrepTransformArgs", reflect.TypeFor[wire.BrepTransformArgs]()},
@@ -19,6 +28,7 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.BrowserNodeEvent", reflect.TypeFor[wire.BrowserNodeEvent]()},
 	{"wire.BrowserNodeSpec", reflect.TypeFor[wire.BrowserNodeSpec]()},
 	{"wire.BrowserPaneSpec", reflect.TypeFor[wire.BrowserPaneSpec]()},
+	{"wire.BuiltTolerances", reflect.TypeFor[wire.BuiltTolerances]()},
 	{"wire.CageCheckArgs", reflect.TypeFor[wire.CageCheckArgs]()},
 	{"wire.CageCheckCount", reflect.TypeFor[wire.CageCheckCount]()},
 	{"wire.CageCheckResult", reflect.TypeFor[wire.CageCheckResult]()},
@@ -79,14 +89,4 @@ var fixtureGroup9 = []fixtureType{
 	{"wire.CompatibleUnitsResult", reflect.TypeFor[wire.CompatibleUnitsResult]()},
 	{"wire.Constraint3DInfo", reflect.TypeFor[wire.Constraint3DInfo]()},
 	{"wire.ConstraintEventPayload", reflect.TypeFor[wire.ConstraintEventPayload]()},
-	{"wire.ConstraintGeomRef", reflect.TypeFor[wire.ConstraintGeomRef]()},
-	{"wire.ConstraintGlyphVisibilityArgs", reflect.TypeFor[wire.ConstraintGlyphVisibilityArgs]()},
-	{"wire.ConstraintGlyphsVisibilityArgs", reflect.TypeFor[wire.ConstraintGlyphsVisibilityArgs]()},
-	{"wire.ConstraintGlyphsVisibilityResult", reflect.TypeFor[wire.ConstraintGlyphsVisibilityResult]()},
-	{"wire.ConstraintInfo", reflect.TypeFor[wire.ConstraintInfo]()},
-	{"wire.ConstraintLimits", reflect.TypeFor[wire.ConstraintLimits]()},
-	{"wire.ConstraintResult", reflect.TypeFor[wire.ConstraintResult]()},
-	{"wire.ConstraintStatusResult", reflect.TypeFor[wire.ConstraintStatusResult]()},
-	{"wire.ConstraintsResult", reflect.TypeFor[wire.ConstraintsResult]()},
-	{"wire.ConstructionPlaneGetArgs", reflect.TypeFor[wire.ConstructionPlaneGetArgs]()},
 }

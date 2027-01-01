@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityGraphicsSetVisible(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsSetVisible})
+	checkGoGroup(t, c, "Graphics", "SetVisible")
+}
+
+func TestRustParityGraphicsUpdateScalars(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientGraphicsUpdateScalars})
+	checkGoGroup(t, c, "Graphics", "UpdateScalars")
+}
+
+func TestRustParityHelpDisplay(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodHelpDisplay})
+	checkGoGroup(t, c, "Help", "Display")
+}
+
+func TestRustParityHelpLanguageInfo(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLanguageInfo})
+	checkGoGroup(t, c, "Help", "LanguageInfo")
+}
+
+func TestRustParityHelpPath(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodHelpPath})
+	checkGoGroup(t, c, "Help", "Path")
+}
+
 func TestRustParityHelpRegisterContext(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodHelpRegisterContext})
 	checkGoGroup(t, c, "Help", "RegisterContext")
@@ -132,29 +157,4 @@ func TestRustParityLightingLights(t *testing.T) {
 func TestRustParityLightingListStyles(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodLightingListStyles})
 	checkGoGroup(t, c, "Lighting", "ListStyles")
-}
-
-func TestRustParityLightingSetLight(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLightingSetLight})
-	checkGoGroup(t, c, "Lighting", "SetLight")
-}
-
-func TestRustParityLightingSetStyle(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLightingSetStyle})
-	checkGoGroup(t, c, "Lighting", "SetStyle")
-}
-
-func TestRustParityLightingStyle(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLightingGetStyle})
-	checkGoGroup(t, c, "Lighting", "Style")
-}
-
-func TestRustParityLocatorsAdd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLocatorsAdd})
-	checkGoGroup(t, c, "Locators", "Add")
-}
-
-func TestRustParityLocatorsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodLocatorsDelete})
-	checkGoGroup(t, c, "Locators", "Delete")
 }

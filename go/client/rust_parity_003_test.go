@@ -154,7 +154,7 @@ func TestRustParityAttributesSetOn(t *testing.T) {
 	checkGoGroup(t, c, "Attributes", "SetOn")
 }
 
-func TestRustParityBodyBindTransientKey(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyBindTransientKey})
-	checkGoGroup(t, c, "Body", "BindTransientKey")
+func TestRustParityBlendCurvesPointAt(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBlendCurvePointAt})
+	checkGoGroup(t, c, "BlendCurves", "PointAt")
 }

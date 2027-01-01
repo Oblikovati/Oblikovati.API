@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingAnnotationsAddCoGMarker(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddCoG})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddCoGMarker")
+}
+
+func TestRustParityDrawingAnnotationsAddCustomTable(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddCustomTable})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddCustomTable")
+}
+
+func TestRustParityDrawingAnnotationsAddDatumFeature(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddDatum})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddDatumFeature")
+}
+
+func TestRustParityDrawingAnnotationsAddFeatureControlFrame(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddFCF})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddFeatureControlFrame")
+}
+
 func TestRustParityDrawingAnnotationsAddHoleNotes(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddHoleNotes})
 	checkGoGroup(t, c, "DrawingAnnotations", "AddHoleNotes")
@@ -137,24 +157,4 @@ func TestRustParityDrawingDimensionsSetTextStyle(t *testing.T) {
 func TestRustParityDrawingDimensionsSetTolerance(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsSetTolerance})
 	checkGoGroup(t, c, "DrawingDimensions", "SetTolerance")
-}
-
-func TestRustParityDrawingEditSheet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingEditSheet})
-	checkGoGroup(t, c, "Drawing", "EditSheet")
-}
-
-func TestRustParityDrawingExportDXF(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingExportDXF})
-	checkGoGroup(t, c, "Drawing", "ExportDXF")
-}
-
-func TestRustParityDrawingListSheets(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingListSheets})
-	checkGoGroup(t, c, "Drawing", "ListSheets")
-}
-
-func TestRustParityDrawingPasteSheet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingPasteSheet})
-	checkGoGroup(t, c, "Drawing", "PasteSheet")
 }

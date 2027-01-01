@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityLightingSetLight(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLightingSetLight})
+	checkGoGroup(t, c, "Lighting", "SetLight")
+}
+
+func TestRustParityLightingSetStyle(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLightingSetStyle})
+	checkGoGroup(t, c, "Lighting", "SetStyle")
+}
+
+func TestRustParityLightingStyle(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLightingGetStyle})
+	checkGoGroup(t, c, "Lighting", "Style")
+}
+
+func TestRustParityLocatorsAdd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLocatorsAdd})
+	checkGoGroup(t, c, "Locators", "Add")
+}
+
+func TestRustParityLocatorsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLocatorsDelete})
+	checkGoGroup(t, c, "Locators", "Delete")
+}
+
 func TestRustParityLocatorsEdit(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodLocatorsEdit})
 	checkGoGroup(t, c, "Locators", "Edit")
@@ -132,29 +157,4 @@ func TestRustParityModelAddHighlightItems(t *testing.T) {
 func TestRustParityModelClearSelection(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelClearSelection})
 	checkGoGroup(t, c, "Model", "ClearSelection")
-}
-
-func TestRustParityModelCreateHighlightSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelHighlightSetCreate})
-	checkGoGroup(t, c, "Model", "CreateHighlightSet")
-}
-
-func TestRustParityModelDeleteHighlightSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelHighlightSetDelete})
-	checkGoGroup(t, c, "Model", "DeleteHighlightSet")
-}
-
-func TestRustParityModelDeselect(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelDeselect})
-	checkGoGroup(t, c, "Model", "Deselect")
-}
-
-func TestRustParityModelHighlightSets(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelHighlightSetList})
-	checkGoGroup(t, c, "Model", "HighlightSets")
-}
-
-func TestRustParityModelReferenceKeys(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelReferenceKeys})
-	checkGoGroup(t, c, "Model", "ReferenceKeys")
 }

@@ -62,6 +62,16 @@ impl<T: super::Caller> Freeform<'_, T> {
             .invoke(crate::wire::METHOD_FREEFORM_MOVE_VERTICES, Some(args))
     }
 
+    /// Call `MethodFreeformSetCageVisible` with the canonical request and response types.
+    /// Example: `client.freeform().set_cage_visible(&args)`.
+    pub fn set_cage_visible(
+        &self,
+        args: &crate::wire::SetCageVisibleArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_FREEFORM_SET_CAGE_VISIBLE, Some(args))
+    }
+
     /// Call `MethodFreeformSetLevel` with the canonical request and response types.
     /// Example: `client.freeform().set_level(&args)`.
     pub fn set_level(

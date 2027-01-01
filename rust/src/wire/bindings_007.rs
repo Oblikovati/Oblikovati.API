@@ -4,6 +4,101 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nCopySketchArgs is the request of [MethodSketchCopyTo]. SourceIndex/TargetIndex are the\nsketches' indices. EntityIDs selects the source entities to copy (from sketch.entities);\nempty copies the whole sketch's contents. Position (target-plane [x, y] in cm) offsets the\ncopies; absent (nil) copies in place.\n```"]
+pub struct CopySketchArgs {
+    pub source_index: i64 => required("sourceIndex");
+    pub target_index: i64 => required("targetIndex");
+    pub entity_i_ds: Option<Vec<u64>> => omitted("entityIds", "crate::json::slice_is_empty");
+    pub position: Option<Vec<f64>> => omitted_finite("position", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCopySketchResult is the response of [MethodSketchCopyTo]: the session ids of the entities\ncreated in the target sketch, and their count. The geometric constraints and dimensions\nwhose operands lie entirely within the copied set are carried over too — remapped onto the\nclones — while relations that reference geometry outside the set are dropped\n(Oblikovati/Oblikovati#1083). A copied driving dimension mints a fresh\nparameter in the target.\n```"]
+pub struct CopySketchResult {
+    pub created: Option<Vec<u64>> => required("created");
+    pub count: i64 => required("count");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreaseFreeformEdgesArgs is the request of [MethodFreeformCreaseEdges]: set\nthe crease sharpness on the selected cage edges, each addressed by its two\ncage vertex indices. Sharpness runs 0 (smooth) to 1 (fully sharp).\n```"]
+pub struct CreaseFreeformEdgesArgs {
+    pub id: u64 => required("id");
+    pub edges: Option<Vec<[i64; 2]>> => required("edges");
+    pub sharpness: f64 => finite("sharpness");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreateAppearanceArgs creates a custom appearance by copying an existing one under a\nnew name ([MethodAppearancesCreate]), mirroring [DuplicateAssetArgs]'s shape for the\nmaterials.create method.\n```"]
+pub struct CreateAppearanceArgs {
+    pub base_id: String => required("baseId");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreateBlockDefinitionArgs is the request of [MethodSketchBlockDefinitionCreate].\nName must be unique among the part's block definitions. When SourceSketchIndex\nand EntityRefs are set, the definition is created from that selection: the\nreferenced entities (with their defining points) move out of the sketch into\nthe definition and one instance replaces them in place (the interactive\n\"create block from selection\"). Without them, an empty definition is created\nto be populated by later edits.\n```"]
+pub struct CreateBlockDefinitionArgs {
+    pub name: String => required("name");
+    pub source_sketch_index: i64 => omitted("sourceSketchIndex", "crate::json::is_zero");
+    pub entity_refs: Option<Vec<u64>> => omitted("entityRefs", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreateCommandArgs is the request of [MethodCommandsCreate]: an add-in registering a\nribbon button. The host creates a command with this metadata that appears in the\nribbon; clicking it runs no host logic but fires a command-ended event the add-in\nreceives via its Notify entry point and acts on. ID and DisplayName are required; the\nrest place and style the button.\n\nRibbon picks which document ribbon the button lands on (empty ⇒ the Part ribbon);\nEnvironment scopes it to a context (empty/base ⇒ always shown; sketch ⇒ the contextual\nSketch tab). Together with Tab/Category this places a button on a named panel of a named\ntab of a chosen ribbon (e.g. the Draw panel of the Sketch tab of the Part ribbon).\nKind picks the control's behavior (default a one-shot button). A PopupControl\nnames other registered commands in Items: the button opens a menu of them and\neach item runs its own command — the CommandBarPopUp equivalent (M05-F03, #247).\n```"]
+pub struct CreateCommandArgs {
+    pub id: String => required("id");
+    pub display_name: String => required("displayName");
+    pub ribbon: crate::types::RibbonKey => omitted("ribbon", "crate::json::is_zero");
+    pub tab: String => omitted("tab", "crate::json::is_zero");
+    pub category: String => omitted("category", "crate::json::is_zero");
+    pub environment: crate::types::Environment => omitted("environment", "crate::json::is_zero");
+    pub alias: String => omitted("alias", "crate::json::is_zero");
+    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
+#[doc = "```text\nThe progressive tooltip (M05-F09): title heads the hover tip; the expanded\ntext appears after a longer hover.\n```"]
+    pub tooltip_title: String => omitted("tooltipTitle", "crate::json::is_zero");
+    pub tooltip_expanded: String => omitted("tooltipExpanded", "crate::json::is_zero");
+    pub icon: String => omitted("icon", "crate::json::is_zero");
+#[doc = "```text\nIconSVG lets an add-in ship its own button glyph as inline SVG markup instead of\nreferencing a host-bundled Icon key — so an add-in is not limited to the icons the\nhost happens to embed. When set it takes precedence over Icon. The markup should\nfollow the host's glyph conventions: a square (24×24) viewBox and the theme's sentinel\npaints (the outline, a fill role, and an accent role), which the host recolours per\ntheme. Oversized markup is rejected by the host. (Oblikovati#671)\n```"]
+    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
+    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
+    pub button_style: crate::types::ButtonStyle => omitted("buttonStyle", "crate::json::is_zero");
+    pub kind: crate::types::ControlKind => omitted("kind", "crate::json::is_zero");
+    pub items: Option<Vec<String>> => omitted("items", "crate::json::slice_is_empty");
+    pub placement: crate::types::CommandPlacement => omitted("placement", "crate::json::is_zero");
+    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
+    pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreateContactSetArgs creates a new contact set named Name.\n```"]
+pub struct CreateContactSetArgs {
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreateDocumentArgs is the request of [MethodDocumentsCreate]: the kind\n(part|assembly|drawing|presentation) and the document name.\nSubType, when set, stamps the new document with a REGISTERED flavored subtype\n(documents.registerSubType) whose base type must match Type (M05-F15).\n```"]
+pub struct CreateDocumentArgs {
+    pub type_: String => required("type");
+    pub name: String => required("name");
+    pub sub_type: String => omitted("subType", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCreateHighlightSetArgs is the request of [MethodModelHighlightSetCreate]: a unique Name and a\n\"#rrggbb\" Color. The set starts empty; add references with [MethodModelHighlightSetAddItems].\n```"]
+pub struct CreateHighlightSetArgs {
+    pub name: String => required("name");
+    pub color: String => required("color");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nCreateModelStateArgs creates an inactive model-state member. Assembly family names select\nthe representation used on later activation; part members leave these family names empty.\n```"]
 pub struct CreateModelStateArgs {
     pub name: String => required("name");
@@ -364,102 +459,6 @@ pub struct DeleteDimensionArgs {
 generated_dto! {
 #[doc = "```text\nDeleteDockableWindowArgs is the request of [MethodDockableWindowsDelete].\n```"]
 pub struct DeleteDockableWindowArgs {
-    pub id: String => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteFeatureResult is the response of [MethodFeaturesDelete].\n```"]
-pub struct DeleteFeatureResult {
-    pub id: u64 => required("id");
-    pub deleted: bool => required("deleted");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteJointArgs is the request of [MethodAssemblyJointsDelete]: remove the joint with id ID.\n```"]
-pub struct DeleteJointArgs {
-    pub id: u64 => required("id");
-}
-}
-
-generated_dto! {
-pub struct DeleteOrientationArgs {
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeletePatternArgs is the request of [MethodAssemblyPatternDelete]: delete the whole pattern\n(by id) and remove the occurrences it generated (the seed component stays).\n```"]
-pub struct DeletePatternArgs {
-    pub pattern: u64 => required("pattern");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeletePatternResult is the reply of [MethodAssemblyPatternDelete]: the id of the deleted pattern.\n```"]
-pub struct DeletePatternResult {
-    pub deleted: u64 => required("deleted");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeletePointCloudCropResult is the response of [MethodPointCloudsDeleteCrop].\n```"]
-pub struct DeletePointCloudCropResult {
-    pub crop: String => required("crop");
-    pub deleted: bool => required("deleted");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeletePointCloudResult is the response of [MethodPointCloudsDelete].\n```"]
-pub struct DeletePointCloudResult {
-    pub name: String => required("name");
-    pub deleted: bool => required("deleted");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteSketch3DConstraintArgs is the request of [MethodSketch3DDeleteConstraint]: which\nsketch and which geometric constraint (by index) to remove.\n```"]
-pub struct DeleteSketch3DConstraintArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub constraint_index: i64 => required("constraintIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteSketchDimensionArgs is the request of [MethodSketchDeleteDimension]: which dimension, by its\nindex in the sketch's dimensional-constraint collection, to remove. Deleting a dimension frees\nthe degree of freedom it held and drops its backing parameter with it, so any expression\nreferring to that parameter must be rewritten first. #2017.\n```"]
-pub struct DeleteSketchDimensionArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub dimension_index: i64 => required("dimensionIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteSketchDimensionResult is the response of [MethodSketchDeleteDimension]: the sketch's degrees of\nfreedom after the removal, so a caller can confirm the constraint it dropped was the one holding\nthe DOF it meant to free.\n```"]
-pub struct DeleteSketchDimensionResult {
-    pub dof: i64 => required("dof");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteViewArgs is the request of [MethodDrawingViewsDelete]: the view to remove (deleting a\nbase view also removes the views projected from it).\n```"]
-pub struct DeleteViewArgs {
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteViewBreakArgs is the request of [MethodDrawingViewsDeleteBreak]: remove the break named Break\nfrom View, which then shows the removed band again. Break is one of the view's BreakNames.\n```"]
-pub struct DeleteViewBreakArgs {
-    pub view: String => required("view");
-    pub break_: String => required("break");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nDeleteViewportLegendArgs is the request of [MethodClientGraphicsDeleteLegend].\n```"]
-pub struct DeleteViewportLegendArgs {
     pub id: String => required("id");
 }
 }

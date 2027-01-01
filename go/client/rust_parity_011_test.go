@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingViewsDeleteBreak(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingViewsDeleteBreak})
+	checkGoGroup(t, c, "DrawingViews", "DeleteBreak")
+}
+
+func TestRustParityDrawingViewsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingViewsList})
+	checkGoGroup(t, c, "DrawingViews", "List")
+}
+
+func TestRustParityDrawingViewsRemoveCrop(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingViewsRemoveCrop})
+	checkGoGroup(t, c, "DrawingViews", "RemoveCrop")
+}
+
+func TestRustParityDrawingViewsRotate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingViewsRotate})
+	checkGoGroup(t, c, "DrawingViews", "Rotate")
+}
+
 func TestRustParityDrawingViewsSetDisplay(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingViewsSetDisplay})
 	checkGoGroup(t, c, "DrawingViews", "SetDisplay")
@@ -137,24 +157,4 @@ func TestRustParityFlatPatternDeleteCenterline(t *testing.T) {
 func TestRustParityFlatPatternDeleteOrientation(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodFlatPatternDeleteOrientation})
 	checkGoGroup(t, c, "FlatPattern", "DeleteOrientation")
-}
-
-func TestRustParityFlatPatternEdgesOfType(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFlatPatternEdgesOfType})
-	checkGoGroup(t, c, "FlatPattern", "EdgesOfType")
-}
-
-func TestRustParityFlatPatternFaces(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFlatPatternFaces})
-	checkGoGroup(t, c, "FlatPattern", "Faces")
-}
-
-func TestRustParityFlatPatternGetSettings(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFlatPatternGetSettings})
-	checkGoGroup(t, c, "FlatPattern", "GetSettings")
-}
-
-func TestRustParityFlatPatternListBendOrder(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodFlatPatternListBendOrder})
-	checkGoGroup(t, c, "FlatPattern", "ListBendOrder")
 }

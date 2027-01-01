@@ -4,6 +4,140 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFlatPatternOrientationInfo is one orientation, as reported by listOrientations and returned\nby addOrientation/activateOrientation. AlignmentRotation is in degrees; Length and Width are\nthe flat's extents under this orientation (database units, cm). AlignmentAxis is a topology\nreference key, empty when the orientation uses the part's natural axes.\n```"]
+pub struct FlatPatternOrientationInfo {
+    pub name: String => required("name");
+    pub alignment_type: String => required("alignmentType");
+    pub alignment_rotation: f64 => finite("alignmentRotation");
+    pub alignment_axis: String => omitted("alignmentAxis", "crate::json::is_zero");
+    pub flip_alignment_axis: bool => omitted("flipAlignmentAxis", "crate::json::is_zero");
+    pub flip_base_face: bool => omitted("flipBaseFace", "crate::json::is_zero");
+    pub active: bool => omitted("active", "crate::json::is_zero");
+    pub length: f64 => finite("length");
+    pub width: f64 => finite("width");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlatPatternSettings is the per-document flat-pattern settings. DeferUpdate suppresses the\nautomatic flat-pattern recompute, so a heavy flat is only developed on demand.\n```"]
+pub struct FlatPatternSettings {
+    pub defer_update: bool => required("deferUpdate");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlatPunchInfo is one punch instance in the developed flat — the data a nest, a DXF punch layer\nor a punch note needs (#1963): which punch it came from, where its outline sits and how it is\nturned in the flat, whether it was punched from the front or the back, and how deep it goes.\n\nDepth is only meaningful when HasDepth is set: a through punch has no depth, and reporting one\nas 0 would read as a zero-deep punch rather than a cut clean through.\n```"]
+pub struct FlatPunchInfo {
+    pub id: String => required("id");
+    pub position: crate::types::Point2d => raw(rename = "position");
+    pub angle: f64 => finite("angle");
+    pub direction_up: bool => required("directionUp");
+    pub has_depth: bool => omitted("hasDepth", "crate::json::is_zero");
+    pub depth: f64 => omitted_finite("depth", "crate::json::is_zero");
+    pub outline: Option<Vec<crate::types::Point2d>> => omitted("outline", "crate::json::slice_is_empty");
+#[doc = "```text\nRepresentationType is the punch's flat/drawing representation (PunchRepresentationType, #1968) —\nwhat a punch note or DXF layer draws for it. Empty ⇒ the document default.\n```"]
+    pub representation_type: String => omitted("representationType", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlipWorkPlaneArgs is the request of [MethodWorkPlanesFlipNormal]: reverse the normal of the user\nwork plane at Index (its position in [MethodWorkPlanesList]). The flip is recorded on the\ndefinition and persists across recompute; the plane does not move, only its normal reverses (an\noffset plane keeps its offset sign relative to the new normal). The reference CAD API's WorkPlane.FlipNormal.\n#1851.\n```"]
+pub struct FlipWorkPlaneArgs {
+    pub index: i64 => required("index");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFlipWorkPlaneResult is the response of [MethodWorkPlanesFlipNormal]: the plane's refreshed info\nwith its reversed normal. #1851.\n```"]
+pub struct FlipWorkPlaneResult {
+    pub plane: crate::wire::WorkPlaneInfo => required("plane");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFontFace is one selectable font in the picker: a family + style, its Source (\"embedded\" for\nan application-bundled face, \"system\" for a host-installed one), and — for a system face —\nthe file Path whose bytes are embedded into the document when it is chosen (ADR-0031).\n```"]
+pub struct FontFace {
+    pub family: String => required("family");
+    pub style: String => omitted("style", "crate::json::is_zero");
+#[doc = "```text\n\"embedded\" | \"system\"\n```"]
+    pub source: String => required("source");
+#[doc = "```text\nsystem fonts only: the file to embed on select\n```"]
+    pub path: String => omitted("path", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFormReport tells the form in each direction: \"open\" | \"closed\" | \"periodic\". A curve has only\nthe values of U.\n```"]
+pub struct FormReport {
+    pub u: String => required("u");
+    pub v: String => omitted("v", "crate::json::is_zero");
+    pub spans_u: i64 => required("spansU");
+    pub spans_v: i64 => omitted("spansV", "crate::json::is_zero");
+    pub distinct_cvs_u: i64 => required("distinctCvsU");
+    pub distinct_cvs_v: i64 => omitted("distinctCvsV", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFreeformCageEdge describes one creased edge of a Freeform control cage.\n```"]
+pub struct FreeformCageEdge {
+    pub a: i64 => required("a");
+    pub b: i64 => required("b");
+    pub sharpness: f64 => finite("sharpness");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFreeformCageFace describes one polygonal face of a Freeform control cage by\nordered vertex indices.\n```"]
+pub struct FreeformCageFace {
+    pub vertices: Option<Vec<i64>> => required("vertices");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFreeformConvertToNurbsArgs is the request of [MethodFreeformConvertToNurbs].\nID names the placed Freeform feature; Replace (default false) suppresses the\nsource cage body in favor of the NURBS patches; Name optionally names the\nresulting feature.\n```"]
+pub struct FreeformConvertToNurbsArgs {
+    pub id: u64 => required("id");
+    pub replace: bool => omitted("replace", "crate::json::is_zero");
+    pub name: String => omitted("name", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFreeformConvertToNurbsResult is the response of [MethodFreeformConvertToNurbs].\n```"]
+pub struct FreeformConvertToNurbsResult {
+    pub feature: crate::wire::FeatureDetail => required("feature");
+    pub outputs: crate::wire::FeatureOutputs => required("outputs");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFreeformGetCageArgs is the request of [MethodFreeformGetCage].\n```"]
+pub struct FreeformGetCageArgs {
+    pub id: u64 => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nFreeformGetCageResult is the response of [MethodFreeformGetCage]. Vertex\ncoordinates are [x, y, z] in database units (cm).\n```"]
+pub struct FreeformGetCageResult {
+    pub id: u64 => required("id");
+    pub level: i64 => required("level");
+    pub vertices: Option<Vec<[f64; 3]>> => finite("vertices");
+    pub faces: Option<Vec<crate::wire::FreeformCageFace>> => required("faces");
+    pub creased_edges: Option<Vec<crate::wire::FreeformCageEdge>> => omitted("creasedEdges", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGapCheckReport has the largest error (cm) of a gap, and the places (cm) where the error is\nabove the limit.\n```"]
+pub struct GapCheckReport {
+    pub maximum_error: f64 => finite("maximumError");
+    pub places: Option<Vec<[f64; 3]>> => omitted_finite("places", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nGeneralOptionsView is the \"general\" group: application-level behavior.\n```"]
 pub struct GeneralOptionsView {
     pub startup_action: crate::types::StartupActionType => required("startupAction");
@@ -99,6 +233,14 @@ generated_dto! {
 pub struct GetTextArgs {
     pub sketch_index: i64 => required("sketchIndex");
     pub entity_id: u64 => required("entityId");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nGetVisualOrientationArgs is the request of [MethodSurfacesGetVisualOrientation] (Document 0 ⇒\nactive).\n```"]
+pub struct GetVisualOrientationArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub targets: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => required("targets");
 }
 }
 
@@ -315,144 +457,5 @@ pub struct ImportDXFResult {
     pub is3_d: bool => required("is3D");
     pub entity_count: i64 => required("entityCount");
     pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nImportPDFArgs is the request of [MethodImportPDF]: the host-side path of a vector\n.pdf file and the target work plane for its 2D geometry. Plane names a plane from\nlist_work_planes (e.g. \"XY Plane\", or a user work plane); empty defaults to the\nfirst origin plane. Every page imports onto the same plane (one 2D sketch per page),\nthe PDF page origin mapping onto the plane origin.\n```"]
-pub struct ImportPDFArgs {
-    pub path: String => required("path");
-    pub plane: String => omitted("plane", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nImportPDFResult is the response of [MethodImportPDF]: whether any page landed in a 3D\nsketch (always false for the page-flat PDFs this importer targets, but kept parallel\nto the DWG/DXF results), how many curve entities were added across all pages, and any\nper-page warnings (unsupported operators, skipped text/raster content, or pages that\ncould not be decoded).\n```"]
-pub struct ImportPDFResult {
-    pub is3_d: bool => required("is3D");
-    pub entity_count: i64 => required("entityCount");
-    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nImportRequest is the request of [MethodDocumentsImport]: read the file at Path\n(interpreted as Format — an [oblikovati.org/api/types.ExchangeFormat] string) into the\nactive part as an imported-body feature. Options carries free-form translator knobs\n(e.g. \"weldTolerance\"); unknown keys are ignored.\n```"]
-pub struct ImportRequest {
-    pub path: String => required("path");
-    pub format: String => required("format");
-    pub options: Option<std::collections::BTreeMap<String, String>> => omitted("options", "crate::json::map_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nImportResponse is the reply of [MethodDocumentsImport]: how many bodies were\nimported, whether the (first) body came in as a watertight solid (vs an open\nsurface body), and any non-fatal warnings (non-manifold edges, dropped attributes).\n```"]
-pub struct ImportResponse {
-    pub body_count: i64 => required("bodyCount");
-    pub solid: bool => required("solid");
-    pub warnings: Option<Vec<String>> => omitted("warnings", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nImportStyleLibraryArgs is the request of [MethodStylesImportLibrary]: the path to a style\nlibrary file to load into the cascade.\n```"]
-pub struct ImportStyleLibraryArgs {
-    pub path: String => required("path");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nInPlaceEditLevel is one step from the top assembly to the edited component: the document id of the\nAssembly that contains the component, the component's Occurrence session id and Name there, and the\nDocument id of the component itself.\n```"]
-pub struct InPlaceEditLevel {
-    pub assembly: u64 => required("assembly");
-    pub occurrence: u64 => required("occurrence");
-    pub name: String => required("name");
-    pub document: u64 => required("document");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nInPlaceEditState is the reply of the edit-in-place methods: the Levels from the top assembly to the\nedited component, which is the last one. Levels is empty when the active document is not edited in\nplace. [MethodAssemblyReturnToParent] needs one level or more, and [MethodAssemblyReturnToTop] needs\ntwo or more, because the parent of the first level is the top.\n```"]
-pub struct InPlaceEditState {
-    pub levels: Option<Vec<crate::wire::InPlaceEditLevel>> => required("levels");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nIncludeSketch2DArgs is the request of [MethodSketch3DIncludeSketch]: include geometry of\nan existing 2D sketch into a 3D sketch as associative reference geometry, lifted through\nthe 2D sketch's host plane. SketchIndex is the target 3D sketch; SourceSketchIndex is\nthe source 2D sketch; EntityIDs are the session ids of the 2D points/curves to include.\n```"]
-pub struct IncludeSketch2DArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub source_sketch_index: i64 => required("sourceSketchIndex");
-    pub entity_i_ds: Option<Vec<u64>> => required("entityIDs");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nIncludeSketch3DArgs is the request of [MethodSketch3DInclude]: include referenced part\ngeometry (edges/vertices, by reference key) into a 3D sketch as associative reference\ngeometry. Refs are the reference keys of the part edges/vertices to include.\n```"]
-pub struct IncludeSketch3DArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub refs: Option<Vec<String>> => required("refs");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nIncludeSketch3DResult is the response of [MethodSketch3DInclude]: the session ids of the\ncreated included entities, and whether every reference resolved (Healthy false ⇒ a\nreference was lost, its include skipped).\n```"]
-pub struct IncludeSketch3DResult {
-    pub created: Option<Vec<u64>> => omitted("created", "crate::json::slice_is_empty");
-    pub healthy: bool => required("healthy");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nInferenceOptionsView is the sketch inference configuration: whether point\nand constraint inference run at all, and which constraint family wins when\ntwo could apply (the [oblikovati.org/api/types.ConstraintInferencePriority]\nwire spelling). It is the result of [MethodSketchGetInferenceOptions] and\nthe request of [MethodSketchSetInferenceOptions]; on set, empty Priority\nkeeps the current value.\n```"]
-pub struct InferenceOptionsView {
-    pub infer_enabled: bool => required("inferEnabled");
-    pub constrain_enabled: bool => required("constrainEnabled");
-    pub priority: String => omitted("priority", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nInteractionState is the JSON shape of the host's current interaction status — whether\nthe local user is mid-action — the response of [MethodInteractionState].\n\nIt exists so a collaboration add-in can gate incoming remote edits: applying a remote\nmutation while the local user is dragging a handle or running a tool risks a race in\nthe host's recompute/undo state, so the add-in buffers remote operations while Busy is\ntrue (oblikovati-meeting ADR-0005).\n\nBusy is the single predicate add-ins should branch on (true when an interactive tool or\ncommand is active, or an explicit transaction is open). ActiveCommand/ActiveTool name\nwhat is running, for diagnostics/UI; they are empty when nothing is active.\n```"]
-pub struct InteractionState {
-    pub busy: bool => required("busy");
-    pub active_command: String => omitted("activeCommand", "crate::json::is_zero");
-    pub active_tool: String => omitted("activeTool", "crate::json::is_zero");
-    pub in_transaction: bool => required("inTransaction");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nInterferenceResultInfo is one overlapping pair: the two occurrence ids, the overlap volume\n(cm³), and a representative point inside the overlap.\n```"]
-pub struct InterferenceResultInfo {
-    pub occurrence_a: u64 => required("occurrenceA");
-    pub occurrence_b: u64 => required("occurrenceB");
-    pub volume: f64 => finite("volume");
-    pub center: crate::types::Point => raw(rename = "center");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nResult envelopes.\n```"]
-pub struct InterferenceResultsResult {
-    pub results: Option<Vec<crate::wire::InterferenceResultInfo>> => required("results");
-    pub total_volume: f64 => omitted_finite("totalVolume", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nIsPointInsideArgs is the request of [MethodBodyIsPointInside]. ShellIndex\n(when non-nil) classifies against one shell's bounded region instead of the\nwhole body's material.\n```"]
-pub struct IsPointInsideArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub shell_index: Option<std::boxed::Box<i64>> => omitted("shellIndex", "Option::is_none");
-    pub point: Option<Vec<f64>> => finite("point");
-#[doc = "```text\nOnTolerance is the distance treated as ON the boundary (0 → 1e-6 cm).\n```"]
-    pub on_tolerance: f64 => omitted_finite("onTolerance", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nIsPointInsideResult is the response of [MethodBodyIsPointInside].\n```"]
-pub struct IsPointInsideResult {
-    pub containment: String => required("containment");
 }
 }

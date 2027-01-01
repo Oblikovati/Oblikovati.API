@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityDimensionAddWith(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddDimension})
+	checkGoGroup(t, c, "Dimension", "AddWith")
+}
+
+func TestRustParityDimensionDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchDeleteDimension})
+	checkGoGroup(t, c, "Dimension", "Delete")
+}
+
+func TestRustParityDimensionMove(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchMoveDimension})
+	checkGoGroup(t, c, "Dimension", "Move")
+}
+
+func TestRustParityDisplayOptions(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDisplayGetOptions})
+	checkGoGroup(t, c, "Display", "Options")
+}
+
 func TestRustParityDisplaySetOptions(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDisplaySetOptions})
 	checkGoGroup(t, c, "Display", "SetOptions")
@@ -137,24 +157,4 @@ func TestRustParityDocumentsGetSketchSettings(t *testing.T) {
 func TestRustParityDocumentsGetUnits(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDocumentsGetUnits})
 	checkGoGroup(t, c, "Documents", "GetUnits")
-}
-
-func TestRustParityDocumentsHasInterest(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsHasInterest})
-	checkGoGroup(t, c, "Documents", "HasInterest")
-}
-
-func TestRustParityDocumentsImport(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsImport})
-	checkGoGroup(t, c, "Documents", "Import")
-}
-
-func TestRustParityDocumentsInterests(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsListInterests})
-	checkGoGroup(t, c, "Documents", "Interests")
-}
-
-func TestRustParityDocumentsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDocumentsList})
-	checkGoGroup(t, c, "Documents", "List")
 }

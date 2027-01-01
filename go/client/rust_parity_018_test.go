@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityProgressEnd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodProgressEnd})
+	checkGoGroup(t, c, "Progress", "End")
+}
+
+func TestRustParityProgressUpdate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodProgressUpdate})
+	checkGoGroup(t, c, "Progress", "Update")
+}
+
+func TestRustParityRibbonEnvironments(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIListEnvironments})
+	checkGoGroup(t, c, "Ribbon", "Environments")
+}
+
+func TestRustParityRibbonList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodRibbonList})
+	checkGoGroup(t, c, "Ribbon", "List")
+}
+
+func TestRustParityScriptsRun(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodScriptRun})
+	checkGoGroup(t, c, "Scripts", "Run")
+}
+
 func TestRustParitySheetMetalBendAllowance(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSheetMetalBendAllowance})
 	checkGoGroup(t, c, "SheetMetal", "BendAllowance")
@@ -132,29 +157,4 @@ func TestRustParitySketch3DList(t *testing.T) {
 func TestRustParitySketch3DPaths(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketch3DPaths})
 	checkGoGroup(t, c, "Sketch3D", "Paths")
-}
-
-func TestRustParitySketch3DProfiles(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DProfiles})
-	checkGoGroup(t, c, "Sketch3D", "Profiles")
-}
-
-func TestRustParitySketch3DReferenceKey(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DReferenceKey})
-	checkGoGroup(t, c, "Sketch3D", "ReferenceKey")
-}
-
-func TestRustParitySketch3DRegionProperties(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DRegionProperties})
-	checkGoGroup(t, c, "Sketch3D", "RegionProperties")
-}
-
-func TestRustParitySketch3DSetProperty(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DSetProperty})
-	checkGoGroup(t, c, "Sketch3D", "SetProperty")
-}
-
-func TestRustParitySketch3DSetSplineHandle(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DSetSplineHandle})
-	checkGoGroup(t, c, "Sketch3D", "SetSplineHandle")
 }

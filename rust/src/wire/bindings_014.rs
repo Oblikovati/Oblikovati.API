@@ -4,6 +4,156 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nListDimensionsResult is the response of [MethodSketchDimensions].\n```"]
+pub struct ListDimensionsResult {
+    pub dimensions: Option<Vec<crate::wire::DimensionInfo>> => required("dimensions");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDisplayModesResult is the response of [MethodViewListDisplayModes].\n```"]
+pub struct ListDisplayModesResult {
+    pub modes: Option<Vec<crate::wire::DisplayModeInfo>> => required("modes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDockableWindowsResult is the response of [MethodDockableWindowsList], in\ncreation order.\n```"]
+pub struct ListDockableWindowsResult {
+    pub windows: Option<Vec<crate::wire::DockableWindowSpec>> => required("windows");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentFileReferencesArgs is the request of\n[MethodDocumentsListFileReferences]: the session id of the document whose\nfile references to enumerate.\n```"]
+pub struct ListDocumentFileReferencesArgs {
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentFileReferencesResult is the response of\n[MethodDocumentsListFileReferences].\n```"]
+pub struct ListDocumentFileReferencesResult {
+    pub references: Option<Vec<crate::wire::DocumentFileReferenceInfo>> => required("references");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentInterestsArgs is the request of [MethodDocumentsListInterests].\n```"]
+pub struct ListDocumentInterestsArgs {
+    pub document: u64 => required("document");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentInterestsResult is the response of [MethodDocumentsListInterests].\n```"]
+pub struct ListDocumentInterestsResult {
+    pub interests: Option<Vec<crate::types::DocumentInterestRecord>> => required("interests");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentSubTypesResult is the response of [MethodDocumentsListSubTypes].\n```"]
+pub struct ListDocumentSubTypesResult {
+    pub sub_types: Option<Vec<crate::wire::DocumentSubTypeInfo>> => required("subTypes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDocumentsResult is the response of [MethodDocumentsList]: every open document\nand (via each DocumentInfo.Active flag) which one is active.\n```"]
+pub struct ListDocumentsResult {
+    pub documents: Option<Vec<crate::wire::DocumentInfo>> => required("documents");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDrawingAnnotationsResult is the response of [MethodDrawingAnnotationsList].\n```"]
+pub struct ListDrawingAnnotationsResult {
+    pub annotations: Option<Vec<crate::wire::DrawingAnnotationInfo>> => required("annotations");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDrawingDimensionsResult is the response of [MethodDrawingDimensionsList].\n```"]
+pub struct ListDrawingDimensionsResult {
+    pub dimensions: Option<Vec<crate::wire::DrawingDimensionInfo>> => required("dimensions");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDrawingSketchesResult is the response of [MethodDrawingSketchesList].\n```"]
+pub struct ListDrawingSketchesResult {
+    pub sketches: Option<Vec<crate::wire::DrawingSketchInfo>> => required("sketches");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListDrawingViewsResult is the response of [MethodDrawingViewsList]: the active sheet's views.\n```"]
+pub struct ListDrawingViewsResult {
+    pub views: Option<Vec<crate::wire::DrawingViewInfo>> => required("views");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListEnvironmentsResult is the response of [MethodUIListEnvironments].\n```"]
+pub struct ListEnvironmentsResult {
+    pub environments: Option<Vec<crate::wire::EnvironmentInfo>> => required("environments");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListErrorsResult is the response of [MethodErrorsList]: the message tree and the\naggregate flags (the ErrorManager HasErrors/HasWarnings equivalents).\n```"]
+pub struct ListErrorsResult {
+    pub root: crate::wire::MessageSectionView => required("root");
+    pub has_errors: bool => required("hasErrors");
+    pub has_warnings: bool => required("hasWarnings");
+    pub last_message: String => omitted("lastMessage", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListFeatureKindsResult is the response of [MethodFeaturesList].\n```"]
+pub struct ListFeatureKindsResult {
+    pub kinds: Option<Vec<crate::wire::FeatureKindInfo>> => required("kinds");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListFileReferencesResult is the response of [MethodFilesListReferences].\n```"]
+pub struct ListFileReferencesResult {
+    pub references: Option<Vec<crate::wire::FileReferenceInfo>> => required("references");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListFontsResult is the response of [MethodFontsList]: every face the picker can offer — the\napplication's bundled faces plus the fonts installed on the host.\n```"]
+pub struct ListFontsResult {
+    pub faces: Option<Vec<crate::wire::FontFace>> => required("faces");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListHighlightSetsResult is the response of [MethodModelHighlightSetList].\n```"]
+pub struct ListHighlightSetsResult {
+    pub sets: Option<Vec<crate::wire::HighlightSetInfo>> => required("sets");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListMaterialsResult is the list response.\n```"]
+pub struct ListMaterialsResult {
+    pub materials: Option<Vec<crate::wire::MaterialInfo>> => required("materials");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nListMiniToolbarsResult is the response of [MethodMiniToolbarList], in creation\norder.\n```"]
+pub struct ListMiniToolbarsResult {
+    pub toolbars: Option<Vec<crate::wire::MiniToolbarSpec>> => required("toolbars");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nListOptionGroupsResult is the response of [MethodOptionsListGroups].\n```"]
 pub struct ListOptionGroupsResult {
     pub groups: Option<Vec<String>> => required("groups");
@@ -299,165 +449,5 @@ pub struct LocatorInfo {
     pub healthy: bool => required("healthy");
     pub reason: String => omitted("reason", "crate::json::is_zero");
     pub reading: Option<std::boxed::Box<crate::wire::LocatorReading>> => omitted("reading", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocatorOptions has the options of a locator. An absent option has its default, and an option\nthat the kind does not read is refused. Lengths and angles are ScalarParameter expressions.\n\nMeasurements: ProjectedAlong measures the part of a distance or an angle that is square to this\ndirection. ShowPrefix adds the name of the value to the label. Text is the text of \"annotation\"\nand \"deviation\". Range is the part (0 to 1 each) of the first curve that is measured.\n\nSamples of a deviation, a continuity, or a comb: Spacing is \"perSpan\" (default; PerSpan 1 to\n200, default 20) | \"arcLength\" (ArcLength, default \"5 mm\"). Samples (2 to 1000, default 10) is\nfor \"gapCheck\", and CombSamples (default 20) for a comb by length. ShowMin, ShowMean, ShowMax,\nand ShowComb select the shown values. MinThreshold and MaxThreshold hide smaller and larger\nvalues. ModifyRange uses Range. CheckInterior also checks inside a surface.\n\nContinuity: the level \"g0\" | \"g1\" | \"g2\" (default). GapTolerance (default \"0.01 mm\"),\nAngleTolerance (default \"0.1 deg\"), and CurvatureTolerance (default 0.1) are the limits.\nDisplay is \"position\" | \"tangent\" | \"curvature\". ChainSelect adds the items that continue an\nitem up to the continuity Connected (\"g0\" default | \"g1\" | \"g2\"), and Connect checks the joints\nbetween them. Scope is \"active\" | \"all\".\n\nGap check: CheckRadius (default \"10 mm\") is the largest gap, GuideCurve takes the last anchor\nas the guide, and Surfaces shows the sides.\n\nComb of a curve: PlotValue is \"curvature\" (default) | \"radius\" | \"unitNormal\". CombDisplay is\n\"combAndOutline\" (default) | \"outline\" | \"comb\". CombScale (default 1) and AutoScale give the\nsize; TangencyScale (10), CurvatureScale (5), and DeviationScale (1) are those of the other\ncombs. SurfaceRelative measures against the surface. Invert turns the comb. Torsion and\nInflections add them. ShowRadiusLimit colors radii outside RadiusMinimum (default \"1 mm\") with\nRadiusMin on and RadiusMaximum (default \"1 m\") with RadiusMax on. EnableCombCutoff cuts at\nCombCutoff (default \"10 mm\").\n\nDeviation map: AcceptableDistance (default \"1 mm\"), RampDistance (default \"10 mm\"), AutoRange,\nAbsolute, and Bands, as in [DeviationMapArgs].\n\nContact analysis: SphereRadius (default \"100 mm\"), SmallestRadius (default \"1 mm\"), and\nTriangleAngle (default \"0.2 deg\"), as in [ContactAnalysisArgs].\n\nSurface evaluation: CurvatureType is \"gaussian\" | \"mean\" | \"principalMin\" | \"principalMax\".\nCurvatureValue (1/cm) is the value of \"curvatureCurves\". IsoparmsU and IsoparmsV (1 to 64,\ndefault 1) are for \"patchPrecision\". Subdivisions (1 to 6, default 4) is the density of the\nsearch. HorizonType is \"perspective\" (default; from ViewPoint, cm) | \"orthogonal\" (along\nViewDirection).\n\nLabels: Persistent keeps the locator after its tool ends. ShowMaxLabels, ShowEdgeLabels, and\nSimpleDisplay select the labels.\n```"]
-pub struct LocatorOptions {
-    pub projected_along: Option<Vec<f64>> => omitted_finite("projectedAlong", "crate::json::slice_is_empty");
-    pub show_prefix: Option<std::boxed::Box<bool>> => omitted("showPrefix", "Option::is_none");
-    pub text: String => omitted("text", "crate::json::is_zero");
-    pub range: Option<Vec<f64>> => omitted_finite("range", "crate::json::slice_is_empty");
-    pub spacing: String => omitted("spacing", "crate::json::is_zero");
-    pub per_span: i64 => omitted("perSpan", "crate::json::is_zero");
-    pub arc_length: String => omitted("arcLength", "crate::json::is_zero");
-    pub samples: i64 => omitted("samples", "crate::json::is_zero");
-    pub comb_samples: i64 => omitted("combSamples", "crate::json::is_zero");
-    pub show_min: Option<std::boxed::Box<bool>> => omitted("showMin", "Option::is_none");
-    pub show_mean: Option<std::boxed::Box<bool>> => omitted("showMean", "Option::is_none");
-    pub show_max: Option<std::boxed::Box<bool>> => omitted("showMax", "Option::is_none");
-    pub show_comb: Option<std::boxed::Box<bool>> => omitted("showComb", "Option::is_none");
-    pub min_threshold: String => omitted("minThreshold", "crate::json::is_zero");
-    pub max_threshold: String => omitted("maxThreshold", "crate::json::is_zero");
-    pub modify_range: Option<std::boxed::Box<bool>> => omitted("modifyRange", "Option::is_none");
-    pub check_interior: Option<std::boxed::Box<bool>> => omitted("checkInterior", "Option::is_none");
-    pub continuity: String => omitted("continuity", "crate::json::is_zero");
-    pub gap_tolerance: String => omitted("gapTolerance", "crate::json::is_zero");
-    pub angle_tolerance: String => omitted("angleTolerance", "crate::json::is_zero");
-    pub curvature_tolerance: Option<std::boxed::Box<f64>> => omitted_finite("curvatureTolerance", "Option::is_none");
-    pub display: String => omitted("display", "crate::json::is_zero");
-    pub chain_select: Option<std::boxed::Box<bool>> => omitted("chainSelect", "Option::is_none");
-    pub connected: String => omitted("connected", "crate::json::is_zero");
-    pub connect: Option<std::boxed::Box<bool>> => omitted("connect", "Option::is_none");
-    pub scope: String => omitted("scope", "crate::json::is_zero");
-    pub check_radius: String => omitted("checkRadius", "crate::json::is_zero");
-    pub guide_curve: Option<std::boxed::Box<bool>> => omitted("guideCurve", "Option::is_none");
-    pub surfaces: Option<std::boxed::Box<bool>> => omitted("surfaces", "Option::is_none");
-    pub plot_value: String => omitted("plotValue", "crate::json::is_zero");
-    pub comb_display: String => omitted("combDisplay", "crate::json::is_zero");
-    pub comb_scale: Option<std::boxed::Box<f64>> => omitted_finite("combScale", "Option::is_none");
-    pub auto_scale: Option<std::boxed::Box<bool>> => omitted("autoScale", "Option::is_none");
-    pub tangency_scale: Option<std::boxed::Box<f64>> => omitted_finite("tangencyScale", "Option::is_none");
-    pub curvature_scale: Option<std::boxed::Box<f64>> => omitted_finite("curvatureScale", "Option::is_none");
-    pub deviation_scale: Option<std::boxed::Box<f64>> => omitted_finite("deviationScale", "Option::is_none");
-    pub surface_relative: Option<std::boxed::Box<bool>> => omitted("surfaceRelative", "Option::is_none");
-    pub invert: Option<std::boxed::Box<bool>> => omitted("invert", "Option::is_none");
-    pub torsion: Option<std::boxed::Box<bool>> => omitted("torsion", "Option::is_none");
-    pub inflections: Option<std::boxed::Box<bool>> => omitted("inflections", "Option::is_none");
-    pub show_radius_limit: Option<std::boxed::Box<bool>> => omitted("showRadiusLimit", "Option::is_none");
-    pub radius_min: Option<std::boxed::Box<bool>> => omitted("radiusMin", "Option::is_none");
-    pub radius_minimum: String => omitted("radiusMinimum", "crate::json::is_zero");
-    pub radius_max: Option<std::boxed::Box<bool>> => omitted("radiusMax", "Option::is_none");
-    pub radius_maximum: String => omitted("radiusMaximum", "crate::json::is_zero");
-    pub enable_comb_cutoff: Option<std::boxed::Box<bool>> => omitted("enableCombCutoff", "Option::is_none");
-    pub comb_cutoff: String => omitted("combCutoff", "crate::json::is_zero");
-    pub acceptable_distance: String => omitted("acceptableDistance", "crate::json::is_zero");
-    pub ramp_distance: String => omitted("rampDistance", "crate::json::is_zero");
-    pub auto_range: Option<std::boxed::Box<bool>> => omitted("autoRange", "Option::is_none");
-    pub absolute: Option<std::boxed::Box<bool>> => omitted("absolute", "Option::is_none");
-    pub bands: Option<std::boxed::Box<bool>> => omitted("bands", "Option::is_none");
-    pub sphere_radius: String => omitted("sphereRadius", "crate::json::is_zero");
-    pub smallest_radius: String => omitted("smallestRadius", "crate::json::is_zero");
-    pub triangle_angle: String => omitted("triangleAngle", "crate::json::is_zero");
-    pub curvature_type: String => omitted("curvatureType", "crate::json::is_zero");
-    pub curvature_value: Option<std::boxed::Box<f64>> => omitted_finite("curvatureValue", "Option::is_none");
-    pub isoparms_u: i64 => omitted("isoparmsU", "crate::json::is_zero");
-    pub isoparms_v: i64 => omitted("isoparmsV", "crate::json::is_zero");
-    pub subdivisions: i64 => omitted("subdivisions", "crate::json::is_zero");
-    pub horizon_type: String => omitted("horizonType", "crate::json::is_zero");
-    pub view_point: Option<Vec<f64>> => omitted_finite("viewPoint", "crate::json::slice_is_empty");
-    pub view_direction: Option<Vec<f64>> => omitted_finite("viewDirection", "crate::json::slice_is_empty");
-    pub persistent: Option<std::boxed::Box<bool>> => omitted("persistent", "Option::is_none");
-    pub show_max_labels: Option<std::boxed::Box<bool>> => omitted("showMaxLabels", "Option::is_none");
-    pub show_edge_labels: Option<std::boxed::Box<bool>> => omitted("showEdgeLabels", "Option::is_none");
-    pub simple_display: Option<std::boxed::Box<bool>> => omitted("simpleDisplay", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocatorReading has the present values of a locator.\n```"]
-pub struct LocatorReading {
-    pub values: Option<Vec<crate::wire::LocatorValue>> => omitted("values", "crate::json::slice_is_empty");
-    pub stations: Option<Vec<crate::wire::LocatorStation>> => omitted("stations", "crate::json::slice_is_empty");
-    pub checks: Option<Vec<crate::wire::LocatorCheck>> => omitted("checks", "crate::json::slice_is_empty");
-    pub notes: Option<Vec<String>> => omitted("notes", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocatorResult is the response of [MethodLocatorsAdd] and [MethodLocatorsEdit].\n```"]
-pub struct LocatorResult {
-    pub locator: crate::wire::LocatorInfo => required("locator");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocatorStation is one line of a comb, from At to End (cm), with its Value and if the check\npasses there.\n```"]
-pub struct LocatorStation {
-    pub at: [f64; 3] => finite("at");
-    pub end: [f64; 3] => finite("end");
-    pub value: f64 => finite("value");
-    pub passes: bool => required("passes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocatorValue is one measured value. Label is the name of the value, such as \"min\". Value is\nabsent when it has no end, such as the radius of a line. Unit is \"cm\" | \"rad\" | \"1/cm\" |\n\"1/cm2\" | \"percent\". At and Foot are the two places (cm) of a distance; another value has only\nAt. Tie tells that a different place gives the same value.\n```"]
-pub struct LocatorValue {
-    pub label: String => required("label");
-    pub value: Option<std::boxed::Box<f64>> => omitted_finite("value", "Option::is_none");
-    pub unit: String => required("unit");
-    pub at: [f64; 3] => finite("at");
-    pub foot: Option<std::boxed::Box<[f64; 3]>> => omitted_finite("foot", "Option::is_none");
-    pub tie: bool => omitted("tie", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocatorsAddArgs is the request of [MethodLocatorsAdd] (Document 0 ⇒ active). An empty Name gets\nthe kind and a number. Visible defaults to true. The sequence of Anchors has a meaning, for\nexample the measured side before the reference, and \"gapCheck\" takes its guide curve last. An\nanchor is a text:\n\n  - \"vertex:<key>\".\n  - \"edge:<key>\" for a full edge, or \"edge:<key>@<t>\" for its place at the part t (0 to 1) of\n    its range.\n  - \"face:<key>\", or \"face:<key>@<u>,<v>\" (0 to 1 each).\n  - \"body:<key>\" for a full mesh.\n  - a work feature, such as \"point/6\" or \"origin/point/center\".\n\nKind is:\n\n  - a measurement: \"distance\", \"radius\", \"diameter\", \"angle\", \"arcLength\", \"closestPoint\", or\n    \"annotation\" (only a text).\n  - a deviation: \"deviation\", \"curveDeviation\", \"curveSurfaceDeviation\", \"surfaceDeviation\",\n    \"planeDeviation\", \"meshDeviation\", \"deviationMap\".\n  - a check: \"gapCheck\", \"surfaceContinuity\", \"curveContinuity\", \"angularDeviation\",\n    \"contactAnalysis\".\n  - an evaluation: \"minMaxCurvature\", \"curveCurvature\", \"patchPrecision\", \"curvatureCurves\",\n    \"horizon\".\n```"]
-pub struct LocatorsAddArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-    pub name: String => omitted("name", "crate::json::is_zero");
-    pub kind: String => required("kind");
-    pub anchors: Option<Vec<String>> => required("anchors");
-    pub options: Option<std::boxed::Box<crate::wire::LocatorOptions>> => omitted("options", "Option::is_none");
-    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocatorsDeleteArgs is the request of [MethodLocatorsDelete] (Document 0 ⇒ active). All removes\neach locator, and IDs must then be empty.\n```"]
-pub struct LocatorsDeleteArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-    pub i_ds: Option<Vec<u64>> => omitted("ids", "crate::json::slice_is_empty");
-    pub all: bool => omitted("all", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocatorsDeleteResult is the response of [MethodLocatorsDelete].\n```"]
-pub struct LocatorsDeleteResult {
-    pub deleted: Option<Vec<u64>> => required("deleted");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocatorsEditArgs is the request of [MethodLocatorsEdit] (Document 0 ⇒ active). An absent field\nkeeps its value, and Options replaces only the options that it has. LabelOffsets moves labels,\nby the name of their value, from their usual place (cm); it changes no value.\n```"]
-pub struct LocatorsEditArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
-    pub id: u64 => required("id");
-    pub name: Option<std::boxed::Box<String>> => omitted("name", "Option::is_none");
-    pub anchors: Option<Vec<String>> => omitted("anchors", "crate::json::slice_is_empty");
-    pub options: Option<std::boxed::Box<crate::wire::LocatorOptions>> => omitted("options", "Option::is_none");
-    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
-    pub label_offsets: Option<std::collections::BTreeMap<String, [f64; 3]>> => omitted_finite("labelOffsets", "crate::json::map_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLocatorsListArgs is the request of [MethodLocatorsList] (Document 0 ⇒ active).\n```"]
-pub struct LocatorsListArgs {
-    pub document: u64 => omitted("document", "crate::json::is_zero");
 }
 }

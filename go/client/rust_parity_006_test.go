@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityConstrainSetGlyphVisible(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchSetConstraintGlyphVisibility})
+	checkGoGroup(t, c, "Constrain", "SetGlyphVisible")
+}
+
+func TestRustParityConstructionPlaneGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodConstructionPlaneGet})
+	checkGoGroup(t, c, "ConstructionPlane", "Get")
+}
+
+func TestRustParityConstructionPlaneSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodConstructionPlaneSet})
+	checkGoGroup(t, c, "ConstructionPlane", "Set")
+}
+
+func TestRustParityContactSetsAddMember(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodContactSetsAddMember})
+	checkGoGroup(t, c, "ContactSets", "AddMember")
+}
+
 func TestRustParityContactSetsCreate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodContactSetsCreate})
 	checkGoGroup(t, c, "ContactSets", "Create")
@@ -137,24 +157,4 @@ func TestRustParityDialogsUpdateModal(t *testing.T) {
 func TestRustParityDimensionAdd(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchAddDimension})
 	checkGoGroup(t, c, "Dimension", "Add")
-}
-
-func TestRustParityDimensionAddWith(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddDimension})
-	checkGoGroup(t, c, "Dimension", "AddWith")
-}
-
-func TestRustParityDimensionDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchDeleteDimension})
-	checkGoGroup(t, c, "Dimension", "Delete")
-}
-
-func TestRustParityDimensionMove(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchMoveDimension})
-	checkGoGroup(t, c, "Dimension", "Move")
-}
-
-func TestRustParityDisplayOptions(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDisplayGetOptions})
-	checkGoGroup(t, c, "Display", "Options")
 }

@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingEditSheet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingEditSheet})
+	checkGoGroup(t, c, "Drawing", "EditSheet")
+}
+
+func TestRustParityDrawingExportDXF(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingExportDXF})
+	checkGoGroup(t, c, "Drawing", "ExportDXF")
+}
+
+func TestRustParityDrawingListSheets(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingListSheets})
+	checkGoGroup(t, c, "Drawing", "ListSheets")
+}
+
+func TestRustParityDrawingPasteSheet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingPasteSheet})
+	checkGoGroup(t, c, "Drawing", "PasteSheet")
+}
+
 func TestRustParityDrawingRemoveSheet(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingRemoveSheet})
 	checkGoGroup(t, c, "Drawing", "RemoveSheet")
@@ -137,24 +157,4 @@ func TestRustParityDrawingViewsCurves(t *testing.T) {
 func TestRustParityDrawingViewsDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingViewsDelete})
 	checkGoGroup(t, c, "DrawingViews", "Delete")
-}
-
-func TestRustParityDrawingViewsDeleteBreak(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsDeleteBreak})
-	checkGoGroup(t, c, "DrawingViews", "DeleteBreak")
-}
-
-func TestRustParityDrawingViewsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsList})
-	checkGoGroup(t, c, "DrawingViews", "List")
-}
-
-func TestRustParityDrawingViewsRemoveCrop(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsRemoveCrop})
-	checkGoGroup(t, c, "DrawingViews", "RemoveCrop")
-}
-
-func TestRustParityDrawingViewsRotate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingViewsRotate})
-	checkGoGroup(t, c, "DrawingViews", "Rotate")
 }

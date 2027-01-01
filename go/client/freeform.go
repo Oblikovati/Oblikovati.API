@@ -67,3 +67,11 @@ func (f Freeform) GetCage(id uint64) (wire.FreeformGetCageResult, error) {
 func (f Freeform) CheckCages(args wire.CageCheckArgs) (wire.CageCheckResult, error) {
 	return call[wire.CageCheckResult](f.c, wire.MethodFreeformCheckCages, args)
 }
+
+// SetCageVisible shows or hides the control cages of subdivision bodies; the document saves the state.
+//
+// mcp:tool freeform_set_cage_visible
+// mcp:summary Show or hide the control cages of subdivision bodies (bodyKeys empty = all).
+func (f Freeform) SetCageVisible(args wire.SetCageVisibleArgs) (wire.OKResult, error) {
+	return call[wire.OKResult](f.c, wire.MethodFreeformSetCageVisible, args)
+}

@@ -9,6 +9,31 @@ import (
 	"testing"
 )
 
+func TestRustParityPartDesignViewsRename(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsRename})
+	checkGoGroup(t, c, "PartDesignViews", "Rename")
+}
+
+func TestRustParityPartDesignViewsSetBodyVisibility(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsSetBodyVisibility})
+	checkGoGroup(t, c, "PartDesignViews", "SetBodyVisibility")
+}
+
+func TestRustParityPartDesignViewsSetCollectionVisibility(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsSetCollectionVisibility})
+	checkGoGroup(t, c, "PartDesignViews", "SetCollectionVisibility")
+}
+
+func TestRustParityPartDesignViewsSetOptions(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPartDesignViewsSetOptions})
+	checkGoGroup(t, c, "PartDesignViews", "SetOptions")
+}
+
+func TestRustParityPatternCircular(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchAddPattern})
+	checkGoGroup(t, c, "Pattern", "Circular")
+}
+
 func TestRustParityPatternRectangular(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchAddPattern})
 	checkGoGroup(t, c, "Pattern", "Rectangular")
@@ -132,29 +157,4 @@ func TestRustParityPositionalRepsSetOverride(t *testing.T) {
 func TestRustParityProgressBegin(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodProgressBegin})
 	checkGoGroup(t, c, "Progress", "Begin")
-}
-
-func TestRustParityProgressEnd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodProgressEnd})
-	checkGoGroup(t, c, "Progress", "End")
-}
-
-func TestRustParityProgressUpdate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodProgressUpdate})
-	checkGoGroup(t, c, "Progress", "Update")
-}
-
-func TestRustParityRibbonEnvironments(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIListEnvironments})
-	checkGoGroup(t, c, "Ribbon", "Environments")
-}
-
-func TestRustParityRibbonList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodRibbonList})
-	checkGoGroup(t, c, "Ribbon", "List")
-}
-
-func TestRustParityScriptsRun(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodScriptRun})
-	checkGoGroup(t, c, "Scripts", "Run")
 }

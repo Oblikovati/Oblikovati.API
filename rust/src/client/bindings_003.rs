@@ -3,6 +3,26 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+/// Typed `BlendCurves` calls over the shared API transport.
+pub struct BlendCurves<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `BlendCurves` API. Example: `client.blend_curves()`.
+    pub fn blend_curves(&self) -> BlendCurves<'_, T> {
+        BlendCurves(self)
+    }
+}
+impl<T: super::Caller> BlendCurves<'_, T> {
+    /// Call `MethodBlendCurvePointAt` with the canonical request and response types.
+    /// Example: `client.blend_curves().point_at(&args)`.
+    pub fn point_at(
+        &self,
+        args: &crate::wire::BlendCurvePointAtArgs,
+    ) -> Result<crate::wire::BlendCurvePointAtResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_BLEND_CURVE_POINT_AT, Some(args))
+    }
+}
+
 /// Typed `Body` calls over the shared API transport.
 pub struct Body<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {
@@ -173,11 +193,29 @@ impl<T: super::Caller> Body<'_, T> {
 }
 
 impl<T: super::Caller> super::Body<'_, T> {
+    /// Call `MethodBodyKeys` with the canonical request and response types.
+    /// Example: `client.body().keys(&args)`.
+    pub fn keys(
+        &self,
+        args: &crate::wire::BodyKeysArgs,
+    ) -> Result<crate::wire::BodyKeysResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_BODY_KEYS, Some(args))
+    }
+
     /// Call `MethodBodyList` with the canonical request and response types.
     /// Example: `client.body().list(&args)`.
     pub fn list(
         &self,
         args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::BodyListResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_BODY_LIST, Some(args))
+    }
+
+    /// Call `MethodBodyList` with the canonical request and response types.
+    /// Example: `client.body().list_with(&args)`.
+    pub fn list_with(
+        &self,
+        args: &crate::wire::BodyListArgs,
     ) -> Result<crate::wire::BodyListResult, crate::Error> {
         self.0.invoke(crate::wire::METHOD_BODY_LIST, Some(args))
     }
@@ -210,6 +248,15 @@ impl<T: super::Caller> super::Body<'_, T> {
     ) -> Result<crate::wire::OffsetPlanarWireResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_WIRE_OFFSET_PLANAR, Some(args))
+    }
+
+    /// Call `MethodBodyOwners` with the canonical request and response types.
+    /// Example: `client.body().owners(&args)`.
+    pub fn owners(
+        &self,
+        args: &crate::wire::BodyOwnersArgs,
+    ) -> Result<crate::wire::BodyOwnersResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_BODY_OWNERS, Some(args))
     }
 
     /// Call `MethodBodyPhysicalProps` with the canonical request and response types.

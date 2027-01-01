@@ -4,6 +4,103 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDockableWindowSpec is one add-in dockable window (M05-F03, #247): a titled panel\nthe host docks into its layout (or floats), holding declarative content the host\nrenders. Setting it again replaces title/content; Dock is only the initial\nplacement (the user's re-docking wins afterwards).\n```"]
+pub struct DockableWindowSpec {
+    pub id: String => required("id");
+    pub title: String => required("title");
+    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
+    pub dock: crate::types::DockingState => omitted("dock", "crate::json::is_zero");
+    pub placement: Option<std::boxed::Box<crate::wire::DockPlacementSpec>> => omitted("placement", "Option::is_none");
+    pub visible: bool => required("visible");
+    pub breadcrumbs: Option<Vec<crate::wire::BreadcrumbItem>> => omitted("breadcrumbs", "crate::json::slice_is_empty");
+    pub header_command_i_ds: Option<Vec<String>> => omitted("headerCommandIds", "crate::json::slice_is_empty");
+    pub controls: Option<Vec<crate::wire::PanelControlSpec>> => omitted("controls", "crate::json::slice_is_empty");
+    pub footer: Option<std::boxed::Box<crate::wire::PanelFooterSpec>> => omitted("footer", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDocumentFileReferenceInfo is one entry of [MethodDocumentsListFileReferences]:\nthe document-side view of a file reference, bridging to the resolved document\nwhen one was found.\n```"]
+pub struct DocumentFileReferenceInfo {
+    pub display_name: String => omitted("displayName", "crate::json::is_zero");
+    pub full_file_name: String => required("fullFileName");
+    pub status: crate::types::ReferenceStatus => required("status");
+    pub document_found: bool => required("documentFound");
+    pub different_document: bool => omitted("differentDocument", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDocumentInfo is the JSON shape of an open document.\n```"]
+pub struct DocumentInfo {
+    pub id: u64 => required("id");
+    pub name: String => required("name");
+    pub type_: String => required("type");
+#[doc = "```text\nadd-in flavored subtype id (M05-F15)\n```"]
+    pub sub_type: String => omitted("subType", "crate::json::is_zero");
+    pub dirty: bool => required("dirty");
+    pub visible: bool => required("visible");
+    pub active: bool => required("active");
+#[doc = "```text\nassembly presentation is open without fully loaded components\n```"]
+    pub express: bool => omitted("express", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDocumentSubTypeInfo is one entry of [MethodDocumentsListSubTypes].\n```"]
+pub struct DocumentSubTypeInfo {
+    pub id: String => required("id");
+    pub base_type: String => required("baseType");
+    pub display_name: String => omitted("displayName", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDocumentUnitsInfo is the document's display-unit preferences and precision\n(response of [MethodDocumentsGetUnits], request body of partial updates via\n[SetDocumentUnitsArgs]). Unit fields carry unit-name spellings (\"mm\", \"deg\",\n\"kg\", \"s\"); the precisions are decimal places; LengthDisplayFormat is a\ntypes.ParameterDisplayFormat spelling (\"decimal\"/\"fractional\"/\"architectural\").\n```"]
+pub struct DocumentUnitsInfo {
+    pub length_unit: String => required("lengthUnit");
+    pub angle_unit: String => required("angleUnit");
+    pub mass_unit: String => required("massUnit");
+    pub time_unit: String => required("timeUnit");
+    pub length_display_precision: i64 => required("lengthDisplayPrecision");
+    pub angle_display_precision: i64 => required("angleDisplayPrecision");
+    pub length_display_format: String => omitted("lengthDisplayFormat", "crate::json::is_zero");
+#[doc = "```text\nWorkingScaleCm is the centimetre size of one stored (working) length unit (ADR-0042\nPhase 2). The kernel stores and reports geometry in working units; 1.0 means they are\ncentimetres (the default). A document centred on an extreme unit (µm/pm, km) reports a\ndifferent value, so an add-in reading raw geometry quantities multiplies by the\nappropriate power of this to recover centimetres. Omitted (0) means the centimetre default.\n```"]
+    pub working_scale_cm: f64 => omitted_finite("workingScaleCm", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDragContext rides every drag event: where the gesture started, the current\npointer ray, the modifiers, and any point inference the position snapped to.\n```"]
+pub struct DragContext {
+    pub start: crate::types::Point => raw(rename = "start");
+    pub ray_origin: crate::types::Point => raw(rename = "rayOrigin");
+    pub ray_dir: crate::types::Vector => raw(rename = "rayDir");
+    pub shift: bool => omitted("shift", "crate::json::is_zero");
+    pub ctrl: bool => omitted("ctrl", "crate::json::is_zero");
+    pub inference: crate::types::PointInferenceKind => omitted("inference", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nDrawingAnnotationInfo is the JSON shape of one drawing annotation.\n```"]
+pub struct DrawingAnnotationInfo {
+    pub name: String => required("name");
+#[doc = "```text\ntypes.DrawingAnnotationKind (\"cog\"/\"revisionCloud\"/\"centerMark\"/\"centerline\"/\"featureControlFrame\"/\"datumFeature\"/\"surfaceTexture\"/\"partsList\"/\"balloon\"/\"holeTable\")\n```"]
+    pub kind: String => required("kind");
+#[doc = "```text\nthe view a CoG marker / centre mark is on\n```"]
+    pub view_name: String => omitted("viewName", "crate::json::is_zero");
+#[doc = "```text\na revision cloud's label\n```"]
+    pub tag: String => omitted("tag", "crate::json::is_zero");
+    pub curve_count: i64 => required("curveCount");
+#[doc = "```text\na parts list's data-row count (BOM items)\n```"]
+    pub row_count: i64 => omitted("rowCount", "crate::json::is_zero");
+#[doc = "```text\na hole note's tapped-hole count (0 = all plain), #1995\n```"]
+    pub thread_count: i64 => omitted("threadCount", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nDrawingCurveSegment is one projected edge segment in sheet millimetres: its endpoints, its\nvisibility (solid vs dashed), and the hex reference key of the source model edge.\n```"]
 pub struct DrawingCurveSegment {
     pub ax: f64 => finite("ax");
@@ -358,107 +455,5 @@ pub struct EditSheetArgs {
     pub orientation: Option<std::boxed::Box<String>> => omitted("orientation", "Option::is_none");
     pub width_mm: Option<std::boxed::Box<f64>> => omitted_finite("widthMm", "Option::is_none");
     pub height_mm: Option<std::boxed::Box<f64>> => omitted_finite("heightMm", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditSketch3DResult is the response of [MethodSketch3DEdit]/[MethodSketch3DExitEdit]:\nthe sketch index and its resulting edit state.\n```"]
-pub struct EditSketch3DResult {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub editing: bool => required("editing");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditSketchResult is the response of [MethodSketchEdit] / [MethodSketchExitEdit]:\nthe sketch index and its resulting edit state.\n```"]
-pub struct EditSketchResult {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub editing: bool => required("editing");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditTextArgs is the request of [MethodSketchEditText]: edit the existing sketch text\nentity EntityID in sketch SketchIndex. Only the non-empty/non-nil fields are applied\n(a partial edit), so an add-in can change just the content or just the font. Height and\nFontSize are unit-bearing; Justify/VJustify use the AddTextArgs vocabularies.\n```"]
-pub struct EditTextArgs {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub entity_id: u64 => required("entityId");
-    pub text: Option<std::boxed::Box<String>> => omitted("text", "Option::is_none");
-    pub height: String => omitted("height", "crate::json::is_zero");
-    pub rotation: String => omitted("rotation", "crate::json::is_zero");
-    pub justify: String => omitted("justify", "crate::json::is_zero");
-    pub v_justify: String => omitted("vJustify", "crate::json::is_zero");
-    pub font: String => omitted("font", "crate::json::is_zero");
-    pub font_size: String => omitted("fontSize", "crate::json::is_zero");
-#[doc = "```text\nOmit to keep existing runs, or pass an empty array to clear. When Text\nreplaces the content, omitting runs creates plain text. Explicit runs\napply to the replacement content or, when Text is absent, the stored content.\n```"]
-    pub formatting_runs: Option<std::boxed::Box<Option<Vec<crate::types::SketchTextRun>>>> => omitted("formattingRuns", "Option::is_none");
-#[doc = "```text\nOmit to preserve spacing. Set Mode to single to reset the spacing.\n```"]
-    pub line_spacing: Option<std::boxed::Box<crate::types::SketchTextLineSpacing>> => omitted("lineSpacing", "Option::is_none");
-#[doc = "```text\nOmit to preserve ranges in a format-only edit or clear them on text replacement.\nAn explicit empty list clears the ranges without changing the content.\n```"]
-    pub stacked_fractions: Option<std::boxed::Box<Option<Vec<crate::types::SketchTextFraction>>>> => omitted("stackedFractions", "Option::is_none");
-#[doc = "```text\nOmit to preserve fields in a format-only edit or clear them on text replacement.\nAn explicit empty array clears the field definitions. Supply replacement text\nto remove their placeholders as well.\n```"]
-    pub linked_fields: Option<std::boxed::Box<Option<Vec<crate::types::SketchTextField>>>> => omitted("linkedFields", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditWorkFeatureArgs is the request of [MethodWorkFeaturesEdit]. Ref is a user datum, such as\n\"axis/2\". An absent field keeps its value. Name and ShowName are for all datums. At (cm),\nAttachment, Param, and UV are for a point: At makes the point free. Origin (cm), Direction, and\nLength are for an axis of the kind \"line\"; \"\" keeps the length, and \"0\" removes the end. A\nplane has [MethodWorkPlanesRedefine] for its inputs.\n```"]
-pub struct EditWorkFeatureArgs {
-    pub ref_: String => required("ref");
-    pub name: Option<std::boxed::Box<String>> => omitted("name", "Option::is_none");
-    pub show_name: Option<std::boxed::Box<bool>> => omitted("showName", "Option::is_none");
-    pub at: Option<Vec<f64>> => omitted_finite("at", "crate::json::slice_is_empty");
-    pub attachment: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("attachment", "Option::is_none");
-    pub param: Option<std::boxed::Box<f64>> => omitted_finite("param", "Option::is_none");
-    pub uv: Option<Vec<f64>> => omitted_finite("uv", "crate::json::slice_is_empty");
-    pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
-    pub direction: Option<Vec<f64>> => omitted_finite("direction", "crate::json::slice_is_empty");
-    pub length: String => omitted("length", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEditWorkFeatureResult is the response of [MethodWorkFeaturesEdit]. Healthy and Reason are as\nfor [CreateWorkPointResult].\n```"]
-pub struct EditWorkFeatureResult {
-    pub ref_: String => required("ref");
-    pub name: String => required("name");
-    pub healthy: bool => required("healthy");
-    pub reason: String => omitted("reason", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEndMessageSectionArgs is the request of [MethodErrorsEndSection].\n```"]
-pub struct EndMessageSectionArgs {
-    pub section: i64 => required("section");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEndOfFeaturesResult is the reply of [MethodAssemblyGetEndOfFeatures]: the marker\nposition (-1 at the end) and whether the assembly is currently rolled back.\n```"]
-pub struct EndOfFeaturesResult {
-    pub position: i64 => required("position");
-    pub rolled_back: bool => required("rolledBack");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEndOfPartResult is the reply of [MethodDocumentGetEndOfPart] and [MethodDocumentSetEndOfPart]: the\nmarker position (-1 at the end) and whether the part is currently rolled back.\n```"]
-pub struct EndOfPartResult {
-    pub position: i64 => required("position");
-    pub rolled_back: bool => required("rolledBack");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEndProgressArgs is the request of [MethodProgressEnd].\n```"]
-pub struct EndProgressArgs {
-    pub id: i64 => required("id");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nEnumerateEntities3DResult is the response of [MethodSketch3DEntities].\n```"]
-pub struct EnumerateEntities3DResult {
-    pub entities: Option<Vec<crate::wire::Sketch3DEntityInfo>> => required("entities");
 }
 }
