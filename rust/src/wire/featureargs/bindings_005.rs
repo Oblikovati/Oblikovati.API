@@ -96,7 +96,7 @@ impl crate::wire::featureargs::Arg for RuleFillet {
 }
 
 generated_dto! {
-#[doc = "```text\nRuledSurface sweeps straight rulings off a profile or B-Rep edges into a surface or flange\n(KindRuledSurface). Type selects the ruling convention: normal, sweep (along Direction), or\ntangent. FlangeMode (\"none\" | \"draft\" | \"normal\" | \"tangent\"), PullDirection (unit vector),\nDraftAngle (ScalarParameter angle expression), and FilletRadius (ScalarParameter length\nexpression) support unified Class-A flange authoring without a duplicate flange kind.\n```"]
+#[doc = "```text\nRuledSurface sweeps straight rulings off a profile or B-Rep edges into a surface or flange\n(KindRuledSurface). Type selects the ruling convention: normal, sweep (along Direction), or\ntangent. FlangeMode (\"none\" | \"draft\" | \"normal\" | \"tangent\"), PullDirection (unit vector),\nDraftAngle (ScalarParameter angle expression), and FilletRadius (ScalarParameter length\nexpression) support unified Class-A flange authoring without a duplicate flange kind.\n\nCurve (a free curve) replaces the profile and EdgeRefs. One item of EdgeRefs can also be an\nisoparametric curve, \"iso:<u or v>:<fraction>:<face key>\": u or v is the constant parameter, and\nthe fraction (above 0, below 1) is its place in the range of the face. AutomaticEdgeChain\n(default false) adds the edges that continue each edge.\n```"]
 pub struct RuledSurface {
     pub sketch_index: i64 => required("sketchIndex");
     pub profile_index: i64 => required("profileIndex");
@@ -109,6 +109,8 @@ pub struct RuledSurface {
     pub flange_mode: String => omitted("flangeMode", "crate::json::is_zero");
     pub pull_direction: Option<Vec<f64>> => omitted_finite("pullDirection", "crate::json::slice_is_empty");
     pub fillet_radius: String => omitted("filletRadius", "crate::json::is_zero");
+    pub curve: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("curve", "Option::is_none");
+    pub automatic_edge_chain: bool => omitted("automaticEdgeChain", "crate::json::is_zero");
 }
 }
 impl crate::wire::featureargs::Arg for RuledSurface {

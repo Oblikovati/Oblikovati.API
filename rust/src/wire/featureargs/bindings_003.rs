@@ -4,6 +4,20 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nGrill cuts a ventilation grill bridged by the boundary profile's rib/spar/island structure (KindGrill).\n```"]
+pub struct Grill {
+    pub sketch_index: i64 => required("sketchIndex");
+    pub boundaries: Option<Vec<i64>> => required("boundaries");
+    pub draft: f64 => finite("draft");
+}
+}
+impl crate::wire::featureargs::Arg for Grill {
+    fn kind(&self) -> String {
+        "grill".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nHole drills a hole into a picked face: drilled, counterbore, countersink, or tapped (KindHole).\n```"]
 pub struct Hole {
     pub face_ref: String => required("faceRef");
@@ -438,24 +452,5 @@ generated_dto! {
 pub struct LoftAreaStop {
     pub t: f64 => finite("t");
     pub scale: f64 => finite("scale");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLoftEnd is a loft end-section condition: how the surface leaves the first (or arrives at the\nlast) section. \"angle\"/\"direction\" tilt the takeoff by Angle, weighted by Impact.\n```"]
-pub struct LoftEnd {
-    pub condition: String => omitted("condition", "crate::json::is_zero");
-    pub angle: String => omitted("angle", "crate::json::is_zero");
-    pub impact: f64 => omitted_finite("impact", "crate::json::is_zero");
-    pub reversed: bool => omitted("reversed", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLoftRail identifies a loft guide polyline (rail, centerline, or map curve): either an open path\nin a sketch, or an explicit model-space [x,y,z] point list (Points overrides the path).\n```"]
-pub struct LoftRail {
-    pub path_sketch_index: i64 => required("pathSketchIndex");
-    pub path_index: i64 => required("pathIndex");
-    pub points: Option<Vec<Option<Vec<f64>>>> => omitted_finite("points", "crate::json::slice_is_empty");
 }
 }

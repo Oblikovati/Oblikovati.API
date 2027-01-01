@@ -4,6 +4,25 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nLoftEnd is a loft end-section condition: how the surface leaves the first (or arrives at the\nlast) section. \"angle\"/\"direction\" tilt the takeoff by Angle, weighted by Impact.\n```"]
+pub struct LoftEnd {
+    pub condition: String => omitted("condition", "crate::json::is_zero");
+    pub angle: String => omitted("angle", "crate::json::is_zero");
+    pub impact: f64 => omitted_finite("impact", "crate::json::is_zero");
+    pub reversed: bool => omitted("reversed", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLoftRail identifies a loft guide polyline (rail, centerline, or map curve): either an open path\nin a sketch, or an explicit model-space [x,y,z] point list (Points overrides the path).\n```"]
+pub struct LoftRail {
+    pub path_sketch_index: i64 => required("pathSketchIndex");
+    pub path_index: i64 => required("pathIndex");
+    pub points: Option<Vec<Option<Vec<f64>>>> => omitted_finite("points", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nLoftSection is one cross-section the loft blends through: a sketch profile, an apex point\n([x,y] on the sketch plane), a body-face section (FaceRef), an open curve/edge addressed\nby (FeatureID, EdgeRef), or a closed loop of a 3D sketch. For the loop, Sketch3DIndex names\nthe 3D sketch, ProfileIndex is the index that sketch3d.profiles gives, and the host ignores\nSketchIndex.\n```"]
 pub struct LoftSection {
     pub sketch_index: i64 => required("sketchIndex");
@@ -147,10 +166,21 @@ impl crate::wire::featureargs::Arg for MoveFace {
 }
 
 generated_dto! {
-#[doc = "```text\nNetworkSurface interpolates a grid of intersecting U/V curves with a single NURBS (Gordon\nnetwork surface) (KindNetworkSurface). Each curve is a list of [x,y,z] model-space points.\n```"]
+#[doc = "```text\nNetworkSurface interpolates a grid of intersecting U/V curves with a single NURBS (Gordon\nnetwork surface) (KindNetworkSurface). Each curve is a list of [x,y,z] model-space points.\n\nUCurveRefs and VCurveRefs select curves instead of points. Without V curves the result is a skin\nthrough the U curves, and only a skin has the next options. Topology is \"open\" (default) |\n\"closed\". CrownMode is \"off\" (default) | \"proportional\" (CrownValue is a number) | \"absolute\"\n(CrownValue is a length expression). CrownShape is a number from -1 to 2 (default \"0\"), and\nCrownFlip turns the crown. ExplicitControl uses DegreeU (default 3) and RebuildSpans (default 2),\nor Bezier.\n```"]
 pub struct NetworkSurface {
     pub u_curves: Option<Vec<Option<Vec<Option<Vec<f64>>>>>> => finite("uCurves");
     pub v_curves: Option<Vec<Option<Vec<Option<Vec<f64>>>>>> => finite("vCurves");
+    pub u_curve_refs: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => omitted("uCurveRefs", "crate::json::slice_is_empty");
+    pub v_curve_refs: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => omitted("vCurveRefs", "crate::json::slice_is_empty");
+    pub topology: String => omitted("topology", "crate::json::is_zero");
+    pub crown_mode: String => omitted("crownMode", "crate::json::is_zero");
+    pub crown_value: String => omitted("crownValue", "crate::json::is_zero");
+    pub crown_shape: String => omitted("crownShape", "crate::json::is_zero");
+    pub crown_flip: bool => omitted("crownFlip", "crate::json::is_zero");
+    pub explicit_control: bool => omitted("explicitControl", "crate::json::is_zero");
+    pub degree_u: Option<std::boxed::Box<i64>> => omitted("degreeU", "Option::is_none");
+    pub rebuild_spans: Option<std::boxed::Box<i64>> => omitted("rebuildSpans", "Option::is_none");
+    pub bezier: bool => omitted("bezier", "crate::json::is_zero");
 }
 }
 impl crate::wire::featureargs::Arg for NetworkSurface {

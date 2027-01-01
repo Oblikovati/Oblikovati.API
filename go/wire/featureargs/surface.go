@@ -29,6 +29,10 @@ const (
 // curvature (G2, alias "continuous"); BoundaryContinuities supplies per-edge G0–G3/implied continuity
 // aligned with EdgeLoopRefs. Crown is an optional ScalarParameter expression for interior crown height.
 // GuideRailRefs are optional interior curves the patch must interpolate; TangentWeight scales pull.
+//
+// Condition and BoundaryContinuities also take "impliedTangent" and "impliedCurvature", for a free
+// curve: the patch continues its mirror image about the plane of the curve. They are refused at an
+// edge of a surface. RequirePlanar (default false) refuses a boundary that is not planar.
 type BoundaryPatch struct {
 	SketchIndex          int      `json:"sketchIndex"`
 	ProfileIndex         int      `json:"profileIndex"`
@@ -38,6 +42,7 @@ type BoundaryPatch struct {
 	TangentWeight        float64  `json:"tangentWeight,omitempty"`
 	Crown                string   `json:"crown,omitempty"`
 	BoundaryContinuities []string `json:"boundaryContinuities,omitempty"`
+	RequirePlanar        bool     `json:"requirePlanar,omitempty"`
 }
 
 // Kind reports the feature kind BoundaryPatch creates.
@@ -48,6 +53,11 @@ func (BoundaryPatch) Kind() string { return KindBoundaryPatch }
 // tangent. FlangeMode ("none" | "draft" | "normal" | "tangent"), PullDirection (unit vector),
 // DraftAngle (ScalarParameter angle expression), and FilletRadius (ScalarParameter length
 // expression) support unified Class-A flange authoring without a duplicate flange kind.
+//
+// Curve (a free curve) replaces the profile and EdgeRefs. One item of EdgeRefs can also be an
+// isoparametric curve, "iso:<u or v>:<fraction>:<face key>": u or v is the constant parameter, and
+// the fraction (above 0, below 1) is its place in the range of the face. AutomaticEdgeChain
+// (default false) adds the edges that continue each edge.
 type RuledSurface struct {
 	SketchIndex   int       `json:"sketchIndex"`
 	ProfileIndex  int       `json:"profileIndex"`
@@ -60,14 +70,19 @@ type RuledSurface struct {
 	FlangeMode    string    `json:"flangeMode,omitempty"`
 	PullDirection []float64 `json:"pullDirection,omitempty"`
 	FilletRadius  string    `json:"filletRadius,omitempty"`
+
+	Curve              *SurfacingEntityRef `json:"curve,omitempty"`
+	AutomaticEdgeChain bool                `json:"automaticEdgeChain,omitempty"`
 }
 
 // Kind reports the feature kind RuledSurface creates.
 func (RuledSurface) Kind() string { return KindRuledSurface }
 
-// SurfaceOffset offsets the part's surface bodies by a distance (KindSurfaceOffset).
+// SurfaceOffset offsets the part's surface bodies by a distance (KindSurfaceOffset). SurfaceKeys
+// selects the surfaces; without it the newest surface is used.
 type SurfaceOffset struct {
-	Distance string `json:"distance"`
+	Distance    string   `json:"distance"`
+	SurfaceKeys []string `json:"surfaceKeys,omitempty"`
 }
 
 // Kind reports the feature kind SurfaceOffset creates.
@@ -150,19 +165,28 @@ func (Sculpt) Kind() string { return KindSculpt }
 
 // FillSurface closes an N-sided opening bounded by the last N surface bodies with a single NURBS
 // (KindFillSurface). Sides omitted/0 or 4 = four-sided; 3, 5, 6… = N-sided (#1300).
+// SurfaceKeys selects the surfaces instead of the last N. BoundaryContinuities has one continuity
+// for each surface, in the same order, and replaces Continuity.
 type FillSurface struct {
-	Continuity string `json:"continuity,omitempty"`
-	Sides      int    `json:"sides,omitempty"`
+	Continuity           string   `json:"continuity,omitempty"`
+	Sides                int      `json:"sides,omitempty"`
+	SurfaceKeys          []string `json:"surfaceKeys,omitempty"`
+	BoundaryContinuities []string `json:"boundaryContinuities,omitempty"`
 }
 
 // Kind reports the feature kind FillSurface creates.
 func (FillSurface) Kind() string { return KindFillSurface }
 
 // BridgeSurface connects the last two surface bodies with a clean NURBS transition, one continuity
-// per side (KindBridgeSurface).
+// per side (KindBridgeSurface). SurfaceKeys selects the two surfaces instead. ExplicitControl uses
+// ExplicitDegree (3 to 9) and ExplicitSpans (1 or more) for the direction across the bridge.
 type BridgeSurface struct {
-	ContinuityA string `json:"continuityA,omitempty"`
-	ContinuityB string `json:"continuityB,omitempty"`
+	ContinuityA     string   `json:"continuityA,omitempty"`
+	ContinuityB     string   `json:"continuityB,omitempty"`
+	SurfaceKeys     []string `json:"surfaceKeys,omitempty"`
+	ExplicitControl bool     `json:"explicitControl,omitempty"`
+	ExplicitDegree  int      `json:"explicitDegree,omitempty"`
+	ExplicitSpans   int      `json:"explicitSpans,omitempty"`
 }
 
 // Kind reports the feature kind BridgeSurface creates.
@@ -170,9 +194,28 @@ func (BridgeSurface) Kind() string { return KindBridgeSurface }
 
 // NetworkSurface interpolates a grid of intersecting U/V curves with a single NURBS (Gordon
 // network surface) (KindNetworkSurface). Each curve is a list of [x,y,z] model-space points.
+//
+// UCurveRefs and VCurveRefs select curves instead of points. Without V curves the result is a skin
+// through the U curves, and only a skin has the next options. Topology is "open" (default) |
+// "closed". CrownMode is "off" (default) | "proportional" (CrownValue is a number) | "absolute"
+// (CrownValue is a length expression). CrownShape is a number from -1 to 2 (default "0"), and
+// CrownFlip turns the crown. ExplicitControl uses DegreeU (default 3) and RebuildSpans (default 2),
+// or Bezier.
 type NetworkSurface struct {
 	UCurves [][][]float64 `json:"uCurves"`
 	VCurves [][][]float64 `json:"vCurves"`
+
+	UCurveRefs      []SurfacingEntityRef `json:"uCurveRefs,omitempty"`
+	VCurveRefs      []SurfacingEntityRef `json:"vCurveRefs,omitempty"`
+	Topology        string               `json:"topology,omitempty"`
+	CrownMode       string               `json:"crownMode,omitempty"`
+	CrownValue      string               `json:"crownValue,omitempty"`
+	CrownShape      string               `json:"crownShape,omitempty"`
+	CrownFlip       bool                 `json:"crownFlip,omitempty"`
+	ExplicitControl bool                 `json:"explicitControl,omitempty"`
+	DegreeU         *int                 `json:"degreeU,omitempty"`
+	RebuildSpans    *int                 `json:"rebuildSpans,omitempty"`
+	Bezier          bool                 `json:"bezier,omitempty"`
 }
 
 // Kind reports the feature kind NetworkSurface creates.
@@ -213,6 +256,16 @@ func (FitSurface) Kind() string { return KindFitSurface }
 
 // surfaceArgs is the surfacing family's contribution to [All].
 var surfaceArgs = []Arg{
-	BoundaryPatch{}, RuledSurface{}, SurfaceOffset{}, Extend{}, MidSurface{}, Stitch{},
-	Sculpt{}, FillSurface{}, BridgeSurface{}, NetworkSurface{}, FairSurface{}, FitSurface{},
+	BoundaryPatch{},
+	RuledSurface{},
+	SurfaceOffset{},
+	Extend{},
+	MidSurface{},
+	Stitch{},
+	Sculpt{},
+	FillSurface{},
+	BridgeSurface{},
+	NetworkSurface{},
+	FairSurface{},
+	FitSurface{},
 }

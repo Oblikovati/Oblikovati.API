@@ -4,6 +4,21 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nFillSurface closes an N-sided opening bounded by the last N surface bodies with a single NURBS\n(KindFillSurface). Sides omitted/0 or 4 = four-sided; 3, 5, 6… = N-sided (#1300).\nSurfaceKeys selects the surfaces instead of the last N. BoundaryContinuities has one continuity\nfor each surface, in the same order, and replaces Continuity.\n```"]
+pub struct FillSurface {
+    pub continuity: String => omitted("continuity", "crate::json::is_zero");
+    pub sides: i64 => omitted("sides", "crate::json::is_zero");
+    pub surface_keys: Option<Vec<String>> => omitted("surfaceKeys", "crate::json::slice_is_empty");
+    pub boundary_continuities: Option<Vec<String>> => omitted("boundaryContinuities", "crate::json::slice_is_empty");
+}
+}
+impl crate::wire::featureargs::Arg for FillSurface {
+    fn kind(&self) -> String {
+        "fillSurface".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nFillet rounds picked edges of a body (KindFillet). EdgeSets is the edge-set form (#323), taking\nprecedence over the flat EdgeRefs+Radius pair; FaceRefsA/B is the face-fillet form (#694).\n```"]
 pub struct Fillet {
     pub edge_refs: Option<Vec<String>> => required("edgeRefs");
@@ -116,12 +131,16 @@ pub struct FlangeWidthExtent {
 }
 
 generated_dto! {
-#[doc = "```text\nFreeformBox creates a freeform (T-spline) box primitive (KindFreeformBox).\n```"]
+#[doc = "```text\nFreeformBox creates a freeform (T-spline) box primitive (KindFreeformBox) on Plane (a work plane\nor planar face, default XY). SymLength, SymWidth, and SymHeight keep the cage symmetric in X, Y,\nand Z.\n```"]
 pub struct FreeformBox {
     pub size_x: String => omitted("sizeX", "crate::json::is_zero");
     pub size_y: String => omitted("sizeY", "crate::json::is_zero");
     pub size_z: String => omitted("sizeZ", "crate::json::is_zero");
     pub level: i64 => omitted("level", "crate::json::is_zero");
+    pub plane: String => omitted("plane", "crate::json::is_zero");
+    pub sym_length: bool => omitted("symLength", "crate::json::is_zero");
+    pub sym_width: bool => omitted("symWidth", "crate::json::is_zero");
+    pub sym_height: bool => omitted("symHeight", "crate::json::is_zero");
 }
 }
 impl crate::wire::featureargs::Arg for FreeformBox {
@@ -266,11 +285,14 @@ impl crate::wire::featureargs::Arg for FreeformMirror {
 }
 
 generated_dto! {
-#[doc = "```text\nFreeformPlane creates a freeform (T-spline) plane primitive (KindFreeformPlane).\n```"]
+#[doc = "```text\nFreeformPlane creates a freeform (T-spline) plane primitive (KindFreeformPlane) on Plane (a work\nplane or planar face, default XY). SymLength and SymWidth keep the cage symmetric in X and Y.\n```"]
 pub struct FreeformPlane {
     pub size_x: String => omitted("sizeX", "crate::json::is_zero");
     pub size_y: String => omitted("sizeY", "crate::json::is_zero");
     pub level: i64 => omitted("level", "crate::json::is_zero");
+    pub plane: String => omitted("plane", "crate::json::is_zero");
+    pub sym_length: bool => omitted("symLength", "crate::json::is_zero");
+    pub sym_width: bool => omitted("symWidth", "crate::json::is_zero");
 }
 }
 impl crate::wire::featureargs::Arg for FreeformPlane {
@@ -280,10 +302,14 @@ impl crate::wire::featureargs::Arg for FreeformPlane {
 }
 
 generated_dto! {
-#[doc = "```text\nFreeformQuadBall creates a freeform (T-spline) quadball (sphere) primitive (KindFreeformQuadBall).\n```"]
+#[doc = "```text\nFreeformQuadBall creates a freeform (T-spline) quadball (sphere) primitive (KindFreeformQuadBall)\non Plane (a work plane or planar face, default XY). SymX, SymY, and SymZ keep the cage symmetric about its local planes.\n```"]
 pub struct FreeformQuadBall {
     pub radius: String => omitted("radius", "crate::json::is_zero");
     pub level: i64 => omitted("level", "crate::json::is_zero");
+    pub plane: String => omitted("plane", "crate::json::is_zero");
+    pub sym_x: bool => omitted("symX", "crate::json::is_zero");
+    pub sym_y: bool => omitted("symY", "crate::json::is_zero");
+    pub sym_z: bool => omitted("symZ", "crate::json::is_zero");
 }
 }
 impl crate::wire::featureargs::Arg for FreeformQuadBall {
@@ -424,18 +450,4 @@ pub struct GeomFaceSel {
     pub centroid: Option<Vec<f64>> => finite("centroid");
     pub normal: Option<Vec<f64>> => finite("normal");
 }
-}
-
-generated_dto! {
-#[doc = "```text\nGrill cuts a ventilation grill bridged by the boundary profile's rib/spar/island structure (KindGrill).\n```"]
-pub struct Grill {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub boundaries: Option<Vec<i64>> => required("boundaries");
-    pub draft: f64 => finite("draft");
-}
-}
-impl crate::wire::featureargs::Arg for Grill {
-    fn kind(&self) -> String {
-        "grill".into()
-    }
 }

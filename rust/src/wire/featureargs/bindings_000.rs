@@ -139,7 +139,7 @@ impl crate::wire::featureargs::Arg for Boss {
 }
 
 generated_dto! {
-#[doc = "```text\nBoundaryPatch fills a closed loop with a surface patch (KindBoundaryPatch). The loop is either a\nplanar sketch profile (SketchIndex/ProfileIndex) or a non-planar 3D edge loop taken from existing\nsurface-body edges (EdgeLoopRefs — reference keys of the boundary edges, #1867). Condition is the\ncontinuity the patch holds to the faces adjacent to the loop: free (G0), tangent (G1), or\ncurvature (G2, alias \"continuous\"); BoundaryContinuities supplies per-edge G0–G3/implied continuity\naligned with EdgeLoopRefs. Crown is an optional ScalarParameter expression for interior crown height.\nGuideRailRefs are optional interior curves the patch must interpolate; TangentWeight scales pull.\n```"]
+#[doc = "```text\nBoundaryPatch fills a closed loop with a surface patch (KindBoundaryPatch). The loop is either a\nplanar sketch profile (SketchIndex/ProfileIndex) or a non-planar 3D edge loop taken from existing\nsurface-body edges (EdgeLoopRefs — reference keys of the boundary edges, #1867). Condition is the\ncontinuity the patch holds to the faces adjacent to the loop: free (G0), tangent (G1), or\ncurvature (G2, alias \"continuous\"); BoundaryContinuities supplies per-edge G0–G3/implied continuity\naligned with EdgeLoopRefs. Crown is an optional ScalarParameter expression for interior crown height.\nGuideRailRefs are optional interior curves the patch must interpolate; TangentWeight scales pull.\n\nCondition and BoundaryContinuities also take \"impliedTangent\" and \"impliedCurvature\", for a free\ncurve: the patch continues its mirror image about the plane of the curve. They are refused at an\nedge of a surface. RequirePlanar (default false) refuses a boundary that is not planar.\n```"]
 pub struct BoundaryPatch {
     pub sketch_index: i64 => required("sketchIndex");
     pub profile_index: i64 => required("profileIndex");
@@ -149,6 +149,7 @@ pub struct BoundaryPatch {
     pub tangent_weight: f64 => omitted_finite("tangentWeight", "crate::json::is_zero");
     pub crown: String => omitted("crown", "crate::json::is_zero");
     pub boundary_continuities: Option<Vec<String>> => omitted("boundaryContinuities", "crate::json::slice_is_empty");
+    pub require_planar: bool => omitted("requirePlanar", "crate::json::is_zero");
 }
 }
 impl crate::wire::featureargs::Arg for BoundaryPatch {
@@ -158,10 +159,14 @@ impl crate::wire::featureargs::Arg for BoundaryPatch {
 }
 
 generated_dto! {
-#[doc = "```text\nBridgeSurface connects the last two surface bodies with a clean NURBS transition, one continuity\nper side (KindBridgeSurface).\n```"]
+#[doc = "```text\nBridgeSurface connects the last two surface bodies with a clean NURBS transition, one continuity\nper side (KindBridgeSurface). SurfaceKeys selects the two surfaces instead. ExplicitControl uses\nExplicitDegree (3 to 9) and ExplicitSpans (1 or more) for the direction across the bridge.\n```"]
 pub struct BridgeSurface {
     pub continuity_a: String => omitted("continuityA", "crate::json::is_zero");
     pub continuity_b: String => omitted("continuityB", "crate::json::is_zero");
+    pub surface_keys: Option<Vec<String>> => omitted("surfaceKeys", "crate::json::slice_is_empty");
+    pub explicit_control: bool => omitted("explicitControl", "crate::json::is_zero");
+    pub explicit_degree: i64 => omitted("explicitDegree", "crate::json::is_zero");
+    pub explicit_spans: i64 => omitted("explicitSpans", "crate::json::is_zero");
 }
 }
 impl crate::wire::featureargs::Arg for BridgeSurface {
@@ -439,24 +444,4 @@ pub struct DatumLabel {
     pub geometry: String => required("geometry");
     pub label: String => required("label");
 }
-}
-
-generated_dto! {
-#[doc = "```text\nDeform applies a parametric global deformation to a target solid or surface\nbody (KindDeform). Mode is \"lattice\" | \"bend\" | \"twist\" | \"taper\" | \"stretch\".\nAxis is a 3D direction vector (or [ox, oy, oz, dx, dy, dz] in cm); AxisOrigin\noptionally supplies an explicit [x, y, z] origin in cm. Magnitude, RangeMin,\nand RangeMax accept ScalarParameter expressions; LatticeCounts is [nu, nv, nw]\nfor \"lattice\" FFD mode.\n```"]
-pub struct Deform {
-    pub mode: String => required("mode");
-    pub target_feature_id: u64 => omitted("targetFeatureId", "crate::json::is_zero");
-    pub target_body_key: String => required("targetBodyKey");
-    pub axis: Option<Vec<f64>> => omitted_finite("axis", "crate::json::slice_is_empty");
-    pub axis_origin: Option<Vec<f64>> => omitted_finite("axisOrigin", "crate::json::slice_is_empty");
-    pub magnitude: String => required("magnitude");
-    pub range_min: String => omitted("rangeMin", "crate::json::is_zero");
-    pub range_max: String => omitted("rangeMax", "crate::json::is_zero");
-    pub lattice_counts: [i64; 3] => required("latticeCounts");
-}
-}
-impl crate::wire::featureargs::Arg for Deform {
-    fn kind(&self) -> String {
-        "deform".into()
-    }
 }

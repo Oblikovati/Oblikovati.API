@@ -237,9 +237,10 @@ impl crate::wire::featureargs::Arg for SurfaceFillet {
 }
 
 generated_dto! {
-#[doc = "```text\nSurfaceOffset offsets the part's surface bodies by a distance (KindSurfaceOffset).\n```"]
+#[doc = "```text\nSurfaceOffset offsets the part's surface bodies by a distance (KindSurfaceOffset). SurfaceKeys\nselects the surfaces; without it the newest surface is used.\n```"]
 pub struct SurfaceOffset {
     pub distance: String => required("distance");
+    pub surface_keys: Option<Vec<String>> => omitted("surfaceKeys", "crate::json::slice_is_empty");
 }
 }
 impl crate::wire::featureargs::Arg for SurfaceOffset {

@@ -4,6 +4,26 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nDeform applies a parametric global deformation to a target solid or surface\nbody (KindDeform). Mode is \"lattice\" | \"bend\" | \"twist\" | \"taper\" | \"stretch\".\nAxis is a 3D direction vector (or [ox, oy, oz, dx, dy, dz] in cm); AxisOrigin\noptionally supplies an explicit [x, y, z] origin in cm. Magnitude, RangeMin,\nand RangeMax accept ScalarParameter expressions; LatticeCounts is [nu, nv, nw]\nfor \"lattice\" FFD mode.\n```"]
+pub struct Deform {
+    pub mode: String => required("mode");
+    pub target_feature_id: u64 => omitted("targetFeatureId", "crate::json::is_zero");
+    pub target_body_key: String => required("targetBodyKey");
+    pub axis: Option<Vec<f64>> => omitted_finite("axis", "crate::json::slice_is_empty");
+    pub axis_origin: Option<Vec<f64>> => omitted_finite("axisOrigin", "crate::json::slice_is_empty");
+    pub magnitude: String => required("magnitude");
+    pub range_min: String => omitted("rangeMin", "crate::json::is_zero");
+    pub range_max: String => omitted("rangeMax", "crate::json::is_zero");
+    pub lattice_counts: [i64; 3] => required("latticeCounts");
+}
+}
+impl crate::wire::featureargs::Arg for Deform {
+    fn kind(&self) -> String {
+        "deform".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nDeleteFace deletes picked faces (KindDeleteFace). Heal (default false, matching the reference CAD API's\nDeleteFaceFeatures.Add) extends the neighbouring faces to close the opening; when false the\nfaces are removed leaving an open surface body. Selecting the faces of an internal void shell\ninstead removes that void and restores mass (the FaceShell arm) (#1884).\n```"]
 pub struct DeleteFace {
     pub face_refs: Option<Vec<String>> => required("faceRefs");
@@ -429,18 +449,5 @@ pub struct FairSurface {
 impl crate::wire::featureargs::Arg for FairSurface {
     fn kind(&self) -> String {
         "fairSurface".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nFillSurface closes an N-sided opening bounded by the last N surface bodies with a single NURBS\n(KindFillSurface). Sides omitted/0 or 4 = four-sided; 3, 5, 6… = N-sided (#1300).\n```"]
-pub struct FillSurface {
-    pub continuity: String => omitted("continuity", "crate::json::is_zero");
-    pub sides: i64 => omitted("sides", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for FillSurface {
-    fn kind(&self) -> String {
-        "fillSurface".into()
     }
 }
