@@ -4,6 +4,87 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nEditCurve makes a curve from Curve (KindEditCurve). Operation selects the other inputs, and an\nargument of another operation is refused. KeepOriginals false replaces the source, which is\npossible only for a curve of a surface tool; the default is true, but \"rebuild\" replaces the\nsource without it.\n\n  - \"reverse\": none.\n  - \"rebuild\": Degree (default 3) and Spans (default 4), KeepOriginals. Or RebuildType\n    \"reduceSpans\" | \"curvature\" | \"delMultiKnots\" | \"uniformKnots\" | \"matchKnots\" (with the\n    knots of Second), with Tolerance (default \"1 mm\"), MaxSpans (1 to 64, default 10),\n    MaxSpansFactor (0.1 to 10), Degree, Cvs (2 to 200), and Smooth.\n  - \"fair\": Smoothing (default 0.5), Iterations (default 10), LockEnds (default true).\n  - \"offset\": Distance in Plane (a work plane), CutLoops, and the offset options below.\n  - \"offsetOnSurface\": Distance on Surface, and the offset options below.\n  - \"project\": to Surface or to Plane.\n  - \"trim\": by Cutter, and Keep is \"start\" | \"end\"; or by Cutters, and KeptPieces lists the\n    pieces that stay, from 0. TrimType \"range\" keeps the part from RangeStart to RangeEnd\n    (default 0 and 1); on a closed curve the start can be after the end. KeepOriginals.\n  - \"combine\": with Second, each seen along its direction. AutomaticDirection (default true) is\n    square to the plane of the curve; false reads Direction1 and Direction2, \"x\" | \"y\" | \"z\".\n  - \"tangentLine\": a line tangent to Curve and Second. Solution (from 1, default 1) selects one\n    of the lines.\n  - \"addPoints\": Points (cm) extend the end End, \"end\" (default) | \"start\".\n  - \"stretch\": moves the end MovedEnd, \"end\" (default) | \"start\", to Position (cm). FixedEnd\n    \"locked\" (default) | \"floating\" tells if the other end keeps its tangent.\n  - \"section\": divides the curve, or puts new geometry at the cuts; see SectionMode.\n  - \"duplicate\": an exact free copy. Curve can be an isoparametric curve with the reference key\n    \"iso:<u or v>:<fraction>:<face key>\".\n  - \"breakAtInflections\": divides the curve where its curvature changes the side.\n  - \"breakAtCrossings\": divides the curve where it meets itself or one of Cutters.\n  - \"fit\": Degree (1 to 9, default 3) and Spans (1 to 64, default 1). MoreCurves are the next\n    pieces of a chain. Tolerance adds spans until the deviation is in this limit.\n    KeepOriginals.\n  - \"transformToRails\": moves the ends to Rail1 and Rail2 at Param1 and Param2 (0 to 1, default\n    the nearest place). Transform is \"translate\" (default) | \"rotate\" | \"rotateScale\".\n  - \"projectTangent\": see TargetCurves.\n\nSectionMode is \"segment\" (default; each piece stays) | \"slice\", and SliceOutput \"curve\"\n(default) | \"editPoints\" | \"points\" tells what a slice makes. Criterion is \"geometry\" (default;\nCutters or Plane) | \"parameter\" (Parameters, 0 to 1, or Count equal parts) | \"distance\"\n(Distance along the curve, Repeat times, default 1).\n\nOffsetMode is \"automatic\" (default) | \"cvOffset\" | \"explicit\" (Degree and Spans) | \"original\"\n(the control points of the source). OffsetMeasure is \"arcLength\" (default) | \"chordalLength\".\nDeviationTolerance and MinimumSpanLength default to \"0.1 mm\". BothSides makes a second curve.\nAttach and RestoreConnection connect the pieces of a chain. BlendContinuity of the corners is\n\"none\" (default) | \"g1\" | \"g2\". StartCondition and EndCondition at the ends on a surface are\n\"free\" (default) | \"tangent\" | \"perpendicular\".\n\n\"projectTangent\" puts the end End (\"end\", default, or \"start\") on Surface at TargetUV (default\nthe nearest place), or on the crossing of two TargetCurves. MatchPosition and MatchTangent\ndefault to true, and MatchCurvature to false. TangentAlign on a surface is \"normal\" (default) |\n\"u\" | \"v\". Parameter (0 to 1) moves the place along the target. TangentScale \"0\" (default) and\nKeepTangentLength keep the length of the tangent. Rotation has three angles about world X, Y,\nZ. Reverse turns the tangent. Region is \"local\" (default) | \"global\". ContactTolerance defaults\nto \"0.01 mm\".\n```"]
+pub struct EditCurve {
+    pub operation: String => required("operation");
+    pub curve: crate::wire::featureargs::SurfacingEntityRef => required("curve");
+    pub second: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("second", "Option::is_none");
+    pub more_curves: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => omitted("moreCurves", "crate::json::slice_is_empty");
+    pub keep_originals: Option<std::boxed::Box<bool>> => omitted("keepOriginals", "Option::is_none");
+    pub degree: i64 => omitted("degree", "crate::json::is_zero");
+    pub spans: i64 => omitted("spans", "crate::json::is_zero");
+    pub rebuild_type: String => omitted("rebuildType", "crate::json::is_zero");
+    pub tolerance: String => omitted("tolerance", "crate::json::is_zero");
+    pub max_spans: i64 => omitted("maxSpans", "crate::json::is_zero");
+    pub max_spans_factor: f64 => omitted_finite("maxSpansFactor", "crate::json::is_zero");
+    pub cvs: i64 => omitted("cvs", "crate::json::is_zero");
+    pub smooth: bool => omitted("smooth", "crate::json::is_zero");
+    pub smoothing: Option<std::boxed::Box<f64>> => omitted_finite("smoothing", "Option::is_none");
+    pub iterations: i64 => omitted("iterations", "crate::json::is_zero");
+    pub lock_ends: Option<std::boxed::Box<bool>> => omitted("lockEnds", "Option::is_none");
+    pub plane: String => omitted("plane", "crate::json::is_zero");
+    pub surface: String => omitted("surface", "crate::json::is_zero");
+    pub distance: String => omitted("distance", "crate::json::is_zero");
+    pub cut_loops: bool => omitted("cutLoops", "crate::json::is_zero");
+    pub offset_mode: String => omitted("offsetMode", "crate::json::is_zero");
+    pub offset_measure: String => omitted("offsetMeasure", "crate::json::is_zero");
+    pub deviation_tolerance: String => omitted("deviationTolerance", "crate::json::is_zero");
+    pub minimum_span_length: String => omitted("minimumSpanLength", "crate::json::is_zero");
+    pub both_sides: bool => omitted("bothSides", "crate::json::is_zero");
+    pub attach: bool => omitted("attach", "crate::json::is_zero");
+    pub restore_connection: bool => omitted("restoreConnection", "crate::json::is_zero");
+    pub blend_continuity: String => omitted("blendContinuity", "crate::json::is_zero");
+    pub start_condition: String => omitted("startCondition", "crate::json::is_zero");
+    pub end_condition: String => omitted("endCondition", "crate::json::is_zero");
+    pub cutter: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("cutter", "Option::is_none");
+    pub keep: String => omitted("keep", "crate::json::is_zero");
+    pub trim_type: String => omitted("trimType", "crate::json::is_zero");
+    pub cutters: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => omitted("cutters", "crate::json::slice_is_empty");
+    pub kept_pieces: Option<Vec<i64>> => omitted("keptPieces", "crate::json::slice_is_empty");
+    pub range_start: Option<std::boxed::Box<f64>> => omitted_finite("rangeStart", "Option::is_none");
+    pub range_end: Option<std::boxed::Box<f64>> => omitted_finite("rangeEnd", "Option::is_none");
+    pub automatic_direction: Option<std::boxed::Box<bool>> => omitted("automaticDirection", "Option::is_none");
+    pub direction1: String => omitted("direction1", "crate::json::is_zero");
+    pub direction2: String => omitted("direction2", "crate::json::is_zero");
+    pub solution: i64 => omitted("solution", "crate::json::is_zero");
+    pub points: Option<Vec<Option<Vec<f64>>>> => omitted_finite("points", "crate::json::slice_is_empty");
+    pub end: String => omitted("end", "crate::json::is_zero");
+    pub moved_end: String => omitted("movedEnd", "crate::json::is_zero");
+    pub position: Option<Vec<f64>> => omitted_finite("position", "crate::json::slice_is_empty");
+    pub fixed_end: String => omitted("fixedEnd", "crate::json::is_zero");
+    pub section_mode: String => omitted("sectionMode", "crate::json::is_zero");
+    pub slice_output: String => omitted("sliceOutput", "crate::json::is_zero");
+    pub criterion: String => omitted("criterion", "crate::json::is_zero");
+    pub parameters: Option<Vec<f64>> => omitted_finite("parameters", "crate::json::slice_is_empty");
+    pub count: i64 => omitted("count", "crate::json::is_zero");
+    pub repeat: i64 => omitted("repeat", "crate::json::is_zero");
+    pub rail1: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("rail1", "Option::is_none");
+    pub rail2: Option<std::boxed::Box<crate::wire::featureargs::SurfacingEntityRef>> => omitted("rail2", "Option::is_none");
+    pub param1: Option<std::boxed::Box<f64>> => omitted_finite("param1", "Option::is_none");
+    pub param2: Option<std::boxed::Box<f64>> => omitted_finite("param2", "Option::is_none");
+    pub transform: String => omitted("transform", "crate::json::is_zero");
+    pub target_uv: Option<Vec<f64>> => omitted_finite("targetUv", "crate::json::slice_is_empty");
+    pub target_curves: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => omitted("targetCurves", "crate::json::slice_is_empty");
+    pub match_position: Option<std::boxed::Box<bool>> => omitted("matchPosition", "Option::is_none");
+    pub match_tangent: Option<std::boxed::Box<bool>> => omitted("matchTangent", "Option::is_none");
+    pub match_curvature: bool => omitted("matchCurvature", "crate::json::is_zero");
+    pub keep_tangent_length: bool => omitted("keepTangentLength", "crate::json::is_zero");
+    pub tangent_align: String => omitted("tangentAlign", "crate::json::is_zero");
+    pub parameter: f64 => omitted_finite("parameter", "crate::json::is_zero");
+    pub tangent_scale: String => omitted("tangentScale", "crate::json::is_zero");
+    pub rotation: Option<Vec<String>> => omitted("rotation", "crate::json::slice_is_empty");
+    pub reverse: bool => omitted("reverse", "crate::json::is_zero");
+    pub region: String => omitted("region", "crate::json::is_zero");
+    pub contact_tolerance: String => omitted("contactTolerance", "crate::json::is_zero");
+}
+}
+impl crate::wire::featureargs::Arg for EditCurve {
+    fn kind(&self) -> String {
+        "editCurve".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nEditMesh makes a changed mesh from Surface (KindEditMesh). Operation selects the other inputs,\nand an argument of another operation is refused. KeepOriginal keeps the source, for \"cut\" and\n\"subset\".\n\n  - \"convert\": a mesh from a surface.\n  - \"fillHoles\": Quality \"faired\" (default) | \"flat\"; HoleSize is the largest number of edges\n    of a hole that is filled (default 0 = all holes).\n  - \"smooth\": Passes (default 3), Strength (default 0.5), PreserveFeatures, FixBoundaries\n    (default true), MaxMovement, Region with Radius as the width of its soft border.\n  - \"reduce\": one of Triangles (default 100), Percent (1 to 99), Deviation (default \"0.05 mm\").\n  - \"offset\": Distance, and Output \"offset\" (default) | \"solid\".\n  - \"weld\": joins vertices in Tolerance (default \"0.01 mm\").\n  - \"stitch\": joins borders in Tolerance (default \"0.5 mm\").\n  - \"merge\": one mesh from Surfaces (2 or more).\n  - \"reverse\": turns Component (from 1; 0 = all), or the connected part at the point Near.\n  - \"repair\": CheckFolded and CheckCrossings add these checks; OnlyCheck changes nothing.\n  - \"patch\": fills the holes with triangles of MaxEdgeLength (default \"10 mm\") in Tolerance\n    (default \"0.5 mm\"). Borders selects holes, from 0 (empty = all).\n  - \"cut\": by Curve, along Direction when the curve is not on the mesh. Piece is 0 | 1, and\n    absent keeps both. KeepHistory (default true) follows the sources.\n  - \"subset\": the triangles of Region; Piece and KeepOriginal as for \"cut\".\n  - \"delete\": removes the triangles of Region.\n  - \"position\": moves the mesh to the mesh Target. PointPairs (0, or 3 and more) give the\n    start; MaxIterations (1 to 1000, default 50) and Tolerance (default \"0.000001 mm\") end the\n    search.\n  - \"bridge\": joins the border runs FirstRun and SecondRun (vertex numbers, from 0) with Spans\n    rows (1 to 20, default 1).\n  - \"reconstructEdges\": makes a sharp edge again in Region. EdgeDistance (default \"10 mm\") and\n    SamplingFactor (0.1 to 10, default 0.5) control the supports. CreateFillet makes a fillet\n    with Radius (default \"1 mm\") and FilletType \"circular\" (default) | \"conic\".\n```"]
 pub struct EditMesh {
     pub operation: String => required("operation");
@@ -55,7 +136,7 @@ impl crate::wire::featureargs::Arg for EditMesh {
 }
 
 generated_dto! {
-#[doc = "```text\nEditPointCurve authors a 3D NURBS curve interpolating explicit edit points\nin database units (cm) (KindEditPointCurve). Parametrization is \"uniform\" |\n\"chord\" | \"centripetal\" (explicitly modeled to prevent interpolation drift).\n```"]
+#[doc = "```text\nEditPointCurve authors a 3D NURBS curve interpolating explicit edit points\nin database units (cm) (KindEditPointCurve). Parametrization is \"uniform\" |\n\"chord\" | \"centripetal\" (explicitly modeled to prevent interpolation drift).\n\nPointOptions are the constraints of interior points. PivotPosition is as for [CvCurve].\n```"]
 pub struct EditPointCurve {
     pub degree: i64 => omitted("degree", "crate::json::is_zero");
     pub points: Option<Vec<Option<Vec<f64>>>> => finite("points");
@@ -65,12 +146,23 @@ pub struct EditPointCurve {
     pub progressive_degree: bool => omitted("progressiveDegree", "crate::json::is_zero");
     pub start_snap: Option<std::boxed::Box<crate::wire::featureargs::CurveEndpointSnap>> => omitted("startSnap", "Option::is_none");
     pub end_snap: Option<std::boxed::Box<crate::wire::featureargs::CurveEndpointSnap>> => omitted("endSnap", "Option::is_none");
+    pub point_options: Option<Vec<crate::wire::featureargs::EditPointOption>> => omitted("pointOptions", "crate::json::slice_is_empty");
+    pub pivot_position: String => omitted("pivotPosition", "crate::json::is_zero");
 }
 }
 impl crate::wire::featureargs::Arg for EditPointCurve {
     fn kind(&self) -> String {
         "editPointCurve".into()
     }
+}
+
+generated_dto! {
+#[doc = "```text\nEditPointOption gives the constraint of one interior point of an [EditPointCurve]. Index (from\n0) is its place in Points. Continuity is as for [BlendCurvePoint].\n```"]
+pub struct EditPointOption {
+    pub index: i64 => required("index");
+    pub continuity: String => omitted("continuity", "crate::json::is_zero");
+    pub constraint: Option<std::boxed::Box<crate::wire::featureargs::BlendConstraint>> => omitted("constraint", "Option::is_none");
+}
 }
 
 generated_dto! {
@@ -366,100 +458,4 @@ pub struct FilletFlowControl {
     pub interior: String => omitted("interior", "crate::json::is_zero");
     pub end: String => omitted("end", "crate::json::is_zero");
 }
-}
-
-generated_dto! {
-#[doc = "```text\nFilletRadiusPoint is one intermediate radius stop on a variable fillet edge (#695).\n```"]
-pub struct FilletRadiusPoint {
-    pub t: f64 => finite("t");
-    pub radius: String => required("radius");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFilletRadiusStation is the radius (ScalarParameter expression) at one Position, a fraction\n(0 to 1) of the fillet length.\n```"]
-pub struct FilletRadiusStation {
-    pub position: f64 => finite("position");
-    pub radius: String => required("radius");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFitMeshFace makes a face from a region of a mesh (KindFitMeshFace). The region grows from\nFacetRefs while the triangles are in Tolerance of the face. FaceType is \"automatic\" (default) |\n\"plane\" | \"cylinder\" | \"cone\" | \"sphere\". BrushSize (default 1) is the number of rings of\ntriangles that each reference selects.\n```"]
-pub struct FitMeshFace {
-    pub facet_refs: Option<Vec<String>> => required("facetRefs");
-    pub face_type: String => omitted("faceType", "crate::json::is_zero");
-    pub brush_size: i64 => omitted("brushSize", "crate::json::is_zero");
-    pub tolerance: String => required("tolerance");
-}
-}
-impl crate::wire::featureargs::Arg for FitMeshFace {
-    fn kind(&self) -> String {
-        "fitMeshFace".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nFitSurface fits a clean Class-A NURBS surface to a named point cloud's cropped region\n(KindFitSurface).\n```"]
-pub struct FitSurface {
-    pub cloud: String => required("cloud");
-    pub degree: i64 => omitted("degree", "crate::json::is_zero");
-    pub nu: i64 => omitted("nu", "crate::json::is_zero");
-    pub nv: i64 => omitted("nv", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for FitSurface {
-    fn kind(&self) -> String {
-        "fitSurface".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nFlangeEdgeSet is one edge group of a multi-edge flange (#2071): the edges to flange, and the width\nextent that bounds their walls (absent ⇒ each wall spans its whole edge).\n```"]
-pub struct FlangeEdgeSet {
-    pub edges: Option<Vec<String>> => required("edges");
-    pub width: Option<std::boxed::Box<crate::wire::featureargs::FlangeWidthExtent>> => omitted("width", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlangeSection is the straight end after a round section. Create (default true) makes it. Type\nis \"sweepAngle\" (default) | \"tangent\" | \"draftAngle\". Angle is \"90 deg\" and Length is \"10 mm\"\n(0.01 to 1000 mm) by default; the stations replace them. Flip turns it to the other side.\n```"]
-pub struct FlangeSection {
-    pub create: Option<std::boxed::Box<bool>> => omitted("create", "Option::is_none");
-    pub type_: String => omitted("type", "crate::json::is_zero");
-    pub angle: String => omitted("angle", "crate::json::is_zero");
-    pub angle_stations: Option<Vec<crate::wire::featureargs::LawStation>> => omitted("angleStations", "crate::json::slice_is_empty");
-    pub length: String => omitted("length", "crate::json::is_zero");
-    pub length_stations: Option<Vec<crate::wire::featureargs::LawStation>> => omitted("lengthStations", "crate::json::slice_is_empty");
-    pub flip: bool => omitted("flip", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFlangeWidthExtent bounds a flange's wall to part of its edge — a bracket tab on a long edge, or\na wall that stops short of the corners so the neighbouring flanges have somewhere to go (#1958).\nType picks which distances apply:\n\n  - \"edge\" (default) spans the whole edge and takes none;\n  - \"centered\" takes Width;\n  - \"offsets\" takes Offset (from the edge's start) and Offset2 (from its end);\n  - \"offsetWidth\" takes Offset and Width.\n\nthe reference CAD API's fifth extent, bounded by two referenced entities rather than by distances, is not\noffered: it needs vertex/plane reference binding the host does not have yet.\n```"]
-pub struct FlangeWidthExtent {
-    pub type_: String => omitted("type", "crate::json::is_zero");
-    pub width: String => omitted("width", "crate::json::is_zero");
-    pub offset: String => omitted("offset", "crate::json::is_zero");
-    pub offset2: String => omitted("offset2", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nFreeformBox creates a freeform (T-spline) box primitive (KindFreeformBox) on Plane (a work plane\nor planar face, default XY). SymLength, SymWidth, and SymHeight keep the cage symmetric in X, Y,\nand Z.\n```"]
-pub struct FreeformBox {
-    pub size_x: String => omitted("sizeX", "crate::json::is_zero");
-    pub size_y: String => omitted("sizeY", "crate::json::is_zero");
-    pub size_z: String => omitted("sizeZ", "crate::json::is_zero");
-    pub level: i64 => omitted("level", "crate::json::is_zero");
-    pub plane: String => omitted("plane", "crate::json::is_zero");
-    pub sym_length: bool => omitted("symLength", "crate::json::is_zero");
-    pub sym_width: bool => omitted("symWidth", "crate::json::is_zero");
-    pub sym_height: bool => omitted("symHeight", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for FreeformBox {
-    fn kind(&self) -> String {
-        "freeformBox".into()
-    }
 }

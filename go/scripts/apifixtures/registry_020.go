@@ -9,6 +9,23 @@ import (
 )
 
 var fixtureGroup20 = []fixtureType{
+	{"wire.SurfaceReport", reflect.TypeFor[wire.SurfaceReport]()},
+	{"wire.SurfaceSectionReport", reflect.TypeFor[wire.SurfaceSectionReport]()},
+	{"wire.SymmetryGetArgs", reflect.TypeFor[wire.SymmetryGetArgs]()},
+	{"wire.SymmetryRealizeArgs", reflect.TypeFor[wire.SymmetryRealizeArgs]()},
+	{"wire.SymmetryRealizeResult", reflect.TypeFor[wire.SymmetryRealizeResult]()},
+	{"wire.SymmetrySetArgs", reflect.TypeFor[wire.SymmetrySetArgs]()},
+	{"wire.SymmetryState", reflect.TypeFor[wire.SymmetryState]()},
+	{"wire.TableRow", reflect.TypeFor[wire.TableRow]()},
+	{"wire.TaskPanelAppliedEvent", reflect.TypeFor[wire.TaskPanelAppliedEvent]()},
+	{"wire.TaskPanelClosedEvent", reflect.TypeFor[wire.TaskPanelClosedEvent]()},
+	{"wire.TaskPanelSpec", reflect.TypeFor[wire.TaskPanelSpec]()},
+	{"wire.TextStyleInfo", reflect.TypeFor[wire.TextStyleInfo]()},
+	{"wire.ThemeChangedEvent", reflect.TypeFor[wire.ThemeChangedEvent]()},
+	{"wire.ThemeSummary", reflect.TypeFor[wire.ThemeSummary]()},
+	{"wire.ThemeView", reflect.TypeFor[wire.ThemeView]()},
+	{"wire.ThreadInfoResult", reflect.TypeFor[wire.ThreadInfoResult]()},
+	{"wire.ThreadTableQueryArgs", reflect.TypeFor[wire.ThreadTableQueryArgs]()},
 	{"wire.ThreadTableQueryResult", reflect.TypeFor[wire.ThreadTableQueryResult]()},
 	{"wire.TitleBlockField", reflect.TypeFor[wire.TitleBlockField]()},
 	{"wire.TitleBlockFieldsArgs", reflect.TypeFor[wire.TitleBlockFieldsArgs]()},
@@ -72,5 +89,4 @@ var fixtureGroup20 = []fixtureType{
 	{"wire.WorkSurfaceDetailResult", reflect.TypeFor[wire.WorkSurfaceDetailResult]()},
 	{"wire.WorkSurfaceInfo", reflect.TypeFor[wire.WorkSurfaceInfo]()},
 	{"wire.WorkSurfaceRefArgs", reflect.TypeFor[wire.WorkSurfaceRefArgs]()},
-	{"wire.WorkspaceLayoutSpec", reflect.TypeFor[wire.WorkspaceLayoutSpec]()},
 }

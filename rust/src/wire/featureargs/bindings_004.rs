@@ -4,6 +4,108 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nHole drills a hole into a picked face: drilled, counterbore, countersink, or tapped (KindHole).\n```"]
+pub struct Hole {
+    pub face_ref: String => required("faceRef");
+#[doc = "```text\ndrilled (default) | counterbore | countersink | tapped\n```"]
+    pub type_: String => omitted("type", "crate::json::is_zero");
+    pub diameter: String => required("diameter");
+#[doc = "```text\nomit (drilled) => through-all\n```"]
+    pub depth: String => omitted("depth", "crate::json::is_zero");
+    pub counter_diameter: String => omitted("counterDiameter", "crate::json::is_zero");
+    pub counter_depth: String => omitted("counterDepth", "crate::json::is_zero");
+    pub sink_diameter: String => omitted("sinkDiameter", "crate::json::is_zero");
+    pub included_angle: String => omitted("includedAngle", "crate::json::is_zero");
+    pub designation: String => omitted("designation", "crate::json::is_zero");
+#[doc = "```text\nCenter is the drill point in model-space cm (matches the reference CAD API's Hole.Center);\nnil ⇒ the picked face's centroid. Needed to place more than one hole on a face.\n```"]
+    pub center: Option<Vec<f64>> => omitted_finite("center", "crate::json::slice_is_empty");
+#[doc = "```text\nCenterExpr is the parameter-expression form of Center: each entry is the expression for\none coordinate (x, y, z), overriding the literal Center when present.\n```"]
+    pub center_expr: Option<Vec<String>> => omitted("centerExpr", "crate::json::slice_is_empty");
+#[doc = "```text\nPlacementFaceGeom selects the placement face by GEOMETRY (centroid + normal) instead of a\nFaceRef key, so the binding survives the hole's own recompute — the way an external author\n(exporter) must reference a face it did not mint a key for. When set it supplies the face;\nFaceRef becomes optional. See [GeomFaceSel].\n```"]
+    pub placement_face_geom: Option<std::boxed::Box<crate::wire::featureargs::GeomFaceSel>> => omitted("placementFaceGeom", "Option::is_none");
+#[doc = "```text\nDrillPoint sets a blind drilled/tapped hole's bottom (the reference CAD API's HoleDrillPointTypeEnum):\n\"flat\" (default) bottoms in a flat disc; \"angled\" bottoms in a cone of included angle\nTipAngle. Ignored for a through-all hole. #1863.\n```"]
+    pub drill_point: String => omitted("drillPoint", "crate::json::is_zero");
+#[doc = "```text\nTipAngle is the included angle of an \"angled\" drill point (unit-bearing, e.g. \"118 deg\");\ndefaults to 118 deg (the standard twist-drill point) when DrillPoint is \"angled\" and it is\nomitted. #1863.\n```"]
+    pub tip_angle: String => omitted("tipAngle", "crate::json::is_zero");
+#[doc = "```text\nTap is the hole's thread FUNCTION, orthogonal to Type (its seat) — the reference CAD API keeps the two on\nseparate axes, so a counterbored tapped hole is an ordinary thing (#1862). \"none\" (default),\n\"tapped\", or \"taperTapped\" for an NPT-style taper thread. Type \"tapped\" remains accepted as\nthe older spelling of a drilled hole with Tap \"tapped\".\n```"]
+    pub tap: String => omitted("tap", "crate::json::is_zero");
+#[doc = "```text\nThreadClass is the fit class the tap is cut to, e.g. \"6H\" (metric) or \"2B\" (unified).\n```"]
+    pub thread_class: String => omitted("threadClass", "crate::json::is_zero");
+#[doc = "```text\nLeftHanded reverses the tap's thread sense; the default is the ordinary right-hand thread.\n```"]
+    pub left_handed: bool => omitted("leftHanded", "crate::json::is_zero");
+#[doc = "```text\nClearance sizes the bore from a fastener table instead of Diameter (#1862), so the FASTENER\nstays the authored thing and the hole follows when it changes.\n```"]
+    pub clearance: Option<std::boxed::Box<crate::wire::featureargs::HoleClearance>> => omitted("clearance", "Option::is_none");
+#[doc = "```text\nPlacement is the rule LOCATING the bores, the reference CAD API's HolePlacementTypeEnum (#1861): \"sketch\"\n(one bore per centre point of PlacementSketchIndex), \"linear\" (offsets from two edges),\n\"concentric\" (on a circular edge's axis) or \"point\" (a work point along a work axis). Absent\n⇒ the single bore on FaceRef at Center, which is the face placement.\n```"]
+    pub placement: String => omitted("placement", "crate::json::is_zero");
+    pub placement_sketch_index: i64 => omitted("placementSketchIndex", "crate::json::is_zero");
+#[doc = "```text\nPlacementFlipped drills along the sketch normal / work axis instead of into it.\n```"]
+    pub placement_flipped: bool => omitted("placementFlipped", "crate::json::is_zero");
+#[doc = "```text\nConcentricRef is the circular edge whose axis a \"concentric\" placement centres on.\n```"]
+    pub concentric_ref: String => omitted("concentricRef", "crate::json::is_zero");
+#[doc = "```text\nEdge1Ref/Edge2Ref and Offset1/Offset2 locate a \"linear\" placement: two reference edges of the\nplacement face and the unit-bearing distances measured from each, INTO the face.\n```"]
+    pub edge1_ref: String => omitted("edge1Ref", "crate::json::is_zero");
+    pub edge2_ref: String => omitted("edge2Ref", "crate::json::is_zero");
+    pub offset1: String => omitted("offset1", "crate::json::is_zero");
+    pub offset2: String => omitted("offset2", "crate::json::is_zero");
+#[doc = "```text\nPointRef and AxisRef locate a \"point\" placement: the work point to drill at and the work axis\nto drill along (e.g. \"point/0\", \"origin/axis/z\").\n```"]
+    pub point_ref: String => omitted("pointRef", "crate::json::is_zero");
+    pub axis_ref: String => omitted("axisRef", "crate::json::is_zero");
+#[doc = "```text\nTermination is where the bore STOPS (#1863): \"distance\" (default — Depth from the placement\nface), \"through-all\", \"to-face\" (down to ToFace) or \"from-to\" (between FromFace and ToFace).\nA named terminator must be square to the drill axis, since a bore bottoms at one depth.\n```"]
+    pub termination: String => omitted("termination", "crate::json::is_zero");
+#[doc = "```text\nToFace/FromFace and their geometric selectors name the terminators, exactly as an extrude's\nextent does. See [Extrude.ToFace].\n```"]
+    pub to_face: String => omitted("toFace", "crate::json::is_zero");
+    pub to_face_geom: Option<std::boxed::Box<crate::wire::featureargs::GeomFaceSel>> => omitted("toFaceGeom", "Option::is_none");
+    pub from_face: String => omitted("fromFace", "crate::json::is_zero");
+    pub from_face_geom: Option<std::boxed::Box<crate::wire::featureargs::GeomFaceSel>> => omitted("fromFaceGeom", "Option::is_none");
+}
+}
+impl crate::wire::featureargs::Arg for Hole {
+    fn kind(&self) -> String {
+        "hole".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nHoleClearance names the fastener a clearance hole is drilled for — the reference CAD API's HoleClearanceInfo.\nThe host sizes the bore from the published table every recompute, so changing the fastener\nresizes the hole; recording the resolved diameter instead would break that link.\n```"]
+pub struct HoleClearance {
+#[doc = "```text\nStandard is the table the fastener is drawn from; \"ISO 273\" is the one carried today.\n```"]
+    pub standard: String => omitted("standard", "crate::json::is_zero");
+#[doc = "```text\nFastener is the thread designation the hole must pass, e.g. \"M6\".\n```"]
+    pub fastener: String => required("fastener");
+#[doc = "```text\nFit is \"close\", \"medium\" (default) or \"free\".\n```"]
+    pub fit: String => omitted("fit", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nHull convex-hulls the part's running solid bodies into one body (KindHull). It has no fields.\n```"]
+pub struct Hull {
+
+}
+}
+impl crate::wire::featureargs::Arg for Hull {
+    fn kind(&self) -> String {
+        "hull".into()
+    }
+}
+
+generated_dto! {
+#[doc = "```text\nIntersectSurfaces makes the curves where SetA and SetB meet (KindIntersectSurfaces). The sets\nhave surfaces, subdivision bodies, or work planes, with one surface or body at least. Output is\n\"bothSurfaces\" (default) | \"firstSurface\"; the curves are curves on a surface, which [Trim]\naccepts. Tolerance defaults to \"0.01 mm\". Subdivision (default true) false refuses subdivision\nbodies. After an edit, an empty result is not an error: the curves come back when the surfaces\nmeet again.\n```"]
+pub struct IntersectSurfaces {
+    pub set_a: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => required("setA");
+    pub set_b: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => required("setB");
+    pub output: String => omitted("output", "crate::json::is_zero");
+    pub tolerance: String => omitted("tolerance", "crate::json::is_zero");
+    pub subdivision: Option<std::boxed::Box<bool>> => omitted("subdivision", "Option::is_none");
+}
+}
+impl crate::wire::featureargs::Arg for IntersectSurfaces {
+    fn kind(&self) -> String {
+        "intersectSurfaces".into()
+    }
+}
+
+generated_dto! {
 #[doc = "```text\nKeypointCurve makes a curve from a few points (KindKeypointCurve). Shape selects the inputs:\n\n  - \"line\": 2 Points.\n  - \"arc\": 3 Points, start, middle, and end.\n  - \"circle\": 1 point (the center), Radius, Axis.\n  - \"ellipse\": 2 Points, as Definition tells: \"centerAndEnd\" (default) | \"axisEndpoints\"; Ratio\n    (above 0 to 1, default 0.5) of the second axis; Axis; Sweep.\n  - \"lineAtAngle\": 1 point on Curve, with the Angle to the curve and the Length.\n  - \"tangentToCurve\": 1 point; the line goes to the place where it is tangent to Curve.\n  - \"perpendicular\": 1 point; the line meets Curve at a right angle. Projected (default false)\n    uses the curve in the plane of Axis through the point. FromCurve (default true) starts the\n    line at the curve.\n\nAxis is the normal of the plane (default Z). Sweep defaults to \"360 deg\". Degree of a line is 1\nto 3 (default 1). An arc or a circle is exact without Degree and Spans; with one of them it is\nan approximation with degree 2 to 7 (default 6) and 1 to 100 spans for an arc or 1 to 32 spans\nfor a circle (default 1). A line tangent to two curves is [EditCurve] \"tangentLine\".\n```"]
 pub struct KeypointCurve {
     pub shape: String => required("shape");
@@ -357,97 +459,4 @@ impl crate::wire::featureargs::Arg for Lip {
     fn kind(&self) -> String {
         "lip".into()
     }
-}
-
-generated_dto! {
-#[doc = "```text\nLoft blends two or more cross-sections into a solid or Class-A surface, optionally guided\nby rails, a centerline, map curves, an area graph, end conditions, and Class-A crown/flow/\nstructure controls (KindLoft). Dimensional and scalar fields accept ScalarParameter expressions.\n```"]
-pub struct Loft {
-    pub sections: Option<Vec<crate::wire::featureargs::LoftSection>> => required("sections");
-    pub closed: bool => omitted("closed", "crate::json::is_zero");
-    pub operation: String => omitted("operation", "crate::json::is_zero");
-    pub first: Option<std::boxed::Box<crate::wire::featureargs::LoftEnd>> => omitted("first", "Option::is_none");
-    pub last: Option<std::boxed::Box<crate::wire::featureargs::LoftEnd>> => omitted("last", "Option::is_none");
-    pub rails: Option<Vec<crate::wire::featureargs::LoftRail>> => omitted("rails", "crate::json::slice_is_empty");
-    pub centerline: Option<std::boxed::Box<crate::wire::featureargs::LoftRail>> => omitted("centerline", "Option::is_none");
-    pub area_graph: Option<Vec<crate::wire::featureargs::LoftAreaStop>> => omitted("areaGraph", "crate::json::slice_is_empty");
-    pub map_curves: Option<Vec<crate::wire::featureargs::LoftRail>> => omitted("mapCurves", "crate::json::slice_is_empty");
-#[doc = "```text\n\"none\" | \"proportional\" | \"constant\" | \"tangent\"\n```"]
-    pub crown_mode: String => omitted("crownMode", "crate::json::is_zero");
-#[doc = "```text\nScalarParameter expression (e.g. \"5 mm\", \"0.1 * d0\")\n```"]
-    pub crown_value: String => omitted("crownValue", "crate::json::is_zero");
-#[doc = "```text\n\"smooth\" | \"linear\" | \"peak\"\n```"]
-    pub crown_shape: String => omitted("crownShape", "crate::json::is_zero");
-#[doc = "```text\nScalarParameter expression in [0, 1]\n```"]
-    pub crown_position: String => omitted("crownPosition", "crate::json::is_zero");
-#[doc = "```text\nflip crown normal direction\n```"]
-    pub crown_flip: bool => omitted("crownFlip", "crate::json::is_zero");
-#[doc = "```text\n\"default\" | \"extend\" | \"connectEnds\"\n```"]
-    pub flow_start: String => omitted("flowStart", "crate::json::is_zero");
-#[doc = "```text\n\"default\" | \"extend\" | \"connectEnds\"\n```"]
-    pub flow_end: String => omitted("flowEnd", "crate::json::is_zero");
-#[doc = "```text\nenable explicit NURBS degree/span controls\n```"]
-    pub explicit_control: bool => omitted("explicitControl", "crate::json::is_zero");
-#[doc = "```text\nexplicit U degree (1..7)\n```"]
-    pub degree_u: i64 => omitted("degreeU", "crate::json::is_zero");
-#[doc = "```text\nexplicit V degree (1..7)\n```"]
-    pub degree_v: i64 => omitted("degreeV", "crate::json::is_zero");
-#[doc = "```text\nrebuild sections uniformly before lofting\n```"]
-    pub rebuild: bool => omitted("rebuild", "crate::json::is_zero");
-#[doc = "```text\ntarget span count when Rebuild is true\n```"]
-    pub rebuild_spans: i64 => omitted("rebuildSpans", "crate::json::is_zero");
-#[doc = "```text\n\"single\" | \"bezierPatches\"\n```"]
-    pub topology: String => omitted("topology", "crate::json::is_zero");
-#[doc = "```text\nScalarParameter expression (minimum span length)\n```"]
-    pub min_span_length: String => omitted("minSpanLength", "crate::json::is_zero");
-}
-}
-impl crate::wire::featureargs::Arg for Loft {
-    fn kind(&self) -> String {
-        "loft".into()
-    }
-}
-
-generated_dto! {
-#[doc = "```text\nLoftAreaStop is one area-graph control point: at fraction t (0..1 along the loft) the\ncross-section area is scaled by Scale.\n```"]
-pub struct LoftAreaStop {
-    pub t: f64 => finite("t");
-    pub scale: f64 => finite("scale");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLoftEnd is a loft end-section condition: how the surface leaves the first (or arrives at the\nlast) section. \"angle\"/\"direction\" tilt the takeoff by Angle, weighted by Impact.\n```"]
-pub struct LoftEnd {
-    pub condition: String => omitted("condition", "crate::json::is_zero");
-    pub angle: String => omitted("angle", "crate::json::is_zero");
-    pub impact: f64 => omitted_finite("impact", "crate::json::is_zero");
-    pub reversed: bool => omitted("reversed", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLoftRail identifies a loft guide polyline (rail, centerline, or map curve): either an open path\nin a sketch, or an explicit model-space [x,y,z] point list (Points overrides the path).\n```"]
-pub struct LoftRail {
-    pub path_sketch_index: i64 => required("pathSketchIndex");
-    pub path_index: i64 => required("pathIndex");
-    pub points: Option<Vec<Option<Vec<f64>>>> => omitted_finite("points", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nLoftSection is one cross-section the loft blends through: a sketch profile, an apex point\n([x,y] on the sketch plane), a body-face section (FaceRef), an open curve/edge addressed\nby (FeatureID, EdgeRef), or a closed loop of a 3D sketch. For the loop, Sketch3DIndex names\nthe 3D sketch, ProfileIndex is the index that sketch3d.profiles gives, and the host ignores\nSketchIndex.\n```"]
-pub struct LoftSection {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub profile_index: i64 => required("profileIndex");
-#[doc = "```text\n[x,y] on the sketch plane → an apex (point) section\n```"]
-    pub point: Option<Vec<f64>> => omitted_finite("point", "crate::json::slice_is_empty");
-#[doc = "```text\na body-face reference key → a face section (Tangent/Smooth)\n```"]
-    pub face_ref: String => omitted("faceRef", "crate::json::is_zero");
-#[doc = "```text\noptional producer feature id for open curve/edge sections\n```"]
-    pub feature_id: u64 => omitted("featureId", "crate::json::is_zero");
-#[doc = "```text\noptional B-Rep edge or 3D curve reference key\n```"]
-    pub edge_ref: String => omitted("edgeRef", "crate::json::is_zero");
-#[doc = "```text\nSketch3DIndex is a pointer because 0 is the first 3D sketch.\n```"]
-    pub sketch3_d_index: Option<std::boxed::Box<i64>> => omitted("sketch3dIndex", "Option::is_none");
-}
 }

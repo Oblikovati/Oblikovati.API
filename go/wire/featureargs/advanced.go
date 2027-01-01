@@ -24,6 +24,19 @@ type SweepTwistStation struct {
 // Sweep sweeps a profile along an open path (rail) into a solid (KindSweep). DefinitionType
 // discriminates the union (path | pathAndGuideRail | pathAndGuideSurface | pathAndSectionTwists |
 // solid), mirroring the frozen api/types sweep spellings (#314).
+//
+// DefinitionType "profileSweep" and "pathExtrude" read Profiles and Path instead of the four
+// indexes, which are then 0. Path is a chain that is tangent within 0.1 deg. The profiles are all
+// open or all closed.
+//
+// ProfileOrientation is "natural" (default) | "normal" | "parallel" (OrientationVector).
+// FrameTravel is "radial" (default) | "parallel" | "normal"; for "pathExtrude" only the first
+// two. ProfileScaling (default true) scales between profiles, thus each has
+// its own size at its place. Transition between profiles is "global" (default) |
+// "local". RangeStart and RangeEnd are the used part of the path, and TargetStart and TargetEnd
+// the part that the result fills (default 0 and 1). Rebuild makes the profiles compatible. Caps
+// is "none" (default) | "start" | "both", and PivotMode is "closest" (default) | "component",
+// both for "pathExtrude".
 type Sweep struct {
 	SketchIndex     int                 `json:"sketchIndex"`
 	ProfileIndex    int                 `json:"profileIndex"`
@@ -51,6 +64,22 @@ type Sweep struct {
 	BoundaryContinuity string `json:"boundaryContinuity,omitempty"`
 	// Parallel keeps the swept section parallel to its initial orientation along the rail.
 	Parallel bool `json:"parallel,omitempty"`
+
+	Profiles           []SweepProfile       `json:"profiles,omitempty"`
+	Path               []SurfacingEntityRef `json:"path,omitempty"`
+	ProfileOrientation string               `json:"profileOrientation,omitempty"`
+	OrientationVector  *OrientationVector   `json:"orientationVector,omitempty"`
+	FrameTravel        string               `json:"frameTravel,omitempty"`
+	ProfileScaling     *bool                `json:"profileScaling,omitempty"`
+	Transition         string               `json:"transition,omitempty"`
+	RangeStart         *float64             `json:"rangeStart,omitempty"`
+	RangeEnd           *float64             `json:"rangeEnd,omitempty"`
+	TargetStart        *float64             `json:"targetStart,omitempty"`
+	TargetEnd          *float64             `json:"targetEnd,omitempty"`
+	Rebuild            bool                 `json:"rebuild,omitempty"`
+	Structure          *SurfaceStructure    `json:"structure,omitempty"`
+	Caps               string               `json:"caps,omitempty"`
+	PivotMode          string               `json:"pivotMode,omitempty"`
 }
 
 // Kind reports the feature kind Sweep creates.

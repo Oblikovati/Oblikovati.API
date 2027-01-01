@@ -41,6 +41,13 @@ type PatternPlacement struct {
 }
 
 // PatternRectangular replicates features on a rectangular grid (KindPatternRectangular).
+//
+// Sources (bodies, surfaces, or curves) replaces SourceFeatures, which is then empty. StepX and
+// StepY are then in PlaneRef: "xy" | "xz" | "yz" or a work plane; empty is the construction
+// plane. OffsetX and OffsetY are a length that each step adds. ScaleX and ScaleY (0.01 to 100,
+// default "1") are the scale of each step, and ScalePosition also applies it to the distance.
+// StaggerX and StaggerY shift each second row by half a step. MirrorX and MirrorY mirror each
+// second copy.
 type PatternRectangular struct {
 	SourceFeatures []string  `json:"sourceFeatures"`
 	CountX         int       `json:"countX,omitempty"`
@@ -56,12 +63,28 @@ type PatternRectangular struct {
 	MidPlaneX bool `json:"midPlaneX,omitempty"`
 	MidPlaneY bool `json:"midPlaneY,omitempty"`
 	PatternPlacement
+
+	Sources       []SurfacingEntityRef `json:"sources,omitempty"`
+	PlaneRef      string               `json:"planeRef,omitempty"`
+	OffsetX       string               `json:"offsetX,omitempty"`
+	OffsetY       string               `json:"offsetY,omitempty"`
+	ScaleX        string               `json:"scaleX,omitempty"`
+	ScaleY        string               `json:"scaleY,omitempty"`
+	ScalePosition bool                 `json:"scalePosition,omitempty"`
+	StaggerX      bool                 `json:"staggerX,omitempty"`
+	StaggerY      bool                 `json:"staggerY,omitempty"`
+	MirrorX       bool                 `json:"mirrorX,omitempty"`
+	MirrorY       bool                 `json:"mirrorY,omitempty"`
 }
 
 // Kind reports the feature kind PatternRectangular creates.
 func (PatternRectangular) Kind() string { return KindPatternRectangular }
 
 // PatternCircular replicates features in a circular array about an axis (KindPatternCircular).
+//
+// Sources (bodies, surfaces, or curves) replaces SourceFeatures, which is then empty. The feature
+// keeps RotateDuplicates, FitToCircle, GrowRadially, and CenterOriginal (default true), but a
+// host that does not know their effect must give a warning.
 type PatternCircular struct {
 	SourceFeatures []string  `json:"sourceFeatures"`
 	Count          int       `json:"count,omitempty"`
@@ -73,6 +96,12 @@ type PatternCircular struct {
 	// round the axis (#1889); see [PatternRectangular.MidPlaneX] for the even-count rule.
 	MidPlane bool `json:"midPlane,omitempty"`
 	PatternPlacement
+
+	Sources          []SurfacingEntityRef `json:"sources,omitempty"`
+	RotateDuplicates bool                 `json:"rotateDuplicates,omitempty"`
+	FitToCircle      bool                 `json:"fitToCircle,omitempty"`
+	GrowRadially     bool                 `json:"growRadially,omitempty"`
+	CenterOriginal   *bool                `json:"centerOriginal,omitempty"`
 }
 
 // Kind reports the feature kind PatternCircular creates.

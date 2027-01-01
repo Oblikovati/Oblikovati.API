@@ -41,8 +41,22 @@ fn featureargs_bend_part() {
 }
 
 #[test]
+fn featureargs_blend_constraint() {
+    super::check::<oblikovati_api::wire::featureargs::BlendConstraint>(
+        "featureargs.BlendConstraint",
+    );
+}
+
+#[test]
 fn featureargs_blend_curve() {
     super::check::<oblikovati_api::wire::featureargs::BlendCurve>("featureargs.BlendCurve");
+}
+
+#[test]
+fn featureargs_blend_curve_point() {
+    super::check::<oblikovati_api::wire::featureargs::BlendCurvePoint>(
+        "featureargs.BlendCurvePoint",
+    );
 }
 
 #[test]
@@ -205,6 +219,11 @@ fn featureargs_deform() {
 }
 
 #[test]
+fn featureargs_deform_rig() {
+    super::check::<oblikovati_api::wire::featureargs::DeformRig>("featureargs.DeformRig");
+}
+
+#[test]
 fn featureargs_delete_face() {
     super::check::<oblikovati_api::wire::featureargs::DeleteFace>("featureargs.DeleteFace");
 }
@@ -222,6 +241,11 @@ fn featureargs_direct_edit() {
 #[test]
 fn featureargs_draft() {
     super::check::<oblikovati_api::wire::featureargs::Draft>("featureargs.Draft");
+}
+
+#[test]
+fn featureargs_draft_flange() {
+    super::check::<oblikovati_api::wire::featureargs::DraftFlange>("featureargs.DraftFlange");
 }
 
 #[test]
@@ -251,6 +275,13 @@ fn featureargs_edit_mesh() {
 #[test]
 fn featureargs_edit_point_curve() {
     super::check::<oblikovati_api::wire::featureargs::EditPointCurve>("featureargs.EditPointCurve");
+}
+
+#[test]
+fn featureargs_edit_point_option() {
+    super::check::<oblikovati_api::wire::featureargs::EditPointOption>(
+        "featureargs.EditPointOption",
+    );
 }
 
 #[test]
@@ -298,33 +329,4 @@ fn featureargs_feature_modifier() {
 #[test]
 fn featureargs_fill_surface() {
     super::check::<oblikovati_api::wire::featureargs::FillSurface>("featureargs.FillSurface");
-}
-
-#[test]
-fn featureargs_fillet() {
-    super::check::<oblikovati_api::wire::featureargs::Fillet>("featureargs.Fillet");
-}
-
-#[test]
-fn featureargs_fillet_edge_set() {
-    super::check::<oblikovati_api::wire::featureargs::FilletEdgeSet>("featureargs.FilletEdgeSet");
-}
-
-#[test]
-fn featureargs_fillet_flange() {
-    super::check::<oblikovati_api::wire::featureargs::FilletFlange>("featureargs.FilletFlange");
-}
-
-#[test]
-fn featureargs_fillet_flow_control() {
-    super::check::<oblikovati_api::wire::featureargs::FilletFlowControl>(
-        "featureargs.FilletFlowControl",
-    );
-}
-
-#[test]
-fn featureargs_fillet_radius_point() {
-    super::check::<oblikovati_api::wire::featureargs::FilletRadiusPoint>(
-        "featureargs.FilletRadiusPoint",
-    );
 }

@@ -58,6 +58,8 @@ func (BoundaryPatch) Kind() string { return KindBoundaryPatch }
 // isoparametric curve, "iso:<u or v>:<fraction>:<face key>": u or v is the constant parameter, and
 // the fraction (above 0, below 1) is its place in the range of the face. AutomaticEdgeChain
 // (default false) adds the edges that continue each edge.
+//
+// Draft has the other options of a draft flange.
 type RuledSurface struct {
 	SketchIndex   int       `json:"sketchIndex"`
 	ProfileIndex  int       `json:"profileIndex"`
@@ -73,6 +75,8 @@ type RuledSurface struct {
 
 	Curve              *SurfacingEntityRef `json:"curve,omitempty"`
 	AutomaticEdgeChain bool                `json:"automaticEdgeChain,omitempty"`
+
+	Draft *DraftFlange `json:"draft,omitempty"`
 }
 
 // Kind reports the feature kind RuledSurface creates.
@@ -80,9 +84,30 @@ func (RuledSurface) Kind() string { return KindRuledSurface }
 
 // SurfaceOffset offsets the part's surface bodies by a distance (KindSurfaceOffset). SurfaceKeys
 // selects the surfaces; without it the newest surface is used.
+//
+// Flips has the side of each of SurfaceKeys. OffsetMode is "automatic" (default;
+// DeviationTolerance, 0.0001 to 10 mm, and MinSpanLength, 0.001 to 1000 mm, default "0.1 mm"
+// each) | "cvOffset" | "explicit" (Structure, default degree 3 and one span) | "original".
+// CornerDistances has four lengths for a variable offset of a surface without trims, and Distance
+// is then "0 mm". ShrinkToTrim (default true) offsets only the part inside the trims.
+// EdgeAccuracy keeps the edges nearer to the exact offset. BothSides offsets to the two sides,
+// and CreateWall closes the gap with walls. KeepContinuity between the offsets is "none"
+// (default) | "g1" | "g2".
 type SurfaceOffset struct {
 	Distance    string   `json:"distance"`
 	SurfaceKeys []string `json:"surfaceKeys,omitempty"`
+
+	Flips              []bool            `json:"flips,omitempty"`
+	OffsetMode         string            `json:"offsetMode,omitempty"`
+	DeviationTolerance string            `json:"deviationTolerance,omitempty"`
+	MinSpanLength      string            `json:"minSpanLength,omitempty"`
+	Structure          *SurfaceStructure `json:"structure,omitempty"`
+	CornerDistances    []string          `json:"cornerDistances,omitempty"`
+	ShrinkToTrim       *bool             `json:"shrinkToTrim,omitempty"`
+	EdgeAccuracy       bool              `json:"edgeAccuracy,omitempty"`
+	BothSides          bool              `json:"bothSides,omitempty"`
+	CreateWall         bool              `json:"createWall,omitempty"`
+	KeepContinuity     string            `json:"keepContinuity,omitempty"`
 }
 
 // Kind reports the feature kind SurfaceOffset creates.
@@ -132,10 +157,19 @@ type MidSurface struct {
 func (MidSurface) Kind() string { return KindMidSurface }
 
 // Stitch stitches surface bodies into a quilt (or solid) within Tolerance (KindStitch).
+//
+// UseDocumentTolerance uses the tolerance of the document, and Tolerance is then empty.
+// DetachPeriodic divides closed surfaces at their seam, and DetachSingleCurveEdges divides the
+// edges of surfaces with one boundary curve. KeepOriginals keeps the input bodies.
 type Stitch struct {
 	Tolerance         string   `json:"tolerance,omitempty"`
 	MaintainAsSurface bool     `json:"maintainAsSurface,omitempty"`
 	TargetBodyKeys    []string `json:"targetBodyKeys,omitempty"`
+
+	UseDocumentTolerance   bool `json:"useDocumentTolerance,omitempty"`
+	DetachPeriodic         bool `json:"detachPeriodic,omitempty"`
+	DetachSingleCurveEdges bool `json:"detachSingleCurveEdges,omitempty"`
+	KeepOriginals          bool `json:"keepOriginals,omitempty"`
 }
 
 // Kind reports the feature kind Stitch creates.
@@ -244,11 +278,49 @@ func (FairSurface) Kind() string { return KindFairSurface }
 
 // FitSurface fits a clean Class-A NURBS surface to a named point cloud's cropped region
 // (KindFitSurface).
+//
+// Mode is "cloud" (default; Cloud, Degree, NU, and NV) | "template" | "refit" | "meshRegion". The
+// others read the fields after Mode, and Cloud is then "":
+//
+//   - "template": changes one surface of Templates, or a plane of 10 mm at SeedPoint (cm) with
+//     SeedNormal and SeedUDirection, to fit Scan (meshes, section curves, or clouds).
+//   - "refit": makes Templates again with a lower degree, but not below MinimumDegree (1 to 9,
+//     default 3).
+//   - "meshRegion": fits a surface to Facets (triangles from 0) of the mesh in Scan, or to the
+//     region in four BoundaryCurves.
+//
+// Direction is the direction of the distances: "surfaceNormal" (default) | "closestPoint" | "x" |
+// "y" | "z" | "vector" | "window"; the last two need DirectionVector. ProximityLimit "0 mm"
+// (default) is no limit. MatchBoundary keeps the edges of the template. Smooth and SmoothFactor
+// (0 to 1, default 0.2) are for "meshRegion". DegreeU and DegreeV are 1 to 9, and SpansU and
+// SpansV 1 to 64; 0 is automatic: degree 5 and one span for "template", and degree 3 for
+// "meshRegion". KeepOriginals defaults to true.
 type FitSurface struct {
 	Cloud  string `json:"cloud"`
 	Degree int    `json:"degree,omitempty"`
 	NU     int    `json:"nu,omitempty"`
 	NV     int    `json:"nv,omitempty"`
+
+	Mode            string               `json:"mode,omitempty"`
+	Templates       []SurfacingEntityRef `json:"templates,omitempty"`
+	SeedPoint       []float64            `json:"seedPoint,omitempty"`
+	SeedNormal      []float64            `json:"seedNormal,omitempty"`
+	SeedUDirection  []float64            `json:"seedUDirection,omitempty"`
+	Scan            []SurfacingEntityRef `json:"scan,omitempty"`
+	Facets          []int                `json:"facets,omitempty"`
+	BoundaryCurves  []SurfacingEntityRef `json:"boundaryCurves,omitempty"`
+	Direction       string               `json:"direction,omitempty"`
+	DirectionVector []float64            `json:"directionVector,omitempty"`
+	ProximityLimit  string               `json:"proximityLimit,omitempty"`
+	MatchBoundary   bool                 `json:"matchBoundary,omitempty"`
+	Smooth          bool                 `json:"smooth,omitempty"`
+	SmoothFactor    *float64             `json:"smoothFactor,omitempty"`
+	DegreeU         int                  `json:"degreeU,omitempty"`
+	DegreeV         int                  `json:"degreeV,omitempty"`
+	SpansU          int                  `json:"spansU,omitempty"`
+	SpansV          int                  `json:"spansV,omitempty"`
+	MinimumDegree   int                  `json:"minimumDegree,omitempty"`
+	KeepOriginals   *bool                `json:"keepOriginals,omitempty"`
 }
 
 // Kind reports the feature kind FitSurface creates.

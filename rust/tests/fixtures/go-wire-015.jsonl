@@ -1,3 +1,54 @@
+{"Name":"wire.CenterlineInfo","Case":"zero","Payload":{"index":0,"start":[0,0],"end":[0,0]},"Canonical":{"index":0,"start":[0,0],"end":[0,0]},"Error":""}
+{"Name":"wire.CenterlineInfo","Case":"filled","Payload":{"index":7,"start":[1.25,1.25],"end":[1.25,1.25]},"Canonical":{"index":7,"start":[1.25,1.25],"end":[1.25,1.25]},"Error":""}
+{"Name":"wire.CenterlineInfo","Case":"empty","Payload":{"index":7,"start":[1.25,1.25],"end":[1.25,1.25]},"Canonical":{"index":7,"start":[1.25,1.25],"end":[1.25,1.25]},"Error":""}
+{"Name":"wire.CenterlinesResult","Case":"zero","Payload":{"centerlines":null},"Canonical":{"centerlines":null},"Error":""}
+{"Name":"wire.CenterlinesResult","Case":"filled","Payload":{"centerlines":[{"index":7,"start":[1.25,1.25],"end":[1.25,1.25]}]},"Canonical":{"centerlines":[{"index":7,"start":[1.25,1.25],"end":[1.25,1.25]}]},"Error":""}
+{"Name":"wire.CenterlinesResult","Case":"empty","Payload":{"centerlines":[]},"Canonical":{"centerlines":[]},"Error":""}
+{"Name":"wire.CheckedObject","Case":"zero","Payload":{"bodyKey":"","name":""},"Canonical":{"bodyKey":"","name":""},"Error":""}
+{"Name":"wire.CheckedObject","Case":"filled","Payload":{"bodyKey":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語"},"Canonical":{"bodyKey":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.CheckedObject","Case":"empty","Payload":{"bodyKey":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語"},"Canonical":{"bodyKey":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.CircularPatternFeatureArgs","Case":"zero","Payload":{"sourceFeatures":null},"Canonical":{"sourceFeatures":null},"Error":""}
+{"Name":"wire.CircularPatternFeatureArgs","Case":"filled","Payload":{"sourceFeatures":["example \u003c\u0026\u003e 日本語"],"count":7,"countExpr":"example \u003c\u0026\u003e 日本語","angle":"example \u003c\u0026\u003e 日本語","axisPoint":[1.25],"axisDir":[1.25]},"Canonical":{"sourceFeatures":["example \u003c\u0026\u003e 日本語"],"count":7,"countExpr":"example \u003c\u0026\u003e 日本語","angle":"example \u003c\u0026\u003e 日本語","axisPoint":[1.25],"axisDir":[1.25]},"Error":""}
+{"Name":"wire.CircularPatternFeatureArgs","Case":"empty","Payload":{"sourceFeatures":[],"count":7,"countExpr":"example \u003c\u0026\u003e 日本語","angle":"example \u003c\u0026\u003e 日本語"},"Canonical":{"sourceFeatures":[],"count":7,"countExpr":"example \u003c\u0026\u003e 日本語","angle":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.ClickViewportArgs","Case":"zero","Payload":{},"Canonical":{},"Error":""}
+{"Name":"wire.ClickViewportArgs","Case":"filled","Payload":{"x":1.25,"y":1.25,"point":[1.25,1.25,1.25],"button":"example \u003c\u0026\u003e 日本語","shift":true,"ctrl":true,"alt":true},"Canonical":{"x":1.25,"y":1.25,"point":[1.25,1.25,1.25],"button":"example \u003c\u0026\u003e 日本語","shift":true,"ctrl":true,"alt":true},"Error":""}
+{"Name":"wire.ClickViewportArgs","Case":"empty","Payload":{"x":1.25,"y":1.25,"point":[1.25,1.25,1.25],"button":"example \u003c\u0026\u003e 日本語","shift":true,"ctrl":true,"alt":true},"Canonical":{"x":1.25,"y":1.25,"point":[1.25,1.25,1.25],"button":"example \u003c\u0026\u003e 日本語","shift":true,"ctrl":true,"alt":true},"Error":""}
+{"Name":"wire.ClickViewportResult","Case":"zero","Payload":{"x":0,"y":0,"activeTool":""},"Canonical":{"x":0,"y":0,"activeTool":""},"Error":""}
+{"Name":"wire.ClickViewportResult","Case":"filled","Payload":{"x":1.25,"y":1.25,"activeTool":"example \u003c\u0026\u003e 日本語"},"Canonical":{"x":1.25,"y":1.25,"activeTool":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.ClickViewportResult","Case":"empty","Payload":{"x":1.25,"y":1.25,"activeTool":"example \u003c\u0026\u003e 日本語"},"Canonical":{"x":1.25,"y":1.25,"activeTool":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.ClientApplicationInfo","Case":"zero","Payload":{"id":0,"name":""},"Canonical":{"id":0,"name":""},"Error":""}
+{"Name":"wire.ClientApplicationInfo","Case":"filled","Payload":{"id":7,"name":"example \u003c\u0026\u003e 日本語"},"Canonical":{"id":7,"name":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.ClientApplicationInfo","Case":"empty","Payload":{"id":7,"name":"example \u003c\u0026\u003e 日本語"},"Canonical":{"id":7,"name":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.ClientGraphicsInfo","Case":"zero","Payload":{"clientId":"","lane":"","visible":false,"nodeCount":0,"primitiveCount":0},"Canonical":{"clientId":"","lane":"","visible":false,"nodeCount":0,"primitiveCount":0},"Error":""}
+{"Name":"wire.ClientGraphicsInfo","Case":"filled","Payload":{"clientId":"example \u003c\u0026\u003e 日本語","lane":"example \u003c\u0026\u003e 日本語","visible":true,"nodeCount":7,"primitiveCount":7},"Canonical":{"clientId":"example \u003c\u0026\u003e 日本語","lane":"example \u003c\u0026\u003e 日本語","visible":true,"nodeCount":7,"primitiveCount":7},"Error":""}
+{"Name":"wire.ClientGraphicsInfo","Case":"empty","Payload":{"clientId":"example \u003c\u0026\u003e 日本語","lane":"example \u003c\u0026\u003e 日本語","visible":true,"nodeCount":7,"primitiveCount":7},"Canonical":{"clientId":"example \u003c\u0026\u003e 日本語","lane":"example \u003c\u0026\u003e 日本語","visible":true,"nodeCount":7,"primitiveCount":7},"Error":""}
+{"Name":"wire.ClientOperationEvent","Case":"zero","Payload":{"type":"","document":0,"subType":"","operation":""},"Canonical":{"type":"","document":0,"subType":"","operation":""},"Error":""}
+{"Name":"wire.ClientOperationEvent","Case":"filled","Payload":{"type":"example \u003c\u0026\u003e 日本語","document":7,"subType":"example \u003c\u0026\u003e 日本語","operation":"example \u003c\u0026\u003e 日本語"},"Canonical":{"type":"example \u003c\u0026\u003e 日本語","document":7,"subType":"example \u003c\u0026\u003e 日本語","operation":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.ClientOperationEvent","Case":"empty","Payload":{"type":"example \u003c\u0026\u003e 日本語","document":7,"subType":"example \u003c\u0026\u003e 日本語","operation":"example \u003c\u0026\u003e 日本語"},"Canonical":{"type":"example \u003c\u0026\u003e 日本語","document":7,"subType":"example \u003c\u0026\u003e 日本語","operation":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.ClippingPlanesView","Case":"zero","Payload":{},"Canonical":{},"Error":""}
+{"Name":"wire.ClippingPlanesView","Case":"filled","Payload":{"planes":[{"origin":[1.25,1.25,1.25],"normal":[1.25,1.25,1.25],"flipped":true}],"capVisible":true},"Canonical":{"planes":[{"origin":[1.25,1.25,1.25],"normal":[1.25,1.25,1.25],"flipped":true}],"capVisible":true},"Error":""}
+{"Name":"wire.ClippingPlanesView","Case":"empty","Payload":{"capVisible":true},"Canonical":{"capVisible":true},"Error":""}
+{"Name":"wire.CloseAllDocumentsArgs","Case":"zero","Payload":{"force":false},"Canonical":{"force":false},"Error":""}
+{"Name":"wire.CloseAllDocumentsArgs","Case":"filled","Payload":{"force":true},"Canonical":{"force":true},"Error":""}
+{"Name":"wire.CloseAllDocumentsArgs","Case":"empty","Payload":{"force":true},"Canonical":{"force":true},"Error":""}
+{"Name":"wire.CloseDocumentArgs","Case":"zero","Payload":{"id":0,"force":false},"Canonical":{"id":0,"force":false},"Error":""}
+{"Name":"wire.CloseDocumentArgs","Case":"filled","Payload":{"id":7,"force":true},"Canonical":{"id":7,"force":true},"Error":""}
+{"Name":"wire.CloseDocumentArgs","Case":"empty","Payload":{"id":7,"force":true},"Canonical":{"id":7,"force":true},"Error":""}
+{"Name":"wire.CloseDocumentsResult","Case":"zero","Payload":{"closed":0},"Canonical":{"closed":0},"Error":""}
+{"Name":"wire.CloseDocumentsResult","Case":"filled","Payload":{"closed":7,"warnings":[{"document":7,"code":"example \u003c\u0026\u003e 日本語","detail":"example \u003c\u0026\u003e 日本語"}]},"Canonical":{"closed":7,"warnings":[{"document":7,"code":"example \u003c\u0026\u003e 日本語","detail":"example \u003c\u0026\u003e 日本語"}]},"Error":""}
+{"Name":"wire.CloseDocumentsResult","Case":"empty","Payload":{"closed":7},"Canonical":{"closed":7},"Error":""}
+{"Name":"wire.CloseModalDialogArgs","Case":"zero","Payload":{"id":""},"Canonical":{"id":""},"Error":""}
+{"Name":"wire.CloseModalDialogArgs","Case":"filled","Payload":{"id":"example \u003c\u0026\u003e 日本語"},"Canonical":{"id":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.CloseModalDialogArgs","Case":"empty","Payload":{"id":"example \u003c\u0026\u003e 日本語"},"Canonical":{"id":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.CloseTaskPanelArgs","Case":"zero","Payload":{"id":""},"Canonical":{"id":""},"Error":""}
+{"Name":"wire.CloseTaskPanelArgs","Case":"filled","Payload":{"id":"example \u003c\u0026\u003e 日本語"},"Canonical":{"id":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.CloseTaskPanelArgs","Case":"empty","Payload":{"id":"example \u003c\u0026\u003e 日本語"},"Canonical":{"id":"example \u003c\u0026\u003e 日本語"},"Error":""}
+{"Name":"wire.CloseViewArgs","Case":"zero","Payload":{"index":0},"Canonical":{"index":0},"Error":""}
+{"Name":"wire.CloseViewArgs","Case":"filled","Payload":{"document":7,"index":7},"Canonical":{"document":7,"index":7},"Error":""}
+{"Name":"wire.CloseViewArgs","Case":"empty","Payload":{"document":7,"index":7},"Canonical":{"document":7,"index":7},"Error":""}
+{"Name":"wire.CloseViewTabArgs","Case":"zero","Payload":{"document":0},"Canonical":{"document":0},"Error":""}
+{"Name":"wire.CloseViewTabArgs","Case":"filled","Payload":{"document":7,"force":true},"Canonical":{"document":7,"force":true},"Error":""}
+{"Name":"wire.CloseViewTabArgs","Case":"empty","Payload":{"document":7,"force":true},"Canonical":{"document":7,"force":true},"Error":""}
 {"Name":"wire.CloseWebDialogArgs","Case":"zero","Payload":{"id":""},"Canonical":{"id":""},"Error":""}
 {"Name":"wire.CloseWebDialogArgs","Case":"filled","Payload":{"id":"example \u003c\u0026\u003e 日本語"},"Canonical":{"id":"example \u003c\u0026\u003e 日本語"},"Error":""}
 {"Name":"wire.CloseWebDialogArgs","Case":"empty","Payload":{"id":"example \u003c\u0026\u003e 日本語"},"Canonical":{"id":"example \u003c\u0026\u003e 日本語"},"Error":""}
@@ -97,54 +148,3 @@
 {"Name":"wire.ConstructionPlaneGetArgs","Case":"zero","Payload":{},"Canonical":{},"Error":""}
 {"Name":"wire.ConstructionPlaneGetArgs","Case":"filled","Payload":{"document":7},"Canonical":{"document":7},"Error":""}
 {"Name":"wire.ConstructionPlaneGetArgs","Case":"empty","Payload":{"document":7},"Canonical":{"document":7},"Error":""}
-{"Name":"wire.ConstructionPlaneSetArgs","Case":"zero","Payload":{"workPlaneRef":""},"Canonical":{"workPlaneRef":""},"Error":""}
-{"Name":"wire.ConstructionPlaneSetArgs","Case":"filled","Payload":{"document":7,"workPlaneRef":"example \u003c\u0026\u003e 日本語"},"Canonical":{"document":7,"workPlaneRef":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"wire.ConstructionPlaneSetArgs","Case":"empty","Payload":{"document":7,"workPlaneRef":"example \u003c\u0026\u003e 日本語"},"Canonical":{"document":7,"workPlaneRef":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"wire.ConstructionPlaneState","Case":"zero","Payload":{"workPlaneRef":"","name":"","origin":[0,0,0],"xAxis":[0,0,0],"yAxis":[0,0,0]},"Canonical":{"workPlaneRef":"","name":"","origin":[0,0,0],"xAxis":[0,0,0],"yAxis":[0,0,0]},"Error":""}
-{"Name":"wire.ConstructionPlaneState","Case":"filled","Payload":{"workPlaneRef":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語","origin":[1.25,1.25,1.25],"xAxis":[1.25,1.25,1.25],"yAxis":[1.25,1.25,1.25]},"Canonical":{"workPlaneRef":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語","origin":[1.25,1.25,1.25],"xAxis":[1.25,1.25,1.25],"yAxis":[1.25,1.25,1.25]},"Error":""}
-{"Name":"wire.ConstructionPlaneState","Case":"empty","Payload":{"workPlaneRef":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語","origin":[1.25,1.25,1.25],"xAxis":[1.25,1.25,1.25],"yAxis":[1.25,1.25,1.25]},"Canonical":{"workPlaneRef":"example \u003c\u0026\u003e 日本語","name":"example \u003c\u0026\u003e 日本語","origin":[1.25,1.25,1.25],"xAxis":[1.25,1.25,1.25],"yAxis":[1.25,1.25,1.25]},"Error":""}
-{"Name":"wire.ContactAnalysisArgs","Case":"zero","Payload":{"targets":null},"Canonical":{"targets":null},"Error":""}
-{"Name":"wire.ContactAnalysisArgs","Case":"filled","Payload":{"document":7,"targets":[{"featureId":7,"referenceKey":"example \u003c\u0026\u003e 日本語","bodyKey":"example \u003c\u0026\u003e 日本語","sketchIndex":7,"entityId":7}],"sphereRadius":"example \u003c\u0026\u003e 日本語","radius":"example \u003c\u0026\u003e 日本語","angleTolerance":"example \u003c\u0026\u003e 日本語","includeSamples":true},"Canonical":{"document":7,"targets":[{"featureId":7,"referenceKey":"example \u003c\u0026\u003e 日本語","bodyKey":"example \u003c\u0026\u003e 日本語","sketchIndex":7,"entityId":7}],"sphereRadius":"example \u003c\u0026\u003e 日本語","radius":"example \u003c\u0026\u003e 日本語","angleTolerance":"example \u003c\u0026\u003e 日本語","includeSamples":true},"Error":""}
-{"Name":"wire.ContactAnalysisArgs","Case":"empty","Payload":{"document":7,"targets":[],"sphereRadius":"example \u003c\u0026\u003e 日本語","radius":"example \u003c\u0026\u003e 日本語","angleTolerance":"example \u003c\u0026\u003e 日本語","includeSamples":true},"Canonical":{"document":7,"targets":[],"sphereRadius":"example \u003c\u0026\u003e 日本語","radius":"example \u003c\u0026\u003e 日本語","angleTolerance":"example \u003c\u0026\u003e 日本語","includeSamples":true},"Error":""}
-{"Name":"wire.ContactAnalysisResult","Case":"zero","Payload":{"compliantArea":0,"nonCompliantArea":0,"unreachableArea":0},"Canonical":{"compliantArea":0,"nonCompliantArea":0,"unreachableArea":0},"Error":""}
-{"Name":"wire.ContactAnalysisResult","Case":"filled","Payload":{"compliantArea":1.25,"nonCompliantArea":1.25,"unreachableArea":1.25,"worst":{"at":[1.25,1.25,1.25],"radius":1.25},"samples":[{"at":[1.25,1.25,1.25],"state":"example \u003c\u0026\u003e 日本語"}]},"Canonical":{"compliantArea":1.25,"nonCompliantArea":1.25,"unreachableArea":1.25,"worst":{"at":[1.25,1.25,1.25],"radius":1.25},"samples":[{"at":[1.25,1.25,1.25],"state":"example \u003c\u0026\u003e 日本語"}]},"Error":""}
-{"Name":"wire.ContactAnalysisResult","Case":"empty","Payload":{"compliantArea":1.25,"nonCompliantArea":1.25,"unreachableArea":1.25,"worst":{"at":[1.25,1.25,1.25],"radius":1.25}},"Canonical":{"compliantArea":1.25,"nonCompliantArea":1.25,"unreachableArea":1.25,"worst":{"at":[1.25,1.25,1.25],"radius":1.25}},"Error":""}
-{"Name":"wire.ContactMemberArgs","Case":"zero","Payload":{"set":0,"occurrence":0},"Canonical":{"set":0,"occurrence":0},"Error":""}
-{"Name":"wire.ContactMemberArgs","Case":"filled","Payload":{"set":7,"occurrence":7},"Canonical":{"set":7,"occurrence":7},"Error":""}
-{"Name":"wire.ContactMemberArgs","Case":"empty","Payload":{"set":7,"occurrence":7},"Canonical":{"set":7,"occurrence":7},"Error":""}
-{"Name":"wire.ContactPlace","Case":"zero","Payload":{"at":[0,0,0],"radius":0},"Canonical":{"at":[0,0,0],"radius":0},"Error":""}
-{"Name":"wire.ContactPlace","Case":"filled","Payload":{"at":[1.25,1.25,1.25],"radius":1.25},"Canonical":{"at":[1.25,1.25,1.25],"radius":1.25},"Error":""}
-{"Name":"wire.ContactPlace","Case":"empty","Payload":{"at":[1.25,1.25,1.25],"radius":1.25},"Canonical":{"at":[1.25,1.25,1.25],"radius":1.25},"Error":""}
-{"Name":"wire.ContactSample","Case":"zero","Payload":{"at":[0,0,0],"state":""},"Canonical":{"at":[0,0,0],"state":""},"Error":""}
-{"Name":"wire.ContactSample","Case":"filled","Payload":{"at":[1.25,1.25,1.25],"state":"example \u003c\u0026\u003e 日本語"},"Canonical":{"at":[1.25,1.25,1.25],"state":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"wire.ContactSample","Case":"empty","Payload":{"at":[1.25,1.25,1.25],"state":"example \u003c\u0026\u003e 日本語"},"Canonical":{"at":[1.25,1.25,1.25],"state":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"wire.ContactSetInfo","Case":"zero","Payload":{"id":0,"name":""},"Canonical":{"id":0,"name":""},"Error":""}
-{"Name":"wire.ContactSetInfo","Case":"filled","Payload":{"id":7,"name":"example \u003c\u0026\u003e 日本語","members":[7]},"Canonical":{"id":7,"name":"example \u003c\u0026\u003e 日本語","members":[7]},"Error":""}
-{"Name":"wire.ContactSetInfo","Case":"empty","Payload":{"id":7,"name":"example \u003c\u0026\u003e 日本語"},"Canonical":{"id":7,"name":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"wire.ContactSetRef","Case":"zero","Payload":{"id":0},"Canonical":{"id":0},"Error":""}
-{"Name":"wire.ContactSetRef","Case":"filled","Payload":{"id":7},"Canonical":{"id":7},"Error":""}
-{"Name":"wire.ContactSetRef","Case":"empty","Payload":{"id":7},"Canonical":{"id":7},"Error":""}
-{"Name":"wire.ContactSetResult","Case":"zero","Payload":{"contactSet":{"id":0,"name":""}},"Canonical":{"contactSet":{"id":0,"name":""}},"Error":""}
-{"Name":"wire.ContactSetResult","Case":"filled","Payload":{"contactSet":{"id":7,"name":"example \u003c\u0026\u003e 日本語","members":[7]}},"Canonical":{"contactSet":{"id":7,"name":"example \u003c\u0026\u003e 日本語","members":[7]}},"Error":""}
-{"Name":"wire.ContactSetResult","Case":"empty","Payload":{"contactSet":{"id":7,"name":"example \u003c\u0026\u003e 日本語"}},"Canonical":{"contactSet":{"id":7,"name":"example \u003c\u0026\u003e 日本語"}},"Error":""}
-{"Name":"wire.ContactSetsResult","Case":"zero","Payload":{"contactSets":null},"Canonical":{"contactSets":null},"Error":""}
-{"Name":"wire.ContactSetsResult","Case":"filled","Payload":{"contactSets":[{"id":7,"name":"example \u003c\u0026\u003e 日本語","members":[7]}]},"Canonical":{"contactSets":[{"id":7,"name":"example \u003c\u0026\u003e 日本語","members":[7]}]},"Error":""}
-{"Name":"wire.ContactSetsResult","Case":"empty","Payload":{"contactSets":[]},"Canonical":{"contactSets":[]},"Error":""}
-{"Name":"wire.ContactSolverEnableArgs","Case":"zero","Payload":{"enabled":false},"Canonical":{"enabled":false},"Error":""}
-{"Name":"wire.ContactSolverEnableArgs","Case":"filled","Payload":{"enabled":true},"Canonical":{"enabled":true},"Error":""}
-{"Name":"wire.ContactSolverEnableArgs","Case":"empty","Payload":{"enabled":true},"Canonical":{"enabled":true},"Error":""}
-{"Name":"wire.ContactSolverInfo","Case":"zero","Payload":{"enabled":false},"Canonical":{"enabled":false},"Error":""}
-{"Name":"wire.ContactSolverInfo","Case":"filled","Payload":{"enabled":true,"setCount":7},"Canonical":{"enabled":true,"setCount":7},"Error":""}
-{"Name":"wire.ContactSolverInfo","Case":"empty","Payload":{"enabled":true,"setCount":7},"Canonical":{"enabled":true,"setCount":7},"Error":""}
-{"Name":"wire.ContactSolverResult","Case":"zero","Payload":{"solver":{"enabled":false}},"Canonical":{"solver":{"enabled":false}},"Error":""}
-{"Name":"wire.ContactSolverResult","Case":"filled","Payload":{"solver":{"enabled":true,"setCount":7}},"Canonical":{"solver":{"enabled":true,"setCount":7}},"Error":""}
-{"Name":"wire.ContactSolverResult","Case":"empty","Payload":{"solver":{"enabled":true,"setCount":7}},"Canonical":{"solver":{"enabled":true,"setCount":7}},"Error":""}
-{"Name":"wire.ContextMenuItemSpec","Case":"zero","Payload":{"label":"","commandId":""},"Canonical":{"label":"","commandId":""},"Error":""}
-{"Name":"wire.ContextMenuItemSpec","Case":"filled","Payload":{"label":"example \u003c\u0026\u003e 日本語","commandId":"example \u003c\u0026\u003e 日本語"},"Canonical":{"label":"example \u003c\u0026\u003e 日本語","commandId":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"wire.ContextMenuItemSpec","Case":"empty","Payload":{"label":"example \u003c\u0026\u003e 日本語","commandId":"example \u003c\u0026\u003e 日本語"},"Canonical":{"label":"example \u003c\u0026\u003e 日本語","commandId":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"wire.ContinuityEntityRef","Case":"zero","Payload":{},"Canonical":{},"Error":""}
-{"Name":"wire.ContinuityEntityRef","Case":"filled","Payload":{"bodyIndex":7,"bodyKey":"example \u003c\u0026\u003e 日本語","edgeKey":"example \u003c\u0026\u003e 日本語","faceKey":"example \u003c\u0026\u003e 日本語","endpoint":"example \u003c\u0026\u003e 日本語"},"Canonical":{"bodyIndex":7,"bodyKey":"example \u003c\u0026\u003e 日本語","edgeKey":"example \u003c\u0026\u003e 日本語","faceKey":"example \u003c\u0026\u003e 日本語","endpoint":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"wire.ContinuityEntityRef","Case":"empty","Payload":{"bodyIndex":7,"bodyKey":"example \u003c\u0026\u003e 日本語","edgeKey":"example \u003c\u0026\u003e 日本語","faceKey":"example \u003c\u0026\u003e 日本語","endpoint":"example \u003c\u0026\u003e 日本語"},"Canonical":{"bodyIndex":7,"bodyKey":"example \u003c\u0026\u003e 日本語","edgeKey":"example \u003c\u0026\u003e 日本語","faceKey":"example \u003c\u0026\u003e 日本語","endpoint":"example \u003c\u0026\u003e 日本語"},"Error":""}
-{"Name":"wire.ContinuitySample","Case":"zero","Payload":{"t":0,"pointA":[0,0,0],"pointB":[0,0,0],"g0Gap":0,"g1AngleDeg":0,"g2CurvDiff":0},"Canonical":{"t":0,"pointA":[0,0,0],"pointB":[0,0,0],"g0Gap":0,"g1AngleDeg":0,"g2CurvDiff":0},"Error":""}
-{"Name":"wire.ContinuitySample","Case":"filled","Payload":{"t":1.25,"pointA":[1.25,1.25,1.25],"pointB":[1.25,1.25,1.25],"g0Gap":1.25,"g1AngleDeg":1.25,"g2CurvDiff":1.25,"g3RateDiff":1.25},"Canonical":{"t":1.25,"pointA":[1.25,1.25,1.25],"pointB":[1.25,1.25,1.25],"g0Gap":1.25,"g1AngleDeg":1.25,"g2CurvDiff":1.25,"g3RateDiff":1.25},"Error":""}
-{"Name":"wire.ContinuitySample","Case":"empty","Payload":{"t":1.25,"pointA":[1.25,1.25,1.25],"pointB":[1.25,1.25,1.25],"g0Gap":1.25,"g1AngleDeg":1.25,"g2CurvDiff":1.25,"g3RateDiff":1.25},"Canonical":{"t":1.25,"pointA":[1.25,1.25,1.25],"pointB":[1.25,1.25,1.25],"g0Gap":1.25,"g1AngleDeg":1.25,"g2CurvDiff":1.25,"g3RateDiff":1.25},"Error":""}
