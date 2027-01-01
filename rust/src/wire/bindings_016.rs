@@ -3,6 +3,200 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+pub const METHOD_BODY_RENAME: &str = "body.rename";
+
+pub const METHOD_BODY_SET_VISIBLE: &str = "body.setVisible";
+
+pub const METHOD_BODY_SHELLS: &str = "body.shells";
+
+pub const METHOD_BODY_STROKE_TOLERANCES: &str = "body.strokeTolerances";
+
+pub const METHOD_BODY_VALIDATE: &str = "body.validate";
+
+pub const METHOD_BODY_WIRES: &str = "body.wires";
+
+pub const METHOD_BREP_BOOLEAN: &str = "brep.boolean";
+
+pub const METHOD_BREP_COPY: &str = "brep.copy";
+
+pub const METHOD_BREP_CREATE_FROM_DEFINITION: &str = "brep.createFromDefinition";
+
+pub const METHOD_BREP_CREATE_PRIMITIVE: &str = "brep.createPrimitive";
+
+pub const METHOD_BREP_DELETE: &str = "brep.delete";
+
+pub const METHOD_BREP_DELETE_FACES: &str = "brep.deleteFaces";
+
+pub const METHOD_BREP_DESCRIBE: &str = "brep.describe";
+
+pub const METHOD_BREP_IDENTICAL_BODIES: &str = "brep.identicalBodies";
+
+pub const METHOD_BREP_IMPRINT: &str = "brep.imprint";
+
+pub const METHOD_BREP_LIST: &str = "brep.list";
+
+pub const METHOD_BREP_OFFSET_FACES: &str = "brep.offsetFaces";
+
+pub const METHOD_BREP_RULED_SURFACE: &str = "brep.ruledSurface";
+
+pub const METHOD_BREP_SECTION_WITH_PLANE: &str = "brep.sectionWithPlane";
+
+pub const METHOD_BREP_SILHOUETTE: &str = "brep.silhouette";
+
+pub const METHOD_BREP_SPLIT_FACES: &str = "brep.splitFaces";
+
+pub const METHOD_BREP_STITCH: &str = "brep.stitch";
+
+pub const METHOD_BREP_TO_DEFINITION: &str = "brep.toDefinition";
+
+pub const METHOD_BREP_TRANSFORM: &str = "brep.transform";
+
+pub const METHOD_BROWSER_DELETE_PANE: &str = "browser.deletePane";
+
+pub const METHOD_BROWSER_LIST_PANES: &str = "browser.listPanes";
+
+pub const METHOD_BROWSER_SET_PANE: &str = "browser.setPane";
+
+pub const METHOD_CLIENT_APPS_LIST: &str = "clientApps.list";
+
+pub const METHOD_CLIENT_APPS_REGISTER: &str = "clientApps.register";
+
+pub const METHOD_CLIENT_APPS_UNREGISTER: &str = "clientApps.unregister";
+
+pub const METHOD_CLIENT_GRAPHICS_DELETE: &str = "clientGraphics.delete";
+
+pub const METHOD_CLIENT_GRAPHICS_DELETE_LEGEND: &str = "clientGraphics.deleteLegend";
+
+pub const METHOD_CLIENT_GRAPHICS_LIST: &str = "clientGraphics.list";
+
+pub const METHOD_CLIENT_GRAPHICS_LIST_LEGENDS: &str = "clientGraphics.listLegends";
+
+pub const METHOD_CLIENT_GRAPHICS_LIST_MAPPERS: &str = "clientGraphics.listColorMappers";
+
+pub const METHOD_CLIENT_GRAPHICS_REGISTER_MAPPER: &str = "clientGraphics.registerColorMapper";
+
+pub const METHOD_CLIENT_GRAPHICS_SET: &str = "clientGraphics.set";
+
+pub const METHOD_CLIENT_GRAPHICS_SET_LEGEND: &str = "clientGraphics.setLegend";
+
+pub const METHOD_CLIENT_GRAPHICS_SET_VISIBLE: &str = "clientGraphics.setVisible";
+
+pub const METHOD_CLIENT_GRAPHICS_UPDATE_SCALARS: &str = "clientGraphics.updateScalars";
+
+pub const METHOD_COLLECTIONS_ASSIGN_BODIES: &str = "collections.assignBodies";
+
+pub const METHOD_COLLECTIONS_CREATE: &str = "collections.create";
+
+pub const METHOD_COLLECTIONS_DELETE: &str = "collections.delete";
+
+pub const METHOD_COLLECTIONS_LIST: &str = "collections.list";
+
+pub const METHOD_COLLECTIONS_RENAME: &str = "collections.rename";
+
+pub const METHOD_COLLECTIONS_SET_PROPERTIES: &str = "collections.setProperties";
+
+pub const METHOD_COLOR_SCHEMES_GET_ACTIVE: &str = "colorSchemes.getActive";
+
+pub const METHOD_COLOR_SCHEMES_LIST: &str = "colorSchemes.list";
+
+pub const METHOD_COLOR_SCHEMES_SET_ACTIVE: &str = "colorSchemes.setActive";
+
+pub const METHOD_COMMAND_LINE_SUBMIT: &str = "commandLine.submit";
+
+pub const METHOD_COMMANDS_CREATE: &str = "commands.create";
+
+pub const METHOD_COMMANDS_EXECUTE: &str = "commands.execute";
+
+pub const METHOD_COMMANDS_LIST: &str = "commands.list";
+
+pub const METHOD_COMMANDS_SET_STATE: &str = "commands.setState";
+
+pub const METHOD_CONSTRUCTION_PLANE_GET: &str = "constructionPlane.get";
+
+pub const METHOD_CONSTRUCTION_PLANE_SET: &str = "constructionPlane.set";
+
+pub const METHOD_CONTACT_SETS_ADD_MEMBER: &str = "contactSets.addMember";
+
+pub const METHOD_CONTACT_SETS_CREATE: &str = "contactSets.create";
+
+pub const METHOD_CONTACT_SETS_DELETE: &str = "contactSets.delete";
+
+pub const METHOD_CONTACT_SETS_LIST: &str = "contactSets.list";
+
+pub const METHOD_CONTACT_SETS_REMOVE_MEMBER: &str = "contactSets.removeMember";
+
+pub const METHOD_CONTACT_SOLVER_SET_ENABLED: &str = "contactSolver.setEnabled";
+
+pub const METHOD_CONTACT_SOLVER_STATUS: &str = "contactSolver.status";
+
+pub const METHOD_DS_JOINTS_ADD: &str = "dsJoints.add";
+
+pub const METHOD_DS_JOINTS_DELETE: &str = "dsJoints.delete";
+
+pub const METHOD_DS_JOINTS_LIST: &str = "dsJoints.list";
+
+pub const METHOD_DS_JOINTS_SET_IMPOSED_MOTION: &str = "dsJoints.setImposedMotion";
+
+pub const METHOD_DESIGN_REPS_ACTIVATE: &str = "designReps.activate";
+
+pub const METHOD_DESIGN_REPS_ADD_SECTION: &str = "designReps.addSection";
+
+pub const METHOD_DESIGN_REPS_CAPTURE: &str = "designReps.capture";
+
+pub const METHOD_DESIGN_REPS_DELETE: &str = "designReps.delete";
+
+pub const METHOD_DESIGN_REPS_LIST: &str = "designReps.list";
+
+pub const METHOD_DESIGN_REPS_SET_APPEARANCE: &str = "designReps.setAppearance";
+
+pub const METHOD_DESIGN_REPS_SET_VISIBILITY: &str = "designReps.setVisibility";
+
+pub const METHOD_DIALOGS_CLOSE_MODAL: &str = "dialogs.closeModal";
+
+pub const METHOD_DIALOGS_CLOSE_WEB_DIALOG: &str = "dialogs.closeWebDialog";
+
+pub const METHOD_DIALOGS_LIST_WEB_VIEWS: &str = "dialogs.listWebViews";
+
+pub const METHOD_DIALOGS_SHOW_FILE_DIALOG: &str = "dialogs.showFileDialog";
+
+pub const METHOD_DIALOGS_SHOW_MODAL: &str = "dialogs.showModal";
+
+pub const METHOD_DIALOGS_SHOW_WEB_DIALOG: &str = "dialogs.showWebDialog";
+
+pub const METHOD_DIALOGS_UPDATE_MODAL: &str = "dialogs.updateModal";
+
+pub const METHOD_DISPLAY_GET_OPTIONS: &str = "display.getOptions";
+
+pub const METHOD_DISPLAY_SET_OPTIONS: &str = "display.setOptions";
+
+pub const METHOD_DOCKABLE_WINDOWS_APPEND_LOG: &str = "dockableWindows.appendLog";
+
+pub const METHOD_DOCKABLE_WINDOWS_DELETE: &str = "dockableWindows.delete";
+
+pub const METHOD_DOCKABLE_WINDOWS_LIST: &str = "dockableWindows.list";
+
+pub const METHOD_DOCKABLE_WINDOWS_PATCH_CONTROLS: &str = "dockableWindows.patchControls";
+
+pub const METHOD_DOCKABLE_WINDOWS_SET: &str = "dockableWindows.set";
+
+pub const METHOD_DOCKABLE_WINDOWS_SET_REFERENCES: &str = "dockableWindows.setReferences";
+
+pub const METHOD_DOCKABLE_WINDOWS_SET_VALUE: &str = "dockableWindows.setValue";
+
+pub const METHOD_DOCKABLE_WINDOWS_SET_VISIBLE: &str = "dockableWindows.setVisible";
+
+pub const METHOD_DOCUMENT_GET_DISPLAY_SETTINGS: &str = "document.getDisplaySettings";
+
+pub const METHOD_DOCUMENT_GET_END_OF_PART: &str = "document.getEndOfPart";
+
+pub const METHOD_DOCUMENT_GET_MODELING_SETTINGS: &str = "document.getModelingSettings";
+
+pub const METHOD_DOCUMENT_GET_SKETCH_SETTINGS: &str = "document.getSketchSettings";
+
+pub const METHOD_DOCUMENT_SET_DISPLAY_SETTINGS: &str = "document.setDisplaySettings";
+
+pub const METHOD_DOCUMENT_SET_END_OF_PART: &str = "document.setEndOfPart";
+
 pub const METHOD_DOCUMENT_SET_MODELING_SETTINGS: &str = "document.setModelingSettings";
 
 pub const METHOD_DOCUMENT_SET_SKETCH_SETTINGS: &str = "document.setSketchSettings";
@@ -268,197 +462,3 @@ pub const METHOD_FEATURES_RENAME: &str = "features.rename";
 pub const METHOD_FEATURES_REORDER: &str = "features.reorder";
 
 pub const METHOD_FEATURES_SET_SUPPRESSED: &str = "features.setSuppressed";
-
-pub const METHOD_FILES_GET: &str = "files.get";
-
-pub const METHOD_FILES_LIST_REFERENCES: &str = "files.listReferences";
-
-pub const METHOD_FILES_REPLACE_REFERENCE: &str = "files.replaceReference";
-
-pub const METHOD_FLAT_PATTERN_ACTIVATE_ORIENTATION: &str = "flatPattern.activateOrientation";
-
-pub const METHOD_FLAT_PATTERN_ADD_CENTERLINE: &str = "flatPattern.addCenterline";
-
-pub const METHOD_FLAT_PATTERN_ADD_ORIENTATION: &str = "flatPattern.addOrientation";
-
-pub const METHOD_FLAT_PATTERN_DELETE_CENTERLINE: &str = "flatPattern.deleteCenterline";
-
-pub const METHOD_FLAT_PATTERN_DELETE_ORIENTATION: &str = "flatPattern.deleteOrientation";
-
-pub const METHOD_FLAT_PATTERN_EDGES_OF_TYPE: &str = "flatPattern.edgesOfType";
-
-pub const METHOD_FLAT_PATTERN_FACES: &str = "flatPattern.faces";
-
-pub const METHOD_FLAT_PATTERN_GET_SETTINGS: &str = "flatPattern.getSettings";
-
-pub const METHOD_FLAT_PATTERN_LIST_BEND_ORDER: &str = "flatPattern.listBendOrder";
-
-pub const METHOD_FLAT_PATTERN_LIST_CENTERLINES: &str = "flatPattern.listCenterlines";
-
-pub const METHOD_FLAT_PATTERN_LIST_ORIENTATIONS: &str = "flatPattern.listOrientations";
-
-pub const METHOD_FLAT_PATTERN_LIST_PLATES: &str = "flatPattern.listPlates";
-
-pub const METHOD_FLAT_PATTERN_LIST_PUNCHES: &str = "flatPattern.listPunches";
-
-pub const METHOD_FLAT_PATTERN_MAP_ENTITY: &str = "flatPattern.mapEntity";
-
-pub const METHOD_FLAT_PATTERN_SET_BEND_ORDER: &str = "flatPattern.setBendOrder";
-
-pub const METHOD_FLAT_PATTERN_SET_SETTINGS: &str = "flatPattern.setSettings";
-
-pub const METHOD_FONTS_LIST: &str = "fonts.list";
-
-pub const METHOD_FREEFORM_CHECK_CAGES: &str = "freeform.checkCages";
-
-pub const METHOD_FREEFORM_CONVERT_TO_NURBS: &str = "freeform.convertToNurbs";
-
-pub const METHOD_FREEFORM_CREASE_EDGES: &str = "freeform.creaseEdges";
-
-pub const METHOD_FREEFORM_GET_CAGE: &str = "freeform.getCage";
-
-pub const METHOD_FREEFORM_MOVE_VERTICES: &str = "freeform.moveVertices";
-
-pub const METHOD_FREEFORM_SET_LEVEL: &str = "freeform.setLevel";
-
-pub const METHOD_GRAPHICS_NODE_SET_SELECTABLE: &str = "graphicsNode.setSelectable";
-
-pub const METHOD_GRAPHICS_NODE_SET_TRANSFORM: &str = "graphicsNode.setTransform";
-
-pub const METHOD_GRAPHICS_NODE_SET_VISIBLE: &str = "graphicsNode.setVisible";
-
-pub const METHOD_HELP_DISPLAY: &str = "help.display";
-
-pub const METHOD_HELP_PATH: &str = "help.path";
-
-pub const METHOD_HELP_REGISTER_CONTEXT: &str = "help.registerContext";
-
-pub const METHOD_IMPORT_DWG: &str = "import.dwg";
-
-pub const METHOD_IMPORT_DXF: &str = "import.dxf";
-
-pub const METHOD_IMPORT_PDF: &str = "import.pdf";
-
-pub const METHOD_INSPECT_DEVIATION_MAP: &str = "inspect.deviationMap";
-
-pub const METHOD_INSPECT_SET_DIAGNOSTIC_SHADING: &str = "inspect.setDiagnosticShading";
-
-pub const METHOD_INTERACTION_BEGIN_PICK: &str = "interaction.beginPick";
-
-pub const METHOD_INTERACTION_CANCEL_PICK: &str = "interaction.cancelPick";
-
-pub const METHOD_INTERACTION_GRAPHICS_CLEAR: &str = "interactionGraphics.clear";
-
-pub const METHOD_INTERACTION_GRAPHICS_UPDATE: &str = "interactionGraphics.update";
-
-pub const METHOD_INTERACTION_SET_NOTICE: &str = "interaction.setNotice";
-
-pub const METHOD_INTERACTION_STATE: &str = "interaction.state";
-
-pub const METHOD_INTERFERENCE_ANALYZE: &str = "interference.analyze";
-
-pub const METHOD_KEYMAP_EXPORT: &str = "keymap.export";
-
-pub const METHOD_KEYMAP_IMPORT: &str = "keymap.import";
-
-pub const METHOD_KEYMAP_LIST: &str = "keymap.list";
-
-pub const METHOD_KEYMAP_RESET: &str = "keymap.reset";
-
-pub const METHOD_KEYMAP_RESET_ALL: &str = "keymap.resetAll";
-
-pub const METHOD_KEYMAP_SET_ALIAS: &str = "keymap.setAlias";
-
-pub const METHOD_KEYMAP_SET_CHORD: &str = "keymap.setChord";
-
-pub const METHOD_LOD_REPS_ACTIVATE: &str = "lodReps.activate";
-
-pub const METHOD_LOD_REPS_CAPTURE: &str = "lodReps.capture";
-
-pub const METHOD_LOD_REPS_DELETE: &str = "lodReps.delete";
-
-pub const METHOD_LOD_REPS_LIST: &str = "lodReps.list";
-
-pub const METHOD_LOD_REPS_SET_SUPPRESSED: &str = "lodReps.setSuppressed";
-
-pub const METHOD_LANGUAGE_INFO: &str = "language.info";
-
-pub const METHOD_LIGHTING_ADD_LIGHT: &str = "lighting.addLight";
-
-pub const METHOD_LIGHTING_GET_STYLE: &str = "lighting.getStyle";
-
-pub const METHOD_LIGHTING_LIST_LIGHTS: &str = "lighting.listLights";
-
-pub const METHOD_LIGHTING_LIST_STYLES: &str = "lighting.listStyles";
-
-pub const METHOD_LIGHTING_SET_LIGHT: &str = "lighting.setLight";
-
-pub const METHOD_LIGHTING_SET_STYLE: &str = "lighting.setStyle";
-
-pub const METHOD_LOGS_TAIL: &str = "logs.tail";
-
-pub const METHOD_MANIPULATORS_REMOVE: &str = "manipulators.remove";
-
-pub const METHOD_MANIPULATORS_SET: &str = "manipulators.set";
-
-pub const METHOD_MATERIALS_CREATE: &str = "materials.create";
-
-pub const METHOD_MATERIALS_GET: &str = "materials.get";
-
-pub const METHOD_MATERIALS_LIST: &str = "materials.list";
-
-pub const METHOD_MATERIALS_UPDATE: &str = "materials.update";
-
-pub const METHOD_MINI_TOOLBAR_LIST: &str = "miniToolbar.list";
-
-pub const METHOD_MINI_TOOLBAR_REMOVE: &str = "miniToolbar.remove";
-
-pub const METHOD_MINI_TOOLBAR_SET: &str = "miniToolbar.set";
-
-pub const METHOD_MINI_TOOLBAR_UPDATE: &str = "miniToolbar.update";
-
-pub const METHOD_MODEL_ASSIGN_APPEARANCE: &str = "model.assignAppearance";
-
-pub const METHOD_MODEL_ASSIGN_MATERIAL: &str = "model.assignMaterial";
-
-pub const METHOD_MODEL_CLEAR_SELECTION: &str = "model.clearSelection";
-
-pub const METHOD_MODEL_DESELECT: &str = "model.deselect";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_ADD_ITEMS: &str = "model.highlightSets.addItems";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_CREATE: &str = "model.highlightSets.create";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_DELETE: &str = "model.highlightSets.delete";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_LIST: &str = "model.highlightSets.list";
-
-pub const METHOD_MODEL_HIGHLIGHT_SET_SET_COLOR: &str = "model.highlightSets.setColor";
-
-pub const METHOD_MODEL_PHYSICAL_PROPERTIES: &str = "model.physicalProperties";
-
-pub const METHOD_MODEL_REFERENCE_KEYS: &str = "model.referenceKeys";
-
-pub const METHOD_MODEL_SELECT: &str = "model.select";
-
-pub const METHOD_MODEL_SELECTION: &str = "model.selection";
-
-pub const METHOD_MODEL_STATES_ACTIVATE: &str = "modelStates.activate";
-
-pub const METHOD_MODEL_STATES_COPY: &str = "modelStates.copy";
-
-pub const METHOD_MODEL_STATES_CREATE: &str = "modelStates.create";
-
-pub const METHOD_MODEL_STATES_DELETE: &str = "modelStates.delete";
-
-pub const METHOD_MODEL_STATES_GET_TABLE: &str = "modelStates.getTable";
-
-pub const METHOD_MODEL_STATES_LIST: &str = "modelStates.list";
-
-pub const METHOD_MODEL_STATES_RENAME: &str = "modelStates.rename";
-
-pub const METHOD_MODEL_STATES_SET_TABLE: &str = "modelStates.setTable";
-
-pub const METHOD_MODEL_STATES_VERIFY_TABLE: &str = "modelStates.verifyTable";
-
-pub const METHOD_MODEL_TREE: &str = "model.tree";

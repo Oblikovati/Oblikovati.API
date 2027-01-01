@@ -123,6 +123,53 @@ impl<T: super::Caller> Lighting<'_, T> {
     }
 }
 
+/// Typed `Locators` calls over the shared API transport.
+pub struct Locators<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `Locators` API. Example: `client.locators()`.
+    pub fn locators(&self) -> Locators<'_, T> {
+        Locators(self)
+    }
+}
+impl<T: super::Caller> Locators<'_, T> {
+    /// Call `MethodLocatorsAdd` with the canonical request and response types.
+    /// Example: `client.locators().add(&args)`.
+    pub fn add(
+        &self,
+        args: &crate::wire::LocatorsAddArgs,
+    ) -> Result<crate::wire::LocatorResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_LOCATORS_ADD, Some(args))
+    }
+
+    /// Call `MethodLocatorsDelete` with the canonical request and response types.
+    /// Example: `client.locators().delete(&args)`.
+    pub fn delete(
+        &self,
+        args: &crate::wire::LocatorsDeleteArgs,
+    ) -> Result<crate::wire::LocatorsDeleteResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_LOCATORS_DELETE, Some(args))
+    }
+
+    /// Call `MethodLocatorsEdit` with the canonical request and response types.
+    /// Example: `client.locators().edit(&args)`.
+    pub fn edit(
+        &self,
+        args: &crate::wire::LocatorsEditArgs,
+    ) -> Result<crate::wire::LocatorResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_LOCATORS_EDIT, Some(args))
+    }
+
+    /// Call `MethodLocatorsList` with the canonical request and response types.
+    /// Example: `client.locators().list(&args)`.
+    pub fn list(
+        &self,
+        args: &crate::wire::LocatorsListArgs,
+    ) -> Result<crate::wire::LocatorsResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_LOCATORS_LIST, Some(args))
+    }
+}
+
 /// Typed `Manipulators` calls over the shared API transport.
 pub struct Manipulators<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {
@@ -347,112 +394,5 @@ impl<T: super::Caller> MiniToolbars<'_, T> {
     ) -> Result<crate::wire::OKResult, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_MINI_TOOLBAR_UPDATE, Some(args))
-    }
-}
-
-/// Typed `Model` calls over the shared API transport.
-pub struct Model<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `Model` API. Example: `client.model()`.
-    pub fn model(&self) -> Model<'_, T> {
-        Model(self)
-    }
-}
-impl<T: super::Caller> Model<'_, T> {
-    /// Call `MethodModelHighlightSetAddItems` with the canonical request and response types.
-    /// Example: `client.model().add_highlight_items(&args)`.
-    pub fn add_highlight_items(
-        &self,
-        args: &crate::wire::HighlightSetItemsArgs,
-    ) -> Result<crate::wire::HighlightSetInfo, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_MODEL_HIGHLIGHT_SET_ADD_ITEMS,
-            Some(args),
-        )
-    }
-
-    /// Call `MethodModelClearSelection` with the canonical request and response types.
-    /// Example: `client.model().clear_selection()`.
-    pub fn clear_selection(&self) -> Result<crate::wire::SelectionResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_MODEL_CLEAR_SELECTION, None::<&()>)
-    }
-
-    /// Call `MethodModelHighlightSetCreate` with the canonical request and response types.
-    /// Example: `client.model().create_highlight_set(&args)`.
-    pub fn create_highlight_set(
-        &self,
-        args: &crate::wire::CreateHighlightSetArgs,
-    ) -> Result<crate::wire::HighlightSetInfo, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_MODEL_HIGHLIGHT_SET_CREATE, Some(args))
-    }
-
-    /// Call `MethodModelHighlightSetDelete` with the canonical request and response types.
-    /// Example: `client.model().delete_highlight_set(&args)`.
-    pub fn delete_highlight_set(
-        &self,
-        args: &crate::wire::HighlightSetRefArgs,
-    ) -> Result<crate::wire::OKResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_MODEL_HIGHLIGHT_SET_DELETE, Some(args))
-    }
-
-    /// Call `MethodModelDeselect` with the canonical request and response types.
-    /// Example: `client.model().deselect(&args)`.
-    pub fn deselect(
-        &self,
-        args: &crate::wire::DeselectArgs,
-    ) -> Result<crate::wire::SelectionResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_MODEL_DESELECT, Some(args))
-    }
-
-    /// Call `MethodModelHighlightSetList` with the canonical request and response types.
-    /// Example: `client.model().highlight_sets()`.
-    pub fn highlight_sets(&self) -> Result<crate::wire::ListHighlightSetsResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_MODEL_HIGHLIGHT_SET_LIST, None::<&()>)
-    }
-
-    /// Call `MethodModelReferenceKeys` with the canonical request and response types.
-    /// Example: `client.model().reference_keys()`.
-    pub fn reference_keys(&self) -> Result<crate::wire::ReferenceKeysResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_MODEL_REFERENCE_KEYS, None::<&()>)
-    }
-
-    /// Call `MethodModelSelect` with the canonical request and response types.
-    /// Example: `client.model().select(&args)`.
-    pub fn select(
-        &self,
-        args: &crate::wire::SelectArgs,
-    ) -> Result<crate::wire::SelectionResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_MODEL_SELECT, Some(args))
-    }
-
-    /// Call `MethodModelSelection` with the canonical request and response types.
-    /// Example: `client.model().selection()`.
-    pub fn selection(&self) -> Result<crate::wire::SelectionResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_MODEL_SELECTION, None::<&()>)
-    }
-
-    /// Call `MethodModelHighlightSetSetColor` with the canonical request and response types.
-    /// Example: `client.model().set_highlight_set_color(&args)`.
-    pub fn set_highlight_set_color(
-        &self,
-        args: &crate::wire::SetHighlightSetColorArgs,
-    ) -> Result<crate::wire::HighlightSetInfo, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_MODEL_HIGHLIGHT_SET_SET_COLOR,
-            Some(args),
-        )
-    }
-
-    /// Call `MethodModelTree` with the canonical request and response types.
-    /// Example: `client.model().tree()`.
-    pub fn tree(&self) -> Result<crate::wire::ModelTreeResult, crate::Error> {
-        self.0.invoke(crate::wire::METHOD_MODEL_TREE, None::<&()>)
     }
 }

@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParitySketchGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchGet})
+	checkGoGroup(t, c, "Sketch", "Get")
+}
+
+func TestRustParitySketchGetCustomLineType(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchGetCustomLineType})
+	checkGoGroup(t, c, "Sketch", "GetCustomLineType")
+}
+
+func TestRustParitySketchGetText(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchGetText})
+	checkGoGroup(t, c, "Sketch", "GetText")
+}
+
+func TestRustParitySketchInferenceOptions(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketchGetInferenceOptions})
+	checkGoGroup(t, c, "Sketch", "InferenceOptions")
+}
+
 func TestRustParitySketchInferenceScope(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchGetInferenceScope})
 	checkGoGroup(t, c, "Sketch", "InferenceScope")
@@ -137,24 +157,4 @@ func TestRustParitySketchSetTextFont(t *testing.T) {
 func TestRustParitySketchSolve(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchSolve})
 	checkGoGroup(t, c, "Sketch", "Solve")
-}
-
-func TestRustParityStatusSetText(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodStatusSetText})
-	checkGoGroup(t, c, "Status", "SetText")
-}
-
-func TestRustParityStatusText(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodStatusGetText})
-	checkGoGroup(t, c, "Status", "Text")
-}
-
-func TestRustParityStylesDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodStylesDelete})
-	checkGoGroup(t, c, "Styles", "Delete")
-}
-
-func TestRustParityStylesGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodStylesGet})
-	checkGoGroup(t, c, "Styles", "Get")
 }

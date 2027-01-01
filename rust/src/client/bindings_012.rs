@@ -3,6 +3,113 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+/// Typed `Model` calls over the shared API transport.
+pub struct Model<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `Model` API. Example: `client.model()`.
+    pub fn model(&self) -> Model<'_, T> {
+        Model(self)
+    }
+}
+impl<T: super::Caller> Model<'_, T> {
+    /// Call `MethodModelHighlightSetAddItems` with the canonical request and response types.
+    /// Example: `client.model().add_highlight_items(&args)`.
+    pub fn add_highlight_items(
+        &self,
+        args: &crate::wire::HighlightSetItemsArgs,
+    ) -> Result<crate::wire::HighlightSetInfo, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_MODEL_HIGHLIGHT_SET_ADD_ITEMS,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodModelClearSelection` with the canonical request and response types.
+    /// Example: `client.model().clear_selection()`.
+    pub fn clear_selection(&self) -> Result<crate::wire::SelectionResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_MODEL_CLEAR_SELECTION, None::<&()>)
+    }
+
+    /// Call `MethodModelHighlightSetCreate` with the canonical request and response types.
+    /// Example: `client.model().create_highlight_set(&args)`.
+    pub fn create_highlight_set(
+        &self,
+        args: &crate::wire::CreateHighlightSetArgs,
+    ) -> Result<crate::wire::HighlightSetInfo, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_MODEL_HIGHLIGHT_SET_CREATE, Some(args))
+    }
+
+    /// Call `MethodModelHighlightSetDelete` with the canonical request and response types.
+    /// Example: `client.model().delete_highlight_set(&args)`.
+    pub fn delete_highlight_set(
+        &self,
+        args: &crate::wire::HighlightSetRefArgs,
+    ) -> Result<crate::wire::OKResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_MODEL_HIGHLIGHT_SET_DELETE, Some(args))
+    }
+
+    /// Call `MethodModelDeselect` with the canonical request and response types.
+    /// Example: `client.model().deselect(&args)`.
+    pub fn deselect(
+        &self,
+        args: &crate::wire::DeselectArgs,
+    ) -> Result<crate::wire::SelectionResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_MODEL_DESELECT, Some(args))
+    }
+
+    /// Call `MethodModelHighlightSetList` with the canonical request and response types.
+    /// Example: `client.model().highlight_sets()`.
+    pub fn highlight_sets(&self) -> Result<crate::wire::ListHighlightSetsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_MODEL_HIGHLIGHT_SET_LIST, None::<&()>)
+    }
+
+    /// Call `MethodModelReferenceKeys` with the canonical request and response types.
+    /// Example: `client.model().reference_keys()`.
+    pub fn reference_keys(&self) -> Result<crate::wire::ReferenceKeysResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_MODEL_REFERENCE_KEYS, None::<&()>)
+    }
+
+    /// Call `MethodModelSelect` with the canonical request and response types.
+    /// Example: `client.model().select(&args)`.
+    pub fn select(
+        &self,
+        args: &crate::wire::SelectArgs,
+    ) -> Result<crate::wire::SelectionResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_MODEL_SELECT, Some(args))
+    }
+
+    /// Call `MethodModelSelection` with the canonical request and response types.
+    /// Example: `client.model().selection()`.
+    pub fn selection(&self) -> Result<crate::wire::SelectionResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_MODEL_SELECTION, None::<&()>)
+    }
+
+    /// Call `MethodModelHighlightSetSetColor` with the canonical request and response types.
+    /// Example: `client.model().set_highlight_set_color(&args)`.
+    pub fn set_highlight_set_color(
+        &self,
+        args: &crate::wire::SetHighlightSetColorArgs,
+    ) -> Result<crate::wire::HighlightSetInfo, crate::Error> {
+        self.0.invoke(
+            crate::wire::METHOD_MODEL_HIGHLIGHT_SET_SET_COLOR,
+            Some(args),
+        )
+    }
+
+    /// Call `MethodModelTree` with the canonical request and response types.
+    /// Example: `client.model().tree()`.
+    pub fn tree(&self) -> Result<crate::wire::ModelTreeResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_MODEL_TREE, None::<&()>)
+    }
+}
+
 /// Typed `ModelStates` calls over the shared API transport.
 pub struct ModelStates<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {
@@ -207,167 +314,5 @@ impl<T: super::Caller> Options<'_, T> {
     ) -> Result<crate::wire::OptionGroupView, crate::Error> {
         self.0
             .invoke(crate::wire::METHOD_OPTIONS_GET_GROUP, Some(args))
-    }
-}
-
-/// Typed `Parameters` calls over the shared API transport.
-pub struct Parameters<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
-impl<T: super::Caller> super::Client<T> {
-    /// Access the `Parameters` API. Example: `client.parameters()`.
-    pub fn parameters(&self) -> Parameters<'_, T> {
-        Parameters(self)
-    }
-}
-impl<T: super::Caller> Parameters<'_, T> {
-    /// Call `MethodParametersAdd` with the canonical request and response types.
-    /// Example: `client.parameters().add(&args)`.
-    pub fn add(
-        &self,
-        args: &crate::wire::ParameterSetArgs,
-    ) -> Result<crate::wire::ParameterInfo, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_PARAMETERS_ADD, Some(args))
-    }
-
-    /// Call `MethodParametersDerivedTablesAdd` with the canonical request and response types.
-    /// Example: `client.parameters().add_derived_table(&args)`.
-    pub fn add_derived_table(
-        &self,
-        args: &crate::wire::DerivedParameterTableAddArgs,
-    ) -> Result<crate::wire::DerivedParameterTableInfo, crate::Error> {
-        self.0.invoke(
-            crate::wire::METHOD_PARAMETERS_DERIVED_TABLES_ADD,
-            Some(args),
-        )
-    }
-
-    /// Call `MethodParametersGroupsAdd` with the canonical request and response types.
-    /// Example: `client.parameters().add_group(&args)`.
-    pub fn add_group(
-        &self,
-        args: &crate::wire::ParameterGroupAddArgs,
-    ) -> Result<crate::wire::ParameterGroupInfo, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_PARAMETERS_GROUPS_ADD, Some(args))
-    }
-
-    /// Call `MethodParametersGroupsAddMember` with the canonical request and response types.
-    /// Example: `client.parameters().add_group_member(&args)`.
-    pub fn add_group_member(
-        &self,
-        args: &crate::wire::ParameterGroupMemberArgs,
-    ) -> Result<crate::wire::ParameterGroupInfo, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_PARAMETERS_GROUPS_ADD_MEMBER, Some(args))
-    }
-
-    /// Call `MethodParametersConvert` with the canonical request and response types.
-    /// Example: `client.parameters().convert(&args)`.
-    pub fn convert(
-        &self,
-        args: &crate::wire::ParameterConvertArgs,
-    ) -> Result<crate::wire::ParameterInfo, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_PARAMETERS_CONVERT, Some(args))
-    }
-
-    /// Call `MethodParametersDelete` with the canonical request and response types.
-    /// Example: `client.parameters().delete(&args)`.
-    pub fn delete(&self, args: &crate::wire::ParameterNameArgs) -> Result<(), crate::Error> {
-        self.0
-            .invoke_void(crate::wire::METHOD_PARAMETERS_DELETE, Some(args))
-    }
-
-    /// Call `MethodParametersDerivedTablesDelete` with the canonical request and response types.
-    /// Example: `client.parameters().delete_derived_table(&args)`.
-    pub fn delete_derived_table(
-        &self,
-        args: &crate::wire::DerivedParameterTableDeleteArgs,
-    ) -> Result<(), crate::Error> {
-        self.0.invoke_void(
-            crate::wire::METHOD_PARAMETERS_DERIVED_TABLES_DELETE,
-            Some(args),
-        )
-    }
-
-    /// Call `MethodParametersGroupsDelete` with the canonical request and response types.
-    /// Example: `client.parameters().delete_group(&args)`.
-    pub fn delete_group(
-        &self,
-        args: &crate::wire::ParameterGroupDeleteArgs,
-    ) -> Result<(), crate::Error> {
-        self.0
-            .invoke_void(crate::wire::METHOD_PARAMETERS_GROUPS_DELETE, Some(args))
-    }
-
-    /// Call `MethodParametersDependents` with the canonical request and response types.
-    /// Example: `client.parameters().dependents(&args)`.
-    pub fn dependents(
-        &self,
-        args: &crate::wire::ParameterNameArgs,
-    ) -> Result<crate::wire::ParameterNamesResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_PARAMETERS_DEPENDENTS, Some(args))
-    }
-
-    /// Call `MethodParametersDrivenBy` with the canonical request and response types.
-    /// Example: `client.parameters().driven_by(&args)`.
-    pub fn driven_by(
-        &self,
-        args: &crate::wire::ParameterNameArgs,
-    ) -> Result<crate::wire::ParameterNamesResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_PARAMETERS_DRIVEN_BY, Some(args))
-    }
-
-    /// Call `MethodParametersExport` with the canonical request and response types.
-    /// Example: `client.parameters().export()`.
-    pub fn export(&self) -> Result<crate::wire::ParameterExportResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_PARAMETERS_EXPORT, None::<&()>)
-    }
-
-    /// Call `MethodParametersGet` with the canonical request and response types.
-    /// Example: `client.parameters().get(&args)`.
-    pub fn get(
-        &self,
-        args: &crate::wire::ParameterNameArgs,
-    ) -> Result<crate::wire::ParameterInfo, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_PARAMETERS_GET, Some(args))
-    }
-
-    /// Call `MethodParametersGetDetail` with the canonical request and response types.
-    /// Example: `client.parameters().get_detail(&args)`.
-    pub fn get_detail(
-        &self,
-        args: &crate::wire::ParameterNameArgs,
-    ) -> Result<crate::wire::ParameterDetail, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_PARAMETERS_GET_DETAIL, Some(args))
-    }
-
-    /// Call `MethodParametersGetSettings` with the canonical request and response types.
-    /// Example: `client.parameters().get_settings()`.
-    pub fn get_settings(&self) -> Result<crate::wire::ParameterSettingsInfo, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_PARAMETERS_GET_SETTINGS, None::<&()>)
-    }
-
-    /// Call `MethodParametersImport` with the canonical request and response types.
-    /// Example: `client.parameters().import(&args)`.
-    pub fn import(
-        &self,
-        args: &crate::wire::ParameterImportArgs,
-    ) -> Result<crate::wire::ParameterImportResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_PARAMETERS_IMPORT, Some(args))
-    }
-
-    /// Call `MethodParametersList` with the canonical request and response types.
-    /// Example: `client.parameters().list()`.
-    pub fn list(&self) -> Result<crate::wire::ListParametersResult, crate::Error> {
-        self.0
-            .invoke(crate::wire::METHOD_PARAMETERS_LIST, None::<&()>)
     }
 }

@@ -235,6 +235,199 @@ pub struct LocatedEntityInfo {
 }
 
 generated_dto! {
+#[doc = "```text\nLocatorCheck is the result of a check. Level is the continuity that the items have (\"none\" |\n\"g0\" | \"g1\" | \"g2\"). Miss tells the worst difference, at the place At (cm).\n```"]
+pub struct LocatorCheck {
+    pub level: String => required("level");
+    pub passes: bool => required("passes");
+    pub miss: String => omitted("miss", "crate::json::is_zero");
+    pub at: Option<std::boxed::Box<[f64; 3]>> => omitted_finite("at", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorInfo is one locator. Healthy false means that it has no value now, and Reason tells why;\nReading is then absent, thus an old value is never given as good. Options has only the values\nthat are not the default.\n```"]
+pub struct LocatorInfo {
+    pub id: u64 => required("id");
+    pub name: String => required("name");
+    pub kind: String => required("kind");
+    pub anchors: Option<Vec<String>> => required("anchors");
+    pub options: crate::wire::LocatorOptions => required("options");
+    pub visible: bool => required("visible");
+    pub label_offsets: Option<std::collections::BTreeMap<String, [f64; 3]>> => omitted_finite("labelOffsets", "crate::json::map_is_empty");
+    pub healthy: bool => required("healthy");
+    pub reason: String => omitted("reason", "crate::json::is_zero");
+    pub reading: Option<std::boxed::Box<crate::wire::LocatorReading>> => omitted("reading", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorOptions has the options of a locator. An absent option has its default, and an option\nthat the kind does not read is refused. Lengths and angles are ScalarParameter expressions.\n\nMeasurements: ProjectedAlong measures the part of a distance or an angle that is square to this\ndirection. ShowPrefix adds the name of the value to the label. Text is the text of \"annotation\"\nand \"deviation\". Range is the part (0 to 1 each) of the first curve that is measured.\n\nSamples of a deviation, a continuity, or a comb: Spacing is \"perSpan\" (default; PerSpan 1 to\n200, default 20) | \"arcLength\" (ArcLength, default \"5 mm\"). Samples (2 to 1000, default 10) is\nfor \"gapCheck\", and CombSamples (default 20) for a comb by length. ShowMin, ShowMean, ShowMax,\nand ShowComb select the shown values. MinThreshold and MaxThreshold hide smaller and larger\nvalues. ModifyRange uses Range. CheckInterior also checks inside a surface.\n\nContinuity: the level \"g0\" | \"g1\" | \"g2\" (default). GapTolerance (default \"0.01 mm\"),\nAngleTolerance (default \"0.1 deg\"), and CurvatureTolerance (default 0.1) are the limits.\nDisplay is \"position\" | \"tangent\" | \"curvature\". ChainSelect adds the items that continue an\nitem up to the continuity Connected (\"g0\" default | \"g1\" | \"g2\"), and Connect checks the joints\nbetween them. Scope is \"active\" | \"all\".\n\nGap check: CheckRadius (default \"10 mm\") is the largest gap, GuideCurve takes the last anchor\nas the guide, and Surfaces shows the sides.\n\nComb of a curve: PlotValue is \"curvature\" (default) | \"radius\" | \"unitNormal\". CombDisplay is\n\"combAndOutline\" (default) | \"outline\" | \"comb\". CombScale (default 1) and AutoScale give the\nsize; TangencyScale (10), CurvatureScale (5), and DeviationScale (1) are those of the other\ncombs. SurfaceRelative measures against the surface. Invert turns the comb. Torsion and\nInflections add them. ShowRadiusLimit colors radii outside RadiusMinimum (default \"1 mm\") with\nRadiusMin on and RadiusMaximum (default \"1 m\") with RadiusMax on. EnableCombCutoff cuts at\nCombCutoff (default \"10 mm\").\n\nDeviation map: AcceptableDistance (default \"1 mm\"), RampDistance (default \"10 mm\"), AutoRange,\nAbsolute, and Bands, as in [DeviationMapArgs].\n\nContact analysis: SphereRadius (default \"100 mm\"), SmallestRadius (default \"1 mm\"), and\nTriangleAngle (default \"0.2 deg\"), as in [ContactAnalysisArgs].\n\nSurface evaluation: CurvatureType is \"gaussian\" | \"mean\" | \"principalMin\" | \"principalMax\".\nCurvatureValue (1/cm) is the value of \"curvatureCurves\". IsoparmsU and IsoparmsV (1 to 64,\ndefault 1) are for \"patchPrecision\". Subdivisions (1 to 6, default 4) is the density of the\nsearch. HorizonType is \"perspective\" (default; from ViewPoint, cm) | \"orthogonal\" (along\nViewDirection).\n\nLabels: Persistent keeps the locator after its tool ends. ShowMaxLabels, ShowEdgeLabels, and\nSimpleDisplay select the labels.\n```"]
+pub struct LocatorOptions {
+    pub projected_along: Option<Vec<f64>> => omitted_finite("projectedAlong", "crate::json::slice_is_empty");
+    pub show_prefix: Option<std::boxed::Box<bool>> => omitted("showPrefix", "Option::is_none");
+    pub text: String => omitted("text", "crate::json::is_zero");
+    pub range: Option<Vec<f64>> => omitted_finite("range", "crate::json::slice_is_empty");
+    pub spacing: String => omitted("spacing", "crate::json::is_zero");
+    pub per_span: i64 => omitted("perSpan", "crate::json::is_zero");
+    pub arc_length: String => omitted("arcLength", "crate::json::is_zero");
+    pub samples: i64 => omitted("samples", "crate::json::is_zero");
+    pub comb_samples: i64 => omitted("combSamples", "crate::json::is_zero");
+    pub show_min: Option<std::boxed::Box<bool>> => omitted("showMin", "Option::is_none");
+    pub show_mean: Option<std::boxed::Box<bool>> => omitted("showMean", "Option::is_none");
+    pub show_max: Option<std::boxed::Box<bool>> => omitted("showMax", "Option::is_none");
+    pub show_comb: Option<std::boxed::Box<bool>> => omitted("showComb", "Option::is_none");
+    pub min_threshold: String => omitted("minThreshold", "crate::json::is_zero");
+    pub max_threshold: String => omitted("maxThreshold", "crate::json::is_zero");
+    pub modify_range: Option<std::boxed::Box<bool>> => omitted("modifyRange", "Option::is_none");
+    pub check_interior: Option<std::boxed::Box<bool>> => omitted("checkInterior", "Option::is_none");
+    pub continuity: String => omitted("continuity", "crate::json::is_zero");
+    pub gap_tolerance: String => omitted("gapTolerance", "crate::json::is_zero");
+    pub angle_tolerance: String => omitted("angleTolerance", "crate::json::is_zero");
+    pub curvature_tolerance: Option<std::boxed::Box<f64>> => omitted_finite("curvatureTolerance", "Option::is_none");
+    pub display: String => omitted("display", "crate::json::is_zero");
+    pub chain_select: Option<std::boxed::Box<bool>> => omitted("chainSelect", "Option::is_none");
+    pub connected: String => omitted("connected", "crate::json::is_zero");
+    pub connect: Option<std::boxed::Box<bool>> => omitted("connect", "Option::is_none");
+    pub scope: String => omitted("scope", "crate::json::is_zero");
+    pub check_radius: String => omitted("checkRadius", "crate::json::is_zero");
+    pub guide_curve: Option<std::boxed::Box<bool>> => omitted("guideCurve", "Option::is_none");
+    pub surfaces: Option<std::boxed::Box<bool>> => omitted("surfaces", "Option::is_none");
+    pub plot_value: String => omitted("plotValue", "crate::json::is_zero");
+    pub comb_display: String => omitted("combDisplay", "crate::json::is_zero");
+    pub comb_scale: Option<std::boxed::Box<f64>> => omitted_finite("combScale", "Option::is_none");
+    pub auto_scale: Option<std::boxed::Box<bool>> => omitted("autoScale", "Option::is_none");
+    pub tangency_scale: Option<std::boxed::Box<f64>> => omitted_finite("tangencyScale", "Option::is_none");
+    pub curvature_scale: Option<std::boxed::Box<f64>> => omitted_finite("curvatureScale", "Option::is_none");
+    pub deviation_scale: Option<std::boxed::Box<f64>> => omitted_finite("deviationScale", "Option::is_none");
+    pub surface_relative: Option<std::boxed::Box<bool>> => omitted("surfaceRelative", "Option::is_none");
+    pub invert: Option<std::boxed::Box<bool>> => omitted("invert", "Option::is_none");
+    pub torsion: Option<std::boxed::Box<bool>> => omitted("torsion", "Option::is_none");
+    pub inflections: Option<std::boxed::Box<bool>> => omitted("inflections", "Option::is_none");
+    pub show_radius_limit: Option<std::boxed::Box<bool>> => omitted("showRadiusLimit", "Option::is_none");
+    pub radius_min: Option<std::boxed::Box<bool>> => omitted("radiusMin", "Option::is_none");
+    pub radius_minimum: String => omitted("radiusMinimum", "crate::json::is_zero");
+    pub radius_max: Option<std::boxed::Box<bool>> => omitted("radiusMax", "Option::is_none");
+    pub radius_maximum: String => omitted("radiusMaximum", "crate::json::is_zero");
+    pub enable_comb_cutoff: Option<std::boxed::Box<bool>> => omitted("enableCombCutoff", "Option::is_none");
+    pub comb_cutoff: String => omitted("combCutoff", "crate::json::is_zero");
+    pub acceptable_distance: String => omitted("acceptableDistance", "crate::json::is_zero");
+    pub ramp_distance: String => omitted("rampDistance", "crate::json::is_zero");
+    pub auto_range: Option<std::boxed::Box<bool>> => omitted("autoRange", "Option::is_none");
+    pub absolute: Option<std::boxed::Box<bool>> => omitted("absolute", "Option::is_none");
+    pub bands: Option<std::boxed::Box<bool>> => omitted("bands", "Option::is_none");
+    pub sphere_radius: String => omitted("sphereRadius", "crate::json::is_zero");
+    pub smallest_radius: String => omitted("smallestRadius", "crate::json::is_zero");
+    pub triangle_angle: String => omitted("triangleAngle", "crate::json::is_zero");
+    pub curvature_type: String => omitted("curvatureType", "crate::json::is_zero");
+    pub curvature_value: Option<std::boxed::Box<f64>> => omitted_finite("curvatureValue", "Option::is_none");
+    pub isoparms_u: i64 => omitted("isoparmsU", "crate::json::is_zero");
+    pub isoparms_v: i64 => omitted("isoparmsV", "crate::json::is_zero");
+    pub subdivisions: i64 => omitted("subdivisions", "crate::json::is_zero");
+    pub horizon_type: String => omitted("horizonType", "crate::json::is_zero");
+    pub view_point: Option<Vec<f64>> => omitted_finite("viewPoint", "crate::json::slice_is_empty");
+    pub view_direction: Option<Vec<f64>> => omitted_finite("viewDirection", "crate::json::slice_is_empty");
+    pub persistent: Option<std::boxed::Box<bool>> => omitted("persistent", "Option::is_none");
+    pub show_max_labels: Option<std::boxed::Box<bool>> => omitted("showMaxLabels", "Option::is_none");
+    pub show_edge_labels: Option<std::boxed::Box<bool>> => omitted("showEdgeLabels", "Option::is_none");
+    pub simple_display: Option<std::boxed::Box<bool>> => omitted("simpleDisplay", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorReading has the present values of a locator.\n```"]
+pub struct LocatorReading {
+    pub values: Option<Vec<crate::wire::LocatorValue>> => omitted("values", "crate::json::slice_is_empty");
+    pub stations: Option<Vec<crate::wire::LocatorStation>> => omitted("stations", "crate::json::slice_is_empty");
+    pub checks: Option<Vec<crate::wire::LocatorCheck>> => omitted("checks", "crate::json::slice_is_empty");
+    pub notes: Option<Vec<String>> => omitted("notes", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorResult is the response of [MethodLocatorsAdd] and [MethodLocatorsEdit].\n```"]
+pub struct LocatorResult {
+    pub locator: crate::wire::LocatorInfo => required("locator");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorStation is one line of a comb, from At to End (cm), with its Value and if the check\npasses there.\n```"]
+pub struct LocatorStation {
+    pub at: [f64; 3] => finite("at");
+    pub end: [f64; 3] => finite("end");
+    pub value: f64 => finite("value");
+    pub passes: bool => required("passes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorValue is one measured value. Label is the name of the value, such as \"min\". Value is\nabsent when it has no end, such as the radius of a line. Unit is \"cm\" | \"rad\" | \"1/cm\" |\n\"1/cm2\" | \"percent\". At and Foot are the two places (cm) of a distance; another value has only\nAt. Tie tells that a different place gives the same value.\n```"]
+pub struct LocatorValue {
+    pub label: String => required("label");
+    pub value: Option<std::boxed::Box<f64>> => omitted_finite("value", "Option::is_none");
+    pub unit: String => required("unit");
+    pub at: [f64; 3] => finite("at");
+    pub foot: Option<std::boxed::Box<[f64; 3]>> => omitted_finite("foot", "Option::is_none");
+    pub tie: bool => omitted("tie", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorsAddArgs is the request of [MethodLocatorsAdd] (Document 0 ⇒ active). An empty Name gets\nthe kind and a number. Visible defaults to true. The sequence of Anchors has a meaning, for\nexample the measured side before the reference, and \"gapCheck\" takes its guide curve last. An\nanchor is a text:\n\n  - \"vertex:<key>\".\n  - \"edge:<key>\" for a full edge, or \"edge:<key>@<t>\" for its place at the part t (0 to 1) of\n    its range.\n  - \"face:<key>\", or \"face:<key>@<u>,<v>\" (0 to 1 each).\n  - \"body:<key>\" for a full mesh.\n  - a work feature, such as \"point/6\" or \"origin/point/center\".\n\nKind is:\n\n  - a measurement: \"distance\", \"radius\", \"diameter\", \"angle\", \"arcLength\", \"closestPoint\", or\n    \"annotation\" (only a text).\n  - a deviation: \"deviation\", \"curveDeviation\", \"curveSurfaceDeviation\", \"surfaceDeviation\",\n    \"planeDeviation\", \"meshDeviation\", \"deviationMap\".\n  - a check: \"gapCheck\", \"surfaceContinuity\", \"curveContinuity\", \"angularDeviation\",\n    \"contactAnalysis\".\n  - an evaluation: \"minMaxCurvature\", \"curveCurvature\", \"patchPrecision\", \"curvatureCurves\",\n    \"horizon\".\n```"]
+pub struct LocatorsAddArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub name: String => omitted("name", "crate::json::is_zero");
+    pub kind: String => required("kind");
+    pub anchors: Option<Vec<String>> => required("anchors");
+    pub options: Option<std::boxed::Box<crate::wire::LocatorOptions>> => omitted("options", "Option::is_none");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorsDeleteArgs is the request of [MethodLocatorsDelete] (Document 0 ⇒ active). All removes\neach locator, and IDs must then be empty.\n```"]
+pub struct LocatorsDeleteArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub i_ds: Option<Vec<u64>> => omitted("ids", "crate::json::slice_is_empty");
+    pub all: bool => omitted("all", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorsDeleteResult is the response of [MethodLocatorsDelete].\n```"]
+pub struct LocatorsDeleteResult {
+    pub deleted: Option<Vec<u64>> => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorsEditArgs is the request of [MethodLocatorsEdit] (Document 0 ⇒ active). An absent field\nkeeps its value, and Options replaces only the options that it has. LabelOffsets moves labels,\nby the name of their value, from their usual place (cm); it changes no value.\n```"]
+pub struct LocatorsEditArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub id: u64 => required("id");
+    pub name: Option<std::boxed::Box<String>> => omitted("name", "Option::is_none");
+    pub anchors: Option<Vec<String>> => omitted("anchors", "crate::json::slice_is_empty");
+    pub options: Option<std::boxed::Box<crate::wire::LocatorOptions>> => omitted("options", "Option::is_none");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+    pub label_offsets: Option<std::collections::BTreeMap<String, [f64; 3]>> => omitted_finite("labelOffsets", "crate::json::map_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorsListArgs is the request of [MethodLocatorsList] (Document 0 ⇒ active).\n```"]
+pub struct LocatorsListArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nLocatorsResult is the response of [MethodLocatorsList].\n```"]
+pub struct LocatorsResult {
+    pub locators: Option<Vec<crate::wire::LocatorInfo>> => required("locators");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nLogLineSpec is one structured entry in a PanelLogView streaming solver console.\n```"]
 pub struct LogLineSpec {
     pub text: String => required("text");
@@ -269,196 +462,3 @@ pub struct LogsResult {
     pub dropped: u64 => omitted("dropped", "crate::json::is_zero");
 }
 }
-
-generated_dto! {
-#[doc = "```text\nLogsTailArgs is the request of [MethodLogsTail]. SinceSeq returns only records with a\nsequence strictly greater than it (0 ⇒ from the oldest retained record); Level filters to\nrecords at or above a minimum severity (\"debug\"|\"info\"|\"warn\"|\"error\", empty ⇒ all); Max\ncaps how many records are returned (0 ⇒ a server default).\n```"]
-pub struct LogsTailArgs {
-    pub since_seq: u64 => omitted("sinceSeq", "crate::json::is_zero");
-    pub level: String => omitted("level", "crate::json::is_zero");
-    pub max: i64 => omitted("max", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nManipulatorDragEvent is the push event (type [EventManipulatorDrag]) streaming a\nhandle gesture: Phase is \"start\", \"move\" or \"end\"; Position is the handle's\ndragged world position (on the view plane through its start, snapped per the\ncontext's inference).\n```"]
-pub struct ManipulatorDragEvent {
-#[doc = "```text\nalways EventManipulatorDrag\n```"]
-    pub type_: String => required("type");
-    pub gizmo: String => required("gizmo");
-    pub handle: String => required("handle");
-    pub phase: String => required("phase");
-    pub position: crate::types::Point => raw(rename = "position");
-    pub context: crate::wire::DragContext => required("context");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nManipulatorHandleSpec is one add-in drag handle: a world-space hotspot of\nRadiusPx pixels, typically placed over the add-in's client graphics — the\ncustom-gizmo building block (ManipulatorEvents).\n```"]
-pub struct ManipulatorHandleSpec {
-    pub id: String => required("id");
-    pub position: crate::types::Point => raw(rename = "position");
-    pub direction: Option<std::boxed::Box<crate::types::UnitVector>> => omitted("direction", "Option::is_none");
-    pub label: String => omitted("label", "crate::json::is_zero");
-    pub color_role: crate::types::OverlayColorRole => omitted("colorRole", "crate::json::is_zero");
-    pub radius_px: f64 => omitted_finite("radiusPx", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMapEntityArgs maps one topology entity between the folded model and the developed flat by\nreference key. Key is a topology reference key as model.referenceKeys reports it (so a key\ncan be fed straight back in); ToFlat maps folded→flat (false maps flat→folded). The mapping\nis face-level: a folded top/bottom face maps to the flat front/back face and back.\n```"]
-pub struct MapEntityArgs {
-    pub key: String => required("key");
-    pub to_flat: bool => omitted("toFlat", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMapEntityResult is the reply of mapEntity: the corresponding entity's reference key, its\nkind (\"face\"), and whether a counterpart was found.\n```"]
-pub struct MapEntityResult {
-    pub key: String => omitted("key", "crate::json::is_zero");
-    pub kind: String => omitted("kind", "crate::json::is_zero");
-    pub found: bool => required("found");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMarkingMenuItem is one radial slot: the command it runs, placed at a quadrant.\n```"]
-pub struct MarkingMenuItem {
-    pub quadrant: crate::types::ScreenQuadrant => required("quadrant");
-    pub command_id: String => required("commandId");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMarkingMenuView is one environment's radial marking menu: up to eight quadrant\nslots plus the linear overflow items below them.\n```"]
-pub struct MarkingMenuView {
-    pub environment: crate::types::Environment => required("environment");
-    pub quadrants: Option<Vec<crate::wire::MarkingMenuItem>> => omitted("quadrants", "crate::json::slice_is_empty");
-    pub overflow: Option<Vec<String>> => omitted("overflow", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMassOverride specifies an explicit mass, centroid, and inertia tensor for a\nvirtual or lumped occurrence during assembly mass-properties rollup.\n```"]
-pub struct MassOverride {
-    pub occurrence_key: String => required("occurrenceKey");
-    pub mass_g: f64 => finite("massG");
-    pub centroid_mm: [f64; 3] => finite("centroidMm");
-#[doc = "```text\n[Ixx, Iyy, Izz, Ixy, Iyz, Izx]\n```"]
-    pub inertia_gmm2: [f64; 6] => finite("inertiaGmm2");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMassPropertiesArgs is the request of [MethodAnalysisMassProperties]: compute the active part's\nor assembly's mass properties. DensityGCm3 is the material density in g/cm³ used for the mass\n(0 ⇒ 1.0, so the mass equals the volume in cm³).\n```"]
-pub struct MassPropertiesArgs {
-#[doc = "```text\nDensityGCm3 overrides the material density (g/cm³). 0 ⇒ the part's assigned material density,\nfalling back to 1.0 when no material is assigned.\n```"]
-    pub density_g_cm3: f64 => omitted_finite("densityGCm3", "crate::json::is_zero");
-#[doc = "```text\nAccuracy is the tessellation fidelity (\"low\"/\"medium\"/\"high\"; empty ⇒ medium).\n```"]
-    pub accuracy: String => omitted("accuracy", "crate::json::is_zero");
-#[doc = "```text\nIncludeAssembly rolls up all non-excluded assembly occurrences when the active document is an assembly.\n```"]
-    pub include_assembly: bool => omitted("includeAssembly", "crate::json::is_zero");
-#[doc = "```text\nShellThicknessCm assigns a uniform wall thickness (cm) for open surface bodies.\n```"]
-    pub shell_thickness_cm: f64 => omitted_finite("shellThicknessCm", "crate::json::is_zero");
-#[doc = "```text\nOverrides supplies virtual or lumped point-mass overrides keyed by OccurrenceKey.\n```"]
-    pub overrides: Option<Vec<crate::wire::MassOverride>> => omitted("overrides", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMassPropertiesResult is the response of [MethodAnalysisMassProperties]: the part's combined\ngeometry properties (over all its solid bodies), mass, and mass moment of inertia about the\ncentroid. Lengths are millimetres; inertia is g·mm².\n```"]
-pub struct MassPropertiesResult {
-    pub volume_mm3: f64 => finite("volumeMm3");
-    pub surface_area_mm2: f64 => finite("surfaceAreaMm2");
-    pub mass_g: f64 => finite("massG");
-    pub density_g_cm3: f64 => finite("densityGCm3");
-    pub centroid_x_mm: f64 => finite("centroidXMm");
-    pub centroid_y_mm: f64 => finite("centroidYMm");
-    pub centroid_z_mm: f64 => finite("centroidZMm");
-#[doc = "```text\nMass moment of inertia about the centroid (g·mm²); Ixy/Iyz/Izx are products of inertia.\n```"]
-    pub inertia_xx_gmm2: f64 => finite("inertiaXxGmm2");
-    pub inertia_yy_gmm2: f64 => finite("inertiaYyGmm2");
-    pub inertia_zz_gmm2: f64 => finite("inertiaZzGmm2");
-    pub inertia_xy_gmm2: f64 => finite("inertiaXyGmm2");
-    pub inertia_yz_gmm2: f64 => finite("inertiaYzGmm2");
-    pub inertia_zx_gmm2: f64 => finite("inertiaZxGmm2");
-#[doc = "```text\nPrincipal moments of inertia (g·mm²) and their axes (unit vectors, rows aligned to the\nmoments) about the centroid.\n```"]
-    pub principal_moments_gmm2: [f64; 3] => finite("principalMomentsGmm2");
-    pub principal_axes: [[f64; 3]; 3] => finite("principalAxes");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMaterialInfo is the JSON shape of a material: identity, density, the property groups,\nand the id of the appearance it renders with.\n```"]
-pub struct MaterialInfo {
-    pub id: String => required("id");
-    pub display_name: String => required("displayName");
-    pub source: String => required("source");
-    pub density: f64 => finite("density");
-    pub mechanical: crate::types::Mechanical => required("mechanical");
-    pub thermal: crate::types::Thermal => required("thermal");
-    pub electrical: crate::types::Electrical => required("electrical");
-#[doc = "```text\nMagnetic carries the magnetostatics constitutive data (μr, Br, Hc, Bsat) for\nsoft-magnetic cores and permanent magnets; the zero value is a non-magnetic material.\n```"]
-    pub magnetic: crate::types::Magnetic => required("magnetic");
-#[doc = "```text\nIsotropyClass is \"isotropic\" (or empty), \"orthotropic\", or \"transversely-isotropic\".\n```"]
-    pub isotropy_class: String => omitted("isotropyClass", "crate::json::is_zero");
-#[doc = "```text\nAnisotropic carries the direction-dependent elastic constants when IsotropyClass is\nnot isotropic; zero-valued otherwise.\n```"]
-    pub anisotropic: crate::types::AnisotropicElastic => required("anisotropic");
-    pub appearance_id: String => required("appearanceId");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMeasureArgs is the request of [MethodAnalysisMeasure]: measure an entity (or pair) of the active\npart's body BodyIndex, identified by reference key(s). Type selects the quantity: \"length\"\n(edge KeyA), \"area\" (face KeyA), \"distance\" (straight line between vertices KeyA and KeyB),\n\"minDistance\" (closest approach between the two entities KeyA and KeyB, each a vertex/edge/face),\n\"angle\" (between two entities KeyA and KeyB — an edge's direction or a planar face's normal —\nor, when KeyC is given, the angle at apex vertex KeyB between vertices KeyA and KeyC), or\n\"loopLength\" (the perimeter of face KeyA — its outer boundary loop length).\n```"]
-pub struct MeasureArgs {
-    pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
-    pub type_: String => required("type");
-    pub key_a: String => required("keyA");
-    pub key_b: String => omitted("keyB", "crate::json::is_zero");
-    pub key_c: String => omitted("keyC", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMeasureResult is the response of [MethodAnalysisMeasure]: the measured value and its unit\n(\"mm\" for length/distance/minDistance, \"mm²\" for area, \"deg\" for angle).\n```"]
-pub struct MeasureResult {
-    pub type_: String => required("type");
-    pub value: f64 => finite("value");
-    pub unit: String => required("unit");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMeshColorsResult is the reply of [MethodViewportSetMeshColors]: the resulting state.\n```"]
-pub struct MeshColorsResult {
-    pub on: bool => required("on");
-    pub per_triangle: bool => required("perTriangle");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMessageEntry is one message-center entry.\n```"]
-pub struct MessageEntry {
-    pub text: String => required("text");
-    pub severity: crate::types::MessageSeverity => omitted("severity", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nMessageSectionView is one section of [MethodErrorsList]: its own messages plus\nnested sections.\n```"]
-pub struct MessageSectionView {
-    pub title: String => omitted("title", "crate::json::is_zero");
-    pub messages: Option<Vec<crate::wire::MessageEntry>> => omitted("messages", "crate::json::slice_is_empty");
-    pub sections: Option<Vec<crate::wire::MessageSectionView>> => omitted("sections", "crate::json::slice_is_empty");
-}
-}
-
-pub const METHOD_ADD_INS_ACTIVATE: &str = "addins.activate";
-
-pub const METHOD_ADD_INS_CALL_AUTOMATION: &str = "addins.callAutomation";
-
-pub const METHOD_ADD_INS_DEACTIVATE: &str = "addins.deactivate";
-
-pub const METHOD_ADD_INS_GET: &str = "addins.get";
-
-pub const METHOD_ADD_INS_LIST: &str = "addins.list";

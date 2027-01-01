@@ -149,12 +149,12 @@ func TestRustParityLightingStyle(t *testing.T) {
 	checkGoGroup(t, c, "Lighting", "Style")
 }
 
-func TestRustParityManipulatorsRemove(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodManipulatorsRemove})
-	checkGoGroup(t, c, "Manipulators", "Remove")
+func TestRustParityLocatorsAdd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLocatorsAdd})
+	checkGoGroup(t, c, "Locators", "Add")
 }
 
-func TestRustParityManipulatorsSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodManipulatorsSet})
-	checkGoGroup(t, c, "Manipulators", "Set")
+func TestRustParityLocatorsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLocatorsDelete})
+	checkGoGroup(t, c, "Locators", "Delete")
 }

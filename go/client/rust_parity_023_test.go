@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityUISetObjectVisibility(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUISetObjectVisibility})
+	checkGoGroup(t, c, "UI", "SetObjectVisibility")
+}
+
+func TestRustParityUISetWorkspaceLayout(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUISetWorkspaceLayout})
+	checkGoGroup(t, c, "UI", "SetWorkspaceLayout")
+}
+
+func TestRustParityUIWorkspaceLayout(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIGetWorkspaceLayout})
+	checkGoGroup(t, c, "UI", "WorkspaceLayout")
+}
+
+func TestRustParityUnitsCompatibleUnits(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsCompatibleUnits})
+	checkGoGroup(t, c, "Units", "CompatibleUnits")
+}
+
 func TestRustParityUnitsConvert(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUnitsConvert})
 	checkGoGroup(t, c, "Units", "Convert")
@@ -137,24 +157,4 @@ func TestRustParityViewSetOrientation(t *testing.T) {
 func TestRustParityViewSetShadows(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodViewSetShadows})
 	checkGoGroup(t, c, "View", "SetShadows")
-}
-
-func TestRustParityViewShadows(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewGetShadows})
-	checkGoGroup(t, c, "View", "Shadows")
-}
-
-func TestRustParityViewsActivate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewsActivate})
-	checkGoGroup(t, c, "Views", "Activate")
-}
-
-func TestRustParityViewsAdd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewsAdd})
-	checkGoGroup(t, c, "Views", "Add")
-}
-
-func TestRustParityViewsCaptureNamed(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodViewsCaptureNamed})
-	checkGoGroup(t, c, "Views", "CaptureNamed")
 }

@@ -216,15 +216,12 @@ fn lighting_style() {
 }
 
 #[test]
-fn manipulators_remove() {
-    let args: oblikovati_api::wire::RemoveManipulatorsArgs = Default::default();
+fn locators_add() {
+    let args: oblikovati_api::wire::LocatorsAddArgs = Default::default();
     let fake = super::super::RecordingCaller::new(
-        oblikovati_api::wire::METHOD_MANIPULATORS_REMOVE,
+        oblikovati_api::wire::METHOD_LOCATORS_ADD,
         serde_json::to_vec(&args).unwrap(),
     );
     let client = oblikovati_api::client::Client::new(fake);
-    assert_eq!(
-        client.manipulators().remove(&args).unwrap_err().0,
-        "recorded"
-    );
+    assert_eq!(client.locators().add(&args).unwrap_err().0, "recorded");
 }

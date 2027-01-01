@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityModelSelect(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelSelect})
+	checkGoGroup(t, c, "Model", "Select")
+}
+
+func TestRustParityModelSelection(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelSelection})
+	checkGoGroup(t, c, "Model", "Selection")
+}
+
+func TestRustParityModelSetHighlightSetColor(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelHighlightSetSetColor})
+	checkGoGroup(t, c, "Model", "SetHighlightSetColor")
+}
+
+func TestRustParityModelStatesActivate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelStatesActivate})
+	checkGoGroup(t, c, "ModelStates", "Activate")
+}
+
 func TestRustParityModelStatesCopy(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelStatesCopy})
 	checkGoGroup(t, c, "ModelStates", "Copy")
@@ -137,24 +157,4 @@ func TestRustParityParametersDeleteGroup(t *testing.T) {
 func TestRustParityParametersDependents(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodParametersDependents})
 	checkGoGroup(t, c, "Parameters", "Dependents")
-}
-
-func TestRustParityParametersDrivenBy(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersDrivenBy})
-	checkGoGroup(t, c, "Parameters", "DrivenBy")
-}
-
-func TestRustParityParametersExport(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersExport})
-	checkGoGroup(t, c, "Parameters", "Export")
-}
-
-func TestRustParityParametersGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersGet})
-	checkGoGroup(t, c, "Parameters", "Get")
-}
-
-func TestRustParityParametersGetDetail(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersGetDetail})
-	checkGoGroup(t, c, "Parameters", "GetDetail")
 }

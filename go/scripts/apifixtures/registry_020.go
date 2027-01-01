@@ -9,6 +9,19 @@ import (
 )
 
 var fixtureGroup20 = []fixtureType{
+	{"wire.UpdateModalDialogArgs", reflect.TypeFor[wire.UpdateModalDialogArgs]()},
+	{"wire.UpdateProgressArgs", reflect.TypeFor[wire.UpdateProgressArgs]()},
+	{"wire.UpdateProgressResult", reflect.TypeFor[wire.UpdateProgressResult]()},
+	{"wire.UpdateStatusResult", reflect.TypeFor[wire.UpdateStatusResult]()},
+	{"wire.UpdateTaskPanelArgs", reflect.TypeFor[wire.UpdateTaskPanelArgs]()},
+	{"wire.ValidateBodyArgs", reflect.TypeFor[wire.ValidateBodyArgs]()},
+	{"wire.ValidateBodyResult", reflect.TypeFor[wire.ValidateBodyResult]()},
+	{"wire.ValueResult", reflect.TypeFor[wire.ValueResult]()},
+	{"wire.ViewCurvesArgs", reflect.TypeFor[wire.ViewCurvesArgs]()},
+	{"wire.ViewCurvesResult", reflect.TypeFor[wire.ViewCurvesResult]()},
+	{"wire.ViewFrameInfo", reflect.TypeFor[wire.ViewFrameInfo]()},
+	{"wire.ViewInfo", reflect.TypeFor[wire.ViewInfo]()},
+	{"wire.ViewResult", reflect.TypeFor[wire.ViewResult]()},
 	{"wire.ViewTabInfo", reflect.TypeFor[wire.ViewTabInfo]()},
 	{"wire.ViewportLegendSpec", reflect.TypeFor[wire.ViewportLegendSpec]()},
 	{"wire.ViewportPickedEvent", reflect.TypeFor[wire.ViewportPickedEvent]()},

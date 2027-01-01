@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityParametersDrivenBy(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersDrivenBy})
+	checkGoGroup(t, c, "Parameters", "DrivenBy")
+}
+
+func TestRustParityParametersExport(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersExport})
+	checkGoGroup(t, c, "Parameters", "Export")
+}
+
+func TestRustParityParametersGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersGet})
+	checkGoGroup(t, c, "Parameters", "Get")
+}
+
+func TestRustParityParametersGetDetail(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodParametersGetDetail})
+	checkGoGroup(t, c, "Parameters", "GetDetail")
+}
+
 func TestRustParityParametersGetSettings(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodParametersGetSettings})
 	checkGoGroup(t, c, "Parameters", "GetSettings")
@@ -137,24 +157,4 @@ func TestRustParityPartDesignViewsSetOptions(t *testing.T) {
 func TestRustParityPatternCircular(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodSketchAddPattern})
 	checkGoGroup(t, c, "Pattern", "Circular")
-}
-
-func TestRustParityPatternRectangular(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddPattern})
-	checkGoGroup(t, c, "Pattern", "Rectangular")
-}
-
-func TestRustParityPointCloudsAddCrop(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsAddCrop})
-	checkGoGroup(t, c, "PointClouds", "AddCrop")
-}
-
-func TestRustParityPointCloudsAttach(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsAttach})
-	checkGoGroup(t, c, "PointClouds", "Attach")
-}
-
-func TestRustParityPointCloudsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodPointCloudsDelete})
-	checkGoGroup(t, c, "PointClouds", "Delete")
 }

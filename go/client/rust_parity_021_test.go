@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityStatusSetText(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodStatusSetText})
+	checkGoGroup(t, c, "Status", "SetText")
+}
+
+func TestRustParityStatusText(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodStatusGetText})
+	checkGoGroup(t, c, "Status", "Text")
+}
+
+func TestRustParityStylesDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodStylesDelete})
+	checkGoGroup(t, c, "Styles", "Delete")
+}
+
+func TestRustParityStylesGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodStylesGet})
+	checkGoGroup(t, c, "Styles", "Get")
+}
+
 func TestRustParityStylesImportLibrary(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodStylesImportLibrary})
 	checkGoGroup(t, c, "Styles", "ImportLibrary")
@@ -137,24 +157,4 @@ func TestRustParityTransientBRepCopy(t *testing.T) {
 func TestRustParityTransientBRepCreateFromDefinition(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepCreateFromDefinition})
 	checkGoGroup(t, c, "TransientBRep", "CreateFromDefinition")
-}
-
-func TestRustParityTransientBRepCreateIntersectionWithPlane(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepSectionWithPlane})
-	checkGoGroup(t, c, "TransientBRep", "CreateIntersectionWithPlane")
-}
-
-func TestRustParityTransientBRepCreatePrimitive(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepCreatePrimitive})
-	checkGoGroup(t, c, "TransientBRep", "CreatePrimitive")
-}
-
-func TestRustParityTransientBRepCreateRuledSurface(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepRuledSurface})
-	checkGoGroup(t, c, "TransientBRep", "CreateRuledSurface")
-}
-
-func TestRustParityTransientBRepCreateSilhouetteCurve(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepSilhouette})
-	checkGoGroup(t, c, "TransientBRep", "CreateSilhouetteCurve")
 }

@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityTransientBRepCreateIntersectionWithPlane(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepSectionWithPlane})
+	checkGoGroup(t, c, "TransientBRep", "CreateIntersectionWithPlane")
+}
+
+func TestRustParityTransientBRepCreatePrimitive(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepCreatePrimitive})
+	checkGoGroup(t, c, "TransientBRep", "CreatePrimitive")
+}
+
+func TestRustParityTransientBRepCreateRuledSurface(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepRuledSurface})
+	checkGoGroup(t, c, "TransientBRep", "CreateRuledSurface")
+}
+
+func TestRustParityTransientBRepCreateSilhouetteCurve(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepSilhouette})
+	checkGoGroup(t, c, "TransientBRep", "CreateSilhouetteCurve")
+}
+
 func TestRustParityTransientBRepDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBrepDelete})
 	checkGoGroup(t, c, "TransientBRep", "Delete")
@@ -137,24 +157,4 @@ func TestRustParityUISetContextMenu(t *testing.T) {
 func TestRustParityUISetMarkingMenu(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodUISetMarkingMenu})
 	checkGoGroup(t, c, "UI", "SetMarkingMenu")
-}
-
-func TestRustParityUISetObjectVisibility(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISetObjectVisibility})
-	checkGoGroup(t, c, "UI", "SetObjectVisibility")
-}
-
-func TestRustParityUISetWorkspaceLayout(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISetWorkspaceLayout})
-	checkGoGroup(t, c, "UI", "SetWorkspaceLayout")
-}
-
-func TestRustParityUIWorkspaceLayout(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIGetWorkspaceLayout})
-	checkGoGroup(t, c, "UI", "WorkspaceLayout")
-}
-
-func TestRustParityUnitsCompatibleUnits(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsCompatibleUnits})
-	checkGoGroup(t, c, "Units", "CompatibleUnits")
 }

@@ -230,6 +230,71 @@ fn wire_located_entity_info() {
 }
 
 #[test]
+fn wire_locator_check() {
+    super::check::<oblikovati_api::wire::LocatorCheck>("wire.LocatorCheck");
+}
+
+#[test]
+fn wire_locator_info() {
+    super::check::<oblikovati_api::wire::LocatorInfo>("wire.LocatorInfo");
+}
+
+#[test]
+fn wire_locator_options() {
+    super::check::<oblikovati_api::wire::LocatorOptions>("wire.LocatorOptions");
+}
+
+#[test]
+fn wire_locator_reading() {
+    super::check::<oblikovati_api::wire::LocatorReading>("wire.LocatorReading");
+}
+
+#[test]
+fn wire_locator_result() {
+    super::check::<oblikovati_api::wire::LocatorResult>("wire.LocatorResult");
+}
+
+#[test]
+fn wire_locator_station() {
+    super::check::<oblikovati_api::wire::LocatorStation>("wire.LocatorStation");
+}
+
+#[test]
+fn wire_locator_value() {
+    super::check::<oblikovati_api::wire::LocatorValue>("wire.LocatorValue");
+}
+
+#[test]
+fn wire_locators_add_args() {
+    super::check::<oblikovati_api::wire::LocatorsAddArgs>("wire.LocatorsAddArgs");
+}
+
+#[test]
+fn wire_locators_delete_args() {
+    super::check::<oblikovati_api::wire::LocatorsDeleteArgs>("wire.LocatorsDeleteArgs");
+}
+
+#[test]
+fn wire_locators_delete_result() {
+    super::check::<oblikovati_api::wire::LocatorsDeleteResult>("wire.LocatorsDeleteResult");
+}
+
+#[test]
+fn wire_locators_edit_args() {
+    super::check::<oblikovati_api::wire::LocatorsEditArgs>("wire.LocatorsEditArgs");
+}
+
+#[test]
+fn wire_locators_list_args() {
+    super::check::<oblikovati_api::wire::LocatorsListArgs>("wire.LocatorsListArgs");
+}
+
+#[test]
+fn wire_locators_result() {
+    super::check::<oblikovati_api::wire::LocatorsResult>("wire.LocatorsResult");
+}
+
+#[test]
 fn wire_log_line_spec() {
     super::check::<oblikovati_api::wire::LogLineSpec>("wire.LogLineSpec");
 }
@@ -242,69 +307,4 @@ fn wire_log_record() {
 #[test]
 fn wire_logs_result() {
     super::check::<oblikovati_api::wire::LogsResult>("wire.LogsResult");
-}
-
-#[test]
-fn wire_logs_tail_args() {
-    super::check::<oblikovati_api::wire::LogsTailArgs>("wire.LogsTailArgs");
-}
-
-#[test]
-fn wire_manipulator_drag_event() {
-    super::check::<oblikovati_api::wire::ManipulatorDragEvent>("wire.ManipulatorDragEvent");
-}
-
-#[test]
-fn wire_manipulator_handle_spec() {
-    super::check::<oblikovati_api::wire::ManipulatorHandleSpec>("wire.ManipulatorHandleSpec");
-}
-
-#[test]
-fn wire_map_entity_args() {
-    super::check::<oblikovati_api::wire::MapEntityArgs>("wire.MapEntityArgs");
-}
-
-#[test]
-fn wire_map_entity_result() {
-    super::check::<oblikovati_api::wire::MapEntityResult>("wire.MapEntityResult");
-}
-
-#[test]
-fn wire_marking_menu_item() {
-    super::check::<oblikovati_api::wire::MarkingMenuItem>("wire.MarkingMenuItem");
-}
-
-#[test]
-fn wire_marking_menu_view() {
-    super::check::<oblikovati_api::wire::MarkingMenuView>("wire.MarkingMenuView");
-}
-
-#[test]
-fn wire_mass_override() {
-    super::check::<oblikovati_api::wire::MassOverride>("wire.MassOverride");
-}
-
-#[test]
-fn wire_mass_properties_args() {
-    super::check::<oblikovati_api::wire::MassPropertiesArgs>("wire.MassPropertiesArgs");
-}
-
-#[test]
-fn wire_mass_properties_result() {
-    super::check::<oblikovati_api::wire::MassPropertiesResult>("wire.MassPropertiesResult");
-}
-
-#[test]
-fn wire_material_info() {
-    super::check::<oblikovati_api::wire::MaterialInfo>("wire.MaterialInfo");
-}
-
-#[test]
-fn wire_measure_args() {
-    super::check::<oblikovati_api::wire::MeasureArgs>("wire.MeasureArgs");
-}
-
-#[test]
-fn wire_measure_result() {
-    super::check::<oblikovati_api::wire::MeasureResult>("wire.MeasureResult");
 }

@@ -3,6 +3,199 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+generated_dto! {
+#[doc = "```text\nLogsTailArgs is the request of [MethodLogsTail]. SinceSeq returns only records with a\nsequence strictly greater than it (0 ⇒ from the oldest retained record); Level filters to\nrecords at or above a minimum severity (\"debug\"|\"info\"|\"warn\"|\"error\", empty ⇒ all); Max\ncaps how many records are returned (0 ⇒ a server default).\n```"]
+pub struct LogsTailArgs {
+    pub since_seq: u64 => omitted("sinceSeq", "crate::json::is_zero");
+    pub level: String => omitted("level", "crate::json::is_zero");
+    pub max: i64 => omitted("max", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nManipulatorDragEvent is the push event (type [EventManipulatorDrag]) streaming a\nhandle gesture: Phase is \"start\", \"move\" or \"end\"; Position is the handle's\ndragged world position (on the view plane through its start, snapped per the\ncontext's inference).\n```"]
+pub struct ManipulatorDragEvent {
+#[doc = "```text\nalways EventManipulatorDrag\n```"]
+    pub type_: String => required("type");
+    pub gizmo: String => required("gizmo");
+    pub handle: String => required("handle");
+    pub phase: String => required("phase");
+    pub position: crate::types::Point => raw(rename = "position");
+    pub context: crate::wire::DragContext => required("context");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nManipulatorHandleSpec is one add-in drag handle: a world-space hotspot of\nRadiusPx pixels, typically placed over the add-in's client graphics — the\ncustom-gizmo building block (ManipulatorEvents).\n```"]
+pub struct ManipulatorHandleSpec {
+    pub id: String => required("id");
+    pub position: crate::types::Point => raw(rename = "position");
+    pub direction: Option<std::boxed::Box<crate::types::UnitVector>> => omitted("direction", "Option::is_none");
+    pub label: String => omitted("label", "crate::json::is_zero");
+    pub color_role: crate::types::OverlayColorRole => omitted("colorRole", "crate::json::is_zero");
+    pub radius_px: f64 => omitted_finite("radiusPx", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMapEntityArgs maps one topology entity between the folded model and the developed flat by\nreference key. Key is a topology reference key as model.referenceKeys reports it (so a key\ncan be fed straight back in); ToFlat maps folded→flat (false maps flat→folded). The mapping\nis face-level: a folded top/bottom face maps to the flat front/back face and back.\n```"]
+pub struct MapEntityArgs {
+    pub key: String => required("key");
+    pub to_flat: bool => omitted("toFlat", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMapEntityResult is the reply of mapEntity: the corresponding entity's reference key, its\nkind (\"face\"), and whether a counterpart was found.\n```"]
+pub struct MapEntityResult {
+    pub key: String => omitted("key", "crate::json::is_zero");
+    pub kind: String => omitted("kind", "crate::json::is_zero");
+    pub found: bool => required("found");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMarkingMenuItem is one radial slot: the command it runs, placed at a quadrant.\n```"]
+pub struct MarkingMenuItem {
+    pub quadrant: crate::types::ScreenQuadrant => required("quadrant");
+    pub command_id: String => required("commandId");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMarkingMenuView is one environment's radial marking menu: up to eight quadrant\nslots plus the linear overflow items below them.\n```"]
+pub struct MarkingMenuView {
+    pub environment: crate::types::Environment => required("environment");
+    pub quadrants: Option<Vec<crate::wire::MarkingMenuItem>> => omitted("quadrants", "crate::json::slice_is_empty");
+    pub overflow: Option<Vec<String>> => omitted("overflow", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMassOverride specifies an explicit mass, centroid, and inertia tensor for a\nvirtual or lumped occurrence during assembly mass-properties rollup.\n```"]
+pub struct MassOverride {
+    pub occurrence_key: String => required("occurrenceKey");
+    pub mass_g: f64 => finite("massG");
+    pub centroid_mm: [f64; 3] => finite("centroidMm");
+#[doc = "```text\n[Ixx, Iyy, Izz, Ixy, Iyz, Izx]\n```"]
+    pub inertia_gmm2: [f64; 6] => finite("inertiaGmm2");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMassPropertiesArgs is the request of [MethodAnalysisMassProperties]: compute the active part's\nor assembly's mass properties. DensityGCm3 is the material density in g/cm³ used for the mass\n(0 ⇒ 1.0, so the mass equals the volume in cm³).\n```"]
+pub struct MassPropertiesArgs {
+#[doc = "```text\nDensityGCm3 overrides the material density (g/cm³). 0 ⇒ the part's assigned material density,\nfalling back to 1.0 when no material is assigned.\n```"]
+    pub density_g_cm3: f64 => omitted_finite("densityGCm3", "crate::json::is_zero");
+#[doc = "```text\nAccuracy is the tessellation fidelity (\"low\"/\"medium\"/\"high\"; empty ⇒ medium).\n```"]
+    pub accuracy: String => omitted("accuracy", "crate::json::is_zero");
+#[doc = "```text\nIncludeAssembly rolls up all non-excluded assembly occurrences when the active document is an assembly.\n```"]
+    pub include_assembly: bool => omitted("includeAssembly", "crate::json::is_zero");
+#[doc = "```text\nShellThicknessCm assigns a uniform wall thickness (cm) for open surface bodies.\n```"]
+    pub shell_thickness_cm: f64 => omitted_finite("shellThicknessCm", "crate::json::is_zero");
+#[doc = "```text\nOverrides supplies virtual or lumped point-mass overrides keyed by OccurrenceKey.\n```"]
+    pub overrides: Option<Vec<crate::wire::MassOverride>> => omitted("overrides", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMassPropertiesResult is the response of [MethodAnalysisMassProperties]: the part's combined\ngeometry properties (over all its solid bodies), mass, and mass moment of inertia about the\ncentroid. Lengths are millimetres; inertia is g·mm².\n```"]
+pub struct MassPropertiesResult {
+    pub volume_mm3: f64 => finite("volumeMm3");
+    pub surface_area_mm2: f64 => finite("surfaceAreaMm2");
+    pub mass_g: f64 => finite("massG");
+    pub density_g_cm3: f64 => finite("densityGCm3");
+    pub centroid_x_mm: f64 => finite("centroidXMm");
+    pub centroid_y_mm: f64 => finite("centroidYMm");
+    pub centroid_z_mm: f64 => finite("centroidZMm");
+#[doc = "```text\nMass moment of inertia about the centroid (g·mm²); Ixy/Iyz/Izx are products of inertia.\n```"]
+    pub inertia_xx_gmm2: f64 => finite("inertiaXxGmm2");
+    pub inertia_yy_gmm2: f64 => finite("inertiaYyGmm2");
+    pub inertia_zz_gmm2: f64 => finite("inertiaZzGmm2");
+    pub inertia_xy_gmm2: f64 => finite("inertiaXyGmm2");
+    pub inertia_yz_gmm2: f64 => finite("inertiaYzGmm2");
+    pub inertia_zx_gmm2: f64 => finite("inertiaZxGmm2");
+#[doc = "```text\nPrincipal moments of inertia (g·mm²) and their axes (unit vectors, rows aligned to the\nmoments) about the centroid.\n```"]
+    pub principal_moments_gmm2: [f64; 3] => finite("principalMomentsGmm2");
+    pub principal_axes: [[f64; 3]; 3] => finite("principalAxes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMaterialInfo is the JSON shape of a material: identity, density, the property groups,\nand the id of the appearance it renders with.\n```"]
+pub struct MaterialInfo {
+    pub id: String => required("id");
+    pub display_name: String => required("displayName");
+    pub source: String => required("source");
+    pub density: f64 => finite("density");
+    pub mechanical: crate::types::Mechanical => required("mechanical");
+    pub thermal: crate::types::Thermal => required("thermal");
+    pub electrical: crate::types::Electrical => required("electrical");
+#[doc = "```text\nMagnetic carries the magnetostatics constitutive data (μr, Br, Hc, Bsat) for\nsoft-magnetic cores and permanent magnets; the zero value is a non-magnetic material.\n```"]
+    pub magnetic: crate::types::Magnetic => required("magnetic");
+#[doc = "```text\nIsotropyClass is \"isotropic\" (or empty), \"orthotropic\", or \"transversely-isotropic\".\n```"]
+    pub isotropy_class: String => omitted("isotropyClass", "crate::json::is_zero");
+#[doc = "```text\nAnisotropic carries the direction-dependent elastic constants when IsotropyClass is\nnot isotropic; zero-valued otherwise.\n```"]
+    pub anisotropic: crate::types::AnisotropicElastic => required("anisotropic");
+    pub appearance_id: String => required("appearanceId");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMeasureArgs is the request of [MethodAnalysisMeasure]: measure an entity (or pair) of the active\npart's body BodyIndex, identified by reference key(s). Type selects the quantity: \"length\"\n(edge KeyA), \"area\" (face KeyA), \"distance\" (straight line between vertices KeyA and KeyB),\n\"minDistance\" (closest approach between the two entities KeyA and KeyB, each a vertex/edge/face),\n\"angle\" (between two entities KeyA and KeyB — an edge's direction or a planar face's normal —\nor, when KeyC is given, the angle at apex vertex KeyB between vertices KeyA and KeyC), or\n\"loopLength\" (the perimeter of face KeyA — its outer boundary loop length).\n```"]
+pub struct MeasureArgs {
+    pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
+    pub type_: String => required("type");
+    pub key_a: String => required("keyA");
+    pub key_b: String => omitted("keyB", "crate::json::is_zero");
+    pub key_c: String => omitted("keyC", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMeasureResult is the response of [MethodAnalysisMeasure]: the measured value and its unit\n(\"mm\" for length/distance/minDistance, \"mm²\" for area, \"deg\" for angle).\n```"]
+pub struct MeasureResult {
+    pub type_: String => required("type");
+    pub value: f64 => finite("value");
+    pub unit: String => required("unit");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMeshColorsResult is the reply of [MethodViewportSetMeshColors]: the resulting state.\n```"]
+pub struct MeshColorsResult {
+    pub on: bool => required("on");
+    pub per_triangle: bool => required("perTriangle");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMessageEntry is one message-center entry.\n```"]
+pub struct MessageEntry {
+    pub text: String => required("text");
+    pub severity: crate::types::MessageSeverity => omitted("severity", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nMessageSectionView is one section of [MethodErrorsList]: its own messages plus\nnested sections.\n```"]
+pub struct MessageSectionView {
+    pub title: String => omitted("title", "crate::json::is_zero");
+    pub messages: Option<Vec<crate::wire::MessageEntry>> => omitted("messages", "crate::json::slice_is_empty");
+    pub sections: Option<Vec<crate::wire::MessageSectionView>> => omitted("sections", "crate::json::slice_is_empty");
+}
+}
+
+pub const METHOD_ADD_INS_ACTIVATE: &str = "addins.activate";
+
+pub const METHOD_ADD_INS_CALL_AUTOMATION: &str = "addins.callAutomation";
+
+pub const METHOD_ADD_INS_DEACTIVATE: &str = "addins.deactivate";
+
+pub const METHOD_ADD_INS_GET: &str = "addins.get";
+
+pub const METHOD_ADD_INS_LIST: &str = "addins.list";
+
 pub const METHOD_ADD_INS_SET_LOAD_BEHAVIOR: &str = "addins.setLoadBehavior";
 
 pub const METHOD_ANALYSIS_CHECK_MODEL: &str = "analysis.checkModel";
@@ -269,197 +462,3 @@ pub const METHOD_BODY_MINIMUM_DISTANCE: &str = "body.minimumDistance";
 pub const METHOD_BODY_PHYSICAL_PROPS: &str = "body.physicalProperties";
 
 pub const METHOD_BODY_RANGE_BOX: &str = "body.rangeBox";
-
-pub const METHOD_BODY_RENAME: &str = "body.rename";
-
-pub const METHOD_BODY_SET_VISIBLE: &str = "body.setVisible";
-
-pub const METHOD_BODY_SHELLS: &str = "body.shells";
-
-pub const METHOD_BODY_STROKE_TOLERANCES: &str = "body.strokeTolerances";
-
-pub const METHOD_BODY_VALIDATE: &str = "body.validate";
-
-pub const METHOD_BODY_WIRES: &str = "body.wires";
-
-pub const METHOD_BREP_BOOLEAN: &str = "brep.boolean";
-
-pub const METHOD_BREP_COPY: &str = "brep.copy";
-
-pub const METHOD_BREP_CREATE_FROM_DEFINITION: &str = "brep.createFromDefinition";
-
-pub const METHOD_BREP_CREATE_PRIMITIVE: &str = "brep.createPrimitive";
-
-pub const METHOD_BREP_DELETE: &str = "brep.delete";
-
-pub const METHOD_BREP_DELETE_FACES: &str = "brep.deleteFaces";
-
-pub const METHOD_BREP_DESCRIBE: &str = "brep.describe";
-
-pub const METHOD_BREP_IDENTICAL_BODIES: &str = "brep.identicalBodies";
-
-pub const METHOD_BREP_IMPRINT: &str = "brep.imprint";
-
-pub const METHOD_BREP_LIST: &str = "brep.list";
-
-pub const METHOD_BREP_OFFSET_FACES: &str = "brep.offsetFaces";
-
-pub const METHOD_BREP_RULED_SURFACE: &str = "brep.ruledSurface";
-
-pub const METHOD_BREP_SECTION_WITH_PLANE: &str = "brep.sectionWithPlane";
-
-pub const METHOD_BREP_SILHOUETTE: &str = "brep.silhouette";
-
-pub const METHOD_BREP_SPLIT_FACES: &str = "brep.splitFaces";
-
-pub const METHOD_BREP_STITCH: &str = "brep.stitch";
-
-pub const METHOD_BREP_TO_DEFINITION: &str = "brep.toDefinition";
-
-pub const METHOD_BREP_TRANSFORM: &str = "brep.transform";
-
-pub const METHOD_BROWSER_DELETE_PANE: &str = "browser.deletePane";
-
-pub const METHOD_BROWSER_LIST_PANES: &str = "browser.listPanes";
-
-pub const METHOD_BROWSER_SET_PANE: &str = "browser.setPane";
-
-pub const METHOD_CLIENT_APPS_LIST: &str = "clientApps.list";
-
-pub const METHOD_CLIENT_APPS_REGISTER: &str = "clientApps.register";
-
-pub const METHOD_CLIENT_APPS_UNREGISTER: &str = "clientApps.unregister";
-
-pub const METHOD_CLIENT_GRAPHICS_DELETE: &str = "clientGraphics.delete";
-
-pub const METHOD_CLIENT_GRAPHICS_DELETE_LEGEND: &str = "clientGraphics.deleteLegend";
-
-pub const METHOD_CLIENT_GRAPHICS_LIST: &str = "clientGraphics.list";
-
-pub const METHOD_CLIENT_GRAPHICS_LIST_LEGENDS: &str = "clientGraphics.listLegends";
-
-pub const METHOD_CLIENT_GRAPHICS_LIST_MAPPERS: &str = "clientGraphics.listColorMappers";
-
-pub const METHOD_CLIENT_GRAPHICS_REGISTER_MAPPER: &str = "clientGraphics.registerColorMapper";
-
-pub const METHOD_CLIENT_GRAPHICS_SET: &str = "clientGraphics.set";
-
-pub const METHOD_CLIENT_GRAPHICS_SET_LEGEND: &str = "clientGraphics.setLegend";
-
-pub const METHOD_CLIENT_GRAPHICS_SET_VISIBLE: &str = "clientGraphics.setVisible";
-
-pub const METHOD_CLIENT_GRAPHICS_UPDATE_SCALARS: &str = "clientGraphics.updateScalars";
-
-pub const METHOD_COLLECTIONS_ASSIGN_BODIES: &str = "collections.assignBodies";
-
-pub const METHOD_COLLECTIONS_CREATE: &str = "collections.create";
-
-pub const METHOD_COLLECTIONS_DELETE: &str = "collections.delete";
-
-pub const METHOD_COLLECTIONS_LIST: &str = "collections.list";
-
-pub const METHOD_COLLECTIONS_RENAME: &str = "collections.rename";
-
-pub const METHOD_COLLECTIONS_SET_PROPERTIES: &str = "collections.setProperties";
-
-pub const METHOD_COLOR_SCHEMES_GET_ACTIVE: &str = "colorSchemes.getActive";
-
-pub const METHOD_COLOR_SCHEMES_LIST: &str = "colorSchemes.list";
-
-pub const METHOD_COLOR_SCHEMES_SET_ACTIVE: &str = "colorSchemes.setActive";
-
-pub const METHOD_COMMAND_LINE_SUBMIT: &str = "commandLine.submit";
-
-pub const METHOD_COMMANDS_CREATE: &str = "commands.create";
-
-pub const METHOD_COMMANDS_EXECUTE: &str = "commands.execute";
-
-pub const METHOD_COMMANDS_LIST: &str = "commands.list";
-
-pub const METHOD_COMMANDS_SET_STATE: &str = "commands.setState";
-
-pub const METHOD_CONSTRUCTION_PLANE_GET: &str = "constructionPlane.get";
-
-pub const METHOD_CONSTRUCTION_PLANE_SET: &str = "constructionPlane.set";
-
-pub const METHOD_CONTACT_SETS_ADD_MEMBER: &str = "contactSets.addMember";
-
-pub const METHOD_CONTACT_SETS_CREATE: &str = "contactSets.create";
-
-pub const METHOD_CONTACT_SETS_DELETE: &str = "contactSets.delete";
-
-pub const METHOD_CONTACT_SETS_LIST: &str = "contactSets.list";
-
-pub const METHOD_CONTACT_SETS_REMOVE_MEMBER: &str = "contactSets.removeMember";
-
-pub const METHOD_CONTACT_SOLVER_SET_ENABLED: &str = "contactSolver.setEnabled";
-
-pub const METHOD_CONTACT_SOLVER_STATUS: &str = "contactSolver.status";
-
-pub const METHOD_DS_JOINTS_ADD: &str = "dsJoints.add";
-
-pub const METHOD_DS_JOINTS_DELETE: &str = "dsJoints.delete";
-
-pub const METHOD_DS_JOINTS_LIST: &str = "dsJoints.list";
-
-pub const METHOD_DS_JOINTS_SET_IMPOSED_MOTION: &str = "dsJoints.setImposedMotion";
-
-pub const METHOD_DESIGN_REPS_ACTIVATE: &str = "designReps.activate";
-
-pub const METHOD_DESIGN_REPS_ADD_SECTION: &str = "designReps.addSection";
-
-pub const METHOD_DESIGN_REPS_CAPTURE: &str = "designReps.capture";
-
-pub const METHOD_DESIGN_REPS_DELETE: &str = "designReps.delete";
-
-pub const METHOD_DESIGN_REPS_LIST: &str = "designReps.list";
-
-pub const METHOD_DESIGN_REPS_SET_APPEARANCE: &str = "designReps.setAppearance";
-
-pub const METHOD_DESIGN_REPS_SET_VISIBILITY: &str = "designReps.setVisibility";
-
-pub const METHOD_DIALOGS_CLOSE_MODAL: &str = "dialogs.closeModal";
-
-pub const METHOD_DIALOGS_CLOSE_WEB_DIALOG: &str = "dialogs.closeWebDialog";
-
-pub const METHOD_DIALOGS_LIST_WEB_VIEWS: &str = "dialogs.listWebViews";
-
-pub const METHOD_DIALOGS_SHOW_FILE_DIALOG: &str = "dialogs.showFileDialog";
-
-pub const METHOD_DIALOGS_SHOW_MODAL: &str = "dialogs.showModal";
-
-pub const METHOD_DIALOGS_SHOW_WEB_DIALOG: &str = "dialogs.showWebDialog";
-
-pub const METHOD_DIALOGS_UPDATE_MODAL: &str = "dialogs.updateModal";
-
-pub const METHOD_DISPLAY_GET_OPTIONS: &str = "display.getOptions";
-
-pub const METHOD_DISPLAY_SET_OPTIONS: &str = "display.setOptions";
-
-pub const METHOD_DOCKABLE_WINDOWS_APPEND_LOG: &str = "dockableWindows.appendLog";
-
-pub const METHOD_DOCKABLE_WINDOWS_DELETE: &str = "dockableWindows.delete";
-
-pub const METHOD_DOCKABLE_WINDOWS_LIST: &str = "dockableWindows.list";
-
-pub const METHOD_DOCKABLE_WINDOWS_PATCH_CONTROLS: &str = "dockableWindows.patchControls";
-
-pub const METHOD_DOCKABLE_WINDOWS_SET: &str = "dockableWindows.set";
-
-pub const METHOD_DOCKABLE_WINDOWS_SET_REFERENCES: &str = "dockableWindows.setReferences";
-
-pub const METHOD_DOCKABLE_WINDOWS_SET_VALUE: &str = "dockableWindows.setValue";
-
-pub const METHOD_DOCKABLE_WINDOWS_SET_VISIBLE: &str = "dockableWindows.setVisible";
-
-pub const METHOD_DOCUMENT_GET_DISPLAY_SETTINGS: &str = "document.getDisplaySettings";
-
-pub const METHOD_DOCUMENT_GET_END_OF_PART: &str = "document.getEndOfPart";
-
-pub const METHOD_DOCUMENT_GET_MODELING_SETTINGS: &str = "document.getModelingSettings";
-
-pub const METHOD_DOCUMENT_GET_SKETCH_SETTINGS: &str = "document.getSketchSettings";
-
-pub const METHOD_DOCUMENT_SET_DISPLAY_SETTINGS: &str = "document.setDisplaySettings";
-
-pub const METHOD_DOCUMENT_SET_END_OF_PART: &str = "document.setEndOfPart";

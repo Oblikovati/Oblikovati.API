@@ -9,6 +9,26 @@ import (
 	"testing"
 )
 
+func TestRustParityLocatorsEdit(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLocatorsEdit})
+	checkGoGroup(t, c, "Locators", "Edit")
+}
+
+func TestRustParityLocatorsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodLocatorsList})
+	checkGoGroup(t, c, "Locators", "List")
+}
+
+func TestRustParityManipulatorsRemove(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodManipulatorsRemove})
+	checkGoGroup(t, c, "Manipulators", "Remove")
+}
+
+func TestRustParityManipulatorsSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodManipulatorsSet})
+	checkGoGroup(t, c, "Manipulators", "Set")
+}
+
 func TestRustParityMaterialsAssign(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelAssignMaterial})
 	checkGoGroup(t, c, "Materials", "Assign")
@@ -137,24 +157,4 @@ func TestRustParityModelHighlightSets(t *testing.T) {
 func TestRustParityModelReferenceKeys(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelReferenceKeys})
 	checkGoGroup(t, c, "Model", "ReferenceKeys")
-}
-
-func TestRustParityModelSelect(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelSelect})
-	checkGoGroup(t, c, "Model", "Select")
-}
-
-func TestRustParityModelSelection(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelSelection})
-	checkGoGroup(t, c, "Model", "Selection")
-}
-
-func TestRustParityModelSetHighlightSetColor(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelHighlightSetSetColor})
-	checkGoGroup(t, c, "Model", "SetHighlightSetColor")
-}
-
-func TestRustParityModelStatesActivate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodModelStatesActivate})
-	checkGoGroup(t, c, "ModelStates", "Activate")
 }

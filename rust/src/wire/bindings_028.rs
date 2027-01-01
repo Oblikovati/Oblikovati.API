@@ -4,6 +4,212 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nUpdateInteractionGraphicsArgs is the request of [MethodInteractionGraphicsUpdate]: it\nreplaces the transient nodes of one interaction lane (overlay or preview) — the\nrubber-band/manipulator update path that runs on mouse move. Lane is a\ntypes.GraphicsLane (\"overlay\" or \"preview\").\n```"]
+pub struct UpdateInteractionGraphicsArgs {
+    pub lane: String => required("lane");
+    pub nodes: Option<Vec<crate::wire::GraphicsNode>> => required("nodes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateMiniToolbarArgs is the request of [MethodMiniToolbarUpdate]: merge the\ngiven controls' values into the toolbar by control id (cheaper than a full\nre-set while a command streams state).\n```"]
+pub struct UpdateMiniToolbarArgs {
+    pub id: String => required("id");
+    pub controls: Option<Vec<crate::wire::MiniToolbarControlSpec>> => required("controls");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateModalDialogArgs is the request of [MethodDialogsUpdateModal]: refresh an open modal's\npages, validation errors, or button enablement in place.\n```"]
+pub struct UpdateModalDialogArgs {
+    pub dialog: crate::wire::ModalDialogSpec => required("dialog");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateProgressArgs is the request of [MethodProgressUpdate]: advance a bar to Step\n(of its Steps), optionally replacing its message.\n```"]
+pub struct UpdateProgressArgs {
+    pub id: i64 => required("id");
+    pub step: i64 => required("step");
+    pub message: String => omitted("message", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateProgressResult is the response of [MethodProgressUpdate]. Cancelled reports\nthe user pressed the bar's cancel control — the polling complement of the\n[ProgressCancelledEvent] push, so a step loop can stop without event plumbing.\n```"]
+pub struct UpdateProgressResult {
+    pub ok: bool => required("ok");
+    pub cancelled: bool => omitted("cancelled", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateStatusResult is the response of [MethodApplicationUpdateStatus],\n[MethodApplicationCheckUpdates], [MethodApplicationDownloadUpdate],\n[MethodApplicationApplyUpdate], and [MethodApplicationSetUpdateChannel].\nExample: `wire.UpdateStatusResult{Status: types.UpdateStatusInfo{CurrentVersion: \"0.0016900.1.0\", Channel: types.UpdateChannelStable, Origin: types.InstallOriginLinuxStandalone, Phase: types.UpdatePhaseIdle}}`.\n```"]
+pub struct UpdateStatusResult {
+    pub status: crate::types::UpdateStatusInfo => required("status");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nUpdateTaskPanelArgs is the request of [MethodTaskPanelUpdate]: refresh an open task panel's\ncontrols, validation messages, or OKDisabled state in place without losing focus.\n```"]
+pub struct UpdateTaskPanelArgs {
+    pub panel: crate::wire::TaskPanelSpec => required("panel");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nValidateBodyArgs is the request of [MethodBodyValidate]. CheckLevel 1 runs\nthe topology checks (manifold/orientation/closure); 2 adds the face\nself-intersection scan. 0 means 1.\n```"]
+pub struct ValidateBodyArgs {
+    pub body_index: i64 => required("bodyIndex");
+    pub check_level: i64 => omitted("checkLevel", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nValidateBodyResult is the response of [MethodBodyValidate].\n```"]
+pub struct ValidateBodyResult {
+    pub valid: bool => required("valid");
+    pub problems: Option<Vec<crate::wire::ProblemEntityInfo>> => omitted("problems", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nValueResult is a single numeric value in database units (response of\n[MethodUnitsGetValueFromExpression]).\n```"]
+pub struct ValueResult {
+    pub value: f64 => finite("value");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nViewCurvesArgs is the request of [MethodDrawingViewsCurves]: the view whose drawing curves\nto return.\n```"]
+pub struct ViewCurvesArgs {
+    pub view: String => required("view");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nViewCurvesResult is the response of [MethodDrawingViewsCurves]: the view's drawing curves.\n```"]
+pub struct ViewCurvesResult {
+    pub segments: Option<Vec<crate::wire::DrawingCurveSegment>> => required("segments");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nViewFrameInfo is one top-level frame: its caption, window state and pixel size.\n```"]
+pub struct ViewFrameInfo {
+    pub caption: String => required("caption");
+    pub state: crate::types::WindowState => omitted("state", "crate::json::is_zero");
+    pub width: i64 => omitted("width", "crate::json::is_zero");
+    pub height: i64 => omitted("height", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nViewInfo is the JSON shape of one view: its index in the document's collection, its\nname, whether it is the active view, its kind, its camera frame, and the display mode it\nrenders in (the camera + display-mode pair a client view carries).\n```"]
+pub struct ViewInfo {
+    pub index: i64 => required("index");
+    pub name: String => required("name");
+    pub active: bool => required("active");
+    pub view_type: crate::types::ViewTypeEnum => required("viewType");
+    pub camera: crate::wire::CameraView => required("camera");
+    pub display_mode: crate::types::DisplayModeEnum => required("displayMode");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nViewResult is the response of [MethodDrawingViewsAddBase] / [MethodDrawingViewsAddProjected]:\nthe created view.\n```"]
+pub struct ViewResult {
+    pub view: crate::wire::DrawingViewInfo => required("view");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nViewTabInfo is one document tab of the frame's tab strip.\n```"]
+pub struct ViewTabInfo {
+    pub document: u64 => required("document");
+    pub title: String => required("title");
+    pub active: bool => required("active");
+    pub dirty: bool => omitted("dirty", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nViewportLegendSpec declares a screen-space 2D scalar colorbar HUD card ([MethodClientGraphicsSetLegend])\nanchored in a safe viewport slot (default lower-right, clear of the Navigation Bar, ViewCube,\nand XYZ Triad). Add-ins must use ViewportLegendSpec rather than building legends from 3D\nworld-space triangles and text.\n```"]
+pub struct ViewportLegendSpec {
+    pub id: String => required("id");
+    pub client_id: String => omitted("clientId", "crate::json::is_zero");
+    pub title: String => required("title");
+    pub unit: String => omitted("unit", "crate::json::is_zero");
+    pub mapper_name: String => omitted("mapperName", "crate::json::is_zero");
+    pub mapper: Option<std::boxed::Box<crate::wire::GraphicsColorMapper>> => omitted("mapper", "Option::is_none");
+    pub min: f64 => finite("min");
+    pub max: f64 => finite("max");
+    pub tick_count: i64 => omitted("tickCount", "crate::json::is_zero");
+    pub discrete_bands: i64 => omitted("discreteBands", "crate::json::is_zero");
+    pub log_scale: bool => omitted("logScale", "crate::json::is_zero");
+    pub show_peak: bool => omitted("showPeak", "crate::json::is_zero");
+    pub peak_value: Option<std::boxed::Box<f64>> => omitted_finite("peakValue", "Option::is_none");
+    pub min_value: Option<std::boxed::Box<f64>> => omitted_finite("minValue", "Option::is_none");
+    pub placement: crate::types::LegendPlacement => omitted("placement", "crate::json::is_zero");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nViewportPickedEvent is the push event (type [EventViewportPicked]) delivered\nwhen the user picks a 3D surface, ClientGraphics node, or point-cloud region\n(or cancels the pick session).\n```"]
+pub struct ViewportPickedEvent {
+#[doc = "```text\nalways EventViewportPicked\n```"]
+    pub type_: String => required("type");
+    pub pick_id: String => required("pickId");
+    pub cancelled: bool => omitted("cancelled", "crate::json::is_zero");
+    pub point: [f64; 3] => finite("point");
+    pub normal: [f64; 3] => finite("normal");
+    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
+    pub face_key: String => omitted("faceKey", "crate::json::is_zero");
+    pub uv: [f64; 2] => finite("uv");
+    pub client_graphics_id: String => omitted("clientGraphicsId", "crate::json::is_zero");
+    pub node_id: String => omitted("nodeId", "crate::json::is_zero");
+    pub point_cloud: String => omitted("pointCloud", "crate::json::is_zero");
+    pub point_indices: Option<Vec<i64>> => omitted("pointIndices", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nWebDialogChangedEvent is the push event (type [EventWebDialogChanged]) fired when\na web view's visibility changes (shown, or closed by the user/the owner).\n```"]
+pub struct WebDialogChangedEvent {
+#[doc = "```text\nalways EventWebDialogChanged\n```"]
+    pub type_: String => required("type");
+    pub id: String => required("id");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nWebDialogSpec is one web view the host presents: a floating dialog (Modal pins\nit on top) or, with Dock set, a view docked into the chrome like an add-in\nwindow. The host's web rendering is behind a thin engine seam; a host without an\nembedded engine shows the URL with an open-in-browser affordance.\n```"]
+pub struct WebDialogSpec {
+    pub id: String => required("id");
+    pub title: String => required("title");
+    pub url: String => required("url");
+    pub modal: bool => omitted("modal", "crate::json::is_zero");
+    pub dock: crate::types::DockingState => omitted("dock", "crate::json::is_zero");
+    pub visible: bool => required("visible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nWireInfo is one wire in [MethodBodyWires]'s result.\n```"]
+pub struct WireInfo {
+    pub index: i64 => required("index");
+    pub closed: bool => required("closed");
+    pub planar: bool => required("planar");
+    pub edges: i64 => required("edges");
+#[doc = "```text\nKey is the persistent reference key; TransientKey the session id.\n```"]
+    pub key: String => required("key");
+    pub transient_key: u64 => required("transientKey");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nWirePolyline is one wire's sampled polyline: flattened xyz triplets.\n```"]
 pub struct WirePolyline {
     pub points: Option<Vec<f64>> => finite("points");
