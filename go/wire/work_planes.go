@@ -25,6 +25,10 @@ package wire
 //     the two bisector solutions. Both are the reference CAD API's ProximityPoint/QuadrantPoint; the choice is
 //     recorded on the definition so it survives recompute. Omitting them keeps a deterministic
 //     default. #1844.
+//
+// The kinds "view" and "slice" use the same Origin, XAxis, and YAxis as "fixed-frame"; the plane
+// keeps the kind, but it does not follow the view. Size has the two lengths of the shown
+// rectangle. Name and ShowName are as for [CreateWorkPointArgs].
 type CreateWorkPlaneArgs struct {
 	Kind         string    `json:"kind"`
 	Refs         []string  `json:"refs,omitempty"`
@@ -37,6 +41,10 @@ type CreateWorkPlaneArgs struct {
 	Construction bool      `json:"construction,omitempty"` // #1849
 	Proximity    []float64 `json:"proximity,omitempty"`    // tangent-kind solution point [x,y,z] cm (#1844)
 	Quadrant     []float64 `json:"quadrant,omitempty"`     // two-planes bisector solution point [x,y,z] cm (#1844)
+
+	Size     []string `json:"size,omitempty"`
+	Name     string   `json:"name,omitempty"`
+	ShowName bool     `json:"showName,omitempty"`
 }
 
 // CreateWorkPlaneResult is the response of [MethodWorkPlanesCreate]: the new plane's
@@ -55,6 +63,8 @@ type CreateWorkPlaneResult struct {
 // origin coordinate-system planes, its health, its constructor Kind, and — for a user
 // plane — the editable inputs [MethodWorkPlanesRedefine] accepts (its scalars and its
 // re-pickable reference slots). Origin planes report no scalars/slots (not redefinable).
+//
+// XAxis and YAxis are the directions of the plane, as unit vectors.
 type WorkPlaneInfo struct {
 	Index        int                `json:"index"`
 	Name         string             `json:"name"`
@@ -72,6 +82,10 @@ type WorkPlaneInfo struct {
 	Kind         string             `json:"kind,omitempty"`    // a types.WorkPlaneKind value
 	Scalars      []WorkPlaneScalar  `json:"scalars,omitempty"` // editable distance/angle inputs
 	Slots        []WorkPlaneRefSlot `json:"slots,omitempty"`   // re-pickable reference inputs
+
+	XAxis    []float64 `json:"xaxis,omitempty"`
+	YAxis    []float64 `json:"yaxis,omitempty"`
+	ShowName bool      `json:"showName,omitempty"`
 }
 
 // WorkPlaneScalar describes one editable scalar of a work plane (offset distance, line-plane

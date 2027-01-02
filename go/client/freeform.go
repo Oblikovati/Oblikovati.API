@@ -59,3 +59,19 @@ func (f Freeform) ConvertToNurbs(args wire.FreeformConvertToNurbsArgs) (wire.Fre
 func (f Freeform) GetCage(id uint64) (wire.FreeformGetCageResult, error) {
 	return call[wire.FreeformGetCageResult](f.c, wire.MethodFreeformGetCage, wire.FreeformGetCageArgs{ID: id})
 }
+
+// CheckCages finds star points, triangles, large faces, and other parts of control cages that make the surface worse.
+//
+// mcp:tool freeform_check_cages
+// mcp:summary Check the control cages of subdivision bodies (star points, triangles, faces by sides, overlapping vertices, short edges) and give each fault with its place in cm.
+func (f Freeform) CheckCages(args wire.CageCheckArgs) (wire.CageCheckResult, error) {
+	return call[wire.CageCheckResult](f.c, wire.MethodFreeformCheckCages, args)
+}
+
+// SetCageVisible shows or hides the control cages of subdivision bodies; the document saves the state.
+//
+// mcp:tool freeform_set_cage_visible
+// mcp:summary Show or hide the control cages of subdivision bodies (bodyKeys empty = all).
+func (f Freeform) SetCageVisible(args wire.SetCageVisibleArgs) (wire.OKResult, error) {
+	return call[wire.OKResult](f.c, wire.MethodFreeformSetCageVisible, args)
+}

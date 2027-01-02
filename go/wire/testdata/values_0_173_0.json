@@ -1,0 +1,431 @@
+{
+	"AddLightArgs": {
+		"definitionType": 0
+	},
+	"AssignAppearanceArgs": {
+		"scope": "x",
+		"key": "x",
+		"appearanceId": "x"
+	},
+	"BodyCollectionInfo": {
+		"id": "x",
+		"name": "x",
+		"visible": true,
+		"color": {
+			"r": 1,
+			"g": 1,
+			"b": 1,
+			"opacity": 0.5,
+			"source": 0
+		},
+		"referenceLock": true,
+		"bodyKeys": [
+			"x"
+		]
+	},
+	"BodyInfo": {
+		"index": 2,
+		"name": "x",
+		"solid": true,
+		"visible": true,
+		"faces": 2,
+		"edges": 2,
+		"vertices": 2,
+		"shells": 2,
+		"wires": 2,
+		"key": "x",
+		"style": "x",
+		"materialID": "x",
+		"featureId": 3,
+		"featureName": "x",
+		"kind": "x",
+		"faceKeys": [
+			"x"
+		],
+		"edgeKeys": [
+			"x"
+		],
+		"collectionId": "x"
+	},
+	"CollectionsSetPropertiesArgs": {
+		"id": "x",
+		"visible": true,
+		"color": {
+			"r": 1,
+			"g": 1,
+			"b": 1,
+			"opacity": 0.5,
+			"source": 0
+		},
+		"referenceLock": true
+	},
+	"ContinuityTolerances": {
+		"position": 0.5,
+		"tangentDeg": 0.5,
+		"curvatureRel": 0.5
+	},
+	"CreateWorkAxisArgs": {
+		"kind": "x",
+		"origin": [
+			0.5
+		],
+		"direction": [
+			0.5
+		],
+		"refs": [
+			"x"
+		],
+		"construction": true
+	},
+	"CreateWorkPlaneArgs": {
+		"kind": "x",
+		"refs": [
+			"x"
+		],
+		"offset": "x",
+		"angle": "x",
+		"origin": [
+			0.5
+		],
+		"xaxis": [
+			0.5
+		],
+		"yaxis": [
+			0.5
+		],
+		"visible": true,
+		"construction": true,
+		"proximity": [
+			0.5
+		],
+		"quadrant": [
+			0.5
+		]
+	},
+	"CreateWorkPointArgs": {
+		"at": [
+			0.5
+		],
+		"kind": "x",
+		"refs": [
+			"x"
+		],
+		"proximity": [
+			0.5
+		],
+		"construction": true
+	},
+	"DeviationMapArgs": {
+		"sourceBodyKey": "x",
+		"sourceFaceKeys": [
+			"x"
+		],
+		"targetBodyKey": "x",
+		"targetFaceKeys": [
+			"x"
+		],
+		"sampleDensity": 2,
+		"maxDisplayDistance": 0.5,
+		"showOverlay": true
+	},
+	"FilletSideReport": {
+		"side": 2,
+		"requested": "x",
+		"achieved": "x",
+		"maxG1AngleDeg": 0.5,
+		"maxG2CurvDiff": 0.5
+	},
+	"LightInfo": {
+		"index": 2,
+		"lightType": 0,
+		"definitionType": 0,
+		"on": true,
+		"color": {
+			"R": 0.5,
+			"G": 0.5,
+			"B": 0.5,
+			"A": 0.5
+		},
+		"intensity": 0.5,
+		"direction": [
+			0.5,
+			0.5,
+			0.5
+		],
+		"position": [
+			0.5,
+			0.5,
+			0.5
+		],
+		"spotInnerAngle": 0.5,
+		"spotOuterAngle": 0.5,
+		"attenuation": [
+			0.5,
+			0.5,
+			0.5
+		]
+	},
+	"MassPropertiesResult": {
+		"volumeMm3": 0.5,
+		"surfaceAreaMm2": 0.5,
+		"massG": 0.5,
+		"densityGCm3": 0.5,
+		"centroidXMm": 0.5,
+		"centroidYMm": 0.5,
+		"centroidZMm": 0.5,
+		"inertiaXxGmm2": 0.5,
+		"inertiaYyGmm2": 0.5,
+		"inertiaZzGmm2": 0.5,
+		"inertiaXyGmm2": 0.5,
+		"inertiaYzGmm2": 0.5,
+		"inertiaZxGmm2": 0.5,
+		"principalMomentsGmm2": [
+			0.5,
+			0.5,
+			0.5
+		],
+		"principalAxes": [
+			[
+				0.5,
+				0.5,
+				0.5
+			],
+			[
+				0.5,
+				0.5,
+				0.5
+			],
+			[
+				0.5,
+				0.5,
+				0.5
+			]
+		]
+	},
+	"ObjectTransformInfo": {
+		"bodyKey": "x",
+		"translation": [
+			0.5,
+			0.5,
+			0.5
+		],
+		"rotationDeg": [
+			0.5,
+			0.5,
+			0.5
+		],
+		"scale": [
+			0.5,
+			0.5,
+			0.5
+		],
+		"rotatePivot": [
+			0.5,
+			0.5,
+			0.5
+		],
+		"scalePivot": [
+			0.5,
+			0.5,
+			0.5
+		]
+	},
+	"SetLightArgs": {
+		"index": 2,
+		"light": {
+			"index": 2,
+			"lightType": 0,
+			"definitionType": 0,
+			"on": true,
+			"color": {
+				"R": 0.5,
+				"G": 0.5,
+				"B": 0.5,
+				"A": 0.5
+			},
+			"intensity": 0.5,
+			"direction": [
+				0.5,
+				0.5,
+				0.5
+			],
+			"position": [
+				0.5,
+				0.5,
+				0.5
+			],
+			"spotInnerAngle": 0.5,
+			"spotOuterAngle": 0.5,
+			"attenuation": [
+				0.5,
+				0.5,
+				0.5
+			]
+		}
+	},
+	"SurfaceReport": {
+		"maxDeviation": 0.5,
+		"alignment": {
+			"requested": "x",
+			"achieved": "x",
+			"maxG0Gap": 0.5,
+			"maxG1AngleDeg": 0.5,
+			"maxG2CurvDiff": 0.5,
+			"maxG3RateDiff": 0.5,
+			"usedEdgeKey": "x",
+			"usedCurveEnd": "x"
+		},
+		"sides": [
+			{
+				"side": 2,
+				"requested": "x",
+				"achieved": "x",
+				"maxG1AngleDeg": 0.5,
+				"maxG2CurvDiff": 0.5
+			}
+		],
+		"radiusStations": [
+			{
+				"position": 0.5,
+				"radius": 0.5
+			}
+		],
+		"sections": [
+			{
+				"planeIndex": 2,
+				"offset": 0.5,
+				"surfaceIndex": 2,
+				"curveKeys": [
+					"x"
+				]
+			}
+		],
+		"curveOnSurface": {
+			"surfaceKey": "x",
+			"usage": "x",
+			"visible": true,
+			"usedByTrim": true,
+			"maxDistance": 0.5
+		},
+		"uvDirections": {
+			"u": [
+				0.5,
+				0.5,
+				0.5
+			],
+			"v": [
+				0.5,
+				0.5,
+				0.5
+			]
+		},
+		"objectTransforms": [
+			{
+				"bodyKey": "x",
+				"translation": [
+					0.5,
+					0.5,
+					0.5
+				],
+				"rotationDeg": [
+					0.5,
+					0.5,
+					0.5
+				],
+				"scale": [
+					0.5,
+					0.5,
+					0.5
+				],
+				"rotatePivot": [
+					0.5,
+					0.5,
+					0.5
+				],
+				"scalePivot": [
+					0.5,
+					0.5,
+					0.5
+				]
+			}
+		],
+		"movedVertices": [
+			{
+				"u": 2,
+				"v": 2,
+				"index": 2,
+				"weight": 0.5,
+				"distance": 0.5
+			}
+		]
+	},
+	"WorkAxisInfo": {
+		"index": 2,
+		"name": "x",
+		"ref": "x",
+		"kind": "x",
+		"origin": [
+			0.5
+		],
+		"direction": [
+			0.5
+		],
+		"isOrigin": true,
+		"construction": true,
+		"healthy": true,
+		"reason": "x"
+	},
+	"WorkPlaneInfo": {
+		"index": 2,
+		"name": "x",
+		"ref": "x",
+		"origin": [
+			0.5
+		],
+		"normal": [
+			0.5
+		],
+		"isOrigin": true,
+		"visible": true,
+		"construction": true,
+		"autoResize": true,
+		"grounded": true,
+		"size": [
+			[
+				0.5
+			]
+		],
+		"healthy": true,
+		"reason": "x",
+		"kind": "x",
+		"scalars": [
+			{
+				"index": 2,
+				"label": "x",
+				"unit": "x",
+				"value": 0.5
+			}
+		],
+		"slots": [
+			{
+				"index": 2,
+				"label": "x",
+				"kind": "x"
+			}
+		]
+	},
+	"WorkPointInfo": {
+		"index": 2,
+		"name": "x",
+		"ref": "x",
+		"position": [
+			0.5
+		],
+		"isOrigin": true,
+		"visible": true,
+		"construction": true,
+		"healthy": true,
+		"reason": "x",
+		"kind": "x"
+	}
+}

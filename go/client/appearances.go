@@ -45,7 +45,7 @@ func (a Appearances) Update(args wire.UpdateAppearanceArgs) (wire.AppearanceInfo
 	return call[wire.AppearanceInfo](a.c, wire.MethodAppearancesUpdate, args)
 }
 
-// Assign overrides the appearance at a scope ("part", "body", or "face"); Key is the
+// Assign overrides the appearance at a scope ("part", "body", "face", or "collection"); Key is the
 // hex reference key of the target (empty for the part default).
 //
 // mcp:tool assign_appearance

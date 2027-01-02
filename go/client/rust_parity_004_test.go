@@ -9,6 +9,21 @@ import (
 	"testing"
 )
 
+func TestRustParityBodyBindTransientKey(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyBindTransientKey})
+	checkGoGroup(t, c, "Body", "BindTransientKey")
+}
+
+func TestRustParityBodyCalculateFacets(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyCalculateFacets})
+	checkGoGroup(t, c, "Body", "CalculateFacets")
+}
+
+func TestRustParityBodyCalculateStrokes(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyCalculateStrokes})
+	checkGoGroup(t, c, "Body", "CalculateStrokes")
+}
+
 func TestRustParityBodyConvexityEdges(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBodyConvexityEdges})
 	checkGoGroup(t, c, "Body", "ConvexityEdges")
@@ -74,9 +89,19 @@ func TestRustParityBodyIsPointInside(t *testing.T) {
 	checkGoGroup(t, c, "Body", "IsPointInside")
 }
 
+func TestRustParityBodyKeys(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyKeys})
+	checkGoGroup(t, c, "Body", "Keys")
+}
+
 func TestRustParityBodyList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBodyList})
 	checkGoGroup(t, c, "Body", "List")
+}
+
+func TestRustParityBodyListWith(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyList})
+	checkGoGroup(t, c, "Body", "ListWith")
 }
 
 func TestRustParityBodyLocateUsingPoint(t *testing.T) {
@@ -92,6 +117,11 @@ func TestRustParityBodyMinimumDistance(t *testing.T) {
 func TestRustParityBodyOffsetPlanarWire(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodWireOffsetPlanar})
 	checkGoGroup(t, c, "Body", "OffsetPlanarWire")
+}
+
+func TestRustParityBodyOwners(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyOwners})
+	checkGoGroup(t, c, "Body", "Owners")
 }
 
 func TestRustParityBodyPhysicalProperties(t *testing.T) {
@@ -127,34 +157,4 @@ func TestRustParityBodyStrokeTolerances(t *testing.T) {
 func TestRustParityBodyValidate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodBodyValidate})
 	checkGoGroup(t, c, "Body", "Validate")
-}
-
-func TestRustParityBodyWires(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBodyWires})
-	checkGoGroup(t, c, "Body", "Wires")
-}
-
-func TestRustParityBrowserDeletePane(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrowserDeletePane})
-	checkGoGroup(t, c, "Browser", "DeletePane")
-}
-
-func TestRustParityBrowserListPanes(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrowserListPanes})
-	checkGoGroup(t, c, "Browser", "ListPanes")
-}
-
-func TestRustParityBrowserSetPane(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrowserSetPane})
-	checkGoGroup(t, c, "Browser", "SetPane")
-}
-
-func TestRustParityClientApplicationsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodClientAppsList})
-	checkGoGroup(t, c, "ClientApplications", "List")
-}
-
-func TestRustParityClientApplicationsRegister(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodClientAppsRegister})
-	checkGoGroup(t, c, "ClientApplications", "Register")
 }

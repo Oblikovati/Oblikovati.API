@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use serde::{Serialize, Serializer};
+use std::collections::BTreeMap;
 
 /// Go rejects non-finite numbers instead of silently encoding them as null.
 pub trait Finite {
@@ -33,6 +34,12 @@ impl<T: Finite, const N: usize> Finite for [T; N] {
 impl<T: Finite> Finite for Vec<T> {
     fn check_finite(&self) -> Result<(), crate::Error> {
         self.iter().try_for_each(Finite::check_finite)
+    }
+}
+
+impl<T: Finite> Finite for BTreeMap<String, T> {
+    fn check_finite(&self) -> Result<(), crate::Error> {
+        self.values().try_for_each(Finite::check_finite)
     }
 }
 

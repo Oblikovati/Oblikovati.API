@@ -168,9 +168,10 @@ pub struct AddJointArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nAddLightArgs is the request of [MethodLightingAddLight]: the emission shape of the light to\nadd (it is created with neutral defaults the caller then tunes via SetLight).\n```"]
+#[doc = "```text\nAddLightArgs is the request of [MethodLightingAddLight]: the emission shape of the light to\nadd (it is created with neutral defaults the caller then tunes via SetLight).\n\nDocument is the document that gets the light and the undo step (0 ⇒ active).\n```"]
 pub struct AddLightArgs {
     pub definition_type: crate::types::LightDefinitionTypeEnum => required("definitionType");
+    pub document: u64 => omitted("document", "crate::json::is_zero");
 }
 }
 

@@ -9,152 +9,152 @@ import (
 	"testing"
 )
 
-func TestRustParitySketch3DDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DDelete})
-	checkGoGroup(t, c, "Sketch3D", "Delete")
+func TestRustParityPointCloudsSetVisible(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsSetVisible})
+	checkGoGroup(t, c, "PointClouds", "SetVisible")
 }
 
-func TestRustParitySketch3DDeleteConstraint(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DDeleteConstraint})
-	checkGoGroup(t, c, "Sketch3D", "DeleteConstraint")
+func TestRustParityPointCloudsToModelSpace(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPointCloudsToModelSpace})
+	checkGoGroup(t, c, "PointClouds", "ToModelSpace")
 }
 
-func TestRustParitySketch3DDimensions(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DDimensions})
-	checkGoGroup(t, c, "Sketch3D", "Dimensions")
+func TestRustParityPositionalRepsActivate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPositionalRepsActivate})
+	checkGoGroup(t, c, "PositionalReps", "Activate")
 }
 
-func TestRustParitySketch3DDriveDimension(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DDriveDimension})
-	checkGoGroup(t, c, "Sketch3D", "DriveDimension")
+func TestRustParityPositionalRepsCapture(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPositionalRepsCapture})
+	checkGoGroup(t, c, "PositionalReps", "Capture")
 }
 
-func TestRustParitySketch3DEdit(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DEdit})
-	checkGoGroup(t, c, "Sketch3D", "Edit")
+func TestRustParityPositionalRepsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPositionalRepsDelete})
+	checkGoGroup(t, c, "PositionalReps", "Delete")
 }
 
-func TestRustParitySketch3DEditHelixDefinition(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DEditHelix})
-	checkGoGroup(t, c, "Sketch3D", "EditHelixDefinition")
+func TestRustParityPositionalRepsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPositionalRepsList})
+	checkGoGroup(t, c, "PositionalReps", "List")
 }
 
-func TestRustParitySketch3DEntities(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DEntities})
-	checkGoGroup(t, c, "Sketch3D", "Entities")
+func TestRustParityPositionalRepsSetFlexible(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPositionalRepsSetFlexible})
+	checkGoGroup(t, c, "PositionalReps", "SetFlexible")
 }
 
-func TestRustParitySketch3DExitEdit(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DExitEdit})
-	checkGoGroup(t, c, "Sketch3D", "ExitEdit")
+func TestRustParityPositionalRepsSetOverride(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPositionalRepsSetOverride})
+	checkGoGroup(t, c, "PositionalReps", "SetOverride")
 }
 
-func TestRustParitySketch3DGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DGet})
-	checkGoGroup(t, c, "Sketch3D", "Get")
+func TestRustParityProgressBegin(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodProgressBegin})
+	checkGoGroup(t, c, "Progress", "Begin")
 }
 
-func TestRustParitySketch3DInclude(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DInclude})
-	checkGoGroup(t, c, "Sketch3D", "Include")
+func TestRustParityProgressEnd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodProgressEnd})
+	checkGoGroup(t, c, "Progress", "End")
 }
 
-func TestRustParitySketch3DIncludeSketch(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DIncludeSketch})
-	checkGoGroup(t, c, "Sketch3D", "IncludeSketch")
+func TestRustParityProgressUpdate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodProgressUpdate})
+	checkGoGroup(t, c, "Progress", "Update")
 }
 
-func TestRustParitySketch3DList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DList})
-	checkGoGroup(t, c, "Sketch3D", "List")
+func TestRustParityRibbonEnvironments(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUIListEnvironments})
+	checkGoGroup(t, c, "Ribbon", "Environments")
 }
 
-func TestRustParitySketch3DPaths(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DPaths})
-	checkGoGroup(t, c, "Sketch3D", "Paths")
+func TestRustParityRibbonList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodRibbonList})
+	checkGoGroup(t, c, "Ribbon", "List")
 }
 
-func TestRustParitySketch3DProfiles(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DProfiles})
-	checkGoGroup(t, c, "Sketch3D", "Profiles")
+func TestRustParityScriptsRun(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodScriptRun})
+	checkGoGroup(t, c, "Scripts", "Run")
 }
 
-func TestRustParitySketch3DReferenceKey(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DReferenceKey})
-	checkGoGroup(t, c, "Sketch3D", "ReferenceKey")
+func TestRustParitySelectionSetsCreate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSelectionSetsCreate})
+	checkGoGroup(t, c, "SelectionSets", "Create")
 }
 
-func TestRustParitySketch3DRegionProperties(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DRegionProperties})
-	checkGoGroup(t, c, "Sketch3D", "RegionProperties")
+func TestRustParitySelectionSetsDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSelectionSetsDelete})
+	checkGoGroup(t, c, "SelectionSets", "Delete")
 }
 
-func TestRustParitySketch3DSetProperty(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DSetProperty})
-	checkGoGroup(t, c, "Sketch3D", "SetProperty")
+func TestRustParitySelectionSetsDuplicate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSelectionSetsDuplicate})
+	checkGoGroup(t, c, "SelectionSets", "Duplicate")
 }
 
-func TestRustParitySketch3DSetSplineHandle(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DSetSplineHandle})
-	checkGoGroup(t, c, "Sketch3D", "SetSplineHandle")
+func TestRustParitySelectionSetsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSelectionSetsList})
+	checkGoGroup(t, c, "SelectionSets", "List")
 }
 
-func TestRustParitySketch3DSolve(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DSolve})
-	checkGoGroup(t, c, "Sketch3D", "Solve")
+func TestRustParitySelectionSetsSelect(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSelectionSetsSelect})
+	checkGoGroup(t, c, "SelectionSets", "Select")
 }
 
-func TestRustParitySketch3DTransform(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketch3DTransform})
-	checkGoGroup(t, c, "Sketch3D", "Transform")
+func TestRustParitySelectionSetsSetExclusive(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSelectionSetsSetExclusive})
+	checkGoGroup(t, c, "SelectionSets", "SetExclusive")
 }
 
-func TestRustParitySketchAddAssociativeEntity(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddAssociativeEntity})
-	checkGoGroup(t, c, "Sketch", "AddAssociativeEntity")
+func TestRustParitySelectionSetsSetMembers(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSelectionSetsSetMembers})
+	checkGoGroup(t, c, "SelectionSets", "SetMembers")
 }
 
-func TestRustParitySketchAddBlockInstance(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddBlockInstance})
-	checkGoGroup(t, c, "Sketch", "AddBlockInstance")
+func TestRustParitySheetMetalBendAllowance(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSheetMetalBendAllowance})
+	checkGoGroup(t, c, "SheetMetal", "BendAllowance")
 }
 
-func TestRustParitySketchAddEntity(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddEntity})
-	checkGoGroup(t, c, "Sketch", "AddEntity")
+func TestRustParitySheetMetalBends(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSheetMetalBends})
+	checkGoGroup(t, c, "SheetMetal", "Bends")
 }
 
-func TestRustParitySketchAddFillRegion(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddFillRegion})
-	checkGoGroup(t, c, "Sketch", "AddFillRegion")
+func TestRustParitySheetMetalGetStyle(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSheetMetalGetStyle})
+	checkGoGroup(t, c, "SheetMetal", "GetStyle")
 }
 
-func TestRustParitySketchAddImage(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddImage})
-	checkGoGroup(t, c, "Sketch", "AddImage")
+func TestRustParitySheetMetalSetStyle(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSheetMetalSetStyle})
+	checkGoGroup(t, c, "SheetMetal", "SetStyle")
 }
 
-func TestRustParitySketchAddText(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddText})
-	checkGoGroup(t, c, "Sketch", "AddText")
+func TestRustParitySheetMetalUnfold(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSheetMetalUnfold})
+	checkGoGroup(t, c, "SheetMetal", "Unfold")
 }
 
-func TestRustParitySketchAddTextWith(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddText})
-	checkGoGroup(t, c, "Sketch", "AddTextWith")
+func TestRustParitySketch3DAddConstraint(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DAddConstraint})
+	checkGoGroup(t, c, "Sketch3D", "AddConstraint")
 }
 
-func TestRustParitySketchAutoDimension(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAutoDimension})
-	checkGoGroup(t, c, "Sketch", "AutoDimension")
+func TestRustParitySketch3DAddDimension(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DAddDimension})
+	checkGoGroup(t, c, "Sketch3D", "AddDimension")
 }
 
-func TestRustParitySketchBlockDefinitions(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchBlockDefinitionList})
-	checkGoGroup(t, c, "Sketch", "BlockDefinitions")
+func TestRustParitySketch3DAddEntity(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DAddEntity})
+	checkGoGroup(t, c, "Sketch3D", "AddEntity")
 }
 
-func TestRustParitySketchBlockInstances(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchListBlockInstances})
-	checkGoGroup(t, c, "Sketch", "BlockInstances")
+func TestRustParitySketch3DAddSurfaceCurve(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSketch3DAddSurfaceCurve})
+	checkGoGroup(t, c, "Sketch3D", "AddSurfaceCurve")
 }

@@ -3,6 +3,135 @@
 // Preserve Go signatures and nullable collection layers at this language boundary.
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
+/// Typed `DSJoints` calls over the shared API transport.
+pub struct DSJoints<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `DSJoints` API. Example: `client.ds_joints()`.
+    pub fn ds_joints(&self) -> DSJoints<'_, T> {
+        DSJoints(self)
+    }
+}
+impl<T: super::Caller> DSJoints<'_, T> {
+    /// Call `MethodDSJointsAdd` with the canonical request and response types.
+    /// Example: `client.ds_joints().add(&args)`.
+    pub fn add(
+        &self,
+        args: &crate::wire::AddDSJointArgs,
+    ) -> Result<crate::wire::DSJointResult, crate::Error> {
+        self.0.invoke(crate::wire::METHOD_DS_JOINTS_ADD, Some(args))
+    }
+
+    /// Call `MethodDSJointsDelete` with the canonical request and response types.
+    /// Example: `client.ds_joints().delete(&args)`.
+    pub fn delete(
+        &self,
+        args: &crate::wire::DeleteDSJointArgs,
+    ) -> Result<crate::wire::DSJointsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DS_JOINTS_DELETE, Some(args))
+    }
+
+    /// Call `MethodDSJointsList` with the canonical request and response types.
+    /// Example: `client.ds_joints().list(&args)`.
+    pub fn list(
+        &self,
+        args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::DSJointsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DS_JOINTS_LIST, Some(args))
+    }
+
+    /// Call `MethodDSJointsSetImposedMotion` with the canonical request and response types.
+    /// Example: `client.ds_joints().set_imposed_motion(&args)`.
+    pub fn set_imposed_motion(
+        &self,
+        args: &crate::wire::SetImposedMotionArgs,
+    ) -> Result<crate::wire::DSJointResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DS_JOINTS_SET_IMPOSED_MOTION, Some(args))
+    }
+}
+
+/// Typed `DesignReps` calls over the shared API transport.
+pub struct DesignReps<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
+impl<T: super::Caller> super::Client<T> {
+    /// Access the `DesignReps` API. Example: `client.design_reps()`.
+    pub fn design_reps(&self) -> DesignReps<'_, T> {
+        DesignReps(self)
+    }
+}
+impl<T: super::Caller> DesignReps<'_, T> {
+    /// Call `MethodDesignRepsActivate` with the canonical request and response types.
+    /// Example: `client.design_reps().activate(&args)`.
+    pub fn activate(
+        &self,
+        args: &crate::wire::RepRef,
+    ) -> Result<crate::wire::DesignViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DESIGN_REPS_ACTIVATE, Some(args))
+    }
+
+    /// Call `MethodDesignRepsAddSection` with the canonical request and response types.
+    /// Example: `client.design_reps().add_section(&args)`.
+    pub fn add_section(
+        &self,
+        args: &crate::wire::AddSectionArgs,
+    ) -> Result<crate::wire::DesignViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DESIGN_REPS_ADD_SECTION, Some(args))
+    }
+
+    /// Call `MethodDesignRepsCapture` with the canonical request and response types.
+    /// Example: `client.design_reps().capture(&args)`.
+    pub fn capture(
+        &self,
+        args: &crate::wire::CaptureRepArgs,
+    ) -> Result<crate::wire::DesignViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DESIGN_REPS_CAPTURE, Some(args))
+    }
+
+    /// Call `MethodDesignRepsDelete` with the canonical request and response types.
+    /// Example: `client.design_reps().delete(&args)`.
+    pub fn delete(
+        &self,
+        args: &crate::wire::RepRef,
+    ) -> Result<crate::wire::DesignViewsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DESIGN_REPS_DELETE, Some(args))
+    }
+
+    /// Call `MethodDesignRepsList` with the canonical request and response types.
+    /// Example: `client.design_reps().list(&args)`.
+    pub fn list(
+        &self,
+        args: &crate::json::EmptyObject,
+    ) -> Result<crate::wire::DesignViewsResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DESIGN_REPS_LIST, Some(args))
+    }
+
+    /// Call `MethodDesignRepsSetAppearance` with the canonical request and response types.
+    /// Example: `client.design_reps().set_appearance(&args)`.
+    pub fn set_appearance(
+        &self,
+        args: &crate::wire::SetAppearanceArgs,
+    ) -> Result<crate::wire::DesignViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DESIGN_REPS_SET_APPEARANCE, Some(args))
+    }
+
+    /// Call `MethodDesignRepsSetVisibility` with the canonical request and response types.
+    /// Example: `client.design_reps().set_visibility(&args)`.
+    pub fn set_visibility(
+        &self,
+        args: &crate::wire::SetVisibilityArgs,
+    ) -> Result<crate::wire::DesignViewResult, crate::Error> {
+        self.0
+            .invoke(crate::wire::METHOD_DESIGN_REPS_SET_VISIBILITY, Some(args))
+    }
+}
+
 /// Typed `Diagnostics` calls over the shared API transport.
 pub struct Diagnostics<'a, T: super::Caller>(pub(super) &'a super::Client<T>);
 impl<T: super::Caller> super::Client<T> {

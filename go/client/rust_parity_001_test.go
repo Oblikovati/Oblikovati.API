@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityAssemblyConstraintsAddFlush(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddFlush})
+	checkGoGroup(t, c, "AssemblyConstraints", "AddFlush")
+}
+
+func TestRustParityAssemblyConstraintsAddInsert(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddInsert})
+	checkGoGroup(t, c, "AssemblyConstraints", "AddInsert")
+}
+
 func TestRustParityAssemblyConstraintsAddMate(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyConstraintsAddMate})
 	checkGoGroup(t, c, "AssemblyConstraints", "AddMate")
@@ -147,14 +157,4 @@ func TestRustParityAssemblyFeaturesAddHole(t *testing.T) {
 func TestRustParityAssemblyFeaturesAddMoveFace(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesAddMoveFace})
 	checkGoGroup(t, c, "AssemblyFeatures", "AddMoveFace")
-}
-
-func TestRustParityAssemblyFeaturesAddProxyCut(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesAddProxyCut})
-	checkGoGroup(t, c, "AssemblyFeatures", "AddProxyCut")
-}
-
-func TestRustParityAssemblyFeaturesAddRevolve(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesAddRevolve})
-	checkGoGroup(t, c, "AssemblyFeatures", "AddRevolve")
 }

@@ -22,6 +22,14 @@ func (b Body) List() (wire.BodyListResult, error) {
 	return call[wire.BodyListResult](b.c, wire.MethodBodyList, struct{}{})
 }
 
+// ListWith is [Body.List] with options: Keys "none" leaves out the face and edge keys, which makes
+// the call fast for large meshes.
+//
+// mcp:skip body_list and body_keys give the same values
+func (b Body) ListWith(args wire.BodyListArgs) (wire.BodyListResult, error) {
+	return call[wire.BodyListResult](b.c, wire.MethodBodyList, args)
+}
+
 // SetVisible shows or hides the body at index (from List), for multi-body workflows (#158).
 //
 // mcp:tool body_set_visible
@@ -280,4 +288,20 @@ func (b Body) EdgeGeometry(args wire.BodyEdgeGeometryArgs) (wire.BodyEdgeGeometr
 // mcp:summary Read exact analytic or NURBS surface geometry and trim loops (ADR-0044 BrepSurfaceDef, coordinates in cm) for a face by bodyKey or bodyIndex + faceKey. Set asNurbs:true to promote analytic surfaces to rational NURBS.
 func (b Body) FaceGeometry(args wire.BodyFaceGeometryArgs) (wire.BodyFaceGeometryResult, error) {
 	return call[wire.BodyFaceGeometryResult](b.c, wire.MethodBodyFaceGeometry, args)
+}
+
+// Owners finds the body of each face, edge, or body key.
+//
+// mcp:tool body_owners
+// mcp:summary Find the body (key, index) that owns each given face, edge, or body key.
+func (b Body) Owners(args wire.BodyOwnersArgs) (wire.BodyOwnersResult, error) {
+	return call[wire.BodyOwnersResult](b.c, wire.MethodBodyOwners, args)
+}
+
+// Keys gives the face or edge keys of one body, in parts.
+//
+// mcp:tool body_keys
+// mcp:summary List the face or edge keys of one body in parts (first, count), with the total.
+func (b Body) Keys(args wire.BodyKeysArgs) (wire.BodyKeysResult, error) {
+	return call[wire.BodyKeysResult](b.c, wire.MethodBodyKeys, args)
 }

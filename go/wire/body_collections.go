@@ -26,6 +26,9 @@ const (
 )
 
 // BodyCollectionInfo describes one Model Browser Collection / Layer.
+//
+// AppearanceID is the appearance that the bodies of the collection use when they have none; set
+// it with [AssignAppearanceArgs] and the scope "collection".
 type BodyCollectionInfo struct {
 	ID            string       `json:"id"`
 	Name          string       `json:"name"`
@@ -33,6 +36,8 @@ type BodyCollectionInfo struct {
 	Color         *types.Color `json:"color,omitempty"`
 	ReferenceLock bool         `json:"referenceLock"`
 	BodyKeys      []string     `json:"bodyKeys,omitempty"`
+
+	AppearanceID string `json:"appearanceId,omitempty"`
 }
 
 // CollectionsListResult is the response of [MethodCollectionsList].
@@ -82,9 +87,13 @@ type CollectionsAssignBodiesArgs struct {
 
 // CollectionsSetPropertiesArgs is the request of [MethodCollectionsSetProperties].
 // Omitted pointer fields preserve their existing values.
+//
+// ClearColor removes the color; it is refused together with Color.
 type CollectionsSetPropertiesArgs struct {
 	ID            string       `json:"id"`
 	Visible       *bool        `json:"visible,omitempty"`
 	Color         *types.Color `json:"color,omitempty"`
 	ReferenceLock *bool        `json:"referenceLock,omitempty"`
+
+	ClearColor bool `json:"clearColor,omitempty"`
 }

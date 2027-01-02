@@ -4,6 +4,36 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nBodyEdgeGeometryArgs is the request of [MethodBodyEdgeGeometry]: read exact\ncurve geometry for EdgeKey on the body addressed by BodyKey (preferred when\nnon-empty) or BodyIndex. When AsNurbs is true, analytic curves (line, arc,\ncircle) are losslessly promoted to rational NURBS (kind \"bspline\").\n```"]
+pub struct BodyEdgeGeometryArgs {
+    pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
+    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
+    pub edge_key: String => required("edgeKey");
+    pub as_nurbs: bool => omitted("asNurbs", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyEdgeGeometryResult is the response of [MethodBodyEdgeGeometry]. Curve\ncoordinates and poles are in database units (cm). Form is \"open\", \"closed\",\nor \"periodic\" when applicable.\n```"]
+pub struct BodyEdgeGeometryResult {
+    pub curve: crate::types::BrepCurveDef => required("curve");
+    pub param_range: [f64; 2] => finite("paramRange");
+    pub reversed: bool => required("reversed");
+    pub form: String => omitted("form", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyFaceGeometryArgs is the request of [MethodBodyFaceGeometry]: read exact\nsurface geometry and optional trim loops for FaceKey on the body addressed by\nBodyKey (preferred when non-empty) or BodyIndex. When AsNurbs is true,\nanalytic surfaces (plane, cylinder, cone, sphere, torus) are losslessly\npromoted to rational NURBS (kind \"bspline\").\n```"]
+pub struct BodyFaceGeometryArgs {
+    pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
+    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
+    pub face_key: String => required("faceKey");
+    pub as_nurbs: bool => omitted("asNurbs", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nBodyFaceGeometryResult is the response of [MethodBodyFaceGeometry]. Surface\ncoordinates and poles are in database units (cm). Trimmed reports whether the\nface is bounded by explicit trim loops rather than its natural UV domain.\n```"]
 pub struct BodyFaceGeometryResult {
     pub surface: crate::types::BrepSurfaceDef => required("surface");
@@ -20,7 +50,7 @@ pub struct BodyIndexArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nBodyInfo is one body's summary in [MethodBodyList]'s result (unified across\nwire, surface, solid, and composite bodies — G7). Name is the body's display\nname (\"Solid1\" / \"Srf1\" by default, overridable with [MethodBodyRename]);\nVisible reports whether it is shown, toggled with [MethodBodySetVisible].\nKey is the body's persistent reference key (stable across recompute).\nFeatureID and FeatureName identify the producer feature; Kind classifies the\nbody as \"wire\", \"surface\", \"solid\", or \"composite\"; FaceKeys and EdgeKeys\ncarry the body's persistent topology keys; CollectionID links to a browser\ncollection/layer when assigned. Coordinates on body queries are in cm.\n```"]
+#[doc = "```text\nBodyInfo is one body's summary in [MethodBodyList]'s result (unified across\nwire, surface, solid, and composite bodies — G7). Name is the body's display\nname (\"Solid1\" / \"Srf1\" by default, overridable with [MethodBodyRename]);\nVisible reports whether it is shown, toggled with [MethodBodySetVisible].\nKey is the body's persistent reference key (stable across recompute).\nFeatureID and FeatureName identify the producer feature; Kind classifies the\nbody as \"wire\", \"surface\", \"solid\", or \"composite\"; FaceKeys and EdgeKeys\ncarry the body's persistent topology keys; CollectionID links to a browser\ncollection/layer when assigned. Coordinates on body queries are in cm.\n\nVisualFlip tells that the shown front and back of all faces are exchanged; see\n[MethodSurfacesSetVisualOrientation].\n```"]
 pub struct BodyInfo {
     pub index: i64 => required("index");
     pub name: String => required("name");
@@ -40,6 +70,7 @@ pub struct BodyInfo {
     pub face_keys: Option<Vec<String>> => omitted("faceKeys", "crate::json::slice_is_empty");
     pub edge_keys: Option<Vec<String>> => omitted("edgeKeys", "crate::json::slice_is_empty");
     pub collection_id: String => omitted("collectionId", "crate::json::is_zero");
+    pub visual_flip: bool => omitted("visualFlip", "crate::json::is_zero");
 }
 }
 
@@ -51,9 +82,59 @@ pub struct BodyInfoResult {
 }
 
 generated_dto! {
+#[doc = "```text\nBodyKeysArgs is the request of [MethodBodyKeys]. Kind is \"face\" | \"edge\". First (from 0) and\nCount select a part of the list; Count 0 gives all keys from First.\n```"]
+pub struct BodyKeysArgs {
+    pub body_key: String => required("bodyKey");
+    pub kind: String => required("kind");
+    pub first: i64 => omitted("first", "crate::json::is_zero");
+    pub count: i64 => omitted("count", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyKeysResult is the response of [MethodBodyKeys]. Total is the number of all keys of this\nkind.\n```"]
+pub struct BodyKeysResult {
+    pub keys: Option<Vec<String>> => required("keys");
+    pub total: i64 => required("total");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyListArgs is the optional request of [MethodBodyList]. Keys is \"all\" (default) | \"none\".\nWith \"none\", the fields FaceKeys and EdgeKeys are absent, but the counts stay.\n```"]
+pub struct BodyListArgs {
+    pub keys: String => omitted("keys", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nBodyListResult is the response of [MethodBodyList].\n```"]
 pub struct BodyListResult {
     pub bodies: Option<Vec<crate::wire::BodyInfo>> => omitted("bodies", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyOwner is the body of one key. Kind is \"face\" | \"edge\" | \"body\", and Index is the place of\nthe face or edge in the body, from 0.\n```"]
+pub struct BodyOwner {
+    pub key: String => required("key");
+    pub body_key: String => required("bodyKey");
+    pub body_index: i64 => required("bodyIndex");
+    pub kind: String => required("kind");
+    pub index: i64 => required("index");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyOwnersArgs is the request of [MethodBodyOwners]. A key without a body is an error that\nnames the key.\n```"]
+pub struct BodyOwnersArgs {
+    pub keys: Option<Vec<String>> => required("keys");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyOwnersResult is the response of [MethodBodyOwners], in the sequence of the request.\n```"]
+pub struct BodyOwnersResult {
+    pub owners: Option<Vec<crate::wire::BodyOwner>> => required("owners");
 }
 }
 
@@ -374,91 +455,5 @@ generated_dto! {
 pub struct BrepWiresResult {
     pub handle: i64 => required("handle");
     pub wires: Option<Vec<crate::wire::WirePolyline>> => omitted("wires", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBrowserMenuItem is one entry of a node's right-click context menu. ID names the item\nin the [BrowserNodeEvent] when chosen; Label is what's shown; Disabled greys it out\n(the zero value is enabled, the common case).\n```"]
-pub struct BrowserMenuItem {
-    pub id: String => required("id");
-    pub label: String => required("label");
-    pub disabled: bool => omitted("disabled", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBrowserNodeEvent is the push event (type [EventBrowserNode]) an add-in receives\nwhen the user interacts with one of its pane nodes. Gesture is \"select\", \"double\",\n\"expand\", \"collapse\", or \"menu\". For \"menu\", MenuItem is the chosen item's ID.\n```"]
-pub struct BrowserNodeEvent {
-#[doc = "```text\nalways EventBrowserNode\n```"]
-    pub type_: String => required("type");
-    pub pane: String => required("pane");
-    pub node: String => required("node");
-    pub gesture: String => required("gesture");
-#[doc = "```text\nchosen context-menu item id (Gesture \"menu\")\n```"]
-    pub menu_item: String => omitted("menuItem", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBrowserNodeSpec is one node of an add-in browser pane: a label with an optional\nicon and children, drawn like a built-in document-tree node. ID must be unique\nwithin its pane — it names the node in the [BrowserNodeEvent] the add-in receives\nwhen the user interacts with it. Expanded is the node's initial state; the user's\nexpansion is kept across re-sets of the pane (the spec declares content, not view\nstate). IconSVG is an inline themed glyph (the ribbon's sentinel-colour SVG\nconvention) the host rasterises beside the label, so an add-in node looks like a\ndocument node. Menu is the node's right-click context menu; choosing an item\nreports a [BrowserNodeEvent] with Gesture \"menu\" and MenuItem set.\n```"]
-pub struct BrowserNodeSpec {
-    pub id: String => required("id");
-    pub label: String => required("label");
-#[doc = "```text\nbuilt-in icon key (host nodes)\n```"]
-    pub icon: String => omitted("icon", "crate::json::is_zero");
-#[doc = "```text\ninline themed glyph (add-in nodes)\n```"]
-    pub icon_svg: String => omitted("iconSVG", "crate::json::is_zero");
-    pub status: crate::types::BrowserNodeStatus => omitted("status", "crate::json::is_zero");
-    pub badge_text: String => omitted("badgeText", "crate::json::is_zero");
-    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
-    pub selected: bool => omitted("selected", "crate::json::is_zero");
-    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
-    pub highlight_refs: Option<Vec<String>> => omitted("highlightRefs", "crate::json::slice_is_empty");
-    pub expanded: bool => omitted("expanded", "crate::json::is_zero");
-    pub menu: Option<Vec<crate::wire::BrowserMenuItem>> => omitted("menu", "crate::json::slice_is_empty");
-    pub children: Option<Vec<crate::wire::BrowserNodeSpec>> => omitted("children", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBrowserPaneSpec is one add-in browser pane: a named tree shown alongside the\nbuilt-in Model pane (the ClientBrowserNodeDefinition equivalent, M05-F03 #256).\nSetting a pane replaces its whole tree — the declared-bulk-state model the\nclientGraphics groups established — so an add-in never patches node-by-node.\n```"]
-pub struct BrowserPaneSpec {
-    pub id: String => required("id");
-    pub title: String => required("title");
-    pub nodes: Option<Vec<crate::wire::BrowserNodeSpec>> => omitted("nodes", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCalculateFacetsArgs is the request of [MethodBodyCalculateFacets] and\n[MethodBodyExistingFacets].\n```"]
-pub struct CalculateFacetsArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub tolerance: f64 => finite("tolerance");
-#[doc = "```text\nIncludeTextureMap adds per-vertex surface-parameter (u, v) pairs.\n```"]
-    pub include_texture_map: bool => omitted("includeTextureMap", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCalculateStrokesArgs is the request of [MethodBodyCalculateStrokes] and\n[MethodBodyExistingStrokes].\n```"]
-pub struct CalculateStrokesArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub tolerance: f64 => finite("tolerance");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCallAddInAutomationArgs is the request of [MethodAddInsCallAutomation]: invoke a\nmethod on another add-in's automation surface (ApplicationAddIn.Automation). Args\nis the target's own request shape, passed through opaquely — the host routes, it\ndoes not interpret.\n```"]
-pub struct CallAddInAutomationArgs {
-    pub id: String => required("id");
-    pub method: String => required("method");
-    pub args: crate::json::JsonValue => raw(rename = "args", skip_serializing_if = "crate::json::JsonValue::is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCallAddInAutomationResult is the response of [MethodAddInsCallAutomation]: the\ntarget add-in's reply, passed through opaquely.\n```"]
-pub struct CallAddInAutomationResult {
-    pub result: crate::json::JsonValue => raw(rename = "result", skip_serializing_if = "crate::json::JsonValue::is_empty");
 }
 }

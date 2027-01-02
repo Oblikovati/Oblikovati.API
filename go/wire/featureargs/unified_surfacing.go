@@ -94,6 +94,10 @@ func (ConvertToBaseFeature) Kind() string { return KindConvertToBaseFeature }
 // length (default 0 and 1). MinimumRadius is off when empty. SpanRule is "" (automatic) |
 // "maximum" | "exact", with MaxSpans. ContactWidth, CrownValue, and MinimumRadius accept
 // ScalarParameter expressions.
+//
+// SectionMode can also be "bias", with BiasFactor (0 to 1, default "0.5") between the two sides.
+// Specify is "centerRadius" (default; Radius) | "tangentOffset" | "both"; the last two need
+// TangentOffset, a length.
 type SurfaceFillet struct {
 	SetA         []SurfacingEntityRef `json:"setA"`
 	SetB         []SurfacingEntityRef `json:"setB"`
@@ -119,6 +123,10 @@ type SurfaceFillet struct {
 	MinimumRadius    string                `json:"minimumRadius,omitempty"`
 	SpanRule         string                `json:"spanRule,omitempty"`
 	MaxSpans         int                   `json:"maxSpans,omitempty"`
+
+	BiasFactor    string `json:"biasFactor,omitempty"`
+	Specify       string `json:"specify,omitempty"`
+	TangentOffset string `json:"tangentOffset,omitempty"`
 }
 
 // Kind reports the feature kind SurfaceFillet creates.
@@ -139,6 +147,10 @@ func (SurfaceFillet) Kind() string { return KindSurfaceFillet }
 // InteriorAllowed "start" | "end" | "both" (default) for "general". TangentScaleStart and
 // TangentScaleEnd default to TangentScale. ExplicitDegree and ExplicitSpans are automatic at 0.
 // PositionInfluence, the skews, and the scales accept ScalarParameter expressions.
+//
+// VectorOption tells where AlignmentVector comes from: "typed" (default) | "x" | "y" | "z" |
+// "view". It does not change the result. SlaveCurve, a free curve, replaces the slave surface,
+// and the key SlaveFaceKey is then empty; SlaveCurveEnd is "start" (default) | "end".
 type AlignSurface struct {
 	MasterFeatureID uint64 `json:"masterFeatureId,omitempty"`
 	MasterFaceKey   string `json:"masterFaceKey"`
@@ -169,6 +181,10 @@ type AlignSurface struct {
 	TangentScaleEnd   string    `json:"tangentScaleEnd,omitempty"`
 	ExplicitDegree    int       `json:"explicitDegree,omitempty"`
 	ExplicitSpans     int       `json:"explicitSpans,omitempty"`
+
+	VectorOption  string              `json:"vectorOption,omitempty"`
+	SlaveCurve    *SurfacingEntityRef `json:"slaveCurve,omitempty"`
+	SlaveCurveEnd string              `json:"slaveCurveEnd,omitempty"`
 }
 
 // Kind reports the feature kind AlignSurface creates.
@@ -195,6 +211,22 @@ func (RebuildSurface) Kind() string { return KindRebuildSurface }
 // curves or B-Rep edges (KindBlendCurve). ContinuityA/B are "g0"|"g1"|"g2"|"g3";
 // AtA/AtB are "start"|"end"|"param" (using TA/TB when "param"); ScaleA/ScaleB
 // accept ScalarParameter expressions.
+//
+// Points (2 or more) makes a curve through these points; CurveA to FlipB are then not read. For
+// two ends, PointA or PointB (cm) replaces a curve with a free end (only "g0"), and ConstraintA
+// and ConstraintB refine the ends. ShowPoints has two values that tell if the view
+// shows the ends (default true); a point has its own field Shown.
+//
+// Degree is 1 | 2 | 3 | 5 (default) | 7. A degree that is too low for a continuity is refused,
+// unless ReduceContinuity lowers the continuity. KnotSpacing is "chord" (default) | "uniform".
+// ShapeType is "relaxed" (default) | "tight". Planar keeps the curve in PlaneRef (a work plane, a
+// planar face, or a planar curve; default the best-fit plane). The curve follows the features
+// MasterFeatureIDs at the shared points. Rebuild makes one span.
+//
+// AlignmentA and AlignmentB are "curveFlow" (default) | "perpendicular" | "surfaceFlow" |
+// "connect". ClosestPoint moves end B to the place nearest to end A. BlendControl is "shape"
+// (default; ScaleA and ScaleB) | "formFactor" (FormFactor, 0.1 to 5, default "1"); both are
+// saved. LockShape (default true) tells the panel to change the two scales together.
 type BlendCurve struct {
 	CurveA      SurfacingEntityRef `json:"curveA"`
 	CurveB      SurfacingEntityRef `json:"curveB"`
@@ -208,6 +240,27 @@ type BlendCurve struct {
 	ScaleB      string             `json:"scaleB,omitempty"`
 	FlipA       bool               `json:"flipA,omitempty"`
 	FlipB       bool               `json:"flipB,omitempty"`
+
+	Points           []BlendCurvePoint `json:"points,omitempty"`
+	PointA           []float64         `json:"pointA,omitempty"`
+	PointB           []float64         `json:"pointB,omitempty"`
+	ConstraintA      *BlendConstraint  `json:"constraintA,omitempty"`
+	ConstraintB      *BlendConstraint  `json:"constraintB,omitempty"`
+	ShowPoints       []bool            `json:"showPoints,omitempty"`
+	Degree           int               `json:"degree,omitempty"`
+	ReduceContinuity bool              `json:"reduceContinuity,omitempty"`
+	KnotSpacing      string            `json:"knotSpacing,omitempty"`
+	ShapeType        string            `json:"shapeType,omitempty"`
+	Planar           bool              `json:"planar,omitempty"`
+	PlaneRef         string            `json:"planeRef,omitempty"`
+	MasterFeatureIDs []uint64          `json:"masterFeatureIds,omitempty"`
+	Rebuild          bool              `json:"rebuild,omitempty"`
+	AlignmentA       string            `json:"alignmentA,omitempty"`
+	AlignmentB       string            `json:"alignmentB,omitempty"`
+	ClosestPoint     bool              `json:"closestPoint,omitempty"`
+	BlendControl     string            `json:"blendControl,omitempty"`
+	FormFactor       string            `json:"formFactor,omitempty"`
+	LockShape        *bool             `json:"lockShape,omitempty"`
 }
 
 // Kind reports the feature kind BlendCurve creates.
@@ -216,6 +269,8 @@ func (BlendCurve) Kind() string { return KindBlendCurve }
 // CurveEndpointSnap binds a [CvCurve] or [EditPointCurve] start/end point
 // associatively to an existing 2D/3D sketch entity or B-Rep edge with G0–G3
 // continuity. At is "start"|"end"|"param"; Scale accepts a ScalarParameter expression.
+//
+// Constraint refines how the curve meets the target.
 type CurveEndpointSnap struct {
 	Target     SurfacingEntityRef `json:"target"`
 	Continuity string             `json:"continuity,omitempty"`
@@ -223,10 +278,15 @@ type CurveEndpointSnap struct {
 	T          *float64           `json:"t,omitempty"`
 	Scale      string             `json:"scale,omitempty"`
 	Flip       bool               `json:"flip,omitempty"`
+
+	Constraint *BlendConstraint `json:"constraint,omitempty"`
 }
 
 // CvCurve authors a 3D NURBS curve from explicit control vertices in database
 // units (cm) (KindCvCurve). Parametrization is "uniform" | "chord" | "centripetal".
+//
+// PivotPosition puts the pivot of the new curve at the "origin" (default) | "curveCenter" |
+// "firstCv" | "boundingBoxCenter" | "lastCv".
 type CvCurve struct {
 	Degree            int                `json:"degree"`
 	Points            [][]float64        `json:"points"`
@@ -236,6 +296,8 @@ type CvCurve struct {
 	ProgressiveDegree bool               `json:"progressiveDegree,omitempty"`
 	StartSnap         *CurveEndpointSnap `json:"startSnap,omitempty"`
 	EndSnap           *CurveEndpointSnap `json:"endSnap,omitempty"`
+
+	PivotPosition string `json:"pivotPosition,omitempty"`
 }
 
 // Kind reports the feature kind CvCurve creates.
@@ -244,6 +306,8 @@ func (CvCurve) Kind() string { return KindCvCurve }
 // EditPointCurve authors a 3D NURBS curve interpolating explicit edit points
 // in database units (cm) (KindEditPointCurve). Parametrization is "uniform" |
 // "chord" | "centripetal" (explicitly modeled to prevent interpolation drift).
+//
+// PointOptions are the constraints of interior points. PivotPosition is as for [CvCurve].
 type EditPointCurve struct {
 	Degree            int                `json:"degree,omitempty"`
 	Points            [][]float64        `json:"points"`
@@ -253,6 +317,9 @@ type EditPointCurve struct {
 	ProgressiveDegree bool               `json:"progressiveDegree,omitempty"`
 	StartSnap         *CurveEndpointSnap `json:"startSnap,omitempty"`
 	EndSnap           *CurveEndpointSnap `json:"endSnap,omitempty"`
+
+	PointOptions  []EditPointOption `json:"pointOptions,omitempty"`
+	PivotPosition string            `json:"pivotPosition,omitempty"`
 }
 
 // Kind reports the feature kind EditPointCurve creates.
@@ -264,6 +331,9 @@ func (EditPointCurve) Kind() string { return KindEditPointCurve }
 // optionally supplies an explicit [x, y, z] origin in cm. Magnitude, RangeMin,
 // and RangeMax accept ScalarParameter expressions; LatticeCounts is [nu, nv, nw]
 // for "lattice" FFD mode.
+//
+// Mode can also be a rig: "bendAlongCurve" | "twistAboutCurve" | "conform" | "cage" |
+// "transformer". A rig reads only Rig; send "" for TargetBodyKey and "0" for Magnitude.
 type Deform struct {
 	Mode            string    `json:"mode"`
 	TargetFeatureID uint64    `json:"targetFeatureId,omitempty"`
@@ -274,6 +344,8 @@ type Deform struct {
 	RangeMin        string    `json:"rangeMin,omitempty"`
 	RangeMax        string    `json:"rangeMax,omitempty"`
 	LatticeCounts   [3]int    `json:"latticeCounts,omitempty"`
+
+	Rig *DeformRig `json:"rig,omitempty"`
 }
 
 // Kind reports the feature kind Deform creates.

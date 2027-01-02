@@ -78,6 +78,9 @@ type MassPropertiesArgs struct {
 // MassPropertiesResult is the response of [MethodAnalysisMassProperties]: the part's combined
 // geometry properties (over all its solid bodies), mass, and mass moment of inertia about the
 // centroid. Lengths are millimetres; inertia is g·mm².
+//
+// OpenSurfaceAreaMm2 is the area of the surface bodies without a volume, and OpenBodyCount their
+// number; the other values do not include them.
 type MassPropertiesResult struct {
 	VolumeMm3      float64 `json:"volumeMm3"`
 	SurfaceAreaMm2 float64 `json:"surfaceAreaMm2"`
@@ -97,6 +100,9 @@ type MassPropertiesResult struct {
 	// moments) about the centroid.
 	PrincipalMomentsGmm2 [3]float64    `json:"principalMomentsGmm2"`
 	PrincipalAxes        [3][3]float64 `json:"principalAxes"`
+
+	OpenSurfaceAreaMm2 *float64 `json:"openSurfaceAreaMm2,omitempty"`
+	OpenBodyCount      int      `json:"openBodyCount,omitempty"`
 }
 
 // Continuity analysis method and normalization constants (G3).
@@ -126,10 +132,14 @@ type ContinuityEntityRef struct {
 // ContinuityTolerances sets the pass/fail thresholds for [MethodAnalysisContinuity].
 // Position is in database units (cm); TangentDeg is in degrees; CurvatureRel is
 // dimensionless under the chosen CurvatureNormalization.
+//
+// CurvatureRateRel (default 0.10) is the limit for the change of the curvature (G3).
 type ContinuityTolerances struct {
 	Position     float64 `json:"position,omitempty"`
 	TangentDeg   float64 `json:"tangentDeg,omitempty"`
 	CurvatureRel float64 `json:"curvatureRel,omitempty"`
+
+	CurvatureRateRel float64 `json:"curvatureRateRel,omitempty"`
 }
 
 // AnalysisContinuityArgs is the request of [MethodAnalysisContinuity]: evaluate

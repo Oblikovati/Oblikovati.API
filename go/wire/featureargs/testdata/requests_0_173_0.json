@@ -1,0 +1,1661 @@
+{
+	"alignSurface": {
+		"masterFeatureId": 3,
+		"masterFaceKey": "x",
+		"masterEdgeKey": "x",
+		"slaveFeatureId": 3,
+		"slaveFaceKey": "x",
+		"slaveEdgeKey": "x",
+		"continuity": "x",
+		"modifyMode": "x",
+		"tangentScale": "x",
+		"curvatureScale": "x",
+		"modify": "x",
+		"intersection": "x",
+		"alignmentType": "x",
+		"alignmentVector": [
+			0.5
+		],
+		"lockPositionRow": true,
+		"lockTangentRow": true,
+		"positionInfluence": "x",
+		"blendRows": 2,
+		"partialMode": "x",
+		"partialStart": 0.5,
+		"partialEnd": 0.5,
+		"interiorAllowed": "x",
+		"startSkew": "x",
+		"endSkew": "x",
+		"tangentScaleStart": "x",
+		"tangentScaleEnd": "x",
+		"explicitDegree": 2,
+		"explicitSpans": 2
+	},
+	"bendPart": {
+		"sketchIndex": 2,
+		"lineIndex": 2,
+		"bendType": "x",
+		"radius": "x",
+		"angle": "x",
+		"arcLength": "x",
+		"flip": true
+	},
+	"blendCurve": {
+		"curveA": {
+			"featureId": 3,
+			"referenceKey": "x",
+			"bodyKey": "x",
+			"sketchIndex": 2,
+			"entityId": 3
+		},
+		"curveB": {
+			"featureId": 3,
+			"referenceKey": "x",
+			"bodyKey": "x",
+			"sketchIndex": 2,
+			"entityId": 3
+		},
+		"continuityA": "x",
+		"continuityB": "x",
+		"atA": "x",
+		"atB": "x",
+		"tA": 0.5,
+		"tB": 0.5,
+		"scaleA": "x",
+		"scaleB": "x",
+		"flipA": true,
+		"flipB": true
+	},
+	"boss": {
+		"faceRef": "x",
+		"diameter": "x",
+		"height": "x"
+	},
+	"boundaryPatch": {
+		"sketchIndex": 2,
+		"profileIndex": 2,
+		"condition": "x",
+		"edgeLoopRefs": [
+			"x"
+		],
+		"guideRailRefs": [
+			"x"
+		],
+		"tangentWeight": 0.5,
+		"crown": "x",
+		"boundaryContinuities": [
+			"x"
+		]
+	},
+	"bridgeSurface": {
+		"continuityA": "x",
+		"continuityB": "x"
+	},
+	"chamfer": {
+		"edgeRefs": [
+			"x"
+		],
+		"distance": "x",
+		"chamferType": "x",
+		"distance2": "x",
+		"angle": "x",
+		"concaveStrategy": "x",
+		"edgesGeom": [
+			{
+				"midpoint": [
+					0.5
+				],
+				"direction": [
+					0.5
+				]
+			}
+		],
+		"referenceFace": "x",
+		"partialStart": "x",
+		"partialLength": "x"
+	},
+	"coil": {
+		"sketchIndex": 2,
+		"profileIndex": 2,
+		"axisRef": "x",
+		"pitch": "x",
+		"revolutions": "x",
+		"height": "x",
+		"taper": "x",
+		"operation": "x",
+		"startTransitionAngle": "x",
+		"startFlatAngle": "x",
+		"endTransitionAngle": "x",
+		"endFlatAngle": "x",
+		"handedness": "x",
+		"type": "x"
+	},
+	"combine": {
+		"targetIndex": 2,
+		"toolIndex": 2,
+		"toolIndices": [
+			2
+		],
+		"operation": "x",
+		"keepToolBodies": true
+	},
+	"contourSections": {
+		"surfaces": [
+			{
+				"featureId": 3,
+				"referenceKey": "x",
+				"bodyKey": "x",
+				"sketchIndex": 2,
+				"entityId": 3
+			}
+		],
+		"planeRef": "x",
+		"origin": [
+			0.5
+		],
+		"normal": [
+			0.5
+		],
+		"planeCount": 2,
+		"stepSize": "x",
+		"rangeStart": "x",
+		"rangeEnd": "x"
+	},
+	"convertToBaseFeature": {
+		"bodyKey": "x",
+		"bodyIndex": 2,
+		"name": "x"
+	},
+	"coreCavity": {
+		"axis": "x",
+		"position": "x",
+		"shrinkage": 0.5
+	},
+	"curveOnSurface": {
+		"surface": {
+			"featureId": 3,
+			"referenceKey": "x",
+			"bodyKey": "x",
+			"sketchIndex": 2,
+			"entityId": 3
+		},
+		"uvPoints": [
+			[
+				0.5
+			]
+		],
+		"points": [
+			[
+				0.5
+			]
+		],
+		"mode": "x",
+		"degree": 2,
+		"closed": true,
+		"usage": "x"
+	},
+	"cvCurve": {
+		"degree": 2,
+		"points": [
+			[
+				0.5
+			]
+		],
+		"weights": [
+			0.5
+		],
+		"knots": [
+			0.5
+		],
+		"parametrization": "x",
+		"progressiveDegree": true,
+		"startSnap": {
+			"target": {
+				"featureId": 3,
+				"referenceKey": "x",
+				"bodyKey": "x",
+				"sketchIndex": 2,
+				"entityId": 3
+			},
+			"continuity": "x",
+			"at": "x",
+			"t": 0.5,
+			"scale": "x",
+			"flip": true
+		},
+		"endSnap": {
+			"target": {
+				"featureId": 3,
+				"referenceKey": "x",
+				"bodyKey": "x",
+				"sketchIndex": 2,
+				"entityId": 3
+			},
+			"continuity": "x",
+			"at": "x",
+			"t": 0.5,
+			"scale": "x",
+			"flip": true
+		}
+	},
+	"cvSculpt": {
+		"targetFeatureId": 3,
+		"targetFaceKey": "x",
+		"frame": "x",
+		"deltas": [
+			{
+				"u": 2,
+				"v": 2,
+				"delta": [
+					0.5,
+					0.5,
+					0.5
+				],
+				"deltaExpr": [
+					"x",
+					"x",
+					"x"
+				],
+				"weight": 0.5
+			}
+		],
+		"falloff": {
+			"radius": "x",
+			"shape": "x"
+		},
+		"symmetryWorkPlaneRef": "x"
+	},
+	"deform": {
+		"mode": "x",
+		"targetFeatureId": 3,
+		"targetBodyKey": "x",
+		"axis": [
+			0.5
+		],
+		"axisOrigin": [
+			0.5
+		],
+		"magnitude": "x",
+		"rangeMin": "x",
+		"rangeMax": "x",
+		"latticeCounts": [
+			2,
+			2,
+			2
+		]
+	},
+	"deleteFace": {
+		"faceRefs": [
+			"x"
+		],
+		"heal": true
+	},
+	"directEdit": {
+		"operation": "x",
+		"faceRefs": [
+			"x"
+		],
+		"translation": [
+			0.5
+		],
+		"direction": [
+			0.5
+		],
+		"distance": "x",
+		"axisPoint": [
+			0.5
+		],
+		"axisDir": [
+			0.5
+		],
+		"angle": "x",
+		"scale": 0.5,
+		"base": [
+			0.5
+		]
+	},
+	"draft": {
+		"faceRefs": [
+			"x"
+		],
+		"angle": "x",
+		"pullDirection": [
+			0.5
+		],
+		"facesGeom": [
+			{
+				"centroid": [
+					0.5
+				],
+				"normal": [
+					0.5
+				]
+			}
+		],
+		"neutralPlane": "x"
+	},
+	"editPointCurve": {
+		"degree": 2,
+		"points": [
+			[
+				0.5
+			]
+		],
+		"weights": [
+			0.5
+		],
+		"knots": [
+			0.5
+		],
+		"parametrization": "x",
+		"progressiveDegree": true,
+		"startSnap": {
+			"target": {
+				"featureId": 3,
+				"referenceKey": "x",
+				"bodyKey": "x",
+				"sketchIndex": 2,
+				"entityId": 3
+			},
+			"continuity": "x",
+			"at": "x",
+			"t": 0.5,
+			"scale": "x",
+			"flip": true
+		},
+		"endSnap": {
+			"target": {
+				"featureId": 3,
+				"referenceKey": "x",
+				"bodyKey": "x",
+				"sketchIndex": 2,
+				"entityId": 3
+			},
+			"continuity": "x",
+			"at": "x",
+			"t": 0.5,
+			"scale": "x",
+			"flip": true
+		}
+	},
+	"emboss": {
+		"sketchIndex": 2,
+		"profileIndices": [
+			2
+		],
+		"profileIndex": 2,
+		"textEntity": 3,
+		"depth": "x",
+		"engrave": true,
+		"type": "x",
+		"wrapToFace": "x",
+		"taper": "x"
+	},
+	"extend": {
+		"edgeRef": "x",
+		"edgeRefs": [
+			"x"
+		],
+		"distance": "x",
+		"extentType": "x",
+		"targetRef": "x",
+		"extensionType": "x",
+		"extendMode": "x",
+		"merge": true,
+		"percent": "x"
+	},
+	"extrude": {
+		"sketchIndex": 2,
+		"profileIndex": 2,
+		"distance": "x",
+		"operation": "x",
+		"extent": "x",
+		"direction": "x",
+		"secondDistance": "x",
+		"taper": "x",
+		"toFace": "x",
+		"toFaceGeom": {
+			"centroid": [
+				0.5
+			],
+			"normal": [
+				0.5
+			]
+		},
+		"fromFace": "x",
+		"fromFaceGeom": {
+			"centroid": [
+				0.5
+			],
+			"normal": [
+				0.5
+			]
+		},
+		"profileSeeds": [
+			[
+				0.5
+			]
+		]
+	},
+	"faceOffset": {
+		"faceRefs": [
+			"x"
+		],
+		"distance": "x",
+		"approximation": "x"
+	},
+	"fairSurface": {
+		"targetFeatureId": 3,
+		"targetFaceKey": "x",
+		"continuity": "x",
+		"strength": 0.5,
+		"smoothingFactor": "x",
+		"iterations": 2,
+		"lockBoundary": true,
+		"smoothU": true,
+		"smoothV": true,
+		"edgeInfluence": "x"
+	},
+	"fillSurface": {
+		"continuity": "x",
+		"sides": 2
+	},
+	"fillet": {
+		"edgeRefs": [
+			"x"
+		],
+		"radius": "x",
+		"edgeSets": [
+			{
+				"edgeRefs": [
+					"x"
+				],
+				"radius": "x",
+				"startRadius": "x",
+				"endRadius": "x",
+				"radiusPoints": [
+					{
+						"t": 0.5,
+						"radius": "x"
+					}
+				]
+			}
+		],
+		"faceRefsA": [
+			"x"
+		],
+		"faceRefsB": [
+			"x"
+		],
+		"cornerType": "x",
+		"crossSection": "x",
+		"rho": 0.5,
+		"concaveStrategy": "x",
+		"edgesGeom": [
+			{
+				"midpoint": [
+					0.5
+				],
+				"direction": [
+					0.5
+				]
+			}
+		],
+		"width": "x"
+	},
+	"fitSurface": {
+		"cloud": "x",
+		"degree": 2,
+		"nu": 2,
+		"nv": 2
+	},
+	"freeformBox": {
+		"sizeX": "x",
+		"sizeY": "x",
+		"sizeZ": "x",
+		"level": 2
+	},
+	"freeformPlane": {
+		"sizeX": "x",
+		"sizeY": "x",
+		"level": 2
+	},
+	"freeformQuadBall": {
+		"radius": "x",
+		"level": 2
+	},
+	"fullRoundFillet": {
+		"side1Ref": "x",
+		"centerRef": "x",
+		"side2Ref": "x"
+	},
+	"grill": {
+		"sketchIndex": 2,
+		"boundaries": [
+			2
+		],
+		"draft": 0.5
+	},
+	"hole": {
+		"faceRef": "x",
+		"type": "x",
+		"diameter": "x",
+		"depth": "x",
+		"counterDiameter": "x",
+		"counterDepth": "x",
+		"sinkDiameter": "x",
+		"includedAngle": "x",
+		"designation": "x",
+		"center": [
+			0.5
+		],
+		"centerExpr": [
+			"x"
+		],
+		"placementFaceGeom": {
+			"centroid": [
+				0.5
+			],
+			"normal": [
+				0.5
+			]
+		},
+		"drillPoint": "x",
+		"tipAngle": "x",
+		"tap": "x",
+		"threadClass": "x",
+		"leftHanded": true,
+		"clearance": {
+			"standard": "x",
+			"fastener": "x",
+			"fit": "x"
+		},
+		"placement": "x",
+		"placementSketchIndex": 2,
+		"placementFlipped": true,
+		"concentricRef": "x",
+		"edge1Ref": "x",
+		"edge2Ref": "x",
+		"offset1": "x",
+		"offset2": "x",
+		"pointRef": "x",
+		"axisRef": "x",
+		"termination": "x",
+		"toFace": "x",
+		"toFaceGeom": {
+			"centroid": [
+				0.5
+			],
+			"normal": [
+				0.5
+			]
+		},
+		"fromFace": "x",
+		"fromFaceGeom": {
+			"centroid": [
+				0.5
+			],
+			"normal": [
+				0.5
+			]
+		}
+	},
+	"hull": {},
+	"lip": {
+		"edgeRefs": [
+			"x"
+		],
+		"width": "x",
+		"height": "x",
+		"groove": true
+	},
+	"loft": {
+		"sections": [
+			{
+				"sketchIndex": 2,
+				"profileIndex": 2,
+				"point": [
+					0.5
+				],
+				"faceRef": "x",
+				"featureId": 3,
+				"edgeRef": "x",
+				"sketch3dIndex": 2
+			}
+		],
+		"closed": true,
+		"operation": "x",
+		"first": {
+			"condition": "x",
+			"angle": "x",
+			"impact": 0.5,
+			"reversed": true
+		},
+		"last": {
+			"condition": "x",
+			"angle": "x",
+			"impact": 0.5,
+			"reversed": true
+		},
+		"rails": [
+			{
+				"pathSketchIndex": 2,
+				"pathIndex": 2,
+				"points": [
+					[
+						0.5
+					]
+				]
+			}
+		],
+		"centerline": {
+			"pathSketchIndex": 2,
+			"pathIndex": 2,
+			"points": [
+				[
+					0.5
+				]
+			]
+		},
+		"areaGraph": [
+			{
+				"t": 0.5,
+				"scale": 0.5
+			}
+		],
+		"mapCurves": [
+			{
+				"pathSketchIndex": 2,
+				"pathIndex": 2,
+				"points": [
+					[
+						0.5
+					]
+				]
+			}
+		],
+		"crownMode": "x",
+		"crownValue": "x",
+		"crownShape": "x",
+		"crownPosition": "x",
+		"crownFlip": true,
+		"flowStart": "x",
+		"flowEnd": "x",
+		"explicitControl": true,
+		"degreeU": 2,
+		"degreeV": 2,
+		"rebuild": true,
+		"rebuildSpans": 2,
+		"topology": "x",
+		"minSpanLength": "x"
+	},
+	"mesh": {
+		"path": "x",
+		"solid": true
+	},
+	"midSurface": {
+		"maxThickness": "x",
+		"minThickness": "x",
+		"bodyIndices": [
+			2
+		],
+		"facePairs": [
+			{
+				"a": "x",
+				"b": "x"
+			}
+		]
+	},
+	"mirror": {
+		"sourceFeatures": [
+			"x"
+		],
+		"sourceFeatureIds": [
+			3
+		],
+		"workPlaneRef": "x",
+		"includedSurfaceKeys": [
+			"x"
+		],
+		"origin": [
+			0.5
+		],
+		"normal": [
+			0.5
+		],
+		"mode": "x",
+		"removeOriginal": true,
+		"operation": "x"
+	},
+	"modelTolerance": {
+		"frames": [
+			{
+				"geometry": "x",
+				"characteristic": "x",
+				"value": "x",
+				"datums": [
+					"x"
+				]
+			}
+		],
+		"datums": [
+			{
+				"geometry": "x",
+				"label": "x"
+			}
+		]
+	},
+	"moveBody": {
+		"bodyIndex": 2,
+		"translation": [
+			0.5
+		],
+		"operations": [
+			{
+				"type": "x",
+				"x": "x",
+				"y": "x",
+				"z": "x",
+				"dir": [
+					0.5
+				],
+				"dist": "x",
+				"point": [
+					0.5
+				],
+				"angle": "x"
+			}
+		]
+	},
+	"moveFace": {
+		"faceRefs": [
+			"x"
+		],
+		"translation": [
+			0.5
+		],
+		"axisPoint": [
+			0.5
+		],
+		"axisDir": [
+			0.5
+		],
+		"angle": "x"
+	},
+	"networkSurface": {
+		"uCurves": [
+			[
+				[
+					0.5
+				]
+			]
+		],
+		"vCurves": [
+			[
+				[
+					0.5
+				]
+			]
+		]
+	},
+	"nonParametricBaseFeature": {
+		"bodyHandle": 3,
+		"definition": {
+			"solid": true,
+			"vertices": [
+				{
+					"position": [
+						0.5
+					],
+					"associativeId": 2
+				}
+			],
+			"edges": [
+				{
+					"curve": {
+						"kind": "x",
+						"points": [
+							0.5
+						],
+						"center": [
+							0.5
+						],
+						"normal": [
+							0.5
+						],
+						"refDir": [
+							0.5
+						],
+						"radius": 0.5,
+						"startAngle": 0.5,
+						"sweepAngle": 0.5,
+						"bspline": {
+							"degree": 2,
+							"poles": [
+								[
+									0.5,
+									0.5,
+									0.5
+								]
+							],
+							"weights": [
+								0.5
+							],
+							"knots": [
+								0.5
+							],
+							"periodic": true
+						}
+					},
+					"startVertex": 2,
+					"endVertex": 2,
+					"associativeId": 2
+				}
+			],
+			"faces": [
+				{
+					"surface": {
+						"kind": "x",
+						"origin": [
+							0.5
+						],
+						"normal": [
+							0.5
+						],
+						"axis": [
+							0.5
+						],
+						"radius": 0.5,
+						"halfAngle": 0.5,
+						"majorRadius": 0.5,
+						"minorRadius": 0.5,
+						"bspline": {
+							"degreeU": 2,
+							"degreeV": 2,
+							"polesU": 2,
+							"polesV": 2,
+							"poles": [
+								[
+									0.5,
+									0.5,
+									0.5
+								]
+							],
+							"weights": [
+								0.5
+							],
+							"knotsU": [
+								0.5
+							],
+							"knotsV": [
+								0.5
+							],
+							"periodicU": true,
+							"periodicV": true
+						}
+					},
+					"paramReversed": true,
+					"loops": [
+						{
+							"uses": [
+								{
+									"edge": 2,
+									"opposed": true,
+									"pcurve": {
+										"degree": 2,
+										"poles": [
+											[
+												0.5,
+												0.5
+											]
+										],
+										"weights": [
+											0.5
+										],
+										"knots": [
+											0.5
+										],
+										"periodic": true
+									}
+								}
+							]
+						}
+					],
+					"curvesOnSurface": [
+						{
+							"degree": 2,
+							"poles": [
+								[
+									0.5,
+									0.5
+								]
+							],
+							"weights": [
+								0.5
+							],
+							"knots": [
+								0.5
+							],
+							"periodic": true
+						}
+					],
+					"associativeId": 2
+				}
+			],
+			"lumps": [
+				{
+					"shells": [
+						{
+							"faces": [
+								2
+							]
+						}
+					],
+					"wires": [
+						{
+							"edges": [
+								2
+							]
+						}
+					]
+				}
+			]
+		},
+		"outputType": "x",
+		"name": "x",
+		"clientId": "x",
+		"clientFeatureId": "x",
+		"drivingParameters": [
+			"x"
+		]
+	},
+	"patternCircular": {
+		"sourceFeatures": [
+			"x"
+		],
+		"count": 2,
+		"countExpr": "x",
+		"angle": "x",
+		"axisPoint": [
+			0.5
+		],
+		"axisDir": [
+			0.5
+		],
+		"midPlane": true,
+		"spacingType": "x",
+		"computeType": "x",
+		"orientation": "x",
+		"positioningMethod": "x",
+		"boundary": {
+			"planeOrigin": [
+				0.5
+			],
+			"planeNormal": [
+				0.5
+			],
+			"polygon": [
+				[
+					0.5
+				]
+			],
+			"inclusion": "x"
+		},
+		"suppressedElements": [
+			2
+		]
+	},
+	"patternRectangular": {
+		"sourceFeatures": [
+			"x"
+		],
+		"countX": 2,
+		"countY": 2,
+		"countXExpr": "x",
+		"countYExpr": "x",
+		"stepX": [
+			0.5
+		],
+		"stepY": [
+			0.5
+		],
+		"midPlaneX": true,
+		"midPlaneY": true,
+		"spacingType": "x",
+		"computeType": "x",
+		"orientation": "x",
+		"positioningMethod": "x",
+		"boundary": {
+			"planeOrigin": [
+				0.5
+			],
+			"planeNormal": [
+				0.5
+			],
+			"polygon": [
+				[
+					0.5
+				]
+			],
+			"inclusion": "x"
+		},
+		"suppressedElements": [
+			2
+		]
+	},
+	"patternSketchDriven": {
+		"sourceFeatures": [
+			"x"
+		],
+		"points": [
+			[
+				0.5
+			]
+		]
+	},
+	"proportionalCvModification": {
+		"target": {
+			"featureId": 3,
+			"referenceKey": "x",
+			"bodyKey": "x",
+			"sketchIndex": 2,
+			"entityId": 3
+		},
+		"operation": "x",
+		"primaryU": 2,
+		"primaryV": 2,
+		"regionStart": [
+			2,
+			2
+		],
+		"regionEnd": [
+			2,
+			2
+		],
+		"moveMode": "x",
+		"delta": [
+			"x"
+		],
+		"falloffU": 0.5,
+		"falloffV": 0.5,
+		"smoothingFactor": 0.5,
+		"iterations": 2
+	},
+	"rebuildSurface": {
+		"targetFeatureId": 3,
+		"targetFaceKey": "x",
+		"degreeU": 2,
+		"degreeV": 2,
+		"spansU": 2,
+		"spansV": 2,
+		"nonRational": true,
+		"maxDeviation": "x"
+	},
+	"replaceFace": {
+		"faceRefs": [
+			"x"
+		],
+		"targetRef": "x",
+		"newFaceRefs": [
+			"x"
+		]
+	},
+	"rest": {
+		"sketchIndex": 2,
+		"profileIndices": [
+			2
+		],
+		"profileIndex": 2,
+		"depth": "x",
+		"recessed": true
+	},
+	"reverseSurfaceUv": {
+		"target": {
+			"featureId": 3,
+			"referenceKey": "x",
+			"bodyKey": "x",
+			"sketchIndex": 2,
+			"entityId": 3
+		},
+		"operation": "x"
+	},
+	"revolve": {
+		"sketchIndex": 2,
+		"profileIndex": 2,
+		"axisRef": "x",
+		"aboutCenterline": true,
+		"angle": "x",
+		"angle2": "x",
+		"direction": "x",
+		"operation": "x",
+		"extent": "x",
+		"toFace": "x",
+		"toFaceGeom": {
+			"centroid": [
+				0.5
+			],
+			"normal": [
+				0.5
+			]
+		},
+		"fromFace": "x",
+		"fromFaceGeom": {
+			"centroid": [
+				0.5
+			],
+			"normal": [
+				0.5
+			]
+		},
+		"profileSeed": [
+			0.5
+		]
+	},
+	"rib": {
+		"sketchIndex": 2,
+		"profileIndex": 2,
+		"thickness": "x",
+		"depth": "x",
+		"toNext": true,
+		"operation": "x",
+		"thickenSide": "x",
+		"draft": "x",
+		"thicknessPlane": "x",
+		"extendProfile": true
+	},
+	"ruleFillet": {
+		"rule": "x",
+		"radius": "x"
+	},
+	"ruledSurface": {
+		"sketchIndex": 2,
+		"profileIndex": 2,
+		"edgeRefs": [
+			"x"
+		],
+		"type": "x",
+		"distance": "x",
+		"direction": [
+			0.5
+		],
+		"draftAngle": "x",
+		"flip": true,
+		"flangeMode": "x",
+		"pullDirection": [
+			0.5
+		],
+		"filletRadius": "x"
+	},
+	"sculpt": {
+		"operation": "x",
+		"tolerance": "x",
+		"surfaces": [
+			{
+				"bodyIndex": 2,
+				"direction": "x"
+			}
+		],
+		"affectedBodyIndex": 2
+	},
+	"sheetMetalBend": {
+		"sketchIndex": 2,
+		"lineIndex": 2,
+		"angle": "x",
+		"radius": "x",
+		"flip": true
+	},
+	"sheetMetalContourFlange": {
+		"edge": "x",
+		"profileSketch": 2,
+		"flip": true,
+		"width": {
+			"type": "x",
+			"width": "x",
+			"offset": "x",
+			"offset2": "x"
+		},
+		"operation": "x",
+		"radius": "x"
+	},
+	"sheetMetalContourRoll": {
+		"profileSketch": 2,
+		"axisLine": 2,
+		"angle": "x",
+		"operation": "x"
+	},
+	"sheetMetalCorner": {
+		"edges": [
+			"x"
+		],
+		"treatment": "x",
+		"size": "x",
+		"chamferType": "x",
+		"distanceTwo": "x",
+		"angle": "x",
+		"faceKey": "x",
+		"edgeSets": [
+			{
+				"edges": [
+					"x"
+				],
+				"radius": "x"
+			}
+		]
+	},
+	"sheetMetalCornerSeam": {
+		"edges": [
+			"x"
+		],
+		"gap": "x",
+		"type": "x",
+		"overlap": 0.5,
+		"reliefShape": "x",
+		"reliefSize": "x",
+		"definitionType": "x"
+	},
+	"sheetMetalCosmeticBend": {
+		"sketchIndex": 2,
+		"lineIndex": 2,
+		"angle": "x",
+		"radius": "x"
+	},
+	"sheetMetalCut": {
+		"sketchIndex": 2,
+		"profileIndex": 2,
+		"direction": "x",
+		"distance": "x",
+		"acrossBend": true
+	},
+	"sheetMetalFace": {
+		"sketchIndex": 2,
+		"profileIndex": 2,
+		"operation": "x",
+		"direction": "x"
+	},
+	"sheetMetalFlange": {
+		"edge": "x",
+		"height": "x",
+		"angle": "x",
+		"radius": "x",
+		"flip": true,
+		"bendPosition": "x",
+		"positionOffset": "x",
+		"heightDatum": "x",
+		"width": {
+			"type": "x",
+			"width": "x",
+			"offset": "x",
+			"offset2": "x"
+		},
+		"options": {
+			"reliefShape": "x",
+			"reliefWidth": "x",
+			"reliefDepth": "x",
+			"minimumRemnant": "x",
+			"transition": "x",
+			"transitionArcRadius": "x"
+		},
+		"applyAutoMiter": true,
+		"miterGap": "x",
+		"edgeSets": [
+			{
+				"edges": [
+					"x"
+				],
+				"width": {
+					"type": "x",
+					"width": "x",
+					"offset": "x",
+					"offset2": "x"
+				}
+			}
+		]
+	},
+	"sheetMetalFold": {
+		"sketchIndex": 2,
+		"lineIndex": 2,
+		"angle": "x",
+		"radius": "x",
+		"location": "x",
+		"flip": true
+	},
+	"sheetMetalHem": {
+		"edge": "x",
+		"length": "x",
+		"type": "x",
+		"gap": "x",
+		"radius": "x",
+		"angle": "x",
+		"flip": true
+	},
+	"sheetMetalLip": {
+		"edge": "x",
+		"height": "x",
+		"returnLength": "x",
+		"angle": "x",
+		"radius": "x",
+		"flip": true
+	},
+	"sheetMetalLoftedFlange": {
+		"profileA": 2,
+		"profileB": 2,
+		"operation": "x",
+		"outputType": "x",
+		"facetTolerance": "x",
+		"converge": true,
+		"radius": "x"
+	},
+	"sheetMetalPunch": {
+		"sketchIndex": 2,
+		"depth": "x",
+		"angle": "x",
+		"acrossBends": true,
+		"unfoldInFlat": true,
+		"representationType": "x",
+		"toolId": "x"
+	},
+	"sheetMetalRefold": {},
+	"sheetMetalRip": {
+		"sketchIndex": 2,
+		"lineIndex": 2,
+		"gap": "x",
+		"type": "x",
+		"faceKey": "x",
+		"point": "x",
+		"pointTwo": "x",
+		"gapSide": "x"
+	},
+	"sheetMetalUnfold": {},
+	"shell": {
+		"faceRefs": [
+			"x"
+		],
+		"thickness": "x",
+		"facesGeom": [
+			{
+				"centroid": [
+					0.5
+				],
+				"normal": [
+					0.5
+				]
+			}
+		],
+		"direction": "x",
+		"faceThicknesses": [
+			{
+				"faceRef": "x",
+				"thickness": "x"
+			}
+		]
+	},
+	"simplify": {
+		"faceRefs": [
+			"x"
+		],
+		"fillVoids": true
+	},
+	"snapFit": {
+		"length": "x",
+		"width": "x",
+		"thickness": "x",
+		"catchLength": "x",
+		"catchHeight": "x"
+	},
+	"softProportionalModification": {
+		"target": {
+			"featureId": 3,
+			"referenceKey": "x",
+			"bodyKey": "x",
+			"sketchIndex": 2,
+			"entityId": 3
+		},
+		"active": [
+			{
+				"u": 2,
+				"v": 2,
+				"index": 2
+			}
+		],
+		"passive": [
+			{
+				"u": 2,
+				"v": 2,
+				"index": 2
+			}
+		],
+		"moveMode": "x",
+		"delta": [
+			"x"
+		],
+		"direction": [
+			0.5
+		],
+		"radius": "x",
+		"falloffType": "x",
+		"exponent": 0.5,
+		"method": "x",
+		"autoMinimumWeight": true,
+		"maxIterations": 2
+	},
+	"split": {
+		"faceRefs": [
+			"x"
+		]
+	},
+	"splitSolid": {
+		"workPlaneIndex": 2,
+		"keep": "x",
+		"type": "x",
+		"tool": "x",
+		"toolIndex": 2,
+		"sketchIndex": 2,
+		"profileIndex": 2
+	},
+	"stitch": {
+		"tolerance": "x",
+		"maintainAsSurface": true,
+		"targetBodyKeys": [
+			"x"
+		]
+	},
+	"surfaceFillet": {
+		"setA": [
+			{
+				"featureId": 3,
+				"referenceKey": "x",
+				"bodyKey": "x",
+				"sketchIndex": 2,
+				"entityId": 3
+			}
+		],
+		"setB": [
+			{
+				"featureId": 3,
+				"referenceKey": "x",
+				"bodyKey": "x",
+				"sketchIndex": 2,
+				"entityId": 3
+			}
+		],
+		"radius": "x",
+		"chordalWidth": "x",
+		"sectionMode": "x",
+		"continuity": "x",
+		"formFactor": "x",
+		"trimType": "x",
+		"flipNormalA": true,
+		"flipNormalB": true,
+		"constructionType": "x",
+		"contactWidth": "x",
+		"chordMode": "x",
+		"curvatureSide": "x",
+		"crownMode": "x",
+		"crownValue": "x",
+		"radiusStations": [
+			{
+				"position": 0.5,
+				"radius": "x"
+			}
+		],
+		"flowControl": {
+			"start": "x",
+			"interior": "x",
+			"end": "x"
+		},
+		"rangeStart": 0.5,
+		"rangeEnd": 0.5,
+		"minimumRadius": "x",
+		"spanRule": "x",
+		"maxSpans": 2
+	},
+	"surfaceOffset": {
+		"distance": "x"
+	},
+	"sweep": {
+		"sketchIndex": 2,
+		"profileIndex": 2,
+		"pathSketchIndex": 2,
+		"pathIndex": 2,
+		"twist": "x",
+		"operation": "x",
+		"definitionType": "x",
+		"orientation": "x",
+		"alignVector": [
+			0.5
+		],
+		"taper": "x",
+		"twistStations": [
+			{
+				"t": 0.5,
+				"angle": "x"
+			}
+		],
+		"railSketchIndex": 2,
+		"railIndex": 2,
+		"scaling": "x",
+		"guideFaceKey": "x",
+		"toolBodyIndex": 2,
+		"pathPoints": [
+			[
+				0.5
+			]
+		],
+		"rail2": {
+			"pathSketchIndex": 2,
+			"pathIndex": 2,
+			"points": [
+				[
+					0.5
+				]
+			]
+		},
+		"boundaryContinuity": "x",
+		"parallel": true
+	},
+	"symmetricFillet": {
+		"contactCurves": [
+			{
+				"featureId": 3,
+				"referenceKey": "x",
+				"bodyKey": "x",
+				"sketchIndex": 2,
+				"entityId": 3
+			}
+		],
+		"setB": [
+			{
+				"featureId": 3,
+				"referenceKey": "x",
+				"bodyKey": "x",
+				"sketchIndex": 2,
+				"entityId": 3
+			}
+		],
+		"sectionMode": "x",
+		"curvatureSide": "x",
+		"formFactor": "x",
+		"flipFillet": true,
+		"flowControl": {
+			"start": "x",
+			"interior": "x",
+			"end": "x"
+		},
+		"rangeStart": 0.5,
+		"rangeEnd": 0.5,
+		"chainSelect": true,
+		"trimType": "x"
+	},
+	"symmetryPlaneAlign": {
+		"target": {
+			"featureId": 3,
+			"referenceKey": "x",
+			"bodyKey": "x",
+			"sketchIndex": 2,
+			"entityId": 3
+		},
+		"edgeKey": "x",
+		"curveEnd": "x",
+		"planeRef": "x",
+		"continuity": "x",
+		"projectForPosition": true,
+		"tangentScale": "x"
+	},
+	"thicken": {
+		"thickness": "x",
+		"approximation": "x",
+		"direction": "x",
+		"operation": "x",
+		"faceRefs": [
+			"x"
+		],
+		"createVerticalSurfaces": true,
+		"automaticFaceChain": true,
+		"automaticBlending": true
+	},
+	"thread": {
+		"faceRef": "x",
+		"designation": "x",
+		"cut": true,
+		"class": "x",
+		"tapered": true,
+		"modelDiameter": "x",
+		"length": "x",
+		"offset": "x",
+		"leftHanded": true
+	},
+	"trim": {
+		"targetBodyKey": "x",
+		"targetFaceKey": "x",
+		"origin": [
+			0.5
+		],
+		"normal": [
+			0.5
+		],
+		"keepPositive": true,
+		"toolRef": "x",
+		"toolBodyIndex": 2,
+		"toolSketchIndex": 2,
+		"toolLineIndex": 2,
+		"trimMode": "x",
+		"projectionDirection": [
+			0.5
+		],
+		"extend": true
+	},
+	"unwrap": {
+		"faceRef": "x"
+	},
+	"zeroTransforms": {
+		"targets": [
+			{
+				"featureId": 3,
+				"referenceKey": "x",
+				"bodyKey": "x",
+				"sketchIndex": 2,
+				"entityId": 3
+			}
+		]
+	}
+}

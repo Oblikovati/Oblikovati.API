@@ -51,8 +51,9 @@ type UpdateAppearanceArgs struct {
 	Geometry     types.OpenPBRGeometry     `json:"geometry"`
 }
 
-// AssignAppearanceArgs overrides the appearance at a scope ("part", "body", or "face").
-// Key is the hex reference key of the body/face (empty for the part default).
+// AssignAppearanceArgs overrides the appearance at a scope ("part", "body", "face", or
+// "collection"). Key is the hex reference key of the body/face, or the id of the collection (empty
+// for the part default).
 type AssignAppearanceArgs struct {
 	Scope        string `json:"scope"`
 	Key          string `json:"key,omitempty"`

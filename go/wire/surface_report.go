@@ -4,6 +4,13 @@ package wire
 
 // SurfaceReport has the values that a surface or curve feature measured on its own result. A
 // field is absent when the feature did not measure it; absent is not zero. Lengths are in cm.
+//
+// Members lists all objects of the feature. ToleranceMet false means that the result is good, but
+// MaxDeviation is above the requested tolerance. MinimumGap and UsedWidth are in cm. Corners (cm)
+// are those of the outline of a combined surface. MissedStations are the numbers of the stations
+// without a result. Clipped tells that a part was outside of the range, and WrappedAxes ("u",
+// "v") that a closed axis was used more than one time. SkippedCount is the number of copies that
+// are left out.
 type SurfaceReport struct {
 	// MaxDeviation is the largest distance (cm) between the result and its source.
 	MaxDeviation     *float64                `json:"maxDeviation,omitempty"`
@@ -15,6 +22,30 @@ type SurfaceReport struct {
 	UVDirections     *UVDirectionsReport     `json:"uvDirections,omitempty"`
 	ObjectTransforms []ObjectTransformInfo   `json:"objectTransforms,omitempty"`
 	MovedVertices    []MovedVertexReport     `json:"movedVertices,omitempty"`
+
+	Members             []ReportMember        `json:"members,omitempty"`
+	Deviation           *DeviationReport      `json:"deviation,omitempty"`
+	ToleranceMet        *bool                 `json:"toleranceMet,omitempty"`
+	BuiltTolerances     *BuiltTolerances      `json:"builtTolerances,omitempty"`
+	MeshCheck           *MeshCheckReport      `json:"meshCheck,omitempty"`
+	Keypoints           []KeypointReport      `json:"keypoints,omitempty"`
+	BlendPoints         []BlendPointReport    `json:"blendPoints,omitempty"`
+	ProjectTangent      *ProjectTangentReport `json:"projectTangent,omitempty"`
+	GapCheck            *GapCheckReport       `json:"gapCheck,omitempty"`
+	MinimumGap          *float64              `json:"minimumGap,omitempty"`
+	FreeEdgeKeys        []string              `json:"freeEdgeKeys,omitempty"`
+	NonManifoldEdgeKeys []string              `json:"nonManifoldEdgeKeys,omitempty"`
+	Corners             [][3]float64          `json:"corners,omitempty"`
+	Form                *FormReport           `json:"form,omitempty"`
+	StitchCount         *int                  `json:"stitchCount,omitempty"`
+	SkippedCount        *int                  `json:"skippedCount,omitempty"`
+	UsedWidth           *float64              `json:"usedWidth,omitempty"`
+	Samples             *ScanSampleReport     `json:"samples,omitempty"`
+	Curves              []StationCurveReport  `json:"curves,omitempty"`
+	MissedStations      []int                 `json:"missedStations,omitempty"`
+	LabelPlace          *[3]float64           `json:"labelPlace,omitempty"`
+	Clipped             bool                  `json:"clipped,omitempty"`
+	WrappedAxes         []string              `json:"wrappedAxes,omitempty"`
 }
 
 // SurfaceAlignmentReport compares the requested continuity of an aligned edge with the achieved
@@ -33,12 +64,17 @@ type SurfaceAlignmentReport struct {
 }
 
 // FilletSideReport is the continuity of a fillet at one surface set (Side 1 or 2).
+//
+// The gap and the curvature rate are absent when the host did not measure them.
 type FilletSideReport struct {
 	Side          int     `json:"side"`
 	Requested     string  `json:"requested"`
 	Achieved      string  `json:"achieved"`
 	MaxG1AngleDeg float64 `json:"maxG1AngleDeg"`
 	MaxG2CurvDiff float64 `json:"maxG2CurvDiff"`
+
+	MaxG0Gap      *float64 `json:"maxG0Gap,omitempty"`
+	MaxG3RateDiff *float64 `json:"maxG3RateDiff,omitempty"`
 }
 
 // RadiusStationReport is the radius (cm) at one Position, a fraction (0 to 1) of the length.

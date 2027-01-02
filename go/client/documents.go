@@ -251,3 +251,19 @@ func (d Documents) GetEndOfPart() (wire.EndOfPartResult, error) {
 func (d Documents) SetEndOfPart(position int) (wire.EndOfPartResult, error) {
 	return call[wire.EndOfPartResult](d.c, wire.MethodDocumentSetEndOfPart, wire.SetEndOfPartArgs{Position: position})
 }
+
+// GetModelingSettings reads the modeling settings of a document.
+//
+// mcp:tool documents_get_modeling_settings
+// mcp:summary Read the modeling settings of a document (rationalPrimitives).
+func (d Documents) GetModelingSettings(args wire.GetModelingSettingsArgs) (wire.ModelingSettingsResult, error) {
+	return call[wire.ModelingSettingsResult](d.c, wire.MethodDocumentGetModelingSettings, args)
+}
+
+// SetModelingSettings changes the modeling settings of a document; an absent setting keeps its value.
+//
+// mcp:tool documents_set_modeling_settings
+// mcp:summary Change the modeling settings of a document (rationalPrimitives: new surface primitives are exact, with weights).
+func (d Documents) SetModelingSettings(args wire.SetModelingSettingsArgs) (wire.ModelingSettingsResult, error) {
+	return call[wire.ModelingSettingsResult](d.c, wire.MethodDocumentSetModelingSettings, args)
+}

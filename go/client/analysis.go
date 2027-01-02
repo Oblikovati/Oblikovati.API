@@ -48,3 +48,19 @@ func (a Analysis) Measure(args wire.MeasureArgs) (wire.MeasureResult, error) {
 func (a Analysis) Continuity(args wire.AnalysisContinuityArgs) (wire.AnalysisContinuityResult, error) {
 	return call[wire.AnalysisContinuityResult](a.c, wire.MethodAnalysisContinuity, args)
 }
+
+// CheckModel finds surfaces and curves that break a rule of data quality, such as short edges, multiple knots, or duplicates.
+//
+// mcp:tool analysis_check_model
+// mcp:summary Check the data quality of surfaces and curves (short edges, tiny spans, multiple knots, tangent breaks, degree, spans, duplicates, boundaries) and give each finding with its value, limit, and place.
+func (a Analysis) CheckModel(args wire.ModelCheckArgs) (wire.ModelCheckResult, error) {
+	return call[wire.ModelCheckResult](a.c, wire.MethodAnalysisCheckModel, args)
+}
+
+// Contact finds the places of surfaces that a sphere can touch and whose radius is too small.
+//
+// mcp:tool analysis_contact
+// mcp:summary Find where a sphere (sphereRadius) can touch surfaces and where the edge radius there is less than radius; gives the areas in cm2 and the worst place.
+func (a Analysis) Contact(args wire.ContactAnalysisArgs) (wire.ContactAnalysisResult, error) {
+	return call[wire.ContactAnalysisResult](a.c, wire.MethodAnalysisContact, args)
+}

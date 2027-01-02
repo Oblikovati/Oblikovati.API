@@ -68,6 +68,35 @@ func (l Lighting) SetLight(index int, light wire.LightInfo) (wire.LightInfo, err
 	return call[wire.LightInfo](l.c, wire.MethodLightingSetLight, wire.SetLightArgs{Index: index, Light: light})
 }
 
+// LightsIn is [Lighting.Lights] for one document (0 = the active one).
+//
+// mcp:skip list_lights gives the lights of the active document
+func (l Lighting) LightsIn(document uint64) (wire.LightListResult, error) {
+	return call[wire.LightListResult](l.c, wire.MethodLightingListLights, wire.ListLightsArgs{Document: document})
+}
+
+// AddLightIn is [Lighting.AddLight] for one document (0 = the active one).
+//
+// mcp:skip add_light adds to the active document
+func (l Lighting) AddLightIn(document uint64, def types.LightDefinitionTypeEnum) (wire.LightInfo, error) {
+	return call[wire.LightInfo](l.c, wire.MethodLightingAddLight, wire.AddLightArgs{DefinitionType: def, Document: document})
+}
+
+// SetLightIn is [Lighting.SetLight] for one document (0 = the active one).
+//
+// mcp:skip set_light changes the active document
+func (l Lighting) SetLightIn(document uint64, index int, light wire.LightInfo) (wire.LightInfo, error) {
+	return call[wire.LightInfo](l.c, wire.MethodLightingSetLight, wire.SetLightArgs{Index: index, Light: light, Document: document})
+}
+
+// DeleteLights deletes lights by index in one undo step, and gives the lights that stay.
+//
+// mcp:tool delete_lights
+// mcp:summary Delete lights of a document by indexes (from list_lights) in one undo step.
+func (l Lighting) DeleteLights(args wire.DeleteLightsArgs) (wire.LightListResult, error) {
+	return call[wire.LightListResult](l.c, wire.MethodLightingDeleteLight, args)
+}
+
 // Environment is the image-based-lighting operation group: it lets an add-in read, switch,
 // and load the HDR environment the scene reflects.
 type Environment struct{ c *Client }

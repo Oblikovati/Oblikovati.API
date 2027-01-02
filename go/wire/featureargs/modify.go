@@ -65,6 +65,9 @@ func (Thicken) Kind() string { return KindThicken }
 // TrimMode selects "keepInside", "keepOutside", or "divide" (superseding KeepPositive when set);
 // ProjectionDirection (optional vector) projects 3D curve tools onto the target face; Extend
 // extrapolates open trim curves to the face boundary.
+//
+// RegionPins select regions by a point in each and replace TrimMode. Stages are more trims, in
+// sequence. LimitProjection is how far a curve is projected (default "0 mm" = no limit).
 type Trim struct {
 	TargetBodyKey       string    `json:"targetBodyKey,omitempty"`
 	TargetFaceKey       string    `json:"targetFaceKey,omitempty"`
@@ -78,6 +81,10 @@ type Trim struct {
 	TrimMode            string    `json:"trimMode,omitempty"`
 	ProjectionDirection []float64 `json:"projectionDirection,omitempty"`
 	Extend              bool      `json:"extend,omitempty"`
+
+	RegionPins      []RegionPin `json:"regionPins,omitempty"`
+	Stages          []TrimStage `json:"stages,omitempty"`
+	LimitProjection string      `json:"limitProjection,omitempty"`
 }
 
 // Kind reports the feature kind Trim creates.

@@ -9,152 +9,152 @@ import (
 	"testing"
 )
 
-func TestRustParityTransientBRepToDefinition(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepToDefinition})
-	checkGoGroup(t, c, "TransientBRep", "ToDefinition")
+func TestRustParitySurfacesGetVisualOrientation(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSurfacesGetVisualOrientation})
+	checkGoGroup(t, c, "Surfaces", "GetVisualOrientation")
 }
 
-func TestRustParityTransientBRepTransform(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodBrepTransform})
-	checkGoGroup(t, c, "TransientBRep", "Transform")
+func TestRustParitySurfacesSetPatchPrecision(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSurfacesSetPatchPrecision})
+	checkGoGroup(t, c, "Surfaces", "SetPatchPrecision")
 }
 
-func TestRustParityTriadGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTriadGet})
-	checkGoGroup(t, c, "Triad", "Get")
+func TestRustParitySurfacesSetVisualOrientation(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSurfacesSetVisualOrientation})
+	checkGoGroup(t, c, "Surfaces", "SetVisualOrientation")
 }
 
-func TestRustParityTriadHide(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTriadHide})
-	checkGoGroup(t, c, "Triad", "Hide")
+func TestRustParitySymmetryGet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSymmetryGet})
+	checkGoGroup(t, c, "Symmetry", "Get")
 }
 
-func TestRustParityTriadShow(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTriadShow})
-	checkGoGroup(t, c, "Triad", "Show")
+func TestRustParitySymmetryRealize(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSymmetryRealize})
+	checkGoGroup(t, c, "Symmetry", "Realize")
 }
 
-func TestRustParityTriadUpdate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodTriadUpdate})
-	checkGoGroup(t, c, "Triad", "Update")
+func TestRustParitySymmetrySet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodSymmetrySet})
+	checkGoGroup(t, c, "Symmetry", "Set")
 }
 
-func TestRustParityUIActivateEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIActivateEnvironment})
-	checkGoGroup(t, c, "UI", "ActivateEnvironment")
+func TestRustParityTaskPanelsClose(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTaskPanelClose})
+	checkGoGroup(t, c, "TaskPanels", "Close")
 }
 
-func TestRustParityUIActivateParallelEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIActivateParallelEnvironment})
-	checkGoGroup(t, c, "UI", "ActivateParallelEnvironment")
+func TestRustParityTaskPanelsShow(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTaskPanelShow})
+	checkGoGroup(t, c, "TaskPanels", "Show")
 }
 
-func TestRustParityUIExitParallelEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIExitParallelEnvironment})
-	checkGoGroup(t, c, "UI", "ExitParallelEnvironment")
+func TestRustParityTaskPanelsUpdate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTaskPanelUpdate})
+	checkGoGroup(t, c, "TaskPanels", "Update")
 }
 
-func TestRustParityUIMarkingMenu(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIGetMarkingMenu})
-	checkGoGroup(t, c, "UI", "MarkingMenu")
+func TestRustParityThemeActive(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodThemeActive})
+	checkGoGroup(t, c, "Theme", "Active")
 }
 
-func TestRustParityUIObjectVisibility(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIGetObjectVisibility})
-	checkGoGroup(t, c, "UI", "ObjectVisibility")
+func TestRustParityThemeList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodThemeList})
+	checkGoGroup(t, c, "Theme", "List")
 }
 
-func TestRustParityUIRegisterEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIRegisterEnvironment})
-	checkGoGroup(t, c, "UI", "RegisterEnvironment")
+func TestRustParityThreadsResolve(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodThreadsResolve})
+	checkGoGroup(t, c, "Threads", "Resolve")
 }
 
-func TestRustParityUIRegisterParallelEnvironment(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIRegisterParallelEnvironment})
-	checkGoGroup(t, c, "UI", "RegisterParallelEnvironment")
+func TestRustParityThreadsTableQuery(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodThreadsTableQuery})
+	checkGoGroup(t, c, "Threads", "TableQuery")
 }
 
-func TestRustParityUISearch(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISearch})
-	checkGoGroup(t, c, "UI", "Search")
+func TestRustParityTransactionsAbort(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionAbort})
+	checkGoGroup(t, c, "Transactions", "Abort")
 }
 
-func TestRustParityUISetContextMenu(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISetContextMenu})
-	checkGoGroup(t, c, "UI", "SetContextMenu")
+func TestRustParityTransactionsBegin(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionBegin})
+	checkGoGroup(t, c, "Transactions", "Begin")
 }
 
-func TestRustParityUISetMarkingMenu(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISetMarkingMenu})
-	checkGoGroup(t, c, "UI", "SetMarkingMenu")
+func TestRustParityTransactionsEnd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionEnd})
+	checkGoGroup(t, c, "Transactions", "End")
 }
 
-func TestRustParityUISetObjectVisibility(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISetObjectVisibility})
-	checkGoGroup(t, c, "UI", "SetObjectVisibility")
+func TestRustParityTransactionsHistory(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionHistory})
+	checkGoGroup(t, c, "Transactions", "History")
 }
 
-func TestRustParityUISetWorkspaceLayout(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUISetWorkspaceLayout})
-	checkGoGroup(t, c, "UI", "SetWorkspaceLayout")
+func TestRustParityTransactionsJumpTo(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionJumpTo})
+	checkGoGroup(t, c, "Transactions", "JumpTo")
 }
 
-func TestRustParityUIWorkspaceLayout(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUIGetWorkspaceLayout})
-	checkGoGroup(t, c, "UI", "WorkspaceLayout")
+func TestRustParityTransactionsRedo(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionRedo})
+	checkGoGroup(t, c, "Transactions", "Redo")
 }
 
-func TestRustParityUnitsCompatibleUnits(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsCompatibleUnits})
-	checkGoGroup(t, c, "Units", "CompatibleUnits")
+func TestRustParityTransactionsState(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionState})
+	checkGoGroup(t, c, "Transactions", "State")
 }
 
-func TestRustParityUnitsConvert(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsConvert})
-	checkGoGroup(t, c, "Units", "Convert")
+func TestRustParityTransactionsUndo(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodTransactionUndo})
+	checkGoGroup(t, c, "Transactions", "Undo")
 }
 
-func TestRustParityUnitsGetDatabaseUnitsFromExpression(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetDatabaseUnitsFromExpression})
-	checkGoGroup(t, c, "Units", "GetDatabaseUnitsFromExpression")
+func TestRustParityTransientBRepCopy(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepCopy})
+	checkGoGroup(t, c, "TransientBRep", "Copy")
 }
 
-func TestRustParityUnitsGetDrivingParameters(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetDrivingParameters})
-	checkGoGroup(t, c, "Units", "GetDrivingParameters")
+func TestRustParityTransientBRepCreateFromDefinition(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepCreateFromDefinition})
+	checkGoGroup(t, c, "TransientBRep", "CreateFromDefinition")
 }
 
-func TestRustParityUnitsGetLocaleCorrectedExpression(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetLocaleCorrectedExpression})
-	checkGoGroup(t, c, "Units", "GetLocaleCorrectedExpression")
+func TestRustParityTransientBRepCreateIntersectionWithPlane(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepSectionWithPlane})
+	checkGoGroup(t, c, "TransientBRep", "CreateIntersectionWithPlane")
 }
 
-func TestRustParityUnitsGetPreciseStringFromValue(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetPreciseStringFromValue})
-	checkGoGroup(t, c, "Units", "GetPreciseStringFromValue")
+func TestRustParityTransientBRepCreatePrimitive(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepCreatePrimitive})
+	checkGoGroup(t, c, "TransientBRep", "CreatePrimitive")
 }
 
-func TestRustParityUnitsGetStringFromType(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetStringFromType})
-	checkGoGroup(t, c, "Units", "GetStringFromType")
+func TestRustParityTransientBRepCreateRuledSurface(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepRuledSurface})
+	checkGoGroup(t, c, "TransientBRep", "CreateRuledSurface")
 }
 
-func TestRustParityUnitsGetStringFromValue(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetStringFromValue})
-	checkGoGroup(t, c, "Units", "GetStringFromValue")
+func TestRustParityTransientBRepCreateSilhouetteCurve(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepSilhouette})
+	checkGoGroup(t, c, "TransientBRep", "CreateSilhouetteCurve")
 }
 
-func TestRustParityUnitsGetTypeFromString(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetTypeFromString})
-	checkGoGroup(t, c, "Units", "GetTypeFromString")
+func TestRustParityTransientBRepDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepDelete})
+	checkGoGroup(t, c, "TransientBRep", "Delete")
 }
 
-func TestRustParityUnitsGetValueFromExpression(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsGetValueFromExpression})
-	checkGoGroup(t, c, "Units", "GetValueFromExpression")
+func TestRustParityTransientBRepDeleteFaces(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepDeleteFaces})
+	checkGoGroup(t, c, "TransientBRep", "DeleteFaces")
 }
 
-func TestRustParityUnitsIsExpressionValid(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodUnitsIsExpressionValid})
-	checkGoGroup(t, c, "Units", "IsExpressionValid")
+func TestRustParityTransientBRepDescribe(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrepDescribe})
+	checkGoGroup(t, c, "TransientBRep", "Describe")
 }

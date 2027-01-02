@@ -9,6 +9,131 @@ import (
 	"testing"
 )
 
+func TestRustParityMessagesShow(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodErrorsShow})
+	checkGoGroup(t, c, "Messages", "Show")
+}
+
+func TestRustParityMessagesShowBalloonTip(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBalloonTipShow})
+	checkGoGroup(t, c, "Messages", "ShowBalloonTip")
+}
+
+func TestRustParityMessagesShowPrompt(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodPromptsShow})
+	checkGoGroup(t, c, "Messages", "ShowPrompt")
+}
+
+func TestRustParityMiniToolbarsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodMiniToolbarList})
+	checkGoGroup(t, c, "MiniToolbars", "List")
+}
+
+func TestRustParityMiniToolbarsRemove(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodMiniToolbarRemove})
+	checkGoGroup(t, c, "MiniToolbars", "Remove")
+}
+
+func TestRustParityMiniToolbarsSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodMiniToolbarSet})
+	checkGoGroup(t, c, "MiniToolbars", "Set")
+}
+
+func TestRustParityMiniToolbarsUpdate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodMiniToolbarUpdate})
+	checkGoGroup(t, c, "MiniToolbars", "Update")
+}
+
+func TestRustParityModelAddHighlightItems(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelHighlightSetAddItems})
+	checkGoGroup(t, c, "Model", "AddHighlightItems")
+}
+
+func TestRustParityModelClearSelection(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelClearSelection})
+	checkGoGroup(t, c, "Model", "ClearSelection")
+}
+
+func TestRustParityModelCreateHighlightSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelHighlightSetCreate})
+	checkGoGroup(t, c, "Model", "CreateHighlightSet")
+}
+
+func TestRustParityModelDeleteHighlightSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelHighlightSetDelete})
+	checkGoGroup(t, c, "Model", "DeleteHighlightSet")
+}
+
+func TestRustParityModelDeselect(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelDeselect})
+	checkGoGroup(t, c, "Model", "Deselect")
+}
+
+func TestRustParityModelHighlightSets(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelHighlightSetList})
+	checkGoGroup(t, c, "Model", "HighlightSets")
+}
+
+func TestRustParityModelReferenceKeys(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelReferenceKeys})
+	checkGoGroup(t, c, "Model", "ReferenceKeys")
+}
+
+func TestRustParityModelSelect(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelSelect})
+	checkGoGroup(t, c, "Model", "Select")
+}
+
+func TestRustParityModelSelection(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelSelection})
+	checkGoGroup(t, c, "Model", "Selection")
+}
+
+func TestRustParityModelSetHighlightSetColor(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelHighlightSetSetColor})
+	checkGoGroup(t, c, "Model", "SetHighlightSetColor")
+}
+
+func TestRustParityModelStatesActivate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelStatesActivate})
+	checkGoGroup(t, c, "ModelStates", "Activate")
+}
+
+func TestRustParityModelStatesCopy(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelStatesCopy})
+	checkGoGroup(t, c, "ModelStates", "Copy")
+}
+
+func TestRustParityModelStatesCreate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelStatesCreate})
+	checkGoGroup(t, c, "ModelStates", "Create")
+}
+
+func TestRustParityModelStatesDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelStatesDelete})
+	checkGoGroup(t, c, "ModelStates", "Delete")
+}
+
+func TestRustParityModelStatesGetTable(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelStatesGetTable})
+	checkGoGroup(t, c, "ModelStates", "GetTable")
+}
+
+func TestRustParityModelStatesList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelStatesList})
+	checkGoGroup(t, c, "ModelStates", "List")
+}
+
+func TestRustParityModelStatesRename(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelStatesRename})
+	checkGoGroup(t, c, "ModelStates", "Rename")
+}
+
+func TestRustParityModelStatesSetTable(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodModelStatesSetTable})
+	checkGoGroup(t, c, "ModelStates", "SetTable")
+}
+
 func TestRustParityModelStatesVerifyTable(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodModelStatesVerifyTable})
 	checkGoGroup(t, c, "ModelStates", "VerifyTable")
@@ -24,137 +149,12 @@ func TestRustParityObjectTransformsGet(t *testing.T) {
 	checkGoGroup(t, c, "ObjectTransforms", "Get")
 }
 
+func TestRustParityObjectTransformsSet(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodObjectTransformsSet})
+	checkGoGroup(t, c, "ObjectTransforms", "Set")
+}
+
 func TestRustParityOptionsGroups(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodOptionsListGroups})
 	checkGoGroup(t, c, "Options", "Groups")
-}
-
-func TestRustParityOptionsSetDisplay(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
-	checkGoGroup(t, c, "Options", "SetDisplay")
-}
-
-func TestRustParityOptionsSetGeneral(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
-	checkGoGroup(t, c, "Options", "SetGeneral")
-}
-
-func TestRustParityOptionsSetPart(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
-	checkGoGroup(t, c, "Options", "SetPart")
-}
-
-func TestRustParityOptionsSetSave(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
-	checkGoGroup(t, c, "Options", "SetSave")
-}
-
-func TestRustParityOptionsSetSketch(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodOptionsSetGroup})
-	checkGoGroup(t, c, "Options", "SetSketch")
-}
-
-func TestRustParityParametersAdd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersAdd})
-	checkGoGroup(t, c, "Parameters", "Add")
-}
-
-func TestRustParityParametersAddDerivedTable(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersDerivedTablesAdd})
-	checkGoGroup(t, c, "Parameters", "AddDerivedTable")
-}
-
-func TestRustParityParametersAddGroup(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersGroupsAdd})
-	checkGoGroup(t, c, "Parameters", "AddGroup")
-}
-
-func TestRustParityParametersAddGroupMember(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersGroupsAddMember})
-	checkGoGroup(t, c, "Parameters", "AddGroupMember")
-}
-
-func TestRustParityParametersConvert(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersConvert})
-	checkGoGroup(t, c, "Parameters", "Convert")
-}
-
-func TestRustParityParametersDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersDelete})
-	checkGoGroup(t, c, "Parameters", "Delete")
-}
-
-func TestRustParityParametersDeleteDerivedTable(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersDerivedTablesDelete})
-	checkGoGroup(t, c, "Parameters", "DeleteDerivedTable")
-}
-
-func TestRustParityParametersDeleteGroup(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersGroupsDelete})
-	checkGoGroup(t, c, "Parameters", "DeleteGroup")
-}
-
-func TestRustParityParametersDependents(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersDependents})
-	checkGoGroup(t, c, "Parameters", "Dependents")
-}
-
-func TestRustParityParametersDrivenBy(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersDrivenBy})
-	checkGoGroup(t, c, "Parameters", "DrivenBy")
-}
-
-func TestRustParityParametersExport(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersExport})
-	checkGoGroup(t, c, "Parameters", "Export")
-}
-
-func TestRustParityParametersGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersGet})
-	checkGoGroup(t, c, "Parameters", "Get")
-}
-
-func TestRustParityParametersGetDetail(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersGetDetail})
-	checkGoGroup(t, c, "Parameters", "GetDetail")
-}
-
-func TestRustParityParametersGetSettings(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersGetSettings})
-	checkGoGroup(t, c, "Parameters", "GetSettings")
-}
-
-func TestRustParityParametersImport(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersImport})
-	checkGoGroup(t, c, "Parameters", "Import")
-}
-
-func TestRustParityParametersList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersList})
-	checkGoGroup(t, c, "Parameters", "List")
-}
-
-func TestRustParityParametersListDerivedTables(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersDerivedTablesList})
-	checkGoGroup(t, c, "Parameters", "ListDerivedTables")
-}
-
-func TestRustParityParametersListGroups(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersGroupsList})
-	checkGoGroup(t, c, "Parameters", "ListGroups")
-}
-
-func TestRustParityParametersRemoveGroupMember(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersGroupsRemoveMember})
-	checkGoGroup(t, c, "Parameters", "RemoveGroupMember")
-}
-
-func TestRustParityParametersRename(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersRename})
-	checkGoGroup(t, c, "Parameters", "Rename")
-}
-
-func TestRustParityParametersSet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodParametersSet})
-	checkGoGroup(t, c, "Parameters", "Set")
 }

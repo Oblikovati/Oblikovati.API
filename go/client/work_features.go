@@ -31,3 +31,11 @@ func (w WorkFeatures) SetVisible(ref string, visible bool) (wire.OKResult, error
 func (w WorkFeatures) Delete(ref string, retainDependents bool) (wire.DeleteWorkFeatureResult, error) {
 	return call[wire.DeleteWorkFeatureResult](w.c, wire.MethodWorkFeaturesDelete, wire.DeleteWorkFeatureArgs{Ref: ref, RetainDependents: retainDependents})
 }
+
+// Edit changes the name of a datum, or the inputs of a point or an axis, in place.
+//
+// mcp:tool edit_work_feature
+// mcp:summary Edit a datum in place by its ref: name and showName for all; at, attachment, param, uv for a point; origin, direction, length for a line axis.
+func (w WorkFeatures) Edit(args wire.EditWorkFeatureArgs) (wire.EditWorkFeatureResult, error) {
+	return call[wire.EditWorkFeatureResult](w.c, wire.MethodWorkFeaturesEdit, args)
+}

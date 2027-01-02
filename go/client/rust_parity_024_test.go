@@ -9,97 +9,152 @@ import (
 	"testing"
 )
 
-func TestRustParityWindowsFrames(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWindowsListFrames})
-	checkGoGroup(t, c, "Windows", "Frames")
+func TestRustParityUnitsGetLocaleCorrectedExpression(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetLocaleCorrectedExpression})
+	checkGoGroup(t, c, "Units", "GetLocaleCorrectedExpression")
 }
 
-func TestRustParityWindowsTabs(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWindowsListTabs})
-	checkGoGroup(t, c, "Windows", "Tabs")
+func TestRustParityUnitsGetPreciseStringFromValue(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetPreciseStringFromValue})
+	checkGoGroup(t, c, "Units", "GetPreciseStringFromValue")
 }
 
-func TestRustParityWorkAxesCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkAxesCreate})
-	checkGoGroup(t, c, "WorkAxes", "Create")
+func TestRustParityUnitsGetStringFromType(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetStringFromType})
+	checkGoGroup(t, c, "Units", "GetStringFromType")
 }
 
-func TestRustParityWorkAxesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkAxesList})
-	checkGoGroup(t, c, "WorkAxes", "List")
+func TestRustParityUnitsGetStringFromValue(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetStringFromValue})
+	checkGoGroup(t, c, "Units", "GetStringFromValue")
 }
 
-func TestRustParityWorkAxesListWithOptions(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkAxesList})
-	checkGoGroup(t, c, "WorkAxes", "ListWithOptions")
+func TestRustParityUnitsGetTypeFromString(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetTypeFromString})
+	checkGoGroup(t, c, "Units", "GetTypeFromString")
 }
 
-func TestRustParityWorkFeaturesDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkFeaturesDelete})
-	checkGoGroup(t, c, "WorkFeatures", "Delete")
+func TestRustParityUnitsGetValueFromExpression(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsGetValueFromExpression})
+	checkGoGroup(t, c, "Units", "GetValueFromExpression")
 }
 
-func TestRustParityWorkFeaturesSetVisible(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkFeaturesSetVisible})
-	checkGoGroup(t, c, "WorkFeatures", "SetVisible")
+func TestRustParityUnitsIsExpressionValid(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodUnitsIsExpressionValid})
+	checkGoGroup(t, c, "Units", "IsExpressionValid")
 }
 
-func TestRustParityWorkPlanesCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkPlanesCreate})
-	checkGoGroup(t, c, "WorkPlanes", "Create")
+func TestRustParityViewCamera(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewGetCamera})
+	checkGoGroup(t, c, "View", "Camera")
 }
 
-func TestRustParityWorkPlanesFlipNormal(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkPlanesFlipNormal})
-	checkGoGroup(t, c, "WorkPlanes", "FlipNormal")
+func TestRustParityViewCapture(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewportCapture})
+	checkGoGroup(t, c, "View", "Capture")
 }
 
-func TestRustParityWorkPlanesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkPlanesList})
-	checkGoGroup(t, c, "WorkPlanes", "List")
+func TestRustParityViewCaptureWindow(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewportCaptureWindow})
+	checkGoGroup(t, c, "View", "CaptureWindow")
 }
 
-func TestRustParityWorkPlanesListWithOptions(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkPlanesList})
-	checkGoGroup(t, c, "WorkPlanes", "ListWithOptions")
+func TestRustParityViewClick(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewportClick})
+	checkGoGroup(t, c, "View", "Click")
 }
 
-func TestRustParityWorkPlanesRedefine(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkPlanesRedefine})
-	checkGoGroup(t, c, "WorkPlanes", "Redefine")
+func TestRustParityViewClippingPlanes(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewGetClippingPlanes})
+	checkGoGroup(t, c, "View", "ClippingPlanes")
 }
 
-func TestRustParityWorkPointsCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkPointsCreate})
-	checkGoGroup(t, c, "WorkPoints", "Create")
+func TestRustParityViewDisplayMode(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewGetDisplayMode})
+	checkGoGroup(t, c, "View", "DisplayMode")
 }
 
-func TestRustParityWorkPointsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkPointsList})
-	checkGoGroup(t, c, "WorkPoints", "List")
+func TestRustParityViewListDisplayModes(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewListDisplayModes})
+	checkGoGroup(t, c, "View", "ListDisplayModes")
 }
 
-func TestRustParityWorkPointsListWithOptions(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkPointsList})
-	checkGoGroup(t, c, "WorkPoints", "ListWithOptions")
+func TestRustParityViewPressKey(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewportKey})
+	checkGoGroup(t, c, "View", "PressKey")
 }
 
-func TestRustParityWorkSurfacesGet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkSurfacesGet})
-	checkGoGroup(t, c, "WorkSurfaces", "Get")
+func TestRustParityViewScroll(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewportScroll})
+	checkGoGroup(t, c, "View", "Scroll")
 }
 
-func TestRustParityWorkSurfacesList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkSurfacesList})
-	checkGoGroup(t, c, "WorkSurfaces", "List")
+func TestRustParityViewSetCamera(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewSetCamera})
+	checkGoGroup(t, c, "View", "SetCamera")
 }
 
-func TestRustParityWorkSurfacesRename(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkSurfacesRename})
-	checkGoGroup(t, c, "WorkSurfaces", "Rename")
+func TestRustParityViewSetClippingPlanes(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewSetClippingPlanes})
+	checkGoGroup(t, c, "View", "SetClippingPlanes")
 }
 
-func TestRustParityWorkSurfacesSetVisible(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodWorkSurfacesSetVisible})
-	checkGoGroup(t, c, "WorkSurfaces", "SetVisible")
+func TestRustParityViewSetDisplayMode(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewSetDisplayMode})
+	checkGoGroup(t, c, "View", "SetDisplayMode")
+}
+
+func TestRustParityViewSetMeshColors(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewportSetMeshColors})
+	checkGoGroup(t, c, "View", "SetMeshColors")
+}
+
+func TestRustParityViewSetNormalDebug(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewportSetNormalDebug})
+	checkGoGroup(t, c, "View", "SetNormalDebug")
+}
+
+func TestRustParityViewSetOrientation(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewSetOrientation})
+	checkGoGroup(t, c, "View", "SetOrientation")
+}
+
+func TestRustParityViewSetShadows(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewSetShadows})
+	checkGoGroup(t, c, "View", "SetShadows")
+}
+
+func TestRustParityViewShadows(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewGetShadows})
+	checkGoGroup(t, c, "View", "Shadows")
+}
+
+func TestRustParityViewsActivate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewsActivate})
+	checkGoGroup(t, c, "Views", "Activate")
+}
+
+func TestRustParityViewsAdd(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewsAdd})
+	checkGoGroup(t, c, "Views", "Add")
+}
+
+func TestRustParityViewsCaptureNamed(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewsCaptureNamed})
+	checkGoGroup(t, c, "Views", "CaptureNamed")
+}
+
+func TestRustParityViewsClose(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewsClose})
+	checkGoGroup(t, c, "Views", "Close")
+}
+
+func TestRustParityViewsDeleteNamed(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewsDeleteNamed})
+	checkGoGroup(t, c, "Views", "DeleteNamed")
+}
+
+func TestRustParityViewsLayout(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodViewsGetLayout})
+	checkGoGroup(t, c, "Views", "Layout")
 }

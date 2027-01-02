@@ -9,6 +9,16 @@ import (
 	"testing"
 )
 
+func TestRustParityAssemblyFeaturesAddProxyCut(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesAddProxyCut})
+	checkGoGroup(t, c, "AssemblyFeatures", "AddProxyCut")
+}
+
+func TestRustParityAssemblyFeaturesAddRevolve(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesAddRevolve})
+	checkGoGroup(t, c, "AssemblyFeatures", "AddRevolve")
+}
+
 func TestRustParityAssemblyFeaturesAddSweep(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyFeaturesAddSweep})
 	checkGoGroup(t, c, "AssemblyFeatures", "AddSweep")
@@ -147,14 +157,4 @@ func TestRustParityAssemblyPatternCreate(t *testing.T) {
 func TestRustParityAssemblyPatternDelete(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodAssemblyPatternDelete})
 	checkGoGroup(t, c, "Assembly", "PatternDelete")
-}
-
-func TestRustParityAssemblyPatternElementReposition(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyPatternElementReposition})
-	checkGoGroup(t, c, "Assembly", "PatternElementReposition")
-}
-
-func TestRustParityAssemblyPatternElementSetSuppressed(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodAssemblyPatternElementSuppress})
-	checkGoGroup(t, c, "Assembly", "PatternElementSetSuppressed")
 }

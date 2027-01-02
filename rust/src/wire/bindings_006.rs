@@ -4,6 +4,209 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
 generated_dto! {
+#[doc = "```text\nCollectionResult is the single-collection response of create/rename/assignBodies/setProperties.\n```"]
+pub struct CollectionResult {
+    pub collection: crate::wire::BodyCollectionInfo => required("collection");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsAssignBodiesArgs is the request of [MethodCollectionsAssignBodies].\nMode is \"replace\" (default), \"add\", or \"remove\".\n```"]
+pub struct CollectionsAssignBodiesArgs {
+    pub id: String => required("id");
+    pub body_keys: Option<Vec<String>> => required("bodyKeys");
+    pub mode: String => omitted("mode", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsCreateArgs is the request of [MethodCollectionsCreate]. Visible\ndefaults to true when nil.\n```"]
+pub struct CollectionsCreateArgs {
+    pub name: String => required("name");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+    pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
+    pub reference_lock: bool => omitted("referenceLock", "crate::json::is_zero");
+    pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsDeleteArgs is the request of [MethodCollectionsDelete].\n```"]
+pub struct CollectionsDeleteArgs {
+    pub id: String => required("id");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsDeleteResult is the response of [MethodCollectionsDelete].\n```"]
+pub struct CollectionsDeleteResult {
+    pub id: String => required("id");
+    pub deleted: bool => required("deleted");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsListResult is the response of [MethodCollectionsList].\n```"]
+pub struct CollectionsListResult {
+    pub collections: Option<Vec<crate::wire::BodyCollectionInfo>> => omitted("collections", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsRenameArgs is the request of [MethodCollectionsRename].\n```"]
+pub struct CollectionsRenameArgs {
+    pub id: String => required("id");
+    pub name: String => required("name");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCollectionsSetPropertiesArgs is the request of [MethodCollectionsSetProperties].\nOmitted pointer fields preserve their existing values.\n\nClearColor removes the color; it is refused together with Color.\n```"]
+pub struct CollectionsSetPropertiesArgs {
+    pub id: String => required("id");
+    pub visible: Option<std::boxed::Box<bool>> => omitted("visible", "Option::is_none");
+    pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
+    pub reference_lock: Option<std::boxed::Box<bool>> => omitted("referenceLock", "Option::is_none");
+    pub clear_color: bool => omitted("clearColor", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorMapperInfo is one entry of [ColorMappersResult]: a registered named mapper.\n```"]
+pub struct ColorMapperInfo {
+    pub name: String => required("name");
+    pub stop_count: i64 => required("stopCount");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorMappersResult is the response of [MethodClientGraphicsListMappers].\n```"]
+pub struct ColorMappersResult {
+    pub mappers: Option<Vec<crate::wire::ColorMapperInfo>> => required("mappers");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorSchemeView is the JSON shape of one color scheme — the element of\n[ColorSchemesResult] and the response of [MethodColorSchemesGetActive] /\n[MethodColorSchemesSetActive]. The background colors honor BackgroundType: ScreenColor for\na solid background, Top/BottomScreenColor for a gradient. Highlight/select colors feed the\nselection pipeline.\n```"]
+pub struct ColorSchemeView {
+    pub name: String => required("name");
+    pub active: bool => required("active");
+    pub background_type: crate::types::BackgroundTypeEnum => required("backgroundType");
+    pub screen_color: crate::types::Color => required("screenColor");
+    pub top_screen: crate::types::Color => required("topScreenColor");
+    pub bottom_screen: crate::types::Color => required("bottomScreenColor");
+    pub highlight: crate::types::Color => required("highlightColor");
+    pub primary_select: crate::types::Color => required("primarySelectColor");
+    pub second_select: crate::types::Color => required("secondarySelectColor");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorSchemesResult is the response of [MethodColorSchemesList]: every scheme, with the\nactive one flagged.\n```"]
+pub struct ColorSchemesResult {
+    pub schemes: Option<Vec<crate::wire::ColorSchemeView>> => required("schemes");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorStyleView is the JSON shape of one color style — the element of [ColorStylesResult] and\nthe response of [MethodStylesGet] / [MethodStylesSet] and the request of the latter. The\ncolor components are full [types.Color] value objects; Shininess/Opacity are in [0,1].\n```"]
+pub struct ColorStyleView {
+    pub name: String => required("name");
+    pub diffuse: crate::types::Color => required("diffuse");
+    pub ambient: crate::types::Color => required("ambient");
+    pub specular: crate::types::Color => required("specular");
+    pub emissive: crate::types::Color => required("emissive");
+    pub shininess: f64 => finite("shininess");
+    pub opacity: f64 => finite("opacity");
+    pub location: crate::types::StyleLocationEnum => required("location");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nColorStylesResult is the response of [MethodStylesList]: every color style in the document.\n```"]
+pub struct ColorStylesResult {
+    pub styles: Option<Vec<crate::wire::ColorStyleView>> => required("styles");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCommandInfo is the JSON shape of a registered command (its control-definition\nmetadata) plus its current enabled state.\n```"]
+pub struct CommandInfo {
+    pub id: String => required("id");
+    pub display_name: String => required("displayName");
+    pub ribbon: crate::types::RibbonKey => omitted("ribbon", "crate::json::is_zero");
+    pub tab: String => omitted("tab", "crate::json::is_zero");
+    pub category: String => omitted("category", "crate::json::is_zero");
+    pub environment: crate::types::Environment => omitted("environment", "crate::json::is_zero");
+    pub alias: String => omitted("alias", "crate::json::is_zero");
+    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
+#[doc = "```text\nTooltipTitle / TooltipExpanded are the progressive tooltip (M05-F09): the\ntitle heads the hover tip; the expanded text appears after a longer hover.\n```"]
+    pub tooltip_title: String => omitted("tooltipTitle", "crate::json::is_zero");
+    pub tooltip_expanded: String => omitted("tooltipExpanded", "crate::json::is_zero");
+    pub icon: String => omitted("icon", "crate::json::is_zero");
+#[doc = "```text\nIconSVG is inline SVG markup the add-in supplied for this button (see\n[CreateCommandArgs.IconSVG]); empty when the button uses a host-bundled Icon key.\n```"]
+    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
+    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
+    pub button_style: crate::types::ButtonStyle => omitted("buttonStyle", "crate::json::is_zero");
+    pub placement: crate::types::CommandPlacement => omitted("placement", "crate::json::is_zero");
+    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
+    pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
+    pub enabled: bool => required("enabled");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCommandLineResult is the response of [MethodCommandLineSubmit]. Output is the scrollback\nlines this submission produced (echoes, prompts, results). Prompt is the active command's\nnext step prompt, and Awaiting is true while a command is mid-interaction (more input\nexpected). Error carries a command-line error (e.g. an unknown command) as a message\nrather than a transport failure, so the caller can show it inline like the UI does.\n```"]
+pub struct CommandLineResult {
+    pub output: Option<Vec<String>> => omitted("output", "crate::json::slice_is_empty");
+    pub prompt: String => omitted("prompt", "crate::json::is_zero");
+    pub awaiting: bool => required("awaiting");
+    pub error: String => omitted("error", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCommandStartedEvent is the push event (type [EventCommandStarted]) fired when a\ncommand begins — the OnStartCommand observation; command.ended already reports\ncompletion.\n```"]
+pub struct CommandStartedEvent {
+#[doc = "```text\nalways EventCommandStarted\n```"]
+    pub type_: String => required("type");
+    pub command: String => required("command");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCommitSketchMoveArgs accepts a previously inspected plan. The caller sets each\napproval flag only after accepting all approval-required changes of that kind.\nTo cancel or decline, discard the token; do not call commit. A noninteractive\ncaller may choose a non-prompt policy or explicitly accept a described plan.\n```"]
+pub struct CommitSketchMoveArgs {
+    pub token: String => required("token");
+    pub approve_dimensions: bool => required("approveDimensions");
+    pub approve_geometric: bool => required("approveGeometric");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCommitSketchMoveResult confirms one atomic history edit was committed.\nMissing approvals, an expired, used, unknown or stale token, changed document\nstate, invalid geometry, or any unsupported policy must return an error without\nchanging geometry, constraints, dimensions, or history. The committed result\nmust match the described plan; it must not add effects after approval. Undo and\nRedo restore all effects of the accepted edit together. Committed must be true\non success. A caller must check Committed even when transport returned no error.\n```"]
+pub struct CommitSketchMoveResult {
+    pub committed: bool => required("committed");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nCompatibleUnitsResult reports whether an expression's resolved unit is\ndimensionally compatible with the target category (response of\n[MethodUnitsCompatibleUnits]).\n```"]
+pub struct CompatibleUnitsResult {
+    pub compatible: bool => required("compatible");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConstraint3DInfo is one enumerated geometric constraint from\n[MethodSketch3DConstraints]: its index, kind\n([oblikovati.org/api/types.Geometric3DConstraintKind]), and the session ids of\nthe entities/points it relates.\n```"]
+pub struct Constraint3DInfo {
+    pub index: i64 => required("index");
+    pub kind: String => required("kind");
+    pub entities: Option<Vec<u64>> => omitted("entities", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nConstraintEventPayload is the body of the assembly relationship events\n([EventAssemblyConstraintAdded], [EventAssemblyConstraintDeleted], [EventAssemblyResolved]):\nwhich assembly (Document), and for add/delete the affected constraint's id and kind.\nThe resolved event carries no constraint (Constraint is 0, Kind empty).\n```"]
 pub struct ConstraintEventPayload {
     pub type_: String => required("type");
@@ -96,10 +299,75 @@ pub struct ConstraintsResult {
 }
 
 generated_dto! {
+#[doc = "```text\nConstructionPlaneGetArgs is the request of [MethodConstructionPlaneGet] (Document 0 ⇒ active).\n```"]
+pub struct ConstructionPlaneGetArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConstructionPlaneSetArgs is the request of [MethodConstructionPlaneSet] (Document 0 ⇒ active).\nWorkPlaneRef is a work plane, such as \"plane/4\"; empty selects the world axes again. An item\nthat is not a work plane is refused.\n```"]
+pub struct ConstructionPlaneSetArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub work_plane_ref: String => required("workPlaneRef");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nConstructionPlaneState is the response of the two methods. WorkPlaneRef and Name are empty for\nthe world axes. Origin is in cm, and the axes are unit vectors.\n```"]
+pub struct ConstructionPlaneState {
+    pub work_plane_ref: String => required("workPlaneRef");
+    pub name: String => required("name");
+    pub origin: [f64; 3] => finite("origin");
+    pub x_axis: [f64; 3] => finite("xAxis");
+    pub y_axis: [f64; 3] => finite("yAxis");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nContactAnalysisArgs is the request of [MethodAnalysisContact] (Document 0 ⇒ active). A place is\nrelevant when a sphere with SphereRadius (default \"100 mm\") can touch it. It is compliant when\nits radius is not less than Radius (default \"1 mm\"). The two lengths are 0.001 to 10000 mm.\nAngleTolerance (0.05 to 5 deg, default \"0.2 deg\") is the largest angle between adjacent\ntriangles of the analysis mesh. IncludeSamples adds the places to the result.\n```"]
+pub struct ContactAnalysisArgs {
+    pub document: u64 => omitted("document", "crate::json::is_zero");
+    pub targets: Option<Vec<crate::wire::featureargs::SurfacingEntityRef>> => required("targets");
+    pub sphere_radius: String => omitted("sphereRadius", "crate::json::is_zero");
+    pub radius: String => omitted("radius", "crate::json::is_zero");
+    pub angle_tolerance: String => omitted("angleTolerance", "crate::json::is_zero");
+    pub include_samples: bool => omitted("includeSamples", "crate::json::is_zero");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nContactAnalysisResult is the response of [MethodAnalysisContact]. The three areas are in cm².\nWorst is absent when the sphere touches no curved place.\n```"]
+pub struct ContactAnalysisResult {
+    pub compliant_area: f64 => finite("compliantArea");
+    pub non_compliant_area: f64 => finite("nonCompliantArea");
+    pub unreachable_area: f64 => finite("unreachableArea");
+    pub worst: Option<std::boxed::Box<crate::wire::ContactPlace>> => omitted("worst", "Option::is_none");
+    pub samples: Option<Vec<crate::wire::ContactSample>> => omitted("samples", "crate::json::slice_is_empty");
+}
+}
+
+generated_dto! {
 #[doc = "```text\nContactMemberArgs adds or removes an occurrence to/from a contact set.\n```"]
 pub struct ContactMemberArgs {
     pub set: u64 => required("set");
     pub occurrence: u64 => required("occurrence");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nContactPlace is the place with the smallest Radius that the sphere can touch (cm).\n```"]
+pub struct ContactPlace {
+    pub at: [f64; 3] => finite("at");
+    pub radius: f64 => finite("radius");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nContactSample is one place (cm). State is \"compliant\" | \"nonCompliant\" | \"unreachable\".\n```"]
+pub struct ContactSample {
+    pub at: [f64; 3] => finite("at");
+    pub state: String => required("state");
 }
 }
 
@@ -185,275 +453,5 @@ pub struct ContinuitySample {
     pub g1_angle_deg: f64 => finite("g1AngleDeg");
     pub g2_curv_diff: f64 => finite("g2CurvDiff");
     pub g3_rate_diff: f64 => omitted_finite("g3RateDiff", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nContinuityTolerances sets the pass/fail thresholds for [MethodAnalysisContinuity].\nPosition is in database units (cm); TangentDeg is in degrees; CurvatureRel is\ndimensionless under the chosen CurvatureNormalization.\n```"]
-pub struct ContinuityTolerances {
-    pub position: f64 => omitted_finite("position", "crate::json::is_zero");
-    pub tangent_deg: f64 => omitted_finite("tangentDeg", "crate::json::is_zero");
-    pub curvature_rel: f64 => omitted_finite("curvatureRel", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConvertUnitsArgs is the request of [MethodUnitsConvert]: a numeric value to\nconvert From one unit name To another (both must name the same category).\n```"]
-pub struct ConvertUnitsArgs {
-    pub value: f64 => finite("value");
-    pub from: String => required("from");
-    pub to: String => required("to");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConvertUnitsResult is the converted value (response of [MethodUnitsConvert]).\n```"]
-pub struct ConvertUnitsResult {
-    pub value: f64 => finite("value");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConvexityEdgesArgs is the request of [MethodBodyConvexityEdges]; Collection\nis an [oblikovati.org/api/types.EdgeCollectionKind] wire spelling.\n```"]
-pub struct ConvexityEdgesArgs {
-    pub body_index: i64 => required("bodyIndex");
-    pub collection: String => required("collection");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nConvexityEdgesResult is the response of [MethodBodyConvexityEdges].\n```"]
-pub struct ConvexityEdgesResult {
-    pub edges: Option<Vec<crate::wire::TopologyRef>> => omitted("edges", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCopyComponentsArgs is the request of [MethodAssemblyCopy]: add an independent copy of\neach Source occurrence (by session id) — same component and placement, a new instance.\n\nNameSuffix goes after the name of the source and before its instance number: \"Bolt:1\" with\n\"_CPY\" gives \"Bolt_CPY:1\". If that name is in use, the copy gets the next free instance number.\n\"\" ⇒ the host names the copy as the next instance of the source.\n\nCopyRelationships also copies the constraints and joints whose components are all in Sources, and\nattaches them to the copies. A relationship to a component outside Sources is not copied, because\nit would hold the copy at the position of its source.\n```"]
-pub struct CopyComponentsArgs {
-    pub sources: Option<Vec<u64>> => required("sources");
-    pub name_suffix: String => omitted("nameSuffix", "crate::json::is_zero");
-    pub copy_relationships: bool => omitted("copyRelationships", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCopyPartDesignViewArgs copies all authored settings of SourceID into a new,\ninactive view. Empty Name requests a unique generated name; an explicit name\nmust be unique. The operation does not change the active view or viewport.\nExample: `args := wire.CopyPartDesignViewArgs{SourceID: 1, Name: \"Review\"}`.\n```"]
-pub struct CopyPartDesignViewArgs {
-    pub source_id: u64 => required("sourceId");
-    pub name: String => omitted("name", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCopySheetArgs is the request of [MethodDrawingCopySheet]: keep a copy of a sheet of the active\ndrawing, with its views and annotations, for [MethodDrawingPasteSheet]. Sheet names the source\n(\"\" ⇒ active). The drawing does not change, and a later copy replaces this one.\n```"]
-pub struct CopySheetArgs {
-    pub sheet: String => omitted("sheet", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCopySketchArgs is the request of [MethodSketchCopyTo]. SourceIndex/TargetIndex are the\nsketches' indices. EntityIDs selects the source entities to copy (from sketch.entities);\nempty copies the whole sketch's contents. Position (target-plane [x, y] in cm) offsets the\ncopies; absent (nil) copies in place.\n```"]
-pub struct CopySketchArgs {
-    pub source_index: i64 => required("sourceIndex");
-    pub target_index: i64 => required("targetIndex");
-    pub entity_i_ds: Option<Vec<u64>> => omitted("entityIds", "crate::json::slice_is_empty");
-    pub position: Option<Vec<f64>> => omitted_finite("position", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCopySketchResult is the response of [MethodSketchCopyTo]: the session ids of the entities\ncreated in the target sketch, and their count. The geometric constraints and dimensions\nwhose operands lie entirely within the copied set are carried over too — remapped onto the\nclones — while relations that reference geometry outside the set are dropped\n(Oblikovati/Oblikovati#1083). A copied driving dimension mints a fresh\nparameter in the target.\n```"]
-pub struct CopySketchResult {
-    pub created: Option<Vec<u64>> => required("created");
-    pub count: i64 => required("count");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreaseFreeformEdgesArgs is the request of [MethodFreeformCreaseEdges]: set\nthe crease sharpness on the selected cage edges, each addressed by its two\ncage vertex indices. Sharpness runs 0 (smooth) to 1 (fully sharp).\n```"]
-pub struct CreaseFreeformEdgesArgs {
-    pub id: u64 => required("id");
-    pub edges: Option<Vec<[i64; 2]>> => required("edges");
-    pub sharpness: f64 => finite("sharpness");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateAppearanceArgs creates a custom appearance by copying an existing one under a\nnew name ([MethodAppearancesCreate]), mirroring [DuplicateAssetArgs]'s shape for the\nmaterials.create method.\n```"]
-pub struct CreateAppearanceArgs {
-    pub base_id: String => required("baseId");
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateBlockDefinitionArgs is the request of [MethodSketchBlockDefinitionCreate].\nName must be unique among the part's block definitions. When SourceSketchIndex\nand EntityRefs are set, the definition is created from that selection: the\nreferenced entities (with their defining points) move out of the sketch into\nthe definition and one instance replaces them in place (the interactive\n\"create block from selection\"). Without them, an empty definition is created\nto be populated by later edits.\n```"]
-pub struct CreateBlockDefinitionArgs {
-    pub name: String => required("name");
-    pub source_sketch_index: i64 => omitted("sourceSketchIndex", "crate::json::is_zero");
-    pub entity_refs: Option<Vec<u64>> => omitted("entityRefs", "crate::json::slice_is_empty");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateCommandArgs is the request of [MethodCommandsCreate]: an add-in registering a\nribbon button. The host creates a command with this metadata that appears in the\nribbon; clicking it runs no host logic but fires a command-ended event the add-in\nreceives via its Notify entry point and acts on. ID and DisplayName are required; the\nrest place and style the button.\n\nRibbon picks which document ribbon the button lands on (empty ⇒ the Part ribbon);\nEnvironment scopes it to a context (empty/base ⇒ always shown; sketch ⇒ the contextual\nSketch tab). Together with Tab/Category this places a button on a named panel of a named\ntab of a chosen ribbon (e.g. the Draw panel of the Sketch tab of the Part ribbon).\nKind picks the control's behavior (default a one-shot button). A PopupControl\nnames other registered commands in Items: the button opens a menu of them and\neach item runs its own command — the CommandBarPopUp equivalent (M05-F03, #247).\n```"]
-pub struct CreateCommandArgs {
-    pub id: String => required("id");
-    pub display_name: String => required("displayName");
-    pub ribbon: crate::types::RibbonKey => omitted("ribbon", "crate::json::is_zero");
-    pub tab: String => omitted("tab", "crate::json::is_zero");
-    pub category: String => omitted("category", "crate::json::is_zero");
-    pub environment: crate::types::Environment => omitted("environment", "crate::json::is_zero");
-    pub alias: String => omitted("alias", "crate::json::is_zero");
-    pub tooltip: String => omitted("tooltip", "crate::json::is_zero");
-#[doc = "```text\nThe progressive tooltip (M05-F09): title heads the hover tip; the expanded\ntext appears after a longer hover.\n```"]
-    pub tooltip_title: String => omitted("tooltipTitle", "crate::json::is_zero");
-    pub tooltip_expanded: String => omitted("tooltipExpanded", "crate::json::is_zero");
-    pub icon: String => omitted("icon", "crate::json::is_zero");
-#[doc = "```text\nIconSVG lets an add-in ship its own button glyph as inline SVG markup instead of\nreferencing a host-bundled Icon key — so an add-in is not limited to the icons the\nhost happens to embed. When set it takes precedence over Icon. The markup should\nfollow the host's glyph conventions: a square (24×24) viewBox and the theme's sentinel\npaints (the outline, a fill role, and an accent role), which the host recolours per\ntheme. Oversized markup is rejected by the host. (Oblikovati#671)\n```"]
-    pub icon_svg: String => omitted("iconSvg", "crate::json::is_zero");
-    pub icon_small_svg: String => omitted("iconSmallSvg", "crate::json::is_zero");
-    pub button_style: crate::types::ButtonStyle => omitted("buttonStyle", "crate::json::is_zero");
-    pub kind: crate::types::ControlKind => omitted("kind", "crate::json::is_zero");
-    pub items: Option<Vec<String>> => omitted("items", "crate::json::slice_is_empty");
-    pub placement: crate::types::CommandPlacement => omitted("placement", "crate::json::is_zero");
-    pub ribbons: Option<Vec<crate::types::RibbonKey>> => omitted("ribbons", "crate::json::slice_is_empty");
-    pub environment_id: String => omitted("environmentId", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateContactSetArgs creates a new contact set named Name.\n```"]
-pub struct CreateContactSetArgs {
-    pub name: String => required("name");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateDocumentArgs is the request of [MethodDocumentsCreate]: the kind\n(part|assembly|drawing|presentation) and the document name.\nSubType, when set, stamps the new document with a REGISTERED flavored subtype\n(documents.registerSubType) whose base type must match Type (M05-F15).\n```"]
-pub struct CreateDocumentArgs {
-    pub type_: String => required("type");
-    pub name: String => required("name");
-    pub sub_type: String => omitted("subType", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateHighlightSetArgs is the request of [MethodModelHighlightSetCreate]: a unique Name and a\n\"#rrggbb\" Color. The set starts empty; add references with [MethodModelHighlightSetAddItems].\n```"]
-pub struct CreateHighlightSetArgs {
-    pub name: String => required("name");
-    pub color: String => required("color");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateModelStateArgs creates an inactive model-state member. Assembly family names select\nthe representation used on later activation; part members leave these family names empty.\n```"]
-pub struct CreateModelStateArgs {
-    pub name: String => required("name");
-    pub design_view: String => omitted("designView", "crate::json::is_zero");
-    pub positional: String => omitted("positional", "crate::json::is_zero");
-    pub level_of_detail: String => omitted("levelOfDetail", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreatePatternArgs is the request of [MethodAssemblyPatternCreate]: replicate the Seed\noccurrence (by session id) across an arrangement, adding one occurrence per generated\nelement beyond the seed. Kind selects the arrangement and the fields it reads:\n  - \"circular\": Origin, Axis, Angle (radians between adjacent elements), Count (total,\n    including the seed);\n  - \"rectangular\": Direction1/Spacing1/Count1 and Direction2/Spacing2/Count2 (a\n    Count1×Count2 grid; the seed is element 0,0).\n```"]
-pub struct CreatePatternArgs {
-    pub seed: u64 => required("seed");
-    pub kind: String => required("kind");
-#[doc = "```text\nCircular arrangement.\n```"]
-    pub origin: [f64; 3] => finite("origin");
-    pub axis: [f64; 3] => finite("axis");
-    pub angle: f64 => omitted_finite("angle", "crate::json::is_zero");
-    pub count: i64 => omitted("count", "crate::json::is_zero");
-#[doc = "```text\nRectangular arrangement.\n```"]
-    pub direction1: [f64; 3] => finite("direction1");
-    pub spacing1: f64 => omitted_finite("spacing1", "crate::json::is_zero");
-    pub count1: i64 => omitted("count1", "crate::json::is_zero");
-    pub direction2: [f64; 3] => finite("direction2");
-    pub spacing2: f64 => omitted_finite("spacing2", "crate::json::is_zero");
-    pub count2: i64 => omitted("count2", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreatePatternResult is the reply of [MethodAssemblyPatternCreate]: the persistent pattern\n(by id, so it can be re-read and edited) and the occurrences it added, in element order.\n```"]
-pub struct CreatePatternResult {
-    pub pattern: crate::wire::PatternInfo => required("pattern");
-    pub created: Option<Vec<crate::wire::OccurrenceInfo>> => required("created");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreatePrimitiveArgs is the request of [MethodBrepCreatePrimitive]. Kind\nselects the shape and which fields apply:\n  - \"block\": Min, Max (opposite box corners);\n  - \"cylinderCone\": Bottom, Top (section centers), BottomRadius, TopRadius\n    (equal = cylinder, one zero = full cone);\n  - \"sphere\": Center, Radius;\n  - \"torus\": Center, Axis, MajorRadius, MinorRadius.\n```"]
-pub struct CreatePrimitiveArgs {
-    pub kind: String => required("kind");
-    pub min: Option<Vec<f64>> => omitted_finite("min", "crate::json::slice_is_empty");
-    pub max: Option<Vec<f64>> => omitted_finite("max", "crate::json::slice_is_empty");
-    pub bottom: Option<Vec<f64>> => omitted_finite("bottom", "crate::json::slice_is_empty");
-    pub top: Option<Vec<f64>> => omitted_finite("top", "crate::json::slice_is_empty");
-    pub bottom_radius: f64 => omitted_finite("bottomRadius", "crate::json::is_zero");
-    pub top_radius: f64 => omitted_finite("topRadius", "crate::json::is_zero");
-    pub center: Option<Vec<f64>> => omitted_finite("center", "crate::json::slice_is_empty");
-    pub axis: Option<Vec<f64>> => omitted_finite("axis", "crate::json::slice_is_empty");
-    pub radius: f64 => omitted_finite("radius", "crate::json::is_zero");
-    pub major_radius: f64 => omitted_finite("majorRadius", "crate::json::is_zero");
-    pub minor_radius: f64 => omitted_finite("minorRadius", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateSketch3DArgs is the request of [MethodSketch3DCreate]: an optional name for the\nnew (empty) 3D sketch. A 3D sketch has no host plane — its geometry lives directly in\nmodel space.\n```"]
-pub struct CreateSketch3DArgs {
-    pub name: String => omitted("name", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateSketch3DResult is the response of [MethodSketch3DCreate]: the new sketch's index.\n```"]
-pub struct CreateSketch3DResult {
-    pub sketch_index: i64 => required("sketchIndex");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateSketchArgs is the request of [MethodSketchCreate]: where to start the new sketch.\nBy default it is an origin plane (Plane: XY | XZ | YZ; empty defaults to XY). Set\nWorkPlaneIndex to sketch on a user work plane instead (its index in list_work_planes) —\nthe way to sketch on a plane built on a feature-created face, so later features reference\nearlier geometry. WorkPlaneIndex, when set, takes precedence over Plane.\n\nOrientation, when set, pins the sketch's in-plane axes deterministically instead of\nletting the host pick them — the reference CAD API's PlanarSketches.AddWithOrientation. Without it a\nsketch on a non-origin plane (e.g. one built through an axis at an angle) gets a\nhost-chosen frame, so an add-in cannot know which sketch direction is \"up\" and cannot\nplace parametric geometry reliably. See [SketchOrientation].\n```"]
-pub struct CreateSketchArgs {
-    pub plane: String => omitted("plane", "crate::json::is_zero");
-    pub work_plane_index: Option<std::boxed::Box<i64>> => omitted("workPlaneIndex", "Option::is_none");
-    pub orientation: Option<std::boxed::Box<crate::wire::SketchOrientation>> => omitted("orientation", "Option::is_none");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateSketchResult is the response of [MethodSketchCreate]: the new sketch's index\n(for sketch.rectangle / features.add) and the normalized plane label.\n```"]
-pub struct CreateSketchResult {
-    pub sketch_index: i64 => required("sketchIndex");
-    pub plane: String => required("plane");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateWorkAxisArgs is the request of [MethodWorkAxesCreate]: which constructor\n(Kind, a [oblikovati.org/api/types.WorkAxisKind] value) and its inputs.\n\n  - Origin and Direction give the grounded \"line\" axis: the origin point [x,y,z]\n    and the axis direction [dx,dy,dz], both in database units (centimetres; Direction\n    is a direction, so only its orientation matters). This is the raw axis a revolve\n    or sweep spins about when the axis is not one of the origin axes.\n  - Refs are work-feature references for the reference-model kinds — refs returned by\n    [MethodWorkPointsCreate] / [MethodWorkPlanesList] or origin constants\n    (types.WorkRefCenter, types.WorkRefXYPlane …). Each kind expects a fixed count/order:\n    \"two-points\" wants two point refs; \"plane-intersection\" wants two plane refs.\n  - Construction, when true, creates the axis as a construction (hidden, consumer-tied) work\n    feature — the reference CAD API's WorkAxes.Add* Construction parameter; excluded from the browser and\n    auto-deleted with its last consumer. #1849.\n```"]
-pub struct CreateWorkAxisArgs {
-    pub kind: String => required("kind");
-    pub origin: Option<Vec<f64>> => omitted_finite("origin", "crate::json::slice_is_empty");
-    pub direction: Option<Vec<f64>> => omitted_finite("direction", "crate::json::slice_is_empty");
-    pub refs: Option<Vec<String>> => omitted("refs", "crate::json::slice_is_empty");
-#[doc = "```text\n#1849\n```"]
-    pub construction: bool => omitted("construction", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nCreateWorkAxisResult is the response of [MethodWorkAxesCreate]: the new axis's index\nin the work-axes collection, its stable reference (for building further datums — a\ntwo-plane bisector, a normal-to-curve plane, or a revolve axis), its name, and whether\nit resolved (an unsatisfiable definition reports healthy=false, with Reason, rather\nthan failing the call).\n```"]
-pub struct CreateWorkAxisResult {
-    pub index: i64 => required("index");
-    pub ref_: String => required("ref");
-    pub name: String => required("name");
-    pub healthy: bool => required("healthy");
-#[doc = "```text\nwhy Healthy is false (empty when healthy)\n```"]
-    pub reason: String => omitted("reason", "crate::json::is_zero");
 }
 }

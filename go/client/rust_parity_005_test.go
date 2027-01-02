@@ -9,6 +9,36 @@ import (
 	"testing"
 )
 
+func TestRustParityBodyWires(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBodyWires})
+	checkGoGroup(t, c, "Body", "Wires")
+}
+
+func TestRustParityBrowserDeletePane(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrowserDeletePane})
+	checkGoGroup(t, c, "Browser", "DeletePane")
+}
+
+func TestRustParityBrowserListPanes(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrowserListPanes})
+	checkGoGroup(t, c, "Browser", "ListPanes")
+}
+
+func TestRustParityBrowserSetPane(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodBrowserSetPane})
+	checkGoGroup(t, c, "Browser", "SetPane")
+}
+
+func TestRustParityClientApplicationsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientAppsList})
+	checkGoGroup(t, c, "ClientApplications", "List")
+}
+
+func TestRustParityClientApplicationsRegister(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodClientAppsRegister})
+	checkGoGroup(t, c, "ClientApplications", "Register")
+}
+
 func TestRustParityClientApplicationsUnregister(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodClientAppsUnregister})
 	checkGoGroup(t, c, "ClientApplications", "Unregister")
@@ -32,6 +62,31 @@ func TestRustParityClientImportDXF(t *testing.T) {
 func TestRustParityClientImportPDF(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodImportPDF})
 	checkGoGroup(t, c, "Client", "ImportPDF")
+}
+
+func TestRustParityCollectionFoldersCreate(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionFoldersCreate})
+	checkGoGroup(t, c, "CollectionFolders", "Create")
+}
+
+func TestRustParityCollectionFoldersDelete(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionFoldersDelete})
+	checkGoGroup(t, c, "CollectionFolders", "Delete")
+}
+
+func TestRustParityCollectionFoldersList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionFoldersList})
+	checkGoGroup(t, c, "CollectionFolders", "List")
+}
+
+func TestRustParityCollectionFoldersMove(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionFoldersMove})
+	checkGoGroup(t, c, "CollectionFolders", "Move")
+}
+
+func TestRustParityCollectionFoldersSetProperties(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodCollectionFoldersSetProperties})
+	checkGoGroup(t, c, "CollectionFolders", "SetProperties")
 }
 
 func TestRustParityCollectionsAssignBodies(t *testing.T) {
@@ -102,59 +157,4 @@ func TestRustParityCommandsSetState(t *testing.T) {
 func TestRustParityCommandsSubmitLine(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodCommandLineSubmit})
 	checkGoGroup(t, c, "Commands", "SubmitLine")
-}
-
-func TestRustParityConstrainAdd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddConstraint})
-	checkGoGroup(t, c, "Constrain", "Add")
-}
-
-func TestRustParityConstrainAddWith(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchAddConstraint})
-	checkGoGroup(t, c, "Constrain", "AddWith")
-}
-
-func TestRustParityConstrainDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchDeleteConstraint})
-	checkGoGroup(t, c, "Constrain", "Delete")
-}
-
-func TestRustParityConstrainGlyphVisibility(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchConstraintGlyphVisibility})
-	checkGoGroup(t, c, "Constrain", "GlyphVisibility")
-}
-
-func TestRustParityConstrainSetAllGlyphsVisible(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchSetAllConstraintGlyphsVisibility})
-	checkGoGroup(t, c, "Constrain", "SetAllGlyphsVisible")
-}
-
-func TestRustParityConstrainSetGlyphVisible(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodSketchSetConstraintGlyphVisibility})
-	checkGoGroup(t, c, "Constrain", "SetGlyphVisible")
-}
-
-func TestRustParityContactSetsAddMember(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodContactSetsAddMember})
-	checkGoGroup(t, c, "ContactSets", "AddMember")
-}
-
-func TestRustParityContactSetsCreate(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodContactSetsCreate})
-	checkGoGroup(t, c, "ContactSets", "Create")
-}
-
-func TestRustParityContactSetsDelete(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodContactSetsDelete})
-	checkGoGroup(t, c, "ContactSets", "Delete")
-}
-
-func TestRustParityContactSetsList(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodContactSetsList})
-	checkGoGroup(t, c, "ContactSets", "List")
-}
-
-func TestRustParityContactSetsRemoveMember(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodContactSetsRemoveMember})
-	checkGoGroup(t, c, "ContactSets", "RemoveMember")
 }

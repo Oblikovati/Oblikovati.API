@@ -9,6 +9,81 @@ import (
 	"testing"
 )
 
+func TestRustParityDrawingAnnotationsAddBalloon(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddBalloon})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddBalloon")
+}
+
+func TestRustParityDrawingAnnotationsAddBendNote(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddBendNote})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddBendNote")
+}
+
+func TestRustParityDrawingAnnotationsAddCenterMarks(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddCenterMarks})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddCenterMarks")
+}
+
+func TestRustParityDrawingAnnotationsAddCenterlines(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddCenterlines})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddCenterlines")
+}
+
+func TestRustParityDrawingAnnotationsAddChamferNote(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddChamferNote})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddChamferNote")
+}
+
+func TestRustParityDrawingAnnotationsAddCoGMarker(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddCoG})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddCoGMarker")
+}
+
+func TestRustParityDrawingAnnotationsAddCustomTable(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddCustomTable})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddCustomTable")
+}
+
+func TestRustParityDrawingAnnotationsAddDatumFeature(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddDatum})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddDatumFeature")
+}
+
+func TestRustParityDrawingAnnotationsAddFeatureControlFrame(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddFCF})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddFeatureControlFrame")
+}
+
+func TestRustParityDrawingAnnotationsAddHoleNotes(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddHoleNotes})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddHoleNotes")
+}
+
+func TestRustParityDrawingAnnotationsAddHoleTable(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddHoleTable})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddHoleTable")
+}
+
+func TestRustParityDrawingAnnotationsAddNote(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddNote})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddNote")
+}
+
+func TestRustParityDrawingAnnotationsAddPartsList(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddPartsList})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddPartsList")
+}
+
+func TestRustParityDrawingAnnotationsAddRevisionCloud(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddRevisionCloud})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddRevisionCloud")
+}
+
+func TestRustParityDrawingAnnotationsAddRevisionTable(t *testing.T) {
+	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddRevTable})
+	checkGoGroup(t, c, "DrawingAnnotations", "AddRevisionTable")
+}
+
 func TestRustParityDrawingAnnotationsAddRevisionTag(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingAnnotationsAddRevTag})
 	checkGoGroup(t, c, "DrawingAnnotations", "AddRevisionTag")
@@ -82,79 +157,4 @@ func TestRustParityDrawingDimensionsDelete(t *testing.T) {
 func TestRustParityDrawingDimensionsList(t *testing.T) {
 	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsList})
 	checkGoGroup(t, c, "DrawingDimensions", "List")
-}
-
-func TestRustParityDrawingDimensionsListRetrievable(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsListRetrievable})
-	checkGoGroup(t, c, "DrawingDimensions", "ListRetrievable")
-}
-
-func TestRustParityDrawingDimensionsRetrieve(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsRetrieve})
-	checkGoGroup(t, c, "DrawingDimensions", "Retrieve")
-}
-
-func TestRustParityDrawingDimensionsSetInspection(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsSetInspection})
-	checkGoGroup(t, c, "DrawingDimensions", "SetInspection")
-}
-
-func TestRustParityDrawingDimensionsSetTextStyle(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsSetTextStyle})
-	checkGoGroup(t, c, "DrawingDimensions", "SetTextStyle")
-}
-
-func TestRustParityDrawingDimensionsSetTolerance(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingDimensionsSetTolerance})
-	checkGoGroup(t, c, "DrawingDimensions", "SetTolerance")
-}
-
-func TestRustParityDrawingEditSheet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingEditSheet})
-	checkGoGroup(t, c, "Drawing", "EditSheet")
-}
-
-func TestRustParityDrawingExportDXF(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingExportDXF})
-	checkGoGroup(t, c, "Drawing", "ExportDXF")
-}
-
-func TestRustParityDrawingListSheets(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingListSheets})
-	checkGoGroup(t, c, "Drawing", "ListSheets")
-}
-
-func TestRustParityDrawingPasteSheet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingPasteSheet})
-	checkGoGroup(t, c, "Drawing", "PasteSheet")
-}
-
-func TestRustParityDrawingRemoveSheet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingRemoveSheet})
-	checkGoGroup(t, c, "Drawing", "RemoveSheet")
-}
-
-func TestRustParityDrawingSetActiveSheet(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingSetActiveSheet})
-	checkGoGroup(t, c, "Drawing", "SetActiveSheet")
-}
-
-func TestRustParityDrawingSetModelReference(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingSetModelReference})
-	checkGoGroup(t, c, "Drawing", "SetModelReference")
-}
-
-func TestRustParityDrawingSetSheetRevision(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingSetSheetRevision})
-	checkGoGroup(t, c, "Drawing", "SetSheetRevision")
-}
-
-func TestRustParityDrawingSetTitleBlock(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingSetTitleBlock})
-	checkGoGroup(t, c, "Drawing", "SetTitleBlock")
-}
-
-func TestRustParityDrawingSketchesAdd(t *testing.T) {
-	c := client.New(parityCaller{t, wire.MethodDrawingSketchesAdd})
-	checkGoGroup(t, c, "DrawingSketches", "Add")
 }

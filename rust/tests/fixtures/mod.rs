@@ -34,4 +34,7 @@ pub const CONTENTS: &str = concat!(
     include_str!("go-wire-029.jsonl"),
     include_str!("go-wire-030.jsonl"),
     include_str!("go-wire-031.jsonl"),
+    include_str!("go-wire-032.jsonl"),
+    include_str!("go-wire-033.jsonl"),
+    include_str!("go-wire-034.jsonl"),
 );

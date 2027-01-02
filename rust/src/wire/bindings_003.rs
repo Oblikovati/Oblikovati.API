@@ -85,7 +85,7 @@ pub struct AssetRefArgs {
 }
 
 generated_dto! {
-#[doc = "```text\nAssignAppearanceArgs overrides the appearance at a scope (\"part\", \"body\", or \"face\").\nKey is the hex reference key of the body/face (empty for the part default).\n```"]
+#[doc = "```text\nAssignAppearanceArgs overrides the appearance at a scope (\"part\", \"body\", \"face\", or\n\"collection\"). Key is the hex reference key of the body/face, or the id of the collection (empty\nfor the part default).\n```"]
 pub struct AssignAppearanceArgs {
     pub scope: String => required("scope");
     pub key: String => omitted("key", "crate::json::is_zero");
@@ -399,7 +399,33 @@ pub struct BindingInfo {
 }
 
 generated_dto! {
-#[doc = "```text\nBodyCollectionInfo describes one Model Browser Collection / Layer.\n```"]
+#[doc = "```text\nBlendCurvePointAtArgs is the request of [MethodBlendCurvePointAt]: the curve feature ID, and\nParam, a parameter of the curve (0 to 1). A point within 0.01 mm of a present point is refused.\n```"]
+pub struct BlendCurvePointAtArgs {
+    pub id: u64 => required("id");
+    pub param: f64 => finite("param");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBlendCurvePointAtResult is the response of [MethodBlendCurvePointAt]. Point keeps the shape of\nthe curve within 0.01 mm when the caller puts it in Points at the place Index.\n```"]
+pub struct BlendCurvePointAtResult {
+    pub point: crate::wire::featureargs::BlendCurvePoint => required("point");
+    pub index: i64 => required("index");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBlendPointReport is the state of one point of a blend curve. Param is its parameter on the\ncurve, and Achieved the continuity there.\n```"]
+pub struct BlendPointReport {
+    pub id: String => required("id");
+    pub position: [f64; 3] => finite("position");
+    pub param: f64 => finite("param");
+    pub achieved: String => required("achieved");
+}
+}
+
+generated_dto! {
+#[doc = "```text\nBodyCollectionInfo describes one Model Browser Collection / Layer.\n\nAppearanceID is the appearance that the bodies of the collection use when they have none; set\nit with [AssignAppearanceArgs] and the scope \"collection\".\n```"]
 pub struct BodyCollectionInfo {
     pub id: String => required("id");
     pub name: String => required("name");
@@ -407,6 +433,7 @@ pub struct BodyCollectionInfo {
     pub color: Option<std::boxed::Box<crate::types::Color>> => omitted("color", "Option::is_none");
     pub reference_lock: bool => required("referenceLock");
     pub body_keys: Option<Vec<String>> => omitted("bodyKeys", "crate::json::slice_is_empty");
+    pub appearance_id: String => omitted("appearanceId", "crate::json::is_zero");
 }
 }
 
@@ -431,35 +458,5 @@ pub struct BodyEdgeEvaluateResult {
     pub curvature_normals: Option<Vec<f64>> => omitted_finite("curvatureNormals", "crate::json::slice_is_empty");
     pub params: Option<Vec<f64>> => omitted_finite("params", "crate::json::slice_is_empty");
     pub param_range: [f64; 2] => finite("paramRange");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyEdgeGeometryArgs is the request of [MethodBodyEdgeGeometry]: read exact\ncurve geometry for EdgeKey on the body addressed by BodyKey (preferred when\nnon-empty) or BodyIndex. When AsNurbs is true, analytic curves (line, arc,\ncircle) are losslessly promoted to rational NURBS (kind \"bspline\").\n```"]
-pub struct BodyEdgeGeometryArgs {
-    pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
-    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
-    pub edge_key: String => required("edgeKey");
-    pub as_nurbs: bool => omitted("asNurbs", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyEdgeGeometryResult is the response of [MethodBodyEdgeGeometry]. Curve\ncoordinates and poles are in database units (cm). Form is \"open\", \"closed\",\nor \"periodic\" when applicable.\n```"]
-pub struct BodyEdgeGeometryResult {
-    pub curve: crate::types::BrepCurveDef => required("curve");
-    pub param_range: [f64; 2] => finite("paramRange");
-    pub reversed: bool => required("reversed");
-    pub form: String => omitted("form", "crate::json::is_zero");
-}
-}
-
-generated_dto! {
-#[doc = "```text\nBodyFaceGeometryArgs is the request of [MethodBodyFaceGeometry]: read exact\nsurface geometry and optional trim loops for FaceKey on the body addressed by\nBodyKey (preferred when non-empty) or BodyIndex. When AsNurbs is true,\nanalytic surfaces (plane, cylinder, cone, sphere, torus) are losslessly\npromoted to rational NURBS (kind \"bspline\").\n```"]
-pub struct BodyFaceGeometryArgs {
-    pub body_index: i64 => omitted("bodyIndex", "crate::json::is_zero");
-    pub body_key: String => omitted("bodyKey", "crate::json::is_zero");
-    pub face_key: String => required("faceKey");
-    pub as_nurbs: bool => omitted("asNurbs", "crate::json::is_zero");
 }
 }
