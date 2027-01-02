@@ -8,6 +8,27 @@ not part of the semver string). See [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+## [0.174.0] - 2027-01-02
+
+### Added
+
+- feat(wire): add folders of collections, selection sets, and lights of a document
+- feat(wire): report the members of a surface feature and store the visual orientation
+- feat(wire): attach work points to curves and surfaces, and give axes a length
+- feat(featureargs): add rigs, blend points, and options to present kinds
+- feat(featureargs): add curves, conversions, and patterns on surfaces
+- feat(featureargs): add the flange, corner, and seam surfaces
+- feat(wire): add the saved measurements of a document
+- feat(rust): check maps of numbers for finite values
+- feat(wire): set pivots, patch precision, and the look of a deviation map
+- feat(wire): add the checks of models, control cages, and contact
+- feat(wire): add the construction plane of a document
+- feat(featureargs): select surfaces and curves in the present surface kinds
+- feat(featureargs): add the object tools
+- feat(featureargs): add the subdivision tools and shapes
+- feat(featureargs): add the mesh tools
+- feat(featureargs): add the surfaces from curves and the curve tools
+
 ## [0.173.0] - 2026-12-31
 
 ### Added
@@ -1565,7 +1586,8 @@ release (semver §4); there is no backward-compatibility guarantee yet.
 - `api.Version` — the module's semantic-version constant, the single source of
   truth a release is tagged from.
 
-[Unreleased]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.173.0...HEAD
+[Unreleased]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.174.0...HEAD
+[0.174.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.173.0...v0.174.0
 [0.173.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.172.0...v0.173.0
 [0.172.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.171.0...v0.172.0
 [0.171.0]: https://github.com/Oblikovati/Oblikovati.API/compare/v0.170.0...v0.171.0
